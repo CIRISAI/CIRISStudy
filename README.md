@@ -48,12 +48,13 @@ That needs Python and nothing else.
 | [`format/`](format/FORMAT.md) | the record format, its checker, and real findings written in it |
 | [`harness/`](harness) | the workflow that writes and challenges records, and the store that keeps them |
 | [`fields/`](fields) | what each harvest has found so far |
+| [`docs/`](docs) | the page for exploring it: <https://cirisai.github.io/CIRISStudy/> |
 | [`CREDITS.md`](CREDITS.md) | whose ideas these are, and which credits have been checked |
 | [`design/`](design) | the working papers: what's missing, what exists already, and an outside review |
 
 ## What it won't do
 
-- **It doesn't do research by itself.** Models write and challenge records in fixed steps, and a person decides what's kept.
+- **It doesn't do research by itself.** Models write and challenge records in fixed steps, and a person settles disputes and says where to go next.
 - **It can't tell whether a claim is true.** It checks that a record is complete and that its parts agree.
 - **It can't hold back anyone who doesn't use it.**
 - **It hasn't been shown to work.** Whether it catches more mistakes than a simpler way is the first thing to test.

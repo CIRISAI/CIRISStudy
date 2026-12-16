@@ -41,9 +41,10 @@ The word is *field* because the Constitution already uses *domain* for who may d
 | 4 | **Harvest the statements** each experiment supports, marked as harvested later, so none can pass for a prediction | a model, checked by code | statements |
 | 5 | **Match the statements made at the time** to that evidence, word for word, each with its strongest honest case | a model, then a person | grounds |
 | 6 | **Search for prior art.** Say what was searched, where and when. Arriving where somebody else did is a finding, credited to them | a model, then a person | credits |
-| 7 | **Challenge.** A simple check passes what is plain, and the rest goes to a stronger one, with a different maker's model shown a sample. An objection sends the search further back. It never edits a statement | a model, then a person | what's agreed, and what isn't |
+| 7 | **Challenge.** A simple check passes what is plain, and the rest goes to a stronger one, with a different maker's model shown a sample. An objection sends the search further back. It never edits a statement | a model, then a person for what is still disputed | what's agreed, and what isn't |
 
-Nothing is kept until a person has decided.
+What the proofs, the code and the checks agree on is kept, with a confidence set by how far they reach. A person settles what is still
+disputed, and says where to go next. An objection that nobody has checked holds the statement back.
 
 **Lessons carry forward. Findings don't.** When a harvest goes wrong in some way, that becomes a lesson in
 [`harness/lessons.json`](harness/lessons.json), with its real cases. Code refuses the mistake where it can. Where it can't, the next

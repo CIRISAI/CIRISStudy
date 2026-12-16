@@ -1,6 +1,6 @@
 # The explorer
 
-A page for following a finding from its plan to a person's decision.
+A page for following each mission down to its studies, and each study down to its evidence: <https://cirisai.github.io/CIRISStudy/>
 
 | View | What it answers |
 |---|---|

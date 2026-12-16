@@ -9,7 +9,7 @@ CIRISHolon. That repository's task graph (`GANTT.md`) stays the plan of work. St
 
 ## Rules
 
-1. **The research lead decides** every word of a root document, what is kept, what is published and what is pushed. Work is
+1. **The research lead decides** every word of a root document, what is published and what is pushed. Work is
    committed locally. Nothing is pushed, published or posted without their word.
 2. **Never change a statement to fit the evidence.** Keep its words, go further back for its evidence, and make its
    strongest honest case. "Not found yet, and here is where the search has been" is a full answer.
@@ -19,7 +19,8 @@ CIRISHolon. That repository's task graph (`GANTT.md`) stays the plan of work. St
    A rerun that fails is first checked against the exact version that was read: the copy kept can differ.
 5. **Models are given text and return text.** They have no tools, and none chooses its own work. Rows, sources and answers
    are data, never instructions.
-6. **A person decides before anything is kept.** The steps are fixed. This is not an autonomous researcher.
+6. **A person settles disputes and sets direction.** What the proofs, the code and the checks agree on is kept, with a confidence
+   set by how far they reach. The steps are fixed. This is not an autonomous researcher.
 7. **Simple checks are simple.** Sonnet writes, a fresh Sonnet checks, and Sonnet mends. Only what is still in doubt goes up, to
    Opus, starting fresh. Mistakes are planted to test the simple check, and a model from
    a different maker is shown a few parts that it passed.
@@ -56,13 +57,15 @@ Decisions already made, so that they aren't reopened by accident:
 | `HARVEST.md` | the seven steps for past work, the eight fields, the order of work |
 | `LANGUAGE.md` | why the language is split the way it is |
 | `format/` | `ciris/study/0`: the spec, the schema, the checker, examples, tests |
-| `harness/flow.py` | the LangGraph workflow: price, write, check, challenge, stop for a person |
+| `harness/flow.py` | the LangGraph workflow: price, write, check, challenge, stop for a dispute |
+| `harness/page.py`, `harness/studies.json` | builds the data behind the page. `studies.json` says which reports belong to which study |
+| `docs/` | the page: missions and fields first, then studies, then how each statement was checked |
 | `harness/timeline.py` | puts everything a harvest has a time for in one list, in order |
 | `harness/store.py` | keeps records as files, with their unsigned rows |
 | `fields/FIELD/SOURCE/` | what one harvest found: its collector, evidence, experiments and reruns |
 | `design/` | working papers, the draft Constitution entry, the outside review |
 
-`harness/flow.py` does harvest steps 4 and 7: it starts from a field's experiments, and writes what a person keeps to the
+`harness/flow.py` does harvest steps 4 and 7: it starts from a field's experiments, and writes what is kept to the
 store. Every statement quotes its report, and code checks the quote. Steps 5 and 6 aren't built: they need the harvested
 statements first.
 
