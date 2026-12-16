@@ -1,0 +1,20 @@
+/* what this page adds to RATCHET's stylesheet */
+#stage { touch-action: none; }
+#stage:focus-visible { outline: 2px solid var(--rose); outline-offset: -2px; }
+#view .find { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 14px; }
+#view .find input { flex: 1 1 260px; min-width: 0; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line2); border-radius: 8px; padding: 9px 12px; }
+#view .find input:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+#view .item { align-items: flex-start; }
+#view .item-l { flex: 1 1 100%; }
+#view .item-s { flex: 1 1 200px; }
+blockquote { margin: 8px 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--teal); }
+#sidebody .says { font-size: 17px; line-height: 1.5; }
+#sidebody h3 { text-transform: none; letter-spacing: 0; font-size: 14px; }
+#sidebody .item { padding-left: 0; padding-right: 0; }
+#sidebody .item:hover { padding-left: 0; }
+@media (max-width: 760px) {
+  #tabs { grid-template-columns: repeat(3, 1fr); }
+  #tabs button { min-height: 52px; font-size: 14px; }
+  #stagewrap { height: calc(100dvh - 160px) !important; }
+  #view .find input { font-size: 16px; }
+}
