@@ -42,7 +42,7 @@ def one(L):
 class Fake:
     stubborn = slow = disputed = mended = fussy = lost = None
     up = ()                                 # parts where the simple check sends one statement up
-    unsure = blind = simple = None
+    unsure = blind = simple = bare = None
 
     def __init__(self):
         self.calls, self.crash, self.prompts = [], set(), []
@@ -72,6 +72,11 @@ class Fake:
             if row == self.unsure:
                 out[1]["unsure"] = "one claim or two"
             return {"statements": [x for x in out if self.only is None or x["finding"] in self.only]}
+        if step == "conditions":
+            if row == self.bare:
+                i = [x["id"] for x in json.loads(user.split("<statements>\n")[1].split("\n</statements>")[0])]
+                return {"look": [{"record": i[1], "kind": "left_out", "why": "only when it rains"}]}
+            return {"look": []}
         if step == "look":
             ids = [r["id"] for r in json.loads(user.split("<statements>\n")[1].split("\n</statements>")[0])]
             n = self.calls.count((row, "look"))
@@ -133,7 +138,7 @@ with tempfile.TemporaryDirectory() as t:
     rep = json.loads((d / "report.json").read_text())
     pile = {r["id"]: r["pile"] for r in rep}
     of = lambda i: [v for k, v in pile.items() if k.startswith(i + ".")]
-    say(not of(fake.stubborn) and "refused by the checker" in out and fake.calls.count((fake.stubborn, "write")) == 2 and fake.calls.count((fake.stubborn, "mend")) == 1, "a part refused twice goes to the senior writer, and stops after three tries")
+    say(not of(fake.stubborn) and "refused by the checker" in out and fake.calls.count((fake.stubborn, "write")) == 2 and fake.calls.count((fake.stubborn, "mend")) == 2, "a part refused twice goes to the senior writer, and stops after four tries")
     say(not {(fake.stubborn, "look"), (fake.stubborn, "challenge")} & set(fake.calls), "a refused part is never sent on")
     say(of(fake.slow) == ["agreed"] * 3 and fake.calls.count((fake.slow, "write")) == 2, "a part that failed once is tried again")
     say(sorted(of(fake.disputed)) == ["agreed", "agreed", "disputed"], "one objection holds up one statement, and not its neighbours")
@@ -141,7 +146,7 @@ with tempfile.TemporaryDirectory() as t:
     sent = lambda i: [len(json.loads(u.split("<statements>\n")[1].split("\n</statements>")[0])) for r, s, u in fake.prompts if (r, s) == (i, "challenge")]
     say(sent(fake.unsure) == [1] and sent(fake.fussy) == [1], "only the statement in doubt is sent up, whether the writer or the checker doubted it")
     say(sent(fake.blind) == [3], "when the simple check gives no answer, everything is sent up")
-    say(of(fake.simple) == ["agreed"] * 3 and [s for r, s in fake.calls if r == fake.simple] == ["write", "look", "write", "look"],
+    say(of(fake.simple) == ["agreed"] * 3 and [s for r, s in fake.calls if r == fake.simple] == ["write", "look", "conditions", "write", "look"],
         "a simple problem is mended and checked again by the same small model, and goes no further")
     two = [u for r, s, u in fake.prompts if (r, s) == (fake.simple, "write")][1]
     say("for these findings only, all of them for each: F1." in two, "a mend rewrites only the finding it is about")
