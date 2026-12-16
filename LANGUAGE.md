@@ -1,6 +1,7 @@
 # The language
 
-*A design, not a finished thing. The six records are settled. Their fields are not, and there is no checker yet.*
+*A design, not a finished thing. The six records are settled. Their fields are a draft, in
+[`format/`](format/FORMAT.md), with a checker.*
 
 There are three kinds of writing, and three functions that work on them.
 
@@ -91,9 +92,11 @@ only cite their own kind, so the other records have names of their own: `study:s
 - **Expected and found in one language.** People could mix them up. If they do, Study should be split in two at that line.
 - **What Compare needs:** how two things are compared, which runs count, and what happens to a missing result.
 - **A list of every attempt.** Runs that die leave no record today.
-- **The fields of each record.** The Constitution can't take the names until the format is written and published.
+- **Publishing the format.** The Constitution can't take the names until it is.
+- **How likely each answer was.** A stake in HSL has no place for it yet.
 - **Falling dominoes.** When a statement is withdrawn, what rested on it should be flagged. The Kernel gives the state of
-  each row. It doesn't read the files that say which rows are rested on, so this check is still missing.
+  each row. It doesn't read the files that say which rows are rested on. The format's checker does, on files in a folder,
+  and not yet on signed rows.
 - **"Fact".** Three reads that agree can share one mistake, so the word may be too strong.
 - **Records for other instruments:** a ruler, a graphics card or a person.
 - **Moving in.** HSL stays in CIRISHolon and HRL in RATCHET until this can replace them.

@@ -1,6 +1,6 @@
 # Draft entry for the Constitution
 
-*A draft, sent nowhere. It follows the shape of CC 3.1.11, the entry for `holon`.*
+*A draft. The number 3.1.12 is being kept for it. It waits for the format to be published.*
 
 ## The entry
 
@@ -14,6 +14,8 @@
 | `study:comparison` | The same, for one comparison of what a stake expected with what was found. | boolean-via-score | No |
 | `study:link` | The same, for one relation between two records, where neither rests on the other. | boolean-via-score | No |
 | `study:use` | The same, for one use of a statement by a task, under a method of CC 3.1.9.7. | boolean-via-score | No |
+
+There are four families and not one, so that a reader can tell what kind of record a row is for without fetching the blob.
 
 Each row's type is `scores`, and its wire leaf is the prefix followed by `:v1`. The registration is provisional (CC 3.1.7
 R2(a)).
@@ -39,8 +41,9 @@ cites only rows that the row's own audience can hold.
 read as the rows of CC 3.1.11 are: a row replaces those in its causal past, and two heads are no answer until a row names
 both. A row of another signer never voids or replaces a record.
 
-**Taking a record back.** `supersedes`, `withdraws` and `recants` name the row in `refs.target`. Each acts on that row
-alone. A row that cites it keeps its own state. Whether the citing record is still supported is a question for a reader
+**Taking a record back.** `supersedes`, `withdraws` and `recants` name the row in `refs.target`. A `recants` or a
+`withdraws` that is its group's one head is the record's end, and no row it replaced comes back. No such row acts on a row
+of another group. A row that cites it keeps its own state. Whether the citing record is still supported is a question for a reader
 of the blobs, and no rule of this document answers it.
 
 **Where a row is placed.** A row MAY be placed at any `cohort_scope` of CC 2.1. The signer cites only digests whose blobs
@@ -70,17 +73,17 @@ evidence for `slashing:*`.
 
 | Test | Today |
 |---|---|
-| **T1** published, pinned rules, kept apart from verdicts | **not yet:** the format isn't written, and this repository is private |
+| **T1** published, pinned rules, kept apart from verdicts | **not yet:** the format is written, and this repository is private |
 | **T2** names a mechanism, not a quality | passes: it names a kind of record and whether its checks held |
-| **T3** old verdicts can be checked again | by design: `:v1`, `spec` and the pinned digests. It needs a checker to exist |
+| **T3** old verdicts can be checked again | passes: `:v1`, `spec` and the pinned digests, with a checker to run again |
 | **T4** never the sole evidence for `slashing:*` | passes: the entry says so |
 
 ## Before it can be sent
 
-1. Write the fields of the records, as a format with a name and a version.
-2. Build the checker, with examples it must accept and examples it must refuse.
-3. Make this repository public, or publish the format somewhere that is.
-4. Add the rows the Constitution generates its tables from, as `holon` has.
+1. Publish the format in [`../format/`](../format/FORMAT.md), with its digest, by making this repository public or putting
+   it in one that is.
+2. Add the rows the Constitution generates its tables from, as `holon` has.
+3. Add the four families to the exemption in CC 2.4.1.1, because their rows are read in groups.
 
 Until then, a trial can use the private range, `x_private:`. Rows there never leave for the wider network, and they can't
 be promoted later under the same name (CC 3.1.7).
