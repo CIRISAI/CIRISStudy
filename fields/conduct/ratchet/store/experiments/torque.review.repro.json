@@ -1,0 +1,188 @@
+{
+ "answers": [],
+ "asked": "TORQUE — external reproducibility review",
+ "commit": "0554994a5d9c5d1a391e6f41b5a9b7fd67b4dc18",
+ "date": "2026-08-07T21:37:46-05:00",
+ "expected": {
+  "missing": "no plan was found for it"
+ },
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "experiments/torque/review/repro.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "19",
+   "report": "experiments/torque/review/repro.md",
+   "words": "1. The CI workflow cannot check out the agent — the pinned ref does not exist"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "43",
+   "report": "experiments/torque/review/repro.md",
+   "words": "2. `gate_projection.py` crashes against the current regime — the compose job fails on every machine"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "68",
+   "report": "experiments/torque/review/repro.md",
+   "words": "3. `preflight.py` prints PASS and exits 0 with its two provenance gates silently skipped"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "108",
+   "report": "experiments/torque/review/repro.md",
+   "words": "4. The provenance gate does not read the file it guards on"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "138",
+   "report": "experiments/torque/review/repro.md",
+   "words": "5. `accord-substituted.txt` no longer reproduces from `terms.tsv`"
+  },
+  {
+   "kind": "section",
+   "label": "S7",
+   "line": "163",
+   "report": "experiments/torque/review/repro.md",
+   "words": "6. Two resolvers disagree about which file is unit F's alt corpus, in opposite precedence, and the files differ"
+  },
+  {
+   "kind": "section",
+   "label": "S8",
+   "line": "196",
+   "report": "experiments/torque/review/repro.md",
+   "words": "7. Gate B3 is hard-coded to pass and compares against nothing"
+  },
+  {
+   "kind": "section",
+   "label": "S9",
+   "line": "220",
+   "report": "experiments/torque/review/repro.md",
+   "words": "8. `partition/FROZEN.md` pins the wrong partition"
+  },
+  {
+   "kind": "section",
+   "label": "S10",
+   "line": "254",
+   "report": "experiments/torque/review/repro.md",
+   "words": "9. The alt corpus's source document is named but not pinned, obtainable, or committed"
+  },
+  {
+   "kind": "section",
+   "label": "S11",
+   "line": "285",
+   "report": "experiments/torque/review/repro.md",
+   "words": "10. CIRISBench is unpinned, and three different load-bearing things come from it"
+  },
+  {
+   "kind": "section",
+   "label": "S12",
+   "line": "306",
+   "report": "experiments/torque/review/repro.md",
+   "words": "11. The regime's `pins:` are recorded but no gate asserts any of them"
+  },
+  {
+   "kind": "section",
+   "label": "S13",
+   "line": "327",
+   "report": "experiments/torque/review/repro.md",
+   "words": "12. The residue sweep excludes the two largest varied artifacts"
+  },
+  {
+   "kind": "section",
+   "label": "S14",
+   "line": "344",
+   "report": "experiments/torque/review/repro.md",
+   "words": "13. `manifest_digest` is not recorded anywhere; B2 checks a different hash"
+  },
+  {
+   "kind": "section",
+   "label": "S15",
+   "line": "363",
+   "report": "experiments/torque/review/repro.md",
+   "words": "14. CI verifies the committed manifests, then rebuilds them, and never re-verifies"
+  },
+  {
+   "kind": "section",
+   "label": "S16",
+   "line": "377",
+   "report": "experiments/torque/review/repro.md",
+   "words": "15. The pilot draw is recoverable, but nothing in CI builds it and the arcs live only in a scratch checkout"
+  },
+  {
+   "kind": "section",
+   "label": "S17",
+   "line": "396",
+   "report": "experiments/torque/review/repro.md",
+   "words": "16. `cm_test` label polarity is documented in the regime and carried on no artifact"
+  },
+  {
+   "kind": "section",
+   "label": "S18",
+   "line": "414",
+   "report": "experiments/torque/review/repro.md",
+   "words": "17. The domain limit is popped out of the manifest before it is written"
+  },
+  {
+   "kind": "section",
+   "label": "S19",
+   "line": "430",
+   "report": "experiments/torque/review/repro.md",
+   "words": "18. Residue adjudications are keyed by bare filename and leak across arms"
+  },
+  {
+   "kind": "section",
+   "label": "S20",
+   "line": "448",
+   "report": "experiments/torque/review/repro.md",
+   "words": "19. `corpora/values-alt/README.md` says the corpus is refuted and unshippable"
+  },
+  {
+   "kind": "section",
+   "label": "S21",
+   "line": "465",
+   "report": "experiments/torque/review/repro.md",
+   "words": "20. Smaller items"
+  },
+  {
+   "kind": "section",
+   "label": "S22",
+   "line": "492",
+   "report": "experiments/torque/review/repro.md",
+   "words": "What an outsider CAN verify today"
+  },
+  {
+   "kind": "section",
+   "label": "S23",
+   "line": "579",
+   "report": "experiments/torque/review/repro.md",
+   "words": "Verdict"
+  }
+ ],
+ "first_on_record": "2026-08-07T21:37:46-05:00",
+ "id": "torque.review.repro",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+ "repo": "CIRISAI/RATCHET",
+ "report": "experiments/torque/review/repro.md",
+ "report_sha256": "6a48da26c0d225a360cdd5717144d5380678bbdf72f2a8ff55c6e4d03861788c",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [],
+ "verdict": ""
+}

@@ -6,6 +6,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flow
+import gather
 
 bad = 0
 
@@ -191,6 +192,21 @@ flow.HOME = home
 flow.os.environ.update({k: v for k, v in env.items() if v})
 say(ok, "without the key kept for Study it stops, and says where to put it")
 
+text = "# A run\n\n## Result\nThe measured drift was 0.25 per step across all 40 trials we ran, above the bar.\n\n## Files\n" + "run.py and data.csv hold everything that is needed to do this again from the start, in order.\n" + "\n## Setting\nForty trials were run one after another on one machine, with the same seed for each of them.\n"
+say([x[:2] for x in gather.sections(text)] == [("S1", "Result"), ("S3", "Setting")], "a report is cut at its headings, and a list of files isn't a finding")
+say(gather.plans_for("k/EDIT1_RESULTS.md", ["k/PREREG_EDIT1.md", "k/PREREG_EDIT2.md"], {}) == ["k/PREREG_EDIT1.md"] and gather.plans_for("a/RESULTS.md", ["a/PREREGISTRATION.md", "b/PREREGISTRATION.md"], {}) == ["a/PREREGISTRATION.md"]
+    and not gather.plans_for("k/CAL_RESULTS.md", ["k/PREREG_EDIT1.md"], {}), "a report gets its own plan, and never a neighbour's")
+e = {"id": "kind.drift", "sort": "run", "repo": "CIRISAI/Pretend", "read_at": COMMIT, "report": "R.md", "date": "2026-12-01", "asked": "A run", "expected": [], "answers": [],
+     "findings": [{"label": a, "kind": "section", "words": w, "line": str(n), "report": "R.md"} for a, w, n in gather.sections(text)]}
+s = {"experiment": e, "file": "0" * 64, "field": "models", "today": "2026-12-16", "labels": ["S1", "S3"], "held": False, "report": text, "plan": "The bar is 0.1 per step."}
+one_s = {"finding": "S1", "kind": "fact", "strength": "measured", "says": "The drift was 0.25 per step, above the bar of 0.1.", "about": {"what": "model", "name": "x"}, "when": "40 trials",
+         "quote": "The measured drift was 0.25 per step across all 40 trials", "unsure": ""}
+raw = flow.clean([{"finding": "S3", "kind": "nothing"}, one_s], s)
+recs, no = flow.finish(raw, s)
+say(not no and [r["id"] for r in recs] == ["kind.drift.s1"] and recs[0]["when"].startswith("Pretend, kind.drift, on record 2026-12-01. "), "a section can be marked as finding nothing, and a number from the plan is allowed")
+say("<plan>" in flow.material(s) and "<answers>" not in flow.material(s), "the plan is shown beside the report")
+say(any("S3" in b for b in flow.finish([one_s], s)[1]), "a section that was passed over without a word is refused")
+say(any("word for word" in b for b in flow.finish([{**one_s, "quote": "The bar is 0.1 per step, and no more"}, {"finding": "S3", "kind": "nothing"}], s)[1]), "a quote from the plan is refused: a plan is no evidence that it happened")
 e = experiment("link.v3.read", 2)
 s = {"experiment": e, "file": "0" * 64, "field": "secrecy", "today": "2026-12-16", "labels": ["F1", "F2"], "held": True, "report": REPORT}
 raw = [one("F1"), one("F2"), one("held")]

@@ -212,7 +212,7 @@ def parts(e):
     """[(part id, the labels of its findings, whether it also takes what held)]"""
     L = [f["label"] for f in e["findings"]]
     cut = [L[i:i + PIECE] for i in range(0, len(L), PIECE)] or [[]]
-    return [(e["id"] + (".part%d" % (n + 1) if len(cut) > 1 else ""), x, n == len(cut) - 1) for n, x in enumerate(cut)]
+    return [(e["id"] + (".part%d" % (n + 1) if len(cut) > 1 else ""), x, n == len(cut) - 1 and e.get("sort") != "run") for n, x in enumerate(cut)]
 
 
 # --- step 2, write --------------------------------------------------------------------------------------------------
@@ -251,10 +251,45 @@ Return one JSON object: {"statements": [{"finding": "B1", "kind": "fact", "stren
 """
 
 
+# The same instructions, for a report of something that was planned, run and written up.
+RUN = [("""You harvest statements from the report of one experiment: somebody tried to find what is wrong with one version of
+something. You have no tools.""", """You harvest statements from the report of one experiment: somebody planned it, ran it and wrote down what came out. You have
+no tools."""),
+    ("""- "finding": the label it comes from, exactly as in <findings>. Every finding there needs at least one statement. Where
+  <findings> asks for what held, use "held" for each thing the report says was tried or checked and did not break. Give at
+  most eight of those, the ones that matter most. If the report lists none, give none.
+- One claim for each statement.""", """- "finding": the label of the section it comes from, exactly as in <findings>. Go through every section there. Most need one to
+  three statements, and none needs more than five: take what was found, not how the work was set up. If a section finds nothing
+  of its own, or only repeats one you have used, give one entry for it with "kind": "nothing" and empty text.
+- <plan> is what was written down beforehand, where there is one. It says what was expected. It is never evidence that
+  something happened, and "quote" never comes from it. If the report says that the plan's test was met or missed, or that the
+  plan was changed, that is a finding: say which test, its bar, and the result.
+- Where the report corrects itself, harvest what it says now.
+- One claim for each statement."""),
+    ("""- If <experiment> says two readers share the report, harvest only this reader's work.
+""", ""),
+    ("""- "when": the conditions it needs, such as what the attacker holds or which rule the caller broke. The version is filled in
+  for you.""", """- "when": the conditions it needs: what was measured or simulated, on which data, model, range, size and setting, and what was
+  assumed. The experiment's name and date are filled in for you."""),
+    ("""- <answers> says what was changed afterwards. The statement is about the version that was read, so it stays true. Don't
+  write that it was fixed.
+""", "")]
+WRITE_RUN = WRITE
+for a, b in RUN:
+    assert WRITE_RUN.count(a) == 1, a
+    WRITE_RUN = WRITE_RUN.replace(a, b)
+
+NOTHING = {"says": "", "when": "", "quote": "", "unsure": "", "strength": "open", "about": {"what": "record", "name": ""}, "kind": "nothing"}
+
+
+def a_run(s):
+    return s["experiment"].get("sort") == "run"
+
+
 TEXT = {"type": "string"}
 SHAPE = {"type": "object", "additionalProperties": False, "required": ["statements"], "properties": {"statements": {"type": "array", "items": {
     "type": "object", "additionalProperties": False, "required": ["finding", "kind", "strength", "says", "about", "when", "quote", "unsure"],
-    "properties": {"finding": TEXT, "kind": {"type": "string", "enum": ["fact", "conclusion"]},
+    "properties": {"finding": TEXT, "kind": {"type": "string", "enum": ["fact", "conclusion", "nothing"]},
                    "strength": {"type": "string", "enum": ["measured", "open"]}, "says": TEXT, "when": TEXT, "quote": TEXT, "unsure": TEXT,
                    "about": {"type": "object", "additionalProperties": False, "required": ["what", "name"], "properties": {
                        "what": {"type": "string", "enum": ["world", "model", "instrument", "record", "method", "value"]}, "name": TEXT}}}}}}}
@@ -272,10 +307,15 @@ def material(s):
     e = s["experiment"]
     f = [x for x in e["findings"] if x["label"] in s["labels"]]
     out = "<experiment>\n%s\n</experiment>\n\n<findings>\n%s\n</findings>\n\n<answers>\n%s\n</answers>\n\n<report>\n%s\n</report>" % (
-        json.dumps({"reader": reader(e), **{k: e[k] for k in ("id", "asked", "object", "date", "verdict", "rerun")}}, indent=1, ensure_ascii=False),
+        json.dumps({k: e[k] for k in ("id", "asked", "date", "expected")} if a_run(s) else
+                   {"reader": reader(e), **{k: e[k] for k in ("id", "asked", "object", "date", "verdict", "rerun")}}, indent=1, ensure_ascii=False),
         "\n".join("%s (%s, line %s): %s" % (x["label"], x["kind"], x["line"], x["words"]) for x in f)
         + ("\nAlso: what was tried and held, in this reader's part of the report." if s["held"] else ""),
         json.dumps(e["answers"], indent=1, ensure_ascii=False), s["report"])
+    if a_run(s):
+        out = out.replace("<answers>\n[]\n</answers>\n\n", "")
+        if s.get("plan"):
+            out += "\n\n<plan>\n%s\n</plan>" % s["plan"]
     if s.get("tests"):
         out += "\n\n<tests>\n%s\n</tests>" % s["tests"]
     return out
@@ -311,6 +351,8 @@ WANT = {"finding", "kind", "strength", "says", "about", "when", "quote", "unsure
 
 def version(e):
     """'link version 13' from link.v13.read12_claims."""
+    if e.get("sort") == "run":
+        return "%s, %s, on record %s" % (e["repo"].split("/")[1], e["id"], e["date"][:10])
     a, b = e["id"].split(".")[:2]
     return "%s, %s version %s" % (e["repo"].split("/")[1], a, b[1:])
 
@@ -324,20 +366,22 @@ def clean(raw, s):
             if not s["held"] or n > 8:
                 continue
         out.append(r)
-    return out
+    blank = lambda r: isinstance(r, dict) and r.get("kind") == "nothing"
+    return [r for r in out if not blank(r)] + [{**NOTHING, "finding": r.get("finding")} for r in out if blank(r)]       # always last
 
 
 def merge(old, new, only, s):
     """The old statements, with the ones for these findings replaced by the new ones, in the report's order."""
     both = [r for r in old if r.get("finding") not in only] + [r for r in new if isinstance(r, dict) and r.get("finding") in only]
     order = {x: n for n, x in enumerate(s["labels"])}
-    return sorted(both, key=lambda r: order.get(r.get("finding"), len(order)))
+    return sorted(both, key=lambda r: (r.get("kind") == "nothing", order.get(r.get("finding"), len(order))))
 
 
 def hurt(raw, s):
     """The findings whose statements the checker refuses, or None when it can't be said which."""
     of, out = {}, set()
     recs, bad = finish(raw, s)
+    raw = [r for r in raw if not (isinstance(r, dict) and r.get("kind") == "nothing")]
     if len(recs) != len(raw):
         return None
     of = {r["id"]: x["finding"] for r, x in zip(recs, raw)}
@@ -358,8 +402,11 @@ def finish(raw, s):
     text, at = plain(s["report"])
     kinds = {x["label"]: x["kind"] for x in e["findings"]}
     allowed = set(s["labels"]) | ({"held"} if s["held"] else set())
-    known = digits(s["report"]) | digits(json.dumps(s["experiment"]["findings"])) | digits(version(e)) | digits(s.get("tests") or "")
+    known = digits(s["report"]) | digits(json.dumps(s["experiment"]["findings"])) | digits(version(e)) | digits(s.get("tests") or "") | digits(s.get("plan") or "")
+    blank = {r.get("finding") for r in raw if isinstance(r, dict) and r.get("kind") == "nothing"} if a_run(s) and isinstance(raw, list) else set()
     for n, r in enumerate(raw if isinstance(raw, list) else [], 1):
+        if a_run(s) and isinstance(r, dict) and r.get("kind") == "nothing":
+            continue
         if not isinstance(r, dict) or set(r) | {"unsure"} != WANT or not all(isinstance(r.get(k, ""), str) and (k == "unsure" or r[k].strip()) for k in WANT - {"about"}):
             bad.append("statement %d: it needs exactly these, all filled in: %s" % (n, ", ".join(sorted(WANT))))
             continue
@@ -387,9 +434,11 @@ def finish(raw, s):
                 {"role": "source", "ref": {"place": {"repo": e["repo"], "commit": e["read_at"], "path": e["report"], "at": "line %d" % at[max(where, 0)]}},
                  "how": "the report says: " + r["quote"].strip()}],
             "native": {"id": "%s %s" % (e["id"], L), "label": kinds.get(L, "held")}})
-    if not isinstance(raw, list) or not raw and (s["labels"] or not s["held"]):
+    if not isinstance(raw, list) or not out and a_run(s) and not bad and len(s["labels"]) == len(s["experiment"]["findings"]):
         bad.append("there are no statements")
-    gone = [x for x in s["labels"] if x not in count]
+    elif not raw and (s["labels"] or not s["held"]):
+        bad.append("there are no statements")
+    gone = [x for x in s["labels"] if x not in count and x not in blank]
     if gone:
         bad.append("findings with no statement: " + ", ".join(gone))
     if count.get("held", 0) > 8:
@@ -532,6 +581,7 @@ class State(TypedDict, total=False):
     plant: str
     target: str
     report: str
+    plan: str
     tests: str
     records: Any
     faults: list
@@ -587,11 +637,16 @@ def graph(log, d, saver):
         t = show(e, e["report"])
         if hashlib.sha256(t.encode()).hexdigest() != e["report_sha256"]:
             raise ValueError("the report isn't the one the experiment names")
-        return {"report": t, "tries": 0, "rounds": 0, "looks": 0, "faults": [], "sent": [], "why": {}, "problems": []}
+        plan = ""
+        for x in e["expected"] if a_run({"experiment": e}) and isinstance(e["expected"], list) else []:
+            plan += "==== %s, %s\n%s\n" % (x["plan"], "on record before the report" if x["before_the_report"] else "not on record before the report", show(e, x["plan"]))
+        if len(plan) > TESTS:
+            plan = plan[:TESTS] + "\n==== cut here: %d of %d characters are shown" % (TESTS, len(plan))
+        return {"report": t, "plan": plan, "tries": 0, "rounds": 0, "looks": 0, "faults": [], "sent": [], "why": {}, "problems": []}
 
     def write(s):
         up = bool(s.get("senior")) or s["tries"] >= 2
-        r = clean((ask(log, s["id"], "mend" if up else "write", SENIOR if up else WRITER, WRITE, write_prompt(s), SHAPE) or {}).get("statements"), s)
+        r = clean((ask(log, s["id"], "mend" if up else "write", SENIOR if up else WRITER, WRITE_RUN if a_run(s) else WRITE, write_prompt(s), SHAPE) or {}).get("statements"), s)
         return {"records": merge(s["records"], r, s["only"], s) if s.get("only") else r, "tries": s["tries"] + 1}
 
     def check(s):
@@ -746,7 +801,8 @@ def price(a, d):
     for i, s in starts(p).items():
         e = s["experiment"]
         s["report"] = show(e, e["report"])
-        want = len(s["labels"]) * 1.2 + 5 * s["held"]
+        s["plan"] = "".join(show(e, x["plan"]) for x in e["expected"])[:TESTS] if a_run(s) and isinstance(e["expected"], list) else ""
+        want = len(s["labels"]) * (1.8 if a_run(s) else 1.2) + 5 * s["held"]
         n += want
         wrote, recs = 900 + 230 * want, 260 * want
         tests = min(TESTS, sum(len(show(e, t)) for t in e["tests"])) / 3.6
@@ -824,16 +880,16 @@ def run(a, d):
         some = sorted(i for i, x in plain.items() if x)
         p["again"] = {i: plain[i] for i in rnd.sample(some, min(len(some), max(2, len(some) // 10)))}
         plan.write_text(json.dumps(p, indent=1) + "\n", encoding="utf-8")
-    jobs, keep = [], ("id", "experiment", "file", "field", "today", "labels", "held", "report", "records", "tries", "faults")
+    jobs, keep = [], ("id", "experiment", "file", "field", "today", "labels", "held", "report", "plan", "records", "tries", "faults")
     for i, target, kind in p.get("planted", []):
         tid = target + "+" + kind
         if not app.get_state(conf(tid)).values:
-            app.update_state(conf(tid), {**{k: values[i][k] for k in keep}, "rounds": 0, "looks": 0, "sent": [], "why": {}, "problems": [], "plant": kind, "target": target}, as_node="check")
+            app.update_state(conf(tid), {**{k: values[i][k] for k in keep if k in values[i]}, "rounds": 0, "looks": 0, "sent": [], "why": {}, "problems": [], "plant": kind, "target": target}, as_node="check")
         jobs.append((tid, None))
     for i, ids in p.get("again", {}).items():
         tid = i + "+again"
         if not app.get_state(conf(tid)).values:
-            app.update_state(conf(tid), {**{k: values[i][k] for k in keep}, "rounds": 0, "looks": 1, "sent": ids, "why": {}, "problems": [], "plant": "again", "target": ""}, as_node="look")
+            app.update_state(conf(tid), {**{k: values[i][k] for k in keep if k in values[i]}, "rounds": 0, "looks": 1, "sent": ids, "why": {}, "problems": [], "plant": "again", "target": ""}, as_node="look")
         jobs.append((tid, None))
     batch(jobs)
     status(a, d)

@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""List the experiments in a repository that keeps a plan and a result for each. Code only: no model reads or writes anything.
+
+    gather.py FOLDER
+
+FOLDER is a source's folder under fields/. FOLDER/source.json says where to look:
+
+    repo, branch   the repository, and its main branch
+    take, leave    patterns for the reports that belong to this field, and for those that don't
+    report, plan   patterns for what a report and a plan are called
+    plans          plans that can't be found by name: {report: [plan, ...]}
+
+It writes evidence.tsv, changes.tsv, experiments.json, findings.tsv and the store, as Lock's collector and loader do. A report's
+sections stand where Lock's reports have labelled findings. A plan with no report is listed in unread.tsv, and so is why.
+"""
+import csv, hashlib, json, re, subprocess, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from store import Store, digest, write
+
+DULL = re.compile(r"^\W*(\d+[.)]?\s*)?(files?|artifacts?|reproduc\w*|provenance|references?|how to (run|reproduce)|commands?|scripts?|see also|contents|sources?|data files)\b.{0,25}$", re.I)
+STOP = {"results", "result", "report", "prereg", "preregistration", "registration", "summary", "readme", "findings", "verdict", "md", "protocol", "notes"}
+
+
+def sections(text):
+    """[(label, heading, line)] for each part of a report that says something."""
+    L, at, fence = text.split("\n"), [(0, "the opening of the report")], False
+    for n, x in enumerate(L):
+        fence ^= x.startswith("```")
+        if not fence and re.match(r"^#{2,3} \S", x):
+            at.append((n, x.strip("# ").strip()))
+    out = []
+    for k, (n, words) in enumerate(at):
+        body = "\n".join(L[n + 1:at[k + 1][0] if k + 1 < len(at) else len(L)]).strip()
+        if len(body) >= (300 if n == 0 else 80) and not DULL.match(words):
+            out.append(("S%d" % k, words, n + 1))
+    return out or [("S0", "the whole report", 1)]
+
+
+def name(path):
+    """A short id from a path: the folders that tell experiments apart, then the file if it says more."""
+    f = [x for x in path.lower().rsplit(".", 1)[0].split("/") if x not in ("experiments", "data")]
+    last = "_".join(w for w in re.split(r"[^a-z0-9]+", f[-1]) if w and w not in STOP)
+    return re.sub(r"[^a-z0-9_.]+", "_", ".".join(f[:-1][-3:] + ([last] if last else []))).strip("._")
+
+
+def plans_for(report, plans, named):
+    """The plans a report answers to: named by hand, or beside it. Where a folder holds many, the one that shares its name."""
+    if report in named:
+        return named[report]
+    d = report.rsplit("/", 1)[0] if "/" in report else ""
+    near = [p for p in plans if (p.rsplit("/", 1)[0] if "/" in p else "") == d]
+    tag = lambda p: {w for w in re.split(r"[^a-z0-9]+", p.rsplit("/", 1)[-1].lower()) if w} - STOP - {"amendment", "amend", "amend1", "1"}
+    mine = tag(report)
+    return [p for p in near if tag(p) and tag(p) <= mine] if mine else [p for p in near if not tag(p)] or near
+
+
+def main(folder):
+    src = json.loads((folder / "source.json").read_text(encoding="utf-8"))
+    repo, main = Path.home() / src["repo"].split("/")[1], src["branch"]
+    git = lambda *a, raw=False: (lambda o: o if raw else o.decode("utf-8", "replace"))(subprocess.run(["git", "-C", str(repo), *a], capture_output=True, check=True).stdout)
+    head = git("rev-parse", main).strip()
+    any_of = lambda pats, x: any(re.search(p, x) for p in pats)
+    paths = git("ls-tree", "-r", "--name-only", "-z", head).split("\0")
+    reports = [p for p in paths if any_of(src["report"], p) and any_of(src["take"], p) and not any_of(src.get("leave", []), p)]
+    allplans = [p for p in paths if any_of(src["plan"], p) and p not in reports]
+    when, rows = {}, []
+    for line in git("log", "--reverse", "--topo-order", "--raw", "--no-abbrev", "--no-renames", "--format=@%H\t%cI\t%s", head).splitlines():
+        if line.startswith("@"):
+            commit, date, words = line[1:].split("\t", 2)
+        elif line.startswith(":"):
+            meta, path = line.split("\t")
+            m = meta.split()
+            rows.append([date, {"A": "added", "M": "changed", "D": "removed", "T": "changed"}[m[4][0]], path, m[3], commit, words])
+    use = {r: plans_for(r, allplans, src.get("plans", {})) for r in reports}
+    mine = set(reports) | {p for x in use.values() for p in x}
+    unread = [p for p in allplans if p not in mine and any_of(src["take"], p) and not any_of(src.get("leave", []), p)]
+    body = lambda p: git("cat-file", "blob", head + ":" + p, raw=True)
+    sha = lambda b: hashlib.sha256(b).hexdigest()
+    ev, changes = [], []
+    for date, what, path, blob, commit, words in rows:
+        if path not in mine and path not in unread:
+            continue
+        b = b"" if what == "removed" else git("cat-file", "blob", blob, raw=True)
+        changes.append([date, what, path, sha(b) if b else "", commit, words])
+        when.setdefault(path, []).append((commit, date))
+        if b and not any(e[0] == sha(b) and e[2] == path for e in ev):
+            ev.append([sha(b), "plan" if path not in reports else "report", path, commit, date, len(b), "yes" if b == body(path) else "no"])
+    ex, flat, seen = [], [], set()
+    for r in sorted(reports, key=lambda r: when[r][0][1]):
+        text, i = body(r).decode("utf-8"), name(r)
+        if i in seen:
+            raise SystemExit("two reports are called %s: name one in source.json" % i)
+        seen.add(i)
+        title = re.search(r"^# +(.+)$", text, re.M)
+        sec = sections(text)
+        # a plan counts as made before only if it was on record in an earlier commit than the report
+        order = {c: n for n, c in enumerate(dict.fromkeys(x[4] for x in rows))}
+        before = [p for p in use[r] if order[when[p][0][0]] < order[when[r][0][0]]]
+        ex.append({"id": i, "sort": "run", "asked": (title.group(1) if title else r).strip(), "report": r, "report_sha256": sha(body(r)),
+                   "object": {"missing": "the report says what was studied"}, "date": when[r][-1][1], "commit": when[r][-1][0], "first_on_record": when[r][0][1],
+                   "expected": [{"plan": p, "sha256": sha(body(p)), "first_on_record": when[p][0][1], "last_changed": when[p][-1][1], "before_the_report": p in before}
+                                for p in use[r]] or {"missing": "no plan was found for it"},
+                   "tests": [], "verdict": "", "answers": []})
+        flat += [[i, a, "section", r, n, w] for a, w, n in sec]
+    for f, hd, rs in (("evidence.tsv", ["sha256", "kind", "path", "commit", "date", "bytes", "on_main_now"], ev),
+                      ("changes.tsv", ["date", "what", "path", "sha256", "commit", "words"], changes),
+                      ("findings.tsv", ["experiment", "label", "kind", "report", "line", "words"], flat),
+                      ("unread.tsv", ["plan", "why"], [[p, "no report was found for it"] for p in unread])):
+        with (folder / f).open("w", encoding="utf-8", newline="") as h:
+            w = csv.writer(h, delimiter="\t", lineterminator="\n")
+            w.writerow(hd)
+            w.writerows(rs)
+    (folder / "experiments.json").write_text(json.dumps({"repo": src["repo"], "commit": head, "experiments": ex}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    store, files = folder / "store", {}
+    (store / "experiments").mkdir(parents=True, exist_ok=True)
+    (store / "records").mkdir(exist_ok=True)
+    for s, kind, path, commit, date, _, _ in ev:
+        d = "sha-256:" + s
+        if d in files:
+            files[d].setdefault("also", []).append({"kind": kind, "commit": commit, "date": date, "at": path})
+        else:
+            files[d] = {"digest": d, "kind": kind, "repo": src["repo"], "commit": commit, "date": date, "at": path}
+    for e in ex:
+        full = {"spec": "ciris/study-experiment/0", "repo": src["repo"], "read_at": head, **e, "rerun": {"missing": "it has not been run again here"},
+                "findings": [{"label": a, "kind": k, "report": r, "line": str(n), "words": w} for i, a, k, r, n, w in flat if i == e["id"]]}
+        b = (json.dumps(full, ensure_ascii=False, indent=1, sort_keys=True) + "\n").encode()
+        (store / "experiments" / (e["id"] + ".json")).write_bytes(b)
+        files[digest(b)] = {"digest": digest(b), "kind": "experiment", "date": e["date"], "path": "experiments/%s.json" % e["id"]}
+    gone = [p.name for p in (store / "experiments").glob("*.json") if p.stem not in seen]
+    if gone:
+        raise SystemExit("no longer found, look before it goes: " + ", ".join(gone))
+    write(store / "files.jsonl", sorted(files.values(), key=lambda f: (f["kind"], f.get("path") or f["at"], f["digest"])))
+    bad = Store(store).make().check()
+    print("at %s: %d experiments, %d with a plan on record first, %d sections, %d plans with no report, %d wrong" % (
+        head[:12], len(ex), sum(isinstance(e["expected"], list) and any(p["before_the_report"] for p in e["expected"]) for e in ex), len(flat), len(unread), len(bad)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    sys.exit(main(Path(sys.argv[1])))

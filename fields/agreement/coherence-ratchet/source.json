@@ -1,0 +1,30 @@
+{
+ "repo": "CIRISAI/coherence-ratchet",
+ "branch": "origin/main",
+ "report": [
+  "(^|/)(RESULTS?|REPORT(_v2)?|FINDINGS|SUMMARY|R2_RESULTS|UNIVERSALITY_PROBE|juno_update|verdict)\\.md$",
+  "spectral_\\w+_summary\\.md$"
+ ],
+ "plan": [
+  "(^|/)(PREREGISTRATION\\w*|REGISTRATION|DECISIONS|followup_registrations)\\.md$",
+  "_protocol\\.md$"
+ ],
+ "take": [
+  "^experiments/"
+ ],
+ "leave": [
+  "^experiments/(cosmo_entropic_potential|open_system_pomega|shadows|cmb_books|mepp_\\w+|sm_escalator_mixing|dark_sector_mass|dm_coherence|entanglement_ledger|quantum_corridor)/",
+  "^experiments/(metaphysics_debate|reviews)/"
+ ],
+ "plans": {
+  "experiments/sensor_lift_signature/REPORT.md": [
+   "experiments/sensor_lift_signature_protocol.md"
+  ],
+  "experiments/sensor_lift_signature_v2/REPORT_v2.md": [
+   "experiments/sensor_lift_signature_v2_protocol.md"
+  ],
+  "experiments/f11_verification/RESULTS.md": [
+   "experiments/f11_verification/PREREGISTRATION_kbody.md"
+  ]
+ }
+}
