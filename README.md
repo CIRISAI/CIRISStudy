@@ -5,7 +5,7 @@
 CIRISStudy exists so that a claim has grounds, a step has permission, and a person can always say stop.
 
 *This is a draft. The process grew out of a working project, but no study has gone through all eleven steps as written.
-The language is only a design, and nothing here runs yet.*
+The record format has a checker that runs. It isn't frozen.*
 
 ## Five rules
 
@@ -25,18 +25,36 @@ times. Then you open the envelope and say only what you earned.
 
 The whole thing is eleven steps, told with the beans, in [`PROCESS.md`](PROCESS.md).
 
+Work that was done before any of this existed gets its own route, the [harvest](HARVEST.md). It goes back to the original
+record, lists what was tried, and brings out the findings with their evidence attached.
+
+## Trying it
+
+```
+python3 format/study.py check format/examples
+python3 format/study.py table format/examples
+python3 format/test.py
+```
+
+That needs Python and nothing else.
+
 ## What's here
 
 | File | What it is |
 |---|---|
 | [`PROCESS.md`](PROCESS.md) | the eleven steps, the thirteen things you write down, and the six things you can do with them |
 | [`LANGUAGE.md`](LANGUAGE.md) | how to write it all down so that a person can read it and a computer can check it |
+| [`HARVEST.md`](HARVEST.md) | how past work becomes records: eight fields, seven steps, and the order of work |
+| [`format/`](format/FORMAT.md) | the record format, its checker, and real findings written in it |
+| [`harness/`](harness) | the workflow that writes and challenges records, and the store that keeps them |
+| [`fields/`](fields) | what each harvest has found so far |
 | [`CREDITS.md`](CREDITS.md) | whose ideas these are, and which credits have been checked |
 | [`design/`](design) | the working papers: what's missing, what exists already, and an outside review |
 
 ## What it won't do
 
-- **It doesn't do research by itself.** It describes a study and checks the description.
+- **It doesn't do research by itself.** Models write and challenge records in fixed steps, and a person decides what's kept.
+- **It can't tell whether a claim is true.** It checks that a record is complete and that its parts agree.
 - **It can't hold back anyone who doesn't use it.**
 - **It hasn't been shown to work.** Whether it catches more mistakes than a simpler way is the first thing to test.
 

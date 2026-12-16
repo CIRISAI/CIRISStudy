@@ -1,0 +1,76 @@
+# The harvest
+
+*How work that has already been done becomes records. It's under way on the first field, CIRISLock.*
+
+Most findings were never written down as findings. They sit in commits, test runs, reviews and logs. The harvest goes
+back to that original record and brings them out, with their evidence attached.
+
+## The rule
+
+**A statement is never changed to fit what was found.** If its evidence is missing, the search isn't finished. The
+statement stands in its own words, with "not found yet" and where the search has been.
+
+## Eight fields
+
+Work is sorted by the question it asked, not by the repository it's in. Claims belong together when the same sort of
+evidence settles them.
+
+| Field | The question | Mostly from | What counts as evidence |
+|---|---|---|---|
+| **Nature** | How does the physical world work? | Holon, Ontology | proofs, runs, measurements |
+| **Agreement** | When do many voices really know more than one? | RATCHET, Ontology, Agent | proofs, simulations, agent traces |
+| **Models** | What happens inside a language model? | RATCHET, Ontology | probes and edits, with controls |
+| **Conduct** | Does an agent behave as it should, in every language? | Agent, Bench | test batteries, live traces |
+| **Governance** | What are people owed, and who may decide? | Constitution, Kernel | reasons, proofs, people's decisions |
+| **Secrecy and origin** | Can it be read, forged or faked? | Lock, Verify | attacks tried, proofs |
+| **Keeping and moving** | Does a record survive, arrive and stay the same? | Persist, Edge, Server | tests, model checks, incidents |
+| **Method** | How is self-deception avoided? | all of them | the misfits and their cases |
+
+Each statement has one home field, and can link to any other. A repository can feed several fields. A commitment such as
+"people must be able to leave" isn't settled by a run. Its record is the reason for it, and who decided it.
+
+The word is *field* because the Constitution already uses *domain* for who may decide on things like medicine and law.
+
+## Seven steps
+
+| | Step | Who does it | What comes out |
+|---|---|---|---|
+| 1 | **List the evidence**: every stake, run, result, review, proof and test, with its digest and commit | code | `evidence.tsv` |
+| 2 | **List the experiments**: what was asked, what was expected, what ran, what came out. Runs that died count | code | one file for each |
+| 3 | **Run it again**, wherever the original can still be run | code | what still holds today |
+| 4 | **Harvest the statements** each experiment supports, marked as harvested later, so none can pass for a prediction | a model, checked by code | statements |
+| 5 | **Match the statements made at the time** to that evidence, word for word, each with its strongest honest case | a model, then a person | grounds |
+| 6 | **Search for prior art.** Say what was searched, where and when. Arriving where somebody else did is a finding, credited to them | a model, then a person | credits |
+| 7 | **Challenge**, using a different maker's model. An objection sends the search further back. It never edits a statement | a model, then a person | what's agreed, and what isn't |
+
+Nothing is kept until a person has decided.
+
+**Where to look when evidence is missing.** Older commits and other branches first, then issues and pull requests, then
+the saved sessions of the work itself. In the first harvest, a report said six tests had passed and the repository held
+two. The six were in the session that wrote them, and they still pass.
+
+A session can hold private things. Only the evidence itself is copied out, into the field's `recovered/` folder, with a
+note of where it came from.
+
+## The order of work
+
+1. **Harvest** each field, prior art included.
+2. **Sort** the records: the same finding told twice, two findings that disagree, one piece of evidence counted as two.
+   Then harvest again, because sorting shows what's missing.
+3. **Automate the misfits.** Each lesson becomes a check that can refuse a plan. Where that can't be done, the record
+   says why.
+4. **Go forward.** The same steps, records and checks then run new work from the task graph in CIRISHolon.
+
+## Where things are kept
+
+A field has a folder under [`fields/`](fields), and records are kept in a store of plain files:
+
+| File | What it holds |
+|---|---|
+| `records/ID.json` | one record, byte for byte what its digest is of |
+| `files.jsonl` | every file the records cite: its digest, and where its bytes are |
+| `rows.jsonl` | one unsigned CEG row for each record, always after the rows it cites |
+| `waiting.jsonl` | the records that can't have a row, and why |
+
+The last two are made from the first two, so they can be thrown away and made again. A row still needs an author, a time,
+a scope and a composite signature (CC 2.6.1.7).

@@ -91,7 +91,8 @@ only cite their own kind, so the other records have names of their own: `study:s
 
 - **Expected and found in one language.** People could mix them up. If they do, Study should be split in two at that line.
 - **What Compare needs:** how two things are compared, which runs count, and what happens to a missing result.
-- **A list of every attempt.** Runs that die leave no record today.
+- **A list of every attempt.** The harvest workflow logs each call before it's made. Other runs that die still leave no
+  record.
 - **Publishing the format.** The Constitution can't take the names until it is.
 - **How likely each answer was.** A stake in HSL has no place for it yet.
 - **Falling dominoes.** When a statement is withdrawn, what rested on it should be flagged. The Kernel gives the state of
@@ -100,6 +101,8 @@ only cite their own kind, so the other records have names of their own: `study:s
 - **"Fact".** Three reads that agree can share one mistake, so the word may be too strong.
 - **Records for other instruments:** a ruler, a graphics card or a person.
 - **Moving in.** HSL stays in CIRISHolon and HRL in RATCHET until this can replace them.
+
+How records are kept as files, with their rows ready to sign, is in [`HARVEST.md`](HARVEST.md).
 
 The full list of needs is in [`design/MISSING.md`](design/MISSING.md), and how today's formats meet them is in
 [`design/COMPARISON.md`](design/COMPARISON.md).
