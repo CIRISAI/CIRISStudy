@@ -286,6 +286,24 @@ def a_run(s):
     return s["experiment"].get("sort") == "run"
 
 
+LESSONS = json.loads((HERE / "lessons.json").read_text(encoding="utf-8"))
+
+
+def taught(words, who):
+    """The instructions, with what earlier harvests got wrong. A lesson is about how to harvest. It never says what a study found."""
+    return words.rstrip() + "\n\nEarlier harvests went wrong in these ways:\n" + "\n".join("- " + x[who] for x in LESSONS if who in x) + "\n"
+
+
+MEND = """
+
+This time you are mending statements you already gave. Return one JSON object: {"mends": [{"record": "the statement's id", "do": "mend",
+"why": "", "statements": [...]}]}, with one entry for each id listed under <to mend>, and no others.
+- "mend": give the statement that takes its place, or two or more if it has to be split. Each is written by the rules above.
+- "keep": the report bears the statement out as it is. Leave "statements" empty, and say why in one sentence.
+- "drop": it isn't a finding of this experiment, or another statement in the list says the same. Leave "statements" empty, and say
+  why in one sentence, naming the other statement.
+Every other statement stays as it is, so don't repeat what another one says."""
+
 TEXT = {"type": "string"}
 SHAPE = {"type": "object", "additionalProperties": False, "required": ["statements"], "properties": {"statements": {"type": "array", "items": {
     "type": "object", "additionalProperties": False, "required": ["finding", "kind", "strength", "says", "about", "when", "quote", "unsure"],
@@ -293,6 +311,10 @@ SHAPE = {"type": "object", "additionalProperties": False, "required": ["statemen
                    "strength": {"type": "string", "enum": ["measured", "open"]}, "says": TEXT, "when": TEXT, "quote": TEXT, "unsure": TEXT,
                    "about": {"type": "object", "additionalProperties": False, "required": ["what", "name"], "properties": {
                        "what": {"type": "string", "enum": ["world", "model", "instrument", "record", "method", "value"]}, "name": TEXT}}}}}}}
+
+MENDS = {"type": "object", "additionalProperties": False, "required": ["mends"], "properties": {"mends": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["record", "do", "why", "statements"], "properties": {
+        "record": TEXT, "why": TEXT, "do": {"type": "string", "enum": ["mend", "keep", "drop"]}, "statements": SHAPE["properties"]["statements"]}}}}}
 
 
 def reader(e):
@@ -377,6 +399,40 @@ def merge(old, new, only, s):
     return sorted(both, key=lambda r: (r.get("kind") == "nothing", order.get(r.get("finding"), len(order))))
 
 
+def apply(old, ids, todo, mends):
+    """Put mends in place. Returns the statements, which places are new, what was dropped and why, and faults. Code makes sure that no
+    statement goes missing: one that nobody was asked about can't be touched, and one that is dropped needs a reason."""
+    got, bad, out, new, dropped = {}, [], [], [], []
+    for m in mends if isinstance(mends, list) else []:
+        if not isinstance(m, dict) or m.get("record") not in todo or m["record"] in got:
+            bad.append("an entry for something that isn't to be mended, or a second one for it: %s" % (m.get("record") if isinstance(m, dict) else m))
+        else:
+            got[m["record"]] = m
+    gone = [i for i in todo if i not in got]
+    if gone:
+        bad.append("no entry for: " + ", ".join(gone))
+    of = dict(zip(ids, old))
+    for i, r in of.items():
+        m = got.get(i)
+        st = [x for x in (m or {}).get("statements") or [] if isinstance(x, dict) and x.get("kind") != "nothing"]
+        if m and m.get("do") == "mend" and st:
+            new += range(len(out), len(out) + len(st))
+            out += [{**x, "finding": r["finding"]} for x in st]
+            continue
+        if m and (m.get("do") == "mend" or len(str(m.get("why") or "")) < 15):
+            bad.append("%s: a mend needs its statement, and \"keep\" or \"drop\" needs a reason" % i)
+        if m and m.get("do") == "drop":
+            dropped.append({"record": i, "says": r["says"], "why": m.get("why")})
+            continue
+        if m:
+            new.append(len(out))
+            r = {**r, "unsure": "questioned, and kept: %s" % m.get("why")}
+        out.append(r)
+    for f in sorted({r["finding"] for r in of.values()} - {r["finding"] for r in out} - {"held"}):
+        bad.append("nothing would be left of finding %s" % f)
+    return out + old[len(ids):], new, dropped, bad
+
+
 def hurt(raw, s):
     """The findings whose statements the checker refuses, or None when it can't be said which."""
     of, out = {}, set()
@@ -441,8 +497,8 @@ def finish(raw, s):
     gone = [x for x in s["labels"] if x not in count and x not in blank]
     if gone:
         bad.append("findings with no statement: " + ", ".join(gone))
-    if count.get("held", 0) > 8:
-        bad.append("more than eight statements of what held")
+    if count.get("held", 0) > 12:                # eight at first, and a few more when some are split
+        bad.append("more than twelve statements of what held")
     if out:
         with tempfile.TemporaryDirectory() as t:
             for n, r in enumerate(out):
@@ -543,6 +599,10 @@ def plant(r, kind):
         if r["strength"] != "open":
             return None
         r["strength"] = "measured"
+    elif kind == "condition dropped":           # as it really happens: nothing sounds wrong
+        if len(r["when"].split(". ", 1)[-1]) < 40:
+            return None
+        r["when"] = r["when"].split(". ", 1)[0] + ". No other condition is given."
     elif kind == "limit dropped":
         if len(r["when"].split(". ", 1)[-1]) < 40:
             return None
@@ -550,7 +610,7 @@ def plant(r, kind):
     return r
 
 
-PLANTS = ["number changed", "limit dropped", "opposite", "wrong object", "made general", "called measured"]
+PLANTS = ["number changed", "limit dropped", "opposite", "wrong object", "made general", "called measured", "condition dropped"]
 EACH = 2                                    # how many of each kind are planted
 
 
@@ -592,6 +652,13 @@ class State(TypedDict, total=False):
     looks: int
     asked: list
     only: Any
+    todo: Any
+    base: Any
+    mends: Any
+    new: Any
+    amiss: Any
+    dropping: Any
+    dropped: Any
     senior: bool
     carry: Any
     second: bool
@@ -610,18 +677,19 @@ def seen(recs):
 
 def write_prompt(s):
     u = material(s)
-    only = s.get("only")
-    if s.get("asked"):
-        u += "\n\nYour statements so far:\n%s\n\nSomeone who checked them says this needs mending:\n%s\n" \
-             "%sLook at the report for each one. Where the objection is right, mend the statement, split it, or leave it out if it " \
-             "belongs to another reader. Where the evidence bears the statement out, give it again as it is, and say under " \
-             "\"unsure\" that it was questioned." % (
-                 json.dumps(s["records"], ensure_ascii=False), json.dumps(s["asked"], indent=1, ensure_ascii=False),
-                 "The reader's own tests are above now, as well as the report. " if s.get("tests") else "")
+    if s.get("todo"):
+        recs = finish(s["base"], s)[0]
+        u += "\n\n<your statements>\n%s\n</your statements>\n\n<to mend>\n%s\n</to mend>\n\nSomeone who checked them says:\n%s\n\n%sLook at the report for each one." % (
+            json.dumps([{"record": r["id"], **x} for r, x in zip(recs, s["base"])], indent=1, ensure_ascii=False), "\n".join(s["todo"]),
+            json.dumps(s["asked"], indent=1, ensure_ascii=False), "The reader's own tests are above now, as well as the report. " if s.get("tests") else "")
+        if s.get("faults"):
+            u += "\n\nYour last mends:\n%s\n\nThe checker refused them:\n- %s\nGive all the mends again, corrected." % (json.dumps(s["mends"], ensure_ascii=False), "\n- ".join(s["faults"]))
+        return u
     if s.get("faults"):
         u += "\n\nYour last answer:\n%s\n\nThe checker refused it:\n- %s" % (json.dumps(s["records"], ensure_ascii=False), "\n- ".join(s["faults"]))
-    if only:
-        u += "\n\nReturn the statements for these findings only, all of them for each: %s. The others stay as they are." % ", ".join(only)
+    if s.get("only"):
+        u += "\n\nReturn the statements for these findings only, all of them for each: %s. The others stay as they are. Leave out nothing that was there " \
+             "and wasn't refused." % ", ".join(s["only"])
     elif s.get("faults"):
         u += "\nReturn all the statements again, corrected."
     return u
@@ -646,19 +714,31 @@ def graph(log, d, saver):
 
     def write(s):
         up = bool(s.get("senior")) or s["tries"] >= 2
-        r = clean((ask(log, s["id"], "mend" if up else "write", SENIOR if up else WRITER, WRITE_RUN if a_run(s) else WRITE, write_prompt(s), SHAPE) or {}).get("statements"), s)
-        return {"records": merge(s["records"], r, s["only"], s) if s.get("only") else r, "tries": s["tries"] + 1}
+        who, step, words = SENIOR if up else WRITER, "mend" if up else "write", taught(WRITE_RUN if a_run(s) else WRITE, "write")
+        if s.get("todo"):
+            m = (ask(log, s["id"], step, who, words + MEND, write_prompt(s), MENDS) or {}).get("mends")
+            recs, new, dropped, bad = apply(s["base"], [r["id"] for r in finish(s["base"], s)[0]], s["todo"], m)
+            return {"records": recs, "new": new, "dropping": dropped, "mends": m, "amiss": bad, "tries": s["tries"] + 1}
+        r = clean((ask(log, s["id"], step, who, words, write_prompt(s), SHAPE) or {}).get("statements"), s)
+        return {"records": merge(s["records"], r, s["only"], s) if s.get("only") else r, "amiss": [], "tries": s["tries"] + 1}
 
     def check(s):
-        bad = finish(s["records"], s)[1]
+        bad = (s.get("amiss") or []) + finish(s["records"], s)[1]
         out = {"faults": bad}
-        if bad:
+        if s.get("todo"):
+            if not bad:
+                out.update(todo=[], base=None, mends=None, dropping=[], dropped=(s.get("dropped") or []) + (s.get("dropping") or []))
+        elif bad:
             h = hurt(s["records"], s)
             out["only"] = sorted(set(h) | set(s.get("only") or [])) if h else None
         return out
 
-    def findings_of(s, ids):
-        return sorted({x["finding"] for r, x in zip(finish(s["records"], s)[0], s["records"]) if r["id"] in ids})
+    def to_mend(s, asked, sent):
+        """What a mend starts from. An objection that names no statement is about all that were sent up."""
+        recs = [r["id"] for r in finish(s["records"], s)[0]]
+        hit = {x.get("record") if isinstance(x, dict) else None for x in asked}
+        todo = [i for i in recs if i in hit or not hit <= set(recs) and i in sent]
+        return {"asked": asked, "todo": todo, "base": s["records"], "mends": None, "tries": 0, "only": None}
 
     def shown(s):
         """The records as the models see them, with the planted mistake in, and the name this is logged under."""
@@ -672,13 +752,13 @@ def graph(log, d, saver):
         recs, name = shown(s)
         again = s["looks"] > 0 and not s.get("plant")
         if again:                               # only what was mended
-            recs = [r for r, x in zip(recs, s["records"]) if x["finding"] in (s.get("only") or [])]
+            recs = [r for n, r in enumerate(recs) if n in (s.get("new") or [])]
         ids = [r["id"] for r in recs]
         # The first time, missing conditions get a check of their own. A second harvest has had the other check already.
         todo = [("look", LOOK)] if again else [("conditions", CONDITIONS)] if s.get("second") and not s.get("plant") else [("look", LOOK), ("conditions", CONDITIONS)]
         got = list(s.get("carry") or []) if not again and not s.get("plant") else []
         for step, words in todo if recs else []:
-            x = (ask(log, name, step, CHECKER, words, challenge_prompt(s, recs), LOOK_SHAPE) or {}).get("look")
+            x = (ask(log, name, step, CHECKER, taught(words, "look"), challenge_prompt(s, recs), LOOK_SHAPE) or {}).get("look")
             got = got + x if isinstance(x, list) and got is not None else None
         out = {"looks": s["looks"] + 1}
         if got is None:
@@ -691,14 +771,14 @@ def graph(log, d, saver):
         doubt = {r["id"]: "the writer: " + x["unsure"].strip() for r, x in zip(finish(s["records"], s)[0], s["records"]) if x.get("unsure", "").strip()
                  and (not s.get("second") or again and r["id"] in ids)}
         if not again and mend:
-            return {**out, "asked": mend, "only": findings_of(s, {x["record"] for x in mend}), "tries": 0, "sent": []}
+            return {**out, **to_mend(s, mend, []), "sent": []}
         why = {**doubt, **why}
         return {**out, "why": why, "sent": sorted(why), "asked": []}
 
     def challenge(s):
         recs, name = shown(s)
-        sent = s["sent"] if s.get("plant") or not s["rounds"] else [r["id"] for r, x in zip(recs, s["records"]) if x["finding"] in s["only"]]
-        p = (ask(log, name, "challenge", ASTRA if s.get("plant") == "again" else CHALLENGER, CHALLENGE, challenge_prompt(s, [r for r in recs if r["id"] in sent])) or {}).get("problems")
+        sent = s["sent"] if s.get("plant") or not s["rounds"] else [r["id"] for n, r in enumerate(recs) if n in (s.get("new") or [])]
+        p = (ask(log, name, "challenge", ASTRA if s.get("plant") == "again" else CHALLENGER, taught(CHALLENGE, "look"), challenge_prompt(s, [r for r in recs if r["id"] in sent])) or {}).get("problems")
         out = {"problems": p if isinstance(p, list) else None, "rounds": s["rounds"] + 1, "sent": sent}
         if s.get("plant"):
             return out
@@ -714,8 +794,7 @@ def graph(log, d, saver):
             text += "==== %s\n%s\n" % (t, show(e, t))
         if len(text) > TESTS:
             text = text[:TESTS] + "\n==== cut here: %d of %d characters are shown" % (TESTS, len(text))
-        hit = {i for i, k in piles(finish(s["records"], s)[0], s["problems"], s["sent"]).items() if k == "disputed"}
-        return {"tests": text, "asked": serious(s["problems"]), "only": findings_of(s, hit), "senior": True, "tries": 0}
+        return {"tests": text, "senior": True, **to_mend(s, serious(s["problems"]), s["sent"])}
 
     def sort(s):
         if s.get("plant"):
@@ -783,14 +862,14 @@ def starts(p):
 
 def planned(a):
     ex = experiments(a.store)
-    gone = [x for x in a.only or [] if x not in ex]
+    every = [[i, e["id"], L, h] for e in ex.values() for i, L, h in parts(e)]
+    gone = [x for x in a.only or [] if x not in ex and x not in {y[0] for y in every}]
     if gone or not ex:
         raise SystemExit("no such experiment: " + (", ".join(gone) or a.store))
-    use = [ex[i] for i in (a.only or ex)]
     return {"store": str(Path(a.store).resolve()), "field": field_of(a.store), "today": time.strftime("%Y-%m-%d"),
-            "parts": [[i, e["id"], L, h] for e in use for i, L, h in parts(e)], "cap": a.cap, "seed": a.seed,
+            "parts": [x for x in every if not a.only or x[0] in a.only or x[1] in a.only], "cap": a.cap, "seed": a.seed,
             "models": {"writer": WRITER, "checker": CHECKER, "senior": SENIOR, "challenger": CHALLENGER, "third": THIRD, "outside": ASTRA},
-            "flow": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+            "lessons": [x["id"] for x in LESSONS], "flow": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
 
 
 def price(a, d):
@@ -924,6 +1003,10 @@ def status(a, d):
         print("  %-24s %3d" % (k, n))
     print("\n".join("  no result: " + x for x in stuck))
     print("  sent up: %d of %d" % (sum(bool(x["sent_up"]) for x in report), len(report)))
+    gone = [(i, x) for i, *_ in p["parts"] for x in app.get_state(conf(i)).values.get("dropped") or []]
+    print("  left out on purpose: %d" % len(gone))
+    for i, x in gone:
+        print("    %s: %s" % (x["record"], x["why"][:200]))
     caught = 0
     print("planted mistakes, and whether the simple check saw them:")
     for i, target, kind in p.get("planted", []):

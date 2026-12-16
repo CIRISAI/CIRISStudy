@@ -43,10 +43,10 @@ def one(L):
 class Fake:
     stubborn = slow = disputed = mended = fussy = lost = None
     up = ()                                 # parts where the simple check sends one statement up
-    unsure = blind = simple = bare = None
+    unsure = blind = simple = bare = forgets = None
 
     def __init__(self):
-        self.calls, self.crash, self.prompts = [], set(), []
+        self.calls, self.crash, self.prompts, self.mends = [], set(), [], []
 
     def __call__(self, log, row, step, model, system, user, shape=None):
         log.hold(0.01)
@@ -67,6 +67,13 @@ class Fake:
                 return {"statements": [{"says": "x"}]}
             if row == self.slow and n == 1:
                 return None
+            if "<to mend>" in user:
+                old = {x["record"]: x for x in json.loads(user.split("<your statements>\n")[1].split("\n</your statements>")[0])}
+                todo = user.split("<to mend>\n")[1].split("\n</to mend>")[0].split("\n")
+                self.mends.append((row, todo))
+                if row == self.forgets and len([1 for r, _ in self.mends if r == row]) == 1:
+                    return {"mends": []}
+                return {"mends": [{"record": i, "do": "mend", "why": "", "statements": [{**{k: v for k, v in old[i].items() if k != "record"}, "unsure": ""}]} for i in todo]}
             self.only = user.split("for these findings only, all of them for each: ")[1].split(". ")[0].split(", ") if "for these findings only" in user else None
             L = [x.split(" ")[0] for x in user.split("<findings>\n")[1].split("\n</findings>")[0].split("\n") if x.startswith("F")]
             out = [one(x) for x in L + ["held"] * ("Also: what was tried" in user)]
@@ -133,6 +140,7 @@ with tempfile.TemporaryDirectory() as t:
     fake.stubborn, fake.slow, fake.disputed, crash, fake.mended, fake.fussy, fake.lost, fake.simple = names[1:]
     fake.crash = {(crash, "look")}
     fake.up = {fake.disputed, fake.mended, fake.fussy, fake.lost}
+    fake.forgets = fake.bare = fake.simple
     fake.unsure, fake.blind = names[0] + ".part1", names[0] + ".part2"
     go(flow.run, ask(9.0), d)
     out = go(flow.run, ask(9.0), d)
@@ -147,12 +155,11 @@ with tempfile.TemporaryDirectory() as t:
     sent = lambda i: [len(json.loads(u.split("<statements>\n")[1].split("\n</statements>")[0])) for r, s, u in fake.prompts if (r, s) == (i, "challenge")]
     say(sent(fake.unsure) == [1] and sent(fake.fussy) == [1], "only the statement in doubt is sent up, whether the writer or the checker doubted it")
     say(sent(fake.blind) == [3], "when the simple check gives no answer, everything is sent up")
-    say(of(fake.simple) == ["agreed"] * 3 and [s for r, s in fake.calls if r == fake.simple] == ["write", "look", "conditions", "write", "look"],
+    say(of(fake.simple) == ["agreed"] * 3 and [s for r, s in fake.calls if r == fake.simple] == ["write", "look", "conditions", "write", "write", "look"],
         "a simple problem is mended and checked again by the same small model, and goes no further")
-    two = [u for r, s, u in fake.prompts if (r, s) == (fake.simple, "write")][1]
-    say("for these findings only, all of them for each: F1." in two, "a mend rewrites only the finding it is about")
+    say([m for r, m in fake.mends if r == fake.simple]== [[fake.simple + ".f1", fake.simple + ".f2"]] * 2, "a mend is asked for the statements it is about and no others, and asked again when one is forgotten")
     seen2 = [u for r, s, u in fake.prompts if (r, s) == (fake.simple, "look")][1]
-    say(len(json.loads(seen2.split("<statements>\n")[1].split("\n</statements>")[0])) == 1, "and only that one is checked again")
+    say(len(json.loads(seen2.split("<statements>\n")[1].split("\n</statements>")[0])) == 2, "and only those are checked again")
     say((fake.disputed, "mend") in fake.calls and fake.calls.count((fake.disputed, "write")) == 1, "a serious objection is mended by the senior writer")
     say(fake.calls.count((fake.disputed, "challenge")) == 2 and (fake.disputed, "sides") in fake.calls, "after two rounds it stops, and both sides are set out")
     first, last = [[u for r, s, u in fake.prompts if r == fake.disputed and s in w] for w in (("write", "mend"), ("challenge",))]
@@ -222,6 +229,17 @@ say(fails("strength", "open", "strength_does_not_fit_kind"), "a fact called open
 say(any("no statement: F2" in x for x in flow.finish([raw[0], raw[2]], s)[1]), "a finding left out is caught")
 say(any("not a finding here" in x for x in flow.finish([{**raw[0], "finding": "F9"}] + raw, s)[1]), "a statement can't come from a finding that isn't there")
 say(flow.clean(raw, {**s, "held": False}) == raw[:2] and len(flow.clean([one("held")] * 11, s)) == 8, "what held is left out when it wasn't asked for, and cut at eight")
+ids = [r["id"] for r in recs]
+mend = lambda i, do, why="", st=(): {"record": i, "do": do, "why": why, "statements": list(st)}
+out, new, gone, no = flow.apply(raw, ids, [ids[0]], [mend(ids[0], "mend", st=[raw[0], {**raw[0], "finding": "F9"}])])
+say(not no and out[2:] == raw[1:] and new == [0, 1] and {r["finding"] for r in out[:2]} == {"F1"}, "a statement can be split in two, under its own finding, and its neighbours aren't touched")
+say(flow.apply(raw, ids, [ids[0]], [])[3] and flow.apply(raw, ids, [ids[0]], [mend(ids[0], "keep", "the report says so plainly"), mend(ids[1], "drop", "nobody asked about this one")])[3],
+    "a mend that is missing is refused, and so is one for a statement nobody asked about")
+say(flow.apply(raw, ids, [ids[2]], [mend(ids[2], "drop")])[3] and flow.apply(raw, ids, [ids[2]], [mend(ids[2], "drop", "it repeats what another statement says")])[2:] ==
+    ([{"record": ids[2], "says": raw[2]["says"], "why": "it repeats what another statement says"}], []), "nothing is dropped without a reason, and the reason is kept")
+say(any("nothing would be left" in b for b in flow.apply(raw, ids, [ids[0]], [mend(ids[0], "drop", "it repeats what another statement says")])[3]), "a finding can't lose its last statement")
+say(all(x["seen"] and x["kept_by"] and (x["kept_by"].startswith("code") or x.get("look")) for x in flow.LESSONS) and flow.LESSONS[0]["write"] in flow.taught(flow.WRITE, "write"),
+    "every lesson has a real case, and is kept by code or told to the next reader")
 say(flow.hurt([{**raw[0], "quote": "x" * 30}] + raw[1:], s) == ["F1"] and flow.hurt([raw[0], raw[2]], s) == ["F2"], "when one statement is refused, only its finding is written again")
 say("reader of the claims" in flow.reader({**e, "id": "link.v1.read1_claims"}) and flow.reader(e) == "the only reader", "when two readers share a report, the writer is told whose work this is")
 say(flow.finish([], {**s, "labels": []})[1] == [], "a report with nothing that held gives no statements, and that's fine")

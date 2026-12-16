@@ -24,7 +24,7 @@ evidence settles them.
 | **Governance** | What are people owed, and who may decide? | Constitution, Kernel | reasons, proofs, people's decisions |
 | **Secrecy and origin** | Can it be read, forged or faked? | Lock, Verify | attacks tried, proofs |
 | **Keeping and moving** | Does a record survive, arrive and stay the same? | Persist, Edge, Server | tests, model checks, incidents |
-| **Method** | How is self-deception avoided? | all of them | the misfits and their cases |
+| **Method** | How is self-deception avoided? | all of them | the lessons and their cases |
 
 Each statement has one home field, and can link to any other. A repository can feed several fields. A commitment such as
 "people must be able to leave" isn't settled by a run. Its record is the reason for it, and who decided it.
@@ -45,6 +45,12 @@ The word is *field* because the Constitution already uses *domain* for who may d
 
 Nothing is kept until a person has decided.
 
+**Lessons carry forward. Findings don't.** When a harvest goes wrong in some way, that becomes a lesson in
+[`harness/lessons.json`](harness/lessons.json), with its real cases. Code refuses the mistake where it can. Where it can't, the next
+harvest is told about it, and mistakes of the same kind are planted to see whether the lesson took. What a study *found* is never shown to
+the next harvest. A reader who knows the last answer tends to find it again, and that would look like a second confirmation. Findings
+meet when they're sorted.
+
 **Dates are harvested too.** Every version of every file, every pull request and every experiment keeps the time it was put on
 record, and a statement carries the time of the result it rests on. `harness/timeline.py` puts them in one list. A time says
 when something was recorded, so the work itself came before it.
@@ -61,7 +67,7 @@ note of where it came from.
 1. **Harvest** each field, prior art included.
 2. **Sort** the records: the same finding told twice, two findings that disagree, one piece of evidence counted as two.
    Then harvest again, because sorting shows what's missing.
-3. **Automate the misfits.** Each lesson becomes a check that can refuse a plan. Where that can't be done, the record
+3. **Automate the lessons.** Each one becomes a check that can refuse a plan. Where that can't be done, the record
    says why.
 4. **Go forward.** The same steps, records and checks then run new work from the task graph in CIRISHolon.
 
