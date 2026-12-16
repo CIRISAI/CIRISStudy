@@ -23,6 +23,7 @@ from typing import Any, TypedDict
 os.environ["LANGSMITH_TRACING"] = "false"
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
 import sqlite3
+import anthropic
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
@@ -34,7 +35,9 @@ from store import Store, digest
 
 HOME = Path.home()
 # model, dollars per million tokens in and out, most tokens it may write, effort
-WRITER = ("google/gemini-4-hydrogen", 1.5, 7.5, 16000, "low")
+# The writer is called at Anthropic, and the other two through OpenRouter. The challenger comes from a different maker.
+WRITER = ("claude-opus-5-5", 4.0, 20.0, 16000, "low")
+BACKUP = (5.0, 25.0)                        # dearest price of a model Anthropic may hand a declined call to
 CHALLENGER = ("openai/gpt-6.3-astra", 8.0, 40.0, 8000, "medium")
 THIRD = ("z-ai/glm-5.4", 1.4, 4.4, 8000, "low")
 TRIES = 3                                   # one attempt, and two more after the checker says no
@@ -75,53 +78,90 @@ class Log:
             self.spent += cost
 
 
-def key():
-    k = os.environ.get("OPENROUTER_API_KEY") or (HOME / ".openrouter_key").read_text(encoding="utf-8").strip()
+KEYS = {"openrouter": ("OPENROUTER_API_KEY", ".openrouter_key"), "anthropic": ("STUDY_ANTHROPIC_KEY", ".anthropic_study_key")}
+
+
+def key(who):
+    """Anthropic's key is the one kept for Study. Another Anthropic key on the machine is never used in its place."""
+    name, file = KEYS[who]
+    k = os.environ.get(name) or ((HOME / file).read_text(encoding="utf-8").strip() if (HOME / file).exists() else "")
     if not k:
-        raise SystemExit("no OpenRouter key")
+        raise SystemExit("no %s key: put it in ~/%s" % (who, file))
     return k
 
 
-def ask(log, row, step, model, system, user):
+class Refused(Exception):
+    def __init__(self, code):
+        self.code = code
+
+
+def claude(model, system, user, shape):
+    """Returns text, how it ended, the model that answered, tokens in and out, and the cost."""
+    name, pin, pout, most_out, effort = model
+    out = {"effort": effort, **({"format": {"type": "json_schema", "schema": shape}} if shape else {})}
+    try:
+        # A report about breaking a lock can be declined by a safety filter. "default" hands that call to another Claude model.
+        r = anthropic.Anthropic(api_key=key("anthropic"), max_retries=0, timeout=600).beta.messages.create(
+            model=name, max_tokens=most_out, system=system, messages=[{"role": "user", "content": user}], output_config=out,
+            betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+    except anthropic.APIStatusError as e:
+        raise Refused(e.status_code) from None
+    except anthropic.APIConnectionError as e:
+        raise OSError(type(e).__name__) from None
+    tries = [x for x in getattr(r.usage, "iterations", None) or [] if getattr(x, "input_tokens", None) is not None] or [r.usage]
+    if len(tries) > 1 or r.model != name:
+        pin, pout = BACKUP
+    a, b = sum(x.input_tokens for x in tries), sum(x.output_tokens for x in tries)
+    return ("".join(x.text for x in r.content if x.type == "text"), "finished" if r.stop_reason == "end_turn" else "cut short: %s" % r.stop_reason,
+            r.model, a, b, (a * pin + b * pout) / 1e6)
+
+
+def openrouter(model, system, user, shape):
+    name, pin, pout, most_out, effort = model
+    raw = json.dumps({"model": name, "max_tokens": most_out, "reasoning": {"effort": effort}, "usage": {"include": True},
+                      "response_format": {"type": "json_object"},
+                      "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}).encode()
+    q = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", raw,
+                               {"Authorization": "Bearer " + key("openrouter"), "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(q, timeout=300) as r:
+            a = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise Refused(e.code) from None
+    u = a.get("usage") or {}
+    cost = float(u["cost"]) if u.get("cost") is not None else u.get("prompt_tokens", 0) * pin / 1e6 + u.get("completion_tokens", 0) * pout / 1e6
+    c = (a.get("choices") or [{}])[0]
+    return ((c.get("message") or {}).get("content") or "", "finished" if c.get("finish_reason") == "stop" else "cut short: %s" % c.get("finish_reason"),
+            a.get("model"), u.get("prompt_tokens"), u.get("completion_tokens"), cost)
+
+
+def ask(log, row, step, model, system, user, shape=None):
     """One model call. Returns the JSON object it wrote, or None when it wrote none."""
     name, pin, pout, most_out, effort = model
-    body = {"model": name, "max_tokens": most_out, "reasoning": {"effort": effort}, "usage": {"include": True},
-            "response_format": {"type": "json_object"},
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
-    raw = json.dumps(body).encode()
+    call_it = claude if name.startswith("claude-") else openrouter
     most = 1.25 * len(system + user) / 2.5 * pin / 1e6 + most_out * pout / 1e6
     for n in range(3):
         call = hashlib.sha256(("%s %s %s %s" % (row, step, time.time_ns(), n)).encode()).hexdigest()[:16]
         log.hold(most)
-        log.add(event="start", call=call, row=row, step=step, model=name, prompt=hashlib.sha256(raw).hexdigest())
-        cost, why, wait = 0.0, "died", False
+        log.add(event="start", call=call, row=row, step=step, model=name, prompt=hashlib.sha256((system + "\0" + user).encode()).hexdigest())
+        cost, wait = 0.0, False
         try:
-            q = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", raw,
-                                       {"Authorization": "Bearer " + key(), "Content-Type": "application/json"})
-            with urllib.request.urlopen(q, timeout=300) as r:
-                a = json.loads(r.read())
-            u = a.get("usage") or {}
-            cost = float(u.get("cost") if u.get("cost") is not None else
-                         u.get("prompt_tokens", 0) * pin / 1e6 + u.get("completion_tokens", 0) * pout / 1e6)
-            c = (a.get("choices") or [{}])[0]
-            text = (c.get("message") or {}).get("content") or ""
-            why = "finished" if c.get("finish_reason") == "stop" else "cut short: %s" % c.get("finish_reason")
-            log.add(event="end", call=call, row=row, step=step, why=why, cost=cost, model=a.get("model"),
-                    tokens=[u.get("prompt_tokens"), u.get("completion_tokens")], answer=text)
+            text, why, by, a, b, cost = call_it(model, system, user, shape)
+            log.add(event="end", call=call, row=row, step=step, why=why, cost=cost, model=by, tokens=[a, b], answer=text)
             m = re.search(r"\{.*\}", text, re.S)
             try:
                 o = json.loads(m.group(0)) if m else None
             except ValueError:
                 o = None
             return o if isinstance(o, dict) else None
-        except urllib.error.HTTPError as e:
-            why, wait = "HTTP %d" % e.code, e.code in (408, 429, 500, 502, 503, 504)
-            log.add(event="end", call=call, row=row, step=step, why=why, cost=0.0)
+        except Refused as e:
+            wait = e.code in (408, 429, 500, 502, 503, 504, 529)
+            log.add(event="end", call=call, row=row, step=step, why="HTTP %d" % e.code, cost=0.0)
             if e.code in (401, 402, 403):
-                raise Stop("OpenRouter said no: " + why)
+                raise Stop("%s said no: HTTP %d" % (call_it.__name__, e.code))
         except (OSError, ValueError) as e:
-            why, wait = type(e).__name__, True
-            log.add(event="end", call=call, row=row, step=step, why=why, cost=0.0)
+            wait = True
+            log.add(event="end", call=call, row=row, step=step, why=type(e).__name__, cost=0.0)
         finally:
             log.settle(most, cost)
         if not wait:
@@ -190,6 +230,15 @@ Return one JSON object: {"statements": [{"finding": "B1", "kind": "fact", "stren
   write that it was fixed.
 - Use plain, short sentences.
 """
+
+
+TEXT = {"type": "string"}
+SHAPE = {"type": "object", "additionalProperties": False, "required": ["statements"], "properties": {"statements": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["finding", "kind", "strength", "says", "about", "when", "quote"],
+    "properties": {"finding": TEXT, "kind": {"type": "string", "enum": ["fact", "conclusion"]},
+                   "strength": {"type": "string", "enum": ["measured", "open"]}, "says": TEXT, "when": TEXT, "quote": TEXT,
+                   "about": {"type": "object", "additionalProperties": False, "required": ["what", "name"], "properties": {
+                       "what": {"type": "string", "enum": ["world", "model", "instrument", "record", "method", "value"]}, "name": TEXT}}}}}}}
 
 
 def material(s):
@@ -413,7 +462,7 @@ def graph(log, d, saver):
         return {"report": t, "tries": 0, "rounds": 0, "faults": []}
 
     def write(s):
-        r = (ask(log, s["id"], "write", WRITER, WRITE, write_prompt(s)) or {}).get("statements")
+        r = (ask(log, s["id"], "write", WRITER, WRITE, write_prompt(s), SHAPE) or {}).get("statements")
         return {"records": r if isinstance(r, list) else [], "tries": s["tries"] + 1}
 
     def check(s):
@@ -527,7 +576,7 @@ def price(a, d):
         n += want
         wrote, recs = 900 + 230 * want, 260 * want
         tests = min(TESTS, sum(len(show(e, t)) for t in e["tests"])) / 3.6
-        w = tok(WRITE + material(s))
+        w = tok(WRITE + material(s)) * 1.25                   # Claude counts more tokens for the same text
         c = tok(CHALLENGE + material(s)) + recs
         W = lambda x, out: (x * WRITER[1] + out * WRITER[2]) / 1e6
         C = lambda x, out: (x * CHALLENGER[1] + out * CHALLENGER[2]) / 1e6
@@ -681,4 +730,6 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if not re.fullmatch(r"[a-z0-9_-]+", a.name):
         raise SystemExit("a run's name is lower-case letters, digits, - and _")
+    if a.what == "run":
+        key("anthropic"), key("openrouter")             # say so now, and not halfway through
     {"price": price, "run": run, "status": status, "decide": decide}[a.what](a, HERE / "runs" / a.name)

@@ -45,7 +45,7 @@ class Fake:
     def __init__(self):
         self.calls, self.crash, self.prompts = [], set(), []
 
-    def __call__(self, log, row, step, model, system, user):
+    def __call__(self, log, row, step, model, system, user, shape=None):
         log.hold(0.01)
         self.calls.append((row, step))
         self.prompts.append((row, step, user))
@@ -138,6 +138,17 @@ with tempfile.TemporaryDirectory() as t:
     say(sorted(s.bytes) == sorted(keep) and len(s.rows) == 2 and not s.waiting and not s.check(), "what was accepted goes in the store, with a row for each, and nothing else does")
     say(all(r["payload"]["evidence_refs"][1] in s.files for r in s.rows), "each row names its experiment")
     say("not waiting" in go(flow.decide, argparse.Namespace(decisions=dec), d), "a decision can't be made twice")
+
+say(flow.WRITER[0].startswith("claude-") and not flow.CHALLENGER[0].startswith(("claude-", "anthropic/")), "the challenger comes from a different maker than the writer")
+home, flow.HOME = flow.HOME, Path("/nowhere")
+env = {v[0]: flow.os.environ.pop(v[0], None) for v in flow.KEYS.values()}
+try:
+    flow.key("anthropic"); ok = False
+except SystemExit as x:
+    ok = ".anthropic_study_key" in str(x)
+flow.HOME = home
+flow.os.environ.update({k: v for k, v in env.items() if v})
+say(ok, "without the key kept for Study it stops, and says where to put it")
 
 e = experiment("link.v3.read", 2)
 s = {"experiment": e, "file": "0" * 64, "field": "secrecy", "today": "2026-12-16", "labels": ["F1", "F2"], "held": True, "report": REPORT}
