@@ -26,9 +26,9 @@ store, files = HERE / "store", {}
 for e in table("evidence.tsv"):
     d = "sha-256:" + e["sha256"]
     if d in files:                          # the same bytes in a second place, such as a version and its copy in history/
-        files[d].setdefault("also", []).append({"kind": e["kind"], "commit": e["commit"], "at": e["path"]})
+        files[d].setdefault("also", []).append({"kind": e["kind"], "commit": e["commit"], "date": e["date"], "at": e["path"]})
     else:
-        files[d] = {"digest": d, "kind": e["kind"], "repo": data["repo"], "commit": e["commit"], "at": e["path"]}
+        files[d] = {"digest": d, "kind": e["kind"], "repo": data["repo"], "commit": e["commit"], "date": e["date"], "at": e["path"]}
 for p in sorted((HERE / "recovered").glob("*.rs")):
     d = digest(p.read_bytes())
     files.setdefault(d, {"digest": d, "kind": "recovered", "path": "../recovered/" + p.name})
@@ -48,7 +48,7 @@ for e in data["experiments"]:
             "rerun": again.pop(e["id"], None) or {"missing": "there is no test here that this machine ran again"}}
     b = (json.dumps(body, ensure_ascii=False, indent=1, sort_keys=True) + "\n").encode()
     (store / "experiments" / (e["id"] + ".json")).write_bytes(b)
-    files[digest(b)] = {"digest": digest(b), "kind": "experiment", "path": "experiments/%s.json" % e["id"]}
+    files[digest(b)] = {"digest": digest(b), "kind": "experiment", "date": e["date"], "path": "experiments/%s.json" % e["id"]}
     keep.add(e["id"])
 if found or again:
     raise SystemExit("belongs to no experiment: %s" % sorted(set(found) | set(again)))

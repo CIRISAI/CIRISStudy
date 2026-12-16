@@ -45,6 +45,10 @@ The word is *field* because the Constitution already uses *domain* for who may d
 
 Nothing is kept until a person has decided.
 
+**Dates are harvested too.** Every version of every file, every pull request and every experiment keeps the time it was put on
+record, and a statement carries the time of the result it rests on. `harness/timeline.py` puts them in one list. A time says
+when something was recorded, so the work itself came before it.
+
 **Where to look when evidence is missing.** Older commits and other branches first, then issues and pull requests, then
 the saved sessions of the work itself. In the first harvest, a report said six tests had passed and the repository held
 two. The six were in the session that wrote them, and they still pass.

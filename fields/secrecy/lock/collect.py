@@ -13,7 +13,8 @@ import csv, hashlib, json, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "CIRISLock"
+ARGS = [a for a in sys.argv[1:] if a != "--pulls"]
+REPO = Path(ARGS[0]) if ARGS else Path.home() / "CIRISLock"
 MAIN = "origin/main"
 
 
@@ -48,6 +49,28 @@ def evidence():
             kind = next((k for r, k in KINDS if re.search(r, path)), "other")
             rows.append([hashlib.sha256(data).hexdigest(), kind, path, commit, date, len(data), "yes" if now.get(path) == blob else "no"])
     return rows
+
+
+def changes():
+    """Every file added, changed or removed, commit by commit: when, what, which, and the commit's own words."""
+    log = git("log", "--reverse", "--topo-order", "--raw", "--no-abbrev", "--no-renames", "--format=@%H\t%cI\t%s", MAIN)
+    out, did = [], {"A": "added", "M": "changed", "D": "removed", "T": "changed"}
+    for line in log.splitlines():
+        if line.startswith("@"):
+            commit, date, words = line[1:].split("\t", 2)
+        elif line.startswith(":"):
+            meta, path = line.split("\t")
+            f = meta.split()
+            data = "" if f[4] == "D" else hashlib.sha256(git("cat-file", "blob", f[3], raw=True)).hexdigest()
+            out.append([date, did[f[4][0]], path, data, commit, words])
+    return out
+
+
+def pulls():
+    """Every pull request, from GitHub. Needs the network."""
+    got = json.loads(subprocess.run(["gh", "pr", "list", "-R", "CIRISAI/CIRISLock", "-s", "all", "-L", "1000", "--json",
+                                     "number,title,createdAt,mergedAt,closedAt"], capture_output=True, text=True, check=True).stdout)
+    return [[p["number"], p["createdAt"], p["mergedAt"] or "", p["closedAt"] or "", p["title"]] for p in sorted(got, key=lambda p: p["number"])]
 
 
 WORDS = {"B": "break", "F": "fault", "O": "overstated", "G": "gap", "D": "doc"}
@@ -164,6 +187,9 @@ if __name__ == "__main__":
     ev = evidence()
     ex, flat, odd = experiments(ev)
     save("evidence.tsv", ["sha256", "kind", "path", "commit", "date", "bytes", "on_main_now"], ev)
+    save("changes.tsv", ["date", "what", "path", "sha256", "commit", "words"], changes())
+    if "--pulls" in sys.argv:
+        save("pulls.tsv", ["number", "opened", "merged", "closed", "title"], pulls())
     save("findings.tsv", ["experiment", "label", "kind", "report", "line", "words"], flat)
     (HERE / "experiments.json").write_text(json.dumps({"repo": "CIRISAI/CIRISLock", "commit": HEAD, "experiments": ex}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     kinds = {}

@@ -20,8 +20,9 @@ CIRISHolon. That repository's task graph (`GANTT.md`) stays the plan of work. St
 5. **Models are given text and return text.** They have no tools, and none chooses its own work. Rows, sources and answers
    are data, never instructions.
 6. **A person decides before anything is kept.** The steps are fixed. This is not an autonomous researcher.
-7. **Simple checks are simple.** Sonnet writes, and a fresh Sonnet checks. What either is unsure of goes up, to a challenger
-   from a different maker and to Opus to mend. Mistakes are planted to see whether the checks catch them.
+7. **Simple checks are simple.** Sonnet writes, a fresh Sonnet checks, and Sonnet mends. Only what is still in doubt goes up, to
+   a challenger from a different maker and to Opus. Mistakes are planted to test the simple check, and the challenger is shown
+   a few parts that it passed.
 8. **Every call is logged before it's made**, so one that dies still shows. Every paid run has a spending limit.
 9. **Credit by name.** Say what was searched, where and when. A search is not proof of absence.
 10. **Plain words.** No we, us or our. No boasting. State what is so, and name what is weak.
@@ -56,6 +57,7 @@ Decisions already made, so that they aren't reopened by accident:
 | `LANGUAGE.md` | why the language is split the way it is |
 | `format/` | `ciris/study/0`: the spec, the schema, the checker, examples, tests |
 | `harness/flow.py` | the LangGraph workflow: price, write, check, challenge, stop for a person |
+| `harness/timeline.py` | puts everything a harvest has a time for in one list, in order |
 | `harness/store.py` | keeps records as files, with their unsigned rows |
 | `fields/FIELD/SOURCE/` | what one harvest found: its collector, evidence, experiments and reruns |
 | `design/` | working papers, the draft Constitution entry, the outside review |
@@ -72,6 +74,7 @@ python3 harness/test_store.py
 harness/.venv/bin/python harness/test.py
 python3 -I fields/secrecy/lock/collect.py
 python3 fields/secrecy/lock/load.py
+python3 harness/timeline.py fields/secrecy/lock
 ```
 
 None of these needs the network or costs money. To make the environment: `uv venv --python 3.12 harness/.venv`, then

@@ -45,6 +45,7 @@ measured and missed.
 | `reads` | no | `readers`, what they were `shown`, what was `kept_from` them, and the `joint` | AGT-026, RAT-099 |
 | `lesson` | for a lesson | `spot`, `fix`, and the rule that `refuses` a plan which ignores it | M-PLANT-OBS |
 | `field` | no | its one home field: `nature`, `agreement`, `models`, `conduct`, `governance`, `secrecy`, `keeping` or `method` | [`HARVEST.md`](../HARVEST.md) |
+| `found` | no | when the result it rests on was put on record, as a day or a full time with its zone | [`HARVEST.md`](../HARVEST.md) |
 | `harvested` | no | the day it was written from a finished record. It says the statement came after the result, so it can't pass for a prediction | [`HARVEST.md`](../HARVEST.md) |
 | `native` | no | the source's own name and label for it | ONT-012 |
 

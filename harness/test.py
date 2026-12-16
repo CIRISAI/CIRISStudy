@@ -42,7 +42,7 @@ def one(L):
 class Fake:
     stubborn = slow = disputed = mended = fussy = lost = None
     up = ()                                 # parts where the simple check sends one statement up
-    unsure = blind = None
+    unsure = blind = simple = None
 
     def __init__(self):
         self.calls, self.crash, self.prompts = [], set(), []
@@ -66,14 +66,23 @@ class Fake:
                 return {"statements": [{"says": "x"}]}
             if row == self.slow and n == 1:
                 return None
+            self.only = user.split("for these findings only, all of them for each: ")[1].split(". ")[0].split(", ") if "for these findings only" in user else None
             L = [x.split(" ")[0] for x in user.split("<findings>\n")[1].split("\n</findings>")[0].split("\n") if x.startswith("F")]
             out = [one(x) for x in L + ["held"] * ("Also: what was tried" in user)]
             if row == self.unsure:
                 out[1]["unsure"] = "one claim or two"
-            return {"statements": out}
+            return {"statements": [x for x in out if self.only is None or x["finding"] in self.only]}
         if step == "look":
             ids = [r["id"] for r in json.loads(user.split("<statements>\n")[1].split("\n</statements>")[0])]
-            return None if row == self.blind else {"look": [{"record": i, "why": "x"} for i in (ids if "+" in row else ids[:1] if row in self.up else [])]}
+            n = self.calls.count((row, "look"))
+            said = lambda i, k: {"record": i, "kind": k, "why": "x"}
+            if row == self.blind:
+                return None
+            if "+" in row:
+                return {"look": [said(row.split("+")[0], "wrong")]}
+            if row == self.simple:
+                return {"look": [said(ids[0], "stronger")] if n == 1 else []}
+            return {"look": [said(ids[0], "unsure")] if row in self.up else []}
         if step == "challenge":
             ids = [r["id"] for r in json.loads(user.split("<statements>\n")[1].split("\n</statements>")[0])]
             p = {"record": ids[0], "kind": "wrong", "severity": "must_fix", "what": "x"}
@@ -96,7 +105,7 @@ def go(f, *a):
 with tempfile.TemporaryDirectory() as t:
     store = Path(t) / "fields/secrecy/pretend/store"
     (store / "experiments").mkdir(parents=True)
-    names = ["lock.v%d.review" % k for k in range(1, 9)]
+    names = ["lock.v%d.review" % k for k in range(1, 10)]
     files = []
     for k, i in enumerate(names):
         b = json.dumps(experiment(i, 12 if k == 0 else 2)).encode()
@@ -107,15 +116,15 @@ with tempfile.TemporaryDirectory() as t:
     ask = lambda cap: argparse.Namespace(store=str(store), only=None, cap=cap, seed=1)
     fake = flow.ask = Fake()
     out = go(flow.price, ask(5.0), d)
-    say("8 experiments, 9 parts" in out and not fake.calls and not d.exists(), "a price is given without a call, and without starting anything")
+    say("9 experiments, 10 parts" in out and not fake.calls and not d.exists(), "a price is given without a call, and without starting anything")
     go(flow.run, ask(0.0), d)
     p = json.loads((d / "plan.json").read_text())
-    say(len(p["parts"]) == 9 and not fake.calls, "with a limit of nothing, the parts are planned and no call is made")
+    say(len(p["parts"]) == 10 and not fake.calls, "with a limit of nothing, the parts are planned and no call is made")
     say([x[2:] for x in p["parts"][:2]] == [[["F%d" % k for k in range(1, 11)], False], [["F11", "F12"], True]], "a long experiment is cut in pieces, and only the last takes what held")
     p["cap"] = 9.0
     p.pop("planted", None)
     (d / "plan.json").write_text(json.dumps(p))
-    fake.stubborn, fake.slow, fake.disputed, crash, fake.mended, fake.fussy, fake.lost = names[1:]
+    fake.stubborn, fake.slow, fake.disputed, crash, fake.mended, fake.fussy, fake.lost, fake.simple = names[1:]
     fake.crash = {(crash, "look")}
     fake.up = {fake.disputed, fake.mended, fake.fussy, fake.lost}
     fake.unsure, fake.blind = names[0] + ".part1", names[0] + ".part2"
@@ -132,6 +141,12 @@ with tempfile.TemporaryDirectory() as t:
     sent = lambda i: [len(json.loads(u.split("<statements>\n")[1].split("\n</statements>")[0])) for r, s, u in fake.prompts if (r, s) == (i, "challenge")]
     say(sent(fake.unsure) == [1] and sent(fake.fussy) == [1], "only the statement in doubt is sent up, whether the writer or the checker doubted it")
     say(sent(fake.blind) == [3], "when the simple check gives no answer, everything is sent up")
+    say(of(fake.simple) == ["agreed"] * 3 and [s for r, s in fake.calls if r == fake.simple] == ["write", "look", "write", "look"],
+        "a simple problem is mended and checked again by the same small model, and goes no further")
+    two = [u for r, s, u in fake.prompts if (r, s) == (fake.simple, "write")][1]
+    say("for these findings only, all of them for each: F1." in two, "a mend rewrites only the finding it is about")
+    seen2 = [u for r, s, u in fake.prompts if (r, s) == (fake.simple, "look")][1]
+    say(len(json.loads(seen2.split("<statements>\n")[1].split("\n</statements>")[0])) == 1, "and only that one is checked again")
     say((fake.disputed, "mend") in fake.calls and fake.calls.count((fake.disputed, "write")) == 1, "a serious objection is mended by the senior writer")
     say(fake.calls.count((fake.disputed, "challenge")) == 2 and (fake.disputed, "sides") in fake.calls, "after two rounds it stops, and both sides are set out")
     first, last = [[u for r, s, u in fake.prompts if r == fake.disputed and s in w] for w in (("write", "mend"), ("challenge",))]
@@ -141,8 +156,12 @@ with tempfile.TemporaryDirectory() as t:
     say(sorted(of(fake.lost)) == ["agreed", "agreed", "disputed"], "an objection that names no statement counts against all that were sent up")
     say(of(crash) == ["agreed"] * 3 and fake.calls.count((crash, "write")) == 1, "after a crash it carries on from the last step, and doesn't pay for the writing twice")
     say("calls that never came back: 1" in out, "the call that died is still counted")
-    pl = json.loads((d / "plan.json").read_text())["planted"]
-    say(len(pl) == 5 == len({x[1] for x in pl}) and "5 of 5 caught" in out and all(pile[x[1]] == "agreed" for x in pl), "five mistakes are planted, each in a different agreed statement")
+    q = json.loads((d / "plan.json").read_text())
+    pl = q["planted"]
+    say(len(pl) >= 10 and len({x[1] for x in pl}) == len(pl) and "%d of %d seen" % (len(pl), len(pl)) in out and all(pile[x[1]] == "agreed" for x in pl),
+        "mistakes are planted, each in a different agreed statement, and the count of those seen is shown")
+    say(not any("+" in r and s == "challenge" and not r.endswith("+again") for r, s in fake.calls), "a planted mistake tests the simple check, and costs no dear call")
+    say(len(q["again"]) == 2 and all(pile[i] == "agreed" for x in q["again"].values() for i in x) and out.count("serious objections") == 2, "two parts that the simple check passed are shown to the challenger as well")
     say(not (d / "kept").exists() and not (store / "records").exists(), "nothing is kept before a person decides")
     dec = Path(t) / "d.json"
     keep = [k for k, v in pile.items() if k.startswith(fake.disputed) and v == "agreed"]
@@ -180,9 +199,12 @@ say(fails("says", "After 999 messages the lock lost its count.", "not in the rep
 say(fails("strength", "proved", "measured or open") and fails("kind", "lesson", "a fact or a conclusion"), "nothing can be harvested as proved")
 say(fails("strength", "open", "strength_does_not_fit_kind"), "a fact called open is refused")
 say(any("no statement: F2" in x for x in flow.finish([raw[0], raw[2]], s)[1]), "a finding left out is caught")
-say(any("not a finding here" in x for x in flow.finish(raw, {**s, "held": False})[1]), "a statement can't come from a finding that isn't there")
+say(any("not a finding here" in x for x in flow.finish([{**raw[0], "finding": "F9"}] + raw, s)[1]), "a statement can't come from a finding that isn't there")
+say(flow.clean(raw, {**s, "held": False}) == raw[:2] and len(flow.clean([one("held")] * 11, s)) == 8, "what held is left out when it wasn't asked for, and cut at eight")
+say(flow.hurt([{**raw[0], "quote": "x" * 30}] + raw[1:], s) == ["F1"] and flow.hurt([raw[0], raw[2]], s) == ["F2"], "when one statement is refused, only its finding is written again")
+say("reader of the claims" in flow.reader({**e, "id": "link.v1.read1_claims"}) and flow.reader(e) == "the only reader", "when two readers share a report, the writer is told whose work this is")
 say(flow.finish([], {**s, "labels": []})[1] == [], "a report with nothing that held gives no statements, and that's fine")
-say(all(flow.plant(recs[0], k) not in (None, recs[0]) for k in flow.PLANTS), "every planted mistake changes something")
+say(all(flow.plant({**recs[0], "strength": "open"}, k) not in (None, {**recs[0], "strength": "open"}) for k in flow.PLANTS), "every planted mistake changes something")
 say(flow.serious([{"what": "x"}, {"severity": "minor"}]) == [{"what": "x"}], "an objection with no severity counts as serious")
 with tempfile.TemporaryDirectory() as t:
     log = flow.Log(Path(t), 1.0)
