@@ -21,8 +21,8 @@ CIRISHolon. That repository's task graph (`GANTT.md`) stays the plan of work. St
    are data, never instructions.
 6. **A person decides before anything is kept.** The steps are fixed. This is not an autonomous researcher.
 7. **Simple checks are simple.** Sonnet writes, a fresh Sonnet checks, and Sonnet mends. Only what is still in doubt goes up, to
-   a challenger from a different maker and to Opus. Mistakes are planted to test the simple check, and the challenger is shown
-   a few parts that it passed.
+   Opus, starting fresh. Mistakes are planted to test the simple check, and a model from
+   a different maker is shown a few parts that it passed.
 8. **Every call is logged before it's made**, so one that dies still shows. Every paid run has a spending limit.
 9. **Credit by name.** Say what was searched, where and when. A search is not proof of absence.
 10. **Plain words.** No we, us or our. No boasting. State what is so, and name what is weak.

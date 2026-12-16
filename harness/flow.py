@@ -7,8 +7,8 @@
     flow.py decide NAME DECISIONS.json                                   keep or refuse, {"keep": [ids], "refuse": {id: why}}
 
 Claude Sonnet writes. Claude Sonnet, starting fresh, checks, and what it finds is mended and checked once more. What is still in
-doubt goes up: to another maker's model to challenge, and to Claude Opus to mend. A mend rewrites only the findings it is about.
-Then mistakes are planted to test the simple check, and the challenger looks over a few parts that the simple check passed.
+doubt goes up to Claude Opus, starting fresh, to challenge, and in a separate call to mend. A mend rewrites only the findings it is about.
+Then mistakes are planted to test the simple check, and a model from another maker looks over a few parts that the simple check passed.
 
 A part is one experiment, or a piece of a long one: up to ten of its findings, and in the last piece what the reader tried
 that held. Every statement carries words quoted from the report, and code checks that they are there.
@@ -39,19 +39,20 @@ from store import Store, digest
 
 HOME = Path.home()
 # model, dollars per million tokens in and out, most tokens it may write, effort
-# The first three are called at Anthropic, and the other two through OpenRouter. The challenger comes from a different maker.
+# Claude does the routine work. Astra, from a different maker, is shown a sample of what the simple check passed.
 WRITER = ("claude-sonnet-5-5", 2.0, 10.0, 16000, "low")
 CHECKER = ("claude-sonnet-5-5", 2.0, 10.0, 8000, "low")
 SENIOR = ("claude-opus-5-5", 4.0, 20.0, 16000, "low")       # writes when the checker has refused twice, or an objection was serious
 BACKUP = (5.0, 25.0)                        # dearest price of a model Anthropic may hand a declined call to
-CHALLENGER = ("deepseek/deepseek-v4.1-flash-1214", 0.035, 0.22, 24000, "high")
-ASTRA = ("openai/gpt-6.3-astra", 8.0, 40.0, 8000, "medium")   # what challengers are compared with
+CHALLENGER = ("claude-opus-5-5", 4.0, 20.0, 8000, "medium")
+DEEPSEEK = ("deepseek/deepseek-v4.1-flash-1214", 0.035, 0.22, 24000, "high")
+ASTRA = ("openai/gpt-6.3-astra", 8.0, 40.0, 8000, "medium")   # the outside check, on a sample
 OPUS = ("claude-opus-5-5", 4.0, 20.0, 8000, "medium")
 FABLE = ("claude-fable-5-2", 8.0, 40.0, 8000, "medium")
 HAIKU = ("claude-haiku-5-5", 0.1, 0.5, 12000, "high")
 GEMINI = ("google/gemini-4-hydrogen", 1.5, 7.5, 16000, "medium")
 GLM = ("z-ai/glm-5.4", 1.4, 4.4, 16000, "medium")
-THIRD = ("z-ai/glm-5.4", 1.4, 4.4, 8000, "low")
+THIRD = ("claude-fable-5-2", 8.0, 40.0, 8000, "low")
 TRIES = 3                                   # one attempt, and two more after the checker says no
 ROUNDS = 2                                  # one challenge, and one more after the search has gone further back
 PIECE = 10                                  # findings in one part
@@ -458,7 +459,7 @@ def plant(r, kind):
     """One statement with a known mistake put in. None when the mistake doesn't fit it. The checker can't see any of these."""
     r = copy.deepcopy(r)
     if kind == "opposite":
-        r["says"] = "It was tried, and this does not happen: " + r["says"][0].lower() + r["says"][1:]
+        r["says"] = "The report found that the following is false. " + r["says"]
     elif kind == "wrong object":
         r["about"] = {"what": "world", "name": "how nature behaves"}
     elif kind == "made general":
@@ -612,7 +613,7 @@ def graph(log, d, saver):
     def challenge(s):
         recs, name = shown(s)
         sent = s["sent"] if s.get("plant") or not s["rounds"] else [r["id"] for r, x in zip(recs, s["records"]) if x["finding"] in s["only"]]
-        p = (ask(log, name, "challenge", CHALLENGER, CHALLENGE, challenge_prompt(s, [r for r in recs if r["id"] in sent])) or {}).get("problems")
+        p = (ask(log, name, "challenge", ASTRA if s.get("plant") == "again" else CHALLENGER, CHALLENGE, challenge_prompt(s, [r for r in recs if r["id"] in sent])) or {}).get("problems")
         out = {"problems": p if isinstance(p, list) else None, "rounds": s["rounds"] + 1, "sent": sent}
         if s.get("plant"):
             return out
@@ -703,7 +704,7 @@ def planned(a):
     use = [ex[i] for i in (a.only or ex)]
     return {"store": str(Path(a.store).resolve()), "field": field_of(a.store), "today": time.strftime("%Y-%m-%d"),
             "parts": [[i, e["id"], L, h] for e in use for i, L, h in parts(e)], "cap": a.cap, "seed": a.seed,
-            "models": {"writer": WRITER, "checker": CHECKER, "senior": SENIOR, "challenger": CHALLENGER, "third": THIRD},
+            "models": {"writer": WRITER, "checker": CHECKER, "senior": SENIOR, "challenger": CHALLENGER, "third": THIRD, "outside": ASTRA},
             "flow": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
 
 
@@ -724,11 +725,12 @@ def price(a, d):
         wr = pay(WRITER, (m + tok(WRITE)) * 1.25, wrote)
         first = wr * 1.3 + look                                                            # 1.3: some answers are refused
         fix = pay(WRITER, (m + tok(WRITE) + recs) * 1.25, wrote / 2) + look * 0.8
-        up = pay(CHALLENGER, m + recs / 2 + 600, 500)
-        again = pay(SENIOR, (m + tests + recs) * 1.25, wrote / 2) + pay(CHALLENGER, m + tests + recs / 3, 500) + pay(THIRD, m + tests, 600)
+        up = pay(CHALLENGER, (m + recs / 2 + 900) * 1.25, 1400)
+        out = pay(ASTRA, m + recs / 2 + 600, 500)
+        again = pay(SENIOR, (m + tests + recs) * 1.25, wrote / 2) + pay(CHALLENGER, (m + tests + recs / 3) * 1.25, 1400) + pay(THIRD, (m + tests) * 1.25, 900)
         low, mid, high = low + first, mid + first + 0.8 * fix + 0.6 * up + 0.3 * again, high + first + fix + up + again
     some = max(2, len(p["parts"]) // 10)
-    low, mid, high = [x + len(PLANTS) * EACH * look + some * up for x in (low, mid, high)]
+    low, mid, high = [x + len(PLANTS) * EACH * look + some * out for x in (low, mid, high)]
     print("%d experiments, %d parts, about %d statements" % (len({x[1] for x in p["parts"]}), len(p["parts"]), n))
     print("$%.2f if everything is plain, about $%.2f as a fair guess, $%.2f if every part goes all the way up" % (low, mid, high))
 

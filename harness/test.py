@@ -175,7 +175,7 @@ with tempfile.TemporaryDirectory() as t:
     say(all(r["payload"]["evidence_refs"][1] in s.files for r in s.rows), "each row names its experiment")
     say("not waiting" in go(flow.decide, argparse.Namespace(decisions=dec), d), "a decision can't be made twice")
 
-say(all(m[0].startswith("claude-") for m in (flow.WRITER, flow.CHECKER, flow.SENIOR)) and not flow.CHALLENGER[0].startswith(("claude-", "anthropic/")), "the challenger comes from a different maker than the writer")
+say(all(m[0].startswith("claude-") for m in (flow.WRITER, flow.CHECKER, flow.SENIOR)) and not flow.ASTRA[0].startswith(("claude-", "anthropic/")), "the outside check comes from a different maker than the writer")
 home, flow.HOME = flow.HOME, Path("/nowhere")
 env = {v[0]: flow.os.environ.pop(v[0], None) for v in flow.KEYS.values()}
 try:
