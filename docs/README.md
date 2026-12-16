@@ -4,13 +4,27 @@ A page for following a finding from its plan to a person's decision.
 
 | View | What it answers |
 |---|---|
-| Today | Can these findings be used yet? What waits for a person, what's new, and what's in the way. |
-| Engine | How one statement got here, step by step. Keep it or leave it out. |
-| Runs | What each harvest did, what it cost, and which planted mistakes it caught. |
-| Questions | Every study and statement, to search. |
-| More | The map, what each step is shown, the lessons, and the instructions given to the models. |
+| Mission | What is all this for? Each project's purpose in its own README's words, and how far its studies have got. |
+| Fields | The same studies, by the kind of question they ask. |
+| Needs you | Only what a person has to settle: a dispute, or a direction. |
+| More | The harvest runs, a search of everything, the map, what each step is shown, the lessons and the instructions. |
 
-A check that hasn't been done is never shown as passed. That rule is from [CIRISGrace](https://github.com/CIRISAI/CIRISGrace).
+A study is a question and everything done about it, however many reports that took. Its page gives the answer so far, what is promised, and each
+round that led there. From a round, each finding opens to what was done about it, and each statement to how it was checked.
+
+`harness/studies.json` says which reports belong to which study. The quotes in it are checked against the README they come from.
+
+**Confidence** is set by code, from how far the checks reach:
+
+| Confidence | When |
+|---|---|
+| high | It was tried, the tests still pass, and models from two makers agree. |
+| medium | The same, but only one maker's models have read it. |
+| low | It's argued and not tried, or a test no longer passes. |
+| none yet | Another maker's model objected, and the objection is still to be checked. |
+
+A study is medium when its last attack found no break, and high when somebody from outside has attacked it too. A check that hasn't been done is never
+shown as passed. That rule is from [CIRISGrace](https://github.com/CIRISAI/CIRISGrace).
 
 It's built with the parts of [RATCHET's explorer](https://github.com/CIRISAI/RATCHET/tree/master/docs/explorer). `ui.js`, `styles.css` and
 `holon-draw/` are byte copies from RATCHET at `8e3ae80b35cd036cf9808e4339863af2457f97e8`, and aren't edited here. `page.css` holds what this page
@@ -22,5 +36,5 @@ The files in `data/` are written by `harness/page.py`, with code only. To see th
 python3 -m http.server -d docs 8000
 ```
 
-Decisions stay in the browser until they're saved as `decisions.json`. Then `flow.py decide RUN decisions.json` takes the ones for that run. It
-checks that each was made on the wording the run still has.
+Answers stay in the browser until they're saved as `decisions.json`. `flow.py decide RUN decisions.json` then takes the ones for that run, if each was
+made on the wording the run still has. Without a file, it keeps what the checks agree on and lists what waits.

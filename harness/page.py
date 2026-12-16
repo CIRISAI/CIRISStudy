@@ -6,11 +6,11 @@
 Studies come from the stores under fields/. Statements, and everything that happened to them, come from the harvest runs named, in
 the order they were made. Where two runs finished the same part, the later one gives the statements and the earlier one their past.
 
-    docs/data/index.json     the studies, their files, the statements, the runs, and what stands in the way
+    docs/data/index.json     the missions, the studies under them, the reports, their files, the statements and the runs
     docs/data/history.json   for each statement: how it was first put, who checked it, what they said, how it was mended
     docs/data/news.json      when this was written, and what finished; small, so an open page can ask for it again
 """
-import collections, difflib, json, shutil, sys, tempfile
+import collections, difflib, json, re, shutil, subprocess, sys, tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -144,7 +144,20 @@ def statements(runs, last, first):
     return out, history
 
 
-def studies(told):
+def confidence(x, e):
+    """How far the chain behind a statement reaches. A disagreement stops it: between the same makers' models it goes to a person, and
+    from another maker it's checked against the report first."""
+    if x["pile"] != "agreed":
+        return "person"
+    if x["outside"]:
+        return "checking"
+    ran = [r for r in e["rerun"] if isinstance(r, dict)] if isinstance(e.get("rerun"), list) else []
+    if x["strength"] != "measured" or not ran or any(r["failed"] or r["not_finished"] for r in ran):
+        return "low"
+    return "high" if x["outside"] == 0 else "medium"
+
+
+def reports(told):
     out, files, store_bad, rows, quotes = [], {}, [], 0, [0, 0]
     for store in sorted((HERE.parent / "fields").glob("*/*/store")):
         field, source = store.parts[-3], store.parts[-2]
@@ -187,10 +200,135 @@ def studies(told):
             plans = e["expected"] if isinstance(e["expected"], list) else []
             out.append({"id": e["id"], "field": field, "source": source, "asked": e["asked"][0].upper() + e["asked"][1:], "date": e.get("first_on_record", e["date"])[:10], "digest": d, "repo": e["repo"], "commit": e["read_at"], "report": e["report"],
                         "refs": [list(x) for x in dict.fromkeys(refs)], "planned": any(p["before_the_report"] for p in plans),
-                        "says": [{**{k: v for k, v in x.items() if k != "_row"}, "refs": row[x["id"]]["evidence_refs"], "row": {k: row[x["id"]].get(k) for k in ("type", "dimension", "score") if k in row[x["id"]]}} for x in says],
-                        "parts": [] if says else [f["words"] for f in e["findings"]]})
+                        "says": [{**{k: v for k, v in x.items() if k != "_row"}, "conf": confidence(x, e), "refs": row[x["id"]]["evidence_refs"], "row": {k: row[x["id"]].get(k) for k in ("type", "dimension", "score") if k in row[x["id"]]}} for x in says],
+                        "_e": e, "parts": [] if says else [f["words"] for f in e["findings"]]})
     out.sort(key=lambda s: (s["date"], s["field"], s["id"]))
     return out, files, store_bad, rows, quotes
+
+
+def shown(repo, at, path):
+    return subprocess.run(["git", "-C", str(flow.HOME / repo.split("/")[1]), "show", "--end-of-options", at + ":" + path], capture_output=True, text=True, check=True).stdout
+
+
+def promises(page, code, at):
+    """The numbered constraints of a design page, with the strongest support each one states for itself."""
+    out = []
+    for line in page.splitlines():
+        m = re.match(r"\| (\d+) \| (.*) \|$", line)
+        if not m:
+            continue
+        says, how, state = m[2].split(" | ")
+        by = [w for w, yes in (("machine", "PROVED" in state and "lean/" in state), ("paper", "PROVED on paper" in state), ("assumed", "ASSUMED" in state), ("run", "RUN" in state)) if yes]
+        tests = [n for n in dict.fromkeys(re.findall(r"`([a-z][a-z0-9_]{12,})`", state)) if "fn %s(" % n in code]
+        says = says.replace("**", "").strip()
+        head = re.match(r"\*\*(.+?)\*\*", m[2])[1].rstrip(".")
+        out.append({"n": int(m[1]), "says": head, "more": says[len(head):].lstrip(". "), "how": how.replace("**", ""), "state": state, "by": by, "tests": [{"name": n, "line": code[:code.index("fn %s(" % n)].count("\n") + 1} for n in tests]})
+    return out
+
+
+def match(r, answers):
+    """Which finding each answer is about. Two readers can use one label, and their answers then come as two lists, one after the other."""
+    parts = [{f["label"]: f for f in r["found"] if f["id"].startswith(i + ".")} for i in r["reports"]]
+
+    def labels(a):
+        x = a["finding"]
+        for m in re.findall(r"([A-Z]+-?)(\d+) to [A-Z]+-?(\d+)", x):
+            x += " " + " ".join(m[0] + str(n) for n in range(int(m[1]), int(m[2]) + 1))
+        return list(dict.fromkeys(re.findall(r"[A-Z]+-?\d+", x)))
+
+    def pairs(k, first):
+        got = []
+        for n, a in enumerate(answers):
+            for label in labels(a):
+                have = [p for p in parts if label in p]
+                if len(have) > 1 and "both readers" not in a["finding"]:
+                    said = re.search(r"(Claims|claims|Machine|machine) " + label, a["finding"])
+                    have = [p for p, i in zip(parts, r["reports"]) if i.endswith(said[1].lower())] if said else [parts[first if n < k else 1 - first]]
+                got += [(p[label], a) for p in have if label in p]
+        return got
+
+    return max((pairs(k, first) for k in range(len(answers) + 1) for first in range(len(parts))), key=lambda g: len({f["id"] for f, _ in g}))
+
+
+WEIGHT = {"critical": 0, "break": 0, "high": 1, "fault": 1, "medium": 2, "state machine": 2}
+def rounds(S):
+    """One attack on one version, with everyone who took part in it. The readers' parts come together here."""
+    out = {}
+    for s in S:
+        e = s["_e"]
+        r = out.setdefault(e["report"], {"version": int(re.search(r"\.v(\d+)\.", s["id"])[1]), "date": s["date"], "reports": [], "found": [], "answered": None, "declined": False, "ran": 0, "failed": 0, "by": None, "broken": False})
+        r["reports"].append(s["id"])
+        r["declined"] |= e["declined_to_attack"]
+        if isinstance(e["reader"], str):
+            r["by"] = e["reader"]
+        if isinstance(e["answered_by"], int):
+            r["answered"] = e["answered_by"]
+        r["broken"] |= bool(re.match(r"\W*Verdict:\W*broken", e["verdict"] or ""))
+        for x in e["rerun"] if isinstance(e["rerun"], list) else []:
+            r["ran"] += x["run"]
+            r["failed"] += len(x["failed"])
+        for f in e["findings"]:
+            kind = re.split(r" \(| to ", f["kind"])[0]
+            r["found"].append({"id": s["id"] + "." + f["label"].lower(), "label": f["label"], "kind": kind, "says": f["words"], "weight": WEIGHT.get(kind, 3), "about": "", "done": ""})
+    for r in out.values():
+        answers = [a for s in S if s["id"] in r["reports"] for a in s["_e"]["answers"]]
+        for f, a in match(r, answers):
+            f["about"], f["done"] = a["about"], a["done"]
+        r["found"].sort(key=lambda f: f["weight"])
+        w = [f["weight"] for f in r["found"]]
+        r["result"] = "broken" if r["broken"] or 0 in w else "declined" if r["declined"] else "faults" if 1 in w or 2 in w else "held"
+        del r["broken"], r["declined"]
+    return sorted(out.values(), key=lambda r: r["version"])
+
+
+def topics(S):
+    """Missions, and the studies under them. A study is a question and everything done about it, however many reports that took."""
+    plan = json.loads((HERE / "studies.json").read_text(encoding="utf-8"))
+    left = {s["id"] for s in S}
+    for m in plan["missions"]:
+        at = next(s["commit"] for s in S if s["repo"] == m["repo"])
+        page = re.sub(r"[*_`]", "", re.sub(r"\s+", " ", shown(m["repo"], at, "README.md")))
+        for k in ("why", "how"):
+            if m[k] not in page:
+                raise SystemExit("%s's README doesn't say: %s" % (m["name"], m[k]))
+        m["at"] = at
+    for t in plan["studies"]:
+        mine = [s for s in S if any(s["id"] == f or s["id"].startswith(f + ".") for f in t["from"])]
+        left -= {s["id"] for s in mine}
+        t["reports"] = [s["id"] for s in mine]
+        t["to"], t["since"] = max(s["date"] for s in mine), min(s["date"] for s in mine)
+        if any(s["field"] != t["field"] for s in mine):
+            raise SystemExit(t["id"] + " has reports from another field")
+        t["conf"] = "unread"
+        if not all(s["says"] for s in mine):
+            continue
+        at, repo = mine[0]["commit"], mine[0]["repo"]
+        page, code = shown(repo, at, t["page"]), shown(repo, at, t["code"])
+        t["version"] = int(re.search(r"^\*Version (\d+)", page, re.M)[1])
+        t["promises"], t["rounds"] = promises(page, code, at), rounds(mine)
+        t["file"] = {"repo": repo, "commit": at, "page": t["page"], "code": t["code"]}
+        attacked = [r for r in t["rounds"] if r["result"] != "declined"]
+        # An attack from outside is what the design page itself says is missing.
+        t["outside"] = "no attack has yet come from outside" not in re.sub(r"\s+", " ", page.lower())
+        t["conf"] = {"broken": "low", "faults": "low", "held": "high" if t["outside"] else "medium"}[attacked[-1]["result"]]
+        t["unanswered"] = [f["id"] for r in t["rounds"] for f in r["found"] if f["weight"] < 2 and r["answered"] and not f["done"]]
+    if left:
+        raise SystemExit("no study holds: " + ", ".join(sorted(left)))
+    return plan
+
+
+def directions(plan):
+    """What the evidence can't settle: somebody has to say where to go next."""
+    idle = []
+    for t in plan["studies"]:
+        if t.get("rounds") and t["rounds"][-1]["result"] == "declined":
+            last = max(r["version"] for r in t["rounds"] if r["result"] != "declined")
+            idle.append((t["id"], t["rounds"][-1]["by"], last, t["version"]))
+    if not idle:
+        return []
+    return [{"id": "attack-next", "asks": "Who should attack %s next?" % " and ".join("the " + i[0] for i in idle), "topics": [i[0] for i in idle],
+             "why": ["%s read the newest versions and declined to attack them." % idle[0][1]] + ["Nobody has attacked the %s since version %d. It's now at version %d." % (i[0], i[2], i[3]) for i in idle],
+             "options": ["Find a person from outside", "Ask another maker's model", "Leave it for now"]}]
 
 
 def gates(S, runs, store_bad, quotes):
@@ -200,13 +338,12 @@ def gates(S, runs, store_bad, quotes):
     got, odd, split = sum(x["seen"] for x in planted), sum(x["outside"] or 0 for x in says), sum(x["pile"] == "disputed" for x in says)
     done = sum(bool(s["says"]) for s in S)
     return [
-        {"id": "files", "ask": "Is every file the one its record names?", "is": "no" if store_bad else "yes", "why": "%d problems found" % len(store_bad) if store_bad else "all %d studies match their fingerprints" % len(S)},
+        {"id": "files", "ask": "Is every file the one its record names?", "is": "no" if store_bad else "yes", "why": "%d problems found" % len(store_bad) if store_bad else "all %d reports match their fingerprints" % len(S)},
         {"id": "quotes", "ask": "Is every quote really in its report?", "is": "yes" if quotes[0] == quotes[1] else "no", "why": "%d of %d found word for word" % tuple(quotes)},
         {"id": "planted", "ask": "Does the checking catch mistakes planted on purpose?", "is": "yes" if planted and got == len(planted) else "no", "why": "%d of %d caught in the latest run" % (got, len(planted)), "go": {"view": "runs", "run": runs[-1]["id"]}},
-        {"id": "outside", "ask": "Does a model from another maker agree?", "is": "no" if odd else "yes", "why": "%d serious objections across %d statements it was shown" % (odd, sum(x["outside"] is not None for x in says)), "next": "Each objection gets checked against the report.", "go": {"view": "say", "only": "outside"}},
-        {"id": "disputed", "ask": "Is every dispute settled?", "is": "you" if split else "yes", "why": "%d statement%s still disputed" % (split, "" if split == 1 else "s"), "go": {"view": "say", "only": "disputed"}},
-        {"id": "decided", "ask": "Has a person decided what to keep?", "is": "you", "why": "%d statements are waiting" % len(says), "go": {"view": "engine"}},
-        {"id": "harvested", "ask": "Have all the listed studies been read this way?", "is": "later", "why": "%d of %d so far" % (done, len(S)), "go": {"view": "questions"}},
+        {"id": "outside", "ask": "Does a model from another maker agree?", "is": "no" if odd else "yes", "why": "%d serious objections across %d statements it was shown" % (odd, sum(x["outside"] is not None for x in says)), "next": "Each objection gets checked against the report.", "go": {"view": "say", "only": "checking", "topic": None}},
+        {"id": "disputed", "ask": "Is every dispute settled?", "is": "you" if split else "yes", "why": "%d statement%s still disputed" % (split, "" if split == 1 else "s"), "go": {"view": "needs"}},
+        {"id": "harvested", "ask": "Have all the listed reports been read this way?", "is": "later", "why": "%d of %d so far" % (done, len(S)), "go": {"view": "fields"}},
         {"id": "signed", "ask": "Are the records signed?", "is": "later", "why": "none yet"},
     ]
 
@@ -214,7 +351,10 @@ def gates(S, runs, store_bad, quotes):
 def main(names):
     runs, last, first = runs_of(names)
     told, history = statements(runs, last, first)
-    S, files, bad, rows, quotes = studies(told)
+    S, files, bad, rows, quotes = reports(told)
+    plan = topics(S)
+    for s in S:
+        s.pop("_e")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for r in runs:
         r.pop("_outside")
@@ -223,7 +363,7 @@ def main(names):
         ("Writing the statements", "writer", flow.taught(flow.WRITE, "write")), ("The simple check", "checker", flow.taught(flow.LOOK, "look")), ("The check for missing conditions", "checker", flow.taught(flow.CONDITIONS, "look")),
         ("Mending", "senior", flow.MEND), ("The challenge", "challenger", flow.taught(flow.CHALLENGE, "look")), ("Setting out both sides", "third", flow.SIDES))]
     OUT.mkdir(parents=True, exist_ok=True)
-    for f, x in (("index", {"built": now, "studies": S, "files": files, "runs": runs, "gates": gates(S, runs, bad, quotes), "news": news, "lessons": flow.LESSONS, "prompts": prompts}), ("history", history), ("news", {"built": now, "news": news})):
+    for f, x in (("index", {"built": now, "meta": plan["meta"], "missions": plan["missions"], "directions": directions(plan), "topics": plan["studies"], "studies": S, "files": files, "runs": runs, "gates": gates(S, runs, bad, quotes), "news": news, "lessons": flow.LESSONS, "prompts": prompts}), ("history", history), ("news", {"built": now, "news": news})):
         (OUT / (f + ".json")).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         print("%-13s %5d KB" % (f + ".json", (OUT / (f + ".json")).stat().st_size // 1024))
     print("%d studies, %d files, %d statements, %d rows, %d problems" % (len(S), len(files), sum(len(s["says"]) for s in S), rows, len(bad)))

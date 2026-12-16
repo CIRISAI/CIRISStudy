@@ -177,19 +177,27 @@ with tempfile.TemporaryDirectory() as t:
     say(len(q["again"]) == 2 and all(pile[i] == "agreed" for x in q["again"].values() for i in x) and out.count("serious objections") == 2, "two parts that the simple check passed are shown to the challenger as well")
     say(not (d / "kept").exists() and not (store / "records").exists(), "nothing is kept before a person decides")
     dec = Path(t) / "d.json"
+    settle = lambda x: (dec.write_text(json.dumps(x)), go(flow.decide, argparse.Namespace(decisions=dec), d))[1]
+    inside = lambda: sorted(flow.Store(store).bytes) if (store / "records").exists() else []
+    home_of = {r["id"]: r["part"] for r in rep if r["id"] in pile}
+    stuck = {home_of[k] for k, v in pile.items() if v != "agreed"}
+    plain = sorted(k for k in pile if home_of[k] not in stuck)
     keep = [k for k, v in pile.items() if k.startswith(fake.disputed) and v == "agreed"]
     no = [k for k, v in pile.items() if k.startswith(fake.disputed) and v == "disputed"]
-    dec.write_text(json.dumps({"keep": keep}))
-    say("waits" in go(flow.decide, argparse.Namespace(decisions=dec), d) and not (store / "records").exists(), "a part waits until every statement in it has an answer")
-    page = lambda says: {"runs": {d.name: {"keep": keep, "refuse": {no[0]: "x"}, "read": {i: [says(x["says"]), x["when"]] for x in (r["record"] for r in rep) for i in [x["id"]] if i in keep + no}}}}
-    dec.write_text(json.dumps(page(lambda w: w + " Or so it was.")))
-    say("another wording" in go(flow.decide, argparse.Namespace(decisions=dec), d) and not (store / "records").exists(), "a decision made on another wording isn't taken")
-    dec.write_text(json.dumps({"runs": {"another": page(str)["runs"][d.name]}}))
-    say(not (go(flow.decide, argparse.Namespace(decisions=dec), d) or (store / "records").exists()), "a decision made for another run isn't taken")
-    dec.write_text(json.dumps(page(str)))
-    out = go(flow.decide, argparse.Namespace(decisions=dec), d)
+    shown = json.loads((d / "plan.json").read_text())["again"]       # the stand-in from another maker objects to all it is shown
+    plain = [k for k in plain if home_of[k] not in shown]
+    out = settle({})
+    say(len(shown) == 2 and all("%s waits" % i in out and "has an objection to check" in out and not [k for k in inside() if home_of[k] == i] for i in shown),
+        "an objection from another maker holds its part back until it has been checked")
+    say(inside() == plain and plain, "what the checks agree on is kept, and nobody is asked")
+    say("%s is disputed" % no[0] in out, "a dispute waits for a person")
+    page = lambda says: {"runs": {d.name: {"keep": [], "refuse": {no[0]: "x"}, "read": {r["record"]["id"]: [says(r["record"]["says"]), r["record"]["when"]] for r in rep if r["record"]["id"] in no}}}}
+    say("another wording" in settle(page(lambda w: w + " Or so it was.")) and inside() == plain, "a decision made on another wording isn't taken")
+    settle({"runs": {"another": page(str)["runs"][d.name]}})
+    say(inside() == plain, "a decision made for another run isn't taken")
+    settle(page(str))
     s = flow.Store(store)
-    say(sorted(s.bytes) == sorted(keep) and len(s.rows) == 2 and not s.waiting and not s.check(), "what was accepted goes in the store, with a row for each, and nothing else does")
+    say(inside() == sorted(plain + keep) and len(s.rows) == len(s.bytes) and not s.waiting and not s.check(), "what was accepted goes in the store, with a row for each, and nothing else does")
     say(all(r["payload"]["evidence_refs"][1] in s.files for r in s.rows), "each row names its experiment")
     say("not waiting" in go(flow.decide, argparse.Namespace(decisions=dec), d), "a decision can't be made twice")
 

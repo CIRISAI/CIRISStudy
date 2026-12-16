@@ -1035,7 +1035,7 @@ def status(a, d):
 def decide(a, d):
     p = json.loads((d / "plan.json").read_text(encoding="utf-8"))
     app = graph(Log(d, p["cap"]), d, opened(d))
-    x = json.loads(Path(a.decisions).read_text(encoding="utf-8"))
+    x = json.loads(Path(a.decisions).read_text(encoding="utf-8")) if a.decisions else {}
     if "runs" in x:                             # saved by the page, which also says what wording was on the screen
         x = x["runs"].get(d.name, {})
     read = x.get("read", {})
@@ -1046,16 +1046,21 @@ def decide(a, d):
     for i, *_ in p["parts"]:
         st = app.get_state(conf(i))
         ids = set(st.values.get("piles") or {})
-        if not ids & left or not any(t.interrupts for t in st.tasks):
+        if not ids or not any(t.interrupts for t in st.tasks):
             continue
+        # What the checks agree on needs nobody. A dispute does, and an objection from another maker has to be looked into first.
+        odd = {x.get("record") if isinstance(x, dict) else None for x in serious(app.get_state(conf(i + "+again")).values.get("problems"))}
+        if not odd <= ids:
+            odd = set(p.get("again", {}).get(i, ids))
+        mine = {k for k in ids if st.values["piles"][k] == "agreed"} - odd - set(refuse)
         other = [r["id"] for r in finish(st.values["records"], st.values)[0] if r["id"] in read and read[r["id"]] != [r["says"], r["when"]]]
         if other:
             print("%s waits: decided on another wording: %s" % (i, ", ".join(sorted(other))))
-        elif ids - keep - set(refuse):
-            print("%s waits: nothing was said about %s" % (i, ", ".join(sorted(ids - keep - set(refuse)))))
+        elif ids - keep - mine - set(refuse):
+            print("%s waits: %s" % (i, ", ".join("%s %s" % (k, "has an objection to check" if k in odd else "is " + st.values["piles"][k]) for k in sorted(ids - keep - mine - set(refuse)))))
         else:
-            app.invoke(Command(resume={"keep": sorted(ids & keep), "refuse": {k: v for k, v in refuse.items() if k in ids}}), conf(i))
-            print("%s: %d kept, %d not" % (i, len(ids & keep), len(ids - keep)))
+            app.invoke(Command(resume={"keep": sorted(ids & (keep | mine)), "refuse": {k: v for k, v in refuse.items() if k in ids}}), conf(i))
+            print("%s: %d kept, %d not" % (i, len(ids & (keep | mine)), len(ids - keep - mine)))
         left -= ids
     if left:
         print("not waiting for a decision: " + ", ".join(sorted(left)))
@@ -1074,7 +1079,7 @@ if __name__ == "__main__":
         q = sub.add_parser(w); q.add_argument("name"); q.add_argument("--store", required=w == "price")
         q.add_argument("--only", nargs="+"); q.add_argument("--again", help="start from the statements of this earlier run, and look for what they leave out"); q.add_argument("--cap", type=float, default=5.0); q.add_argument("--seed", type=int, default=20261216)
     q = sub.add_parser("status"); q.add_argument("name")
-    q = sub.add_parser("decide"); q.add_argument("name"); q.add_argument("decisions")
+    q = sub.add_parser("decide"); q.add_argument("name"); q.add_argument("decisions", nargs="?")
     a = ap.parse_args()
     if not re.fullmatch(r"[a-z0-9_-]+", a.name):
         raise SystemExit("a run's name is lower-case letters, digits, - and _")
