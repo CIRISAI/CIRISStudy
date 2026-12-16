@@ -46,8 +46,14 @@ measured and missed.
 | `lesson` | for a lesson | `spot`, `fix`, and the rule that `refuses` a plan which ignores it | M-PLANT-OBS |
 | `native` | no | the source's own name and label for it | ONT-012 |
 
-**Strength follows from kind.** A proof is proved, a fact is measured, and a question is open. A conclusion or a lesson is
-measured, open or a wager. A definition or a choice has no strength, because nobody measures it.
+**Strength follows from kind.** A proof is proved, a fact is measured, and a question is open. A conclusion is
+measured, open or a wager. A definition, a choice or a lesson has no strength, because nobody measures it.
+
+**"Measured" means somebody looked and reported what they found.** A run counts, and so does an audit. What would have
+happened, or why something happened, is a conclusion.
+
+**A lesson is advice, and its cases are the evidence.** Each time it was seen is a fact of its own, with a `case_of` that
+names the lesson. Nothing proved or measured can rest on a lesson.
 
 **A ground** has a `role`, a `ref` and, if useful, `how`:
 

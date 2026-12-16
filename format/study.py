@@ -119,7 +119,7 @@ def circular(i, recs):
 def strength_fails(r):
     k, s = r["kind"], r.get("strength")
     only = {"proof": ["proved"], "fact": ["measured"], "question": ["open"], "definition": [None], "choice": [None],
-            "conclusion": ["measured", "open", "wager"], "lesson": ["measured", "open", "wager"]}
+            "lesson": [None], "conclusion": ["measured", "open", "wager"]}
     return s not in only[k]
 
 
@@ -151,6 +151,8 @@ def statement(r, recs):
         if g["role"] == "rests_on":
             if t["type"] != "statement":
                 bad.add("must_name_a_statement")
+            elif t["kind"] == "lesson" and s in ("proved", "measured"):
+                bad.add("lesson_is_not_evidence")
             elif s == "proved" and t.get("strength") not in ("proved", None):
                 bad.add("rests_on_something_weaker")
             elif s == "measured" and t.get("strength") in ("open", "wager"):
