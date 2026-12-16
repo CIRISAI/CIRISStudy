@@ -54,13 +54,14 @@ Decisions already made, so that they aren't reopened by accident:
 | `HARVEST.md` | the seven steps for past work, the eight fields, the order of work |
 | `LANGUAGE.md` | why the language is split the way it is |
 | `format/` | `ciris/study/0`: the spec, the schema, the checker, examples, tests |
-| `harness/flow.py` | the LangGraph workflow: write, check, challenge, stop for a person |
+| `harness/flow.py` | the LangGraph workflow: price, write, check, challenge, stop for a person |
 | `harness/store.py` | keeps records as files, with their unsigned rows |
 | `fields/FIELD/SOURCE/` | what one harvest found: its collector, evidence, experiments and reruns |
 | `design/` | working papers, the draft Constitution entry, the outside review |
 
-`harness/flow.py` starts from tables of findings that agents made, which are summaries. It has to be turned round to start
-from a field's experiments before it's used for steps 4 to 7, and it doesn't write to the store yet.
+`harness/flow.py` does harvest steps 4 and 7: it starts from a field's experiments, and writes what a person keeps to the
+store. Every statement quotes its report, and code checks the quote. Steps 5 and 6 aren't built: they need the harvested
+statements first.
 
 ## Running
 
@@ -77,7 +78,7 @@ None of these needs the network or costs money. To make the environment: `uv ven
 
 - Anything that builds or runs for long goes through the machine's scheduler: `grace-sched run --peak GB -- COMMAND`. Put no
   time limit round that call: waiting in the queue would use it up.
-- `flow.py run` spends money. State the cost first, and set `--cap`. The key is read from `OPENROUTER_API_KEY` or
+- `flow.py run` spends money. `flow.py price` gives the cost without a call. State it first, and set `--cap`. The key is read from `OPENROUTER_API_KEY` or
   `~/.openrouter_key`. Never print it, copy it or write it to a file.
 - Run all three tests before a commit. If the format changes, change `FORMAT.md`, the schema, the checker, the examples and
   the tests together.
