@@ -145,7 +145,7 @@ env = {v[0]: flow.os.environ.pop(v[0], None) for v in flow.KEYS.values()}
 try:
     flow.key("anthropic"); ok = False
 except SystemExit as x:
-    ok = ".anthropic_study_key" in str(x)
+    ok = ".study_ant_key" in str(x)
 flow.HOME = home
 flow.os.environ.update({k: v for k, v in env.items() if v})
 say(ok, "without the key kept for Study it stops, and says where to put it")

@@ -78,7 +78,7 @@ class Log:
             self.spent += cost
 
 
-KEYS = {"openrouter": ("OPENROUTER_API_KEY", ".openrouter_key"), "anthropic": ("STUDY_ANTHROPIC_KEY", ".anthropic_study_key")}
+KEYS = {"openrouter": ("OPENROUTER_API_KEY", ".openrouter_key"), "anthropic": ("STUDY_ANTHROPIC_KEY", ".study_ant_key")}
 
 
 def key(who):

@@ -79,7 +79,7 @@ None of these needs the network or costs money. To make the environment: `uv ven
 - Anything that builds or runs for long goes through the machine's scheduler: `grace-sched run --peak GB -- COMMAND`. Put no
   time limit round that call: waiting in the queue would use it up.
 - `flow.py run` spends money. `flow.py price` gives the cost without a call. State it first, and set `--cap`. Claude writes, called at Anthropic
-  with the key kept for Study (`STUDY_ANTHROPIC_KEY` or `~/.anthropic_study_key`). The challenger and the third go through
+  with the key kept for Study (`STUDY_ANTHROPIC_KEY` or `~/.study_ant_key`). The challenger and the third go through
   OpenRouter (`OPENROUTER_API_KEY` or `~/.openrouter_key`). Never print a key, copy it or write it to a file.
 - Run all three tests before a commit. If the format changes, change `FORMAT.md`, the schema, the checker, the examples and
   the tests together.
