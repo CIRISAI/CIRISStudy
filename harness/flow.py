@@ -46,6 +46,9 @@ SENIOR = ("claude-opus-5-5", 4.0, 20.0, 16000, "low")       # writes when the ch
 BACKUP = (5.0, 25.0)                        # dearest price of a model Anthropic may hand a declined call to
 CHALLENGER = ("deepseek/deepseek-v4.1-flash-1214", 0.035, 0.22, 24000, "high")
 ASTRA = ("openai/gpt-6.3-astra", 8.0, 40.0, 8000, "medium")   # what challengers are compared with
+OPUS = ("claude-opus-5-5", 4.0, 20.0, 8000, "medium")
+FABLE = ("claude-fable-5-2", 8.0, 40.0, 8000, "medium")
+HAIKU = ("claude-haiku-5-5", 0.1, 0.5, 12000, "high")
 GEMINI = ("google/gemini-4-hydrogen", 1.5, 7.5, 16000, "medium")
 GLM = ("z-ai/glm-5.4", 1.4, 4.4, 16000, "medium")
 THIRD = ("z-ai/glm-5.4", 1.4, 4.4, 8000, "low")
@@ -112,7 +115,7 @@ def claude(model, system, user, shape):
         # A report about breaking a lock can be declined by a safety filter. "default" hands that call to another Claude model.
         r = anthropic.Anthropic(api_key=key("anthropic"), max_retries=0, timeout=600).beta.messages.create(
             model=name, max_tokens=most_out, system=system, messages=[{"role": "user", "content": user}], output_config=out,
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+            **({} if "haiku" in name else {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}))   # Haiku has none
     except anthropic.APIStatusError as e:
         raise Refused(e.status_code) from None
     except anthropic.APIConnectionError as e:

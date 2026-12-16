@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Give another challenger the same statements an earlier run's challenger judged, and planted mistakes, and compare.
 
-    compare.py RUN MODEL_NAME_IN_FLOW TIMES CAP       e.g. compare.py lock_trial CHALLENGER 3 1.0
+    compare.py RUN MODEL_NAME_IN_FLOW TIMES CAP [WORKERS] [--no-plants]       e.g. compare.py lock_trial CHALLENGER 3 1.0
 """
 import concurrent.futures as cf, json, random, sys
 from pathlib import Path
 import flow
 
-run, name, times, cap = sys.argv[1], sys.argv[2], int(sys.argv[3]), float(sys.argv[4])
+PLANTS = "--no-plants" not in sys.argv
+A = [a for a in sys.argv[1:] if a != "--no-plants"]
+run, name, times, cap, workers = A[0], A[1], int(A[2]), float(A[3]), int(A[4]) if len(A) > 4 else 6
 model = getattr(flow, name)
 src = flow.HERE / "runs" / run
 out = flow.HERE / "runs" / ("%s-vs-%s" % (run, model[0].split("/")[-1]))
@@ -34,7 +36,7 @@ for i, recs, said, _ in jobs:
     good += [(i, recs, r) for r in recs if r["id"] not in {q.get("record") for q in said}]
 rnd.shuffle(good)
 plants = []
-for kind in flow.PLANTS * 2:
+for kind in flow.PLANTS * 2 * PLANTS:
     hit = next((g for g in good if flow.plant(g[2], kind)), None)
     if hit:
         good.remove(hit)
@@ -44,12 +46,16 @@ log = flow.Log(out, cap)
 
 def ask(job):
     i, recs, _, n = job
-    a = flow.ask(log, "%s#%s" % (i, n), "challenge", model, flow.CHALLENGE, flow.challenge_prompt(S[i], recs))
+    try:
+        a = flow.ask(log, "%s#%s" % (i, n), "challenge", model, flow.CHALLENGE, flow.challenge_prompt(S[i], recs))
+    except flow.Stop as x:          # keep what came back before the limit
+        print("  not asked:", i, n, x)
+        a = None
     p = (a or {}).get("problems")
     return job, p if isinstance(p, list) else None
 
 
-with cf.ThreadPoolExecutor(6) as ex:
+with cf.ThreadPoolExecutor(workers) as ex:
     same = list(ex.map(ask, [(i, r, p, n) for i, r, p, _ in jobs for n in range(times)]))
     caught = list(ex.map(ask, [(i, r, k, "plant %s %s" % (k, t)) for i, r, k, t in plants]))
 ids = lambda p: {q.get("record") for q in flow.serious(p) if isinstance(q, dict)}
