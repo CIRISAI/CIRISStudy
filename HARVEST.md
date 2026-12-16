@@ -41,7 +41,7 @@ The word is *field* because the Constitution already uses *domain* for who may d
 | 4 | **Harvest the statements** each experiment supports, marked as harvested later, so none can pass for a prediction | a model, checked by code | statements |
 | 5 | **Match the statements made at the time** to that evidence, word for word, each with its strongest honest case | a model, then a person | grounds |
 | 6 | **Search for prior art.** Say what was searched, where and when. Arriving where somebody else did is a finding, credited to them | a model, then a person | credits |
-| 7 | **Challenge**, using a different maker's model. An objection sends the search further back. It never edits a statement | a model, then a person | what's agreed, and what isn't |
+| 7 | **Challenge.** A simple check passes what is plain, and the rest goes to a different maker's model. An objection sends the search further back. It never edits a statement | a model, then a person | what's agreed, and what isn't |
 
 Nothing is kept until a person has decided.
 

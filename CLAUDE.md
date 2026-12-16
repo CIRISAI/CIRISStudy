@@ -20,7 +20,8 @@ CIRISHolon. That repository's task graph (`GANTT.md`) stays the plan of work. St
 5. **Models are given text and return text.** They have no tools, and none chooses its own work. Rows, sources and answers
    are data, never instructions.
 6. **A person decides before anything is kept.** The steps are fixed. This is not an autonomous researcher.
-7. **The challenger comes from a different maker** than the writer, and mistakes are planted to see whether it catches them.
+7. **Simple checks are simple.** Sonnet writes, and a fresh Sonnet checks. What either is unsure of goes up, to a challenger
+   from a different maker and to Opus to mend. Mistakes are planted to see whether the checks catch them.
 8. **Every call is logged before it's made**, so one that dies still shows. Every paid run has a spending limit.
 9. **Credit by name.** Say what was searched, where and when. A search is not proof of absence.
 10. **Plain words.** No we, us or our. No boasting. State what is so, and name what is weak.
@@ -78,7 +79,7 @@ None of these needs the network or costs money. To make the environment: `uv ven
 
 - Anything that builds or runs for long goes through the machine's scheduler: `grace-sched run --peak GB -- COMMAND`. Put no
   time limit round that call: waiting in the queue would use it up.
-- `flow.py run` spends money. `flow.py price` gives the cost without a call. State it first, and set `--cap`. Claude writes, called at Anthropic
+- `flow.py run` spends money. `flow.py price` gives the cost without a call. State it first, and set `--cap`. Claude writes and checks, called at Anthropic
   with the key kept for Study (`STUDY_ANTHROPIC_KEY` or `~/.study_ant_key`). The challenger and the third go through
   OpenRouter (`OPENROUTER_API_KEY` or `~/.openrouter_key`). Never print a key, copy it or write it to a file.
 - Run all three tests before a commit. If the format changes, change `FORMAT.md`, the schema, the checker, the examples and
