@@ -73,7 +73,7 @@ evidence for `slashing:*`.
 
 | Test | Today |
 |---|---|
-| **T1** published, pinned rules, kept apart from verdicts | **not yet:** the format is written, and this repository is private |
+| **T1** published, pinned rules, kept apart from verdicts | **not yet:** the format is written and public, and isn't frozen |
 | **T2** names a mechanism, not a quality | passes: it names a kind of record and whether its checks held |
 | **T3** old verdicts can be checked again | passes: `:v1`, `spec` and the pinned digests, with a checker to run again |
 | **T4** never the sole evidence for `slashing:*` | passes: the entry says so |

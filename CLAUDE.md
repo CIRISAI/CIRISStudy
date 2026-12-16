@@ -88,7 +88,6 @@ None of these needs the network or costs money. To make the environment: `uv ven
 - Run all three tests before a commit. If the format changes, change `FORMAT.md`, the schema, the checker, the examples and
   the tests together.
 
-## Before this repository is made public
+## This repository is public
 
-- Every credit marked "not checked" in `CREDITS.md` is read, or taken out.
-- AGT-039 and RAT-003 are shown to the research lead first.
+Nothing private goes in: no keys, no session text, nothing from a private repository. A credit says whether its source was read.
