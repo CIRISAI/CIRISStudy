@@ -24,7 +24,11 @@ store, files = HERE / "store", {}
 (store / "experiments").mkdir(parents=True, exist_ok=True)
 
 for e in table("evidence.tsv"):
-    files["sha-256:" + e["sha256"]] = {"digest": "sha-256:" + e["sha256"], "kind": e["kind"], "repo": data["repo"], "commit": e["commit"], "at": e["path"]}
+    d = "sha-256:" + e["sha256"]
+    if d in files:                          # the same bytes in a second place, such as a version and its copy in history/
+        files[d].setdefault("also", []).append({"kind": e["kind"], "commit": e["commit"], "at": e["path"]})
+    else:
+        files[d] = {"digest": d, "kind": e["kind"], "repo": data["repo"], "commit": e["commit"], "at": e["path"]}
 for p in sorted((HERE / "recovered").glob("*.rs")):
     d = digest(p.read_bytes())
     files.setdefault(d, {"digest": d, "kind": "recovered", "path": "../recovered/" + p.name})
