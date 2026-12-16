@@ -1,0 +1,3002 @@
+{
+ "repo": "CIRISAI/CIRISLock",
+ "commit": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "experiments": [
+  {
+   "id": "lock.v1.review1",
+   "asked": "does lock version 1 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "report_sha256": "65d7126f536f8a8a65279fca56f242f5f40362538a675a77376405b02b8af878",
+   "object": "history/cirislock_v1_broken.rs",
+   "object_sha256": "65fe40e403d97e91700ce24ab179ce1c8b94b1005a43476f1839dfb4a716f873",
+   "beside": null,
+   "date": "2026-12-06T12:24:17-06:00",
+   "commit": "cae7364dcf067742aeff5bc4415746de92c81e53",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": false,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack1_tests.rs"
+   ],
+   "declared": null,
+   "found": {
+    "critical": 2,
+    "high": 1,
+    "medium": 6,
+    "high (wording)": 1,
+    "high (the reference does not implement the spec)": 1,
+    "low": 1,
+    "wording": 1
+   },
+   "verdict": "## Verdict: broken",
+   "answered_by": {
+    "missing": "the report has no list of answers"
+   },
+   "answers": []
+  },
+  {
+   "id": "lock.v2.review2",
+   "asked": "does lock version 2 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_2.md",
+   "report_sha256": "47ff93b55c0b651b41e1180ff24d3e4cd3d7104da3dab862499feb232334ca27",
+   "object": "history/cirislock_v2_broken.rs",
+   "object_sha256": "3a1f7581353c8d275db93273dd0ae0cb78d49efa9a611dd25fd47b99919ffa4d",
+   "beside": null,
+   "date": "2026-12-06T12:24:17-06:00",
+   "commit": "cae7364dcf067742aeff5bc4415746de92c81e53",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack2_tests.rs"
+   ],
+   "declared": null,
+   "found": {
+    "high": 2,
+    "medium": 3,
+    "medium (specification)": 1,
+    "low": 3,
+    "wording": 1
+   },
+   "verdict": "## Verdict: broken",
+   "answered_by": {
+    "missing": "the report has no list of answers"
+   },
+   "answers": []
+  },
+  {
+   "id": "lock.v3.review3",
+   "asked": "does lock version 3 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_3.md",
+   "report_sha256": "8473d946f1e27ac40587065c3d906af459639f238d4e1afb522c6269f5fbcc46",
+   "object": "history/cirislock_v3.rs",
+   "object_sha256": "7c32e9caf2c8925ffe8cddf39a8684220628e1dc06471926f6c1aeae1406e32c",
+   "beside": null,
+   "date": "2026-12-06T12:24:17-06:00",
+   "commit": "cae7364dcf067742aeff5bc4415746de92c81e53",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": false,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack3_tests.rs"
+   ],
+   "declared": null,
+   "found": {
+    "medium": 2,
+    "medium (specification against code)": 1,
+    "low to medium": 1,
+    "low": 1,
+    "low (specification)": 1,
+    "wording": 1
+   },
+   "verdict": "## Verdict: sound after these fixes",
+   "answered_by": {
+    "missing": "the report has no list of answers"
+   },
+   "answers": []
+  },
+  {
+   "id": "lock.v4.review4",
+   "asked": "does lock version 4 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_4.md",
+   "report_sha256": "41154b8afb3b5951475a77da0a9e7e6c8a85b69566d21ebc757c203765f2ed49",
+   "object": "history/cirislock_v4.rs",
+   "object_sha256": "9aa572cbd159b01d3e0ce6c3a3885df86f704fe91d271b9848571e9c71c47615",
+   "beside": null,
+   "date": "2026-12-13T12:26:17-06:00",
+   "commit": "13ba0a7d024016a51f83423f81aed4e24f15f5d1",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack4_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 3,
+    "overstated": 4
+   },
+   "found": {
+    "fault": 3,
+    "overstated": 4
+   },
+   "verdict": "",
+   "answered_by": 5,
+   "answers": [
+    {
+     "finding": "F1",
+     "about": "A lagging mask counter seals in the clear",
+     "done": "A spent key slot records the mask counter. `load` refuses a state whose mask counter does not equal the one its last spent slot records, at the writer and the reader. Test `review4_a_mask_counter_that_lags_or_leads_is_refused_when_loaded`."
+    },
+    {
+     "finding": "F2",
+     "about": "A closed receiver keeps its pad until the next message",
+     "done": "The pad is wiped at the failure that reaches the limit. `load` refuses a closed or poisoned state that still holds pad. Test `review4_a_reader_that_reaches_its_limit_holds_no_pad_at_once`."
+    },
+    {
+     "finding": "F3",
+     "about": "Unwiped copies",
+     "done": "`check` wipes its copy of the public data; a refused `load` wipes what it read; `round_bytes` says its caller must wipe. Stack copies are still not wiped, and the README says so."
+    },
+    {
+     "finding": "O1",
+     "about": "The print bound",
+     "done": "The print is a new function: a polynomial over the field of 2^128 elements in which every bit of the pad takes part, the print key and an unused tail included. Its bound is argued at the head of the reference for a pad that differs in any bit, with the changer given every byte but the two print blocks. Tests `review4_pads_that_differ_in_any_bit_have_different_prints`, `review4_the_print_is_linear_in_the_pad_and_the_field_is_a_field`."
+    },
+    {
+     "finding": "O2",
+     "about": "\"Void the round in every order\"",
+     "done": "Reworded: every order in which both shares arrive before the pad is taken. Test `review4_a_share_that_comes_after_the_pad_was_taken_voids_nothing_and_the_print_shows_it`."
+    },
+    {
+     "finding": "O3",
+     "about": "`view_last_indep` proves nothing",
+     "done": "Removed. `view_all_count_eq` states the count with any one of the `n + 1` shares hidden, the last included. The header names `README.md`."
+    },
+    {
+     "finding": "O4",
+     "about": "The forgery argument",
+     "done": "Rewritten as the count over every key pair, grouped by the tag it shows. The number is unchanged."
+    },
+    {
+     "finding": "Unsure",
+     "about": "\"what it seals before the far end confirms is lost\"",
+     "done": "Reworded: it is refused there and never exposed."
+    }
+   ]
+  },
+  {
+   "id": "lock.v5.review5",
+   "asked": "does lock version 5 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "report_sha256": "70e83eb16ccf0cc6fbbc21765898a03b36a81d7ae1f978106718637f5fd55ead",
+   "object": "history/cirislock_v5.rs",
+   "object_sha256": "765c9b06a394bee2f68e040c41f0157ea64bd75ed287ce9e9768d3c28eacb2a1",
+   "beside": null,
+   "date": "2026-12-13T13:08:05-06:00",
+   "commit": "ad3cb5abfc2d033505ea3d0d529640b741cac819",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack5_checks.py",
+    "reports/attack5_print_small.py",
+    "reports/attack5_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 4,
+    "overstated": 5,
+    "gap": 6,
+    "doc": 6
+   },
+   "found": {
+    "fault": 4,
+    "overstated": 5,
+    "gap": 6,
+    "doc": 6
+   },
+   "verdict": "Verdict: **no break. Counts: BREAK 0, FAULT 4, OVERSTATED 5, GAP 6, DOC 6.** The reviewer notes that O1 could be argued a break.",
+   "answered_by": 6,
+   "answers": [
+    {
+     "finding": "F1",
+     "about": "A torn save seals the next message in the clear",
+     "done": "A stored state ends with a check keyed by the pad's print. A state made of pieces of two saves, or changed by someone who cannot read it, is refused as `Damaged`. Test `review5_a_torn_or_blindly_changed_state_is_refused`."
+    },
+    {
+     "finding": "F2",
+     "about": "Copies freed unwiped on error paths",
+     "done": "`load` copies nothing until the state has passed every check; `split` wipes on its early return; `save` and `round_bytes` allocate once."
+    },
+    {
+     "finding": "F3",
+     "about": "The leak detector saturates",
+     "done": "It counts in 32 bits, and the reviewer's leak is a fifth plant it must catch."
+    },
+    {
+     "finding": "F4",
+     "about": "A tear the other way strands the writer",
+     "done": "Such a state is now refused when loaded. The README says the direction is then finished."
+    },
+    {
+     "finding": "O1",
+     "about": "\"Never exposed\"",
+     "done": "`seal` and `stamp` take this end's own receiver and refuse until it has confirmed. The README states what remains: a first pad is made with whoever filled its every place (condition 5). Tests `review5_an_end_seals_only_when_its_own_receiver_has_confirmed`, `review5_a_first_pad_is_made_with_whoever_filled_every_place`."
+    },
+    {
+     "finding": "O2",
+     "about": "\"The receivers close\"",
+     "done": "Reworded: each receiver closes or never confirms."
+    },
+    {
+     "finding": "O3",
+     "about": "A comment about `load`",
+     "done": "Removed; the README lists what a reader of the state can do."
+    },
+    {
+     "finding": "O4",
+     "about": "What is not wiped",
+     "done": "Listed in full; the print is wiped when a pad is dropped."
+    },
+    {
+     "finding": "O5",
+     "about": "\"Nothing is spent on a refusal\"",
+     "done": "Reworded."
+    },
+    {
+     "finding": "G1",
+     "about": "Roles",
+     "done": "The same rule as O1: two ends with one role never confirm and never seal. The README says roles differ and how they are agreed."
+    },
+    {
+     "finding": "G2",
+     "about": "The stamp and the pad",
+     "done": "`Joiner::take_stamped` takes a growth round's pad only if the stamp checks. The README and the code say the stamped bytes of a growth round never travel."
+    },
+    {
+     "finding": "G3",
+     "about": "The reader's save",
+     "done": "Stated: the reader saves before it acts on a message, and what a stop between a refusal and its save gives away."
+    },
+    {
+     "finding": "G4",
+     "about": "The cost of saving",
+     "done": "Stated, with the numbers. A small record for the counters is owed."
+    },
+    {
+     "finding": "G5",
+     "about": "What a writer of the state can do",
+     "done": "Stated in full, and narrowed: a writer who cannot read the state is refused by the check."
+    },
+    {
+     "finding": "G6",
+     "about": "The smallest pad",
+     "done": "`MIN_PAD`, 1,056 bytes, stated. Test `review5_sizes_at_their_edges`."
+    },
+    {
+     "finding": "D1 to D6",
+     "about": "Wording",
+     "done": "Corrected."
+    }
+   ]
+  },
+  {
+   "id": "lock.v6.review6",
+   "asked": "does lock version 6 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_6.md",
+   "report_sha256": "ef520781899e39a38e5c604e0aa78471810411bbb57a9f842e02c6770eba6127",
+   "object": "history/cirislock_v6.rs",
+   "object_sha256": "9afbf5a695276ae8fe6cc61d05d2c078f2b4ba8f6a3cc952bdeae4ede8341b2b",
+   "beside": null,
+   "date": "2026-12-13T13:50:28-06:00",
+   "commit": "43aed4b5f5af7d2ef5ad28694868428cb33df47e",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack6_fuzz.rs",
+    "reports/attack6_tests.rs"
+   ],
+   "declared": {
+    "break": 2,
+    "fault": 0,
+    "overstated": 1,
+    "gap": 3,
+    "doc": 1
+   },
+   "found": {
+    "break": 2,
+    "overstated": 1,
+    "gap": 3,
+    "doc": 1
+   },
+   "verdict": "Verdict: **two breaks. Counts: BREAK 2, FAULT 0, OVERSTATED 1, GAP 3, DOC 1.** Both breaks are in what version 6 had added to answer the fifth review: the check on stored states, and the stamp that admits a growth round. The core held: the split, the forgery bound, the print.",
+   "answered_by": 7,
+   "answers": [
+    {
+     "finding": "B1",
+     "about": "A state changed by someone who cannot read it loads",
+     "done": "The claim is withdrawn. The check is stated as a guard against accidents: a state stored in pieces, or damaged. The README says that whoever can write the stored state owns the pad, able to read it or not, and that a check which held against a writer needs a key the store's writer cannot reach, which is owed to the device. A print that would key an empty check is made by no pad and accepted in no state. Test `review6_the_state_check_is_for_accidents_and_has_no_empty_key`, which also shows the whole-state replacement that nothing here refuses."
+    },
+    {
+     "finding": "B2",
+     "about": "An ordinary stamp admits a growth round",
+     "done": "A growth round has a stamp of its own kind, made only by `SendPad::stamp_round` over the shares a joiner holds. `check` refuses that kind, `take_stamped` accepts no other, and the kind is under the tag. Test `review6_an_ordinary_stamp_admits_no_growth_round`."
+    },
+    {
+     "finding": "O1",
+     "about": "The sentence side of B1",
+     "done": "Reworded as above, in the README and at `state_check`."
+    },
+    {
+     "finding": "G1",
+     "about": "A later message opened first loses a pending round",
+     "done": "Stated in the README and at `stamp_round` and `take_stamped`. Test `review6_a_message_opened_before_a_round_is_complete_loses_the_round`."
+    },
+    {
+     "finding": "G2",
+     "about": "`take` gave a growth round's pad without its stamp",
+     "done": "`Joiner::growth` makes a joiner whose `take` refuses (`WrongTake`); its pad comes only with the stamp, at both ends."
+    },
+    {
+     "finding": "G3",
+     "about": "A sender whose own receiver closed kept its half",
+     "done": "It is closed and wiped at its next `seal` or `stamp`, or at once by `close`; a closed sender's stored state holds no pad. Test `review6_a_sender_whose_own_receiver_closed_keeps_no_pad`."
+    },
+    {
+     "finding": "D1",
+     "about": "Two ends with one role",
+     "done": "Constraint 3 says it is for ends that took different roles, and the page says the two confirmations of same-role ends are the same bytes."
+    }
+   ]
+  },
+  {
+   "id": "lock.v7.review7",
+   "asked": "does lock version 7 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_7.md",
+   "report_sha256": "ff66ad80fbc526b7e47bf3d7244cf671a02dd658c8e917ed8aef53d7ddb92d98",
+   "object": "history/cirislock_v7.rs",
+   "object_sha256": "e6d1f47fc8d274adab6fc4f0467015ddfd900a4ff7fbeb19337a7c3d9ab29b05",
+   "beside": null,
+   "date": "2026-12-13T15:01:21-06:00",
+   "commit": "d1abfeafdca0541baade14870fb9687f15199b90",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack7_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 2,
+    "gap": 2,
+    "doc": 2
+   },
+   "found": {
+    "overstated": 2,
+    "gap": 2,
+    "doc": 2
+   },
+   "verdict": "Verdict: **no break and no fault. Counts: BREAK 0, FAULT 0, OVERSTATED 2, GAP 2, DOC 2.** The reviewer was unsure whether the first item should count as a break: the page did not forbid the use that it attacks. It is answered as if it were one.",
+   "answered_by": 8,
+   "answers": [
+    {
+     "finding": "O1",
+     "about": "The end that made a round's stamp took the round's pad from a joiner, and so from the roads",
+     "done": "`stamp_round` is gone. `SendPad::split_round` makes the shares and the stamp in one call, at the end that drew the new pad. No call gives the stamping end a pad from shares. Test `review7_the_end_that_stamps_a_round_made_it`. The README no longer says a round's stamp is made over no bytes of the caller's choosing: the caller draws the pad. It says who holds the pad before any share leaves."
+    },
+    {
+     "finding": "O2",
+     "about": "The print's argument gave the changer the far print",
+     "done": "Written again for what the changer sees: the sealed prints, whose masks and key slots it does not hold. The argument now says it rests on those. The same game is counted over every pad of a field of 16 elements, with the masks hidden and with them given (`review7_the_print_argument_counted_on_a_small_field`). The bound is unchanged."
+    },
+    {
+     "finding": "G1",
+     "about": "How a round's terms are agreed; nothing ties a growth joiner to an old pad",
+     "done": "The README states who makes a round, that its terms travel with the shares and are covered by the stamp, that a name is new, that each end keeps its role, and that which kind of round it is, is the caller's to say. `split_round` refuses the name of the pad it stamps under."
+    },
+    {
+     "finding": "G2",
+     "about": "A confirmation and an empty message opened alike",
+     "done": "`seal` refuses an empty message and `open` refuses a sealed message that says it is empty, so what opens empty is the far end's print and nothing else. Test `review7_what_opens_empty_is_a_print_and_nothing_else`."
+    },
+    {
+     "finding": "D1",
+     "about": "`Closed` and `Malformed` said less than they meant",
+     "done": "`Closed` is documented for each way a half closes. A pad whose print would key an empty check is refused as `Unfit`, by `pads` and by `split_round` before anything is spent. Test `review7_refusals_say_what_happened`."
+    },
+    {
+     "finding": "D2",
+     "about": "The shares `split` returns are the pad; \"sends its print once\"",
+     "done": "The README lists the shares among what the caller wipes, and says a print may be sent again."
+    },
+    {
+     "finding": "Unsure",
+     "about": "An injected growth share costs the old pad a counted failure",
+     "done": "Stated in the README and at `take_stamped`."
+    }
+   ]
+  },
+  {
+   "id": "lock.v8.review8",
+   "asked": "does lock version 8 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_8.md",
+   "report_sha256": "8b1c3acc65b45852ec7d472c5e95c7f314b68b054dae8601611e7bc438753567",
+   "object": "history/cirislock_v8.rs",
+   "object_sha256": "8be5c0c39d2ee2a51da0357bfbb1c6fc8fe5e3f6204eb45b00214cf7d6fd54d1",
+   "beside": null,
+   "date": "2026-12-13T18:18:26-06:00",
+   "commit": "5836040f4f774895e94e4173d895a62d03ebc637",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack8_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 2,
+    "gap": 3,
+    "doc": 2
+   },
+   "found": {
+    "overstated": 2,
+    "gap": 3,
+    "doc": 2
+   },
+   "verdict": "Verdict: **no break and no fault. Counts: BREAK 0, FAULT 0, OVERSTATED 2, GAP 3, DOC 2.**",
+   "answered_by": 9,
+   "answers": [
+    {
+     "finding": "O1",
+     "about": "The print's bound counted one try where the changer has one at each end",
+     "done": "The argument is written for a try at each end, the second made knowing how the first went. The bound is twice what it was, and the small-field game counts two tries."
+    },
+    {
+     "finding": "O2",
+     "about": "The first lines named three conditions where proof of origin needs five",
+     "done": "The first lines name five."
+    },
+    {
+     "finding": "G1",
+     "about": "The print's game let the changer add to a sealed print and no more",
+     "done": "The argument is written for any header and any body the changer gives an end, and for a changer that sees bodies before it chooses."
+    },
+    {
+     "finding": "G2 (a)",
+     "about": "A round's stamp was read after every share had been copied",
+     "done": "`take_stamped` reads and checks the stamp's header before it looks at the shares."
+    },
+    {
+     "finding": "G2 (b)",
+     "about": "A growth joiner took terms no round can have",
+     "done": "`Joiner::growth` refuses a length below the least pad and a round longer than the largest."
+    },
+    {
+     "finding": "G2 (c)",
+     "about": "One injected share could set a round's terms",
+     "done": "A joiner is told the road a share arrived by, and takes a share only from the road of its place."
+    },
+    {
+     "finding": "G3",
+     "about": "Nothing kept two rounds from one name",
+     "done": "A round's name ends in its maker's role, so two ends that make rounds at once never give them one name."
+    },
+    {
+     "finding": "D1",
+     "about": "A skipped key slot recorded zero, not the mask counter",
+     "done": "A key slot passed over records the mask counter as a slot used does."
+    },
+    {
+     "finding": "D2",
+     "about": "`Closed` named a case that returns `Conflict`",
+     "done": "The call that finds this end's own receiver holding a different pad returns `Conflict` and closes; later calls return `Closed`. The page says so."
+    }
+   ]
+  },
+  {
+   "id": "lock.v9.review9",
+   "asked": "does lock version 9 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "report_sha256": "af5d0008a0fd0f3d0896f5d89a56b66591a3428715176f16eef74601e6ef22c6",
+   "object": "history/cirislock_v9.rs",
+   "object_sha256": "fa4997492331a850a82becb0f8f56ddbe8ee0037a4cd0c825cd65cd441444882",
+   "beside": null,
+   "date": "2026-12-13T20:54:28-06:00",
+   "commit": "5daebf2af2b27cad9dda2b1490b2c1cf169a0034",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack9_tests.rs"
+   ],
+   "declared": {
+    "break": 1,
+    "fault": 0,
+    "overstated": 2,
+    "gap": 5,
+    "doc": 3
+   },
+   "found": {
+    "gap": 5,
+    "overstated": 2,
+    "break": 1,
+    "doc": 3
+   },
+   "verdict": "Verdict: **one break, of a property this page stated, and no fault. Counts: BREAK 1, FAULT 0, OVERSTATED 2, GAP 5, DOC 3.** The break costs no secret and no origin: two pads that gave the two ends opposite roles let two rounds take one name.",
+   "answered_by": 10,
+   "answers": [
+    {
+     "finding": "G1",
+     "about": "The rule to save before sending named only sealed messages; a stamp spends a key slot too",
+     "done": "A writer saves before anything it made leaves: its print, a sealed message, a stamp, or a round's shares and stamp (README condition 3, `SendPad::save`)."
+    },
+    {
+     "finding": "O1",
+     "about": "A growth round was said to prove who speaks under the new pad",
+     "done": "It says who drew the new pad. Whoever saw every road of the round holds it too and can read and speak as either end under it (README, the growth round and condition 5)."
+    },
+    {
+     "finding": "O2",
+     "about": "The print's bound counted one try at each end; a try a tag refuses leaves the end open",
+     "done": "The argument counts every try an end is given: at most `2^16 + 1` at each end and one more for each stop before a refusal was stored. The bound is `(2^16 + 1 + s) (N/8 + 8) / 2^128`: below `2^-94` at 1 MiB and `2^-84` at the cap, with `s` below `2^15`."
+    },
+    {
+     "finding": "B1",
+     "about": "Two pads that gave the ends opposite roles let two rounds share a name",
+     "done": "Roles are fixed for the pair, the same for every pad it shares: the end whose name sorts first is A."
+    },
+    {
+     "finding": "G2",
+     "about": "A round could take the name of another pad the pair holds",
+     "done": "A round's name differs from every pad the pair holds or has held, first pads included; each end keeps one count for the pair. Names are unique within a pair."
+    },
+    {
+     "finding": "G3",
+     "about": "Received shares were not among the things the caller wipes",
+     "done": "They are, once handed to `add`."
+    },
+    {
+     "finding": "G4",
+     "about": "Combining a strong and a weak pad was not specified",
+     "done": "One length, byte for byte from the start, a new name, and the bytes of each spent by it; what reuse gives away is stated."
+    },
+    {
+     "finding": "G5",
+     "about": "How the two ends number their roads was not written",
+     "done": "In the road report's order, at both ends; ends that differ make no pad."
+    },
+    {
+     "finding": "D1",
+     "about": "A stamp of another kind was counted when its counter was out of range",
+     "done": "Code: `admit_stamp` reads the kind before the counter and offset, so such a stamp is refused uncounted (`review9_a_stamp_of_another_kind_is_refused_uncounted_whatever_its_counter`, which fails on version 9). `open`'s comment names the counted probes."
+    },
+    {
+     "finding": "D2",
+     "about": "A lagging key counter is refused when used, said of both halves",
+     "done": "Said of the writer; a reader refuses a spent slot and opens the next."
+    },
+    {
+     "finding": "D3",
+     "about": "The node keeps more than its pads and counters",
+     "done": "The round-name count, joiners in flight with their shares, and messages held back while a round is in flight are listed."
+    }
+   ]
+  },
+  {
+   "id": "lock.v10.review10",
+   "asked": "does lock version 10 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "report_sha256": "b002384e8c1303dee165c20ba72e2fc1cc3c44547a6eff5c32d3a4b25e767bef",
+   "object": "history/cirislock_v10.rs",
+   "object_sha256": "d19f2a78fee74d0a72b8f378f07c029b4a991150c9610b9240b5019462e32593",
+   "beside": null,
+   "date": "2026-12-13T22:07:03-06:00",
+   "commit": "deb88985ba6fffb7ad0fdff3d6cc1256caf23e30",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack10_tests.rs"
+   ],
+   "declared": {
+    "break": 1,
+    "fault": 0,
+    "overstated": 1,
+    "gap": 5,
+    "doc": 4
+   },
+   "found": {
+    "break": 1,
+    "overstated": 1,
+    "gap": 5,
+    "doc": 4
+   },
+   "verdict": "Verdict: **one break, of what this page said a first pad rests on, and no fault. Counts: BREAK 1, FAULT 0, OVERSTATED 1, GAP 5, DOC 4.** A party that read every road but one, and put its own share first on that one, holds the pad the joining end takes. No code can refuse it; the page had said only someone who filled every place could.",
+   "answered_by": 11,
+   "answers": [
+    {
+     "finding": "B1",
+     "about": "A party that read every road but one and filled that one holds the joining end's first pad, and no print shows it",
+     "done": "What a first pad rests on is that no one party saw or filled every road: the head of the README, its roads and its weak pads, constraint 2's late share, constraint 5's conditions, condition 5, the five things no code refuses, and what the lock makes plain about watching and tampering. The print argument at the head of the reference states the changer it covers, one with a place whose share it neither saw nor filled. The reviewer's test is in the reference as `review10_one_road_filled_and_the_rest_watched_is_the_far_end_of_a_first_pad`. The link's page says the same of a first round."
+    },
+    {
+     "finding": "O1",
+     "about": "The print game's run was said to cover the changer's best play; it counts 17 differences",
+     "done": "\"for 17 differences, each with the mask block and the body searched in full\"."
+    },
+    {
+     "finding": "G1",
+     "about": "Nothing said which joiner a round's stamp is tried on",
+     "done": "The round's terms travel beside its stamp, unchecked. The end tries it on the joiner of those terms once every share has arrived, and on the other joiners of that name only if it fails; each wrong try is one of the old pad's counted failures."
+    },
+    {
+     "finding": "G2",
+     "about": "How first pads and ends are named",
+     "done": "Every pad, a round's, a first pad over roads or one traded at contact, is named by the end that drew its bytes, from that end's one count for the pair, with its role in the lowest bit. An end's name is the one the layer above knows the device by, the same at both ends."
+    },
+    {
+     "finding": "G3",
+     "about": "The reader's save rule named only a message that opens",
+     "done": "A reader saves after a message opens or a stamp checks (`check`, `take_stamped`), before it acts on either; `RecvPad::save` says the same."
+    },
+    {
+     "finding": "G4",
+     "about": "`Joiner::new` took terms no pad can have",
+     "done": "It refuses a length of zero or above `MAX_PAD`; it keeps any count from 2 and short lengths, because the link joins 32 bytes with it. It holds only the shares that arrive, and the layer above bounds what it is offered. `review10_damage_to_a_length_is_malformed_and_a_first_joiner_takes_only_pad_lengths`."
+    },
+    {
+     "finding": "G5",
+     "about": "The node was said to keep joiners, which are not stored",
+     "done": "The node keeps the shares of rounds in flight as they arrived with their roads, adds them again to new joiners after a stop, and wipes them once the pad is taken or the round is void."
+    },
+    {
+     "finding": "D1",
+     "about": "\"44 tests\"",
+     "done": "53."
+    },
+    {
+     "finding": "D2",
+     "about": "\"Only the stamp travels\"",
+     "done": "Each share travels on its own road; the shares joined, which are the new pad, never travel."
+    },
+    {
+     "finding": "D3",
+     "about": "\"The only cryptography on the wire\"",
+     "done": "In the lock; the link adds HMAC-SHA256."
+    },
+    {
+     "finding": "D4",
+     "about": "The `Damaged` doc",
+     "done": "Damage to a length the state is read by is `Malformed`, refused as well."
+    }
+   ]
+  },
+  {
+   "id": "lock.v11.review11",
+   "asked": "does lock version 11 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_11.md",
+   "report_sha256": "8edd2de390cfac235027bccd60be9a424441181939d4deb89d800d054a67b732",
+   "object": "history/cirislock_v11.rs",
+   "object_sha256": "43e8d141f04b8f83b650854696a551d21311387e7e05d16ea8d630c992e61b6c",
+   "beside": null,
+   "date": "2026-12-14T10:20:24-06:00",
+   "commit": "58388ebf4bf087af73531d9358db4796265dc825",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack11_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 2,
+    "gap": 3,
+    "doc": 3
+   },
+   "found": {
+    "overstated": 2,
+    "gap": 3,
+    "doc": 3
+   },
+   "verdict": "Verdict: **no break and no fault. Counts: BREAK 0, FAULT 0, OVERSTATED 2, GAP 3, DOC 3.** The count of tries in the print's argument followed one history, where a print that opens and differs closes its end and the tries at the other end may be made knowing when. The reviewer argued this from the text and built no counterexample.",
+   "answered_by": 12,
+   "answers": [
+    {
+     "finding": "O1",
+     "about": "The print bound's count of tries followed the one history in which every try is refused; a print that opens and differs closes its end, and later tries at the other end may be made knowing when",
+     "done": "The count takes a close at any try. A history is the tries made and which of them closed an end; a try is made after at most `1 + c` closes, where `c` counts the stops that lost a close; so there are fewer than `(2n + 1)^(2 + c)` tries over all histories, each a function of what the changer has seen. The bound is `(2n + 1)^(2 + c) (N/16 + 4) / 2^128`, with `n = 2^16 + 1 + s`: below `2^-76` at 1 MiB and `2^-66` at the cap with `s` below `2^15` and no close lost. It was stated as `2^-94` and `2^-84`. It still uses nothing a tag proves."
+    },
+    {
+     "finding": "O2",
+     "about": "The lists of conditions left out a stored state someone else can read, and a growth round whose every road one party saw",
+     "done": "The head says the stored state stays its own \"to read and to write\". The list of what no code can refuse says \"a stored state that someone else can read or write\" and \"a pad made over roads every one of which one party saw or, for a first pad, filled\"."
+    },
+    {
+     "finding": "G1",
+     "about": "Nothing said how the layer above tells a first pad from a growth round",
+     "done": "An end that holds a confirmed pad with a peer takes shares in that peer's name only through `Joiner::growth`, and makes a first pad with that peer again only on its own person's act. A share cannot say which it is: before a first pad nothing has checked what a share says of itself."
+    },
+    {
+     "finding": "G2",
+     "about": "Nothing ordered the storing of what a round produces",
+     "done": "The maker stores the new pad and its count of names before any share or the stamp leaves. The reader stores the pad `take_stamped` gave it before its own state, or in one write with it: the older state takes the same stamp again and gives the same pad. A round run again is a new round. `review11_a_rounds_pad_is_stored_before_the_readers_state` runs both orders."
+    },
+    {
+     "finding": "G3",
+     "about": "No naming rule for a pad no single end drew",
+     "done": "A pad that both ends' bytes went into, a combination or a pad both drew at contact, is named by the end that proposes it, from its one count for the pair, as it names a pad it drew."
+    },
+    {
+     "finding": "D1",
+     "about": "\"Each stamp tried on a joiner it was not made for is … counted\"",
+     "done": "Counted on a full joiner of the stamp's own count times length. On a joiner of another count times length it is `Malformed`, and on one not yet full `NotReady`; neither is counted (`review11_a_stamp_on_a_joiner_of_other_terms_is_refused_uncounted`)."
+    },
+    {
+     "finding": "D2",
+     "about": "The Lean file's head said more of `last_share_bij` than it states",
+     "done": "The head gives the statement, `x ↦ s - x` is a bijection for any `s`, and says the reading for fixed other shares is not a statement of the file."
+    },
+    {
+     "finding": "D3",
+     "about": "The `Conflict` and `Closed` docs, and condition 4, on a receiver that met a different print",
+     "done": "Such a receiver is wiped at once and answers `Conflict` to every later `open`, `check` and `take_stamped`; `Closed` is the sending half's answer after its own `Conflict`."
+    }
+   ]
+  },
+  {
+   "id": "lock.v12.review12",
+   "asked": "does lock version 12 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_12.md",
+   "report_sha256": "d7a27ac34693723bcf37420083d4492843bd87488e0fc078873f4b2e49703791",
+   "object": "history/cirislock_v12.rs",
+   "object_sha256": "329984d8ea3e06eef1227795697cc31a73da10ba8bf3da38aee0eea368f1879d",
+   "beside": null,
+   "date": "2026-12-14T14:04:59-06:00",
+   "commit": "d7b6dc4fba9d691cc2feda98978092633c67dd34",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack12_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 1,
+    "overstated": 1,
+    "gap": 3,
+    "doc": 5
+   },
+   "found": {
+    "gap": 3,
+    "fault": 1,
+    "overstated": 1,
+    "doc": 5
+   },
+   "verdict": "Verdict: **no break. Counts: BREAK 0, FAULT 1, OVERSTATED 1, GAP 3, DOC 5.** The fault: a receiver that met another print answered some later calls with another refusal than `Conflict`, where the page said every one. The weightiest gap: nothing said a stored pad is cut once, and a pad cut twice seals two messages under one mask and one key slot. Both came from sentences version 12 added.",
+   "answered_by": 13,
+   "answers": [
+    {
+     "finding": "GAP-1",
+     "about": "Nothing said a stored round pad is cut once",
+     "done": "**A pad's name is cut once** (README condition 3): an end cuts a pad with `pads` once for its name; before it cuts one it looks for stored states under that name, and where they exist keeps them and wipes the bytes it was given; it deletes a stored pad once the two states cut from it are stored. `review12_a_pad_name_cut_twice_seals_two_messages_under_one_mask` keeps the hazard as a test."
+    },
+    {
+     "finding": "FAULT-1",
+     "about": "A receiver that met another print answered `Malformed` or `WrongTake` to some later calls",
+     "done": "`open`, `check` (through `admit_stamp`) and `take_stamped` read the receiver's state first and answer `Conflict` before any other check. `review12_a_receiver_that_met_another_print_answers_conflict_first`; a mutant without the line in `open` fails it."
+    },
+    {
+     "finding": "GAP-2",
+     "about": "Nobody was named as holding back messages during a round",
+     "done": "The sender holds what follows: it seals nothing more under the old pad until the far end's print of the new pad opens, or until it gives the round up after a time it sets. The receiver cannot hold back, since a share proves nothing before the stamp. `split_round`'s doc says the same."
+    },
+    {
+     "finding": "GAP-3",
+     "about": "The stamp of a round in flight was not kept, though a stop needs it",
+     "done": "The node keeps each round's stamp with its shares, and wipes both once the round's pad is stored or the round is void; it keeps a round's pad until the two states cut from it are stored. Where states cut from a pad are already stored, the pad taken again is wiped, not cut."
+    },
+    {
+     "finding": "OVERSTATED-1",
+     "about": "\"Spoils no other\" holds only below the joiners' limit",
+     "done": "\"Below that number ... spoils no other. Past it, the round's own terms may find no joiner: whoever is on one road can fill the joiners that way, as it can void the round by a share of its own.\""
+    },
+    {
+     "finding": "DOC-1",
+     "about": "Ends that number roads differently do not refuse every share",
+     "done": "They refuse the share of every road they number differently, and make no pad (`review12_ends_that_number_roads_differently_make_no_pad`)."
+    },
+    {
+     "finding": "DOC-2",
+     "about": "A growth round's stamped bytes do travel",
+     "done": "A growth round's shares travel in the clear, each on its own road, and whoever is on a road sees that road's share; the new pad is all of them together and never travels whole."
+    },
+    {
+     "finding": "DOC-3",
+     "about": "A print sent again does change something",
+     "done": "It is a message in the sender's order, and opened at the far end it passes over what was sealed before it and had not yet arrived (`review12_a_print_sent_again_passes_over_what_was_sealed_before_it`)."
+    },
+    {
+     "finding": "DOC-4",
+     "about": "`split_round` can spend the whole sending half on a refusal",
+     "done": "Its doc names that case: where this end's own receiver has closed or met another print, the whole sending half is closed and wiped (`Conflict`, then `Closed`)."
+    },
+    {
+     "finding": "DOC-5",
+     "about": "Two times to wipe received shares",
+     "done": "One: once the round's pad is stored or the round is void; until then the node keeps them, and the round's stamp, to add again after a stop."
+    }
+   ]
+  },
+  {
+   "id": "lock.v13.review13",
+   "asked": "does lock version 13 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "report_sha256": "5cd660a77426cd42d8de16c86583820f92725691b427a6112613931485b23568",
+   "object": "history/cirislock_v13.rs",
+   "object_sha256": "021b3b861d1e279d706bd241741c5f942d36fe108a8227d16da770eae43f965f",
+   "beside": null,
+   "date": "2026-12-14T15:23:38-06:00",
+   "commit": "af61933a2737ec44def4bddbfa149b9f579186c5",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack13_tests.rs"
+   ],
+   "declared": {
+    "break": 1,
+    "fault": 1,
+    "overstated": 2,
+    "gap": 4,
+    "doc": 3
+   },
+   "found": {
+    "break": 1,
+    "overstated": 2,
+    "gap": 4,
+    "fault": 1,
+    "doc": 3
+   },
+   "verdict": "Verdict: **one break, of what this page said a growth round rests on. Counts: BREAK 1, FAULT 1, OVERSTATED 2, GAP 4, DOC 3.** A round's stamp refuses a filled road only against a filler that does not hold the stamping pad. Whoever already holds that pad, having watched every road of the round that made it, fills every road of the next round with its own shares and stamps them, and the far end takes them as the maker's: a weak pad someone else holds never heals.",
+   "answered_by": 14,
+   "answers": [
+    {
+     "finding": "B1",
+     "about": "Whoever holds the pad that stamps a round can fill every road of it",
+     "done": "What a pad rests on is that no party other than the two ends saw or filled every road of its making, nor of any round behind it back to a pad traded at contact (the head, the weak pads paragraph, both condition lists). A round's stamp refuses a filled road only against a filler that does not hold the stamping pad; a pad someone else holds stays theirs through every round grown from it, and only a pad traded at contact, or one combined with such a pad, ends that. The integrity paragraph and \"what the lock makes plain\" say the new pad is one an end that holds the old pad drew, the far end only where nobody else holds the old pad. `review13_a_holder_of_the_stamping_pad_fills_every_road_of_a_later_round` keeps the history."
+    },
+    {
+     "finding": "O1",
+     "about": "A stamp under a held pad tells which pad a round made",
+     "done": "The tag's bound holds against whoever has not seen its key slot; whoever holds the pad that stamps a round has, and gets two equations in the shares it did not see (`review13_a_stamp_under_a_held_pad_tells_which_pad_a_round_made`)."
+    },
+    {
+     "finding": "G1",
+     "about": "A stored state is not tied to its peer",
+     "done": "Both halves give `pad_id()` and `dir()`. The node stores each state under its peer and checks both after `load`, since names are unique only within a pair (`review13_a_stored_state_names_its_pad_and_not_its_peer`)."
+    },
+    {
+     "finding": "G2",
+     "about": "\"Holds a confirmed pad\" after a close or a spend",
+     "done": "\"Holds, or has held, a confirmed pad with a peer\"."
+    },
+    {
+     "finding": "F1",
+     "about": "An empty `seal` neither closed nor answered `Closed`",
+     "done": "`seal` reads `may_send` before the message (`review13_an_empty_seal_closes_and_answers_closed`; the old order fails it)."
+    },
+    {
+     "finding": "G3",
+     "about": "Cut once, when only one of the two states was stored",
+     "done": "The two states cut from a pad are stored in one write, before anything made under either leaves."
+    },
+    {
+     "finding": "G4",
+     "about": "Giving a round up was undefined",
+     "done": "It ends the holding back and nothing else: the maker keeps the new pad's states, so a print of it that opens later confirms it. Until then the maker keeps the round's shares and stamp, sends them again after a stop, and sends no print of the old pad, which would pass over the stamp."
+    },
+    {
+     "finding": "O2",
+     "about": "\"Nobody else can know it exists\"",
+     "done": "Nothing was sent in a strong pad's making; once used, its name in every header shows that a pad not made over roads exists."
+    },
+    {
+     "finding": "D1",
+     "about": "\"No one party saw or filled every road\" is broken by the two ends",
+     "done": "\"No party other than the two ends\"."
+    },
+    {
+     "finding": "D2",
+     "about": "Denials are not among the five",
+     "done": "Said: they cost a pad or a round, never a secret, and are listed under what the lock makes plain."
+    },
+    {
+     "finding": "D3",
+     "about": "Two code docs said more than the code",
+     "done": "`open`'s doc names the print that opens and differs, which wipes the receiver; `split_round`'s says `Conflict`, or `Closed` where the receiver closed by failures."
+    }
+   ]
+  },
+  {
+   "id": "lock.v14.review14",
+   "asked": "does lock version 14 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "report_sha256": "402904ac361ef18b3b871623e9a944197b14e51b62f10118ba75c1637ced1633",
+   "object": "history/cirislock_v14.rs",
+   "object_sha256": "2cbb75c9f81698b3ede4ae0847cdfa37e9559bbaf711a35dc30cac740edfaa40",
+   "beside": null,
+   "date": "2026-12-14T19:57:31-06:00",
+   "commit": "177470006e1529a29eebeba8b896f405a0e627d1",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack14_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 3,
+    "gap": 4,
+    "doc": 4
+   },
+   "found": {
+    "overstated": 3,
+    "gap": 4,
+    "doc": 4
+   },
+   "verdict": "Verdict: **no break and no fault. Counts: BREAK 0, FAULT 0, OVERSTATED 3, GAP 4, DOC 4.** The head of the page let a meeting heal a pad the new bytes never entered, where the body asks that the pad be grown from or combined with a pad traded at contact. And the check version 14 named for a loaded state checks nothing: a pad's name and direction are the same for two peers' pads.",
+   "answered_by": 15,
+   "answers": [
+    {
+     "finding": "O1",
+     "about": "The head said a pad is safe \"since the two last traded at contact\"; the body asks more",
+     "done": "The head, the list of conditions and the reference's head say what the body says: no party other than the two ends saw or filled every road of a pad's making or of any round behind it, back to a pad traded at contact that it was grown from or combined with."
+    },
+    {
+     "finding": "O2",
+     "about": "`pad_id` and `dir` do not tell two peers' pads apart",
+     "done": "A stored state is bound to its pair by its own check. `save_for(pair)` and `load_for(state, pair)` cover the pair's bytes, which are not stored, with the state's check: a state stored for one pair and loaded for another is refused, `Damaged`. With no pair named the check is as before. `review14_a_state_stored_for_one_pair_is_refused_for_another`; a copy of the reference whose check ignores the pair fails it."
+    },
+    {
+     "finding": "O3",
+     "about": "Closing a pad by forgeries also ends its growth",
+     "done": "Said, under what the lock makes plain: the closed end stamps no round and takes none, the far end is not told, and the pair then meets or makes a first pad over roads, as weak as its roads (`review14_closing_a_receiver_ends_growth_in_both_directions`)."
+    },
+    {
+     "finding": "G1",
+     "about": "The node must keep that it ever held a confirmed pad with a peer",
+     "done": "Added to what the node keeps, stored before the first print of a pad with that peer opens."
+    },
+    {
+     "finding": "G2",
+     "about": "Combining a strong pad with a weak one is not specified far enough to build",
+     "done": "The page says so: how two ends agree which strong bytes a combination takes, and where the unspent strong bytes and their place are kept, is OWED, and is listed under what the lock is not yet. It states what any combination keeps: its weak bytes are those of a stamped round, never a first pad's."
+    },
+    {
+     "finding": "G3",
+     "about": "The forgery bound left out stops",
+     "done": "A stop before a failure was stored gives the forger that try again: `65,536 + s` tries, and with `s` below `2^15` the total stays below `2^-71`."
+    },
+    {
+     "finding": "G4",
+     "about": "Byte formats, the order of names, a stamp with no joiner",
+     "done": "How a share and a round's terms are written on a road is the layer above's. One name sorts before another by its bytes, a name that starts a longer one first. A stamp whose terms match no joiner is kept until shares arrive or the round is given up, tried on nothing and not counted."
+    },
+    {
+     "finding": "D1",
+     "about": "\"At least 1,056\" bytes with any number of roads",
+     "done": "A round has at most 992 roads."
+    },
+    {
+     "finding": "D2",
+     "about": "Three lists of \"five\" that differ",
+     "done": "The head's five are the five numbered under \"What must be true\". The list of what no code can refuse no longer gives a count."
+    },
+    {
+     "finding": "D3",
+     "about": "The print argument's list of answers, and a print that is refused",
+     "done": "The reference notes `Unfit` and what it moves: less than `2^-59`."
+    },
+    {
+     "finding": "D4",
+     "about": "A closed sender handed another pad's receiver answered `NotForThisPad`",
+     "done": "`may_send` reads `closed` first (`review14_a_closed_sender_answers_closed_whatever_receiver_it_is_handed`)."
+    }
+   ]
+  },
+  {
+   "id": "lock.v15.review15",
+   "asked": "does lock version 15 hold under a hostile read",
+   "report": "reports/ATTACK_REPORT_15.md",
+   "report_sha256": "b80e4543436a40def8077e5487ccfba7d5631a259b3020a7b1b54e1191810294",
+   "object": "history/cirislock_v15.rs",
+   "object_sha256": "5ec79442fdde2bdce4de3a3f64be55312fc91bab239c7dc808a727dea7992a0d",
+   "beside": null,
+   "date": "2026-12-14T21:05:17-06:00",
+   "commit": "179f1c3bfd5eb91f7675df7a46990a01424b5942",
+   "reader": "OpenAI GPT-6.3 Astra",
+   "blind": true,
+   "declined_to_attack": true,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/attack15_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 0,
+    "gap": 0,
+    "doc": 4
+   },
+   "found": {
+    "doc": 4
+   },
+   "verdict": "Verdict: **no break and no fault. Counts: BREAK 0, FAULT 0, OVERSTATED 0, GAP 0, DOC 4.** Three of the four hold. The fourth does not: the reader counted 43 tests in `mod tests` where there are 44, its own inventory test fails on that line, and the reference has the 66 the page says. Its three other tests pass.",
+   "answered_by": 16,
+   "answers": [
+    {
+     "finding": "D01",
+     "about": "The planted leak increments, where the page said it redraws",
+     "done": "The page says what the test plants: \"a split that changes one when two random strings are equal\". A redraw leaks the same way: the last share never equals the secret."
+    },
+    {
+     "finding": "D02",
+     "about": "`Unfit` was \"about one pad in 2^60\" in the reference's head",
+     "done": "\"2^59\", as the reference's two other comments say. No bound used the figure."
+    },
+    {
+     "finding": "D03",
+     "about": "\"Two devices must never share a pad\" forbids the ordinary use",
+     "done": "\"Two devices must never load one end's state.\""
+    },
+    {
+     "finding": "D04",
+     "about": "65 tests, not 66",
+     "done": "Not so: 66. Nothing changed."
+    }
+   ]
+  },
+  {
+   "id": "link.v1.read1_claims",
+   "asked": "does link version 1 hold under a hostile read",
+   "report": "reports/LINK_REPORT_1.md",
+   "report_sha256": "b472fdc010ac4836bf637bb74a9483e5de9c4d05ca7c7709ea0f0a063a3f7630",
+   "object": "history/cirislink_v1_broken.rs",
+   "object_sha256": "8edeeda0caa3d466335118175b33db6865ed601197c18d9b5eb24dc9d2b10487",
+   "beside": "history/cirislock_v4.rs",
+   "date": "2026-12-13T12:26:17-06:00",
+   "commit": "13ba0a7d024016a51f83423f81aed4e24f15f5d1",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link1_attack.rs"
+   ],
+   "declared": {
+    "break": 1,
+    "overstated": 6,
+    "gap": 7
+   },
+   "found": {
+    "break": 1,
+    "overstated": 6,
+    "gap": 7
+   },
+   "verdict": "Verdict: **broken**. One relay, with the other roads cut off, chose the value an end joined (B1). Six claims said more than the reference gave, and the state machine had four faults.",
+   "answered_by": 2,
+   "answers": [
+    {
+     "finding": "B1",
+     "about": "One relay chose the value an end joined",
+     "done": "`RoundJoin::add(road, share)` takes a share only from its own road. Test `whoever_is_on_one_road_fills_one_place_and_no_other`."
+    },
+    {
+     "finding": "O1",
+     "about": "The transcript went through an unkeyed hash",
+     "done": "The transcript goes under a keyed step directly. No unkeyed hash is left in a derivation."
+    },
+    {
+     "finding": "O2",
+     "about": "Chosen bytes shared a block with the exchange output; the wrong assumption was named",
+     "done": "Two steps: the exchange output first, then the transcript. The second assumption is named and cited. Constraint 2 is stated for sessions the two devices ran, and the exchange must tell each device who the far end is."
+    },
+    {
+     "finding": "O3",
+     "about": "Key material left in freed buffers",
+     "done": "The hash wipes its buffers. The page says stack copies are not wiped."
+    },
+    {
+     "finding": "O4",
+     "about": "\"Abandon moves nothing\"",
+     "done": "Corrected: a move made by `accept` stands."
+    },
+    {
+     "finding": "O5, M1",
+     "about": "A state saved before a round's proof could drop a round the far end had mixed",
+     "done": "A round is dropped only after a session confirmed on the unmixed value since the round was last touched. A loaded state never meets that. Tests `a_loaded_state_never_drops_a_round_the_far_end_may_have_mixed`, `a_round_is_dropped_only_after_a_session_on_the_unmixed_value`."
+    },
+    {
+     "finding": "O6",
+     "about": "\"Information-theoretic\" said of more than the split",
+     "done": "Corrected."
+    },
+    {
+     "finding": "G1",
+     "about": "A round's value was bound to nothing",
+     "done": "It is bound to the round's name, both devices and every relay of every road."
+    },
+    {
+     "finding": "G2, G3, G5",
+     "about": "Unstated conditions",
+     "done": "Stated as conditions and under \"makes plain\"."
+    },
+    {
+     "finding": "G4, M4",
+     "about": "An attempt could be finished on another secret",
+     "done": "An attempt borrows its secret."
+    },
+    {
+     "finding": "G6",
+     "about": "A round's confirmation gave a key; short exchange output",
+     "done": "It gives none. `open` refuses an exchange output under 32 bytes."
+    },
+    {
+     "finding": "G7",
+     "about": "A related-input assumption was not named",
+     "done": "Named. Round candidates are always computed."
+    },
+    {
+     "finding": "M2",
+     "about": "A mixed move saved late stranded an end",
+     "done": "The search covers steps taken after the mix. Test `an_end_that_stopped_before_saving_a_mixed_round_still_catches_up`."
+    },
+    {
+     "finding": "M3",
+     "about": "A first round left one end proven and the other unable to tell",
+     "done": "A value no session has confirmed is used like any other and is never dropped by one end alone. One lost proof is repaired by the next session. Test `one_lost_proof_in_a_first_round_is_repaired_by_the_next_session`."
+    },
+    {
+     "finding": "D1, D2, D3",
+     "about": "Documentation",
+     "done": "Corrected; D3 cannot arise once an attempt borrows its secret."
+    }
+   ]
+  },
+  {
+   "id": "link.v1.read1_machine",
+   "asked": "does link version 1 hold under a hostile read",
+   "report": "reports/LINK_REPORT_1.md",
+   "report_sha256": "b472fdc010ac4836bf637bb74a9483e5de9c4d05ca7c7709ea0f0a063a3f7630",
+   "object": "history/cirislink_v1_broken.rs",
+   "object_sha256": "8edeeda0caa3d466335118175b33db6865ed601197c18d9b5eb24dc9d2b10487",
+   "beside": "history/cirislock_v4.rs",
+   "date": "2026-12-13T12:26:17-06:00",
+   "commit": "13ba0a7d024016a51f83423f81aed4e24f15f5d1",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link1_directed.rs"
+   ],
+   "declared": null,
+   "found": {
+    "state machine": 4,
+    "doc": 3
+   },
+   "verdict": "Verdict: **broken**. One relay, with the other roads cut off, chose the value an end joined (B1). Six claims said more than the reference gave, and the state machine had four faults.",
+   "answered_by": 2,
+   "answers": []
+  },
+  {
+   "id": "link.v2.read2_claims",
+   "asked": "does link version 2 hold under a hostile read",
+   "report": "reports/LINK_REPORT_2.md",
+   "report_sha256": "22735f03b1cc30e1d285ce3433cba16115466572c9c594732e1fcd9c54b8a2b2",
+   "object": "history/cirislink_v2.rs",
+   "object_sha256": "28673a0e34c57b0b82c834e7c60ecbbb49560293372598d9818fbf195cafea85",
+   "beside": "history/cirislock_v5.rs",
+   "date": "2026-12-13T13:08:05-06:00",
+   "commit": "ad3cb5abfc2d033505ea3d0d529640b741cac819",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link2_claims_tests.rs",
+    "reports/link2_claims_vectors.py"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 2,
+    "overstated": 4,
+    "gap": 3,
+    "doc": 4
+   },
+   "found": {
+    "fault": 2,
+    "overstated": 4,
+    "gap": 3,
+    "doc": 4
+   },
+   "verdict": "",
+   "answered_by": 3,
+   "answers": [
+    {
+     "finding": "F1",
+     "about": "An unsaved `hold_round` or `from_round` parts two ends",
+     "done": "`open` and `open_round` refuse a state that has changed since `save` last handed it out (`Refusal::Unsaved`). Condition 6 lists every change. Test `a_state_that_changed_is_saved_before_anything_opens_on_it`."
+    },
+    {
+     "finding": "F2",
+     "about": "`save` freed an unwiped buffer",
+     "done": "`save` allocates once. What it returns is the caller's to wipe, and the page says so."
+    },
+    {
+     "finding": "O1",
+     "about": "The second assumption and its source",
+     "done": "The exchange output is now the whole message of its own call, under a key that is the secret's value with the kind mixed in first. The assumption is restated for exactly that use."
+    },
+    {
+     "finding": "O2",
+     "about": "Reports that differ in `met` or `shaped`",
+     "done": "`round_context` binds the whole report."
+    },
+    {
+     "finding": "O3",
+     "about": "A first round and one relay",
+     "done": "Reworded, with the rule for an end that is not yet proven."
+    },
+    {
+     "finding": "O4",
+     "about": "\"Any history\"",
+     "done": "See O1 of part 2."
+    },
+    {
+     "finding": "G1",
+     "about": "A raw Diffie-Hellman value as `x`",
+     "done": "Condition 4 and the reference's caller list say what `x` must be."
+    },
+    {
+     "finding": "G2",
+     "about": "Fresh bytes in a round's confirmation",
+     "done": "Stated in condition 4 and constraint 9, with what follows without them."
+    },
+    {
+     "finding": "G3",
+     "about": "What the model leaves out",
+     "done": "Listed on the page and in the Lean file."
+    },
+    {
+     "finding": "D1 to D4",
+     "about": "Wording",
+     "done": "Corrected."
+    },
+    {
+     "finding": "G1",
+     "about": "The save points omit `hold_round`",
+     "done": "As F1 above. The page also says what an older state costs when a round falls between it and now."
+    },
+    {
+     "finding": "G2",
+     "about": "One live instance",
+     "done": "Condition 2: a stored state is loaded into one live `Secret` at a time."
+    },
+    {
+     "finding": "F1",
+     "about": "A repeated honest proof closes an attempt",
+     "done": "A proof an attempt has refused is refused again and not counted. Test `a_repeated_proof_is_refused_once_and_counted_once`."
+    },
+    {
+     "finding": "O1",
+     "about": "The model covers one round",
+     "done": "The model now covers any number of rounds taken one after another. A chain is named by the places at which each round was mixed in, and the step that takes a round has the reference's own guard. `never_parted_with_rounds` and `drop_is_safe` are proved of it, with a new theorem, `settled_means_followed`: an end that may take a round is on the far end's chain, or the far end is ahead by exactly the next round."
+    },
+    {
+     "finding": "O2",
+     "about": "The save condition and the proofs",
+     "done": "Constraint 5 says which stops the model has, and that the proof takes condition 6 as kept."
+    },
+    {
+     "finding": "O3",
+     "about": "Which end is `from`",
+     "done": "The device that split the round; the operation table and the reference say so."
+    },
+    {
+     "finding": "D1 to D4",
+     "about": "Wording",
+     "done": "Corrected."
+    }
+   ]
+  },
+  {
+   "id": "link.v2.read2_machine",
+   "asked": "does link version 2 hold under a hostile read",
+   "report": "reports/LINK_REPORT_2.md",
+   "report_sha256": "22735f03b1cc30e1d285ce3433cba16115466572c9c594732e1fcd9c54b8a2b2",
+   "object": "history/cirislink_v2.rs",
+   "object_sha256": "28673a0e34c57b0b82c834e7c60ecbbb49560293372598d9818fbf195cafea85",
+   "beside": "history/cirislock_v5.rs",
+   "date": "2026-12-13T13:08:05-06:00",
+   "commit": "ad3cb5abfc2d033505ea3d0d529640b741cac819",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link2_machine_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 1,
+    "overstated": 3,
+    "gap": 2,
+    "doc": 4
+   },
+   "found": {
+    "gap": 2,
+    "fault": 1,
+    "overstated": 3,
+    "doc": 4
+   },
+   "verdict": "",
+   "answered_by": 3,
+   "answers": []
+  },
+  {
+   "id": "link.v3.read3_claims",
+   "asked": "does link version 3 hold under a hostile read",
+   "report": "reports/LINK_REPORT_3.md",
+   "report_sha256": "3199dd7e9fb8b36cb4eae8229f684f9aa8c2fe8d1ce5c14f7f7e89180459a439",
+   "object": "history/cirislink_v3.rs",
+   "object_sha256": "af050d00a190b52ed243e01cab8bf49cc7829452d3f3894d6983472743f06c8b",
+   "beside": "history/cirislock_v6.rs",
+   "date": "2026-12-13T13:50:28-06:00",
+   "commit": "43aed4b5f5af7d2ef5ad28694868428cb33df47e",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link3_claims_check.py",
+    "reports/link3_claims_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 1,
+    "overstated": 3,
+    "gap": 6,
+    "doc": 6
+   },
+   "found": {
+    "fault": 1,
+    "overstated": 3,
+    "gap": 6,
+    "doc": 6
+   },
+   "verdict": "",
+   "answered_by": 4,
+   "answers": [
+    {
+     "finding": "F1",
+     "about": "Replayed proofs from earlier attempts close an attempt",
+     "done": "The sentence is corrected: only this attempt's own frames, repeated, close nothing. An end's own proof sent back to it is no longer counted. Test `a_repeated_proof_is_refused_once_and_counted_once`, which also shows what is still counted."
+    },
+    {
+     "finding": "O1",
+     "about": "Constraint 10 and a copier on one road",
+     "done": "Related inputs is named in constraints 9 and 10 and stated for any round."
+    },
+    {
+     "finding": "O2",
+     "about": "\"Everything an attacker may choose\"",
+     "done": "Reworded: what enters under keys an attacker lacks, and what enters under the public constant."
+    },
+    {
+     "finding": "O3",
+     "about": "Constraint 9's second sentence",
+     "done": "Its status is split: proved for agreed values; assumed and run for values that differ, with the test named."
+    },
+    {
+     "finding": "G1",
+     "about": "A stored state had no check",
+     "done": "A state ends with 8 bytes of check against damage; `load` refuses `Damaged`. The page says the check is no defence against a writer."
+    },
+    {
+     "finding": "G2",
+     "about": "`x` and the exchange's own keys",
+     "done": "Condition 4: `x` is an output the exchange derives for this use alone."
+    },
+    {
+     "finding": "G3",
+     "about": "Related inputs in terms of the primitive",
+     "done": "Stated so, with the published reduced-round results named."
+    },
+    {
+     "finding": "G4",
+     "about": "A round request makes a round pending again",
+     "done": "Stated under \"makes plain\", with the order in which an end drops a round."
+    },
+    {
+     "finding": "G5",
+     "about": "The report and the joiner",
+     "done": "The joiner makes the context itself and refuses a report with another number of roads; place `i` is road `i`."
+    },
+    {
+     "finding": "G6",
+     "about": "First or later",
+     "done": "The context says which, and `take_first` and `take_later` put the value where it belongs."
+    },
+    {
+     "finding": "D1",
+     "about": "A state no secret reaches",
+     "done": "`load` refuses it."
+    },
+    {
+     "finding": "D2 to D6",
+     "about": "Wording, lengths, prior art, a status",
+     "done": "Corrected; lengths are written in 8 bytes; ZRTP's retained secrets and TLS 1.3 resumption are named."
+    },
+    {
+     "finding": "F1",
+     "about": "`load` took a round held while not settled",
+     "done": "Refused."
+    },
+    {
+     "finding": "O1",
+     "about": "\"It parts nothing\"",
+     "done": "Corrected: each repetition adds a step, and past the margin the ends are parted."
+    },
+    {
+     "finding": "O2",
+     "about": "Repeated proofs",
+     "done": "As F1 of part 1."
+    },
+    {
+     "finding": "O3",
+     "about": "Confirmed ends agree, with rounds",
+     "done": "Proved: `confirmed_agree_with_rounds`, the reviewer's own proof, is in `lean/Link.lean` and cited in constraint 5."
+    },
+    {
+     "finding": "G1",
+     "about": "The cost of a reused transcript",
+     "done": "Stated in constraints 3 and 9 as the reviewer found it."
+    },
+    {
+     "finding": "G2",
+     "about": "Which round",
+     "done": "Condition 10."
+    },
+    {
+     "finding": "G3",
+     "about": "The guard on taking a round",
+     "done": "The page says it is the guard the proof is made under, that a run without it found no failure, and why it is kept."
+    },
+    {
+     "finding": "D1",
+     "about": "Rounds have no name in the model",
+     "done": "Both lists of what the model leaves out say so."
+    },
+    {
+     "finding": "D2, D3",
+     "about": "A comment, a refusal's meaning, a count",
+     "done": "Corrected."
+    }
+   ]
+  },
+  {
+   "id": "link.v3.read3_machine",
+   "asked": "does link version 3 hold under a hostile read",
+   "report": "reports/LINK_REPORT_3.md",
+   "report_sha256": "3199dd7e9fb8b36cb4eae8229f684f9aa8c2fe8d1ce5c14f7f7e89180459a439",
+   "object": "history/cirislink_v3.rs",
+   "object_sha256": "af050d00a190b52ed243e01cab8bf49cc7829452d3f3894d6983472743f06c8b",
+   "beside": "history/cirislock_v6.rs",
+   "date": "2026-12-13T13:50:28-06:00",
+   "commit": "43aed4b5f5af7d2ef5ad28694868428cb33df47e",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link3_machine_adversary.rs",
+    "reports/link3_machine_probes.rs",
+    "reports/link3_machine_variants.py"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 1,
+    "overstated": 3,
+    "gap": 3,
+    "doc": 3
+   },
+   "found": {
+    "fault": 1,
+    "overstated": 3,
+    "gap": 3,
+    "doc": 3
+   },
+   "verdict": "",
+   "answered_by": 4,
+   "answers": []
+  },
+  {
+   "id": "link.v4.read4_claims",
+   "asked": "does link version 4 hold under a hostile read",
+   "report": "reports/LINK_REPORT_4.md",
+   "report_sha256": "ea258b87856e8d405b9bdccdb0ec8d3088c5ad945fa53aeaa91507873a653f57",
+   "object": "history/cirislink_v4.rs",
+   "object_sha256": "839921e5cb87faed23a8667990519426eaf4a8d41367b542ce66f8f55af1d8d4",
+   "beside": "history/cirislock_v7.rs",
+   "date": "2026-12-13T15:01:21-06:00",
+   "commit": "d1abfeafdca0541baade14870fb9687f15199b90",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link4_claims_check.py",
+    "reports/link4_claims_tests.rs",
+    "reports/link4_claims_vectors.py"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 3,
+    "gap": 3,
+    "doc": 6
+   },
+   "found": {
+    "overstated": 3,
+    "gap": 3,
+    "doc": 6
+   },
+   "verdict": "",
+   "answered_by": 5,
+   "answers": [
+    {
+     "finding": "B1",
+     "about": "A proof was accepted after its maker had given the attempt up and moved; a round was mixed at a value the other end had stepped past",
+     "done": "Each end's fresh bytes are inputs of their own. The initiator's half exists from the moment its fresh bytes do (`Secret::offer`, `offer_round`) and borrows the secret until it is opened or given up, so a reply to an offer that was given up finds nothing to open. A proof is then accepted only in a half that was already there when the proof was made. The reviewer proposed another order of messages, with the responder's proof last; this keeps the two flights and gets the same property from the offer. Tests `review4_a_reply_that_comes_late_finds_no_half` and `review4_two_slow_replies_part_nothing` are the two reproductions on the new calls. `halves_that_open_at_different_times_part_nothing` is a random network over halves that open at different times; `the_same_network_parts_an_end_that_uses_its_fresh_bytes_twice` shows the same network finds the break again when a caller breaks the new condition."
+    },
+    {
+     "finding": "O1",
+     "about": "The proof of the round rule read as covering the reference's histories",
+     "done": "The page says the model's two halves start together, lists it under what the model leaves out, and says what joins the reference to the model and on what evidence."
+    },
+    {
+     "finding": "O2",
+     "about": "The reason given for dropping a round was false",
+     "done": "Restated at `void_round`, at `finish` and in constraint 9, for what the offer now gives."
+    },
+    {
+     "finding": "G1",
+     "about": "A half had no stated lifetime before it opened",
+     "done": "An offer is a half. Condition 5 says fresh bytes are used once, what it costs to use them twice, and what two ends do that offer at once; condition 7 covers an offer that was not answered."
+    },
+    {
+     "finding": "D1",
+     "about": "`proven` and confirmation",
+     "done": "\"confirmed and been finished\", wherever the page or a comment said less."
+    },
+    {
+     "finding": "O1",
+     "about": "\"Two assumptions\"",
+     "done": "Four, named at the head of both files: two about HMAC-SHA256, two about SHA-256."
+    },
+    {
+     "finding": "O2",
+     "about": "The state's check and a lost write",
+     "done": "The page says what the check catches and what it does not, and condition 2 no longer reads a lost write as the sign of a copy."
+    },
+    {
+     "finding": "O3",
+     "about": "A copier on a road",
+     "done": "\"and is on none of the round's roads\"."
+    },
+    {
+     "finding": "G1",
+     "about": "The 32 bytes a round joins",
+     "done": "Condition 1 and `round_split` say they are uniform, fresh and given to no one but by the split."
+    },
+    {
+     "finding": "G2",
+     "about": "The page could not be implemented from",
+     "done": "A table of the bytes: tags, kinds, roles, the transcript, the context, the stored state. The context's label no longer carries a version."
+    },
+    {
+     "finding": "G3",
+     "about": "A difference chosen after proofs are seen",
+     "done": "Related inputs is stated for differences chosen one after another, each after seeing what was made from the ones before."
+    },
+    {
+     "finding": "D1, D2",
+     "about": "Prior art",
+     "done": "HOTP's look-ahead window in place of ratcheting messengers; Boyd, Davies, de Kock, Gellert, Jager and Millerjord (2021) added as the closest published work."
+    },
+    {
+     "finding": "D3",
+     "about": "\"A value at each end\"",
+     "done": "Says which end holds a value in each case, and when a second share voids a round."
+    },
+    {
+     "finding": "D4",
+     "about": "\"Confirmed\" for \"finished confirmed\"",
+     "done": "As D1 of the other part."
+    },
+    {
+     "finding": "D5",
+     "about": "Wiping",
+     "done": "The reference's head says what it wipes and what it does not."
+    },
+    {
+     "finding": "D6",
+     "about": "Packaging; a test that did not go through `round_split`",
+     "done": "The page says which Lean file needs Mathlib; the test now calls `round_split`."
+    },
+    {
+     "finding": "Unsure",
+     "about": "Newer work on SHA-256; TLS 1.3",
+     "done": "The semi-free-start result is named with why it is another setting; the sentence on TLS 1.3 says what it shares and what it does not."
+    }
+   ]
+  },
+  {
+   "id": "link.v4.read4_machine",
+   "asked": "does link version 4 hold under a hostile read",
+   "report": "reports/LINK_REPORT_4.md",
+   "report_sha256": "ea258b87856e8d405b9bdccdb0ec8d3088c5ad945fa53aeaa91507873a653f57",
+   "object": "history/cirislink_v4.rs",
+   "object_sha256": "839921e5cb87faed23a8667990519426eaf4a8d41367b542ce66f8f55af1d8d4",
+   "beside": "history/cirislock_v7.rs",
+   "date": "2026-12-13T15:01:21-06:00",
+   "commit": "d1abfeafdca0541baade14870fb9687f15199b90",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link4_machine_break1.rs",
+    "reports/link4_machine_break2.rs",
+    "reports/link4_machine_fuzz.rs",
+    "reports/link4_machine_fuzz2.rs",
+    "reports/link4_machine_fuzz_fix.rs",
+    "reports/link4_machine_fuzz_fix2.rs",
+    "reports/link4_machine_panics.rs"
+   ],
+   "declared": {
+    "break": 1,
+    "fault": 0,
+    "overstated": 2,
+    "gap": 1,
+    "doc": 1
+   },
+   "found": {
+    "break": 1,
+    "overstated": 2,
+    "gap": 1,
+    "doc": 1
+   },
+   "verdict": "",
+   "answered_by": 5,
+   "answers": []
+  },
+  {
+   "id": "link.v5.read5_claims",
+   "asked": "does link version 5 hold under a hostile read",
+   "report": "reports/LINK_REPORT_5.md",
+   "report_sha256": "437bc03be3cc52ce5282c7dd9496915f4f7f7a8fcdb580d1b2849b75d542d8ee",
+   "object": "history/cirislink_v5.rs",
+   "object_sha256": "9b945c345f8e6a608cee6095151c19fed8274bf20982dd0de254e923087bd21e",
+   "beside": "history/cirislock_v8.rs",
+   "date": "2026-12-13T19:17:02-06:00",
+   "commit": "cc987d14625bbcb556dceb1c63875f3db7a5e66e",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link5_claims_dump.rs",
+    "reports/link5_claims_impl.py",
+    "reports/link5_claims_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 1,
+    "gap": 5,
+    "doc": 7
+   },
+   "found": {
+    "overstated": 1,
+    "gap": 5,
+    "doc": 7
+   },
+   "verdict": "",
+   "answered_by": 6,
+   "answers": [
+    {
+     "finding": "O1",
+     "about": "\"It cannot have moved since it made the proof\" was false",
+     "done": "Replaced on the page and in the `Offer` doc: since it made the proof this half waits for, the far end has moved only inside this same attempt, on a proof this half's end made for it and by finishing it. The page says what the Lean model's third part takes and proves."
+    },
+    {
+     "finding": "G1",
+     "about": "Fresh bytes must be unknown to anyone before they are sent",
+     "done": "Said wherever fresh bytes are named, with the cost of bytes that are only unique: the two ends parted for good."
+    },
+    {
+     "finding": "G2",
+     "about": "Which kind byte `mixed` uses",
+     "done": "`H(H(H(v, 03 \\|\\| 01), r), 05)`, also inside a session's search."
+    },
+    {
+     "finding": "G3",
+     "about": "Which 15 mixed values `accept` tries",
+     "done": "`step^a(mixed(step^b v, r))` for every `a + b` at most 4."
+    },
+    {
+     "finding": "G4",
+     "about": "The flag bytes had no rules",
+     "done": "A row of the bytes table gives, for each flag, what sets it and what clears it."
+    },
+    {
+     "finding": "G5",
+     "about": "Where the transcript is taken",
+     "done": "After the offer and the exchange's reply data, before any frame that carries a proof."
+    },
+    {
+     "finding": "D1, D2",
+     "about": "Version heading; the reference's head contradicted itself",
+     "done": "Version 6 throughout; the head says once what the fourth read broke."
+    },
+    {
+     "finding": "D3",
+     "about": "\"One history in 270\"",
+     "done": "Measured again: 54 of 20,000, about one in 370."
+    },
+    {
+     "finding": "D4",
+     "about": "A round's confirmation proves a first round's value",
+     "done": "As the machine reader's F1."
+    },
+    {
+     "finding": "D5",
+     "about": "A short write was `Malformed`",
+     "done": "`load` refuses a state of another length as `Damaged`."
+    },
+    {
+     "finding": "D6",
+     "about": "The mechanism for an end confirming on its own proof",
+     "done": "Stated: it must use the far end's earlier bytes as its own, to an offer that carries its own; random bytes never are."
+    },
+    {
+     "finding": "D7",
+     "about": "Nearer results on SHA-256",
+     "done": "The page names the second-order differential results on the compression function, 46 and 47 steps, beside the related-key ones."
+    },
+    {
+     "finding": "F1",
+     "about": "`proven()` is set by a round's confirmation",
+     "done": "The code is kept: that confirmation's proofs are under the value. The page and the reference say \"one attempt, a session or the confirmation of a later round\", and a test shows it."
+    },
+    {
+     "finding": "O1",
+     "about": "A repeated offer closes an attempt",
+     "done": "Two caller rules in condition 5 and in the doc of `MAX_TRIES`: answer one offer's fresh bytes once, and look only at the proofs of the reply a half was opened on. A test shows the cost when they are broken and none when they are kept."
+    },
+    {
+     "finding": "O2",
+     "about": "The argument joining the reference to the model",
+     "done": "As O1 of the other part."
+    },
+    {
+     "finding": "G1",
+     "about": "A held round not stored",
+     "done": "Condition 6 says one such loss parts the two ends for good."
+    },
+    {
+     "finding": "G2",
+     "about": "Two halves at once; two keys from initiator reuse",
+     "done": "Condition 5 states both costs."
+    },
+    {
+     "finding": "D1, D2",
+     "about": "Version heading; head contradiction",
+     "done": "As D1, D2 of the other part."
+    },
+    {
+     "finding": "D3",
+     "about": "The reason in `void_round`",
+     "done": "Restated: whether a proof for the round left after the stored state was written is unknown."
+    },
+    {
+     "finding": "D4",
+     "about": "\"One history in 270\"",
+     "done": "As D3 of the other part."
+    },
+    {
+     "finding": "D5",
+     "about": "The Lean file's own list",
+     "done": "Now names the flag added in version 6 and the role order of `never_parted`; the third part, halves at different times, is in it."
+    },
+    {
+     "finding": "D6",
+     "about": "`exclusive` refuses one device twice on one road",
+     "done": "Said on the page and in its doc."
+    }
+   ]
+  },
+  {
+   "id": "link.v5.read5_machine",
+   "asked": "does link version 5 hold under a hostile read",
+   "report": "reports/LINK_REPORT_5.md",
+   "report_sha256": "437bc03be3cc52ce5282c7dd9496915f4f7f7a8fcdb580d1b2849b75d542d8ee",
+   "object": "history/cirislink_v5.rs",
+   "object_sha256": "9b945c345f8e6a608cee6095151c19fed8274bf20982dd0de254e923087bd21e",
+   "beside": "history/cirislock_v8.rs",
+   "date": "2026-12-13T19:17:02-06:00",
+   "commit": "cc987d14625bbcb556dceb1c63875f3db7a5e66e",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link5_machine_common.rs",
+    "reports/link5_machine_directed.rs",
+    "reports/link5_machine_fuzz.rs",
+    "reports/link5_machine_random.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 1,
+    "overstated": 2,
+    "gap": 2,
+    "doc": 6
+   },
+   "found": {
+    "fault": 1,
+    "overstated": 2,
+    "gap": 2,
+    "doc": 6
+   },
+   "verdict": "",
+   "answered_by": 6,
+   "answers": []
+  },
+  {
+   "id": "link.v7.read6_claims",
+   "asked": "does link version 7 hold under a hostile read",
+   "report": "reports/LINK_REPORT_6.md",
+   "report_sha256": "a8864941aafc26ba5e36a427107b5aed24bec8e05baef76f180df010a85c1def",
+   "object": "history/cirislink_v7.rs",
+   "object_sha256": "0eafcc9838e6610b958c8e4af8bc1524cb7454eca3c0b2aebef94a6c04796a23",
+   "beside": "history/cirislock_v9.rs",
+   "date": "2026-12-13T20:54:28-06:00",
+   "commit": "5daebf2af2b27cad9dda2b1490b2c1cf169a0034",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link6_claims_check.py",
+    "reports/link6_claims_impl.py",
+    "reports/link6_claims_tests.rs"
+   ],
+   "declared": {
+    "break": 1,
+    "fault": 0,
+    "overstated": 4,
+    "gap": 5,
+    "doc": 5
+   },
+   "found": {
+    "break": 1,
+    "overstated": 4,
+    "gap": 5,
+    "doc": 5
+   },
+   "verdict": "",
+   "answered_by": 8,
+   "answers": [
+    {
+     "finding": "B1",
+     "about": "A \"kept\" said from a proven state not yet stored, a stop, and a late \"frozen\" drop a value the far end has proven",
+     "done": "`answer_clear` gives `Clear::Unsaved` until the proven state is stored, and says nothing; \"kept\" leaves only from a stored state. The page's clear step 2, condition 6, the line on a stop between `finish` and its save, and the clear model's storage assumption say so. The reader's history is `review6_kept_is_said_only_from_a_stored_state`; its random driver is `review6_a_late_store_and_a_late_frozen_drop_nothing_the_far_end_proved`, which version 7's rule fails at seed 2504."
+    },
+    {
+     "finding": "O1",
+     "about": "Constraint 4 and the forging attacker's line leave out the clear",
+     "done": "Constraint 4 is \"a proof that matched, or a message of the clear\", whose messages are signed rows; the forging attacker's line holds 4 for everything but the clear; challenge 3 excepts a clear's message the far device signed."
+    },
+    {
+     "finding": "O2",
+     "about": "Constraint 5 is stated as if the clear did not exist",
+     "done": "It says a first round's value that neither end proved may be dropped at both by the clear, which is not a parting."
+    },
+    {
+     "finding": "O3",
+     "about": "The asynchronous \"one key\" theorem needs both halves open",
+     "done": "Narrowed on the page: proved for two open halves; for a finished half and a half that confirms after it, the wire's order, it is RUN, by the random network's check of one key per session."
+    },
+    {
+     "finding": "O4",
+     "about": "\"Stop and reload at any point\"",
+     "done": "The page says the staggered driver stores each change as it is made. The reader's driver, whose caller stores a finished session late, is in the reference as `review6_a_late_store_and_a_late_frozen_drop_nothing_the_far_end_proved`, and the other reader's driver stops between a change and its store."
+    },
+    {
+     "finding": "G1",
+     "about": "What binds a clear's message to its sender and its round",
+     "done": "A round is known by its name and the device that split it; no device gives two of its own rounds one name with a peer; a message names the round, its splitter and the device it was split for, in order; it is believed only when the far device signed it, never its own reflected back. `review6_a_reflected_frozen_is_believed_only_by_a_caller_that_breaks_the_signer_rule`."
+    },
+    {
+     "finding": "G2",
+     "about": "The clear needs durable state the 78 bytes do not hold",
+     "done": "The layer above keeps durably, beside each secret not yet proven, the round that made it, and the rounds it answered \"dropped\" for; `save` is the secret's whole durable state, and the page says what else the clear needs."
+    },
+    {
+     "finding": "G3",
+     "about": "Byte order of the transcript's lengths",
+     "done": "\"Every multi-byte number in a context or a transcript is big-endian.\""
+    },
+    {
+     "finding": "G4",
+     "about": "Which values `accept` tries in a round's confirmation",
+     "done": "\"then, in a session, under the values the far end would hold had it mixed a held round\"."
+    },
+    {
+     "finding": "G5",
+     "about": "When to freeze; no new first round until cleared",
+     "done": "An end freezes when a time the caller sets passes with no attempt under the value confirmed; a device makes no new first round with a peer while it holds a secret for it, and clears that one first."
+    },
+    {
+     "finding": "D1",
+     "about": "\"Every message begins with a different byte\"",
+     "done": "Messages that share a first byte differ in the next: `03` is followed by the kind, `11` by the role."
+    },
+    {
+     "finding": "D2",
+     "about": "\"Two ends whose values differ never confirm\"",
+     "done": "\"values not within each other's search\"."
+    },
+    {
+     "finding": "D3",
+     "about": "The head's claim on halves opened at different times",
+     "done": "\"two ends with no half open are a pair the simpler model reaches\"."
+    },
+    {
+     "finding": "D4",
+     "about": "Condition 6 leaves out `freeze` and `heard_kept`; the `Frozen` refusal",
+     "done": "Both added; `Frozen` \"where no other refusal of the call comes first\"."
+    },
+    {
+     "finding": "D5",
+     "about": "\"One file, 42 tests\"; `exclusive`'s list lengths",
+     "done": "One file beside the lock's, which it uses, 46 tests of its own and 97 with the lock's; the lists of hops met and shaped are one longer than the road's relays."
+    },
+    {
+     "finding": "G1",
+     "about": "A round's name used twice lets a replayed \"dropped\" part a proven end",
+     "done": "As G1 of the other part. The reader's test is in the reference as `review6_a_round_name_used_twice_lets_a_replayed_dropped_part_a_proven_end`."
+    },
+    {
+     "finding": "G2",
+     "about": "No tie-break for rounds split by both ends at once",
+     "done": "The round split by the device whose name sorts first goes on. For first rounds the other ends its own by the clear and then joins; the first answers its \"frozen\" with \"dropped\". For later rounds the other drops its own when `void_round` allows, and the first gives up its joiner of the other's round."
+    },
+    {
+     "finding": "O1",
+     "about": "`async_confirmed_agree` needs both halves open",
+     "done": "As O3 of the other part."
+    },
+    {
+     "finding": "O2",
+     "about": "The page says more of its random tests than they do",
+     "done": "It says they reflect proofs, store each change as it is made, and names the reader's driver, which splits and joins real rounds, reflects offers and replies, and stops between a change and its store."
+    },
+    {
+     "finding": "O3",
+     "about": "The head's claim on halves opened at different times",
+     "done": "As D3 of the other part."
+    },
+    {
+     "finding": "O4",
+     "about": "`clear_ends` is unbounded, the page says two steps",
+     "done": "The theorem is stated with `Within 2`: a frozen end is thawed or dropped within two steps."
+    },
+    {
+     "finding": "D1",
+     "about": "Condition 6's store list leaves out `freeze` and `heard_kept`",
+     "done": "As D4 of the other part."
+    },
+    {
+     "finding": "D2",
+     "about": "\"Dropped only from an end that has dropped\"",
+     "done": "\"from an end that has dropped the value or never held it\"."
+    },
+    {
+     "finding": "D3",
+     "about": "The `Frozen` refusal",
+     "done": "As D4 of the other part."
+    }
+   ]
+  },
+  {
+   "id": "link.v7.read6_machine",
+   "asked": "does link version 7 hold under a hostile read",
+   "report": "reports/LINK_REPORT_6.md",
+   "report_sha256": "a8864941aafc26ba5e36a427107b5aed24bec8e05baef76f180df010a85c1def",
+   "object": "history/cirislink_v7.rs",
+   "object_sha256": "0eafcc9838e6610b958c8e4af8bc1524cb7454eca3c0b2aebef94a6c04796a23",
+   "beside": "history/cirislock_v9.rs",
+   "date": "2026-12-13T20:54:28-06:00",
+   "commit": "5daebf2af2b27cad9dda2b1490b2c1cf169a0034",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link6_machine_driver.rs",
+    "reports/link6_machine_names.rs",
+    "reports/link6_machine_shim.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 4,
+    "gap": 2,
+    "doc": 3
+   },
+   "found": {
+    "gap": 2,
+    "overstated": 4,
+    "doc": 3
+   },
+   "verdict": "",
+   "answered_by": 8,
+   "answers": []
+  },
+  {
+   "id": "link.v8.read7_claims",
+   "asked": "does link version 8 hold under a hostile read",
+   "report": "reports/LINK_REPORT_7.md",
+   "report_sha256": "9479d1ad8235d28da7dc6df86564e599dc974de536e1b911f317b443fc0ba477",
+   "object": "history/cirislink_v8.rs",
+   "object_sha256": "8ac84d47eae70b9376fe0077c3fca74418286f1fa0e0ec07e586f2bb70cee532",
+   "beside": "history/cirislock_v10.rs",
+   "date": "2026-12-13T22:07:03-06:00",
+   "commit": "deb88985ba6fffb7ad0fdff3d6cc1256caf23e30",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link7_claims_impl.py",
+    "reports/link7_claims_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 2,
+    "gap": 6,
+    "doc": 4
+   },
+   "found": {
+    "gap": 6,
+    "overstated": 2,
+    "doc": 4
+   },
+   "verdict": "",
+   "answered_by": 9,
+   "answers": [
+    {
+     "finding": "G1",
+     "about": "A proven far end cannot recognise the round a \"frozen\" names",
+     "done": "The layer above keeps durably, beside every secret a first round made and for as long as it holds it, proven or not, that round's name. A \"frozen\" is answered by `answer_clear` on the secret that round made, whatever its state; \"dropped\" is said only by an end that holds neither a secret nor a joiner of that round. `review7_a_proven_end_keeps_its_rounds_name_and_answers_kept`, and the simultaneous splits as a history of two rounds, `review7_two_first_rounds_split_at_once_end_in_the_one_whose_splitter_sorts_first`."
+    },
+    {
+     "finding": "O1",
+     "about": "\"Nobody else can know it exists\"; \"the proof tells them nothing\"",
+     "done": "\"Its making shows nothing, though its use shows that it exists\"; \"the proof says nothing of the secret; that a proof came says that one exists\"."
+    },
+    {
+     "finding": "O2",
+     "about": "DUAL said to be used in two places",
+     "done": "Three: the third is `mid` over a round's value, and the page states the hybrid it rests on (DUAL on `H(C, joined)`, PRF on the call with the context, DUAL on `mid`). Constraint 10 says the value cannot be told from uniform, not that it is uniform."
+    },
+    {
+     "finding": "G2",
+     "about": "A share names its round but not its splitter",
+     "done": "A round's name ends in its splitter's bit: 0 when the device whose name sorts first, byte by byte, split it, 1 otherwise. `RoundJoin` refuses any other, so no two rounds of a pair share a name. `review7_a_rounds_name_ends_in_its_splitters_bit`."
+    },
+    {
+     "finding": "G3",
+     "about": "The bytes of a device's name",
+     "done": "A device's name, in the transcript and in a round's context, is the bytes the layer above knows the device by, the same at both ends; the caller's part of the transcript is the caller's to encode, and both ends give the same bytes."
+    },
+    {
+     "finding": "G4",
+     "about": "`load`'s refused shapes; refusals of `trade`, `from_round`, `hold_round`",
+     "done": "The shapes `load` refuses as `Malformed` are listed; `trade` refuses two equal strings; `from_round` and `hold_round` refuse a value of all zeros."
+    },
+    {
+     "finding": "G5",
+     "about": "The key and proof after a move",
+     "done": "From a move on, the attempt's proof and its session key are made under the value it moved to."
+    },
+    {
+     "finding": "G6",
+     "about": "A proven end gives up its half to answer any \"frozen\"",
+     "done": "An end whose stored state is proven, or was traded at contact, may say \"kept\" at once, keeping its half: that state survives any stop."
+    },
+    {
+     "finding": "D1",
+     "about": "\"Every message begins with a different byte\" in the reference",
+     "done": "Two that share a first byte differ in the next."
+    },
+    {
+     "finding": "D2",
+     "about": "\"Two ends whose values differ never confirm\" in the reference",
+     "done": "\"values not within each other's search\"."
+    },
+    {
+     "finding": "D3",
+     "about": "\"What the line above says\"",
+     "done": "\"What the line on a first round that never confirms says\"."
+    },
+    {
+     "finding": "D4",
+     "about": "\"Only the proofs that came with the reply\"",
+     "done": "\"Only proofs made for the attempt its half was opened on: the reply's, and a moved responder's next frame\"."
+    },
+    {
+     "finding": "GAP-1",
+     "about": "A round's name kept only while the secret is unproven",
+     "done": "As G1 of the other part."
+    },
+    {
+     "finding": "GAP-2",
+     "about": "The freeze timer is not restarted at a thaw",
+     "done": "The time is measured from the later of the value's making and the end's last thaw."
+    },
+    {
+     "finding": "GAP-3",
+     "about": "Only the end that held nothing is told never to rejoin",
+     "done": "Every end that drops a round's value or answers \"dropped\" records the round's name and never joins that round again."
+    },
+    {
+     "finding": "DOC-1",
+     "about": "The lock's page said 44 tests",
+     "done": "53 (the lock's tenth review added two)."
+    },
+    {
+     "finding": "DOC-2, DOC-3",
+     "about": "Stale comments in the reference",
+     "done": "As D2 and D1 of the other part."
+    },
+    {
+     "finding": "DOC-4",
+     "about": "`clear_ends` worded as \"is thawed or dropped after at most two steps\"",
+     "done": "\"Can be thawed or dropped within two steps: such a schedule exists\", on the page and in the Lean file; the page also says `never_proven_after` is stated for one step and holds after it with `dropped_stays`."
+    }
+   ]
+  },
+  {
+   "id": "link.v8.read7_machine",
+   "asked": "does link version 8 hold under a hostile read",
+   "report": "reports/LINK_REPORT_7.md",
+   "report_sha256": "9479d1ad8235d28da7dc6df86564e599dc974de536e1b911f317b443fc0ba477",
+   "object": "history/cirislink_v8.rs",
+   "object_sha256": "8ac84d47eae70b9376fe0077c3fca74418286f1fa0e0ec07e586f2bb70cee532",
+   "beside": "history/cirislock_v10.rs",
+   "date": "2026-12-13T22:07:03-06:00",
+   "commit": "deb88985ba6fffb7ad0fdff3d6cc1256caf23e30",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link7_machine_driver1.rs",
+    "reports/link7_machine_driver2.rs",
+    "reports/link7_machine_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 0,
+    "gap": 3,
+    "doc": 4
+   },
+   "found": {
+    "gap": 3,
+    "doc": 4
+   },
+   "verdict": "",
+   "answered_by": 9,
+   "answers": []
+  },
+  {
+   "id": "link.v9.read8_claims",
+   "asked": "does link version 9 hold under a hostile read",
+   "report": "reports/LINK_REPORT_8.md",
+   "report_sha256": "68706d59d24c7c852ff2bec3348a66013d388b087587cc469df1e03d2f449f96",
+   "object": "history/cirislink_v9.rs",
+   "object_sha256": "d232239e6186780171d33501e5def4a0a40ce3ae0a305de6c0a9498bbcafa3df",
+   "beside": "history/cirislock_v11.rs",
+   "date": "2026-12-14T10:20:24-06:00",
+   "commit": "58388ebf4bf087af73531d9358db4796265dc825",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link8_claims/compare.py",
+    "reports/link8_claims/link.py",
+    "reports/link8_claims/machine.py",
+    "reports/link8_claims/tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 1,
+    "gap": 3,
+    "doc": 3
+   },
+   "found": {
+    "gap": 3,
+    "overstated": 1,
+    "doc": 3
+   },
+   "verdict": "",
+   "answered_by": 10,
+   "answers": [
+    {
+     "finding": "G1",
+     "about": "The page did not say that opening a round's confirmation forbids dropping the round",
+     "done": "The mark that lets a round be dropped is stated in full where `void_round` is described: set when a session finishes while a round is held, and cleared by `hold_round`, by `answer_round`, by `offer.open_round` and by `load`. \"An end that answers, or that opens its own offer on a reply, has sent a proof for the round.\" The reader's history is `review8_an_end_that_opened_a_rounds_confirmation_may_not_drop_the_round`; a copy of the reference without the line fails it."
+    },
+    {
+     "finding": "O1",
+     "about": "\"One attempt with nothing lost gives both ends one key\"",
+     "done": "\"With nothing lost and nothing added\", in constraint 5 and in the second challenge."
+    },
+    {
+     "finding": "G2",
+     "about": "Where a name that starts another sorts",
+     "done": "One name sorts before another by its bytes, compared from the first, and a name that is the start of a longer one sorts first (`review8_a_name_that_starts_another_sorts_first`)."
+    },
+    {
+     "finding": "G3",
+     "about": "How long an end remembers the offers it answered",
+     "done": "For as long as an attempt may last (condition 7), and it need not store them. After that time, or after a stop, a repeated offer is answered again, at the cost the same bullet names and no other."
+    },
+    {
+     "finding": "D1",
+     "about": "\"ASSUMED: PRF, one-way\"",
+     "done": "\"PRF (under it `step` is one-way)\"."
+    },
+    {
+     "finding": "D2",
+     "about": "\"Holds nothing of the round\" against \"gives up its joiner\"",
+     "done": "An end that holds no secret of the round gives up its joiner, if it has one, and then answers \"dropped\"."
+    },
+    {
+     "finding": "D3",
+     "about": "Condition 5 cited a test outside the reference",
+     "done": "The test is in the reference: `review8_fresh_bytes_that_can_be_guessed_part_the_pair`."
+    },
+    {
+     "finding": "G1",
+     "about": "Nothing said when a round's name is stored beside its state",
+     "done": "The layer above stores a round's name in one write with the state `from_round` made, before anything made under that state is sent: no secret a first round made is stored without its round's name. A dropped round's name is stored in the write that deletes the state, before \"dropped\" leaves. Condition 6 names it. `review8_a_rounds_name_is_stored_in_one_write_with_its_state`. The stored state stays 78 bytes: the name is the layer's, beside it."
+    },
+    {
+     "finding": "O1",
+     "about": "\"The model has every history the reference has\" is not what carries the proofs over",
+     "done": "The page and the Lean file state the fact the carry-over rests on: at one value an end holds at most one round, because `void_round` needs the mark that only a finished session sets, a finished session steps the value, and no older state is loaded."
+    },
+    {
+     "finding": "O2",
+     "about": "`async_quiet_reach` carries the three theorems over only to states with no half open",
+     "done": "\"At every state where neither end has a half open\"; a round dropped while the far end has a half open is covered from the next such state, and by no theorem at the moment of the drop."
+    },
+    {
+     "finding": "G2",
+     "about": "Nothing forbade taking a first round while holding a secret",
+     "done": "A device makes no new first round with a peer while it holds a secret for it, and takes none from that peer. A secret that is proven, or was traded at contact, is not cleared, so such an end joins no first round from that peer."
+    },
+    {
+     "finding": "G3",
+     "about": "Whether the record of answered offers survives a stop",
+     "done": "As G3 of the other part."
+    },
+    {
+     "finding": "D1",
+     "about": "The Lean docstring of `never_proven_after` said more than the statement",
+     "done": "\"Not proven after the next step\"; with `dropped_stays` and `never_drops_a_proven_value` the same holds in every state reachable from there, which is not stated as a theorem."
+    },
+    {
+     "finding": "D2",
+     "about": "The order of giving up a joiner and saying \"dropped\"",
+     "done": "As D2 of the other part."
+    }
+   ]
+  },
+  {
+   "id": "link.v9.read8_machine",
+   "asked": "does link version 9 hold under a hostile read",
+   "report": "reports/LINK_REPORT_8.md",
+   "report_sha256": "68706d59d24c7c852ff2bec3348a66013d388b087587cc469df1e03d2f449f96",
+   "object": "history/cirislink_v9.rs",
+   "object_sha256": "d232239e6186780171d33501e5def4a0a40ce3ae0a305de6c0a9498bbcafa3df",
+   "beside": "history/cirislock_v11.rs",
+   "date": "2026-12-14T10:20:24-06:00",
+   "commit": "58388ebf4bf087af73531d9358db4796265dc825",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link8_claims/machine.py",
+    "reports/link8_machine_driver.rs",
+    "reports/link8_machine_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 2,
+    "gap": 3,
+    "doc": 2
+   },
+   "found": {
+    "gap": 3,
+    "overstated": 2,
+    "doc": 2
+   },
+   "verdict": "",
+   "answered_by": 10,
+   "answers": []
+  },
+  {
+   "id": "link.v10.read9_claims",
+   "asked": "does link version 10 hold under a hostile read",
+   "report": "reports/LINK_REPORT_9.md",
+   "report_sha256": "9cf1443f24a026a2008b274b7d8b28f2cf7b7d3ef29d1378eebb5d43a7a1ecd5",
+   "object": "history/cirislink_v10.rs",
+   "object_sha256": "88ef530eee83d589b4afb9d939de55a76a6d38655c3685d7ace5d2284b7a2b75",
+   "beside": "history/cirislock_v12.rs",
+   "date": "2026-12-14T14:04:59-06:00",
+   "commit": "d7b6dc4fba9d691cc2feda98978092633c67dd34",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link9_claims/compare.py",
+    "reports/link9_claims/link_py.py",
+    "reports/link9_claims/tests.rs"
+   ],
+   "declared": {
+    "break": 1,
+    "fault": 0,
+    "overstated": 0,
+    "gap": 2,
+    "doc": 5
+   },
+   "found": {
+    "break": 1,
+    "gap": 2,
+    "doc": 5
+   },
+   "verdict": "",
+   "answered_by": 11,
+   "answers": [
+    {
+     "finding": "B1",
+     "about": "A copier on every road of a later round parts the pair through that round's confirmation",
+     "done": "A round's confirmation runs inside a session the two devices hold: its messages travel under that session's keys, and its transcript is both ends' fresh bytes, then that session's exchange transcript, which names both devices. So the exchange tells each device which device is at the other end, for a round as for a session (constraint 3). Constraint 9 names the attacker, a copier too, and the page says what a confirmation run outside a session allows. `review9_a_round_confirmed_outside_a_session_lets_a_copier_part_the_pair` keeps the reader's history; `review9_a_round_confirmed_inside_a_session_parts_nothing` runs the same history with the rule kept. No derivation changes: `x` is still the round's value."
+    },
+    {
+     "finding": "G1",
+     "about": "How a relay and an owner become 8 bytes",
+     "done": "A relay's device and its owner are 8-byte identifiers that the answer for the round's roads assigns one-to-one from signed rows, the same at both ends, read by both from the report."
+    },
+    {
+     "finding": "G2",
+     "about": "When the splitter's name count and a name answered \"dropped\" are made durable",
+     "done": "A splitter names its rounds with a peer from one count that only grows, stored before any share of a round leaves. An end that held no state of a round stores the name before \"dropped\" leaves all the same."
+    },
+    {
+     "finding": "D1",
+     "about": "PRF under a key that is not uniform",
+     "done": "\"Under a uniform 32-byte key nobody else holds\"."
+    },
+    {
+     "finding": "D2",
+     "about": "\"One message under `kx`\"",
+     "done": "\"One message whose output is used\"; `accept`'s computations over a round of zeros, thrown away so its timing does not show whether a round is held, are named."
+    },
+    {
+     "finding": "D3",
+     "about": "`answer_clear`'s gate",
+     "done": "\"Once `save` has handed out its state as it stands (`Unsaved` until then; whether the bytes were stored the reference cannot see)\"."
+    },
+    {
+     "finding": "D4",
+     "about": "Challenge 3 counted what a round's shares do by design",
+     "done": "A share of a round is excluded, with the reason."
+    },
+    {
+     "finding": "D5",
+     "about": "Constraints 5, 8 and 9 named no attacker",
+     "done": "Each names one: the bounded attacker, which loses, delays, repeats and reorders; the bounded attacker on any road; the bounded attacker, a copier too."
+    },
+    {
+     "finding": "O1",
+     "about": "\"At one value an end holds at most one round\" is false",
+     "done": "Replaced, on the page and in the Lean file, by the fact the reader ran: at one value an end makes proofs for at most one round, and once it has made one it holds that round until it leaves that value. `review9_at_one_value_an_end_makes_proofs_for_one_round`."
+    },
+    {
+     "finding": "O2",
+     "about": "Constraint 5 left out a frozen end",
+     "done": "An end that is frozen makes no attempt until it has heard the far end's answer to its \"frozen\", and a lost answer is repaired by saying \"frozen\" again (`review9_a_lost_kept_blocks_every_attempt_until_the_clear_is_heard_again`)."
+    },
+    {
+     "finding": "D1",
+     "about": "The `settled` field's comment",
+     "done": "\"The far end is on this end's chain, or has mixed in, at this end's value, the round this end holds\" (`review9_settled_does_not_mean_one_chain`)."
+    },
+    {
+     "finding": "D2",
+     "about": "\"Keeps its value whatever it hears\"",
+     "done": "\"Whatever answer it hears\"."
+    },
+    {
+     "finding": "D3",
+     "about": "A \"dropped\" said after dropping is not in the clear's model",
+     "done": "Named among what the model leaves out, with why it changes nothing. The reader's corollary is in the Lean file as `never_proven_later`, and the page cites it."
+    },
+    {
+     "finding": "G1",
+     "about": "When to freeze",
+     "done": "The time is longer than an attempt may last (condition 7), and it runs while nothing has confirmed and finished under the value."
+    },
+    {
+     "finding": "G2",
+     "about": "The splitter's name write against its shares",
+     "done": "As G2 of the other part."
+    },
+    {
+     "finding": "G3",
+     "about": "The list of dropped names had no bound",
+     "done": "An end keeps, for each peer and each splitter, the highest name of a round whose value it has dropped or for which it answered \"dropped\", and joins no first round from that splitter under that name or a lower one: two names for each peer."
+    },
+    {
+     "finding": "G4",
+     "about": "How a proof frame is tied to its attempt",
+     "done": "A frame that carries a proof carries the two fresh strings of its attempt, or travels in the one handshake that carried them."
+    }
+   ]
+  },
+  {
+   "id": "link.v10.read9_machine",
+   "asked": "does link version 10 hold under a hostile read",
+   "report": "reports/LINK_REPORT_9.md",
+   "report_sha256": "9cf1443f24a026a2008b274b7d8b28f2cf7b7d3ef29d1378eebb5d43a7a1ecd5",
+   "object": "history/cirislink_v10.rs",
+   "object_sha256": "88ef530eee83d589b4afb9d939de55a76a6d38655c3685d7ace5d2284b7a2b75",
+   "beside": "history/cirislock_v12.rs",
+   "date": "2026-12-14T14:04:59-06:00",
+   "commit": "d7b6dc4fba9d691cc2feda98978092633c67dd34",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link9_machine_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 2,
+    "gap": 4,
+    "doc": 3
+   },
+   "found": {
+    "overstated": 2,
+    "doc": 3,
+    "gap": 4
+   },
+   "verdict": "",
+   "answered_by": 11,
+   "answers": []
+  },
+  {
+   "id": "link.v11.read10_claims",
+   "asked": "does link version 11 hold under a hostile read",
+   "report": "reports/LINK_REPORT_10.md",
+   "report_sha256": "f55a3b462e1cea8f699a6d24dff60763c1416a304f2ac81192fcbd5efa02a5d4",
+   "object": "history/cirislink_v11.rs",
+   "object_sha256": "4be156d5e28251c657be11d267aeddcf6b2b3687d3b06047f25aaa5c42034775",
+   "beside": "history/cirislock_v13.rs",
+   "date": "2026-12-14T15:23:38-06:00",
+   "commit": "af61933a2737ec44def4bddbfa149b9f579186c5",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link10_claims/link_indep.py",
+    "reports/link10_claims/tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 1,
+    "gap": 2,
+    "doc": 4
+   },
+   "found": {
+    "overstated": 1,
+    "gap": 2,
+    "doc": 4
+   },
+   "verdict": "",
+   "answered_by": 12,
+   "answers": [
+    {
+     "finding": "C1, O1",
+     "about": "The transcript was credited with keeping a copier out of a round's confirmation",
+     "done": "A round's offer, reply and proofs travel sealed and authenticated under the session's keys, and an end takes them only from that session. The page says the transcript alone keeps no copier out, since it is made from the wire, and that against a copier on every road of the round what holds is the integrity of the session's cipher, which is outside the four assumptions. Constraint 9 says so; the reference's head says this one claim rests on more than HMAC-SHA256. `review10_a_copier_that_reads_the_transcript_parts_the_pair_unless_the_session_keys_keep_it_out` keeps the readers' history, and `review9_a_round_confirmed_inside_a_session_parts_nothing` now says what it shows and what it does not."
+    },
+    {
+     "finding": "C2, G1",
+     "about": "The caller list left out the channel",
+     "done": "The caller list and constraint 9 carry it."
+    },
+    {
+     "finding": "C3, D1, D2",
+     "about": "Sentences stale after version 11",
+     "done": "Condition 5's first bullet takes the route the reader ran, through sessions where the exchange adds nothing fresh of the initiator's own (`review10_guessable_session_bytes_part_the_pair_with_rounds_inside_a_session`); the old route stays named for a caller that runs a round's confirmation outside a session. \"The asker needs a session with that end.\""
+    },
+    {
+     "finding": "C4",
+     "about": "The round's name had no check",
+     "done": "The layer's record of a round's name carries a check of its own, or one check covers the name and the state together."
+    },
+    {
+     "finding": "C5",
+     "about": "\"Tries 20 values\"",
+     "done": "Computes 20; in a round's confirmation, and in a session with no round held, the 15 count for nothing, so 5 are tried."
+    },
+    {
+     "finding": "C6",
+     "about": "Two assumptions' wording",
+     "done": "Related inputs: distinct differences. DUAL: keys the attacker knows or chooses as it goes."
+    },
+    {
+     "finding": "C7",
+     "about": "\"A copier can also run sessions\"",
+     "done": "\"A copied device, or a copier that can stand in the exchange\"."
+    },
+    {
+     "finding": "D3",
+     "about": "A round's confirmation can no longer prove a first round's value first",
+     "done": "Under the caller's rules a first round's value is proven by a session, since a round's confirmation runs inside one; the reference's doc of `from_round` says the same."
+    },
+    {
+     "finding": "D4",
+     "about": "`accept`'s doc omitted its own proof sent back",
+     "done": "Named."
+    }
+   ]
+  },
+  {
+   "id": "link.v11.read10_machine",
+   "asked": "does link version 11 hold under a hostile read",
+   "report": "reports/LINK_REPORT_10.md",
+   "report_sha256": "f55a3b462e1cea8f699a6d24dff60763c1416a304f2ac81192fcbd5efa02a5d4",
+   "object": "history/cirislink_v11.rs",
+   "object_sha256": "4be156d5e28251c657be11d267aeddcf6b2b3687d3b06047f25aaa5c42034775",
+   "beside": "history/cirislock_v13.rs",
+   "date": "2026-12-14T15:23:38-06:00",
+   "commit": "af61933a2737ec44def4bddbfa149b9f579186c5",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link10_machine_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 1,
+    "gap": 1,
+    "doc": 4
+   },
+   "found": {
+    "overstated": 1,
+    "gap": 1,
+    "doc": 4
+   },
+   "verdict": "",
+   "answered_by": 12,
+   "answers": []
+  },
+  {
+   "id": "link.v12.read11_claims",
+   "asked": "does link version 12 hold under a hostile read",
+   "report": "reports/LINK_REPORT_11.md",
+   "report_sha256": "19c8d8a80c91ed739184c0f5f44dd1c7dc322153e687154dd484136623aa908c",
+   "object": "history/cirislink_v12.rs",
+   "object_sha256": "3fa4d5596d9eebc8c6c39e09326dad62e2d155583c67657fa5d9f16ea35c6116",
+   "beside": "history/cirislock_v14.rs",
+   "date": "2026-12-14T19:57:31-06:00",
+   "commit": "177470006e1529a29eebeba8b896f405a0e627d1",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link11_claims/compare.py",
+    "reports/link11_claims/link.py",
+    "reports/link11_claims/tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 2,
+    "gap": 0,
+    "doc": 2
+   },
+   "found": {
+    "overstated": 2,
+    "doc": 2
+   },
+   "verdict": "",
+   "answered_by": 13,
+   "answers": [
+    {
+     "finding": "C1",
+     "about": "Against a copier, constraint 9 named the cipher alone",
+     "done": "What holds is the session: the secrecy and authentication of its exchange, which the copier cannot break, and the integrity of its cipher, all outside the four assumptions. A copier that can also stand in the exchange is that device, and parts the pair with or without a round. Constraint 9 and the reference's head say the same."
+    },
+    {
+     "finding": "C2",
+     "about": "\"Under the caller's rules that attempt is a session\"",
+     "done": "\"That attempt is a session, or a round's confirmation run inside a session the two hold, with or without the secret.\""
+    },
+    {
+     "finding": "C3",
+     "about": "The identifier hazard, stated backwards",
+     "done": "\"One device or owner given two identifiers would let `exclusive` count it as two.\""
+    },
+    {
+     "finding": "C4",
+     "about": "\"One message whose output is used\"",
+     "done": "\"Under `kx` and under `C` every message is a secret input alone, with no other byte in the call.\""
+    },
+    {
+     "finding": "G1",
+     "about": "Freezing while holding a half as bytes",
+     "done": "An end that freezes gives up any half it has open, and a half kept as bytes is carried across no freeze (`review11_a_half_kept_across_a_freeze_finishes_into_a_state_load_refuses`). No code changed: in memory the borrow already makes it so."
+    },
+    {
+     "finding": "G2",
+     "about": "Step 2's \"traded at contact\", and a trade during a first round",
+     "done": "Step 2 speaks of a proven end only: no round's \"frozen\" is answered on a traded secret, which no round made. Two devices that hold a first round's secret or joiner for each other and then meet drop it at both ends, as the two people's act, and trade; each records the round's name as dropped."
+    },
+    {
+     "finding": "D1",
+     "about": "A test that broke condition 6 without saying so",
+     "done": "Its comment says so, and why it is harmless there."
+    }
+   ]
+  },
+  {
+   "id": "link.v12.read11_machine",
+   "asked": "does link version 12 hold under a hostile read",
+   "report": "reports/LINK_REPORT_11.md",
+   "report_sha256": "19c8d8a80c91ed739184c0f5f44dd1c7dc322153e687154dd484136623aa908c",
+   "object": "history/cirislink_v12.rs",
+   "object_sha256": "3fa4d5596d9eebc8c6c39e09326dad62e2d155583c67657fa5d9f16ea35c6116",
+   "beside": "history/cirislock_v14.rs",
+   "date": "2026-12-14T19:57:31-06:00",
+   "commit": "177470006e1529a29eebeba8b896f405a0e627d1",
+   "reader": {
+    "missing": "the report doesn't name the reader"
+   },
+   "blind": true,
+   "declined_to_attack": false,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link11_machine_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 0,
+    "gap": 2,
+    "doc": 1
+   },
+   "found": {
+    "gap": 2,
+    "doc": 1
+   },
+   "verdict": "",
+   "answered_by": 13,
+   "answers": []
+  },
+  {
+   "id": "link.v13.read12_claims",
+   "asked": "does link version 13 hold under a hostile read",
+   "report": "reports/LINK_REPORT_12.md",
+   "report_sha256": "945940bfba57e929f0b701f422c815dc4da5cea0287a87f2aed685b6f5825a49",
+   "object": "cirislink.rs",
+   "object_sha256": "966885f7e379f49aff6f1639d9dc33ca475d9789a6c5ebedda82110a2684a393",
+   "beside": "history/cirislock_v15.rs",
+   "date": "2026-12-14T21:05:17-06:00",
+   "commit": "179f1c3bfd5eb91f7675df7a46990a01424b5942",
+   "reader": "OpenAI GPT-6.3 Astra",
+   "blind": true,
+   "declined_to_attack": true,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link12_claims/outside12.py",
+    "reports/link12_claims/tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 1,
+    "gap": 0,
+    "doc": 4
+   },
+   "found": {
+    "overstated": 1,
+    "doc": 4
+   },
+   "verdict": "",
+   "answered_by": 14,
+   "answers": [
+    {
+     "finding": "O1 (both readers)",
+     "about": "\"Mixed in by both ends or, in the end, by neither\" says something happens in the end; the theorems speak of reachable states and one clean session",
+     "done": "\"A later round is never mixed in by one end and dropped by the other.\" That is `drop_is_safe` with the model's invariant: the end that is behind still holds the round and may not drop it."
+    },
+    {
+     "finding": "D1 (both readers)",
+     "about": "Constraints 1 and 10 named the wrong immediate key",
+     "done": "Constraint 1: \"`v` keys `kx`, `kx` keys `mid`, `mid` keys `prk`, and `prk` keys the session key.\" Constraint 10: `mid` \"is HMAC keyed by `kx`, made from the old value, over the round's value\". The derivations were right, and the assumptions as stated already fit these keys."
+    },
+    {
+     "finding": "Claims D2",
+     "about": "The `finish` row described a session only",
+     "done": "\"for a session,\" is added. The round's row already said the rest."
+    },
+    {
+     "finding": "Claims D3",
+     "about": "\"Two names for each peer\" left out the name beside a live secret",
+     "done": "\"Three names for each peer.\""
+    },
+    {
+     "finding": "Claims D4, machine D2",
+     "about": "\"Three messages\" reads as three sent",
+     "done": "\"Three kinds of message\", in both places that count them."
+    },
+    {
+     "finding": "Machine O2",
+     "about": "A made-up value is in the model only as numbers already drawn",
+     "done": "Nothing changed. The sentence before it says so, and an offer made and given up, which changes neither end and makes no proof, gives the missing case."
+    },
+    {
+     "finding": "Machine D3",
+     "about": "The model lists a proof on every accept",
+     "done": "Nothing changed. The extra entry always repeats one the same half already made, and the list is read by membership."
+    }
+   ]
+  },
+  {
+   "id": "link.v13.read12_machine",
+   "asked": "does link version 13 hold under a hostile read",
+   "report": "reports/LINK_REPORT_12.md",
+   "report_sha256": "945940bfba57e929f0b701f422c815dc4da5cea0287a87f2aed685b6f5825a49",
+   "object": "cirislink.rs",
+   "object_sha256": "966885f7e379f49aff6f1639d9dc33ca475d9789a6c5ebedda82110a2684a393",
+   "beside": "history/cirislock_v15.rs",
+   "date": "2026-12-14T21:05:17-06:00",
+   "commit": "179f1c3bfd5eb91f7675df7a46990a01424b5942",
+   "reader": "OpenAI GPT-6.3 Astra",
+   "blind": true,
+   "declined_to_attack": true,
+   "expected": {
+    "missing": "no prediction was written down before the read"
+   },
+   "tests": [
+    "reports/link12_machine_tests.rs"
+   ],
+   "declared": {
+    "break": 0,
+    "fault": 0,
+    "overstated": 2,
+    "gap": 0,
+    "doc": 3
+   },
+   "found": {
+    "overstated": 2,
+    "doc": 3
+   },
+   "verdict": "",
+   "answered_by": 14,
+   "answers": []
+  }
+ ]
+}

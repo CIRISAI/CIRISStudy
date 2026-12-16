@@ -1,0 +1,360 @@
+experiment	label	kind	report	line	words
+lock.v1.review1	1	critical	reports/ATTACK_REPORT_1.md	16	Critical: forgery with a chosen message
+lock.v1.review1	2	critical	reports/ATTACK_REPORT_1.md	44	Critical: one header crashes the reader
+lock.v1.review1	3	high	reports/ATTACK_REPORT_1.md	59	High: no limit on guesses against one key, and the tag comparison leaks timing
+lock.v1.review1	4	medium	reports/ATTACK_REPORT_1.md	75	Medium: the forgery bound as written is wrong in form
+lock.v1.review1	5	high (wording)	reports/ATTACK_REPORT_1.md	91	"High (wording): ""growing the pad … can keep itself supplied for good"""
+lock.v1.review1	6	high (the reference does not implement the spec)	reports/ATTACK_REPORT_1.md	109	High (the reference does not implement the spec): the promised refusals are not there
+lock.v1.review1	7	medium	reports/ATTACK_REPORT_1.md	120	Medium: nothing separates the two directions
+lock.v1.review1	8	medium	reports/ATTACK_REPORT_1.md	132	Medium: the arrival-order (CALM) claim does not hold for `join` as written
+lock.v1.review1	9	medium	reports/ATTACK_REPORT_1.md	146	Medium: `split` and the planted test
+lock.v1.review1	10	medium	reports/ATTACK_REPORT_1.md	166	Medium: an attacker can turn reordering into silent deletion
+lock.v1.review1	11	medium	reports/ATTACK_REPORT_1.md	177	Medium: things the spec does not say but must
+lock.v1.review1	12	low	reports/ATTACK_REPORT_1.md	193	Low: length truncation in `seal`
+lock.v1.review1	13	wording	reports/ATTACK_REPORT_1.md	200	Wording
+lock.v2.review2	1	high	reports/ATTACK_REPORT_2.md	39	High: one active road at pad creation gives authenticated, chosen plaintext changes
+lock.v2.review2	2	high	reports/ATTACK_REPORT_2.md	71	High: the reference cannot resume, so every restart reuses pad; the reader's half is unstated
+lock.v2.review2	3	medium	reports/ATTACK_REPORT_2.md	92	Medium: `messages` is unauthenticated, so a mismatch opens wrong plaintext and brings back v1's forgery
+lock.v2.review2	4	medium	reports/ATTACK_REPORT_2.md	112	Medium: the Joiner is first-writer-wins, so the pad depends on arrival order
+lock.v2.review2	5	medium	reports/ATTACK_REPORT_2.md	126	Medium: spent pad is not gone in the reference
+lock.v2.review2	6	medium (specification)	reports/ATTACK_REPORT_2.md	139	"Medium (specification): growth ""each sealed under old pad"" costs more pad than it makes"
+lock.v2.review2	7	low	reports/ATTACK_REPORT_2.md	151	Low: `split`'s refusal is too narrow to help, and it makes the scheme leak
+lock.v2.review2	8	low	reports/ATTACK_REPORT_2.md	171	Low: the forgery bound is valid but under-specified
+lock.v2.review2	9	low	reports/ATTACK_REPORT_2.md	190	Low: timing, and what an outsider learns
+lock.v2.review2	10	wording	reports/ATTACK_REPORT_2.md	203	Wording
+lock.v3.review3	1	medium	reports/ATTACK_REPORT_3.md	58	Medium: counters that go back over wiped bytes make a known key; `load` checks nothing
+lock.v3.review3	2	medium	reports/ATTACK_REPORT_3.md	98	Medium: stamped growth needs in-order delivery across roads, and a stamp does not bind the place
+lock.v3.review3	3	medium (specification against code)	reports/ATTACK_REPORT_3.md	126	Medium (specification against code): what the confirmation really guarantees
+lock.v3.review3	4	low to medium	reports/ATTACK_REPORT_3.md	163	Low to medium: one injected share voids a first pad, for ever, at no cost
+lock.v3.review3	5	low	reports/ATTACK_REPORT_3.md	180	Low: what `Lock.lean` proves and does not prove
+lock.v3.review3	6	low (specification)	reports/ATTACK_REPORT_3.md	206	Low (specification): claims about the record
+lock.v3.review3	7	wording	reports/ATTACK_REPORT_3.md	224	Arithmetic (correct, one figure off)
+lock.v4.review4	F1	fault	reports/ATTACK_REPORT_4.md	20	F1. A lagging mask counter seals in the clear (fault)
+lock.v4.review4	F2	fault	reports/ATTACK_REPORT_4.md	44	F2. The closed receiver keeps its pad (fault)
+lock.v4.review4	F3	fault	reports/ATTACK_REPORT_4.md	52	F3. Unwiped copies of a growth round's shares (fault, low)
+lock.v4.review4	O1	overstated	reports/ATTACK_REPORT_4.md	60	O1. The print bound (overstated)
+lock.v4.review4	O2	overstated	reports/ATTACK_REPORT_4.md	66	"O2. ""Void the round in every order"" (overstated)"
+lock.v4.review4	O3	overstated	reports/ATTACK_REPORT_4.md	72	O3. Lean: `view_last_indep` proves nothing (overstated)
+lock.v4.review4	O4	overstated	reports/ATTACK_REPORT_4.md	78	O4. The forgery argument in the file head (overstated; the number holds)
+lock.v5.review5	F1	fault	reports/ATTACK_REPORT_5.md	18	F1. A torn save, with new mask bytes and old key slots, loads and seals the next message in the clear.
+lock.v5.review5	F2	fault	reports/ATTACK_REPORT_5.md	35	F2. Copies of pad bytes are freed unwiped on error paths.
+lock.v5.review5	F3	fault	reports/ATTACK_REPORT_5.md	44	F3. The planted-leak detector saturates and misses leaks whose counts exceed 254.
+lock.v5.review5	F4	fault	reports/ATTACK_REPORT_5.md	51	F4. A writer stranded by a tear in the other direction is lost for good, though its true state can be recovered.
+lock.v5.review5	O1	overstated	reports/ATTACK_REPORT_5.md	59	"O1. ""Never exposed"": what a sender seals before its own end has confirmed can be read by an outsider who saw no road."
+lock.v5.review5	O2	overstated	reports/ATTACK_REPORT_5.md	73	"O2. ""The prints differ, the receivers close."""
+lock.v5.review5	O3	overstated	reports/ATTACK_REPORT_5.md	79	"O3. Code comment: ""a stored state that claims [confirmation] is refused by `load`""."
+lock.v5.review5	O4	overstated	reports/ATTACK_REPORT_5.md	85	O4. The list of what is not wiped is incomplete.
+lock.v5.review5	O5	overstated	reports/ATTACK_REPORT_5.md	94	"O5. ""Nothing is spent on a refusal."""
+lock.v5.review5	G1	gap	reports/ATTACK_REPORT_5.md	101	G1. Nothing requires or checks that the two ends take different roles. If both take the same role, every pad byte is used twice and no one is told.
+lock.v5.review5	G2	gap	reports/ATTACK_REPORT_5.md	108	G2. Nothing ties a growth round's stamp check to the use of its pad, and the README tells the caller that stamped data travels in the clear.
+lock.v5.review5	G3	gap	reports/ATTACK_REPORT_5.md	117	"G3. Saving ""after"" an open or a refusal leaves a crash window that replays a message or returns a failure to the budget."
+lock.v5.review5	G4	gap	reports/ATTACK_REPORT_5.md	124	G4. The whole state is saved after every message and every refusal, so a 46-byte forgery forces a durable write of half the pad.
+lock.v5.review5	G5	gap	reports/ATTACK_REPORT_5.md	129	G5. A stored state can be changed blindly to send plaintext, and the README names a smaller harm.
+lock.v5.review5	G6	gap	reports/ATTACK_REPORT_5.md	139	G6. The minimum pad size is not stated.
+lock.v5.review5	D1	doc	reports/ATTACK_REPORT_5.md	145	"D1. `README.md:118` ""A round is at most 1 MiB of shares."" `round_bytes` adds 18 bytes (name, count, length), and `stamp` refuses data over MAX_LEN, so a round of exactly 1 MiB of shares cannot be stamped (`x_a_round_of_one_mib_of_shares_cannot_be_stamped`). The most is 1 MiB − 18 bytes, which is at most (2^20 − 18)/n bytes of new pad per round of n shares."
+lock.v5.review5	D2	doc	reports/ATTACK_REPORT_5.md	146	"D2. `cirislock.rs:44-45` ""the pairs on which a forgery succeeds weigh at most p·(b+2)/2^122 where s is not zero, and at most 2^-61 more where it is."""
+lock.v5.review5	D3	doc	reports/ATTACK_REPORT_5.md	150	"D3. `README.md:97` ""confirm each other with probability at most (N/16 + 8) / 2^128"". The event that matters is one receiver confirming a far pad that differs, because it then opens messages. The bound is proved for that event, per receiver. ""Confirm each other"" (both at once) is a smaller event. Reword."
+lock.v5.review5	D4	doc	reports/ATTACK_REPORT_5.md	151	"D4. `README.md:97` ""A sender may seal at once"". `seal` refuses until the sender has sent its own confirmation (`cirislock.rs:384`). ""At once"" means without waiting for the far print."
+lock.v5.review5	D5	doc	reports/ATTACK_REPORT_5.md	152	"D5. `README.md:96` ""both reviews' forgery, crash, guessing, reflection and tampered-road attacks"". Four reviews are named above it."
+lock.v5.review5	D6	doc	reports/ATTACK_REPORT_5.md	153	"D6. `cirislock.rs:126-128` ""a real slot's are, with probability 2^-192"" is correct (24 bytes). The README never says that a real slot is taken for spent with that probability, in which case it would refuse, which is safe. Optional."
+lock.v6.review6	B1	break	reports/ATTACK_REPORT_6.md	15	B1. BREAK: a state changed by someone who cannot read it still loads, and the next message leaves in the clear.
+lock.v6.review6	B2	break	reports/ATTACK_REPORT_6.md	32	B2. BREAK, if the sender stamps public data an attacker chose: an ordinary stamp passes as a growth round's stamp.
+lock.v6.review6	O1	overstated	reports/ATTACK_REPORT_6.md	46	"O1. OVERSTATED: README.md:153-158 and cirislock.rs:365-370 (""changed without being able to read it ... is refused"")."
+lock.v6.review6	G1	gap	reports/ATTACK_REPORT_6.md	49	G1. GAP: opening any later message while a growth round is still waiting kills the round.
+lock.v6.review6	G2	gap	reports/ATTACK_REPORT_6.md	54	G2. GAP: `Joiner::take` gives a growth round's pad without its stamp.
+lock.v6.review6	G3	gap	reports/ATTACK_REPORT_6.md	58	G3. GAP: an end whose own receiver is poisoned or closed keeps its sender's half for good.
+lock.v6.review6	D1	doc	reports/ATTACK_REPORT_6.md	63	D1. DOC: two ends that took the same role do use the same bytes twice.
+lock.v7.review7	O1	overstated	reports/ATTACK_REPORT_7.md	13	O1 (OVERSTATED, high). A growth round shows who the far end is only at the end that checks the stamp. At the end that makes the stamp, the new pad has nothing behind it but its roads, and the stamp can be made over bytes the caller chose.
+lock.v7.review7	O2	overstated	reports/ATTACK_REPORT_7.md	41	O2 (OVERSTATED, proof as written). The print argument hands the changer the far print.
+lock.v7.review7	G1	gap	reports/ATTACK_REPORT_7.md	57	G1 (GAP). Nothing says how a growth round's terms are agreed, and the type system does not tie a growth round to an old pad.
+lock.v7.review7	G2	gap	reports/ATTACK_REPORT_7.md	62	G2 (GAP, kind confusion). `open` returns `Ok(vec![])` both for a confirmation sent again and for an empty sealed message.
+lock.v7.review7	D1	doc	reports/ATTACK_REPORT_7.md	68	D1 (DOC). Refusal names:
+lock.v7.review7	D2	doc	reports/ATTACK_REPORT_7.md	72	D2 (DOC).
+lock.v8.review8	O1	overstated	reports/ATTACK_REPORT_8.md	21	O1. The print bound covers one guess. There are two ends, so the changer gets two.
+lock.v8.review8	O2	overstated	reports/ATTACK_REPORT_8.md	38	O2. The headline names three conditions; proof of origin needs more.
+lock.v8.review8	G1	gap	reports/ATTACK_REPORT_8.md	43	G1. The print argument models a narrower game than the protocol allows.
+lock.v8.review8	G2	gap	reports/ATTACK_REPORT_8.md	50	G2. Growth-joiner hygiene: work before parsing, and impossible terms.
+lock.v8.review8	G3	gap	reports/ATTACK_REPORT_8.md	58	G3. Nothing keeps round names unique.
+lock.v8.review8	D1	doc	reports/ATTACK_REPORT_8.md	63	D1. A skipped slot does not record the mask counter.
+lock.v8.review8	D2	doc	reports/ATTACK_REPORT_8.md	69	D2. The `Closed` doc names a case that returns `Conflict` first.
+lock.v9.review9	G1	gap	reports/ATTACK_REPORT_9.md	31	G1 — GAP (high). The save-before-send rule names only sealed messages, but stamps spend key slots too.
+lock.v9.review9	O1	overstated	reports/ATTACK_REPORT_9.md	37	O1 — OVERSTATED (medium-high). A growth round does not prove who is speaking under the grown pad.
+lock.v9.review9	O2	overstated	reports/ATTACK_REPORT_9.md	45	O2 — OVERSTATED (medium). The print bound's proof counts two tries, but the changer gets up to 65,537 at each end.
+lock.v9.review9	B1	break	reports/ATTACK_REPORT_9.md	55	B1 — BREAK, of the page's own challenge 5 (low impact). Two rounds under one name, with every stated rule kept.
+lock.v9.review9	G2	gap	reports/ATTACK_REPORT_9.md	65	G2 — GAP (low-medium). A round may take the name of any other pad the pair still holds.
+lock.v9.review9	G3	gap	reports/ATTACK_REPORT_9.md	71	G3 — GAP (low). Received shares are not listed among the things the caller must wipe.
+lock.v9.review9	G4	gap	reports/ATTACK_REPORT_9.md	76	G4 — GAP (low; argued, not tested). Combining a strong and a weak pad is not specified.
+lock.v9.review9	G5	gap	reports/ATTACK_REPORT_9.md	81	G5 — GAP (low). The two ends must number their roads the same way, and README.md:228-229 never says how. If they don't, every share is refused as `WrongRoad`. That fails safe: no pad is made.
+lock.v9.review9	D1	doc	reports/ATTACK_REPORT_9.md	83	"D1 — DOC. README.md:207-209 says a stamp ""of another kind … is refused on its own 46 bytes, uncounted"". `admit` reads and counts the counter and mask offset (cirislock.rs:714-723) before `admit_stamp` checks the kind (:779). So a wrong-kind stamp with an out-of-range counter or offset is counted. Demonstrated: `blind6_a_stamp_of_another_kind_is_counted_when_its_counter_is_out_of_range`. Similarly, `open`'s comment ""one that did tag work is counted"" (:740) leaves out these probes, which are counted without any tag work."
+lock.v9.review9	D2	doc	reports/ATTACK_REPORT_9.md	85	"D2 — DOC. README.md:269 says ""A state whose key counter lags its spent slots is refused when used"". That holds for a writer. A reader refuses only messages for the spent slots and opens the next one. Demonstrated: `blind6_a_reader_whose_key_counter_lags_still_opens_what_comes_next`."
+lock.v9.review9	D3	doc	reports/ATTACK_REPORT_9.md	87	"D3 — DOC. README.md:350 says ""Kept by the node: its pads and counters. Nothing else."" The page itself also requires the node to keep a round-name count (:194), joiners and the shares they hold (:198), and messages held back while a round is in flight (:223)."
+lock.v10.review10	B1	break	reports/ATTACK_REPORT_10.md	25	B1 — BREAK — A party that watched every road but one, and put its own share first on the last road, becomes the far end of a first pad for the joining end. The print does not show it.
+lock.v10.review10	O1	overstated	reports/ATTACK_REPORT_10.md	104	O1 — OVERSTATED — README.md:153, the RUN line for `review8_the_print_game_with_any_header_and_a_try_at_each_end`
+lock.v10.review10	G1	gap	reports/ATTACK_REPORT_10.md	110	G1 — GAP — Nothing says how a stamp is matched to its joiner
+lock.v10.review10	G2	gap	reports/ATTACK_REPORT_10.md	118	G2 — GAP — How first pads and ends are named
+lock.v10.review10	G3	gap	reports/ATTACK_REPORT_10.md	126	"G3 — GAP — The reader's save rule (README.md:265-266) covers only ""after a message opens"""
+lock.v10.review10	G4	gap	reports/ATTACK_REPORT_10.md	132	G4 — GAP — `Joiner::new` accepts terms no pad can have (cirislock.rs:328-331)
+lock.v10.review10	G5	gap	reports/ATTACK_REPORT_10.md	138	"G5 — GAP — README.md:377-379 says the node keeps ""the joiners of rounds in flight, with the shares they hold"""
+lock.v10.review10	D1	doc	reports/ATTACK_REPORT_10.md	144	"D1 — DOC — README.md:86 says ""44 tests"""
+lock.v10.review10	D2	doc	reports/ATTACK_REPORT_10.md	148	D2 — DOC — README.md:195-197
+lock.v10.review10	D3	doc	reports/ATTACK_REPORT_10.md	152	"D3 — DOC — README.md:322, ""This is the only cryptography on the wire"""
+lock.v10.review10	D4	doc	reports/ATTACK_REPORT_10.md	156	D4 — DOC — The doc on `Refusal::Damaged` (cirislock.rs:256)
+lock.v11.review11	O1	overstated	reports/ATTACK_REPORT_11.md	36	"O1 — OVERSTATED (medium; argued, not demonstrated). The print bound's ""how many tries"" step does not cover a close at one end."
+lock.v11.review11	O2	overstated	reports/ATTACK_REPORT_11.md	46	O2 — OVERSTATED (low). The lists of conditions leave things out.
+lock.v11.review11	G1	gap	reports/ATTACK_REPORT_11.md	54	G1 — GAP (medium). Nothing says how the layer above decides between a first pad and a growth round.
+lock.v11.review11	G2	gap	reports/ATTACK_REPORT_11.md	62	G2 — GAP (low-medium). Nothing orders the saving of what a round produces. Demonstrated by a test.
+lock.v11.review11	G3	gap	reports/ATTACK_REPORT_11.md	70	G3 — GAP (low). The naming rule has no case for a combined pad.
+lock.v11.review11	D1	doc	reports/ATTACK_REPORT_11.md	78	"D1 — DOC. README 238-241 says ""each stamp tried on a joiner it was not made for is one of the old pad's counted failures."""
+lock.v11.review11	D2	doc	reports/ATTACK_REPORT_11.md	84	D2 — DOC. The header of `Lock.lean` (lines 10-12) says `last_share_bij` covers the case where every random share but one is fixed. The theorem (lines 64-65) only proves that `x ↦ s - x` is a bijection. The general case follows by putting s minus the other shares in place of s, but that substitution is not in the file.
+lock.v11.review11	D3	doc	reports/ATTACK_REPORT_11.md	86	D3 — DOC.
+lock.v12.review12	GAP-1	gap	reports/ATTACK_REPORT_12.md	43	GAP-1 (medium, demonstrated). Nothing says a stored round pad is cut once, or when it is deleted.
+lock.v12.review12	FAULT-1	fault	reports/ATTACK_REPORT_12.md	49	FAULT-1 (low, demonstrated). A receiver that met a different print does not answer `Conflict` to every later call.
+lock.v12.review12	GAP-2	gap	reports/ATTACK_REPORT_12.md	55	"GAP-2 (low, argued). Nobody is named as holding back messages during a round, and no signal for ""taken"" is given."
+lock.v12.review12	GAP-3	gap	reports/ATTACK_REPORT_12.md	61	GAP-3 (low, argued). The stamp of a round in flight is not kept, but the page's explanation relies on it.
+lock.v12.review12	OVERSTATED-1	overstated	reports/ATTACK_REPORT_12.md	66	"OVERSTATED-1 (low, argued). ""Spoils no other"" holds only below the layer's joiner limit."
+lock.v12.review12	DOC-1	doc	reports/ATTACK_REPORT_12.md	71	DOC-1 (demonstrated). Ends that number roads differently do not refuse every share.
+lock.v12.review12	DOC-2	doc	reports/ATTACK_REPORT_12.md	76	DOC-2. A round's stamped bytes do travel.
+lock.v12.review12	DOC-3	doc	reports/ATTACK_REPORT_12.md	80	DOC-3 (demonstrated). A later confirmation does change something.
+lock.v12.review12	DOC-4	doc	reports/ATTACK_REPORT_12.md	85	DOC-4. `split_round` can spend the whole sending half on a refusal.
+lock.v12.review12	DOC-5	doc	reports/ATTACK_REPORT_12.md	89	DOC-5. Two places give different times to wipe received shares.
+lock.v13.review13	B1	break	reports/ATTACK_REPORT_13.md	31	B1 — BREAK (demonstrated): whoever holds the pad that stamps a round can fill that round's roads, so the stamp does not refuse a filled road
+lock.v13.review13	O1	overstated	reports/ATTACK_REPORT_13.md	59	O1 — OVERSTATED (demonstrated): a stamp under a pad the watcher holds reveals the share it did not see
+lock.v13.review13	G1	gap	reports/ATTACK_REPORT_13.md	71	G1 — GAP (demonstrated, needs a storage accident outside the caller rules): a stored state is not tied to its peer
+lock.v13.review13	G2	gap	reports/ATTACK_REPORT_13.md	84	"G2 — GAP (argued; one assertion demonstrated): ""holds a confirmed pad"" is undefined once a pad is closed or spent"
+lock.v13.review13	F1	fault	reports/ATTACK_REPORT_13.md	94	F1 — FAULT (demonstrated): an empty `seal` neither closes the sending half nor answers `Closed`
+lock.v13.review13	G3	gap	reports/ATTACK_REPORT_13.md	107	G3 — GAP (argued): the cut-once rule when only one of the two states was stored
+lock.v13.review13	G4	gap	reports/ATTACK_REPORT_13.md	115	G4 — GAP (argued, liveness): giving up a round is undefined
+lock.v13.review13	O2	overstated	reports/ATTACK_REPORT_13.md	124	O2 — OVERSTATED (argued, low)
+lock.v13.review13	D1	doc	reports/ATTACK_REPORT_13.md	132	D1 — DOC
+lock.v13.review13	D2	doc	reports/ATTACK_REPORT_13.md	136	D2 — DOC
+lock.v13.review13	D3	doc	reports/ATTACK_REPORT_13.md	140	D3 — DOC
+lock.v14.review14	O1	overstated	reports/ATTACK_REPORT_14.md	35	O1. OVERSTATED (medium). The opening says the pad heals at any meeting; the body says only a combined contact pad heals it.
+lock.v14.review14	O2	overstated	reports/ATTACK_REPORT_14.md	49	O2. OVERSTATED (medium). The check after `load` cannot tell two peers' pads apart. Demonstrated by `b1`.
+lock.v14.review14	O3	overstated	reports/ATTACK_REPORT_14.md	55	"O3. OVERSTATED (low). One flood of forgeries ends growth for the whole pair, which is more than ""costs a pad"". Demonstrated by `b4`."
+lock.v14.review14	G1	gap	reports/ATTACK_REPORT_14.md	65	"G1. GAP (medium). The first-pad rule needs a per-peer fact that the ""Kept by the node"" list leaves out."
+lock.v14.review14	G2	gap	reports/ATTACK_REPORT_14.md	70	G2. GAP (medium-low). Combining a strong pad with a weak one is not specified far enough to implement safely.
+lock.v14.review14	G3	gap	reports/ATTACK_REPORT_14.md	78	G3. GAP (low). The forgery bound leaves out restarts, though the page admits them.
+lock.v14.review14	G4	gap	reports/ATTACK_REPORT_14.md	83	G4. GAP (low). Several things an implementer needs to interoperate are not written.
+lock.v14.review14	D1	doc	reports/ATTACK_REPORT_14.md	88	"D1. DOC. README.md:317-319 says ""`(2^20 - 18) / n` bytes of new pad a round, and at least 1,056"". For n ≥ 993 roads no round can exist: both `Joiner::growth` and `split_round` refuse it."
+lock.v14.review14	D2	doc	reports/ATTACK_REPORT_14.md	90	"D2. DOC. The lists of ""five"" conditions disagree."
+lock.v14.review14	D3	doc	reports/ATTACK_REPORT_14.md	95	"D3. DOC. The print argument (cirislock.rs:211-212) lists the answers an end can give as ""`Replayed`, `Malformed`, `NotForThisPad`"". It leaves out `Unfit` from `pads`, which depends on the pad and can be seen as a re-run. The argument also treats `p` as uniform over every value, although `pads` refuses prints with a half that reduces to zero. The effect is about 2^-59, so this changes nothing in the bounds."
+lock.v14.review14	D4	doc	reports/ATTACK_REPORT_14.md	97	"D4. DOC. `may_send` (cirislock.rs:693-694) checks the pad's name, direction and print before `closed`. So a closed sender handed a receiver from another pad answers `NotForThisPad`, not the `Closed` that README.md:418 promises for ""later calls"". This only happens when the caller makes an error."
+lock.v15.review15	D01	doc	reports/ATTACK_REPORT_15.md	30	D01 — DOC — The planted-leak test does not redraw
+lock.v15.review15	D02	doc	reports/ATTACK_REPORT_15.md	62	D02 — DOC — Two different frequency estimates for `Unfit`
+lock.v15.review15	D03	doc	reports/ATTACK_REPORT_15.md	109	D03 — DOC — The storage condition contradicts the definition of a pad
+lock.v15.review15	D04	doc	reports/ATTACK_REPORT_15.md	139	D04 — DOC — The stated lock test count appears to be one too high
+link.v1.read1_claims	B1	break	reports/LINK_REPORT_1.md	24	B1. One relay on one road, plus drops near B, chooses B's first-round value.
+link.v1.read1_claims	O1	overstated	reports/LINK_REPORT_1.md	44	"O1. ""Rests on one assumption"" is false: the transcript binding also needs SHA-256 collision resistance."
+link.v1.read1_claims	O2	overstated	reports/LINK_REPORT_1.md	55	"O2. Constraint 2's assumption is the wrong one, and ""copied device"" needs an authenticated exchange."
+link.v1.read1_claims	O3	overstated	reports/LINK_REPORT_1.md	74	"O3. Constraint 6 ""By construction"" is false for the reference: every HMAC leaves key^ipad and key^opad in freed heap."
+link.v1.read1_claims	O4	overstated	reports/LINK_REPORT_1.md	87	"O4. abandon ""Nothing moves"" is false after an accept that moved."
+link.v1.read1_claims	O5	overstated	reports/LINK_REPORT_1.md	97	O5. The SEARCH margin contradicts condition 6, and a late save with a held round parts two ends for good.
+link.v1.read1_claims	O6	overstated	reports/LINK_REPORT_1.md	112	"O6. ""Nothing in it is information-theoretic"" contradicts constraint 7."
+link.v1.read1_claims	G1	gap	reports/LINK_REPORT_1.md	120	"G1. proven() means ""confirmed with whoever holds this value"", not ""with the named device""."
+link.v1.read1_claims	G2	gap	reports/LINK_REPORT_1.md	130	G2. exclusive compares owner keys, not parties.
+link.v1.read1_claims	G3	gap	reports/LINK_REPORT_1.md	140	G3. Anyone who can start a handshake naming A, not only a dropper, holds B's secret for A Busy.
+link.v1.read1_claims	G4	gap	reports/LINK_REPORT_1.md	149	G4. API misuse breaks constraint 4.
+link.v1.read1_claims	G5	gap	reports/LINK_REPORT_1.md	158	G5. A copied device parts the real pair for good.
+link.v1.read1_claims	G6	gap	reports/LINK_REPORT_1.md	166	G6. A round's confirmation gives a session key with no exchange in it.
+link.v1.read1_claims	G7	gap	reports/LINK_REPORT_1.md	175	G7. Related keys from an altered round, and a timing tell.
+link.v1.read1_machine	M1	state machine	reports/LINK_REPORT_1.md	230	M1 steps:
+link.v1.read1_machine	M2	state machine	reports/LINK_REPORT_1.md	239	M2 test: `m2_round_move_saved_after_the_proof_left`. The control, `m2_control_step_move_late_is_repaired`, shows the same late save after a plain step is repaired within `SEARCH`. Fix: the save-before-send condition from M1. If the late-save margin is meant to be real, `accept` must also try `step^j(mixed(step^k(v), r))`, and the comment must say which changes the margin covers.
+link.v1.read1_machine	M3	state machine	reports/LINK_REPORT_1.md	240	"M3 test: `m3_unproven_first_round_cannot_be_judged`. If `b` keeps the value, one more handshake repairs it; but then a value that really was altered is kept forever, and nothing says when `b` may give up. Fix: state ""never drop an unproven secret alone; the far end may have proven it; dropping it is an act of the person at both ends""."
+link.v1.read1_machine	M4	state machine	reports/LINK_REPORT_1.md	241	M4 (hardening) test: `m5_attempt_used_on_another_secret_moves_it`. An `Attempt` is not bound to the `Secret` that opened it. `c.finish(attempt_from_a)` returns `a`'s key, steps `c`, and clears `c`'s busy flag while `a` stays `Busy`. Fix: store a per-`Secret` id in the `Attempt` and refuse a mismatch, or make the `Attempt` borrow the `Secret`.
+link.v1.read1_machine	D1	doc	reports/LINK_REPORT_1.md	244	"D1: `accept` on an attempt that is already confirmed returns `Ok(None)` for any bytes and spends no try (`cirislink.rs:242`). The doc says `Ok(None)` means ""the far end holds this end's value"". Test: `m4_confirmed_attempt_accepts_garbage_as_ok_none`."
+link.v1.read1_machine	D2	doc	reports/LINK_REPORT_1.md	245	"D2: Constraint 9 says an end that mixed alone ""is found by the other's next `accept`"". That holds only for an `accept` in a session, because round candidates are searched only for `KIND_SESSION` (`cirislink.rs:256`). In a round attempt between ends that are a mix apart, nothing confirms; an ordinary session then repairs it. Test: `m7_round_attempt_does_not_find_a_mixed_far_end`."
+link.v1.read1_machine	D3	doc	reports/LINK_REPORT_1.md	246	D3: An `Attempt` dropped without `abandon` or `finish` leaves the `Secret` `Busy` until it is reloaded. Test: `m6_dropped_attempt_leaves_busy`.
+link.v2.read2_claims	F1	fault	reports/LINK_REPORT_2.md	28	F1. An unsaved `hold_round` parts two ends for good, with every listed save rule met
+link.v2.read2_claims	F2	fault	reports/LINK_REPORT_2.md	55	F2. `save()` frees an unwiped heap buffer that holds the secret's value
+link.v2.read2_claims	O1	overstated	reports/LINK_REPORT_2.md	77	O1. DUAL is attributed to a paper that does not cover this use
+link.v2.read2_claims	O2	overstated	reports/LINK_REPORT_2.md	96	O2. Reports that differ in `met` or `shaped` give the same value
+link.v2.read2_claims	O3	overstated	reports/LINK_REPORT_2.md	108	"O3. ""Whoever is on fewer can void the round and no more"" understates what one relay does to a first round"
+link.v2.read2_claims	O4	overstated	reports/LINK_REPORT_2.md	121	"O4. ""PROVED for any history"" covers only histories of the one-round model"
+link.v2.read2_claims	G1	gap	reports/LINK_REPORT_2.md	135	G1. A raw Diffie-Hellman output as x is not covered
+link.v2.read2_claims	G2	gap	reports/LINK_REPORT_2.md	143	G2. Constraint 9 needs fresh bytes in a round confirmation's transcript, and never says so
+link.v2.read2_claims	G3	gap	reports/LINK_REPORT_2.md	160	"G3. Link.lean's ""not modelled"" list is incomplete for what LINK.md cites it for"
+link.v2.read2_claims	D1	doc	reports/LINK_REPORT_2.md	180	"D1. The related-input assumption is not needed. LINK.md:43-45 says constraint 8 ""also assumes that the outputs of HMAC-SHA256 on two secret messages that differ by a known XOR are unrelated"". ""Nothing confirms"" already follows from SHA-256 collision resistance:"
+link.v2.read2_claims	D2	doc	reports/LINK_REPORT_2.md	186	"D2. ""The initiator's proof is its first sealed frame"" (LINK.md:81-82). If ""sealed"" means under the session key, the responder cannot open it, because `finish()` gives no key before confirmation (cirislink.rs:401). Say which key seals it, presumably the handshake key."
+link.v2.read2_claims	D3	doc	reports/LINK_REPORT_2.md	187	"D3. ""`save`, `load` | the whole state: 67 bytes"" (LINK.md:76). `round_clear` is deliberately not saved (cirislink.rs:308). Say ""the whole durable state""."
+link.v2.read2_claims	D4	doc	reports/LINK_REPORT_2.md	188	"D4. Order in `round_context`. `round_context(round_id, from, to, roads)` depends on the order of `from` and `to`, but LINK.md:72 says only ""the two devices"". If each end puts itself first, nothing ever confirms, which leads to the O3 stall. Say ""sender first""."
+link.v2.read2_machine	G1	gap	reports/LINK_REPORT_2.md	245	G1. The save points omit hold_round. Losing an unsaved hold parts two ends for good.
+link.v2.read2_machine	G2	gap	reports/LINK_REPORT_2.md	272	G2. One live instance per secret is assumed and not stated.
+link.v2.read2_machine	F1	fault	reports/LINK_REPORT_2.md	287	F1. A stale round proof can close an honest attempt early. Low severity.
+link.v2.read2_machine	O1	overstated	reports/LINK_REPORT_2.md	302	"O1. ""A second begins the same model again"" is not proved, and a reachable reference state"
+link.v2.read2_machine	O2	overstated	reports/LINK_REPORT_2.md	323	"O2. Constraint 5's ""Condition: the state is saved ..."" and constraint 9's ""Condition: as"
+link.v2.read2_machine	O3	overstated	reports/LINK_REPORT_2.md	339	"O3. ""Two ends that were shown different reports hold different values"", and nothing in the"
+link.v2.read2_machine	D1	doc	reports/LINK_REPORT_2.md	352	"D1. LINK.md:69 ""No match changes nothing""; cirislink.rs:348 ""NOTHING HAS CHANGED"". A refused"
+link.v2.read2_machine	D2	doc	reports/LINK_REPORT_2.md	356	"D2. LINK.md:76 ""`save`, `load` | the whole state"". round_clear is not saved, by design: load"
+link.v2.read2_machine	D3	doc	reports/LINK_REPORT_2.md	359	"D3. cirislink.rs:687 ""with the roles swapped at each one"". The test swaps on odd handshakes"
+link.v2.read2_machine	D4	doc	reports/LINK_REPORT_2.md	362	"D4. cirislink.rs:232 says `proven` means ""one session has confirmed under this secret"". A"
+link.v3.read3_claims	F1	fault	reports/LINK_REPORT_3.md	24	"F1 (FAULT; you could also file it as OVERSTATED). LINK.md:193, ""A network that only repeats what the two ends sent closes nothing."" The same claim is at cirislink.rs:179-181 and :675."
+link.v3.read3_claims	O1	overstated	reports/LINK_REPORT_3.md	32	"O1 (OVERSTATED). LINK.md:121, constraint 10, status ""ASSUMED: PRF … DUAL where only the round's value was."""
+link.v3.read3_claims	O2	overstated	reports/LINK_REPORT_3.md	40	"O2 (OVERSTATED). LINK.md:80, ""Everything an attacker may choose, the transcript and the context, enters under a key it does not hold."""
+link.v3.read3_claims	O3	overstated	reports/LINK_REPORT_3.md	45	"O3 (OVERSTATED). LINK.md:120, constraint 9, status ""PROVED for any history … (`never_parted_with_rounds`, `drop_is_safe`, `settled_means_followed`)""."
+link.v3.read3_claims	G1	gap	reports/LINK_REPORT_3.md	52	G1 (GAP). A saved state carries no integrity check. Compare cirislink.rs:366-374 with the lock part, which has `Damaged`.
+link.v3.read3_claims	G2	gap	reports/LINK_REPORT_3.md	58	"G2 (GAP). LINK.md:103 says the initiator's proof travels ""under the exchange's own handshake key"". So the exchange also derives keys from its secret."
+link.v3.read3_claims	G3	gap	reports/LINK_REPORT_3.md	63	"G3 (GAP). The ""related inputs"" assumption (LINK.md:58) is not named in terms of the primitive."
+link.v3.read3_claims	G4	gap	reports/LINK_REPORT_3.md	70	G4 (GAP). `open_round` sets `round_clear = false` (cirislink.rs:324).
+link.v3.read3_claims	G5	gap	reports/LINK_REPORT_3.md	77	G5 (GAP). Nothing ties the report to the joiner.
+link.v3.read3_claims	G6	gap	reports/LINK_REPORT_3.md	83	G6 (GAP). The round's context does not say whether it is a first or a later round.
+link.v3.read3_claims	D1	doc	reports/LINK_REPORT_3.md	88	D1 (DOC). `load` (cirislink.rs:367-373) accepts flags `[_, _, 1, 0]`, a round held while unsettled.
+link.v3.read3_claims	D2	doc	reports/LINK_REPORT_3.md	94	"D2 (DOC). cirislink.rs:384 says ""up to `SEARCH` moves in all""."
+link.v3.read3_claims	D3	doc	reports/LINK_REPORT_3.md	99	D3 (DOC). In `round_context`, `as u32` on `part.len()`, `roads.len()`, `relays.len()` and `flags.len()` truncates at 2^32.
+link.v3.read3_claims	D4	doc	reports/LINK_REPORT_3.md	104	"D4 (DOC). cirislink.rs:81 says ""wipes the buffers it allocates""."
+link.v3.read3_claims	D5	doc	reports/LINK_REPORT_3.md	108	D5 (DOC). LINK.md:245, prior art.
+link.v3.read3_claims	D6	doc	reports/LINK_REPORT_3.md	114	D6 (DOC). Constraint 4 (LINK.md:115) has status RUN only.
+link.v3.read3_machine	F1	fault	reports/LINK_REPORT_3.md	144	F1. `load` accepts a state that `save` never produces: a round held while not settled.
+link.v3.read3_machine	O1	overstated	reports/LINK_REPORT_3.md	153	"O1. ""It parts nothing"" (LINK.md:160-161), said of a proof sent before its state was stored."
+link.v3.read3_machine	O2	overstated	reports/LINK_REPORT_3.md	160	"O2. ""A network that only repeats what the two ends sent closes nothing"" (LINK.md:193-194). The same claim is in the doc comment of `MAX_TRIES` (cirislink.rs:178-181)."
+link.v3.read3_machine	O3	overstated	reports/LINK_REPORT_3.md	166	"O3. LINK.md row 5 says ""Two ends that both confirmed hold one key"" is PROVED."
+link.v3.read3_machine	G1	gap	reports/LINK_REPORT_3.md	173	G1. The real cost of broken transcript freshness is understated.
+link.v3.read3_machine	G2	gap	reports/LINK_REPORT_3.md	179	G2. Nothing says which round the two ends are on.
+link.v3.read3_machine	G3	gap	reports/LINK_REPORT_3.md	185	G3. The Unsettled rule is stated but not explained, and I found nothing that needs it.
+link.v3.read3_machine	D1	doc	reports/LINK_REPORT_3.md	192	"D1. Link.lean:36-37 and LINK.md:236 say the model leaves out ""two ends that hold different values for one round (their proofs never match)"". In fact the model reaches that state and lets such a round confirm."
+link.v3.read3_machine	D2	doc	reports/LINK_REPORT_3.md	195	"D2. cirislink.rs:411-412 says that in a round's own confirmation the mixed-candidate work is done ""against a round of zeros"". The code uses the held round (:414) and discards what it finds."
+link.v3.read3_machine	D3	doc	reports/LINK_REPORT_3.md	196	"D3. The second `RoundJoin::take`, and an `add` after `take`, return `Conflict`, whose documented meaning is ""two different shares for one place"". This is the joiner being spent (`probes::second_take_says_conflict`). Also, LINK.md:82's ""makes kx and mid under 20 values"" counts the end's own value, whose keys were made at `open`; `accept` makes 19 more plus 5 mixing calls."
+link.v4.read4_claims	O1	overstated	reports/LINK_REPORT_4.md	34	"O1. ""Two assumptions"" at the head of both files, while the page itself names four."
+link.v4.read4_claims	O2	overstated	reports/LINK_REPORT_4.md	43	O2. The state's check is said to separate damage from a copy, but the most common storage failure passes it.
+link.v4.read4_claims	O3	overstated	reports/LINK_REPORT_4.md	51	"O3. ""A round heals against a copier that only holds the one secret"" (LINK.md:222)."
+link.v4.read4_claims	G1	gap	reports/LINK_REPORT_4.md	58	G1. Nothing requires the 32 bytes a round joins to be uniform and fresh.
+link.v4.read4_claims	G2	gap	reports/LINK_REPORT_4.md	64	G2. The page cannot be implemented to interoperate. The derivation block leaves out:
+link.v4.read4_claims	G3	gap	reports/LINK_REPORT_4.md	73	"G3. ""a D the attacker chose before it saw anything"" (LINK.md:63–64) is not enforced."
+link.v4.read4_claims	D1	doc	reports/LINK_REPORT_4.md	81	"D1. Wrong description of ratcheting messengers. LINK.md:293–295 says ""finding the peer's key by trial and sending nothing that names it is how a skipped-message window is handled in ratcheting messengers"". The Double Ratchet sends the message number and the previous chain length in every header; only header keys are found by trial. The real precedent for a look-ahead window with no counter sent is HOTP's look-ahead resynchronisation (RFC 4226 §7.4)."
+link.v4.read4_claims	D2	doc	reports/LINK_REPORT_4.md	83	"D2. Closest prior art missing. The paragraph omits Boyd, Davies, de Kock, Gellert, Jager and Millerjord, ""Symmetric Key Exchange with Full Forward Security and Robust Synchronization"" (ASIACRYPT 2021, ePrint 2021/702). It is a symmetric-key exchange that steps its key forward and formally defines resynchronisation of out-of-step ends (""synchronization robustness""), which is constraint 5."
+link.v4.read4_claims	D3	doc	reports/LINK_REPORT_4.md	85	"D3. Two ""value at each end"" / ""voids"" claims that the code does not always meet."
+link.v4.read4_claims	D4	doc	reports/LINK_REPORT_4.md	90	"D4. ""Confirmed"" where the code requires ""finished confirmed""."
+link.v4.read4_claims	D5	doc	reports/LINK_REPORT_4.md	95	"D5. Wiping in the .rs header (cirislink.rs:90). ""It wipes every buffer of its own that held secret material"" is broader than LINK.md:133 (""the buffers it allocates""), which holds. Named stack locals holding secrets are never wiped, while others nearby are:"
+link.v4.read4_claims	D6	doc	reports/LINK_REPORT_4.md	103	D6. Minor packaging.
+link.v4.read4_machine	B1	break	reports/LINK_REPORT_4.md	168	B1. BREAK: two honest ends that meet every stated condition are parted for good. Two delayed replies are enough; no message has to be lost.
+link.v4.read4_machine	O1	overstated	reports/LINK_REPORT_4.md	197	O1. OVERSTATED: the proof of the round rule is read as covering the reference's histories.
+link.v4.read4_machine	O2	overstated	reports/LINK_REPORT_4.md	205	O2. OVERSTATED: the reasoning behind `round_clear` is false.
+link.v4.read4_machine	G1	gap	reports/LINK_REPORT_4.md	211	G1. GAP: an end's half of an attempt has no stated lifetime before it opens.
+link.v4.read4_machine	D1	doc	reports/LINK_REPORT_4.md	216	D1. DOC: `proven` and confirmation.
+link.v5.read5_claims	O1	overstated	reports/LINK_REPORT_5.md	37	O1. The argument for the central sentence is invalid as written.
+link.v5.read5_claims	G1	gap	reports/LINK_REPORT_5.md	51	G1. The half rule needs fresh bytes that nobody can predict, and the page never says so.
+link.v5.read5_claims	G2	gap	reports/LINK_REPORT_5.md	63	G2. The page does not say which kind byte `mixed` uses.
+link.v5.read5_claims	G3	gap	reports/LINK_REPORT_5.md	68	G3. The page does not fix which 15 mixed values `accept` tries (LINK.md:116-117, 125).
+link.v5.read5_claims	G4	gap	reports/LINK_REPORT_5.md	73	"G4. ""settled"" is a byte of the stored state, but the page never defines it (LINK.md:173)."
+link.v5.read5_claims	G5	gap	reports/LINK_REPORT_5.md	81	"G5. The page does not say where in the handshake hash the ""transcript"" is taken (LINK.md:136-137)."
+link.v5.read5_claims	D1	doc	reports/LINK_REPORT_5.md	87	"D1. LINK.md:9 says ""*Version 4, 13 December 2026."" The page is version 5."
+link.v5.read5_claims	D2	doc	reports/LINK_REPORT_5.md	88	"D2. cirislink.rs:16-17 says ""A fourth blind read found no break and no fault"". That contradicts cirislink.rs:20 (""The same read broke one thing"") and LINK.md:21-23 (""broke it"")."
+link.v5.read5_claims	D3	doc	reports/LINK_REPORT_5.md	89	"D3. ""about one history in 270"" (LINK.md:187, cirislink.rs:1599) does not match a measurement. With `LINK_REUSE_SEARCH=20000` I got 54 parted histories out of 20,000, about one in 370. The first three are 122, 434 and 1140, as the test says."
+link.v5.read5_claims	D4	doc	reports/LINK_REPORT_5.md	90	"D4. LINK.md:129 and cirislink.rs:360-361 say a first round's value ""is a secret only after one session has confirmed under it"". But `finish` of a round's confirmation, which has no exchange in it, also sets `proven` (cirislink.rs:581). Test `r5_a_first_rounds_value_is_proven_by_a_rounds_confirmation_alone` shows this; the reference's own test `one_lost_proof...` relies on it at line 1028."
+link.v5.read5_claims	D5	doc	reports/LINK_REPORT_5.md	91	"D5. LINK.md:132 and 204-205 say a state that storage ""wrote in part"" is refused like damage (`Damaged`). A short write is refused as `Malformed`, the same refusal a writer's bad shape gets (test `r5_a_short_write_is_malformed_not_damaged`). Fix: return `Damaged` for a wrong length, or say so."
+link.v5.read5_claims	D6	doc	reports/LINK_REPORT_5.md	92	"D6. LINK.md:185 (""with both ends' fresh bytes used twice, an end confirms on its own proof from the attempt in which it took the other role"", echoed at :191) states the wrong mechanism. Each end reusing its own bytes does not give this. The end must use as its own bytes the far end's earlier bytes from the other slot, as the tests' fixed FI/FR constants do (test `r5_own_proof_in_the_other_role_needs_the_other_ends_bytes`)."
+link.v5.read5_claims	D7	doc	reports/LINK_REPORT_5.md	93	"D7. The related-key search (LINK.md:86-89) quotes 42 and 44 rounds of SHACAL-2 key recovery. As far as I remember, higher-order differential distinguishers on the SHA-256 compression function reach 46 and 47 steps (Biryukov, Lamberger, Mendel and Nikolić 2011; Lamberger and Mendel 2011). Those are nearer to this setting, where the differences are in the message words. This is from memory; I could not reach the papers (see UNSURE). ""None reaches the full 64"" still holds."
+link.v5.read5_machine	F1	fault	reports/LINK_REPORT_5.md	143	F1. `proven()` is set by a round's confirmation; the page says only a session sets it.
+link.v5.read5_machine	O1	overstated	reports/LINK_REPORT_5.md	150	"O1. ""A network that repeats the frames of one attempt within that attempt closes nothing"" (LINK.md:305-306; `MAX_TRIES` doc, cirislink.rs:214-218)."
+link.v5.read5_machine	O2	overstated	reports/LINK_REPORT_5.md	159	O2. The argument that joins the reference to the model is not true as worded (LINK.md:151-157; `Offer` doc, cirislink.rs:322-329).
+link.v5.read5_machine	G1	gap	reports/LINK_REPORT_5.md	173	G1. Condition 6 states the cost of a lost store for steps only. For a held round, one occurrence parts the two ends for good.
+link.v5.read5_machine	G2	gap	reports/LINK_REPORT_5.md	182	G2. Keeping two halves at once is a stated condition with no stated cost; breaking it parts the pair.
+link.v5.read5_machine	D1	doc	reports/LINK_REPORT_5.md	192	"D1. LINK.md:9 is headed ""*Version 4, 13 December 2026*"" on a page about version 5; the reference says version 5."
+link.v5.read5_machine	D2	doc	reports/LINK_REPORT_5.md	194	"D2. cirislink.rs:16-20 says ""A fourth blind read found no break and no fault"", then ""The same read broke one thing"". LINK.md:21-27 says the fourth read broke it and found five overstated claims."
+link.v5.read5_machine	D3	doc	reports/LINK_REPORT_5.md	196	"D3. The reason given at cirislink.rs:436-437 (""whether a proof left before it was saved is unknown"") is wrong. What is unknown is whether a round proof left after the stored state was written: making a proof changes nothing stored, and `round_clear` is not stored."
+link.v5.read5_machine	D4	doc	reports/LINK_REPORT_5.md	198	"D4. ""about one history in 270"" (LINK.md:187). I measured 54 parted in 20,000 seeds with `LINK_REUSE_SEARCH=20000`, which is 1 in 370."
+link.v5.read5_machine	D5	doc	reports/LINK_REPORT_5.md	200	D5. The Lean file:
+link.v5.read5_machine	D6	doc	reports/LINK_REPORT_5.md	204	"D6. `exclusive`: the page says ""no device and no owner on two roads"" (LINK.md:131, cirislink.rs:688-689). The code also refuses one device twice on the same road (cirislink.rs:700-701; test `x1_one_device_twice_on_one_road`)."
+link.v7.read6_claims	B1	break	reports/LINK_REPORT_6.md	48	"B1. BREAK. A ""kept"" said from a proven state that is not yet stored, then a late ""frozen"", makes an end drop a value the far end has proven"
+link.v7.read6_claims	O1	overstated	reports/LINK_REPORT_6.md	87	O1. OVERSTATED. Constraint 4 and the forging-attacker line ignore the clear
+link.v7.read6_claims	O2	overstated	reports/LINK_REPORT_6.md	106	O2. OVERSTATED (low). Constraint 5 is stated as if the clear did not exist
+link.v7.read6_claims	O3	overstated	reports/LINK_REPORT_6.md	118	"O3. OVERSTATED (low). The async ""one key"" theorem never covers the wire's order"
+link.v7.read6_claims	O4	overstated	reports/LINK_REPORT_6.md	132	"O4. OVERSTATED (low). ""Stop and reload at any point"""
+link.v7.read6_claims	G1	gap	reports/LINK_REPORT_6.md	141	G1. GAP (medium). What binds a clear message to its sender and its round is not written
+link.v7.read6_claims	G2	gap	reports/LINK_REPORT_6.md	158	G2. GAP (medium). The clear needs durable state that the 78 bytes do not hold
+link.v7.read6_claims	G3	gap	reports/LINK_REPORT_6.md	171	G3. GAP (low). Byte order of the transcript's lengths is not stated
+link.v7.read6_claims	G4	gap	reports/LINK_REPORT_6.md	179	G4. GAP (low). Which values `accept` tries in a round's confirmation
+link.v7.read6_claims	G5	gap	reports/LINK_REPORT_6.md	187	G5. GAP (low). Two rules of the clear are stated only in passing
+link.v7.read6_claims	D1	doc	reports/LINK_REPORT_6.md	194	"D1. LINK.md:119: ""Under v, mid and prk every message begins with a different byte."" Both kx messages begin with 03, and both proofs begin with 11; they differ in the second byte. Nothing collides."
+link.v7.read6_claims	D2	doc	reports/LINK_REPORT_6.md	195	"D2. LINK.md:81-82: ""Two ends whose values differ then never confirm each other's own proofs"" is false inside the search window: an end that is behind confirms by moving. It should say values outside each other's search."
+link.v7.read6_claims	D3	doc	reports/LINK_REPORT_6.md	196	"D3. LINK.md:40-41: ""halves opened at different times reach no pair of ends the simpler model does not"" leaves out ""whenever neither end has a half open"" (`async_quiet_reach`, Link.lean:1899-1900). LINK.md:179 states it correctly."
+link.v7.read6_claims	D4	doc	reports/LINK_REPORT_6.md	197	D4.
+link.v7.read6_claims	D5	doc	reports/LINK_REPORT_6.md	200	D5.
+link.v7.read6_machine	G1	gap	reports/LINK_REPORT_6.md	423	G1 — GAP (medium). A round name used twice breaks the clear, and nothing keeps names unique between two devices.
+link.v7.read6_machine	O1	overstated	reports/LINK_REPORT_6.md	457	O1 — OVERSTATED (low–medium). The async key-agreement theorem only covers both halves still open.
+link.v7.read6_machine	O2	overstated	reports/LINK_REPORT_6.md	464	O2 — OVERSTATED (low). The page says more about its random tests than they do.
+link.v7.read6_machine	O3	overstated	reports/LINK_REPORT_6.md	470	"O3 — OVERSTATED (low). The header says the halves ""reach no pair of ends the simpler model does not"" (LINK.md:39-41). The proof (`async_quiet_reach`) holds only when neither end has a half open; the body says so (LINK.md:178-179)."
+link.v7.read6_machine	O4	overstated	reports/LINK_REPORT_6.md	472	"O4 — OVERSTATED (low). LINK.md:471-472 (and Link.lean:44-46) say a frozen end is thawed or dropped ""after at most two steps"". `clear_ends` (Link.lean:2120-2122) proves only `∃ t, Steps s t ∧ …`: the clear *can* end. `Steps` is unbounded, so the bound appears only in the proof, not in the statement."
+link.v7.read6_machine	G2	gap	reports/LINK_REPORT_6.md	474	G2 — GAP (low; liveness only). No rule for rounds split by both ends at once.
+link.v7.read6_machine	D1	doc	reports/LINK_REPORT_6.md	480	"D1 — DOC. Condition 6's list of when to store (LINK.md:328-331) omits `freeze` and `heard_kept`; cirislink.rs:116-118 includes both. Neither list says that ""kept"" leaves only from a proven state already stored. Only the general clause covers it."
+link.v7.read6_machine	D2	doc	reports/LINK_REPORT_6.md	482	"D2 — DOC. ""'dropped' only from an end that has dropped"" (LINK.md:210-211) is not quite right: an end that never joined also says it (LINK.md:197-199). The conclusion still holds, because such an end never joins the round afterward."
+link.v7.read6_machine	D3	doc	reports/LINK_REPORT_6.md	484	D3 — DOC. The table says a frozen secret refuses six calls with `Frozen` (LINK.md:145). Some return another code first: `offer_round` and `answer_round` give `NoRound` (cirislink.rs:443, 466), and `hold_round` and `take_later` give `RoundHeld` or `Unsettled` (cirislink.rs:482-483, 738-739).
+link.v8.read7_claims	G1	gap	reports/LINK_REPORT_7.md	72	"G1. GAP (high). A proven far end cannot recognise the round a ""frozen"" names. Under one literal reading this breaks the clear's own property."
+link.v8.read7_claims	O1	overstated	reports/LINK_REPORT_7.md	102	"O1. OVERSTATED (low). LINK.md:416 says of a secret traded at contact: ""nobody else can know it exists."" LINK.md:438 says: ""The proof tells them nothing."" Against these:"
+link.v8.read7_claims	O2	overstated	reports/LINK_REPORT_7.md	108	"O2. OVERSTATED (low). DUAL is stated for a message ""that is uniform"" and is said to be ""used in two places"" (LINK.md:74-79). Constraint 10 (LINK.md:288) uses it at `mid` of kind 01, whose message is a round's value. That value is the HMAC output `H(H(C,j), 07‖ctx)`, not a uniform string, and constraint 10 says ""each end's value is then uniform to it."" The claim holds only by a hybrid: DUAL on `H(C,j)`, then PRF on the context call, then DUAL on `mid`, with two independent messages where a share was altered. Without that hybrid it claims uniformity, which the page itself rules out at line 6. *Fix:* list the third use, write ""indistinguishable from uniform"", and state the hybrid in one sentence."
+link.v8.read7_claims	G2	gap	reports/LINK_REPORT_7.md	110	G2. GAP (low). A share carries the round's name but not its splitter (LINK.md:270, cirislock.rs:285), and the joiner checks only that name. Version 8 allows each device a round of the same name (LINK.md:196-198, 221-223), so the reference's joiner cannot tell the shares of (7, A) from those of (7, B). The effect is on liveness only: the contexts differ, so nothing confirms. *Fix:* a share names its splitter, or joiners are keyed by name and splitter.
+link.v8.read7_claims	G3	gap	reports/LINK_REPORT_7.md	112	G3. GAP (low, interoperation). The bytes of a device's name are not stated:
+link.v8.read7_claims	G4	gap	reports/LINK_REPORT_7.md	116	"G4. GAP (low). `load`'s Malformed shapes are given only as ""whose shape no save gives"" (LINK.md:155). The code refuses (cirislink.rs:582-588):"
+link.v8.read7_claims	G5	gap	reports/LINK_REPORT_7.md	126	"G5. GAP (low). After a move, the session key and the new proof come from the prk under the value moved to (cirislink.rs:669-674, 691). LINK.md:147-148 says only that the end moves and ""gives a new proof"". An implementation that kept the opening prk would give the two ends two different keys."
+link.v8.read7_claims	G6	gap	reports/LINK_REPORT_7.md	128	"G6. GAP (lowest). To answer any ""frozen"", including a genuine old one that someone replays, a proven or strong end must give up its open half (LINK.md:207; `answer_clear(self)` at cirislink.rs:542). Against the bounded attacker, who can drop messages anyway, this adds nothing. It does let an attacker that can only replay abort every attempt. *Fix:* a proven or stored ""kept"" is answered without ending the half."
+link.v8.read7_claims	D1	doc	reports/LINK_REPORT_7.md	130	"D1. DOC. cirislink.rs:93 says ""every message begins with a different byte"". It is false for 03‖kind and 11‖role. LINK.md:125-126 states it correctly."
+link.v8.read7_claims	D2	doc	reports/LINK_REPORT_7.md	132	"D2. DOC. cirislink.rs:51-52 says ""Two ends whose values differ then never confirm each other's proofs."" Ends one step apart do confirm each other. LINK.md:87 states it correctly (""not within each other's search"")."
+link.v8.read7_claims	D3	doc	reports/LINK_REPORT_7.md	134	"D3. DOC. LINK.md:424 says ""what the line above says"". The bullet above (415-421) is about strong and weak secrets; the one meant is at 408-414."
+link.v8.read7_claims	D4	doc	reports/LINK_REPORT_7.md	136	"D4. DOC. LINK.md:332-333 (and cirislink.rs:110-111) say an initiator ""looks only at the proofs that came with the reply"". But the proof of a responder that moved comes in a later frame (LINK.md:169-170). Read strictly, the rule contradicts the clean attempt of constraint 5 and Lean's `Clean`. *Fix:* ""only at proofs made for the attempt its half was opened on""."
+link.v8.read7_machine	GAP-1	gap	reports/LINK_REPORT_7.md	269	GAP-1 — a round's name kept only while the secret is unproven.
+link.v8.read7_machine	GAP-2	gap	reports/LINK_REPORT_7.md	304	GAP-2 — the freeze timer is not restarted at thaw.
+link.v8.read7_machine	GAP-3	gap	reports/LINK_REPORT_7.md	310	GAP-3 — only one of the ends that drop is told never to rejoin the round.
+link.v8.read7_machine	DOC-1	doc	reports/LINK_REPORT_7.md	316	"DOC-1 — wrong test count in README.md:86. It says ""44 tests""; `cirislock.rs` has 51. The 46 + 51 = 97 in LINK.md:44 is right."
+link.v8.read7_machine	DOC-2	doc	reports/LINK_REPORT_7.md	318	"DOC-2 — stale COLLISIONS comment at cirislink.rs:51-52. ""Two ends whose values differ then never confirm each other's proofs"" is false: ends one step apart confirm by the search. LINK.md:86-88 has the corrected wording (""not within each other's search"")."
+link.v8.read7_machine	DOC-3	doc	reports/LINK_REPORT_7.md	320	"DOC-3 — stale tag comment at cirislink.rs:93. ""Under `v`, `mid` and `prk` every message begins with a different byte"" is false: `03||kind` and `11||role` each share a first byte. LINK.md:125-127 says it correctly."
+link.v8.read7_machine	DOC-4	doc	reports/LINK_REPORT_7.md	322	DOC-4 — wording of `clear_ends`.
+link.v9.read8_claims	G1	gap	reports/LINK_REPORT_8.md	56	G1 — GAP (medium, the only one with safety weight). LINK.md:308 and LINK.md:468.
+link.v9.read8_claims	O1	overstated	reports/LINK_REPORT_8.md	94	O1 — OVERSTATED (low). Constraint 5, LINK.md:304, and challenge 2.
+link.v9.read8_claims	G2	gap	reports/LINK_REPORT_8.md	98	"G2 — GAP (low). LINK.md:210 ""sorts first, byte by byte""; `cirislink.rs:760` uses Rust slice `<`."
+link.v9.read8_claims	G3	gap	reports/LINK_REPORT_8.md	103	"G3 — GAP (low). LINK.md:156 and LINK.md:353, ""an end answers a given offer's fresh bytes once""."
+link.v9.read8_claims	D1	doc	reports/LINK_REPORT_8.md	108	"D1 — DOC. Constraint 6 (LINK.md:305) lists ""ASSUMED: PRF, one-way"", but the page rests on four named assumptions and ""one-way"" is not one of them. It follows from PRF. Fix: ""PRF (step is one-way under it)""."
+link.v9.read8_claims	D2	doc	reports/LINK_REPORT_8.md	110	"D2 — DOC. LINK.md:219 says ""dropped"" comes only from an end holding neither a secret nor a joiner. LINK.md:230–231 says an end ""answers dropped and gives up its joiner if it has one"". Fix: ""gives up its joiner, then answers dropped""."
+link.v9.read8_claims	D3	doc	reports/LINK_REPORT_8.md	112	D3 — DOC. Several claims cite evidence outside the reference and the given set:
+link.v9.read8_machine	G1	gap	reports/LINK_REPORT_8.md	207	G1 — GAP, medium.
+link.v9.read8_machine	O1	overstated	reports/LINK_REPORT_8.md	230	O1 — OVERSTATED, low-medium.
+link.v9.read8_machine	O2	overstated	reports/LINK_REPORT_8.md	239	O2 — OVERSTATED, low.
+link.v9.read8_machine	G2	gap	reports/LINK_REPORT_8.md	244	G2 — GAP, low.
+link.v9.read8_machine	G3	gap	reports/LINK_REPORT_8.md	249	G3 — GAP, low (liveness only).
+link.v9.read8_machine	D1	doc	reports/LINK_REPORT_8.md	254	D1 — DOC.
+link.v9.read8_machine	D2	doc	reports/LINK_REPORT_8.md	258	D2 — DOC.
+link.v10.read9_claims	B1	break	reports/LINK_REPORT_9.md	47	B1 — BREAK (narrow): a copier on every road of a later round can part the pair through that round's confirmation, without any exchange
+link.v10.read9_claims	G1	gap	reports/LINK_REPORT_9.md	93	G1 — GAP: how a relay and an owner become 8 bytes is not written
+link.v10.read9_claims	G2	gap	reports/LINK_REPORT_9.md	100	G2 — GAP: when two kinds of round-name record must be durable (argued, not demonstrated)
+link.v10.read9_claims	D1	doc	reports/LINK_REPORT_9.md	108	D1 — DOC: the PRF assumption leaves out uniformity
+link.v10.read9_claims	D2	doc	reports/LINK_REPORT_9.md	111	"D2 — DOC: ""Under `kx` … there is one message"" is not literally what the code computes"
+link.v10.read9_claims	D3	doc	reports/LINK_REPORT_9.md	114	"D3 — DOC: `answer_clear`'s gate is ""handed out"", not ""stored"""
+link.v10.read9_claims	D4	doc	reports/LINK_REPORT_9.md	117	D4 — DOC: challenge 3 counts behaviour the page itself states
+link.v10.read9_claims	D5	doc	reports/LINK_REPORT_9.md	120	D5 — DOC: not every claim names an attacker
+link.v10.read9_machine	O1	overstated	reports/LINK_REPORT_9.md	208	"O1. OVERSTATED. The ""one fact"" behind reading the Lean results onto the reference is false as written."
+link.v10.read9_machine	O2	overstated	reports/LINK_REPORT_9.md	220	O2. OVERSTATED, minor. Constraint 5 ignores an end that is frozen.
+link.v10.read9_machine	D1	doc	reports/LINK_REPORT_9.md	226	D1. DOC. The `settled` field comment says more than is true.
+link.v10.read9_machine	D2	doc	reports/LINK_REPORT_9.md	232	"D2. DOC. Step 3 of the clear reads as covering ""frozen"" too."
+link.v10.read9_machine	D3	doc	reports/LINK_REPORT_9.md	237	D3. DOC. The clear model does not cover every message the page tells an end to send.
+link.v10.read9_machine	G1	gap	reports/LINK_REPORT_9.md	244	G1. GAP. When to freeze is under-specified.
+link.v10.read9_machine	G2	gap	reports/LINK_REPORT_9.md	249	G2. GAP. The splitter's name write is not ordered against sending its shares.
+link.v10.read9_machine	G3	gap	reports/LINK_REPORT_9.md	254	G3. GAP. The list of dropped round names has no stated lifetime.
+link.v10.read9_machine	G4	gap	reports/LINK_REPORT_9.md	258	G4. GAP. How a proof frame is tied to its attempt is not written.
+link.v11.read10_claims	C1	overstated	reports/LINK_REPORT_10.md	53	C1 OVERSTATED (highest). LINK.md:199-208, :346 (constraint 9), :5-7, :155-156; cirislink.rs:53-55, :2455-2490.
+link.v11.read10_claims	C2	gap	reports/LINK_REPORT_10.md	98	C2 GAP (high). cirislink.rs:131-135; LINK.md:346, constraint 9's conditions.
+link.v11.read10_claims	C3	doc	reports/LINK_REPORT_10.md	103	"C3 DOC (medium). Stale after version 11: LINK.md:516-519 (""The asker needs no secret.""), LINK.md:391-394 (condition 5, first bullet), and the test `review8_fresh_bytes_that_can_be_guessed_part_the_pair` at cirislink.rs:2400-2425, which runs the request outside any session."
+link.v11.read10_claims	C4	gap	reports/LINK_REPORT_10.md	108	C4 GAP (low). LINK.md:158-159, :236-245, :323, :359-361.
+link.v11.read10_claims	C5	doc	reports/LINK_REPORT_10.md	114	"C5 DOC. LINK.md:160-163 says ""An end that looks at a proof tries 20 values"". In a round's confirmation, and in a session with no round held, 15 of the 20 are computed and never count (cirislink.rs:691, :698), so 5 are tried. The table row at :171 states it correctly."
+link.v11.read10_claims	C6	doc	reports/LINK_REPORT_10.md	116	C6 DOC. The wording of two assumptions does not match how they are used.
+link.v11.read10_claims	C7	doc	reports/LINK_REPORT_10.md	120	"C7 DOC. LINK.md:356-357 says ""A copier can also run sessions with one end"". A copier as defined at :88 holds only the secret, and cannot run a session if the exchange names devices (constraint 3). The sentence should say ""a copied device, or a copier that can stand in the exchange""."
+link.v11.read10_machine	O1	overstated	reports/LINK_REPORT_10.md	208	O1 — OVERSTATED (highest severity). In a round's confirmation, the session transcript does not stop a copier; only the session's channel does.
+link.v11.read10_machine	G1	gap	reports/LINK_REPORT_10.md	229	G1 — GAP. The code's caller list leaves out the channel requirement.
+link.v11.read10_machine	D1	doc	reports/LINK_REPORT_10.md	239	D1 — DOC. The first bullet of condition 5 describes a history that version 11 rules out.
+link.v11.read10_machine	D2	doc	reports/LINK_REPORT_10.md	257	"D2 — DOC. ""The asker needs no secret"" no longer holds."
+link.v11.read10_machine	D3	doc	reports/LINK_REPORT_10.md	263	D3 — DOC. A later round's confirmation can no longer be what proves a first round's value.
+link.v11.read10_machine	D4	doc	reports/LINK_REPORT_10.md	272	D4 — DOC (minor). `accept`'s doc omits one case that is not counted.
+link.v12.read11_claims	C1	overstated	reports/LINK_REPORT_11.md	55	C1 — OVERSTATED (low): the copier part of constraint 9 also rests on the exchange, not only on the cipher
+link.v12.read11_claims	C2	overstated	reports/LINK_REPORT_11.md	61	"C2 — OVERSTATED (low): ""Under the caller's rules that attempt is a session"""
+link.v12.read11_claims	C3	doc	reports/LINK_REPORT_11.md	81	C3 — DOC: the identifier hazard is stated backwards
+link.v12.read11_claims	C4	doc	reports/LINK_REPORT_11.md	87	"C4 — DOC: ""Under `kx` … there is one message whose output is used"""
+link.v12.read11_machine	G1	gap	reports/LINK_REPORT_11.md	181	G1 — GAP (low). Freezing while holding a half as bytes.
+link.v12.read11_machine	G2	gap	reports/LINK_REPORT_11.md	188	"G2 — GAP (low). Step 2's ""traded at contact"" case, and a trade during a first round."
+link.v12.read11_machine	D1	doc	reports/LINK_REPORT_11.md	194	D1 — DOC (low). A test that breaks condition 6 without saying so.
+link.v13.read12_claims	O1	overstated	reports/LINK_REPORT_12.md	42	O1 — OVERSTATED — The round theorem establishes recoverability, not eventual progress
+link.v13.read12_claims	D1	doc	reports/LINK_REPORT_12.md	100	D1 — DOC — Two descriptions identify the wrong immediate HMAC key
+link.v13.read12_claims	D2	doc	reports/LINK_REPORT_12.md	162	D2 — DOC — The operation table describes only the session case of `finish`
+link.v13.read12_claims	D3	doc	reports/LINK_REPORT_12.md	195	D3 — DOC — The clear's storage accounting omits the live origin name
+link.v13.read12_claims	D4	doc	reports/LINK_REPORT_12.md	234	D4 — DOC — The clear has three message types, not necessarily three transmitted messages
+link.v13.read12_machine	O1	overstated	reports/LINK_REPORT_12.md	1255	O1 — OVERSTATED — Eventual agreement on mixing is not the stated theorem
+link.v13.read12_machine	O2	overstated	reports/LINK_REPORT_12.md	1315	O2 — OVERSTATED — The asynchronous model does not literally include every made-up fresh-byte input
+link.v13.read12_machine	D1	doc	reports/LINK_REPORT_12.md	1370	D1 — DOC — Constraint 1 identifies the wrong immediate HMAC key
+link.v13.read12_machine	D2	doc	reports/LINK_REPORT_12.md	1497	D2 — DOC — The clear has three message types, not a fixed three-message exchange
+link.v13.read12_machine	D3	doc	reports/LINK_REPORT_12.md	1557	D3 — DOC — The asynchronous proof history records redundant proof entries
