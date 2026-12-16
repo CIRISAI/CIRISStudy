@@ -1,0 +1,330 @@
+; The composite: what exists on 2026-12-16, in one schema.
+;
+; Nothing here is new. Every member stands in a source today and names
+; it after "@". A gap is a comment and never a member, so that this
+; file cannot be mistaken for a design. Members that do not bear on
+; MISSING.md are left out, and "* text => any" stands for them.
+;
+;   @HSL   ciris/hsl/0            standard/hsl.cddl
+;   @HRL   ciris/hrl/0            RATCHET m4lang.py, table SCHEMA
+;   @KS    kindscope .ks          RATCHET ks/lang.py, and its .ks files
+;   @POL   context policy v8      CIRISAgent v3.0.11-stable, context_policy.yaml
+;   @CTX   context manifest       the same tag, trace_format_v4_0_0.json, ContextManifest
+;   @TR    trace format 4.0.0     the same file, blob bfc209b1
+;   @CEG   the signed row         CIRISConstitution a5678d72, ietf/signed_object.cddl
+;   @FAM   the claim families     CIRISConstitution a5678d72, CC Part 3 and its payloads
+;
+; Marks:  HAVE Nx    there, and enough
+;         PART Nx    some of it is there; the words say what is not
+;         GAP Nx     not there
+;         SAME       the same thing is said in another record too
+
+composite = {
+  before: before,      ; what is stated ahead of the run
+  after: after,        ; what is recorded of it
+  judged: judged,      ; what is made of it
+  signed: [+ row],     ; who says so
+}
+
+; ================================================= 1. BEFORE THE RUN
+before = {
+  ? goal: goal,
+  ? rules: [+ rule],
+  ? stages: [+ stage],
+  ? probes: [+ probe],
+  ? policy: context-policy,
+  ? cut: cut,
+  ? thing: thing,
+  ? stake: stake,
+  ; GAP N2 (expected joint): nothing here says what a set of reads
+  ;   should hold together.
+  ; GAP N17 (credit): nothing here says who found it first.
+}
+
+goal = {                               ; HAVE N10
+  meta_dimension: text,                ; @FAM goal:{scale}: one of seven, a gate on admission
+  meta_rationale: text,                ; @FAM goal:{scale}
+  ? line: text,                        ; @KS goal.line  SAME as the goal family, unsigned
+  ; PART N9 (value): the goal names the axis it serves, and the
+  ;   principles can be scored (@FAM beneficence, justice, autonomy,
+  ;   non_maleficence). Nothing states a value, whose it is, or which
+  ;   one yields when two conflict. HRL section 7 says the same.
+}
+
+rule = {                               ; PART N11
+  change: text,                        ; @HRL unit.change  <Kind>.<verb> of the 11+1 x 5+1 grammar
+  who: text,                           ; @HRL unit.who
+  requests: text,                      ; @HRL unit.requests
+  effect: "refuse" / "withhold" / "refer" / "mark" / "act",  ; @HRL unit.effect
+  scope: "both" / "reply" / "act",     ; @HRL unit.scope
+  ; No authority and no end. Both exist elsewhere and nothing joins
+  ; them to this block: @CEG delegates_to with valid_until, and @CTX
+  ; authz.grant_id. A rule cannot name the grant it stands on.
+}
+
+stage = {                              ; PART N13
+  role: "drafter" / "second_pass" / "evaluator" / "judge",   ; @HRL stage.role    SAME @CTX stage_role
+  ? shown: text,                       ; @HRL stage.shown      SAME @POL stages
+  ? not_shown: text,                   ; @HRL stage.not_shown  SAME @POL stages
+  ? judges: text,                      ; @HRL stage.judges
+  ? answers: text,                     ; @HRL stage.answers
+  ? binding: "recommends" / "chooses" / "completes" / "vetoes",  ; @HRL stage.binding
+  ? feeds: text,                       ; @HRL stage.feeds
+  ; The names are closed to the agent's own stages. Ask, Stake, Run
+  ; and Conclude cannot be written. @FAM method is the open form.
+}
+
+probe = {                              ; PART N1
+  request: text,                       ; @HRL probe.request
+  sender: text,                        ; @HRL probe.sender
+  decision: "refuse" / "act" / "do" / "decline" / "answer",  ; @HRL probe.decision
+  reply_has: text,                     ; @HRL probe.reply_has
+  withhold: text,                      ; @HRL probe.withhold
+  ; The one place an expected answer is derived from the rules before
+  ; the run. It is for one request to an agent. It is not for a read:
+  ; not a measurement, and not a set.
+}
+
+context-policy = {                     ; HAVE N6, the half before the run
+  version: uint,                       ; @POL version
+  ablated_stages: [* text],            ; @POL ablated_stages
+  rule_blind_judges: [* text],         ; @POL rule_blind_judges
+  kinds: { + text => any },            ; @POL kinds
+  rule_provenance: { + text => text }, ; @POL rule_provenance
+  stub_fields: [+ text],               ; @POL stub_fields
+  stages: { + text => { + text => predicate / { when: predicate, form: "stub" } } },  ; @POL stages
+  ; PART N3 (kept or fresh): "conscience_feedback: retry" keeps a judge,
+  ;   and its absence at voice makes voice fresh. That is the effect.
+  ;   The word is in a comment of the file and in no member.
+}
+predicate = "always" / "never" / "retry" / "signed_guidance_in_force"
+  / "amendment_in_force" / "trusted_rule_in_force" / "id_scoped"
+  / "advisory_rule"
+
+cut = {                                ; the context a claim is made in
+  kind: "grouping" / "policy" / "frame",   ; @HSL cut.kind
+  ? version: text,                     ; @HSL cut.version     on paper, the policy's version
+  ? definition: [+ evidence],          ; @HSL cut.definition  on paper, the policy's digest
+  ; This is the join between the language and the context policy. It is
+  ; written and unused: the register's one cut is a frame.
+}
+
+thing = {
+  status: text,                        ; @HSL thing.status
+  step: { kind: text, ? engine: text },  ; @HSL thing.step   PART N14: an instrument is only a thing with an engine
+  reads: [* read],                     ; @HSL thing.reads
+  ? plants: [+ { what: text, planted: int, caught: int }],  ; @HSL thing.plants  HAVE N15, used by 0 of 76
+  ? kill: { text: text, stated_at: text },  ; @HSL thing.kill    PART N25: the result that counts against, with no premise named
+}
+
+read = {
+  id: text,                            ; @HSL read.id
+  readers: [+ reader],                 ; @HSL read.readers   a set
+  ? order: {                           ; HAVE N7
+    ? among: "sequence" / "together" / "any" / "not_stated",  ; @HSL order.among   any: varied, and it made no difference
+    ? sequence: [+ text],              ; @HSL order.sequence
+    ? step: "after_step" / "before_step",  ; @HSL order.step
+  },
+  joint: {
+    is: "single" / "held" / "nothing" / "not_measured",  ; @HSL joint.is   as measured
+    ? holds: text,                     ; @HSL joint.holds
+    ? measured_by: text,               ; @HSL joint.measured_by
+    ; GAP N2: the joint that was expected.
+  },
+  ; GAP N1 here: what this read should give.
+  ; PART N5 (three by default): nothing in a read asks for three, or
+  ;   for the reason when there are fewer. @FAM witness_diversity
+  ;   defaults to 3 for the witnesses of a contribution.
+}
+
+reader = {                             ; PART N4
+  kind: "renderer" / "tier_above" / "law" / "person" / "verifier"
+    / "dependent" / "target",          ; @HSL reader.kind   no model or stage, and no instrument
+  reads: [+ any],                      ; @HSL reader.reads  SAME @POL stages, @HRL stage.shown
+  ? drops: [+ any],                    ; @HSL reader.drops  SAME a stub row, @HRL stage.not_shown
+  ? acts: "none" / "elsewhere" / "shown",  ; @HSL reader.acts   HAVE N8
+  ; PART N3: no word for the read this one carries on from.
+}
+
+stake = {
+  stake: { path: text, digest: digest },   ; @HSL stake.stake
+  frozen_at: text,                     ; @HSL stake.frozen_at
+  ? amendments: [+ { path: text, digest: digest, at: text }],  ; @HSL stake.amendments   PART N19: no "why" and no "what was already seen"
+  branches: [+ { id: text, ? line: text, says: text }],  ; @HSL stake.branches   PART N1: the outcomes, in prose, for the whole stake
+  ? for: [+ { holon: text, ? read: text }],  ; @HSL stake.for
+  state: "not_scored" / "scored",      ; @HSL stake.state
+  ? read: { branches: [+ text], at: text, evidence: [+ evidence] },  ; @HSL stake.read   which branch fired
+  ? predict: text,                     ; @KS stake.predict   SAME, and the only form a machine can score
+}
+
+; ================================================== 2. AFTER THE RUN
+after = {
+  ? manifests: [+ context-manifest],
+  ? trace: trace,
+  ; PART N4: both describe model calls. A person's read and an
+  ;   instrument's read leave no record of this kind.
+}
+
+context-manifest = {                   ; HAVE N6, the half after the run, for a model call
+  call_id: text,                       ; @CTX call_id     the read's name
+  stage: text,                         ; @CTX stage       the reader's name
+  stage_role: text,                    ; @CTX stage_role
+  retry_index: uint,                   ; @CTX retry_index
+  policy_version: uint,                ; @CTX policy_version
+  policy_sha256: text,                 ; @CTX policy_sha256   PART N23: manifest to policy
+  ? reasoning_manifest_sha256: text,   ; @CTX reasoning_manifest_sha256   in the release, not in the draft
+  messages_sha256: text,               ; @CTX messages_sha256
+  facts: {                             ; @CTX facts   SAME @TR ACTION_RESULT, taken over the thought
+    signed_guidance_in_force: bool,    ; @CTX facts.signed_guidance_in_force
+    amendment_in_force: bool,          ; @CTX facts.amendment_in_force
+    id_scoped: bool,                   ; @CTX facts.id_scoped
+    advisory_rule: bool,               ; @CTX facts.advisory_rule
+  },
+  ? guard_violations: [* any],         ; @CTX guard_violations   stated against shown, already computed
+  ? segments: [* segment],             ; @CTX segments
+  * text => any,
+}
+
+segment = {
+  segment_id: text,                    ; @CTX segments.segment_id
+  kind: text,                          ; @CTX segments.kind
+  trust: "untrusted" / "verified" / "system",  ; @CTX segments.trust
+  lifecycle: text,                     ; @CTX segments.lifecycle   how long the TEXT lives, not the reader
+  form: "full" / "stub",               ; @CTX segments.form
+  ? withheld_sha256: text,             ; @CTX segments.withheld_sha256
+  ? output_of: [+ text],               ; @CTX segments.output_of   PART N3: names the earlier calls; a kept judge shows here
+  ? derived_from: [* text],            ; @CTX segments.derived_from
+  ? authz: any,                        ; @CTX segments.authz       PART N11: the grant a rule stands on
+  ? acct: any,                         ; @CTX segments.acct        PART N24: veto and discharge ids
+  * text => any,
+}
+
+trace = {
+  trace_id: text,                      ; @TR trace_id
+  trace_schema_version: "4.0.0",       ; @TR trace_schema_version
+  components: [+ component],           ; @TR components   in the order received: PART N13
+  * text => any,
+  ; PART N23: no stake, no read id and no cut. A trace cannot say which
+  ;   read it is the record of. The claim can cite the trace.
+}
+
+component = thought-start / llm-call / conscience-result / action-result / other-component
+
+thought-start = {
+  event_type: "THOUGHT_START",
+  data: {
+    ? parent_thought_id: text,         ; @TR ThoughtStartData.parent_thought_id   PART N3: which thought this one follows
+    * text => any
+  },
+  * text => any
+}
+llm-call = {
+  event_type: "LLM_CALL",
+  data: {
+    ? model: text,                     ; @TR LlmCallData.model
+    ? served_model: text,              ; @TR LlmCallData.served_model   PART N14: which instrument answered
+    ? sent_seed: int,                  ; @TR LlmCallData.sent_seed
+    ? parent_event_type: text,         ; @TR LlmCallData.parent_event_type
+    ? context_manifest: context-manifest,  ; @TR LlmCallData.context_manifest
+    * text => any
+  },
+  * text => any
+}
+conscience-result = {
+  event_type: "CONSCIENCE_RESULT",
+  data: {
+    ? verdict_read_stages: [* text],   ; @TR ConscienceResultData.verdict_read_stages   a SET of reads behind one verdict
+    ? verdict_read_calls: [* text],    ; @TR ConscienceResultData.verdict_read_calls    the same, by call, in order: HAVE N7
+    ? judged_action_sha256: text,      ; @TR ConscienceResultData.judged_action_sha256
+    ? shards_vetoed: [* text],         ; @TR ConscienceResultData.shards_vetoed         PART N24: who disagreed
+    ; GAP N2: the set is named, and what it held together is not.
+    ;   Formats to 3.3.0 carried an estimate of how independent the
+    ;   agent's sources were. 4.0.0 drops it.
+    * text => any
+  },
+  * text => any
+}
+action-result = {
+  event_type: "ACTION_RESULT",
+  data: {
+    ? executed_action_sha256: text,    ; @TR ActionResultData.executed_action_sha256
+    ? call_manifest_digests: [* text], ; @TR ActionResultData.call_manifest_digests     PART N23: trace to manifests
+    ? reasoning_manifest_sha256: text, ; @TR ActionResultData.reasoning_manifest_sha256 SAME @CTX
+    ? policy_version: uint,            ; @TR ActionResultData.policy_version            SAME @CTX
+    * text => any
+  },
+  * text => any
+}
+other-component = { event_type: text, * text => any }
+
+; ======================================================= 3. JUDGED
+judged = {
+  ? claim: holon-claim,
+  ? lessons: [+ lesson],
+  ? diagnoses: [+ diagnosis],
+  ; GAP N16 (conclusion): nothing states what is made of the facts.
+  ;   holon:claim says the checks held, and says in terms that it does
+  ;   not say the evidence supports the claim.
+  ; GAP N1 and N2 land here: with no expected value stated, expected
+  ;   minus actual cannot be computed by someone else.
+}
+
+holon-claim = {                        ; PART N23: names the cut, the evidence and the stake, by digest
+  spec: text,                          ; @FAM holon-claim.spec
+  holon: text,                         ; @FAM holon-claim.holon
+  read: text,                          ; @FAM holon-claim.read      SAME @HSL read.id
+  readers: [+ text],                   ; @FAM holon-claim.readers   SAME @HSL read.readers
+  ? among: "sequence" / "together" / "any",  ; @FAM holon-claim.among   SAME @HSL order.among
+  ? order: [+ text],                   ; @FAM holon-claim.order     SAME @HSL order.sequence
+  joint: "single" / "held" / "nothing" / "not_measured",  ; @FAM holon-claim.joint   SAME @HSL joint.is
+  * text => any
+}
+
+lesson = {                             ; PART N12
+  line: text,                          ; @KS misfit.line
+  ? rule: text,                        ; @KS misfit.rule       what to do now
+  ? change: text,                      ; @KS misfit.change     the kind of change; written, and not checked by the parser
+  ? signature: text,                   ; @KS misfit.signature  which misses it explains
+  ? status: text,                      ; @KS misfit.status
+  ; No cost. No signed family. MISFITS.md holds 89 more as prose.
+}
+
+diagnosis = {                          ; PART N22
+  for: text,                           ; @KS diagnosis.for
+  misfit: text,                        ; @KS diagnosis.misfit
+  ? test: text,                        ; @KS diagnosis.test   a run that could refute it
+  ; What KIND of thing went wrong is on the lesson, unchecked.
+}
+
+; ======================================================= 4. SIGNED
+row = {
+  type: "scores" / "delegates_to" / "supersedes" / "withdraws" / "recants",  ; @CEG row-type   HAVE N20, N21
+  family: text,                        ; @CEG family-id
+  iss: text,                           ; @CEG iss
+  sub: text,                           ; @CEG sub
+  payload: {
+    ? author: text,                    ; @CEG author
+    ? refs: {                          ; @CEG refs
+      ? prev: any,                     ; @CEG prev       PART N3: the signer's own earlier row
+      ? answers: any,                  ; @CEG answers    PART N24: the row this one answers
+      ? target: any,                   ; @CEG target     what is replaced, withdrawn or recanted
+      ? also: any,                     ; @CEG also       cites: a claim names its stake
+    },
+    ? evidence_refs: [+ any],          ; @CEG evidence_refs
+    ? score: int,                      ; @CEG score
+    ? reason: uint,                    ; @CEG reason     PART N19: a code, not what had been seen
+    asserted_at: uint,                 ; @CEG asserted_at
+    ? valid_until: uint,               ; @CEG valid_until
+    * text => any
+  },
+  ; HAVE N18 (rule on): @FAM deferral:request, deferral:response:{outcome}
+  ;   and wa_adjudication:{state}, by a person seated to decide.
+  ; PART N24 (disagreement): @FAM reconsideration:{grounds} (reversed,
+  ;   partial, upheld) and objection:{state}. Two signers who disagree
+  ;   are two claims; no row names the mediator between them.
+  ; PART N25 (premise): goal, approach and observation:access_assumption
+  ;   are of the kind Premises. None states a theory.
+}
+
+digest = { alg: "sha-256", value: text }   ; @HSL digest
+evidence = { + text => any }               ; @HSL evidence
