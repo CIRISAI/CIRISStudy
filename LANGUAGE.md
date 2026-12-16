@@ -74,7 +74,8 @@ Four rules come with that:
    `refs.target`.
 
 A claim written in HSL already has its rows, `holon:claim` and `holon:stake` (CC 3.1.11), and keeps them. Those rows can
-only cite their own kind, so the other records need a family of their own in the Constitution.
+only cite their own kind, so the other records have names of their own: `study:statement`, `study:comparison`,
+`study:link` and `study:use`. The draft entry is in [`design/CC_ENTRY.md`](design/CC_ENTRY.md).
 
 ## Rules of the language
 
@@ -90,7 +91,7 @@ only cite their own kind, so the other records need a family of their own in the
 - **Expected and found in one language.** People could mix them up. If they do, Study should be split in two at that line.
 - **What Compare needs:** how two things are compared, which runs count, and what happens to a missing result.
 - **A list of every attempt.** Runs that die leave no record today.
-- **The family's name in the Constitution,** and whether it's one family or several.
+- **The fields of each record.** The Constitution can't take the names until the format is written and published.
 - **Falling dominoes.** When a statement is withdrawn, what rested on it should be flagged. The Kernel gives the state of
   each row. It doesn't read the files that say which rows are rested on, so this check is still missing.
 - **"Fact".** Three reads that agree can share one mistake, so the word may be too strong.
