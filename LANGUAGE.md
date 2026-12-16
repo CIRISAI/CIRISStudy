@@ -1,6 +1,6 @@
 # The language
 
-*A design, not a finished thing. Nothing here is frozen, and there is no checker yet.*
+*A design, not a finished thing. The six records are settled. Their fields are not, and there is no checker yet.*
 
 There are three kinds of writing, and three functions that work on them.
 
@@ -48,6 +48,34 @@ expect  music beans 2 cm taller or more
 found   0.3 cm taller; record: run 1
 ```
 
+## Six records, carried by CEG
+
+Study adds no new kind of signed row. CEG has five row types and allows no sixth, so everything here travels on those.
+The words of a record go in a file. A signed row names that file by its hash.
+
+| Record | What it holds | How CEG carries it |
+|---|---|---|
+| **Statement** | one claim, what it's about, when it holds, how strongly | a `scores` row; its file comes first in `evidence_refs` |
+| **Ground** | what backs a statement up | not a row of its own: files go in `evidence_refs`, signed rows in `refs.also.cites` |
+| **Comparison** | what was predicted against what happened | a `scores` row that cites the stake's row and the statement's row |
+| **Link** | how two records are related | "rests on" is a ground, so it goes in the statement's own `cites`; any other link is a `scores` row citing both ends |
+| **Use** | which task a statement serves, and why | a `scores` row that cites the statement and a method (CC 3.1.9.7), which leads up to a goal and M-1 |
+| **Lesson** | a way the process went wrong, and how to spot it | a statement; each time it happens is another statement that cites it |
+
+Four rules come with that:
+
+1. **`evidence_refs` holds files only.** It's a plain list of hashes, so it can't say which file is the proof and which is
+   the control. The record's own file says that.
+2. **`cites` doesn't say why.** "Rests on" and "mentions" look the same in the row, so the record's file says which it is.
+   The role `stands_on` is about authority, and is never used for this.
+3. **A row waits for every row it cites.** A public statement that cites a private row would leave its readers waiting,
+   so a public statement cites only rows its readers can have.
+4. **Taking something back needs no new record.** That is `supersedes`, `withdraws` or `recants`, naming the row in
+   `refs.target`.
+
+A claim written in HSL already has its rows, `holon:claim` and `holon:stake` (CC 3.1.11), and keeps them. Those rows can
+only cite their own kind, so the other records need a family of their own in the Constitution.
+
 ## Rules of the language
 
 1. Every "found" points to a Record, or it doesn't count.
@@ -62,8 +90,9 @@ found   0.3 cm taller; record: run 1
 - **Expected and found in one language.** People could mix them up. If they do, Study should be split in two at that line.
 - **What Compare needs:** how two things are compared, which runs count, and what happens to a missing result.
 - **A list of every attempt.** Runs that die leave no record today.
-- **Falling dominoes.** When a fact is withdrawn, what rested on it should be flagged. Whether the Kernel can
-  do this for a study hasn't been checked.
+- **The family's name in the Constitution,** and whether it's one family or several.
+- **Falling dominoes.** When a statement is withdrawn, what rested on it should be flagged. The Kernel gives the state of
+  each row. It doesn't read the files that say which rows are rested on, so this check is still missing.
 - **"Fact".** Three reads that agree can share one mistake, so the word may be too strong.
 - **Records for other instruments:** a ruler, a graphics card or a person.
 - **Moving in.** HSL stays in CIRISHolon and HRL in RATCHET until this can replace them.
