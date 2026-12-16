@@ -1,0 +1,141 @@
+{
+ "answered_by": 5,
+ "answers": [
+  {
+   "about": "A lagging mask counter seals in the clear",
+   "done": "A spent key slot records the mask counter. `load` refuses a state whose mask counter does not equal the one its last spent slot records, at the writer and the reader. Test `review4_a_mask_counter_that_lags_or_leads_is_refused_when_loaded`.",
+   "finding": "F1"
+  },
+  {
+   "about": "A closed receiver keeps its pad until the next message",
+   "done": "The pad is wiped at the failure that reaches the limit. `load` refuses a closed or poisoned state that still holds pad. Test `review4_a_reader_that_reaches_its_limit_holds_no_pad_at_once`.",
+   "finding": "F2"
+  },
+  {
+   "about": "Unwiped copies",
+   "done": "`check` wipes its copy of the public data; a refused `load` wipes what it read; `round_bytes` says its caller must wipe. Stack copies are still not wiped, and the README says so.",
+   "finding": "F3"
+  },
+  {
+   "about": "The print bound",
+   "done": "The print is a new function: a polynomial over the field of 2^128 elements in which every bit of the pad takes part, the print key and an unused tail included. Its bound is argued at the head of the reference for a pad that differs in any bit, with the changer given every byte but the two print blocks. Tests `review4_pads_that_differ_in_any_bit_have_different_prints`, `review4_the_print_is_linear_in_the_pad_and_the_field_is_a_field`.",
+   "finding": "O1"
+  },
+  {
+   "about": "\"Void the round in every order\"",
+   "done": "Reworded: every order in which both shares arrive before the pad is taken. Test `review4_a_share_that_comes_after_the_pad_was_taken_voids_nothing_and_the_print_shows_it`.",
+   "finding": "O2"
+  },
+  {
+   "about": "`view_last_indep` proves nothing",
+   "done": "Removed. `view_all_count_eq` states the count with any one of the `n + 1` shares hidden, the last included. The header names `README.md`.",
+   "finding": "O3"
+  },
+  {
+   "about": "The forgery argument",
+   "done": "Rewritten as the count over every key pair, grouped by the tag it shows. The number is unchanged.",
+   "finding": "O4"
+  },
+  {
+   "about": "\"what it seals before the far end confirms is lost\"",
+   "done": "Reworded: it is refused there and never exposed.",
+   "finding": "Unsure"
+  }
+ ],
+ "asked": "does lock version 4 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "13ba0a7d024016a51f83423f81aed4e24f15f5d1",
+ "date": "2026-12-13T12:26:17-06:00",
+ "declared": {
+  "break": 0,
+  "fault": 3,
+  "overstated": 4
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "fault",
+   "label": "F1",
+   "line": "20",
+   "report": "reports/ATTACK_REPORT_4.md",
+   "words": "F1. A lagging mask counter seals in the clear (fault)"
+  },
+  {
+   "kind": "fault",
+   "label": "F2",
+   "line": "44",
+   "report": "reports/ATTACK_REPORT_4.md",
+   "words": "F2. The closed receiver keeps its pad (fault)"
+  },
+  {
+   "kind": "fault",
+   "label": "F3",
+   "line": "52",
+   "report": "reports/ATTACK_REPORT_4.md",
+   "words": "F3. Unwiped copies of a growth round's shares (fault, low)"
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "60",
+   "report": "reports/ATTACK_REPORT_4.md",
+   "words": "O1. The print bound (overstated)"
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "66",
+   "report": "reports/ATTACK_REPORT_4.md",
+   "words": "O2. \"Void the round in every order\" (overstated)"
+  },
+  {
+   "kind": "overstated",
+   "label": "O3",
+   "line": "72",
+   "report": "reports/ATTACK_REPORT_4.md",
+   "words": "O3. Lean: `view_last_indep` proves nothing (overstated)"
+  },
+  {
+   "kind": "overstated",
+   "label": "O4",
+   "line": "78",
+   "report": "reports/ATTACK_REPORT_4.md",
+   "words": "O4. The forgery argument in the file head (overstated; the number holds)"
+  }
+ ],
+ "found": {
+  "fault": 3,
+  "overstated": 4
+ },
+ "id": "lock.v4.review4",
+ "object": "history/cirislock_v4.rs",
+ "object_sha256": "9aa572cbd159b01d3e0ce6c3a3885df86f704fe91d271b9848571e9c71c47615",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_4.md",
+ "report_sha256": "41154b8afb3b5951475a77da0a9e7e6c8a85b69566d21ebc757c203765f2ed49",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 5,
+   "run": 5,
+   "tests": [
+    "reports/attack4_tests.rs"
+   ],
+   "version": "history/cirislock_v4.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack4_tests.rs"
+ ],
+ "verdict": ""
+}

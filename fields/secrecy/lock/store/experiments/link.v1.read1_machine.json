@@ -1,0 +1,108 @@
+{
+ "answered_by": 2,
+ "answers": [],
+ "asked": "does link version 1 hold under a hostile read",
+ "beside": "history/cirislock_v4.rs",
+ "blind": true,
+ "commit": "13ba0a7d024016a51f83423f81aed4e24f15f5d1",
+ "date": "2026-12-13T12:26:17-06:00",
+ "declared": null,
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "state machine",
+   "label": "M1",
+   "line": "230",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "M1 steps:"
+  },
+  {
+   "kind": "state machine",
+   "label": "M2",
+   "line": "239",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "M2 test: `m2_round_move_saved_after_the_proof_left`. The control, `m2_control_step_move_late_is_repaired`, shows the same late save after a plain step is repaired within `SEARCH`. Fix: the save-before-send condition from M1. If the late-save margin is meant to be real, `accept` must also try `step^j(mixed(step^k(v), r))`, and the comment must say which changes the margin covers."
+  },
+  {
+   "kind": "state machine",
+   "label": "M3",
+   "line": "240",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "M3 test: `m3_unproven_first_round_cannot_be_judged`. If `b` keeps the value, one more handshake repairs it; but then a value that really was altered is kept forever, and nothing says when `b` may give up. Fix: state \"never drop an unproven secret alone; the far end may have proven it; dropping it is an act of the person at both ends\"."
+  },
+  {
+   "kind": "state machine",
+   "label": "M4",
+   "line": "241",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "M4 (hardening) test: `m5_attempt_used_on_another_secret_moves_it`. An `Attempt` is not bound to the `Secret` that opened it. `c.finish(attempt_from_a)` returns `a`'s key, steps `c`, and clears `c`'s busy flag while `a` stays `Busy`. Fix: store a per-`Secret` id in the `Attempt` and refuse a mismatch, or make the `Attempt` borrow the `Secret`."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "244",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "D1: `accept` on an attempt that is already confirmed returns `Ok(None)` for any bytes and spends no try (`cirislink.rs:242`). The doc says `Ok(None)` means \"the far end holds this end's value\". Test: `m4_confirmed_attempt_accepts_garbage_as_ok_none`."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "245",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "D2: Constraint 9 says an end that mixed alone \"is found by the other's next `accept`\". That holds only for an `accept` in a session, because round candidates are searched only for `KIND_SESSION` (`cirislink.rs:256`). In a round attempt between ends that are a mix apart, nothing confirms; an ordinary session then repairs it. Test: `m7_round_attempt_does_not_find_a_mixed_far_end`."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "246",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "D3: An `Attempt` dropped without `abandon` or `finish` leaves the `Secret` `Busy` until it is reloaded. Test: `m6_dropped_attempt_leaves_busy`."
+  }
+ ],
+ "found": {
+  "doc": 3,
+  "state machine": 4
+ },
+ "id": "link.v1.read1_machine",
+ "object": "history/cirislink_v1_broken.rs",
+ "object_sha256": "8edeeda0caa3d466335118175b33db6865ed601197c18d9b5eb24dc9d2b10487",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_1.md",
+ "report_sha256": "b472fdc010ac4836bf637bb74a9483e5de9c4d05ca7c7709ea0f0a063a3f7630",
+ "rerun": [
+  {
+   "failed": [
+    "directed::m7_round_attempt_does_not_find_a_mixed_far_end"
+   ],
+   "not_finished": "",
+   "passed": 7,
+   "run": 8,
+   "tests": [
+    "reports/link1_directed.rs"
+   ],
+   "version": "history/cirislink_v1_broken.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 8,
+   "run": 8,
+   "tests": [
+    "reports/link1_directed.rs"
+   ],
+   "version": "recovered/cirislink_v1_as_read.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link1_directed.rs"
+ ],
+ "verdict": "Verdict: **broken**. One relay, with the other roads cut off, chose the value an end joined (B1). Six claims said more than the reference gave, and the state machine had four faults."
+}

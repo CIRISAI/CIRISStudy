@@ -1,0 +1,268 @@
+{
+ "answered_by": 6,
+ "answers": [
+  {
+   "about": "\"It cannot have moved since it made the proof\" was false",
+   "done": "Replaced on the page and in the `Offer` doc: since it made the proof this half waits for, the far end has moved only inside this same attempt, on a proof this half's end made for it and by finishing it. The page says what the Lean model's third part takes and proves.",
+   "finding": "O1"
+  },
+  {
+   "about": "Fresh bytes must be unknown to anyone before they are sent",
+   "done": "Said wherever fresh bytes are named, with the cost of bytes that are only unique: the two ends parted for good.",
+   "finding": "G1"
+  },
+  {
+   "about": "Which kind byte `mixed` uses",
+   "done": "`H(H(H(v, 03 \\|\\| 01), r), 05)`, also inside a session's search.",
+   "finding": "G2"
+  },
+  {
+   "about": "Which 15 mixed values `accept` tries",
+   "done": "`step^a(mixed(step^b v, r))` for every `a + b` at most 4.",
+   "finding": "G3"
+  },
+  {
+   "about": "The flag bytes had no rules",
+   "done": "A row of the bytes table gives, for each flag, what sets it and what clears it.",
+   "finding": "G4"
+  },
+  {
+   "about": "Where the transcript is taken",
+   "done": "After the offer and the exchange's reply data, before any frame that carries a proof.",
+   "finding": "G5"
+  },
+  {
+   "about": "Version heading; the reference's head contradicted itself",
+   "done": "Version 6 throughout; the head says once what the fourth read broke.",
+   "finding": "D1, D2"
+  },
+  {
+   "about": "\"One history in 270\"",
+   "done": "Measured again: 54 of 20,000, about one in 370.",
+   "finding": "D3"
+  },
+  {
+   "about": "A round's confirmation proves a first round's value",
+   "done": "As the machine reader's F1.",
+   "finding": "D4"
+  },
+  {
+   "about": "A short write was `Malformed`",
+   "done": "`load` refuses a state of another length as `Damaged`.",
+   "finding": "D5"
+  },
+  {
+   "about": "The mechanism for an end confirming on its own proof",
+   "done": "Stated: it must use the far end's earlier bytes as its own, to an offer that carries its own; random bytes never are.",
+   "finding": "D6"
+  },
+  {
+   "about": "Nearer results on SHA-256",
+   "done": "The page names the second-order differential results on the compression function, 46 and 47 steps, beside the related-key ones.",
+   "finding": "D7"
+  },
+  {
+   "about": "`proven()` is set by a round's confirmation",
+   "done": "The code is kept: that confirmation's proofs are under the value. The page and the reference say \"one attempt, a session or the confirmation of a later round\", and a test shows it.",
+   "finding": "F1"
+  },
+  {
+   "about": "A repeated offer closes an attempt",
+   "done": "Two caller rules in condition 5 and in the doc of `MAX_TRIES`: answer one offer's fresh bytes once, and look only at the proofs of the reply a half was opened on. A test shows the cost when they are broken and none when they are kept.",
+   "finding": "O1"
+  },
+  {
+   "about": "The argument joining the reference to the model",
+   "done": "As O1 of the other part.",
+   "finding": "O2"
+  },
+  {
+   "about": "A held round not stored",
+   "done": "Condition 6 says one such loss parts the two ends for good.",
+   "finding": "G1"
+  },
+  {
+   "about": "Two halves at once; two keys from initiator reuse",
+   "done": "Condition 5 states both costs.",
+   "finding": "G2"
+  },
+  {
+   "about": "Version heading; head contradiction",
+   "done": "As D1, D2 of the other part.",
+   "finding": "D1, D2"
+  },
+  {
+   "about": "The reason in `void_round`",
+   "done": "Restated: whether a proof for the round left after the stored state was written is unknown.",
+   "finding": "D3"
+  },
+  {
+   "about": "\"One history in 270\"",
+   "done": "As D3 of the other part.",
+   "finding": "D4"
+  },
+  {
+   "about": "The Lean file's own list",
+   "done": "Now names the flag added in version 6 and the role order of `never_parted`; the third part, halves at different times, is in it.",
+   "finding": "D5"
+  },
+  {
+   "about": "`exclusive` refuses one device twice on one road",
+   "done": "Said on the page and in its doc.",
+   "finding": "D6"
+  }
+ ],
+ "asked": "does link version 5 hold under a hostile read",
+ "beside": "history/cirislock_v8.rs",
+ "blind": true,
+ "commit": "cc987d14625bbcb556dceb1c63875f3db7a5e66e",
+ "date": "2026-12-13T19:17:02-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 7,
+  "fault": 0,
+  "gap": 5,
+  "overstated": 1
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "37",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "O1. The argument for the central sentence is invalid as written."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "51",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "G1. The half rule needs fresh bytes that nobody can predict, and the page never says so."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "63",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "G2. The page does not say which kind byte `mixed` uses."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "68",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "G3. The page does not fix which 15 mixed values `accept` tries (LINK.md:116-117, 125)."
+  },
+  {
+   "kind": "gap",
+   "label": "G4",
+   "line": "73",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "G4. \"settled\" is a byte of the stored state, but the page never defines it (LINK.md:173)."
+  },
+  {
+   "kind": "gap",
+   "label": "G5",
+   "line": "81",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "G5. The page does not say where in the handshake hash the \"transcript\" is taken (LINK.md:136-137)."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "87",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D1. LINK.md:9 says \"*Version 4, 13 December 2026.\" The page is version 5."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "88",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D2. cirislink.rs:16-17 says \"A fourth blind read found no break and no fault\". That contradicts cirislink.rs:20 (\"The same read broke one thing\") and LINK.md:21-23 (\"broke it\")."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "89",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D3. \"about one history in 270\" (LINK.md:187, cirislink.rs:1599) does not match a measurement. With `LINK_REUSE_SEARCH=20000` I got 54 parted histories out of 20,000, about one in 370. The first three are 122, 434 and 1140, as the test says."
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "90",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D4. LINK.md:129 and cirislink.rs:360-361 say a first round's value \"is a secret only after one session has confirmed under it\". But `finish` of a round's confirmation, which has no exchange in it, also sets `proven` (cirislink.rs:581). Test `r5_a_first_rounds_value_is_proven_by_a_rounds_confirmation_alone` shows this; the reference's own test `one_lost_proof...` relies on it at line 1028."
+  },
+  {
+   "kind": "doc",
+   "label": "D5",
+   "line": "91",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D5. LINK.md:132 and 204-205 say a state that storage \"wrote in part\" is refused like damage (`Damaged`). A short write is refused as `Malformed`, the same refusal a writer's bad shape gets (test `r5_a_short_write_is_malformed_not_damaged`). Fix: return `Damaged` for a wrong length, or say so."
+  },
+  {
+   "kind": "doc",
+   "label": "D6",
+   "line": "92",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D6. LINK.md:185 (\"with both ends' fresh bytes used twice, an end confirms on its own proof from the attempt in which it took the other role\", echoed at :191) states the wrong mechanism. Each end reusing its own bytes does not give this. The end must use as its own bytes the far end's earlier bytes from the other slot, as the tests' fixed FI/FR constants do (test `r5_own_proof_in_the_other_role_needs_the_other_ends_bytes`)."
+  },
+  {
+   "kind": "doc",
+   "label": "D7",
+   "line": "93",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D7. The related-key search (LINK.md:86-89) quotes 42 and 44 rounds of SHACAL-2 key recovery. As far as I remember, higher-order differential distinguishers on the SHA-256 compression function reach 46 and 47 steps (Biryukov, Lamberger, Mendel and Nikolić 2011; Lamberger and Mendel 2011). Those are nearer to this setting, where the differences are in the message words. This is from memory; I could not reach the papers (see UNSURE). \"None reaches the full 64\" still holds."
+  }
+ ],
+ "found": {
+  "doc": 7,
+  "gap": 5,
+  "overstated": 1
+ },
+ "id": "link.v5.read5_claims",
+ "object": "history/cirislink_v5.rs",
+ "object_sha256": "9b945c345f8e6a608cee6095151c19fed8274bf20982dd0de254e923087bd21e",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_5.md",
+ "report_sha256": "437bc03be3cc52ce5282c7dd9496915f4f7f7a8fcdb580d1b2849b75d542d8ee",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 7,
+   "run": 7,
+   "tests": [
+    "reports/link5_claims_tests.rs"
+   ],
+   "version": "history/cirislink_v5.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link5_claims_dump.rs"
+   ],
+   "version": "history/cirislink_v5.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link5_claims_dump.rs",
+  "reports/link5_claims_impl.py",
+  "reports/link5_claims_tests.rs"
+ ],
+ "verdict": ""
+}

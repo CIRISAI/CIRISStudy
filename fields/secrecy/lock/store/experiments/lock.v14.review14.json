@@ -1,0 +1,187 @@
+{
+ "answered_by": 15,
+ "answers": [
+  {
+   "about": "The head said a pad is safe \"since the two last traded at contact\"; the body asks more",
+   "done": "The head, the list of conditions and the reference's head say what the body says: no party other than the two ends saw or filled every road of a pad's making or of any round behind it, back to a pad traded at contact that it was grown from or combined with.",
+   "finding": "O1"
+  },
+  {
+   "about": "`pad_id` and `dir` do not tell two peers' pads apart",
+   "done": "A stored state is bound to its pair by its own check. `save_for(pair)` and `load_for(state, pair)` cover the pair's bytes, which are not stored, with the state's check: a state stored for one pair and loaded for another is refused, `Damaged`. With no pair named the check is as before. `review14_a_state_stored_for_one_pair_is_refused_for_another`; a copy of the reference whose check ignores the pair fails it.",
+   "finding": "O2"
+  },
+  {
+   "about": "Closing a pad by forgeries also ends its growth",
+   "done": "Said, under what the lock makes plain: the closed end stamps no round and takes none, the far end is not told, and the pair then meets or makes a first pad over roads, as weak as its roads (`review14_closing_a_receiver_ends_growth_in_both_directions`).",
+   "finding": "O3"
+  },
+  {
+   "about": "The node must keep that it ever held a confirmed pad with a peer",
+   "done": "Added to what the node keeps, stored before the first print of a pad with that peer opens.",
+   "finding": "G1"
+  },
+  {
+   "about": "Combining a strong pad with a weak one is not specified far enough to build",
+   "done": "The page says so: how two ends agree which strong bytes a combination takes, and where the unspent strong bytes and their place are kept, is OWED, and is listed under what the lock is not yet. It states what any combination keeps: its weak bytes are those of a stamped round, never a first pad's.",
+   "finding": "G2"
+  },
+  {
+   "about": "The forgery bound left out stops",
+   "done": "A stop before a failure was stored gives the forger that try again: `65,536 + s` tries, and with `s` below `2^15` the total stays below `2^-71`.",
+   "finding": "G3"
+  },
+  {
+   "about": "Byte formats, the order of names, a stamp with no joiner",
+   "done": "How a share and a round's terms are written on a road is the layer above's. One name sorts before another by its bytes, a name that starts a longer one first. A stamp whose terms match no joiner is kept until shares arrive or the round is given up, tried on nothing and not counted.",
+   "finding": "G4"
+  },
+  {
+   "about": "\"At least 1,056\" bytes with any number of roads",
+   "done": "A round has at most 992 roads.",
+   "finding": "D1"
+  },
+  {
+   "about": "Three lists of \"five\" that differ",
+   "done": "The head's five are the five numbered under \"What must be true\". The list of what no code can refuse no longer gives a count.",
+   "finding": "D2"
+  },
+  {
+   "about": "The print argument's list of answers, and a print that is refused",
+   "done": "The reference notes `Unfit` and what it moves: less than `2^-59`.",
+   "finding": "D3"
+  },
+  {
+   "about": "A closed sender handed another pad's receiver answered `NotForThisPad`",
+   "done": "`may_send` reads `closed` first (`review14_a_closed_sender_answers_closed_whatever_receiver_it_is_handed`).",
+   "finding": "D4"
+  }
+ ],
+ "asked": "does lock version 14 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "177470006e1529a29eebeba8b896f405a0e627d1",
+ "date": "2026-12-14T19:57:31-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 4,
+  "fault": 0,
+  "gap": 4,
+  "overstated": 3
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "35",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "words": "O1. OVERSTATED (medium). The opening says the pad heals at any meeting; the body says only a combined contact pad heals it."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "49",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "words": "O2. OVERSTATED (medium). The check after `load` cannot tell two peers' pads apart. Demonstrated by `b1`."
+  },
+  {
+   "kind": "overstated",
+   "label": "O3",
+   "line": "55",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "words": "O3. OVERSTATED (low). One flood of forgeries ends growth for the whole pair, which is more than \"costs a pad\". Demonstrated by `b4`."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "65",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "words": "G1. GAP (medium). The first-pad rule needs a per-peer fact that the \"Kept by the node\" list leaves out."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "70",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "words": "G2. GAP (medium-low). Combining a strong pad with a weak one is not specified far enough to implement safely."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "78",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "words": "G3. GAP (low). The forgery bound leaves out restarts, though the page admits them."
+  },
+  {
+   "kind": "gap",
+   "label": "G4",
+   "line": "83",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "words": "G4. GAP (low). Several things an implementer needs to interoperate are not written."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "88",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "words": "D1. DOC. README.md:317-319 says \"`(2^20 - 18) / n` bytes of new pad a round, and at least 1,056\". For n ≥ 993 roads no round can exist: both `Joiner::growth` and `split_round` refuse it."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "90",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "words": "D2. DOC. The lists of \"five\" conditions disagree."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "95",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "words": "D3. DOC. The print argument (cirislock.rs:211-212) lists the answers an end can give as \"`Replayed`, `Malformed`, `NotForThisPad`\". It leaves out `Unfit` from `pads`, which depends on the pad and can be seen as a re-run. The argument also treats `p` as uniform over every value, although `pads` refuses prints with a half that reduces to zero. The effect is about 2^-59, so this changes nothing in the bounds."
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "97",
+   "report": "reports/ATTACK_REPORT_14.md",
+   "words": "D4. DOC. `may_send` (cirislock.rs:693-694) checks the pad's name, direction and print before `closed`. So a closed sender handed a receiver from another pad answers `NotForThisPad`, not the `Closed` that README.md:418 promises for \"later calls\". This only happens when the caller makes an error."
+  }
+ ],
+ "found": {
+  "doc": 4,
+  "gap": 4,
+  "overstated": 3
+ },
+ "id": "lock.v14.review14",
+ "object": "history/cirislock_v14.rs",
+ "object_sha256": "2cbb75c9f81698b3ede4ae0847cdfa37e9559bbaf711a35dc30cac740edfaa40",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_14.md",
+ "report_sha256": "402904ac361ef18b3b871623e9a944197b14e51b62f10118ba75c1637ced1633",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/attack14_tests.rs"
+   ],
+   "version": "history/cirislock_v14.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack14_tests.rs"
+ ],
+ "verdict": "Verdict: **no break and no fault. Counts: BREAK 0, FAULT 0, OVERSTATED 3, GAP 4, DOC 4.** The head of the page let a meeting heal a pad the new bytes never entered, where the body asks that the pad be grown from or combined with a pad traded at contact. And the check version 14 named for a loaded state checks nothing: a pad's name and direction are the same for two peers' pads."
+}

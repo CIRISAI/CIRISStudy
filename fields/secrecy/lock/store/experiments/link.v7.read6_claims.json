@@ -1,0 +1,283 @@
+{
+ "answered_by": 8,
+ "answers": [
+  {
+   "about": "A \"kept\" said from a proven state not yet stored, a stop, and a late \"frozen\" drop a value the far end has proven",
+   "done": "`answer_clear` gives `Clear::Unsaved` until the proven state is stored, and says nothing; \"kept\" leaves only from a stored state. The page's clear step 2, condition 6, the line on a stop between `finish` and its save, and the clear model's storage assumption say so. The reader's history is `review6_kept_is_said_only_from_a_stored_state`; its random driver is `review6_a_late_store_and_a_late_frozen_drop_nothing_the_far_end_proved`, which version 7's rule fails at seed 2504.",
+   "finding": "B1"
+  },
+  {
+   "about": "Constraint 4 and the forging attacker's line leave out the clear",
+   "done": "Constraint 4 is \"a proof that matched, or a message of the clear\", whose messages are signed rows; the forging attacker's line holds 4 for everything but the clear; challenge 3 excepts a clear's message the far device signed.",
+   "finding": "O1"
+  },
+  {
+   "about": "Constraint 5 is stated as if the clear did not exist",
+   "done": "It says a first round's value that neither end proved may be dropped at both by the clear, which is not a parting.",
+   "finding": "O2"
+  },
+  {
+   "about": "The asynchronous \"one key\" theorem needs both halves open",
+   "done": "Narrowed on the page: proved for two open halves; for a finished half and a half that confirms after it, the wire's order, it is RUN, by the random network's check of one key per session.",
+   "finding": "O3"
+  },
+  {
+   "about": "\"Stop and reload at any point\"",
+   "done": "The page says the staggered driver stores each change as it is made. The reader's driver, whose caller stores a finished session late, is in the reference as `review6_a_late_store_and_a_late_frozen_drop_nothing_the_far_end_proved`, and the other reader's driver stops between a change and its store.",
+   "finding": "O4"
+  },
+  {
+   "about": "What binds a clear's message to its sender and its round",
+   "done": "A round is known by its name and the device that split it; no device gives two of its own rounds one name with a peer; a message names the round, its splitter and the device it was split for, in order; it is believed only when the far device signed it, never its own reflected back. `review6_a_reflected_frozen_is_believed_only_by_a_caller_that_breaks_the_signer_rule`.",
+   "finding": "G1"
+  },
+  {
+   "about": "The clear needs durable state the 78 bytes do not hold",
+   "done": "The layer above keeps durably, beside each secret not yet proven, the round that made it, and the rounds it answered \"dropped\" for; `save` is the secret's whole durable state, and the page says what else the clear needs.",
+   "finding": "G2"
+  },
+  {
+   "about": "Byte order of the transcript's lengths",
+   "done": "\"Every multi-byte number in a context or a transcript is big-endian.\"",
+   "finding": "G3"
+  },
+  {
+   "about": "Which values `accept` tries in a round's confirmation",
+   "done": "\"then, in a session, under the values the far end would hold had it mixed a held round\".",
+   "finding": "G4"
+  },
+  {
+   "about": "When to freeze; no new first round until cleared",
+   "done": "An end freezes when a time the caller sets passes with no attempt under the value confirmed; a device makes no new first round with a peer while it holds a secret for it, and clears that one first.",
+   "finding": "G5"
+  },
+  {
+   "about": "\"Every message begins with a different byte\"",
+   "done": "Messages that share a first byte differ in the next: `03` is followed by the kind, `11` by the role.",
+   "finding": "D1"
+  },
+  {
+   "about": "\"Two ends whose values differ never confirm\"",
+   "done": "\"values not within each other's search\".",
+   "finding": "D2"
+  },
+  {
+   "about": "The head's claim on halves opened at different times",
+   "done": "\"two ends with no half open are a pair the simpler model reaches\".",
+   "finding": "D3"
+  },
+  {
+   "about": "Condition 6 leaves out `freeze` and `heard_kept`; the `Frozen` refusal",
+   "done": "Both added; `Frozen` \"where no other refusal of the call comes first\".",
+   "finding": "D4"
+  },
+  {
+   "about": "\"One file, 42 tests\"; `exclusive`'s list lengths",
+   "done": "One file beside the lock's, which it uses, 46 tests of its own and 97 with the lock's; the lists of hops met and shaped are one longer than the road's relays.",
+   "finding": "D5"
+  },
+  {
+   "about": "A round's name used twice lets a replayed \"dropped\" part a proven end",
+   "done": "As G1 of the other part. The reader's test is in the reference as `review6_a_round_name_used_twice_lets_a_replayed_dropped_part_a_proven_end`.",
+   "finding": "G1"
+  },
+  {
+   "about": "No tie-break for rounds split by both ends at once",
+   "done": "The round split by the device whose name sorts first goes on. For first rounds the other ends its own by the clear and then joins; the first answers its \"frozen\" with \"dropped\". For later rounds the other drops its own when `void_round` allows, and the first gives up its joiner of the other's round.",
+   "finding": "G2"
+  },
+  {
+   "about": "`async_confirmed_agree` needs both halves open",
+   "done": "As O3 of the other part.",
+   "finding": "O1"
+  },
+  {
+   "about": "The page says more of its random tests than they do",
+   "done": "It says they reflect proofs, store each change as it is made, and names the reader's driver, which splits and joins real rounds, reflects offers and replies, and stops between a change and its store.",
+   "finding": "O2"
+  },
+  {
+   "about": "The head's claim on halves opened at different times",
+   "done": "As D3 of the other part.",
+   "finding": "O3"
+  },
+  {
+   "about": "`clear_ends` is unbounded, the page says two steps",
+   "done": "The theorem is stated with `Within 2`: a frozen end is thawed or dropped within two steps.",
+   "finding": "O4"
+  },
+  {
+   "about": "Condition 6's store list leaves out `freeze` and `heard_kept`",
+   "done": "As D4 of the other part.",
+   "finding": "D1"
+  },
+  {
+   "about": "\"Dropped only from an end that has dropped\"",
+   "done": "\"from an end that has dropped the value or never held it\".",
+   "finding": "D2"
+  },
+  {
+   "about": "The `Frozen` refusal",
+   "done": "As D4 of the other part.",
+   "finding": "D3"
+  }
+ ],
+ "asked": "does link version 7 hold under a hostile read",
+ "beside": "history/cirislock_v9.rs",
+ "blind": true,
+ "commit": "5daebf2af2b27cad9dda2b1490b2c1cf169a0034",
+ "date": "2026-12-13T20:54:28-06:00",
+ "declared": {
+  "break": 1,
+  "doc": 5,
+  "fault": 0,
+  "gap": 5,
+  "overstated": 4
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "break",
+   "label": "B1",
+   "line": "48",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "B1. BREAK. A \"kept\" said from a proven state that is not yet stored, then a late \"frozen\", makes an end drop a value the far end has proven"
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "87",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "O1. OVERSTATED. Constraint 4 and the forging-attacker line ignore the clear"
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "106",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "O2. OVERSTATED (low). Constraint 5 is stated as if the clear did not exist"
+  },
+  {
+   "kind": "overstated",
+   "label": "O3",
+   "line": "118",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "O3. OVERSTATED (low). The async \"one key\" theorem never covers the wire's order"
+  },
+  {
+   "kind": "overstated",
+   "label": "O4",
+   "line": "132",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "O4. OVERSTATED (low). \"Stop and reload at any point\""
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "141",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "G1. GAP (medium). What binds a clear message to its sender and its round is not written"
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "158",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "G2. GAP (medium). The clear needs durable state that the 78 bytes do not hold"
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "171",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "G3. GAP (low). Byte order of the transcript's lengths is not stated"
+  },
+  {
+   "kind": "gap",
+   "label": "G4",
+   "line": "179",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "G4. GAP (low). Which values `accept` tries in a round's confirmation"
+  },
+  {
+   "kind": "gap",
+   "label": "G5",
+   "line": "187",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "G5. GAP (low). Two rules of the clear are stated only in passing"
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "194",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "D1. LINK.md:119: \"Under v, mid and prk every message begins with a different byte.\" Both kx messages begin with 03, and both proofs begin with 11; they differ in the second byte. Nothing collides."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "195",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "D2. LINK.md:81-82: \"Two ends whose values differ then never confirm each other's own proofs\" is false inside the search window: an end that is behind confirms by moving. It should say values outside each other's search."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "196",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "D3. LINK.md:40-41: \"halves opened at different times reach no pair of ends the simpler model does not\" leaves out \"whenever neither end has a half open\" (`async_quiet_reach`, Link.lean:1899-1900). LINK.md:179 states it correctly."
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "197",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "D4."
+  },
+  {
+   "kind": "doc",
+   "label": "D5",
+   "line": "200",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "D5."
+  }
+ ],
+ "found": {
+  "break": 1,
+  "doc": 5,
+  "gap": 5,
+  "overstated": 4
+ },
+ "id": "link.v7.read6_claims",
+ "object": "history/cirislink_v7.rs",
+ "object_sha256": "0eafcc9838e6610b958c8e4af8bc1524cb7454eca3c0b2aebef94a6c04796a23",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_6.md",
+ "report_sha256": "a8864941aafc26ba5e36a427107b5aed24bec8e05baef76f180df010a85c1def",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 6,
+   "run": 6,
+   "tests": [
+    "reports/link6_claims_tests.rs"
+   ],
+   "version": "history/cirislink_v7.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link6_claims_check.py",
+  "reports/link6_claims_impl.py",
+  "reports/link6_claims_tests.rs"
+ ],
+ "verdict": ""
+}

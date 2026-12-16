@@ -1,0 +1,198 @@
+{
+ "answered_by": 11,
+ "answers": [
+  {
+   "about": "A copier on every road of a later round parts the pair through that round's confirmation",
+   "done": "A round's confirmation runs inside a session the two devices hold: its messages travel under that session's keys, and its transcript is both ends' fresh bytes, then that session's exchange transcript, which names both devices. So the exchange tells each device which device is at the other end, for a round as for a session (constraint 3). Constraint 9 names the attacker, a copier too, and the page says what a confirmation run outside a session allows. `review9_a_round_confirmed_outside_a_session_lets_a_copier_part_the_pair` keeps the reader's history; `review9_a_round_confirmed_inside_a_session_parts_nothing` runs the same history with the rule kept. No derivation changes: `x` is still the round's value.",
+   "finding": "B1"
+  },
+  {
+   "about": "How a relay and an owner become 8 bytes",
+   "done": "A relay's device and its owner are 8-byte identifiers that the answer for the round's roads assigns one-to-one from signed rows, the same at both ends, read by both from the report.",
+   "finding": "G1"
+  },
+  {
+   "about": "When the splitter's name count and a name answered \"dropped\" are made durable",
+   "done": "A splitter names its rounds with a peer from one count that only grows, stored before any share of a round leaves. An end that held no state of a round stores the name before \"dropped\" leaves all the same.",
+   "finding": "G2"
+  },
+  {
+   "about": "PRF under a key that is not uniform",
+   "done": "\"Under a uniform 32-byte key nobody else holds\".",
+   "finding": "D1"
+  },
+  {
+   "about": "\"One message under `kx`\"",
+   "done": "\"One message whose output is used\"; `accept`'s computations over a round of zeros, thrown away so its timing does not show whether a round is held, are named.",
+   "finding": "D2"
+  },
+  {
+   "about": "`answer_clear`'s gate",
+   "done": "\"Once `save` has handed out its state as it stands (`Unsaved` until then; whether the bytes were stored the reference cannot see)\".",
+   "finding": "D3"
+  },
+  {
+   "about": "Challenge 3 counted what a round's shares do by design",
+   "done": "A share of a round is excluded, with the reason.",
+   "finding": "D4"
+  },
+  {
+   "about": "Constraints 5, 8 and 9 named no attacker",
+   "done": "Each names one: the bounded attacker, which loses, delays, repeats and reorders; the bounded attacker on any road; the bounded attacker, a copier too.",
+   "finding": "D5"
+  },
+  {
+   "about": "\"At one value an end holds at most one round\" is false",
+   "done": "Replaced, on the page and in the Lean file, by the fact the reader ran: at one value an end makes proofs for at most one round, and once it has made one it holds that round until it leaves that value. `review9_at_one_value_an_end_makes_proofs_for_one_round`.",
+   "finding": "O1"
+  },
+  {
+   "about": "Constraint 5 left out a frozen end",
+   "done": "An end that is frozen makes no attempt until it has heard the far end's answer to its \"frozen\", and a lost answer is repaired by saying \"frozen\" again (`review9_a_lost_kept_blocks_every_attempt_until_the_clear_is_heard_again`).",
+   "finding": "O2"
+  },
+  {
+   "about": "The `settled` field's comment",
+   "done": "\"The far end is on this end's chain, or has mixed in, at this end's value, the round this end holds\" (`review9_settled_does_not_mean_one_chain`).",
+   "finding": "D1"
+  },
+  {
+   "about": "\"Keeps its value whatever it hears\"",
+   "done": "\"Whatever answer it hears\".",
+   "finding": "D2"
+  },
+  {
+   "about": "A \"dropped\" said after dropping is not in the clear's model",
+   "done": "Named among what the model leaves out, with why it changes nothing. The reader's corollary is in the Lean file as `never_proven_later`, and the page cites it.",
+   "finding": "D3"
+  },
+  {
+   "about": "When to freeze",
+   "done": "The time is longer than an attempt may last (condition 7), and it runs while nothing has confirmed and finished under the value.",
+   "finding": "G1"
+  },
+  {
+   "about": "The splitter's name write against its shares",
+   "done": "As G2 of the other part.",
+   "finding": "G2"
+  },
+  {
+   "about": "The list of dropped names had no bound",
+   "done": "An end keeps, for each peer and each splitter, the highest name of a round whose value it has dropped or for which it answered \"dropped\", and joins no first round from that splitter under that name or a lower one: two names for each peer.",
+   "finding": "G3"
+  },
+  {
+   "about": "How a proof frame is tied to its attempt",
+   "done": "A frame that carries a proof carries the two fresh strings of its attempt, or travels in the one handshake that carried them.",
+   "finding": "G4"
+  }
+ ],
+ "asked": "does link version 10 hold under a hostile read",
+ "beside": "history/cirislock_v12.rs",
+ "blind": true,
+ "commit": "d7b6dc4fba9d691cc2feda98978092633c67dd34",
+ "date": "2026-12-14T14:04:59-06:00",
+ "declared": {
+  "break": 1,
+  "doc": 5,
+  "fault": 0,
+  "gap": 2,
+  "overstated": 0
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "break",
+   "label": "B1",
+   "line": "47",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "B1 — BREAK (narrow): a copier on every road of a later round can part the pair through that round's confirmation, without any exchange"
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "93",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "G1 — GAP: how a relay and an owner become 8 bytes is not written"
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "100",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "G2 — GAP: when two kinds of round-name record must be durable (argued, not demonstrated)"
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "108",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "D1 — DOC: the PRF assumption leaves out uniformity"
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "111",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "D2 — DOC: \"Under `kx` … there is one message\" is not literally what the code computes"
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "114",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "D3 — DOC: `answer_clear`'s gate is \"handed out\", not \"stored\""
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "117",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "D4 — DOC: challenge 3 counts behaviour the page itself states"
+  },
+  {
+   "kind": "doc",
+   "label": "D5",
+   "line": "120",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "D5 — DOC: not every claim names an attacker"
+  }
+ ],
+ "found": {
+  "break": 1,
+  "doc": 5,
+  "gap": 2
+ },
+ "id": "link.v10.read9_claims",
+ "object": "history/cirislink_v10.rs",
+ "object_sha256": "88ef530eee83d589b4afb9d939de55a76a6d38655c3685d7ace5d2284b7a2b75",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_9.md",
+ "report_sha256": "9cf1443f24a026a2008b274b7d8b28f2cf7b7d3ef29d1378eebb5d43a7a1ecd5",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 3,
+   "run": 3,
+   "tests": [
+    "reports/link9_claims/tests.rs"
+   ],
+   "version": "history/cirislink_v10.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link9_claims/compare.py",
+  "reports/link9_claims/link_py.py",
+  "reports/link9_claims/tests.rs"
+ ],
+ "verdict": ""
+}

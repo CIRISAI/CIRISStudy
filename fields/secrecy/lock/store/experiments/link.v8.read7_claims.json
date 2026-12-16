@@ -1,0 +1,230 @@
+{
+ "answered_by": 9,
+ "answers": [
+  {
+   "about": "A proven far end cannot recognise the round a \"frozen\" names",
+   "done": "The layer above keeps durably, beside every secret a first round made and for as long as it holds it, proven or not, that round's name. A \"frozen\" is answered by `answer_clear` on the secret that round made, whatever its state; \"dropped\" is said only by an end that holds neither a secret nor a joiner of that round. `review7_a_proven_end_keeps_its_rounds_name_and_answers_kept`, and the simultaneous splits as a history of two rounds, `review7_two_first_rounds_split_at_once_end_in_the_one_whose_splitter_sorts_first`.",
+   "finding": "G1"
+  },
+  {
+   "about": "\"Nobody else can know it exists\"; \"the proof tells them nothing\"",
+   "done": "\"Its making shows nothing, though its use shows that it exists\"; \"the proof says nothing of the secret; that a proof came says that one exists\".",
+   "finding": "O1"
+  },
+  {
+   "about": "DUAL said to be used in two places",
+   "done": "Three: the third is `mid` over a round's value, and the page states the hybrid it rests on (DUAL on `H(C, joined)`, PRF on the call with the context, DUAL on `mid`). Constraint 10 says the value cannot be told from uniform, not that it is uniform.",
+   "finding": "O2"
+  },
+  {
+   "about": "A share names its round but not its splitter",
+   "done": "A round's name ends in its splitter's bit: 0 when the device whose name sorts first, byte by byte, split it, 1 otherwise. `RoundJoin` refuses any other, so no two rounds of a pair share a name. `review7_a_rounds_name_ends_in_its_splitters_bit`.",
+   "finding": "G2"
+  },
+  {
+   "about": "The bytes of a device's name",
+   "done": "A device's name, in the transcript and in a round's context, is the bytes the layer above knows the device by, the same at both ends; the caller's part of the transcript is the caller's to encode, and both ends give the same bytes.",
+   "finding": "G3"
+  },
+  {
+   "about": "`load`'s refused shapes; refusals of `trade`, `from_round`, `hold_round`",
+   "done": "The shapes `load` refuses as `Malformed` are listed; `trade` refuses two equal strings; `from_round` and `hold_round` refuse a value of all zeros.",
+   "finding": "G4"
+  },
+  {
+   "about": "The key and proof after a move",
+   "done": "From a move on, the attempt's proof and its session key are made under the value it moved to.",
+   "finding": "G5"
+  },
+  {
+   "about": "A proven end gives up its half to answer any \"frozen\"",
+   "done": "An end whose stored state is proven, or was traded at contact, may say \"kept\" at once, keeping its half: that state survives any stop.",
+   "finding": "G6"
+  },
+  {
+   "about": "\"Every message begins with a different byte\" in the reference",
+   "done": "Two that share a first byte differ in the next.",
+   "finding": "D1"
+  },
+  {
+   "about": "\"Two ends whose values differ never confirm\" in the reference",
+   "done": "\"values not within each other's search\".",
+   "finding": "D2"
+  },
+  {
+   "about": "\"What the line above says\"",
+   "done": "\"What the line on a first round that never confirms says\".",
+   "finding": "D3"
+  },
+  {
+   "about": "\"Only the proofs that came with the reply\"",
+   "done": "\"Only proofs made for the attempt its half was opened on: the reply's, and a moved responder's next frame\".",
+   "finding": "D4"
+  },
+  {
+   "about": "A round's name kept only while the secret is unproven",
+   "done": "As G1 of the other part.",
+   "finding": "GAP-1"
+  },
+  {
+   "about": "The freeze timer is not restarted at a thaw",
+   "done": "The time is measured from the later of the value's making and the end's last thaw.",
+   "finding": "GAP-2"
+  },
+  {
+   "about": "Only the end that held nothing is told never to rejoin",
+   "done": "Every end that drops a round's value or answers \"dropped\" records the round's name and never joins that round again.",
+   "finding": "GAP-3"
+  },
+  {
+   "about": "The lock's page said 44 tests",
+   "done": "53 (the lock's tenth review added two).",
+   "finding": "DOC-1"
+  },
+  {
+   "about": "Stale comments in the reference",
+   "done": "As D2 and D1 of the other part.",
+   "finding": "DOC-2, DOC-3"
+  },
+  {
+   "about": "`clear_ends` worded as \"is thawed or dropped after at most two steps\"",
+   "done": "\"Can be thawed or dropped within two steps: such a schedule exists\", on the page and in the Lean file; the page also says `never_proven_after` is stated for one step and holds after it with `dropped_stays`.",
+   "finding": "DOC-4"
+  }
+ ],
+ "asked": "does link version 8 hold under a hostile read",
+ "beside": "history/cirislock_v10.rs",
+ "blind": true,
+ "commit": "deb88985ba6fffb7ad0fdff3d6cc1256caf23e30",
+ "date": "2026-12-13T22:07:03-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 4,
+  "fault": 0,
+  "gap": 6,
+  "overstated": 2
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "72",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "G1. GAP (high). A proven far end cannot recognise the round a \"frozen\" names. Under one literal reading this breaks the clear's own property."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "102",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "O1. OVERSTATED (low). LINK.md:416 says of a secret traded at contact: \"nobody else can know it exists.\" LINK.md:438 says: \"The proof tells them nothing.\" Against these:"
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "108",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "O2. OVERSTATED (low). DUAL is stated for a message \"that is uniform\" and is said to be \"used in two places\" (LINK.md:74-79). Constraint 10 (LINK.md:288) uses it at `mid` of kind 01, whose message is a round's value. That value is the HMAC output `H(H(C,j), 07‖ctx)`, not a uniform string, and constraint 10 says \"each end's value is then uniform to it.\" The claim holds only by a hybrid: DUAL on `H(C,j)`, then PRF on the context call, then DUAL on `mid`, with two independent messages where a share was altered. Without that hybrid it claims uniformity, which the page itself rules out at line 6. *Fix:* list the third use, write \"indistinguishable from uniform\", and state the hybrid in one sentence."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "110",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "G2. GAP (low). A share carries the round's name but not its splitter (LINK.md:270, cirislock.rs:285), and the joiner checks only that name. Version 8 allows each device a round of the same name (LINK.md:196-198, 221-223), so the reference's joiner cannot tell the shares of (7, A) from those of (7, B). The effect is on liveness only: the contexts differ, so nothing confirms. *Fix:* a share names its splitter, or joiners are keyed by name and splitter."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "112",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "G3. GAP (low, interoperation). The bytes of a device's name are not stated:"
+  },
+  {
+   "kind": "gap",
+   "label": "G4",
+   "line": "116",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "G4. GAP (low). `load`'s Malformed shapes are given only as \"whose shape no save gives\" (LINK.md:155). The code refuses (cirislink.rs:582-588):"
+  },
+  {
+   "kind": "gap",
+   "label": "G5",
+   "line": "126",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "G5. GAP (low). After a move, the session key and the new proof come from the prk under the value moved to (cirislink.rs:669-674, 691). LINK.md:147-148 says only that the end moves and \"gives a new proof\". An implementation that kept the opening prk would give the two ends two different keys."
+  },
+  {
+   "kind": "gap",
+   "label": "G6",
+   "line": "128",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "G6. GAP (lowest). To answer any \"frozen\", including a genuine old one that someone replays, a proven or strong end must give up its open half (LINK.md:207; `answer_clear(self)` at cirislink.rs:542). Against the bounded attacker, who can drop messages anyway, this adds nothing. It does let an attacker that can only replay abort every attempt. *Fix:* a proven or stored \"kept\" is answered without ending the half."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "130",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "D1. DOC. cirislink.rs:93 says \"every message begins with a different byte\". It is false for 03‖kind and 11‖role. LINK.md:125-126 states it correctly."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "132",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "D2. DOC. cirislink.rs:51-52 says \"Two ends whose values differ then never confirm each other's proofs.\" Ends one step apart do confirm each other. LINK.md:87 states it correctly (\"not within each other's search\")."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "134",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "D3. DOC. LINK.md:424 says \"what the line above says\". The bullet above (415-421) is about strong and weak secrets; the one meant is at 408-414."
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "136",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "D4. DOC. LINK.md:332-333 (and cirislink.rs:110-111) say an initiator \"looks only at the proofs that came with the reply\". But the proof of a responder that moved comes in a later frame (LINK.md:169-170). Read strictly, the rule contradicts the clean attempt of constraint 5 and Lean's `Clean`. *Fix:* \"only at proofs made for the attempt its half was opened on\"."
+  }
+ ],
+ "found": {
+  "doc": 4,
+  "gap": 6,
+  "overstated": 2
+ },
+ "id": "link.v8.read7_claims",
+ "object": "history/cirislink_v8.rs",
+ "object_sha256": "8ac84d47eae70b9376fe0077c3fca74418286f1fa0e0ec07e586f2bb70cee532",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_7.md",
+ "report_sha256": "9479d1ad8235d28da7dc6df86564e599dc974de536e1b911f317b443fc0ba477",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link7_claims_tests.rs"
+   ],
+   "version": "history/cirislink_v8.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link7_claims_impl.py",
+  "reports/link7_claims_tests.rs"
+ ],
+ "verdict": ""
+}

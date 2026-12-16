@@ -69,6 +69,7 @@ python3 format/test.py
 python3 harness/test_store.py
 harness/.venv/bin/python harness/test.py
 python3 -I fields/secrecy/lock/collect.py
+python3 fields/secrecy/lock/load.py
 ```
 
 None of these needs the network or costs money. To make the environment: `uv venv --python 3.12 harness/.venv`, then

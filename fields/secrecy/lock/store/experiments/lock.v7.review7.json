@@ -1,0 +1,132 @@
+{
+ "answered_by": 8,
+ "answers": [
+  {
+   "about": "The end that made a round's stamp took the round's pad from a joiner, and so from the roads",
+   "done": "`stamp_round` is gone. `SendPad::split_round` makes the shares and the stamp in one call, at the end that drew the new pad. No call gives the stamping end a pad from shares. Test `review7_the_end_that_stamps_a_round_made_it`. The README no longer says a round's stamp is made over no bytes of the caller's choosing: the caller draws the pad. It says who holds the pad before any share leaves.",
+   "finding": "O1"
+  },
+  {
+   "about": "The print's argument gave the changer the far print",
+   "done": "Written again for what the changer sees: the sealed prints, whose masks and key slots it does not hold. The argument now says it rests on those. The same game is counted over every pad of a field of 16 elements, with the masks hidden and with them given (`review7_the_print_argument_counted_on_a_small_field`). The bound is unchanged.",
+   "finding": "O2"
+  },
+  {
+   "about": "How a round's terms are agreed; nothing ties a growth joiner to an old pad",
+   "done": "The README states who makes a round, that its terms travel with the shares and are covered by the stamp, that a name is new, that each end keeps its role, and that which kind of round it is, is the caller's to say. `split_round` refuses the name of the pad it stamps under.",
+   "finding": "G1"
+  },
+  {
+   "about": "A confirmation and an empty message opened alike",
+   "done": "`seal` refuses an empty message and `open` refuses a sealed message that says it is empty, so what opens empty is the far end's print and nothing else. Test `review7_what_opens_empty_is_a_print_and_nothing_else`.",
+   "finding": "G2"
+  },
+  {
+   "about": "`Closed` and `Malformed` said less than they meant",
+   "done": "`Closed` is documented for each way a half closes. A pad whose print would key an empty check is refused as `Unfit`, by `pads` and by `split_round` before anything is spent. Test `review7_refusals_say_what_happened`.",
+   "finding": "D1"
+  },
+  {
+   "about": "The shares `split` returns are the pad; \"sends its print once\"",
+   "done": "The README lists the shares among what the caller wipes, and says a print may be sent again.",
+   "finding": "D2"
+  },
+  {
+   "about": "An injected growth share costs the old pad a counted failure",
+   "done": "Stated in the README and at `take_stamped`.",
+   "finding": "Unsure"
+  }
+ ],
+ "asked": "does lock version 7 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "d1abfeafdca0541baade14870fb9687f15199b90",
+ "date": "2026-12-13T15:01:21-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 2,
+  "fault": 0,
+  "gap": 2,
+  "overstated": 2
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "13",
+   "report": "reports/ATTACK_REPORT_7.md",
+   "words": "O1 (OVERSTATED, high). A growth round shows who the far end is only at the end that checks the stamp. At the end that makes the stamp, the new pad has nothing behind it but its roads, and the stamp can be made over bytes the caller chose."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "41",
+   "report": "reports/ATTACK_REPORT_7.md",
+   "words": "O2 (OVERSTATED, proof as written). The print argument hands the changer the far print."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "57",
+   "report": "reports/ATTACK_REPORT_7.md",
+   "words": "G1 (GAP). Nothing says how a growth round's terms are agreed, and the type system does not tie a growth round to an old pad."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "62",
+   "report": "reports/ATTACK_REPORT_7.md",
+   "words": "G2 (GAP, kind confusion). `open` returns `Ok(vec![])` both for a confirmation sent again and for an empty sealed message."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "68",
+   "report": "reports/ATTACK_REPORT_7.md",
+   "words": "D1 (DOC). Refusal names:"
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "72",
+   "report": "reports/ATTACK_REPORT_7.md",
+   "words": "D2 (DOC)."
+  }
+ ],
+ "found": {
+  "doc": 2,
+  "gap": 2,
+  "overstated": 2
+ },
+ "id": "lock.v7.review7",
+ "object": "history/cirislock_v7.rs",
+ "object_sha256": "e6d1f47fc8d274adab6fc4f0467015ddfd900a4ff7fbeb19337a7c3d9ab29b05",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_7.md",
+ "report_sha256": "ff66ad80fbc526b7e47bf3d7244cf671a02dd658c8e917ed8aef53d7ddb92d98",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 7,
+   "run": 7,
+   "tests": [
+    "reports/attack7_tests.rs"
+   ],
+   "version": "history/cirislock_v7.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack7_tests.rs"
+ ],
+ "verdict": "Verdict: **no break and no fault. Counts: BREAK 0, FAULT 0, OVERSTATED 2, GAP 2, DOC 2.** The reviewer was unsure whether the first item should count as a break: the page did not forbid the use that it attacks. It is answered as if it were one."
+}

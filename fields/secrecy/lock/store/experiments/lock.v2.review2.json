@@ -1,0 +1,122 @@
+{
+ "answered_by": {
+  "missing": "the report has no list of answers"
+ },
+ "answers": [],
+ "asked": "does lock version 2 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "cae7364dcf067742aeff5bc4415746de92c81e53",
+ "date": "2026-12-06T12:24:17-06:00",
+ "declared": null,
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "high",
+   "label": "1",
+   "line": "39",
+   "report": "reports/ATTACK_REPORT_2.md",
+   "words": "High: one active road at pad creation gives authenticated, chosen plaintext changes"
+  },
+  {
+   "kind": "high",
+   "label": "2",
+   "line": "71",
+   "report": "reports/ATTACK_REPORT_2.md",
+   "words": "High: the reference cannot resume, so every restart reuses pad; the reader's half is unstated"
+  },
+  {
+   "kind": "medium",
+   "label": "3",
+   "line": "92",
+   "report": "reports/ATTACK_REPORT_2.md",
+   "words": "Medium: `messages` is unauthenticated, so a mismatch opens wrong plaintext and brings back v1's forgery"
+  },
+  {
+   "kind": "medium",
+   "label": "4",
+   "line": "112",
+   "report": "reports/ATTACK_REPORT_2.md",
+   "words": "Medium: the Joiner is first-writer-wins, so the pad depends on arrival order"
+  },
+  {
+   "kind": "medium",
+   "label": "5",
+   "line": "126",
+   "report": "reports/ATTACK_REPORT_2.md",
+   "words": "Medium: spent pad is not gone in the reference"
+  },
+  {
+   "kind": "medium (specification)",
+   "label": "6",
+   "line": "139",
+   "report": "reports/ATTACK_REPORT_2.md",
+   "words": "Medium (specification): growth \"each sealed under old pad\" costs more pad than it makes"
+  },
+  {
+   "kind": "low",
+   "label": "7",
+   "line": "151",
+   "report": "reports/ATTACK_REPORT_2.md",
+   "words": "Low: `split`'s refusal is too narrow to help, and it makes the scheme leak"
+  },
+  {
+   "kind": "low",
+   "label": "8",
+   "line": "171",
+   "report": "reports/ATTACK_REPORT_2.md",
+   "words": "Low: the forgery bound is valid but under-specified"
+  },
+  {
+   "kind": "low",
+   "label": "9",
+   "line": "190",
+   "report": "reports/ATTACK_REPORT_2.md",
+   "words": "Low: timing, and what an outsider learns"
+  },
+  {
+   "kind": "wording",
+   "label": "10",
+   "line": "203",
+   "report": "reports/ATTACK_REPORT_2.md",
+   "words": "Wording"
+  }
+ ],
+ "found": {
+  "high": 2,
+  "low": 3,
+  "medium": 3,
+  "medium (specification)": 1,
+  "wording": 1
+ },
+ "id": "lock.v2.review2",
+ "object": "history/cirislock_v2_broken.rs",
+ "object_sha256": "3a1f7581353c8d275db93273dd0ae0cb78d49efa9a611dd25fd47b99919ffa4d",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_2.md",
+ "report_sha256": "47ff93b55c0b651b41e1180ff24d3e4cd3d7104da3dab862499feb232334ca27",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 9,
+   "run": 9,
+   "tests": [
+    "reports/attack2_tests.rs"
+   ],
+   "version": "history/cirislock_v2_broken.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack2_tests.rs"
+ ],
+ "verdict": "## Verdict: broken"
+}

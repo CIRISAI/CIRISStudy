@@ -1,0 +1,102 @@
+{
+ "answered_by": {
+  "missing": "the report has no list of answers"
+ },
+ "answers": [],
+ "asked": "does lock version 3 hold under a hostile read",
+ "beside": null,
+ "blind": false,
+ "commit": "cae7364dcf067742aeff5bc4415746de92c81e53",
+ "date": "2026-12-06T12:24:17-06:00",
+ "declared": null,
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "medium",
+   "label": "1",
+   "line": "58",
+   "report": "reports/ATTACK_REPORT_3.md",
+   "words": "Medium: counters that go back over wiped bytes make a known key; `load` checks nothing"
+  },
+  {
+   "kind": "medium",
+   "label": "2",
+   "line": "98",
+   "report": "reports/ATTACK_REPORT_3.md",
+   "words": "Medium: stamped growth needs in-order delivery across roads, and a stamp does not bind the place"
+  },
+  {
+   "kind": "medium (specification against code)",
+   "label": "3",
+   "line": "126",
+   "report": "reports/ATTACK_REPORT_3.md",
+   "words": "Medium (specification against code): what the confirmation really guarantees"
+  },
+  {
+   "kind": "low to medium",
+   "label": "4",
+   "line": "163",
+   "report": "reports/ATTACK_REPORT_3.md",
+   "words": "Low to medium: one injected share voids a first pad, for ever, at no cost"
+  },
+  {
+   "kind": "low",
+   "label": "5",
+   "line": "180",
+   "report": "reports/ATTACK_REPORT_3.md",
+   "words": "Low: what `Lock.lean` proves and does not prove"
+  },
+  {
+   "kind": "low (specification)",
+   "label": "6",
+   "line": "206",
+   "report": "reports/ATTACK_REPORT_3.md",
+   "words": "Low (specification): claims about the record"
+  },
+  {
+   "kind": "wording",
+   "label": "7",
+   "line": "224",
+   "report": "reports/ATTACK_REPORT_3.md",
+   "words": "Arithmetic (correct, one figure off)"
+  }
+ ],
+ "found": {
+  "low": 1,
+  "low (specification)": 1,
+  "low to medium": 1,
+  "medium": 2,
+  "medium (specification against code)": 1,
+  "wording": 1
+ },
+ "id": "lock.v3.review3",
+ "object": "history/cirislock_v3.rs",
+ "object_sha256": "7c32e9caf2c8925ffe8cddf39a8684220628e1dc06471926f6c1aeae1406e32c",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_3.md",
+ "report_sha256": "8473d946f1e27ac40587065c3d906af459639f238d4e1afb522c6269f5fbcc46",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 11,
+   "run": 11,
+   "tests": [
+    "reports/attack3_tests.rs"
+   ],
+   "version": "history/cirislock_v3.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack3_tests.rs"
+ ],
+ "verdict": "## Verdict: sound after these fixes"
+}

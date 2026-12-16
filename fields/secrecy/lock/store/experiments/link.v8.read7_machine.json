@@ -1,0 +1,124 @@
+{
+ "answered_by": 9,
+ "answers": [],
+ "asked": "does link version 8 hold under a hostile read",
+ "beside": "history/cirislock_v10.rs",
+ "blind": true,
+ "commit": "deb88985ba6fffb7ad0fdff3d6cc1256caf23e30",
+ "date": "2026-12-13T22:07:03-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 4,
+  "fault": 0,
+  "gap": 3,
+  "overstated": 0
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "gap",
+   "label": "GAP-1",
+   "line": "269",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "GAP-1 — a round's name kept only while the secret is unproven."
+  },
+  {
+   "kind": "gap",
+   "label": "GAP-2",
+   "line": "304",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "GAP-2 — the freeze timer is not restarted at thaw."
+  },
+  {
+   "kind": "gap",
+   "label": "GAP-3",
+   "line": "310",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "GAP-3 — only one of the ends that drop is told never to rejoin the round."
+  },
+  {
+   "kind": "doc",
+   "label": "DOC-1",
+   "line": "316",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "DOC-1 — wrong test count in README.md:86. It says \"44 tests\"; `cirislock.rs` has 51. The 46 + 51 = 97 in LINK.md:44 is right."
+  },
+  {
+   "kind": "doc",
+   "label": "DOC-2",
+   "line": "318",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "DOC-2 — stale COLLISIONS comment at cirislink.rs:51-52. \"Two ends whose values differ then never confirm each other's proofs\" is false: ends one step apart confirm by the search. LINK.md:86-88 has the corrected wording (\"not within each other's search\")."
+  },
+  {
+   "kind": "doc",
+   "label": "DOC-3",
+   "line": "320",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "DOC-3 — stale tag comment at cirislink.rs:93. \"Under `v`, `mid` and `prk` every message begins with a different byte\" is false: `03||kind` and `11||role` each share a first byte. LINK.md:125-127 says it correctly."
+  },
+  {
+   "kind": "doc",
+   "label": "DOC-4",
+   "line": "322",
+   "report": "reports/LINK_REPORT_7.md",
+   "words": "DOC-4 — wording of `clear_ends`."
+  }
+ ],
+ "found": {
+  "doc": 4,
+  "gap": 3
+ },
+ "id": "link.v8.read7_machine",
+ "object": "history/cirislink_v8.rs",
+ "object_sha256": "8ac84d47eae70b9376fe0077c3fca74418286f1fa0e0ec07e586f2bb70cee532",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_7.md",
+ "report_sha256": "9479d1ad8235d28da7dc6df86564e599dc974de536e1b911f317b443fc0ba477",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 1,
+   "run": 1,
+   "tests": [
+    "reports/link7_machine_driver1.rs"
+   ],
+   "version": "history/cirislink_v8.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 1,
+   "run": 1,
+   "tests": [
+    "reports/link7_machine_driver2.rs"
+   ],
+   "version": "history/cirislink_v8.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link7_machine_tests.rs"
+   ],
+   "version": "history/cirislink_v8.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link7_machine_driver1.rs",
+  "reports/link7_machine_driver2.rs",
+  "reports/link7_machine_tests.rs"
+ ],
+ "verdict": ""
+}

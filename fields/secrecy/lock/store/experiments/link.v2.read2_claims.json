@@ -1,0 +1,233 @@
+{
+ "answered_by": 3,
+ "answers": [
+  {
+   "about": "An unsaved `hold_round` or `from_round` parts two ends",
+   "done": "`open` and `open_round` refuse a state that has changed since `save` last handed it out (`Refusal::Unsaved`). Condition 6 lists every change. Test `a_state_that_changed_is_saved_before_anything_opens_on_it`.",
+   "finding": "F1"
+  },
+  {
+   "about": "`save` freed an unwiped buffer",
+   "done": "`save` allocates once. What it returns is the caller's to wipe, and the page says so.",
+   "finding": "F2"
+  },
+  {
+   "about": "The second assumption and its source",
+   "done": "The exchange output is now the whole message of its own call, under a key that is the secret's value with the kind mixed in first. The assumption is restated for exactly that use.",
+   "finding": "O1"
+  },
+  {
+   "about": "Reports that differ in `met` or `shaped`",
+   "done": "`round_context` binds the whole report.",
+   "finding": "O2"
+  },
+  {
+   "about": "A first round and one relay",
+   "done": "Reworded, with the rule for an end that is not yet proven.",
+   "finding": "O3"
+  },
+  {
+   "about": "\"Any history\"",
+   "done": "See O1 of part 2.",
+   "finding": "O4"
+  },
+  {
+   "about": "A raw Diffie-Hellman value as `x`",
+   "done": "Condition 4 and the reference's caller list say what `x` must be.",
+   "finding": "G1"
+  },
+  {
+   "about": "Fresh bytes in a round's confirmation",
+   "done": "Stated in condition 4 and constraint 9, with what follows without them.",
+   "finding": "G2"
+  },
+  {
+   "about": "What the model leaves out",
+   "done": "Listed on the page and in the Lean file.",
+   "finding": "G3"
+  },
+  {
+   "about": "Wording",
+   "done": "Corrected.",
+   "finding": "D1 to D4"
+  },
+  {
+   "about": "The save points omit `hold_round`",
+   "done": "As F1 above. The page also says what an older state costs when a round falls between it and now.",
+   "finding": "G1"
+  },
+  {
+   "about": "One live instance",
+   "done": "Condition 2: a stored state is loaded into one live `Secret` at a time.",
+   "finding": "G2"
+  },
+  {
+   "about": "A repeated honest proof closes an attempt",
+   "done": "A proof an attempt has refused is refused again and not counted. Test `a_repeated_proof_is_refused_once_and_counted_once`.",
+   "finding": "F1"
+  },
+  {
+   "about": "The model covers one round",
+   "done": "The model now covers any number of rounds taken one after another. A chain is named by the places at which each round was mixed in, and the step that takes a round has the reference's own guard. `never_parted_with_rounds` and `drop_is_safe` are proved of it, with a new theorem, `settled_means_followed`: an end that may take a round is on the far end's chain, or the far end is ahead by exactly the next round.",
+   "finding": "O1"
+  },
+  {
+   "about": "The save condition and the proofs",
+   "done": "Constraint 5 says which stops the model has, and that the proof takes condition 6 as kept.",
+   "finding": "O2"
+  },
+  {
+   "about": "Which end is `from`",
+   "done": "The device that split the round; the operation table and the reference say so.",
+   "finding": "O3"
+  },
+  {
+   "about": "Wording",
+   "done": "Corrected.",
+   "finding": "D1 to D4"
+  }
+ ],
+ "asked": "does link version 2 hold under a hostile read",
+ "beside": "history/cirislock_v5.rs",
+ "blind": true,
+ "commit": "ad3cb5abfc2d033505ea3d0d529640b741cac819",
+ "date": "2026-12-13T13:08:05-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 4,
+  "fault": 2,
+  "gap": 3,
+  "overstated": 4
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "fault",
+   "label": "F1",
+   "line": "28",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "F1. An unsaved `hold_round` parts two ends for good, with every listed save rule met"
+  },
+  {
+   "kind": "fault",
+   "label": "F2",
+   "line": "55",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "F2. `save()` frees an unwiped heap buffer that holds the secret's value"
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "77",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "O1. DUAL is attributed to a paper that does not cover this use"
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "96",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "O2. Reports that differ in `met` or `shaped` give the same value"
+  },
+  {
+   "kind": "overstated",
+   "label": "O3",
+   "line": "108",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "O3. \"Whoever is on fewer can void the round and no more\" understates what one relay does to a first round"
+  },
+  {
+   "kind": "overstated",
+   "label": "O4",
+   "line": "121",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "O4. \"PROVED for any history\" covers only histories of the one-round model"
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "135",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "G1. A raw Diffie-Hellman output as x is not covered"
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "143",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "G2. Constraint 9 needs fresh bytes in a round confirmation's transcript, and never says so"
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "160",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "G3. Link.lean's \"not modelled\" list is incomplete for what LINK.md cites it for"
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "180",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "D1. The related-input assumption is not needed. LINK.md:43-45 says constraint 8 \"also assumes that the outputs of HMAC-SHA256 on two secret messages that differ by a known XOR are unrelated\". \"Nothing confirms\" already follows from SHA-256 collision resistance:"
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "186",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "D2. \"The initiator's proof is its first sealed frame\" (LINK.md:81-82). If \"sealed\" means under the session key, the responder cannot open it, because `finish()` gives no key before confirmation (cirislink.rs:401). Say which key seals it, presumably the handshake key."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "187",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "D3. \"`save`, `load` | the whole state: 67 bytes\" (LINK.md:76). `round_clear` is deliberately not saved (cirislink.rs:308). Say \"the whole durable state\"."
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "188",
+   "report": "reports/LINK_REPORT_2.md",
+   "words": "D4. Order in `round_context`. `round_context(round_id, from, to, roads)` depends on the order of `from` and `to`, but LINK.md:72 says only \"the two devices\". If each end puts itself first, nothing ever confirms, which leads to the O3 stall. Say \"sender first\"."
+  }
+ ],
+ "found": {
+  "doc": 4,
+  "fault": 2,
+  "gap": 3,
+  "overstated": 4
+ },
+ "id": "link.v2.read2_claims",
+ "object": "history/cirislink_v2.rs",
+ "object_sha256": "28673a0e34c57b0b82c834e7c60ecbbb49560293372598d9818fbf195cafea85",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_2.md",
+ "report_sha256": "22735f03b1cc30e1d285ce3433cba16115466572c9c594732e1fcd9c54b8a2b2",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 14,
+   "run": 14,
+   "tests": [
+    "reports/link2_claims_tests.rs"
+   ],
+   "version": "history/cirislink_v2.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link2_claims_tests.rs",
+  "reports/link2_claims_vectors.py"
+ ],
+ "verdict": ""
+}

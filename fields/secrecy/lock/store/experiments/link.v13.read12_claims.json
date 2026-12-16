@@ -1,0 +1,123 @@
+{
+ "answered_by": 14,
+ "answers": [
+  {
+   "about": "\"Mixed in by both ends or, in the end, by neither\" says something happens in the end; the theorems speak of reachable states and one clean session",
+   "done": "\"A later round is never mixed in by one end and dropped by the other.\" That is `drop_is_safe` with the model's invariant: the end that is behind still holds the round and may not drop it.",
+   "finding": "O1 (both readers)"
+  },
+  {
+   "about": "Constraints 1 and 10 named the wrong immediate key",
+   "done": "Constraint 1: \"`v` keys `kx`, `kx` keys `mid`, `mid` keys `prk`, and `prk` keys the session key.\" Constraint 10: `mid` \"is HMAC keyed by `kx`, made from the old value, over the round's value\". The derivations were right, and the assumptions as stated already fit these keys.",
+   "finding": "D1 (both readers)"
+  },
+  {
+   "about": "The `finish` row described a session only",
+   "done": "\"for a session,\" is added. The round's row already said the rest.",
+   "finding": "Claims D2"
+  },
+  {
+   "about": "\"Two names for each peer\" left out the name beside a live secret",
+   "done": "\"Three names for each peer.\"",
+   "finding": "Claims D3"
+  },
+  {
+   "about": "\"Three messages\" reads as three sent",
+   "done": "\"Three kinds of message\", in both places that count them.",
+   "finding": "Claims D4, machine D2"
+  },
+  {
+   "about": "A made-up value is in the model only as numbers already drawn",
+   "done": "Nothing changed. The sentence before it says so, and an offer made and given up, which changes neither end and makes no proof, gives the missing case.",
+   "finding": "Machine O2"
+  },
+  {
+   "about": "The model lists a proof on every accept",
+   "done": "Nothing changed. The extra entry always repeats one the same half already made, and the list is read by membership.",
+   "finding": "Machine D3"
+  }
+ ],
+ "asked": "does link version 13 hold under a hostile read",
+ "beside": "history/cirislock_v15.rs",
+ "blind": true,
+ "commit": "179f1c3bfd5eb91f7675df7a46990a01424b5942",
+ "date": "2026-12-14T21:05:17-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 4,
+  "fault": 0,
+  "gap": 0,
+  "overstated": 1
+ },
+ "declined_to_attack": true,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "42",
+   "report": "reports/LINK_REPORT_12.md",
+   "words": "O1 — OVERSTATED — The round theorem establishes recoverability, not eventual progress"
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "100",
+   "report": "reports/LINK_REPORT_12.md",
+   "words": "D1 — DOC — Two descriptions identify the wrong immediate HMAC key"
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "162",
+   "report": "reports/LINK_REPORT_12.md",
+   "words": "D2 — DOC — The operation table describes only the session case of `finish`"
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "195",
+   "report": "reports/LINK_REPORT_12.md",
+   "words": "D3 — DOC — The clear's storage accounting omits the live origin name"
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "234",
+   "report": "reports/LINK_REPORT_12.md",
+   "words": "D4 — DOC — The clear has three message types, not necessarily three transmitted messages"
+  }
+ ],
+ "found": {
+  "doc": 4,
+  "overstated": 1
+ },
+ "id": "link.v13.read12_claims",
+ "object": "cirislink.rs",
+ "object_sha256": "966885f7e379f49aff6f1639d9dc33ca475d9789a6c5ebedda82110a2684a393",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": "OpenAI GPT-6.3 Astra",
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_12.md",
+ "report_sha256": "945940bfba57e929f0b701f422c815dc4da5cea0287a87f2aed685b6f5825a49",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link12_claims/tests.rs"
+   ],
+   "version": "cirislink.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link12_claims/outside12.py",
+  "reports/link12_claims/tests.rs"
+ ],
+ "verdict": ""
+}

@@ -1,0 +1,74 @@
+{
+ "answered_by": 13,
+ "answers": [],
+ "asked": "does link version 12 hold under a hostile read",
+ "beside": "history/cirislock_v14.rs",
+ "blind": true,
+ "commit": "177470006e1529a29eebeba8b896f405a0e627d1",
+ "date": "2026-12-14T19:57:31-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 1,
+  "fault": 0,
+  "gap": 2,
+  "overstated": 0
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "181",
+   "report": "reports/LINK_REPORT_11.md",
+   "words": "G1 — GAP (low). Freezing while holding a half as bytes."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "188",
+   "report": "reports/LINK_REPORT_11.md",
+   "words": "G2 — GAP (low). Step 2's \"traded at contact\" case, and a trade during a first round."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "194",
+   "report": "reports/LINK_REPORT_11.md",
+   "words": "D1 — DOC (low). A test that breaks condition 6 without saying so."
+  }
+ ],
+ "found": {
+  "doc": 1,
+  "gap": 2
+ },
+ "id": "link.v12.read11_machine",
+ "object": "history/cirislink_v12.rs",
+ "object_sha256": "3fa4d5596d9eebc8c6c39e09326dad62e2d155583c67657fa5d9f16ea35c6116",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_11.md",
+ "report_sha256": "19c8d8a80c91ed739184c0f5f44dd1c7dc322153e687154dd484136623aa908c",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link11_machine_tests.rs"
+   ],
+   "version": "history/cirislink_v12.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link11_machine_tests.rs"
+ ],
+ "verdict": ""
+}

@@ -1,0 +1,149 @@
+{
+ "answered_by": 9,
+ "answers": [
+  {
+   "about": "The print's bound counted one try where the changer has one at each end",
+   "done": "The argument is written for a try at each end, the second made knowing how the first went. The bound is twice what it was, and the small-field game counts two tries.",
+   "finding": "O1"
+  },
+  {
+   "about": "The first lines named three conditions where proof of origin needs five",
+   "done": "The first lines name five.",
+   "finding": "O2"
+  },
+  {
+   "about": "The print's game let the changer add to a sealed print and no more",
+   "done": "The argument is written for any header and any body the changer gives an end, and for a changer that sees bodies before it chooses.",
+   "finding": "G1"
+  },
+  {
+   "about": "A round's stamp was read after every share had been copied",
+   "done": "`take_stamped` reads and checks the stamp's header before it looks at the shares.",
+   "finding": "G2 (a)"
+  },
+  {
+   "about": "A growth joiner took terms no round can have",
+   "done": "`Joiner::growth` refuses a length below the least pad and a round longer than the largest.",
+   "finding": "G2 (b)"
+  },
+  {
+   "about": "One injected share could set a round's terms",
+   "done": "A joiner is told the road a share arrived by, and takes a share only from the road of its place.",
+   "finding": "G2 (c)"
+  },
+  {
+   "about": "Nothing kept two rounds from one name",
+   "done": "A round's name ends in its maker's role, so two ends that make rounds at once never give them one name.",
+   "finding": "G3"
+  },
+  {
+   "about": "A skipped key slot recorded zero, not the mask counter",
+   "done": "A key slot passed over records the mask counter as a slot used does.",
+   "finding": "D1"
+  },
+  {
+   "about": "`Closed` named a case that returns `Conflict`",
+   "done": "The call that finds this end's own receiver holding a different pad returns `Conflict` and closes; later calls return `Closed`. The page says so.",
+   "finding": "D2"
+  }
+ ],
+ "asked": "does lock version 8 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "5836040f4f774895e94e4173d895a62d03ebc637",
+ "date": "2026-12-13T18:18:26-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 2,
+  "fault": 0,
+  "gap": 3,
+  "overstated": 2
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "21",
+   "report": "reports/ATTACK_REPORT_8.md",
+   "words": "O1. The print bound covers one guess. There are two ends, so the changer gets two."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "38",
+   "report": "reports/ATTACK_REPORT_8.md",
+   "words": "O2. The headline names three conditions; proof of origin needs more."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "43",
+   "report": "reports/ATTACK_REPORT_8.md",
+   "words": "G1. The print argument models a narrower game than the protocol allows."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "50",
+   "report": "reports/ATTACK_REPORT_8.md",
+   "words": "G2. Growth-joiner hygiene: work before parsing, and impossible terms."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "58",
+   "report": "reports/ATTACK_REPORT_8.md",
+   "words": "G3. Nothing keeps round names unique."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "63",
+   "report": "reports/ATTACK_REPORT_8.md",
+   "words": "D1. A skipped slot does not record the mask counter."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "69",
+   "report": "reports/ATTACK_REPORT_8.md",
+   "words": "D2. The `Closed` doc names a case that returns `Conflict` first."
+  }
+ ],
+ "found": {
+  "doc": 2,
+  "gap": 3,
+  "overstated": 2
+ },
+ "id": "lock.v8.review8",
+ "object": "history/cirislock_v8.rs",
+ "object_sha256": "8be5c0c39d2ee2a51da0357bfbb1c6fc8fe5e3f6204eb45b00214cf7d6fd54d1",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_8.md",
+ "report_sha256": "8b1c3acc65b45852ec7d472c5e95c7f314b68b054dae8601611e7bc438753567",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 5,
+   "run": 5,
+   "tests": [
+    "reports/attack8_tests.rs"
+   ],
+   "version": "history/cirislock_v8.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack8_tests.rs"
+ ],
+ "verdict": "Verdict: **no break and no fault. Counts: BREAK 0, FAULT 0, OVERSTATED 2, GAP 3, DOC 2.**"
+}

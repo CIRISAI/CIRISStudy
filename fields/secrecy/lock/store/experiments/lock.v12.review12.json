@@ -1,0 +1,176 @@
+{
+ "answered_by": 13,
+ "answers": [
+  {
+   "about": "Nothing said a stored round pad is cut once",
+   "done": "**A pad's name is cut once** (README condition 3): an end cuts a pad with `pads` once for its name; before it cuts one it looks for stored states under that name, and where they exist keeps them and wipes the bytes it was given; it deletes a stored pad once the two states cut from it are stored. `review12_a_pad_name_cut_twice_seals_two_messages_under_one_mask` keeps the hazard as a test.",
+   "finding": "GAP-1"
+  },
+  {
+   "about": "A receiver that met another print answered `Malformed` or `WrongTake` to some later calls",
+   "done": "`open`, `check` (through `admit_stamp`) and `take_stamped` read the receiver's state first and answer `Conflict` before any other check. `review12_a_receiver_that_met_another_print_answers_conflict_first`; a mutant without the line in `open` fails it.",
+   "finding": "FAULT-1"
+  },
+  {
+   "about": "Nobody was named as holding back messages during a round",
+   "done": "The sender holds what follows: it seals nothing more under the old pad until the far end's print of the new pad opens, or until it gives the round up after a time it sets. The receiver cannot hold back, since a share proves nothing before the stamp. `split_round`'s doc says the same.",
+   "finding": "GAP-2"
+  },
+  {
+   "about": "The stamp of a round in flight was not kept, though a stop needs it",
+   "done": "The node keeps each round's stamp with its shares, and wipes both once the round's pad is stored or the round is void; it keeps a round's pad until the two states cut from it are stored. Where states cut from a pad are already stored, the pad taken again is wiped, not cut.",
+   "finding": "GAP-3"
+  },
+  {
+   "about": "\"Spoils no other\" holds only below the joiners' limit",
+   "done": "\"Below that number ... spoils no other. Past it, the round's own terms may find no joiner: whoever is on one road can fill the joiners that way, as it can void the round by a share of its own.\"",
+   "finding": "OVERSTATED-1"
+  },
+  {
+   "about": "Ends that number roads differently do not refuse every share",
+   "done": "They refuse the share of every road they number differently, and make no pad (`review12_ends_that_number_roads_differently_make_no_pad`).",
+   "finding": "DOC-1"
+  },
+  {
+   "about": "A growth round's stamped bytes do travel",
+   "done": "A growth round's shares travel in the clear, each on its own road, and whoever is on a road sees that road's share; the new pad is all of them together and never travels whole.",
+   "finding": "DOC-2"
+  },
+  {
+   "about": "A print sent again does change something",
+   "done": "It is a message in the sender's order, and opened at the far end it passes over what was sealed before it and had not yet arrived (`review12_a_print_sent_again_passes_over_what_was_sealed_before_it`).",
+   "finding": "DOC-3"
+  },
+  {
+   "about": "`split_round` can spend the whole sending half on a refusal",
+   "done": "Its doc names that case: where this end's own receiver has closed or met another print, the whole sending half is closed and wiped (`Conflict`, then `Closed`).",
+   "finding": "DOC-4"
+  },
+  {
+   "about": "Two times to wipe received shares",
+   "done": "One: once the round's pad is stored or the round is void; until then the node keeps them, and the round's stamp, to add again after a stop.",
+   "finding": "DOC-5"
+  }
+ ],
+ "asked": "does lock version 12 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "d7b6dc4fba9d691cc2feda98978092633c67dd34",
+ "date": "2026-12-14T14:04:59-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 5,
+  "fault": 1,
+  "gap": 3,
+  "overstated": 1
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "gap",
+   "label": "GAP-1",
+   "line": "43",
+   "report": "reports/ATTACK_REPORT_12.md",
+   "words": "GAP-1 (medium, demonstrated). Nothing says a stored round pad is cut once, or when it is deleted."
+  },
+  {
+   "kind": "fault",
+   "label": "FAULT-1",
+   "line": "49",
+   "report": "reports/ATTACK_REPORT_12.md",
+   "words": "FAULT-1 (low, demonstrated). A receiver that met a different print does not answer `Conflict` to every later call."
+  },
+  {
+   "kind": "gap",
+   "label": "GAP-2",
+   "line": "55",
+   "report": "reports/ATTACK_REPORT_12.md",
+   "words": "GAP-2 (low, argued). Nobody is named as holding back messages during a round, and no signal for \"taken\" is given."
+  },
+  {
+   "kind": "gap",
+   "label": "GAP-3",
+   "line": "61",
+   "report": "reports/ATTACK_REPORT_12.md",
+   "words": "GAP-3 (low, argued). The stamp of a round in flight is not kept, but the page's explanation relies on it."
+  },
+  {
+   "kind": "overstated",
+   "label": "OVERSTATED-1",
+   "line": "66",
+   "report": "reports/ATTACK_REPORT_12.md",
+   "words": "OVERSTATED-1 (low, argued). \"Spoils no other\" holds only below the layer's joiner limit."
+  },
+  {
+   "kind": "doc",
+   "label": "DOC-1",
+   "line": "71",
+   "report": "reports/ATTACK_REPORT_12.md",
+   "words": "DOC-1 (demonstrated). Ends that number roads differently do not refuse every share."
+  },
+  {
+   "kind": "doc",
+   "label": "DOC-2",
+   "line": "76",
+   "report": "reports/ATTACK_REPORT_12.md",
+   "words": "DOC-2. A round's stamped bytes do travel."
+  },
+  {
+   "kind": "doc",
+   "label": "DOC-3",
+   "line": "80",
+   "report": "reports/ATTACK_REPORT_12.md",
+   "words": "DOC-3 (demonstrated). A later confirmation does change something."
+  },
+  {
+   "kind": "doc",
+   "label": "DOC-4",
+   "line": "85",
+   "report": "reports/ATTACK_REPORT_12.md",
+   "words": "DOC-4. `split_round` can spend the whole sending half on a refusal."
+  },
+  {
+   "kind": "doc",
+   "label": "DOC-5",
+   "line": "89",
+   "report": "reports/ATTACK_REPORT_12.md",
+   "words": "DOC-5. Two places give different times to wipe received shares."
+  }
+ ],
+ "found": {
+  "doc": 5,
+  "fault": 1,
+  "gap": 3,
+  "overstated": 1
+ },
+ "id": "lock.v12.review12",
+ "object": "history/cirislock_v12.rs",
+ "object_sha256": "329984d8ea3e06eef1227795697cc31a73da10ba8bf3da38aee0eea368f1879d",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_12.md",
+ "report_sha256": "d7a27ac34693723bcf37420083d4492843bd87488e0fc078873f4b2e49703791",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 4,
+   "run": 4,
+   "tests": [
+    "reports/attack12_tests.rs"
+   ],
+   "version": "history/cirislock_v12.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack12_tests.rs"
+ ],
+ "verdict": "Verdict: **no break. Counts: BREAK 0, FAULT 1, OVERSTATED 1, GAP 3, DOC 5.** The fault: a receiver that met another print answered some later calls with another refusal than `Conflict`, where the page said every one. The weightiest gap: nothing said a stored pad is cut once, and a pad cut twice seals two messages under one mask and one key slot. Both came from sentences version 12 added."
+}

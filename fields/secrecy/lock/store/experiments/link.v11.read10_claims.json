@@ -1,0 +1,150 @@
+{
+ "answered_by": 12,
+ "answers": [
+  {
+   "about": "The transcript was credited with keeping a copier out of a round's confirmation",
+   "done": "A round's offer, reply and proofs travel sealed and authenticated under the session's keys, and an end takes them only from that session. The page says the transcript alone keeps no copier out, since it is made from the wire, and that against a copier on every road of the round what holds is the integrity of the session's cipher, which is outside the four assumptions. Constraint 9 says so; the reference's head says this one claim rests on more than HMAC-SHA256. `review10_a_copier_that_reads_the_transcript_parts_the_pair_unless_the_session_keys_keep_it_out` keeps the readers' history, and `review9_a_round_confirmed_inside_a_session_parts_nothing` now says what it shows and what it does not.",
+   "finding": "C1, O1"
+  },
+  {
+   "about": "The caller list left out the channel",
+   "done": "The caller list and constraint 9 carry it.",
+   "finding": "C2, G1"
+  },
+  {
+   "about": "Sentences stale after version 11",
+   "done": "Condition 5's first bullet takes the route the reader ran, through sessions where the exchange adds nothing fresh of the initiator's own (`review10_guessable_session_bytes_part_the_pair_with_rounds_inside_a_session`); the old route stays named for a caller that runs a round's confirmation outside a session. \"The asker needs a session with that end.\"",
+   "finding": "C3, D1, D2"
+  },
+  {
+   "about": "The round's name had no check",
+   "done": "The layer's record of a round's name carries a check of its own, or one check covers the name and the state together.",
+   "finding": "C4"
+  },
+  {
+   "about": "\"Tries 20 values\"",
+   "done": "Computes 20; in a round's confirmation, and in a session with no round held, the 15 count for nothing, so 5 are tried.",
+   "finding": "C5"
+  },
+  {
+   "about": "Two assumptions' wording",
+   "done": "Related inputs: distinct differences. DUAL: keys the attacker knows or chooses as it goes.",
+   "finding": "C6"
+  },
+  {
+   "about": "\"A copier can also run sessions\"",
+   "done": "\"A copied device, or a copier that can stand in the exchange\".",
+   "finding": "C7"
+  },
+  {
+   "about": "A round's confirmation can no longer prove a first round's value first",
+   "done": "Under the caller's rules a first round's value is proven by a session, since a round's confirmation runs inside one; the reference's doc of `from_round` says the same.",
+   "finding": "D3"
+  },
+  {
+   "about": "`accept`'s doc omitted its own proof sent back",
+   "done": "Named.",
+   "finding": "D4"
+  }
+ ],
+ "asked": "does link version 11 hold under a hostile read",
+ "beside": "history/cirislock_v13.rs",
+ "blind": true,
+ "commit": "af61933a2737ec44def4bddbfa149b9f579186c5",
+ "date": "2026-12-14T15:23:38-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 4,
+  "fault": 0,
+  "gap": 2,
+  "overstated": 1
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "C1",
+   "line": "53",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "C1 OVERSTATED (highest). LINK.md:199-208, :346 (constraint 9), :5-7, :155-156; cirislink.rs:53-55, :2455-2490."
+  },
+  {
+   "kind": "gap",
+   "label": "C2",
+   "line": "98",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "C2 GAP (high). cirislink.rs:131-135; LINK.md:346, constraint 9's conditions."
+  },
+  {
+   "kind": "doc",
+   "label": "C3",
+   "line": "103",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "C3 DOC (medium). Stale after version 11: LINK.md:516-519 (\"The asker needs no secret.\"), LINK.md:391-394 (condition 5, first bullet), and the test `review8_fresh_bytes_that_can_be_guessed_part_the_pair` at cirislink.rs:2400-2425, which runs the request outside any session."
+  },
+  {
+   "kind": "gap",
+   "label": "C4",
+   "line": "108",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "C4 GAP (low). LINK.md:158-159, :236-245, :323, :359-361."
+  },
+  {
+   "kind": "doc",
+   "label": "C5",
+   "line": "114",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "C5 DOC. LINK.md:160-163 says \"An end that looks at a proof tries 20 values\". In a round's confirmation, and in a session with no round held, 15 of the 20 are computed and never count (cirislink.rs:691, :698), so 5 are tried. The table row at :171 states it correctly."
+  },
+  {
+   "kind": "doc",
+   "label": "C6",
+   "line": "116",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "C6 DOC. The wording of two assumptions does not match how they are used."
+  },
+  {
+   "kind": "doc",
+   "label": "C7",
+   "line": "120",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "C7 DOC. LINK.md:356-357 says \"A copier can also run sessions with one end\". A copier as defined at :88 holds only the secret, and cannot run a session if the exchange names devices (constraint 3). The sentence should say \"a copied device, or a copier that can stand in the exchange\"."
+  }
+ ],
+ "found": {
+  "doc": 4,
+  "gap": 2,
+  "overstated": 1
+ },
+ "id": "link.v11.read10_claims",
+ "object": "history/cirislink_v11.rs",
+ "object_sha256": "4be156d5e28251c657be11d267aeddcf6b2b3687d3b06047f25aaa5c42034775",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_10.md",
+ "report_sha256": "f55a3b462e1cea8f699a6d24dff60763c1416a304f2ac81192fcbd5efa02a5d4",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 4,
+   "run": 4,
+   "tests": [
+    "reports/link10_claims/tests.rs"
+   ],
+   "version": "history/cirislink_v11.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link10_claims/link_indep.py",
+  "reports/link10_claims/tests.rs"
+ ],
+ "verdict": ""
+}

@@ -1,0 +1,119 @@
+{
+ "answered_by": 13,
+ "answers": [
+  {
+   "about": "Against a copier, constraint 9 named the cipher alone",
+   "done": "What holds is the session: the secrecy and authentication of its exchange, which the copier cannot break, and the integrity of its cipher, all outside the four assumptions. A copier that can also stand in the exchange is that device, and parts the pair with or without a round. Constraint 9 and the reference's head say the same.",
+   "finding": "C1"
+  },
+  {
+   "about": "\"Under the caller's rules that attempt is a session\"",
+   "done": "\"That attempt is a session, or a round's confirmation run inside a session the two hold, with or without the secret.\"",
+   "finding": "C2"
+  },
+  {
+   "about": "The identifier hazard, stated backwards",
+   "done": "\"One device or owner given two identifiers would let `exclusive` count it as two.\"",
+   "finding": "C3"
+  },
+  {
+   "about": "\"One message whose output is used\"",
+   "done": "\"Under `kx` and under `C` every message is a secret input alone, with no other byte in the call.\"",
+   "finding": "C4"
+  },
+  {
+   "about": "Freezing while holding a half as bytes",
+   "done": "An end that freezes gives up any half it has open, and a half kept as bytes is carried across no freeze (`review11_a_half_kept_across_a_freeze_finishes_into_a_state_load_refuses`). No code changed: in memory the borrow already makes it so.",
+   "finding": "G1"
+  },
+  {
+   "about": "Step 2's \"traded at contact\", and a trade during a first round",
+   "done": "Step 2 speaks of a proven end only: no round's \"frozen\" is answered on a traded secret, which no round made. Two devices that hold a first round's secret or joiner for each other and then meet drop it at both ends, as the two people's act, and trade; each records the round's name as dropped.",
+   "finding": "G2"
+  },
+  {
+   "about": "A test that broke condition 6 without saying so",
+   "done": "Its comment says so, and why it is harmless there.",
+   "finding": "D1"
+  }
+ ],
+ "asked": "does link version 12 hold under a hostile read",
+ "beside": "history/cirislock_v14.rs",
+ "blind": true,
+ "commit": "177470006e1529a29eebeba8b896f405a0e627d1",
+ "date": "2026-12-14T19:57:31-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 2,
+  "fault": 0,
+  "gap": 0,
+  "overstated": 2
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "C1",
+   "line": "55",
+   "report": "reports/LINK_REPORT_11.md",
+   "words": "C1 — OVERSTATED (low): the copier part of constraint 9 also rests on the exchange, not only on the cipher"
+  },
+  {
+   "kind": "overstated",
+   "label": "C2",
+   "line": "61",
+   "report": "reports/LINK_REPORT_11.md",
+   "words": "C2 — OVERSTATED (low): \"Under the caller's rules that attempt is a session\""
+  },
+  {
+   "kind": "doc",
+   "label": "C3",
+   "line": "81",
+   "report": "reports/LINK_REPORT_11.md",
+   "words": "C3 — DOC: the identifier hazard is stated backwards"
+  },
+  {
+   "kind": "doc",
+   "label": "C4",
+   "line": "87",
+   "report": "reports/LINK_REPORT_11.md",
+   "words": "C4 — DOC: \"Under `kx` … there is one message whose output is used\""
+  }
+ ],
+ "found": {
+  "doc": 2,
+  "overstated": 2
+ },
+ "id": "link.v12.read11_claims",
+ "object": "history/cirislink_v12.rs",
+ "object_sha256": "3fa4d5596d9eebc8c6c39e09326dad62e2d155583c67657fa5d9f16ea35c6116",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_11.md",
+ "report_sha256": "19c8d8a80c91ed739184c0f5f44dd1c7dc322153e687154dd484136623aa908c",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link11_claims/tests.rs"
+   ],
+   "version": "history/cirislink_v12.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link11_claims/compare.py",
+  "reports/link11_claims/link.py",
+  "reports/link11_claims/tests.rs"
+ ],
+ "verdict": ""
+}

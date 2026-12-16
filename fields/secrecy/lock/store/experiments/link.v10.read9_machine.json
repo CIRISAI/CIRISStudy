@@ -1,0 +1,117 @@
+{
+ "answered_by": 11,
+ "answers": [],
+ "asked": "does link version 10 hold under a hostile read",
+ "beside": "history/cirislock_v12.rs",
+ "blind": true,
+ "commit": "d7b6dc4fba9d691cc2feda98978092633c67dd34",
+ "date": "2026-12-14T14:04:59-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 3,
+  "fault": 0,
+  "gap": 4,
+  "overstated": 2
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "208",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "O1. OVERSTATED. The \"one fact\" behind reading the Lean results onto the reference is false as written."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "220",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "O2. OVERSTATED, minor. Constraint 5 ignores an end that is frozen."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "226",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "D1. DOC. The `settled` field comment says more than is true."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "232",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "D2. DOC. Step 3 of the clear reads as covering \"frozen\" too."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "237",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "D3. DOC. The clear model does not cover every message the page tells an end to send."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "244",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "G1. GAP. When to freeze is under-specified."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "249",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "G2. GAP. The splitter's name write is not ordered against sending its shares."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "254",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "G3. GAP. The list of dropped round names has no stated lifetime."
+  },
+  {
+   "kind": "gap",
+   "label": "G4",
+   "line": "258",
+   "report": "reports/LINK_REPORT_9.md",
+   "words": "G4. GAP. How a proof frame is tied to its attempt is not written."
+  }
+ ],
+ "found": {
+  "doc": 3,
+  "gap": 4,
+  "overstated": 2
+ },
+ "id": "link.v10.read9_machine",
+ "object": "history/cirislink_v10.rs",
+ "object_sha256": "88ef530eee83d589b4afb9d939de55a76a6d38655c3685d7ace5d2284b7a2b75",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_9.md",
+ "report_sha256": "9cf1443f24a026a2008b274b7d8b28f2cf7b7d3ef29d1378eebb5d43a7a1ecd5",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 5,
+   "run": 5,
+   "tests": [
+    "reports/link9_machine_tests.rs"
+   ],
+   "version": "history/cirislink_v10.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link9_machine_tests.rs"
+ ],
+ "verdict": ""
+}

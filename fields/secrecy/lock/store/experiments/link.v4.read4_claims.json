@@ -1,0 +1,226 @@
+{
+ "answered_by": 5,
+ "answers": [
+  {
+   "about": "A proof was accepted after its maker had given the attempt up and moved; a round was mixed at a value the other end had stepped past",
+   "done": "Each end's fresh bytes are inputs of their own. The initiator's half exists from the moment its fresh bytes do (`Secret::offer`, `offer_round`) and borrows the secret until it is opened or given up, so a reply to an offer that was given up finds nothing to open. A proof is then accepted only in a half that was already there when the proof was made. The reviewer proposed another order of messages, with the responder's proof last; this keeps the two flights and gets the same property from the offer. Tests `review4_a_reply_that_comes_late_finds_no_half` and `review4_two_slow_replies_part_nothing` are the two reproductions on the new calls. `halves_that_open_at_different_times_part_nothing` is a random network over halves that open at different times; `the_same_network_parts_an_end_that_uses_its_fresh_bytes_twice` shows the same network finds the break again when a caller breaks the new condition.",
+   "finding": "B1"
+  },
+  {
+   "about": "The proof of the round rule read as covering the reference's histories",
+   "done": "The page says the model's two halves start together, lists it under what the model leaves out, and says what joins the reference to the model and on what evidence.",
+   "finding": "O1"
+  },
+  {
+   "about": "The reason given for dropping a round was false",
+   "done": "Restated at `void_round`, at `finish` and in constraint 9, for what the offer now gives.",
+   "finding": "O2"
+  },
+  {
+   "about": "A half had no stated lifetime before it opened",
+   "done": "An offer is a half. Condition 5 says fresh bytes are used once, what it costs to use them twice, and what two ends do that offer at once; condition 7 covers an offer that was not answered.",
+   "finding": "G1"
+  },
+  {
+   "about": "`proven` and confirmation",
+   "done": "\"confirmed and been finished\", wherever the page or a comment said less.",
+   "finding": "D1"
+  },
+  {
+   "about": "\"Two assumptions\"",
+   "done": "Four, named at the head of both files: two about HMAC-SHA256, two about SHA-256.",
+   "finding": "O1"
+  },
+  {
+   "about": "The state's check and a lost write",
+   "done": "The page says what the check catches and what it does not, and condition 2 no longer reads a lost write as the sign of a copy.",
+   "finding": "O2"
+  },
+  {
+   "about": "A copier on a road",
+   "done": "\"and is on none of the round's roads\".",
+   "finding": "O3"
+  },
+  {
+   "about": "The 32 bytes a round joins",
+   "done": "Condition 1 and `round_split` say they are uniform, fresh and given to no one but by the split.",
+   "finding": "G1"
+  },
+  {
+   "about": "The page could not be implemented from",
+   "done": "A table of the bytes: tags, kinds, roles, the transcript, the context, the stored state. The context's label no longer carries a version.",
+   "finding": "G2"
+  },
+  {
+   "about": "A difference chosen after proofs are seen",
+   "done": "Related inputs is stated for differences chosen one after another, each after seeing what was made from the ones before.",
+   "finding": "G3"
+  },
+  {
+   "about": "Prior art",
+   "done": "HOTP's look-ahead window in place of ratcheting messengers; Boyd, Davies, de Kock, Gellert, Jager and Millerjord (2021) added as the closest published work.",
+   "finding": "D1, D2"
+  },
+  {
+   "about": "\"A value at each end\"",
+   "done": "Says which end holds a value in each case, and when a second share voids a round.",
+   "finding": "D3"
+  },
+  {
+   "about": "\"Confirmed\" for \"finished confirmed\"",
+   "done": "As D1 of the other part.",
+   "finding": "D4"
+  },
+  {
+   "about": "Wiping",
+   "done": "The reference's head says what it wipes and what it does not.",
+   "finding": "D5"
+  },
+  {
+   "about": "Packaging; a test that did not go through `round_split`",
+   "done": "The page says which Lean file needs Mathlib; the test now calls `round_split`.",
+   "finding": "D6"
+  },
+  {
+   "about": "Newer work on SHA-256; TLS 1.3",
+   "done": "The semi-free-start result is named with why it is another setting; the sentence on TLS 1.3 says what it shares and what it does not.",
+   "finding": "Unsure"
+  }
+ ],
+ "asked": "does link version 4 hold under a hostile read",
+ "beside": "history/cirislock_v7.rs",
+ "blind": true,
+ "commit": "d1abfeafdca0541baade14870fb9687f15199b90",
+ "date": "2026-12-13T15:01:21-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 6,
+  "fault": 0,
+  "gap": 3,
+  "overstated": 3
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "34",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "O1. \"Two assumptions\" at the head of both files, while the page itself names four."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "43",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "O2. The state's check is said to separate damage from a copy, but the most common storage failure passes it."
+  },
+  {
+   "kind": "overstated",
+   "label": "O3",
+   "line": "51",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "O3. \"A round heals against a copier that only holds the one secret\" (LINK.md:222)."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "58",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "G1. Nothing requires the 32 bytes a round joins to be uniform and fresh."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "64",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "G2. The page cannot be implemented to interoperate. The derivation block leaves out:"
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "73",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "G3. \"a D the attacker chose before it saw anything\" (LINK.md:63–64) is not enforced."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "81",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "D1. Wrong description of ratcheting messengers. LINK.md:293–295 says \"finding the peer's key by trial and sending nothing that names it is how a skipped-message window is handled in ratcheting messengers\". The Double Ratchet sends the message number and the previous chain length in every header; only header keys are found by trial. The real precedent for a look-ahead window with no counter sent is HOTP's look-ahead resynchronisation (RFC 4226 §7.4)."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "83",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "D2. Closest prior art missing. The paragraph omits Boyd, Davies, de Kock, Gellert, Jager and Millerjord, \"Symmetric Key Exchange with Full Forward Security and Robust Synchronization\" (ASIACRYPT 2021, ePrint 2021/702). It is a symmetric-key exchange that steps its key forward and formally defines resynchronisation of out-of-step ends (\"synchronization robustness\"), which is constraint 5."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "85",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "D3. Two \"value at each end\" / \"voids\" claims that the code does not always meet."
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "90",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "D4. \"Confirmed\" where the code requires \"finished confirmed\"."
+  },
+  {
+   "kind": "doc",
+   "label": "D5",
+   "line": "95",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "D5. Wiping in the .rs header (cirislink.rs:90). \"It wipes every buffer of its own that held secret material\" is broader than LINK.md:133 (\"the buffers it allocates\"), which holds. Named stack locals holding secrets are never wiped, while others nearby are:"
+  },
+  {
+   "kind": "doc",
+   "label": "D6",
+   "line": "103",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "D6. Minor packaging."
+  }
+ ],
+ "found": {
+  "doc": 6,
+  "gap": 3,
+  "overstated": 3
+ },
+ "id": "link.v4.read4_claims",
+ "object": "history/cirislink_v4.rs",
+ "object_sha256": "839921e5cb87faed23a8667990519426eaf4a8d41367b542ce66f8f55af1d8d4",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_4.md",
+ "report_sha256": "ea258b87856e8d405b9bdccdb0ec8d3088c5ad945fa53aeaa91507873a653f57",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 9,
+   "run": 9,
+   "tests": [
+    "reports/link4_claims_tests.rs"
+   ],
+   "version": "history/cirislink_v4.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link4_claims_check.py",
+  "reports/link4_claims_tests.rs",
+  "reports/link4_claims_vectors.py"
+ ],
+ "verdict": ""
+}

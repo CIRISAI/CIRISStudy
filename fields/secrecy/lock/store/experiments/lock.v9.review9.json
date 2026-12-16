@@ -1,0 +1,188 @@
+{
+ "answered_by": 10,
+ "answers": [
+  {
+   "about": "The rule to save before sending named only sealed messages; a stamp spends a key slot too",
+   "done": "A writer saves before anything it made leaves: its print, a sealed message, a stamp, or a round's shares and stamp (README condition 3, `SendPad::save`).",
+   "finding": "G1"
+  },
+  {
+   "about": "A growth round was said to prove who speaks under the new pad",
+   "done": "It says who drew the new pad. Whoever saw every road of the round holds it too and can read and speak as either end under it (README, the growth round and condition 5).",
+   "finding": "O1"
+  },
+  {
+   "about": "The print's bound counted one try at each end; a try a tag refuses leaves the end open",
+   "done": "The argument counts every try an end is given: at most `2^16 + 1` at each end and one more for each stop before a refusal was stored. The bound is `(2^16 + 1 + s) (N/8 + 8) / 2^128`: below `2^-94` at 1 MiB and `2^-84` at the cap, with `s` below `2^15`.",
+   "finding": "O2"
+  },
+  {
+   "about": "Two pads that gave the ends opposite roles let two rounds share a name",
+   "done": "Roles are fixed for the pair, the same for every pad it shares: the end whose name sorts first is A.",
+   "finding": "B1"
+  },
+  {
+   "about": "A round could take the name of another pad the pair holds",
+   "done": "A round's name differs from every pad the pair holds or has held, first pads included; each end keeps one count for the pair. Names are unique within a pair.",
+   "finding": "G2"
+  },
+  {
+   "about": "Received shares were not among the things the caller wipes",
+   "done": "They are, once handed to `add`.",
+   "finding": "G3"
+  },
+  {
+   "about": "Combining a strong and a weak pad was not specified",
+   "done": "One length, byte for byte from the start, a new name, and the bytes of each spent by it; what reuse gives away is stated.",
+   "finding": "G4"
+  },
+  {
+   "about": "How the two ends number their roads was not written",
+   "done": "In the road report's order, at both ends; ends that differ make no pad.",
+   "finding": "G5"
+  },
+  {
+   "about": "A stamp of another kind was counted when its counter was out of range",
+   "done": "Code: `admit_stamp` reads the kind before the counter and offset, so such a stamp is refused uncounted (`review9_a_stamp_of_another_kind_is_refused_uncounted_whatever_its_counter`, which fails on version 9). `open`'s comment names the counted probes.",
+   "finding": "D1"
+  },
+  {
+   "about": "A lagging key counter is refused when used, said of both halves",
+   "done": "Said of the writer; a reader refuses a spent slot and opens the next.",
+   "finding": "D2"
+  },
+  {
+   "about": "The node keeps more than its pads and counters",
+   "done": "The round-name count, joiners in flight with their shares, and messages held back while a round is in flight are listed.",
+   "finding": "D3"
+  }
+ ],
+ "asked": "does lock version 9 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "5daebf2af2b27cad9dda2b1490b2c1cf169a0034",
+ "date": "2026-12-13T20:54:28-06:00",
+ "declared": {
+  "break": 1,
+  "doc": 3,
+  "fault": 0,
+  "gap": 5,
+  "overstated": 2
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "31",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "words": "G1 — GAP (high). The save-before-send rule names only sealed messages, but stamps spend key slots too."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "37",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "words": "O1 — OVERSTATED (medium-high). A growth round does not prove who is speaking under the grown pad."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "45",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "words": "O2 — OVERSTATED (medium). The print bound's proof counts two tries, but the changer gets up to 65,537 at each end."
+  },
+  {
+   "kind": "break",
+   "label": "B1",
+   "line": "55",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "words": "B1 — BREAK, of the page's own challenge 5 (low impact). Two rounds under one name, with every stated rule kept."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "65",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "words": "G2 — GAP (low-medium). A round may take the name of any other pad the pair still holds."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "71",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "words": "G3 — GAP (low). Received shares are not listed among the things the caller must wipe."
+  },
+  {
+   "kind": "gap",
+   "label": "G4",
+   "line": "76",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "words": "G4 — GAP (low; argued, not tested). Combining a strong and a weak pad is not specified."
+  },
+  {
+   "kind": "gap",
+   "label": "G5",
+   "line": "81",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "words": "G5 — GAP (low). The two ends must number their roads the same way, and README.md:228-229 never says how. If they don't, every share is refused as `WrongRoad`. That fails safe: no pad is made."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "83",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "words": "D1 — DOC. README.md:207-209 says a stamp \"of another kind … is refused on its own 46 bytes, uncounted\". `admit` reads and counts the counter and mask offset (cirislock.rs:714-723) before `admit_stamp` checks the kind (:779). So a wrong-kind stamp with an out-of-range counter or offset is counted. Demonstrated: `blind6_a_stamp_of_another_kind_is_counted_when_its_counter_is_out_of_range`. Similarly, `open`'s comment \"one that did tag work is counted\" (:740) leaves out these probes, which are counted without any tag work."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "85",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "words": "D2 — DOC. README.md:269 says \"A state whose key counter lags its spent slots is refused when used\". That holds for a writer. A reader refuses only messages for the spent slots and opens the next one. Demonstrated: `blind6_a_reader_whose_key_counter_lags_still_opens_what_comes_next`."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "87",
+   "report": "reports/ATTACK_REPORT_9.md",
+   "words": "D3 — DOC. README.md:350 says \"Kept by the node: its pads and counters. Nothing else.\" The page itself also requires the node to keep a round-name count (:194), joiners and the shares they hold (:198), and messages held back while a round is in flight (:223)."
+  }
+ ],
+ "found": {
+  "break": 1,
+  "doc": 3,
+  "gap": 5,
+  "overstated": 2
+ },
+ "id": "lock.v9.review9",
+ "object": "history/cirislock_v9.rs",
+ "object_sha256": "fa4997492331a850a82becb0f8f56ddbe8ee0037a4cd0c825cd65cd441444882",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_9.md",
+ "report_sha256": "af5d0008a0fd0f3d0896f5d89a56b66591a3428715176f16eef74601e6ef22c6",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 7,
+   "run": 7,
+   "tests": [
+    "reports/attack9_tests.rs"
+   ],
+   "version": "history/cirislock_v9.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack9_tests.rs"
+ ],
+ "verdict": "Verdict: **one break, of a property this page stated, and no fault. Counts: BREAK 1, FAULT 0, OVERSTATED 2, GAP 5, DOC 3.** The break costs no secret and no origin: two pads that gave the two ends opposite roles let two rounds take one name."
+}

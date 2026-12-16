@@ -1,0 +1,177 @@
+{
+ "answered_by": 10,
+ "answers": [
+  {
+   "about": "The page did not say that opening a round's confirmation forbids dropping the round",
+   "done": "The mark that lets a round be dropped is stated in full where `void_round` is described: set when a session finishes while a round is held, and cleared by `hold_round`, by `answer_round`, by `offer.open_round` and by `load`. \"An end that answers, or that opens its own offer on a reply, has sent a proof for the round.\" The reader's history is `review8_an_end_that_opened_a_rounds_confirmation_may_not_drop_the_round`; a copy of the reference without the line fails it.",
+   "finding": "G1"
+  },
+  {
+   "about": "\"One attempt with nothing lost gives both ends one key\"",
+   "done": "\"With nothing lost and nothing added\", in constraint 5 and in the second challenge.",
+   "finding": "O1"
+  },
+  {
+   "about": "Where a name that starts another sorts",
+   "done": "One name sorts before another by its bytes, compared from the first, and a name that is the start of a longer one sorts first (`review8_a_name_that_starts_another_sorts_first`).",
+   "finding": "G2"
+  },
+  {
+   "about": "How long an end remembers the offers it answered",
+   "done": "For as long as an attempt may last (condition 7), and it need not store them. After that time, or after a stop, a repeated offer is answered again, at the cost the same bullet names and no other.",
+   "finding": "G3"
+  },
+  {
+   "about": "\"ASSUMED: PRF, one-way\"",
+   "done": "\"PRF (under it `step` is one-way)\".",
+   "finding": "D1"
+  },
+  {
+   "about": "\"Holds nothing of the round\" against \"gives up its joiner\"",
+   "done": "An end that holds no secret of the round gives up its joiner, if it has one, and then answers \"dropped\".",
+   "finding": "D2"
+  },
+  {
+   "about": "Condition 5 cited a test outside the reference",
+   "done": "The test is in the reference: `review8_fresh_bytes_that_can_be_guessed_part_the_pair`.",
+   "finding": "D3"
+  },
+  {
+   "about": "Nothing said when a round's name is stored beside its state",
+   "done": "The layer above stores a round's name in one write with the state `from_round` made, before anything made under that state is sent: no secret a first round made is stored without its round's name. A dropped round's name is stored in the write that deletes the state, before \"dropped\" leaves. Condition 6 names it. `review8_a_rounds_name_is_stored_in_one_write_with_its_state`. The stored state stays 78 bytes: the name is the layer's, beside it.",
+   "finding": "G1"
+  },
+  {
+   "about": "\"The model has every history the reference has\" is not what carries the proofs over",
+   "done": "The page and the Lean file state the fact the carry-over rests on: at one value an end holds at most one round, because `void_round` needs the mark that only a finished session sets, a finished session steps the value, and no older state is loaded.",
+   "finding": "O1"
+  },
+  {
+   "about": "`async_quiet_reach` carries the three theorems over only to states with no half open",
+   "done": "\"At every state where neither end has a half open\"; a round dropped while the far end has a half open is covered from the next such state, and by no theorem at the moment of the drop.",
+   "finding": "O2"
+  },
+  {
+   "about": "Nothing forbade taking a first round while holding a secret",
+   "done": "A device makes no new first round with a peer while it holds a secret for it, and takes none from that peer. A secret that is proven, or was traded at contact, is not cleared, so such an end joins no first round from that peer.",
+   "finding": "G2"
+  },
+  {
+   "about": "Whether the record of answered offers survives a stop",
+   "done": "As G3 of the other part.",
+   "finding": "G3"
+  },
+  {
+   "about": "The Lean docstring of `never_proven_after` said more than the statement",
+   "done": "\"Not proven after the next step\"; with `dropped_stays` and `never_drops_a_proven_value` the same holds in every state reachable from there, which is not stated as a theorem.",
+   "finding": "D1"
+  },
+  {
+   "about": "The order of giving up a joiner and saying \"dropped\"",
+   "done": "As D2 of the other part.",
+   "finding": "D2"
+  }
+ ],
+ "asked": "does link version 9 hold under a hostile read",
+ "beside": "history/cirislock_v11.rs",
+ "blind": true,
+ "commit": "58388ebf4bf087af73531d9358db4796265dc825",
+ "date": "2026-12-14T10:20:24-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 3,
+  "fault": 0,
+  "gap": 3,
+  "overstated": 1
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "56",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "G1 — GAP (medium, the only one with safety weight). LINK.md:308 and LINK.md:468."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "94",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "O1 — OVERSTATED (low). Constraint 5, LINK.md:304, and challenge 2."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "98",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "G2 — GAP (low). LINK.md:210 \"sorts first, byte by byte\"; `cirislink.rs:760` uses Rust slice `<`."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "103",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "G3 — GAP (low). LINK.md:156 and LINK.md:353, \"an end answers a given offer's fresh bytes once\"."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "108",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "D1 — DOC. Constraint 6 (LINK.md:305) lists \"ASSUMED: PRF, one-way\", but the page rests on four named assumptions and \"one-way\" is not one of them. It follows from PRF. Fix: \"PRF (step is one-way under it)\"."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "110",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "D2 — DOC. LINK.md:219 says \"dropped\" comes only from an end holding neither a secret nor a joiner. LINK.md:230–231 says an end \"answers dropped and gives up its joiner if it has one\". Fix: \"gives up its joiner, then answers dropped\"."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "112",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "D3 — DOC. Several claims cite evidence outside the reference and the given set:"
+  }
+ ],
+ "found": {
+  "doc": 3,
+  "gap": 3,
+  "overstated": 1
+ },
+ "id": "link.v9.read8_claims",
+ "object": "history/cirislink_v9.rs",
+ "object_sha256": "d232239e6186780171d33501e5def4a0a40ce3ae0a305de6c0a9498bbcafa3df",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_8.md",
+ "report_sha256": "68706d59d24c7c852ff2bec3348a66013d388b087587cc469df1e03d2f449f96",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 3,
+   "run": 3,
+   "tests": [
+    "reports/link8_claims/tests.rs"
+   ],
+   "version": "history/cirislink_v9.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link8_claims/compare.py",
+  "reports/link8_claims/link.py",
+  "reports/link8_claims/machine.py",
+  "reports/link8_claims/tests.rs"
+ ],
+ "verdict": ""
+}

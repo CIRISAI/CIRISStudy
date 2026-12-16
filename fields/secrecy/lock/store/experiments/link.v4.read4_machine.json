@@ -1,0 +1,156 @@
+{
+ "answered_by": 5,
+ "answers": [],
+ "asked": "does link version 4 hold under a hostile read",
+ "beside": "history/cirislock_v7.rs",
+ "blind": true,
+ "commit": "d1abfeafdca0541baade14870fb9687f15199b90",
+ "date": "2026-12-13T15:01:21-06:00",
+ "declared": {
+  "break": 1,
+  "doc": 1,
+  "fault": 0,
+  "gap": 1,
+  "overstated": 2
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "break",
+   "label": "B1",
+   "line": "168",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "B1. BREAK: two honest ends that meet every stated condition are parted for good. Two delayed replies are enough; no message has to be lost."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "197",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "O1. OVERSTATED: the proof of the round rule is read as covering the reference's histories."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "205",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "O2. OVERSTATED: the reasoning behind `round_clear` is false."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "211",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "G1. GAP: an end's half of an attempt has no stated lifetime before it opens."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "216",
+   "report": "reports/LINK_REPORT_4.md",
+   "words": "D1. DOC: `proven` and confirmation."
+  }
+ ],
+ "found": {
+  "break": 1,
+  "doc": 1,
+  "gap": 1,
+  "overstated": 2
+ },
+ "id": "link.v4.read4_machine",
+ "object": "history/cirislink_v4.rs",
+ "object_sha256": "839921e5cb87faed23a8667990519426eaf4a8d41367b542ce66f8f55af1d8d4",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_4.md",
+ "report_sha256": "ea258b87856e8d405b9bdccdb0ec8d3088c5ad945fa53aeaa91507873a653f57",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 1,
+   "run": 1,
+   "tests": [
+    "reports/link4_machine_break1.rs"
+   ],
+   "version": "history/cirislink_v4.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 1,
+   "run": 1,
+   "tests": [
+    "reports/link4_machine_break2.rs"
+   ],
+   "version": "history/cirislink_v4.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 5,
+   "run": 5,
+   "tests": [
+    "reports/link4_machine_fuzz.rs"
+   ],
+   "version": "history/cirislink_v4.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 6,
+   "run": 6,
+   "tests": [
+    "reports/link4_machine_fuzz2.rs"
+   ],
+   "version": "history/cirislink_v4.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link4_machine_fuzz_fix.rs"
+   ],
+   "version": "history/cirislink_v4.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link4_machine_fuzz_fix2.rs"
+   ],
+   "version": "history/cirislink_v4.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 3,
+   "run": 3,
+   "tests": [
+    "reports/link4_machine_panics.rs"
+   ],
+   "version": "history/cirislink_v4.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link4_machine_break1.rs",
+  "reports/link4_machine_break2.rs",
+  "reports/link4_machine_fuzz.rs",
+  "reports/link4_machine_fuzz2.rs",
+  "reports/link4_machine_fuzz_fix.rs",
+  "reports/link4_machine_fuzz_fix2.rs",
+  "reports/link4_machine_panics.rs"
+ ],
+ "verdict": ""
+}

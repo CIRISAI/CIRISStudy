@@ -1,0 +1,189 @@
+{
+ "answered_by": 14,
+ "answers": [
+  {
+   "about": "Whoever holds the pad that stamps a round can fill every road of it",
+   "done": "What a pad rests on is that no party other than the two ends saw or filled every road of its making, nor of any round behind it back to a pad traded at contact (the head, the weak pads paragraph, both condition lists). A round's stamp refuses a filled road only against a filler that does not hold the stamping pad; a pad someone else holds stays theirs through every round grown from it, and only a pad traded at contact, or one combined with such a pad, ends that. The integrity paragraph and \"what the lock makes plain\" say the new pad is one an end that holds the old pad drew, the far end only where nobody else holds the old pad. `review13_a_holder_of_the_stamping_pad_fills_every_road_of_a_later_round` keeps the history.",
+   "finding": "B1"
+  },
+  {
+   "about": "A stamp under a held pad tells which pad a round made",
+   "done": "The tag's bound holds against whoever has not seen its key slot; whoever holds the pad that stamps a round has, and gets two equations in the shares it did not see (`review13_a_stamp_under_a_held_pad_tells_which_pad_a_round_made`).",
+   "finding": "O1"
+  },
+  {
+   "about": "A stored state is not tied to its peer",
+   "done": "Both halves give `pad_id()` and `dir()`. The node stores each state under its peer and checks both after `load`, since names are unique only within a pair (`review13_a_stored_state_names_its_pad_and_not_its_peer`).",
+   "finding": "G1"
+  },
+  {
+   "about": "\"Holds a confirmed pad\" after a close or a spend",
+   "done": "\"Holds, or has held, a confirmed pad with a peer\".",
+   "finding": "G2"
+  },
+  {
+   "about": "An empty `seal` neither closed nor answered `Closed`",
+   "done": "`seal` reads `may_send` before the message (`review13_an_empty_seal_closes_and_answers_closed`; the old order fails it).",
+   "finding": "F1"
+  },
+  {
+   "about": "Cut once, when only one of the two states was stored",
+   "done": "The two states cut from a pad are stored in one write, before anything made under either leaves.",
+   "finding": "G3"
+  },
+  {
+   "about": "Giving a round up was undefined",
+   "done": "It ends the holding back and nothing else: the maker keeps the new pad's states, so a print of it that opens later confirms it. Until then the maker keeps the round's shares and stamp, sends them again after a stop, and sends no print of the old pad, which would pass over the stamp.",
+   "finding": "G4"
+  },
+  {
+   "about": "\"Nobody else can know it exists\"",
+   "done": "Nothing was sent in a strong pad's making; once used, its name in every header shows that a pad not made over roads exists.",
+   "finding": "O2"
+  },
+  {
+   "about": "\"No one party saw or filled every road\" is broken by the two ends",
+   "done": "\"No party other than the two ends\".",
+   "finding": "D1"
+  },
+  {
+   "about": "Denials are not among the five",
+   "done": "Said: they cost a pad or a round, never a secret, and are listed under what the lock makes plain.",
+   "finding": "D2"
+  },
+  {
+   "about": "Two code docs said more than the code",
+   "done": "`open`'s doc names the print that opens and differs, which wipes the receiver; `split_round`'s says `Conflict`, or `Closed` where the receiver closed by failures.",
+   "finding": "D3"
+  }
+ ],
+ "asked": "does lock version 13 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "af61933a2737ec44def4bddbfa149b9f579186c5",
+ "date": "2026-12-14T15:23:38-06:00",
+ "declared": {
+  "break": 1,
+  "doc": 3,
+  "fault": 1,
+  "gap": 4,
+  "overstated": 2
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "break",
+   "label": "B1",
+   "line": "31",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "words": "B1 — BREAK (demonstrated): whoever holds the pad that stamps a round can fill that round's roads, so the stamp does not refuse a filled road"
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "59",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "words": "O1 — OVERSTATED (demonstrated): a stamp under a pad the watcher holds reveals the share it did not see"
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "71",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "words": "G1 — GAP (demonstrated, needs a storage accident outside the caller rules): a stored state is not tied to its peer"
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "84",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "words": "G2 — GAP (argued; one assertion demonstrated): \"holds a confirmed pad\" is undefined once a pad is closed or spent"
+  },
+  {
+   "kind": "fault",
+   "label": "F1",
+   "line": "94",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "words": "F1 — FAULT (demonstrated): an empty `seal` neither closes the sending half nor answers `Closed`"
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "107",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "words": "G3 — GAP (argued): the cut-once rule when only one of the two states was stored"
+  },
+  {
+   "kind": "gap",
+   "label": "G4",
+   "line": "115",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "words": "G4 — GAP (argued, liveness): giving up a round is undefined"
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "124",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "words": "O2 — OVERSTATED (argued, low)"
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "132",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "words": "D1 — DOC"
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "136",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "words": "D2 — DOC"
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "140",
+   "report": "reports/ATTACK_REPORT_13.md",
+   "words": "D3 — DOC"
+  }
+ ],
+ "found": {
+  "break": 1,
+  "doc": 3,
+  "fault": 1,
+  "gap": 4,
+  "overstated": 2
+ },
+ "id": "lock.v13.review13",
+ "object": "history/cirislock_v13.rs",
+ "object_sha256": "021b3b861d1e279d706bd241741c5f942d36fe108a8227d16da770eae43f965f",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_13.md",
+ "report_sha256": "5cd660a77426cd42d8de16c86583820f92725691b427a6112613931485b23568",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 4,
+   "run": 4,
+   "tests": [
+    "reports/attack13_tests.rs"
+   ],
+   "version": "history/cirislock_v13.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack13_tests.rs"
+ ],
+ "verdict": "Verdict: **one break, of what this page said a growth round rests on. Counts: BREAK 1, FAULT 1, OVERSTATED 2, GAP 4, DOC 3.** A round's stamp refuses a filled road only against a filler that does not hold the stamping pad. Whoever already holds that pad, having watched every road of the round that made it, fills every road of the next round with its own shares and stamps them, and the far end takes them as the maker's: a weak pad someone else holds never heals."
+}

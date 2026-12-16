@@ -1,0 +1,86 @@
+{
+ "answered_by": 14,
+ "answers": [],
+ "asked": "does link version 13 hold under a hostile read",
+ "beside": "history/cirislock_v15.rs",
+ "blind": true,
+ "commit": "179f1c3bfd5eb91f7675df7a46990a01424b5942",
+ "date": "2026-12-14T21:05:17-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 3,
+  "fault": 0,
+  "gap": 0,
+  "overstated": 2
+ },
+ "declined_to_attack": true,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "1255",
+   "report": "reports/LINK_REPORT_12.md",
+   "words": "O1 — OVERSTATED — Eventual agreement on mixing is not the stated theorem"
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "1315",
+   "report": "reports/LINK_REPORT_12.md",
+   "words": "O2 — OVERSTATED — The asynchronous model does not literally include every made-up fresh-byte input"
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "1370",
+   "report": "reports/LINK_REPORT_12.md",
+   "words": "D1 — DOC — Constraint 1 identifies the wrong immediate HMAC key"
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "1497",
+   "report": "reports/LINK_REPORT_12.md",
+   "words": "D2 — DOC — The clear has three message types, not a fixed three-message exchange"
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "1557",
+   "report": "reports/LINK_REPORT_12.md",
+   "words": "D3 — DOC — The asynchronous proof history records redundant proof entries"
+  }
+ ],
+ "found": {
+  "doc": 3,
+  "overstated": 2
+ },
+ "id": "link.v13.read12_machine",
+ "object": "cirislink.rs",
+ "object_sha256": "966885f7e379f49aff6f1639d9dc33ca475d9789a6c5ebedda82110a2684a393",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": "OpenAI GPT-6.3 Astra",
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_12.md",
+ "report_sha256": "945940bfba57e929f0b701f422c815dc4da5cea0287a87f2aed685b6f5825a49",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 1,
+   "run": 1,
+   "tests": [
+    "reports/link12_machine_tests.rs"
+   ],
+   "version": "cirislink.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link12_machine_tests.rs"
+ ],
+ "verdict": ""
+}

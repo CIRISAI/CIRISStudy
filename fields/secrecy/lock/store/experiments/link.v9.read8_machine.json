@@ -1,0 +1,106 @@
+{
+ "answered_by": 10,
+ "answers": [],
+ "asked": "does link version 9 hold under a hostile read",
+ "beside": "history/cirislock_v11.rs",
+ "blind": true,
+ "commit": "58388ebf4bf087af73531d9358db4796265dc825",
+ "date": "2026-12-14T10:20:24-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 2,
+  "fault": 0,
+  "gap": 3,
+  "overstated": 2
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "207",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "G1 — GAP, medium."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "230",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "O1 — OVERSTATED, low-medium."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "239",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "O2 — OVERSTATED, low."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "244",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "G2 — GAP, low."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "249",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "G3 — GAP, low (liveness only)."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "254",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "D1 — DOC."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "258",
+   "report": "reports/LINK_REPORT_8.md",
+   "words": "D2 — DOC."
+  }
+ ],
+ "found": {
+  "doc": 2,
+  "gap": 3,
+  "overstated": 2
+ },
+ "id": "link.v9.read8_machine",
+ "object": "history/cirislink_v9.rs",
+ "object_sha256": "d232239e6186780171d33501e5def4a0a40ce3ae0a305de6c0a9498bbcafa3df",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_8.md",
+ "report_sha256": "68706d59d24c7c852ff2bec3348a66013d388b087587cc469df1e03d2f449f96",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link8_machine_driver.rs",
+    "reports/link8_machine_tests.rs"
+   ],
+   "version": "history/cirislink_v9.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link8_claims/machine.py",
+  "reports/link8_machine_driver.rs",
+  "reports/link8_machine_tests.rs"
+ ],
+ "verdict": ""
+}

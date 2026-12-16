@@ -1,0 +1,285 @@
+{
+ "answered_by": 6,
+ "answers": [
+  {
+   "about": "A torn save seals the next message in the clear",
+   "done": "A stored state ends with a check keyed by the pad's print. A state made of pieces of two saves, or changed by someone who cannot read it, is refused as `Damaged`. Test `review5_a_torn_or_blindly_changed_state_is_refused`.",
+   "finding": "F1"
+  },
+  {
+   "about": "Copies freed unwiped on error paths",
+   "done": "`load` copies nothing until the state has passed every check; `split` wipes on its early return; `save` and `round_bytes` allocate once.",
+   "finding": "F2"
+  },
+  {
+   "about": "The leak detector saturates",
+   "done": "It counts in 32 bits, and the reviewer's leak is a fifth plant it must catch.",
+   "finding": "F3"
+  },
+  {
+   "about": "A tear the other way strands the writer",
+   "done": "Such a state is now refused when loaded. The README says the direction is then finished.",
+   "finding": "F4"
+  },
+  {
+   "about": "\"Never exposed\"",
+   "done": "`seal` and `stamp` take this end's own receiver and refuse until it has confirmed. The README states what remains: a first pad is made with whoever filled its every place (condition 5). Tests `review5_an_end_seals_only_when_its_own_receiver_has_confirmed`, `review5_a_first_pad_is_made_with_whoever_filled_every_place`.",
+   "finding": "O1"
+  },
+  {
+   "about": "\"The receivers close\"",
+   "done": "Reworded: each receiver closes or never confirms.",
+   "finding": "O2"
+  },
+  {
+   "about": "A comment about `load`",
+   "done": "Removed; the README lists what a reader of the state can do.",
+   "finding": "O3"
+  },
+  {
+   "about": "What is not wiped",
+   "done": "Listed in full; the print is wiped when a pad is dropped.",
+   "finding": "O4"
+  },
+  {
+   "about": "\"Nothing is spent on a refusal\"",
+   "done": "Reworded.",
+   "finding": "O5"
+  },
+  {
+   "about": "Roles",
+   "done": "The same rule as O1: two ends with one role never confirm and never seal. The README says roles differ and how they are agreed.",
+   "finding": "G1"
+  },
+  {
+   "about": "The stamp and the pad",
+   "done": "`Joiner::take_stamped` takes a growth round's pad only if the stamp checks. The README and the code say the stamped bytes of a growth round never travel.",
+   "finding": "G2"
+  },
+  {
+   "about": "The reader's save",
+   "done": "Stated: the reader saves before it acts on a message, and what a stop between a refusal and its save gives away.",
+   "finding": "G3"
+  },
+  {
+   "about": "The cost of saving",
+   "done": "Stated, with the numbers. A small record for the counters is owed.",
+   "finding": "G4"
+  },
+  {
+   "about": "What a writer of the state can do",
+   "done": "Stated in full, and narrowed: a writer who cannot read the state is refused by the check.",
+   "finding": "G5"
+  },
+  {
+   "about": "The smallest pad",
+   "done": "`MIN_PAD`, 1,056 bytes, stated. Test `review5_sizes_at_their_edges`.",
+   "finding": "G6"
+  },
+  {
+   "about": "Wording",
+   "done": "Corrected.",
+   "finding": "D1 to D6"
+  }
+ ],
+ "asked": "does lock version 5 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "ad3cb5abfc2d033505ea3d0d529640b741cac819",
+ "date": "2026-12-13T13:08:05-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 6,
+  "fault": 4,
+  "gap": 6,
+  "overstated": 5
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "fault",
+   "label": "F1",
+   "line": "18",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "F1. A torn save, with new mask bytes and old key slots, loads and seals the next message in the clear."
+  },
+  {
+   "kind": "fault",
+   "label": "F2",
+   "line": "35",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "F2. Copies of pad bytes are freed unwiped on error paths."
+  },
+  {
+   "kind": "fault",
+   "label": "F3",
+   "line": "44",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "F3. The planted-leak detector saturates and misses leaks whose counts exceed 254."
+  },
+  {
+   "kind": "fault",
+   "label": "F4",
+   "line": "51",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "F4. A writer stranded by a tear in the other direction is lost for good, though its true state can be recovered."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "59",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "O1. \"Never exposed\": what a sender seals before its own end has confirmed can be read by an outsider who saw no road."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "73",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "O2. \"The prints differ, the receivers close.\""
+  },
+  {
+   "kind": "overstated",
+   "label": "O3",
+   "line": "79",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "O3. Code comment: \"a stored state that claims [confirmation] is refused by `load`\"."
+  },
+  {
+   "kind": "overstated",
+   "label": "O4",
+   "line": "85",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "O4. The list of what is not wiped is incomplete."
+  },
+  {
+   "kind": "overstated",
+   "label": "O5",
+   "line": "94",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "O5. \"Nothing is spent on a refusal.\""
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "101",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "G1. Nothing requires or checks that the two ends take different roles. If both take the same role, every pad byte is used twice and no one is told."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "108",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "G2. Nothing ties a growth round's stamp check to the use of its pad, and the README tells the caller that stamped data travels in the clear."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "117",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "G3. Saving \"after\" an open or a refusal leaves a crash window that replays a message or returns a failure to the budget."
+  },
+  {
+   "kind": "gap",
+   "label": "G4",
+   "line": "124",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "G4. The whole state is saved after every message and every refusal, so a 46-byte forgery forces a durable write of half the pad."
+  },
+  {
+   "kind": "gap",
+   "label": "G5",
+   "line": "129",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "G5. A stored state can be changed blindly to send plaintext, and the README names a smaller harm."
+  },
+  {
+   "kind": "gap",
+   "label": "G6",
+   "line": "139",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "G6. The minimum pad size is not stated."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "145",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "D1. `README.md:118` \"A round is at most 1 MiB of shares.\" `round_bytes` adds 18 bytes (name, count, length), and `stamp` refuses data over MAX_LEN, so a round of exactly 1 MiB of shares cannot be stamped (`x_a_round_of_one_mib_of_shares_cannot_be_stamped`). The most is 1 MiB − 18 bytes, which is at most (2^20 − 18)/n bytes of new pad per round of n shares."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "146",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "D2. `cirislock.rs:44-45` \"the pairs on which a forgery succeeds weigh at most p·(b+2)/2^122 where s is not zero, and at most 2^-61 more where it is.\""
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "150",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "D3. `README.md:97` \"confirm each other with probability at most (N/16 + 8) / 2^128\". The event that matters is one receiver confirming a far pad that differs, because it then opens messages. The bound is proved for that event, per receiver. \"Confirm each other\" (both at once) is a smaller event. Reword."
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "151",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "D4. `README.md:97` \"A sender may seal at once\". `seal` refuses until the sender has sent its own confirmation (`cirislock.rs:384`). \"At once\" means without waiting for the far print."
+  },
+  {
+   "kind": "doc",
+   "label": "D5",
+   "line": "152",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "D5. `README.md:96` \"both reviews' forgery, crash, guessing, reflection and tampered-road attacks\". Four reviews are named above it."
+  },
+  {
+   "kind": "doc",
+   "label": "D6",
+   "line": "153",
+   "report": "reports/ATTACK_REPORT_5.md",
+   "words": "D6. `cirislock.rs:126-128` \"a real slot's are, with probability 2^-192\" is correct (24 bytes). The README never says that a real slot is taken for spent with that probability, in which case it would refuse, which is safe. Optional."
+  }
+ ],
+ "found": {
+  "doc": 6,
+  "fault": 4,
+  "gap": 6,
+  "overstated": 5
+ },
+ "id": "lock.v5.review5",
+ "object": "history/cirislock_v5.rs",
+ "object_sha256": "765c9b06a394bee2f68e040c41f0157ea64bd75ed287ce9e9768d3c28eacb2a1",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_5.md",
+ "report_sha256": "70e83eb16ccf0cc6fbbc21765898a03b36a81d7ae1f978106718637f5fd55ead",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 14,
+   "run": 14,
+   "tests": [
+    "reports/attack5_tests.rs"
+   ],
+   "version": "history/cirislock_v5.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack5_checks.py",
+  "reports/attack5_print_small.py",
+  "reports/attack5_tests.rs"
+ ],
+ "verdict": "Verdict: **no break. Counts: BREAK 0, FAULT 4, OVERSTATED 5, GAP 6, DOC 6.** The reviewer notes that O1 could be argued a break."
+}

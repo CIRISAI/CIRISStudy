@@ -1,0 +1,101 @@
+{
+ "answered_by": 16,
+ "answers": [
+  {
+   "about": "The planted leak increments, where the page said it redraws",
+   "done": "The page says what the test plants: \"a split that changes one when two random strings are equal\". A redraw leaks the same way: the last share never equals the secret.",
+   "finding": "D01"
+  },
+  {
+   "about": "`Unfit` was \"about one pad in 2^60\" in the reference's head",
+   "done": "\"2^59\", as the reference's two other comments say. No bound used the figure.",
+   "finding": "D02"
+  },
+  {
+   "about": "\"Two devices must never share a pad\" forbids the ordinary use",
+   "done": "\"Two devices must never load one end's state.\"",
+   "finding": "D03"
+  },
+  {
+   "about": "65 tests, not 66",
+   "done": "Not so: 66. Nothing changed.",
+   "finding": "D04"
+  }
+ ],
+ "asked": "does lock version 15 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "179f1c3bfd5eb91f7675df7a46990a01424b5942",
+ "date": "2026-12-14T21:05:17-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 4,
+  "fault": 0,
+  "gap": 0,
+  "overstated": 0
+ },
+ "declined_to_attack": true,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "doc",
+   "label": "D01",
+   "line": "30",
+   "report": "reports/ATTACK_REPORT_15.md",
+   "words": "D01 — DOC — The planted-leak test does not redraw"
+  },
+  {
+   "kind": "doc",
+   "label": "D02",
+   "line": "62",
+   "report": "reports/ATTACK_REPORT_15.md",
+   "words": "D02 — DOC — Two different frequency estimates for `Unfit`"
+  },
+  {
+   "kind": "doc",
+   "label": "D03",
+   "line": "109",
+   "report": "reports/ATTACK_REPORT_15.md",
+   "words": "D03 — DOC — The storage condition contradicts the definition of a pad"
+  },
+  {
+   "kind": "doc",
+   "label": "D04",
+   "line": "139",
+   "report": "reports/ATTACK_REPORT_15.md",
+   "words": "D04 — DOC — The stated lock test count appears to be one too high"
+  }
+ ],
+ "found": {
+  "doc": 4
+ },
+ "id": "lock.v15.review15",
+ "object": "history/cirislock_v15.rs",
+ "object_sha256": "5ec79442fdde2bdce4de3a3f64be55312fc91bab239c7dc808a727dea7992a0d",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": "OpenAI GPT-6.3 Astra",
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_15.md",
+ "report_sha256": "b80e4543436a40def8077e5487ccfba7d5631a259b3020a7b1b54e1191810294",
+ "rerun": [
+  {
+   "failed": [
+    "outside12::outside12_reference_test_inventory"
+   ],
+   "not_finished": "",
+   "passed": 3,
+   "run": 4,
+   "tests": [
+    "reports/attack15_tests.rs"
+   ],
+   "version": "history/cirislock_v15.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack15_tests.rs"
+ ],
+ "verdict": "Verdict: **no break and no fault. Counts: BREAK 0, FAULT 0, OVERSTATED 0, GAP 0, DOC 4.** Three of the four hold. The fourth does not: the reader counted 43 tests in `mod tests` where there are 44, its own inventory test fails on that line, and the reference has the 66 the page says. Its three other tests pass."
+}

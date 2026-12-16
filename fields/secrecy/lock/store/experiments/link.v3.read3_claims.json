@@ -1,0 +1,274 @@
+{
+ "answered_by": 4,
+ "answers": [
+  {
+   "about": "Replayed proofs from earlier attempts close an attempt",
+   "done": "The sentence is corrected: only this attempt's own frames, repeated, close nothing. An end's own proof sent back to it is no longer counted. Test `a_repeated_proof_is_refused_once_and_counted_once`, which also shows what is still counted.",
+   "finding": "F1"
+  },
+  {
+   "about": "Constraint 10 and a copier on one road",
+   "done": "Related inputs is named in constraints 9 and 10 and stated for any round.",
+   "finding": "O1"
+  },
+  {
+   "about": "\"Everything an attacker may choose\"",
+   "done": "Reworded: what enters under keys an attacker lacks, and what enters under the public constant.",
+   "finding": "O2"
+  },
+  {
+   "about": "Constraint 9's second sentence",
+   "done": "Its status is split: proved for agreed values; assumed and run for values that differ, with the test named.",
+   "finding": "O3"
+  },
+  {
+   "about": "A stored state had no check",
+   "done": "A state ends with 8 bytes of check against damage; `load` refuses `Damaged`. The page says the check is no defence against a writer.",
+   "finding": "G1"
+  },
+  {
+   "about": "`x` and the exchange's own keys",
+   "done": "Condition 4: `x` is an output the exchange derives for this use alone.",
+   "finding": "G2"
+  },
+  {
+   "about": "Related inputs in terms of the primitive",
+   "done": "Stated so, with the published reduced-round results named.",
+   "finding": "G3"
+  },
+  {
+   "about": "A round request makes a round pending again",
+   "done": "Stated under \"makes plain\", with the order in which an end drops a round.",
+   "finding": "G4"
+  },
+  {
+   "about": "The report and the joiner",
+   "done": "The joiner makes the context itself and refuses a report with another number of roads; place `i` is road `i`.",
+   "finding": "G5"
+  },
+  {
+   "about": "First or later",
+   "done": "The context says which, and `take_first` and `take_later` put the value where it belongs.",
+   "finding": "G6"
+  },
+  {
+   "about": "A state no secret reaches",
+   "done": "`load` refuses it.",
+   "finding": "D1"
+  },
+  {
+   "about": "Wording, lengths, prior art, a status",
+   "done": "Corrected; lengths are written in 8 bytes; ZRTP's retained secrets and TLS 1.3 resumption are named.",
+   "finding": "D2 to D6"
+  },
+  {
+   "about": "`load` took a round held while not settled",
+   "done": "Refused.",
+   "finding": "F1"
+  },
+  {
+   "about": "\"It parts nothing\"",
+   "done": "Corrected: each repetition adds a step, and past the margin the ends are parted.",
+   "finding": "O1"
+  },
+  {
+   "about": "Repeated proofs",
+   "done": "As F1 of part 1.",
+   "finding": "O2"
+  },
+  {
+   "about": "Confirmed ends agree, with rounds",
+   "done": "Proved: `confirmed_agree_with_rounds`, the reviewer's own proof, is in `lean/Link.lean` and cited in constraint 5.",
+   "finding": "O3"
+  },
+  {
+   "about": "The cost of a reused transcript",
+   "done": "Stated in constraints 3 and 9 as the reviewer found it.",
+   "finding": "G1"
+  },
+  {
+   "about": "Which round",
+   "done": "Condition 10.",
+   "finding": "G2"
+  },
+  {
+   "about": "The guard on taking a round",
+   "done": "The page says it is the guard the proof is made under, that a run without it found no failure, and why it is kept.",
+   "finding": "G3"
+  },
+  {
+   "about": "Rounds have no name in the model",
+   "done": "Both lists of what the model leaves out say so.",
+   "finding": "D1"
+  },
+  {
+   "about": "A comment, a refusal's meaning, a count",
+   "done": "Corrected.",
+   "finding": "D2, D3"
+  }
+ ],
+ "asked": "does link version 3 hold under a hostile read",
+ "beside": "history/cirislock_v6.rs",
+ "blind": true,
+ "commit": "43aed4b5f5af7d2ef5ad28694868428cb33df47e",
+ "date": "2026-12-13T13:50:28-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 6,
+  "fault": 1,
+  "gap": 6,
+  "overstated": 3
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "fault",
+   "label": "F1",
+   "line": "24",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "F1 (FAULT; you could also file it as OVERSTATED). LINK.md:193, \"A network that only repeats what the two ends sent closes nothing.\" The same claim is at cirislink.rs:179-181 and :675."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "32",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "O1 (OVERSTATED). LINK.md:121, constraint 10, status \"ASSUMED: PRF … DUAL where only the round's value was.\""
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "40",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "O2 (OVERSTATED). LINK.md:80, \"Everything an attacker may choose, the transcript and the context, enters under a key it does not hold.\""
+  },
+  {
+   "kind": "overstated",
+   "label": "O3",
+   "line": "45",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "O3 (OVERSTATED). LINK.md:120, constraint 9, status \"PROVED for any history … (`never_parted_with_rounds`, `drop_is_safe`, `settled_means_followed`)\"."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "52",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "G1 (GAP). A saved state carries no integrity check. Compare cirislink.rs:366-374 with the lock part, which has `Damaged`."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "58",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "G2 (GAP). LINK.md:103 says the initiator's proof travels \"under the exchange's own handshake key\". So the exchange also derives keys from its secret."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "63",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "G3 (GAP). The \"related inputs\" assumption (LINK.md:58) is not named in terms of the primitive."
+  },
+  {
+   "kind": "gap",
+   "label": "G4",
+   "line": "70",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "G4 (GAP). `open_round` sets `round_clear = false` (cirislink.rs:324)."
+  },
+  {
+   "kind": "gap",
+   "label": "G5",
+   "line": "77",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "G5 (GAP). Nothing ties the report to the joiner."
+  },
+  {
+   "kind": "gap",
+   "label": "G6",
+   "line": "83",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "G6 (GAP). The round's context does not say whether it is a first or a later round."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "88",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "D1 (DOC). `load` (cirislink.rs:367-373) accepts flags `[_, _, 1, 0]`, a round held while unsettled."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "94",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "D2 (DOC). cirislink.rs:384 says \"up to `SEARCH` moves in all\"."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "99",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "D3 (DOC). In `round_context`, `as u32` on `part.len()`, `roads.len()`, `relays.len()` and `flags.len()` truncates at 2^32."
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "104",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "D4 (DOC). cirislink.rs:81 says \"wipes the buffers it allocates\"."
+  },
+  {
+   "kind": "doc",
+   "label": "D5",
+   "line": "108",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "D5 (DOC). LINK.md:245, prior art."
+  },
+  {
+   "kind": "doc",
+   "label": "D6",
+   "line": "114",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "D6 (DOC). Constraint 4 (LINK.md:115) has status RUN only."
+  }
+ ],
+ "found": {
+  "doc": 6,
+  "fault": 1,
+  "gap": 6,
+  "overstated": 3
+ },
+ "id": "link.v3.read3_claims",
+ "object": "history/cirislink_v3.rs",
+ "object_sha256": "af050d00a190b52ed243e01cab8bf49cc7829452d3f3894d6983472743f06c8b",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_3.md",
+ "report_sha256": "3199dd7e9fb8b36cb4eae8229f684f9aa8c2fe8d1ce5c14f7f7e89180459a439",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 9,
+   "run": 9,
+   "tests": [
+    "reports/link3_claims_tests.rs"
+   ],
+   "version": "history/cirislink_v3.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link3_claims_check.py",
+  "reports/link3_claims_tests.rs"
+ ],
+ "verdict": ""
+}

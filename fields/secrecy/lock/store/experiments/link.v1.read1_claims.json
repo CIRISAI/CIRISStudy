@@ -1,0 +1,246 @@
+{
+ "answered_by": 2,
+ "answers": [
+  {
+   "about": "One relay chose the value an end joined",
+   "done": "`RoundJoin::add(road, share)` takes a share only from its own road. Test `whoever_is_on_one_road_fills_one_place_and_no_other`.",
+   "finding": "B1"
+  },
+  {
+   "about": "The transcript went through an unkeyed hash",
+   "done": "The transcript goes under a keyed step directly. No unkeyed hash is left in a derivation.",
+   "finding": "O1"
+  },
+  {
+   "about": "Chosen bytes shared a block with the exchange output; the wrong assumption was named",
+   "done": "Two steps: the exchange output first, then the transcript. The second assumption is named and cited. Constraint 2 is stated for sessions the two devices ran, and the exchange must tell each device who the far end is.",
+   "finding": "O2"
+  },
+  {
+   "about": "Key material left in freed buffers",
+   "done": "The hash wipes its buffers. The page says stack copies are not wiped.",
+   "finding": "O3"
+  },
+  {
+   "about": "\"Abandon moves nothing\"",
+   "done": "Corrected: a move made by `accept` stands.",
+   "finding": "O4"
+  },
+  {
+   "about": "A state saved before a round's proof could drop a round the far end had mixed",
+   "done": "A round is dropped only after a session confirmed on the unmixed value since the round was last touched. A loaded state never meets that. Tests `a_loaded_state_never_drops_a_round_the_far_end_may_have_mixed`, `a_round_is_dropped_only_after_a_session_on_the_unmixed_value`.",
+   "finding": "O5, M1"
+  },
+  {
+   "about": "\"Information-theoretic\" said of more than the split",
+   "done": "Corrected.",
+   "finding": "O6"
+  },
+  {
+   "about": "A round's value was bound to nothing",
+   "done": "It is bound to the round's name, both devices and every relay of every road.",
+   "finding": "G1"
+  },
+  {
+   "about": "Unstated conditions",
+   "done": "Stated as conditions and under \"makes plain\".",
+   "finding": "G2, G3, G5"
+  },
+  {
+   "about": "An attempt could be finished on another secret",
+   "done": "An attempt borrows its secret.",
+   "finding": "G4, M4"
+  },
+  {
+   "about": "A round's confirmation gave a key; short exchange output",
+   "done": "It gives none. `open` refuses an exchange output under 32 bytes.",
+   "finding": "G6"
+  },
+  {
+   "about": "A related-input assumption was not named",
+   "done": "Named. Round candidates are always computed.",
+   "finding": "G7"
+  },
+  {
+   "about": "A mixed move saved late stranded an end",
+   "done": "The search covers steps taken after the mix. Test `an_end_that_stopped_before_saving_a_mixed_round_still_catches_up`.",
+   "finding": "M2"
+  },
+  {
+   "about": "A first round left one end proven and the other unable to tell",
+   "done": "A value no session has confirmed is used like any other and is never dropped by one end alone. One lost proof is repaired by the next session. Test `one_lost_proof_in_a_first_round_is_repaired_by_the_next_session`.",
+   "finding": "M3"
+  },
+  {
+   "about": "Documentation",
+   "done": "Corrected; D3 cannot arise once an attempt borrows its secret.",
+   "finding": "D1, D2, D3"
+  }
+ ],
+ "asked": "does link version 1 hold under a hostile read",
+ "beside": "history/cirislock_v4.rs",
+ "blind": true,
+ "commit": "13ba0a7d024016a51f83423f81aed4e24f15f5d1",
+ "date": "2026-12-13T12:26:17-06:00",
+ "declared": {
+  "break": 1,
+  "gap": 7,
+  "overstated": 6
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "break",
+   "label": "B1",
+   "line": "24",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "B1. One relay on one road, plus drops near B, chooses B's first-round value."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "44",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "O1. \"Rests on one assumption\" is false: the transcript binding also needs SHA-256 collision resistance."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "55",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "O2. Constraint 2's assumption is the wrong one, and \"copied device\" needs an authenticated exchange."
+  },
+  {
+   "kind": "overstated",
+   "label": "O3",
+   "line": "74",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "O3. Constraint 6 \"By construction\" is false for the reference: every HMAC leaves key^ipad and key^opad in freed heap."
+  },
+  {
+   "kind": "overstated",
+   "label": "O4",
+   "line": "87",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "O4. abandon \"Nothing moves\" is false after an accept that moved."
+  },
+  {
+   "kind": "overstated",
+   "label": "O5",
+   "line": "97",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "O5. The SEARCH margin contradicts condition 6, and a late save with a held round parts two ends for good."
+  },
+  {
+   "kind": "overstated",
+   "label": "O6",
+   "line": "112",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "O6. \"Nothing in it is information-theoretic\" contradicts constraint 7."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "120",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "G1. proven() means \"confirmed with whoever holds this value\", not \"with the named device\"."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "130",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "G2. exclusive compares owner keys, not parties."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "140",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "G3. Anyone who can start a handshake naming A, not only a dropper, holds B's secret for A Busy."
+  },
+  {
+   "kind": "gap",
+   "label": "G4",
+   "line": "149",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "G4. API misuse breaks constraint 4."
+  },
+  {
+   "kind": "gap",
+   "label": "G5",
+   "line": "158",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "G5. A copied device parts the real pair for good."
+  },
+  {
+   "kind": "gap",
+   "label": "G6",
+   "line": "166",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "G6. A round's confirmation gives a session key with no exchange in it."
+  },
+  {
+   "kind": "gap",
+   "label": "G7",
+   "line": "175",
+   "report": "reports/LINK_REPORT_1.md",
+   "words": "G7. Related keys from an altered round, and a timing tell."
+  }
+ ],
+ "found": {
+  "break": 1,
+  "gap": 7,
+  "overstated": 6
+ },
+ "id": "link.v1.read1_claims",
+ "object": "history/cirislink_v1_broken.rs",
+ "object_sha256": "8edeeda0caa3d466335118175b33db6865ed601197c18d9b5eb24dc9d2b10487",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_1.md",
+ "report_sha256": "b472fdc010ac4836bf637bb74a9483e5de9c4d05ca7c7709ea0f0a063a3f7630",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link1_attack.rs"
+   ],
+   "version": "history/cirislink_v1_broken.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link1_attack.rs"
+   ],
+   "version": "recovered/cirislink_v1_as_read.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 6,
+   "run": 6,
+   "tests": [
+    "recovered/link1_claims_attacks.rs"
+   ],
+   "version": "recovered/cirislink_v1_as_read.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link1_attack.rs"
+ ],
+ "verdict": "Verdict: **broken**. One relay, with the other roads cut off, chose the value an end joined (B1). Six claims said more than the reference gave, and the state machine had four faults."
+}

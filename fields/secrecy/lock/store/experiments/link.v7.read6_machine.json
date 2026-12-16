@@ -1,0 +1,120 @@
+{
+ "answered_by": 8,
+ "answers": [],
+ "asked": "does link version 7 hold under a hostile read",
+ "beside": "history/cirislock_v9.rs",
+ "blind": true,
+ "commit": "5daebf2af2b27cad9dda2b1490b2c1cf169a0034",
+ "date": "2026-12-13T20:54:28-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 3,
+  "fault": 0,
+  "gap": 2,
+  "overstated": 4
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "423",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "G1 — GAP (medium). A round name used twice breaks the clear, and nothing keeps names unique between two devices."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "457",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "O1 — OVERSTATED (low–medium). The async key-agreement theorem only covers both halves still open."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "464",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "O2 — OVERSTATED (low). The page says more about its random tests than they do."
+  },
+  {
+   "kind": "overstated",
+   "label": "O3",
+   "line": "470",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "O3 — OVERSTATED (low). The header says the halves \"reach no pair of ends the simpler model does not\" (LINK.md:39-41). The proof (`async_quiet_reach`) holds only when neither end has a half open; the body says so (LINK.md:178-179)."
+  },
+  {
+   "kind": "overstated",
+   "label": "O4",
+   "line": "472",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "O4 — OVERSTATED (low). LINK.md:471-472 (and Link.lean:44-46) say a frozen end is thawed or dropped \"after at most two steps\". `clear_ends` (Link.lean:2120-2122) proves only `∃ t, Steps s t ∧ …`: the clear *can* end. `Steps` is unbounded, so the bound appears only in the proof, not in the statement."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "474",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "G2 — GAP (low; liveness only). No rule for rounds split by both ends at once."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "480",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "D1 — DOC. Condition 6's list of when to store (LINK.md:328-331) omits `freeze` and `heard_kept`; cirislink.rs:116-118 includes both. Neither list says that \"kept\" leaves only from a proven state already stored. Only the general clause covers it."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "482",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "D2 — DOC. \"'dropped' only from an end that has dropped\" (LINK.md:210-211) is not quite right: an end that never joined also says it (LINK.md:197-199). The conclusion still holds, because such an end never joins the round afterward."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "484",
+   "report": "reports/LINK_REPORT_6.md",
+   "words": "D3 — DOC. The table says a frozen secret refuses six calls with `Frozen` (LINK.md:145). Some return another code first: `offer_round` and `answer_round` give `NoRound` (cirislink.rs:443, 466), and `hold_round` and `take_later` give `RoundHeld` or `Unsettled` (cirislink.rs:482-483, 738-739)."
+  }
+ ],
+ "found": {
+  "doc": 3,
+  "gap": 2,
+  "overstated": 4
+ },
+ "id": "link.v7.read6_machine",
+ "object": "history/cirislink_v7.rs",
+ "object_sha256": "0eafcc9838e6610b958c8e4af8bc1524cb7454eca3c0b2aebef94a6c04796a23",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_6.md",
+ "report_sha256": "a8864941aafc26ba5e36a427107b5aed24bec8e05baef76f180df010a85c1def",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/link6_machine_driver.rs",
+    "reports/link6_machine_names.rs"
+   ],
+   "version": "history/cirislink_v7.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link6_machine_driver.rs",
+  "reports/link6_machine_names.rs",
+  "reports/link6_machine_shim.rs"
+ ],
+ "verdict": ""
+}

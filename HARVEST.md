@@ -67,10 +67,11 @@ A field has a folder under [`fields/`](fields), and records are kept in a store 
 
 | File | What it holds |
 |---|---|
+| `experiments/ID.json` | one experiment: what was asked, what was read, the findings in the report's own words, and what happened when it was run again |
 | `records/ID.json` | one record, byte for byte what its digest is of |
 | `files.jsonl` | every file the records cite: its digest, and where its bytes are |
 | `rows.jsonl` | one unsigned CEG row for each record, always after the rows it cites |
 | `waiting.jsonl` | the records that can't have a row, and why |
 
-The last two are made from the first two, so they can be thrown away and made again. A row still needs an author, a time,
+The last two are made from the records and `files.jsonl`, so they can be thrown away and made again. A row still needs an author, a time,
 a scope and a composite signature (CC 2.6.1.7).

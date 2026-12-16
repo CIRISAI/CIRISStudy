@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
 """Run every reader's own Rust tests again, on the version that reader read, put together the way the reports say.
 
-    python3 rerun.py [PATH TO CIRISLock]
+    python3 rerun.py [PATH TO CIRISLock] [--only EXPERIMENT...]
 
-Writes rerun.tsv. A test here passes when the weakness it names is PRESENT in that version, unless its report says otherwise.
+Writes rerun.tsv. With --only, the other experiments' lines are kept as they are. A test here passes when the weakness it names is PRESENT in that version, unless its report says otherwise.
 Nothing in CIRISLock is written to: the files are read from git and built in a folder of their own.
 """
 import concurrent.futures as cf, csv, hashlib, json, re, subprocess, sys, tempfile, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "CIRISLock"
+ARGS = sys.argv[1:]
+ONLY = set(ARGS[ARGS.index("--only") + 1:]) if "--only" in ARGS else set()
+ARGS = ARGS[:ARGS.index("--only")] if "--only" in ARGS else ARGS
+REPO = Path(ARGS[0]) if ARGS else Path.home() / "CIRISLock"
 DATA = json.loads((HERE / "experiments.json").read_text(encoding="utf-8"))
 EX = {e["id"]: e for e in DATA["experiments"]}
 LIMIT = 600
 
 
 def show(path):
+    if path.startswith("recovered/"):       # not in CIRISLock: see recovered/README.md
+        return (HERE / path).read_text(encoding="utf-8")
     return subprocess.run(["git", "-C", str(REPO), "show", DATA["commit"] + ":" + path], capture_output=True, text=True, check=True).stdout
 
 
@@ -44,6 +49,14 @@ def r(name):
     return "reports/" + name
 
 
+def vectors(b):                             # its test reads a file that the reader's own script makes
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "make.py").write_text(show(r("link4_claims_vectors.py")), encoding="utf-8")
+        subprocess.run([sys.executable, "-I", "make.py", "vectors.txt"], cwd=d, check=True)
+        made = (Path(d) / "vectors.txt").read_text(encoding="utf-8")
+    return append(b, r("link4_claims_tests.rs"))[0], {"vectors.txt": made}
+
+
 def jobs():
     for i in range(1, 16):
         e = "lock.v%d.review%d" % (i, i)
@@ -52,12 +65,16 @@ def jobs():
             yield e, [r(n)], (lambda b, n=n: before_last(b, r(n))) if i == 4 else (lambda b, n=n: append(b, r(n)))
     for who, n in (("claims", "link1_attack.rs"), ("machine", "link1_directed.rs")):
         yield "link.v1.read1_" + who, [r(n)], lambda b, n=n: append(b, r(n))
+    # both readers of link version 1 were given a file that differs slightly from the one that was kept
+    read = "recovered/cirislink_v1_as_read.rs"
+    for who, n in (("claims", r("link1_attack.rs")), ("claims", "recovered/link1_claims_attacks.rs"), ("machine", r("link1_directed.rs"))):
+        yield "link.v1.read1_" + who, [n], lambda b, n=n: append(b, n), read
     for who in ("claims", "machine"):
         yield "link.v2.read2_" + who, [r("link2_%s_tests.rs" % who)], lambda b, w=who: append(b, r("link2_%s_tests.rs" % w))
     yield "link.v3.read3_claims", [r("link3_claims_tests.rs")], lambda b: append(b, r("link3_claims_tests.rs"))
     for n in ("link3_machine_adversary.rs", "link3_machine_probes.rs"):
         yield "link.v3.read3_machine", [r(n)], lambda b, n=n: beside(b, r(n))
-    yield "link.v4.read4_claims", [r("link4_claims_tests.rs")], lambda b: append(b, r("link4_claims_tests.rs"))
+    yield "link.v4.read4_claims", [r("link4_claims_tests.rs")], vectors
     for n in ("break1", "break2", "fuzz", "fuzz2", "fuzz_fix", "fuzz_fix2", "panics"):
         yield "link.v4.read4_machine", [r("link4_machine_%s.rs" % n)], lambda b, n=n: append(b, r("link4_machine_%s.rs" % n))
     for n in ("tests", "dump"):
@@ -108,10 +125,11 @@ def names(d):
 
 
 def one(job):
-    eid, files, put = job
+    eid, files, put = job[:3]
     e, start = EX[eid], time.time()
     main = "cirislink.rs" if e["beside"] else "cirislock.rs"
-    base = show(e["object"])
+    version = job[3] if len(job) > 3 else e["object"]
+    base = show(version)
     lock = {"cirislock.rs": show(e["beside"])} if e["beside"] else {}
     digest = hashlib.sha256("".join(show(f) for f in files).encode()).hexdigest()
     with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
@@ -124,7 +142,7 @@ def one(job):
             except ValueError as x:
                 why = str(x)
         if why:
-            return [eid, " ".join(files), digest, 0, 0, "", "didn't build: " + why, round(time.time() - start, 1)]
+            return [eid, version, " ".join(files), digest, 0, 0, "", "didn't build: " + why, round(time.time() - start, 1)]
         own, mine = names(a), None
         mine = sorted(names(b) - own)
         good, bad, late = 0, [], []
@@ -139,17 +157,21 @@ def one(job):
                     bad.append(t)
             except subprocess.TimeoutExpired:
                 late.append(t + " (over %d s)" % LIMIT)
-    return [eid, " ".join(files), digest, len(mine), good, " ".join(bad), "; ".join(late), round(time.time() - start, 1)]
+    return [eid, version, " ".join(files), digest, len(mine), good, " ".join(bad), "; ".join(late), round(time.time() - start, 1)]
 
 
 if __name__ == "__main__":
-    rows, todo = [], list(jobs())
+    OUT = HERE / "rerun.tsv"
+    old = list(csv.reader(OUT.open(encoding="utf-8"), delimiter="\t"))[1:] if ONLY and OUT.exists() else []
+    rows, todo = [], [j for j in jobs() if not ONLY or j[0] in ONLY]
     with cf.ThreadPoolExecutor(2) as ex:
         for row in ex.map(one, todo):
             rows.append(row)
-            print("%-26s %-46s %3d of %3d  %s %s  %ss" % (row[0], row[1][-46:], row[4], row[3], row[5], row[6], row[7]), flush=True)
-    with (HERE / "rerun.tsv").open("w", encoding="utf-8", newline="") as f:
+            print("%-26s %-46s %3d of %3d  %s %s  %ss" % (row[0], row[2][-46:], row[5], row[4], row[6], row[7], row[8]), flush=True)
+    order = {j[0]: k for k, j in reversed(list(enumerate(jobs())))}
+    rows = sorted([x for x in old if x[0] not in ONLY] + rows, key=lambda x: order[x[0]])
+    with OUT.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(["experiment", "tests", "tests_sha256", "run", "passed", "failed", "not_finished", "seconds"])
+        w.writerow(["experiment", "version", "tests", "tests_sha256", "run", "passed", "failed", "not_finished", "seconds"])
         w.writerows(rows)
-    print("DONE", len(rows), "files,", sum(x[3] for x in rows), "tests,", sum(x[4] for x in rows), "passed")
+    print("DONE", len(rows), "files,", sum(int(x[4]) for x in rows), "tests,", sum(int(x[5]) for x in rows), "passed")

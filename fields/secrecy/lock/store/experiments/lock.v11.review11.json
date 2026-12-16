@@ -1,0 +1,151 @@
+{
+ "answered_by": 12,
+ "answers": [
+  {
+   "about": "The print bound's count of tries followed the one history in which every try is refused; a print that opens and differs closes its end, and later tries at the other end may be made knowing when",
+   "done": "The count takes a close at any try. A history is the tries made and which of them closed an end; a try is made after at most `1 + c` closes, where `c` counts the stops that lost a close; so there are fewer than `(2n + 1)^(2 + c)` tries over all histories, each a function of what the changer has seen. The bound is `(2n + 1)^(2 + c) (N/16 + 4) / 2^128`, with `n = 2^16 + 1 + s`: below `2^-76` at 1 MiB and `2^-66` at the cap with `s` below `2^15` and no close lost. It was stated as `2^-94` and `2^-84`. It still uses nothing a tag proves.",
+   "finding": "O1"
+  },
+  {
+   "about": "The lists of conditions left out a stored state someone else can read, and a growth round whose every road one party saw",
+   "done": "The head says the stored state stays its own \"to read and to write\". The list of what no code can refuse says \"a stored state that someone else can read or write\" and \"a pad made over roads every one of which one party saw or, for a first pad, filled\".",
+   "finding": "O2"
+  },
+  {
+   "about": "Nothing said how the layer above tells a first pad from a growth round",
+   "done": "An end that holds a confirmed pad with a peer takes shares in that peer's name only through `Joiner::growth`, and makes a first pad with that peer again only on its own person's act. A share cannot say which it is: before a first pad nothing has checked what a share says of itself.",
+   "finding": "G1"
+  },
+  {
+   "about": "Nothing ordered the storing of what a round produces",
+   "done": "The maker stores the new pad and its count of names before any share or the stamp leaves. The reader stores the pad `take_stamped` gave it before its own state, or in one write with it: the older state takes the same stamp again and gives the same pad. A round run again is a new round. `review11_a_rounds_pad_is_stored_before_the_readers_state` runs both orders.",
+   "finding": "G2"
+  },
+  {
+   "about": "No naming rule for a pad no single end drew",
+   "done": "A pad that both ends' bytes went into, a combination or a pad both drew at contact, is named by the end that proposes it, from its one count for the pair, as it names a pad it drew.",
+   "finding": "G3"
+  },
+  {
+   "about": "\"Each stamp tried on a joiner it was not made for is … counted\"",
+   "done": "Counted on a full joiner of the stamp's own count times length. On a joiner of another count times length it is `Malformed`, and on one not yet full `NotReady`; neither is counted (`review11_a_stamp_on_a_joiner_of_other_terms_is_refused_uncounted`).",
+   "finding": "D1"
+  },
+  {
+   "about": "The Lean file's head said more of `last_share_bij` than it states",
+   "done": "The head gives the statement, `x ↦ s - x` is a bijection for any `s`, and says the reading for fixed other shares is not a statement of the file.",
+   "finding": "D2"
+  },
+  {
+   "about": "The `Conflict` and `Closed` docs, and condition 4, on a receiver that met a different print",
+   "done": "Such a receiver is wiped at once and answers `Conflict` to every later `open`, `check` and `take_stamped`; `Closed` is the sending half's answer after its own `Conflict`.",
+   "finding": "D3"
+  }
+ ],
+ "asked": "does lock version 11 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "58388ebf4bf087af73531d9358db4796265dc825",
+ "date": "2026-12-14T10:20:24-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 3,
+  "fault": 0,
+  "gap": 3,
+  "overstated": 2
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "36",
+   "report": "reports/ATTACK_REPORT_11.md",
+   "words": "O1 — OVERSTATED (medium; argued, not demonstrated). The print bound's \"how many tries\" step does not cover a close at one end."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "46",
+   "report": "reports/ATTACK_REPORT_11.md",
+   "words": "O2 — OVERSTATED (low). The lists of conditions leave things out."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "54",
+   "report": "reports/ATTACK_REPORT_11.md",
+   "words": "G1 — GAP (medium). Nothing says how the layer above decides between a first pad and a growth round."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "62",
+   "report": "reports/ATTACK_REPORT_11.md",
+   "words": "G2 — GAP (low-medium). Nothing orders the saving of what a round produces. Demonstrated by a test."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "70",
+   "report": "reports/ATTACK_REPORT_11.md",
+   "words": "G3 — GAP (low). The naming rule has no case for a combined pad."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "78",
+   "report": "reports/ATTACK_REPORT_11.md",
+   "words": "D1 — DOC. README 238-241 says \"each stamp tried on a joiner it was not made for is one of the old pad's counted failures.\""
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "84",
+   "report": "reports/ATTACK_REPORT_11.md",
+   "words": "D2 — DOC. The header of `Lock.lean` (lines 10-12) says `last_share_bij` covers the case where every random share but one is fixed. The theorem (lines 64-65) only proves that `x ↦ s - x` is a bijection. The general case follows by putting s minus the other shares in place of s, but that substitution is not in the file."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "86",
+   "report": "reports/ATTACK_REPORT_11.md",
+   "words": "D3 — DOC."
+  }
+ ],
+ "found": {
+  "doc": 3,
+  "gap": 3,
+  "overstated": 2
+ },
+ "id": "lock.v11.review11",
+ "object": "history/cirislock_v11.rs",
+ "object_sha256": "43e8d141f04b8f83b650854696a551d21311387e7e05d16ea8d630c992e61b6c",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_11.md",
+ "report_sha256": "8edd2de390cfac235027bccd60be9a424441181939d4deb89d800d054a67b732",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/attack11_tests.rs"
+   ],
+   "version": "history/cirislock_v11.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack11_tests.rs"
+ ],
+ "verdict": "Verdict: **no break and no fault. Counts: BREAK 0, FAULT 0, OVERSTATED 2, GAP 3, DOC 3.** The count of tries in the print's argument followed one history, where a print that opens and differs closes its end and the tries at the other end may be made knowing when. The reviewer argued this from the text and built no counterexample."
+}

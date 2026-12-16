@@ -1,0 +1,145 @@
+{
+ "answered_by": {
+  "missing": "the report has no list of answers"
+ },
+ "answers": [],
+ "asked": "does lock version 1 hold under a hostile read",
+ "beside": null,
+ "blind": false,
+ "commit": "cae7364dcf067742aeff5bc4415746de92c81e53",
+ "date": "2026-12-06T12:24:17-06:00",
+ "declared": null,
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "critical",
+   "label": "1",
+   "line": "16",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "Critical: forgery with a chosen message"
+  },
+  {
+   "kind": "critical",
+   "label": "2",
+   "line": "44",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "Critical: one header crashes the reader"
+  },
+  {
+   "kind": "high",
+   "label": "3",
+   "line": "59",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "High: no limit on guesses against one key, and the tag comparison leaks timing"
+  },
+  {
+   "kind": "medium",
+   "label": "4",
+   "line": "75",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "Medium: the forgery bound as written is wrong in form"
+  },
+  {
+   "kind": "high (wording)",
+   "label": "5",
+   "line": "91",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "High (wording): \"growing the pad … can keep itself supplied for good\""
+  },
+  {
+   "kind": "high (the reference does not implement the spec)",
+   "label": "6",
+   "line": "109",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "High (the reference does not implement the spec): the promised refusals are not there"
+  },
+  {
+   "kind": "medium",
+   "label": "7",
+   "line": "120",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "Medium: nothing separates the two directions"
+  },
+  {
+   "kind": "medium",
+   "label": "8",
+   "line": "132",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "Medium: the arrival-order (CALM) claim does not hold for `join` as written"
+  },
+  {
+   "kind": "medium",
+   "label": "9",
+   "line": "146",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "Medium: `split` and the planted test"
+  },
+  {
+   "kind": "medium",
+   "label": "10",
+   "line": "166",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "Medium: an attacker can turn reordering into silent deletion"
+  },
+  {
+   "kind": "medium",
+   "label": "11",
+   "line": "177",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "Medium: things the spec does not say but must"
+  },
+  {
+   "kind": "low",
+   "label": "12",
+   "line": "193",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "Low: length truncation in `seal`"
+  },
+  {
+   "kind": "wording",
+   "label": "13",
+   "line": "200",
+   "report": "reports/ATTACK_REPORT_1.md",
+   "words": "Wording"
+  }
+ ],
+ "found": {
+  "critical": 2,
+  "high": 1,
+  "high (the reference does not implement the spec)": 1,
+  "high (wording)": 1,
+  "low": 1,
+  "medium": 6,
+  "wording": 1
+ },
+ "id": "lock.v1.review1",
+ "object": "history/cirislock_v1_broken.rs",
+ "object_sha256": "65fe40e403d97e91700ce24ab179ce1c8b94b1005a43476f1839dfb4a716f873",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_1.md",
+ "report_sha256": "65d7126f536f8a8a65279fca56f242f5f40362538a675a77376405b02b8af878",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 10,
+   "run": 10,
+   "tests": [
+    "reports/attack1_tests.rs"
+   ],
+   "version": "history/cirislock_v1_broken.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack1_tests.rs"
+ ],
+ "verdict": "## Verdict: broken"
+}

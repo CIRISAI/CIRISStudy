@@ -1,0 +1,96 @@
+{
+ "answered_by": 12,
+ "answers": [],
+ "asked": "does link version 11 hold under a hostile read",
+ "beside": "history/cirislock_v13.rs",
+ "blind": true,
+ "commit": "af61933a2737ec44def4bddbfa149b9f579186c5",
+ "date": "2026-12-14T15:23:38-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 4,
+  "fault": 0,
+  "gap": 1,
+  "overstated": 1
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "208",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "O1 — OVERSTATED (highest severity). In a round's confirmation, the session transcript does not stop a copier; only the session's channel does."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "229",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "G1 — GAP. The code's caller list leaves out the channel requirement."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "239",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "D1 — DOC. The first bullet of condition 5 describes a history that version 11 rules out."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "257",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "D2 — DOC. \"The asker needs no secret\" no longer holds."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "263",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "D3 — DOC. A later round's confirmation can no longer be what proves a first round's value."
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "272",
+   "report": "reports/LINK_REPORT_10.md",
+   "words": "D4 — DOC (minor). `accept`'s doc omits one case that is not counted."
+  }
+ ],
+ "found": {
+  "doc": 4,
+  "gap": 1,
+  "overstated": 1
+ },
+ "id": "link.v11.read10_machine",
+ "object": "history/cirislink_v11.rs",
+ "object_sha256": "4be156d5e28251c657be11d267aeddcf6b2b3687d3b06047f25aaa5c42034775",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_10.md",
+ "report_sha256": "f55a3b462e1cea8f699a6d24dff60763c1416a304f2ac81192fcbd5efa02a5d4",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 3,
+   "run": 3,
+   "tests": [
+    "reports/link10_machine_tests.rs"
+   ],
+   "version": "history/cirislink_v11.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link10_machine_tests.rs"
+ ],
+ "verdict": ""
+}

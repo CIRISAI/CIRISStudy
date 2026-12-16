@@ -1,0 +1,155 @@
+{
+ "answered_by": 6,
+ "answers": [],
+ "asked": "does link version 5 hold under a hostile read",
+ "beside": "history/cirislock_v8.rs",
+ "blind": true,
+ "commit": "cc987d14625bbcb556dceb1c63875f3db7a5e66e",
+ "date": "2026-12-13T19:17:02-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 6,
+  "fault": 1,
+  "gap": 2,
+  "overstated": 2
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "fault",
+   "label": "F1",
+   "line": "143",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "F1. `proven()` is set by a round's confirmation; the page says only a session sets it."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "150",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "O1. \"A network that repeats the frames of one attempt within that attempt closes nothing\" (LINK.md:305-306; `MAX_TRIES` doc, cirislink.rs:214-218)."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "159",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "O2. The argument that joins the reference to the model is not true as worded (LINK.md:151-157; `Offer` doc, cirislink.rs:322-329)."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "173",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "G1. Condition 6 states the cost of a lost store for steps only. For a held round, one occurrence parts the two ends for good."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "182",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "G2. Keeping two halves at once is a stated condition with no stated cost; breaking it parts the pair."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "192",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D1. LINK.md:9 is headed \"*Version 4, 13 December 2026*\" on a page about version 5; the reference says version 5."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "194",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D2. cirislink.rs:16-20 says \"A fourth blind read found no break and no fault\", then \"The same read broke one thing\". LINK.md:21-27 says the fourth read broke it and found five overstated claims."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "196",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D3. The reason given at cirislink.rs:436-437 (\"whether a proof left before it was saved is unknown\") is wrong. What is unknown is whether a round proof left after the stored state was written: making a proof changes nothing stored, and `round_clear` is not stored."
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "198",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D4. \"about one history in 270\" (LINK.md:187). I measured 54 parted in 20,000 seeds with `LINK_REUSE_SEARCH=20000`, which is 1 in 370."
+  },
+  {
+   "kind": "doc",
+   "label": "D5",
+   "line": "200",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D5. The Lean file:"
+  },
+  {
+   "kind": "doc",
+   "label": "D6",
+   "line": "204",
+   "report": "reports/LINK_REPORT_5.md",
+   "words": "D6. `exclusive`: the page says \"no device and no owner on two roads\" (LINK.md:131, cirislink.rs:688-689). The code also refuses one device twice on the same road (cirislink.rs:700-701; test `x1_one_device_twice_on_one_road`)."
+  }
+ ],
+ "found": {
+  "doc": 6,
+  "fault": 1,
+  "gap": 2,
+  "overstated": 2
+ },
+ "id": "link.v5.read5_machine",
+ "object": "history/cirislink_v5.rs",
+ "object_sha256": "9b945c345f8e6a608cee6095151c19fed8274bf20982dd0de254e923087bd21e",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_5.md",
+ "report_sha256": "437bc03be3cc52ce5282c7dd9496915f4f7f7a8fcdb580d1b2849b75d542d8ee",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 13,
+   "run": 13,
+   "tests": [
+    "reports/link5_machine_directed.rs"
+   ],
+   "version": "history/cirislink_v5.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 7,
+   "run": 7,
+   "tests": [
+    "reports/link5_machine_random.rs"
+   ],
+   "version": "history/cirislink_v5.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 4,
+   "run": 4,
+   "tests": [
+    "reports/link5_machine_fuzz.rs"
+   ],
+   "version": "history/cirislink_v5.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link5_machine_common.rs",
+  "reports/link5_machine_directed.rs",
+  "reports/link5_machine_fuzz.rs",
+  "reports/link5_machine_random.rs"
+ ],
+ "verdict": ""
+}

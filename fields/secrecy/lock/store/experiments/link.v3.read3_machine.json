@@ -1,0 +1,137 @@
+{
+ "answered_by": 4,
+ "answers": [],
+ "asked": "does link version 3 hold under a hostile read",
+ "beside": "history/cirislock_v6.rs",
+ "blind": true,
+ "commit": "43aed4b5f5af7d2ef5ad28694868428cb33df47e",
+ "date": "2026-12-13T13:50:28-06:00",
+ "declared": {
+  "break": 0,
+  "doc": 3,
+  "fault": 1,
+  "gap": 3,
+  "overstated": 3
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "fault",
+   "label": "F1",
+   "line": "144",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "F1. `load` accepts a state that `save` never produces: a round held while not settled."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "153",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "O1. \"It parts nothing\" (LINK.md:160-161), said of a proof sent before its state was stored."
+  },
+  {
+   "kind": "overstated",
+   "label": "O2",
+   "line": "160",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "O2. \"A network that only repeats what the two ends sent closes nothing\" (LINK.md:193-194). The same claim is in the doc comment of `MAX_TRIES` (cirislink.rs:178-181)."
+  },
+  {
+   "kind": "overstated",
+   "label": "O3",
+   "line": "166",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "O3. LINK.md row 5 says \"Two ends that both confirmed hold one key\" is PROVED."
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "173",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "G1. The real cost of broken transcript freshness is understated."
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "179",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "G2. Nothing says which round the two ends are on."
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "185",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "G3. The Unsettled rule is stated but not explained, and I found nothing that needs it."
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "192",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "D1. Link.lean:36-37 and LINK.md:236 say the model leaves out \"two ends that hold different values for one round (their proofs never match)\". In fact the model reaches that state and lets such a round confirm."
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "195",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "D2. cirislink.rs:411-412 says that in a round's own confirmation the mixed-candidate work is done \"against a round of zeros\". The code uses the held round (:414) and discards what it finds."
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "196",
+   "report": "reports/LINK_REPORT_3.md",
+   "words": "D3. The second `RoundJoin::take`, and an `add` after `take`, return `Conflict`, whose documented meaning is \"two different shares for one place\". This is the joiner being spent (`probes::second_take_says_conflict`). Also, LINK.md:82's \"makes kx and mid under 20 values\" counts the end's own value, whose keys were made at `open`; `accept` makes 19 more plus 5 mixing calls."
+  }
+ ],
+ "found": {
+  "doc": 3,
+  "fault": 1,
+  "gap": 3,
+  "overstated": 3
+ },
+ "id": "link.v3.read3_machine",
+ "object": "history/cirislink_v3.rs",
+ "object_sha256": "af050d00a190b52ed243e01cab8bf49cc7829452d3f3894d6983472743f06c8b",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/LINK_REPORT_3.md",
+ "report_sha256": "3199dd7e9fb8b36cb4eae8229f684f9aa8c2fe8d1ce5c14f7f7e89180459a439",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 9,
+   "run": 9,
+   "tests": [
+    "reports/link3_machine_adversary.rs"
+   ],
+   "version": "history/cirislink_v3.rs"
+  },
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 9,
+   "run": 9,
+   "tests": [
+    "reports/link3_machine_probes.rs"
+   ],
+   "version": "history/cirislink_v3.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/link3_machine_adversary.rs",
+  "reports/link3_machine_probes.rs",
+  "reports/link3_machine_variants.py"
+ ],
+ "verdict": ""
+}

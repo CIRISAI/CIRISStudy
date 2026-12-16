@@ -1,0 +1,188 @@
+{
+ "answered_by": 11,
+ "answers": [
+  {
+   "about": "A party that read every road but one and filled that one holds the joining end's first pad, and no print shows it",
+   "done": "What a first pad rests on is that no one party saw or filled every road: the head of the README, its roads and its weak pads, constraint 2's late share, constraint 5's conditions, condition 5, the five things no code refuses, and what the lock makes plain about watching and tampering. The print argument at the head of the reference states the changer it covers, one with a place whose share it neither saw nor filled. The reviewer's test is in the reference as `review10_one_road_filled_and_the_rest_watched_is_the_far_end_of_a_first_pad`. The link's page says the same of a first round.",
+   "finding": "B1"
+  },
+  {
+   "about": "The print game's run was said to cover the changer's best play; it counts 17 differences",
+   "done": "\"for 17 differences, each with the mask block and the body searched in full\".",
+   "finding": "O1"
+  },
+  {
+   "about": "Nothing said which joiner a round's stamp is tried on",
+   "done": "The round's terms travel beside its stamp, unchecked. The end tries it on the joiner of those terms once every share has arrived, and on the other joiners of that name only if it fails; each wrong try is one of the old pad's counted failures.",
+   "finding": "G1"
+  },
+  {
+   "about": "How first pads and ends are named",
+   "done": "Every pad, a round's, a first pad over roads or one traded at contact, is named by the end that drew its bytes, from that end's one count for the pair, with its role in the lowest bit. An end's name is the one the layer above knows the device by, the same at both ends.",
+   "finding": "G2"
+  },
+  {
+   "about": "The reader's save rule named only a message that opens",
+   "done": "A reader saves after a message opens or a stamp checks (`check`, `take_stamped`), before it acts on either; `RecvPad::save` says the same.",
+   "finding": "G3"
+  },
+  {
+   "about": "`Joiner::new` took terms no pad can have",
+   "done": "It refuses a length of zero or above `MAX_PAD`; it keeps any count from 2 and short lengths, because the link joins 32 bytes with it. It holds only the shares that arrive, and the layer above bounds what it is offered. `review10_damage_to_a_length_is_malformed_and_a_first_joiner_takes_only_pad_lengths`.",
+   "finding": "G4"
+  },
+  {
+   "about": "The node was said to keep joiners, which are not stored",
+   "done": "The node keeps the shares of rounds in flight as they arrived with their roads, adds them again to new joiners after a stop, and wipes them once the pad is taken or the round is void.",
+   "finding": "G5"
+  },
+  {
+   "about": "\"44 tests\"",
+   "done": "53.",
+   "finding": "D1"
+  },
+  {
+   "about": "\"Only the stamp travels\"",
+   "done": "Each share travels on its own road; the shares joined, which are the new pad, never travel.",
+   "finding": "D2"
+  },
+  {
+   "about": "\"The only cryptography on the wire\"",
+   "done": "In the lock; the link adds HMAC-SHA256.",
+   "finding": "D3"
+  },
+  {
+   "about": "The `Damaged` doc",
+   "done": "Damage to a length the state is read by is `Malformed`, refused as well.",
+   "finding": "D4"
+  }
+ ],
+ "asked": "does lock version 10 hold under a hostile read",
+ "beside": null,
+ "blind": true,
+ "commit": "deb88985ba6fffb7ad0fdff3d6cc1256caf23e30",
+ "date": "2026-12-13T22:07:03-06:00",
+ "declared": {
+  "break": 1,
+  "doc": 4,
+  "fault": 0,
+  "gap": 5,
+  "overstated": 1
+ },
+ "declined_to_attack": false,
+ "expected": {
+  "missing": "no prediction was written down before the read"
+ },
+ "findings": [
+  {
+   "kind": "break",
+   "label": "B1",
+   "line": "25",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "words": "B1 — BREAK — A party that watched every road but one, and put its own share first on the last road, becomes the far end of a first pad for the joining end. The print does not show it."
+  },
+  {
+   "kind": "overstated",
+   "label": "O1",
+   "line": "104",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "words": "O1 — OVERSTATED — README.md:153, the RUN line for `review8_the_print_game_with_any_header_and_a_try_at_each_end`"
+  },
+  {
+   "kind": "gap",
+   "label": "G1",
+   "line": "110",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "words": "G1 — GAP — Nothing says how a stamp is matched to its joiner"
+  },
+  {
+   "kind": "gap",
+   "label": "G2",
+   "line": "118",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "words": "G2 — GAP — How first pads and ends are named"
+  },
+  {
+   "kind": "gap",
+   "label": "G3",
+   "line": "126",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "words": "G3 — GAP — The reader's save rule (README.md:265-266) covers only \"after a message opens\""
+  },
+  {
+   "kind": "gap",
+   "label": "G4",
+   "line": "132",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "words": "G4 — GAP — `Joiner::new` accepts terms no pad can have (cirislock.rs:328-331)"
+  },
+  {
+   "kind": "gap",
+   "label": "G5",
+   "line": "138",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "words": "G5 — GAP — README.md:377-379 says the node keeps \"the joiners of rounds in flight, with the shares they hold\""
+  },
+  {
+   "kind": "doc",
+   "label": "D1",
+   "line": "144",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "words": "D1 — DOC — README.md:86 says \"44 tests\""
+  },
+  {
+   "kind": "doc",
+   "label": "D2",
+   "line": "148",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "words": "D2 — DOC — README.md:195-197"
+  },
+  {
+   "kind": "doc",
+   "label": "D3",
+   "line": "152",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "words": "D3 — DOC — README.md:322, \"This is the only cryptography on the wire\""
+  },
+  {
+   "kind": "doc",
+   "label": "D4",
+   "line": "156",
+   "report": "reports/ATTACK_REPORT_10.md",
+   "words": "D4 — DOC — The doc on `Refusal::Damaged` (cirislock.rs:256)"
+  }
+ ],
+ "found": {
+  "break": 1,
+  "doc": 4,
+  "gap": 5,
+  "overstated": 1
+ },
+ "id": "lock.v10.review10",
+ "object": "history/cirislock_v10.rs",
+ "object_sha256": "d19f2a78fee74d0a72b8f378f07c029b4a991150c9610b9240b5019462e32593",
+ "read_at": "b62a13c91e7d23b323f907961bff377e3334f856",
+ "reader": {
+  "missing": "the report doesn't name the reader"
+ },
+ "repo": "CIRISAI/CIRISLock",
+ "report": "reports/ATTACK_REPORT_10.md",
+ "report_sha256": "b002384e8c1303dee165c20ba72e2fc1cc3c44547a6eff5c32d3a4b25e767bef",
+ "rerun": [
+  {
+   "failed": [],
+   "not_finished": "",
+   "passed": 2,
+   "run": 2,
+   "tests": [
+    "reports/attack10_tests.rs"
+   ],
+   "version": "history/cirislock_v10.rs"
+  }
+ ],
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "reports/attack10_tests.rs"
+ ],
+ "verdict": "Verdict: **one break, of what this page said a first pad rests on, and no fault. Counts: BREAK 1, FAULT 0, OVERSTATED 1, GAP 5, DOC 4.** A party that read every road but one, and put its own share first on that one, holds the pad the joining end takes. No code can refuse it; the page had said only someone who filled every place could."
+}
