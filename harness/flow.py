@@ -1036,6 +1036,9 @@ def decide(a, d):
     p = json.loads((d / "plan.json").read_text(encoding="utf-8"))
     app = graph(Log(d, p["cap"]), d, opened(d))
     x = json.loads(Path(a.decisions).read_text(encoding="utf-8"))
+    if "runs" in x:                             # saved by the page, which also says what wording was on the screen
+        x = x["runs"].get(d.name, {})
+    read = x.get("read", {})
     keep, refuse = set(x.get("keep", [])), dict(x.get("refuse", {}))
     if keep & set(refuse):
         raise SystemExit("both kept and refused: " + ", ".join(sorted(keep & set(refuse))))
@@ -1045,7 +1048,10 @@ def decide(a, d):
         ids = set(st.values.get("piles") or {})
         if not ids & left or not any(t.interrupts for t in st.tasks):
             continue
-        if ids - keep - set(refuse):
+        other = [r["id"] for r in finish(st.values["records"], st.values)[0] if r["id"] in read and read[r["id"]] != [r["says"], r["when"]]]
+        if other:
+            print("%s waits: decided on another wording: %s" % (i, ", ".join(sorted(other))))
+        elif ids - keep - set(refuse):
             print("%s waits: nothing was said about %s" % (i, ", ".join(sorted(ids - keep - set(refuse)))))
         else:
             app.invoke(Command(resume={"keep": sorted(ids & keep), "refuse": {k: v for k, v in refuse.items() if k in ids}}), conf(i))

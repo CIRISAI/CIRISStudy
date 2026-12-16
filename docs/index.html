@@ -2,26 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CIRIS Study: the evidence graph</title>
+<title>CIRIS Study</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Walk the evidence graph: studies, the files each one used, and the statements drawn from it, each with the words and the line that support it.">
+<meta name="description" content="Follow a finding from its plan to a person's decision: the report behind it, who checked it, what they objected to, and what is still in the way.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <header id="bar">
-  <span class="brand"><a class="title" href="https://github.com/CIRISAI/CIRISStudy">CIRIS Study</a> <span class="sub">evidence graph</span></span>
+  <span class="brand"><a class="title" href="https://github.com/CIRISAI/CIRISStudy">CIRIS Study</a> <span class="sub">explorer</span></span>
   <nav id="tabs" aria-label="Views">
-    <button data-view="map">Map</button>
-    <button data-view="study">One study</button>
-    <button data-view="say">Statements</button>
+    <button data-view="today"><span class="ti" aria-hidden="true" style="--m:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M12%207v5.2l3.4%202%27/%3E%3C/svg%3E&quot;)"></span><span>Today<span class="n" hidden></span></span></button>
+    <button data-view="engine"><span class="ti" aria-hidden="true" style="--m:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%272.5%27%20y%3D%274%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27/%3E%3Crect%20x%3D%279.5%27%20y%3D%274%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27/%3E%3Crect%20x%3D%2716.5%27%20y%3D%274%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27/%3E%3Crect%20x%3D%279.5%27%20y%3D%2715%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27/%3E%3Cpath%20d%3D%27M5%209v3.5h14V9M12%2012.5V15%27/%3E%3C/svg%3E&quot;)"></span><span>Engine</span></button>
+    <button data-view="runs"><span class="ti" aria-hidden="true" style="--m:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273.5%27%20width%3D%2718%27%20height%3D%2717%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M7%209l1.6%201.6L11.5%207.7M7%2015.5l1.6%201.6%202.9-2.9M14%209h4M14%2015.5h4%27/%3E%3C/svg%3E&quot;)"></span><span>Runs</span></button>
+    <button data-view="questions"><span class="ti" aria-hidden="true" style="--m:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2710.5%27%20cy%3D%2710.5%27%20r%3D%276.5%27/%3E%3Cpath%20d%3D%27M15.5%2015.5L21%2021%27/%3E%3C/svg%3E&quot;)"></span><span>Questions</span></button>
+    <button data-view="more"><span class="ti" aria-hidden="true" style="--m:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%275%27%20cy%3D%2712%27%20r%3D%271.6%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%271.6%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2712%27%20r%3D%271.6%27/%3E%3C/svg%3E&quot;)"></span><span>More</span></button>
   </nav>
   <span id="status">Loading…</span>
 </header>
 <main id="main">
-  <section id="view" hidden></section>
-  <div id="stagewrap" data-b="GraphView"><canvas id="stage" tabindex="0" aria-label="The graph. Every study is also listed under Statements and can be opened from there."></canvas><div id="tip"></div></div>
+  <section id="view"></section>
+  <div id="stagewrap" data-b="GraphView" hidden><canvas id="stage" tabindex="0" aria-label="The graph. Every study is also listed under Questions."></canvas><div id="tip"></div></div>
   <div id="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the panel" tabindex="0"></div>
   <div id="scrim"></div>
   <aside id="side" data-b="Sheet" aria-label="Details">
@@ -30,6 +32,7 @@
     <div id="sidebody"></div>
   </aside>
 </main>
+<div id="notice" role="status" hidden></div>
 <footer id="foot"><details data-b="Document"><summary>About this page</summary><div id="about" data-b="CardShell" class="card plain"></div></details></footer>
 <script type="module" src="app.js"></script>
 </body>

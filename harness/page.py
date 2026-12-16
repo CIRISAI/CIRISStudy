@@ -1,88 +1,232 @@
 #!/usr/bin/env python3
-"""Write docs/data.json, which the graph page draws. Code only.
+"""Write what the page under docs/ draws. Code only: no model is asked anything.
 
-    page.py [RUN ...]
+    .venv/bin/python page.py RUN [RUN ...]
 
-Every study comes from the stores under fields/. Statements come from the harvest runs named, in order: where two runs finished the
-same part, the later one counts. The rows are the ones harness/store.py would make, worked out in a folder that is thrown away.
+Studies come from the stores under fields/. Statements, and everything that happened to them, come from the harvest runs named, in
+the order they were made. Where two runs finished the same part, the later one gives the statements and the earlier one their past.
+
+    docs/data/index.json     the studies, their files, the statements, the runs, and what stands in the way
+    docs/data/history.json   for each statement: how it was first put, who checked it, what they said, how it was mended
+    docs/data/news.json      when this was written, and what finished; small, so an open page can ask for it again
 """
-import collections, json, shutil, sys, tempfile
+import collections, difflib, json, shutil, sys, tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import flow
 from store import Store
 
-WORDS = {"reader's test": "test", "reference": "code", "old reference": "code", "old page": "page", "proof": "proof", "report": "report", "plan": "plan"}
+OUT = HERE.parent / "docs" / "data"
+WORDS = {"reader's test": "test", "reference": "code", "old reference": "code", "old page": "page"}
+NAMES = {"claude-sonnet-5-5": "Sonnet 5.5", "claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "openai/gpt-6.3-astra": "GPT-6.3 Astra"}
 
 
-def main(runs):
-    parts = collections.OrderedDict()
-    for r in runs:
-        got = collections.defaultdict(list)
-        for x in json.loads((HERE / "runs" / r / "report.json").read_text(encoding="utf-8")):
-            got[x["part"]].append(x)
-        parts.update({p: L for p, L in got.items() if p not in parts or all(x["pile"] != "not sorted" for x in L)})
-    said = collections.defaultdict(list)
-    for L in parts.values():
-        for x in L:
-            said[x["record"]["grounds"][0]["ref"]["file"]["value"]].append(x)
-    studies, files, rows = [], {}, 0
+def key(r):
+    return r["says"], r["when"], r["strength"]
+
+
+def parents(old, new):
+    """{place in new: place in old}. What a mend didn't touch is the same on both sides; the rest is matched by finding, then by wording."""
+    out = {}
+    for op, a, b, c, d in difflib.SequenceMatcher(None, [key(r) for r in old], [key(r) for r in new], autojunk=False).get_opcodes():
+        for n in range(c, d):
+            if op == "equal":
+                out[n] = a + n - c
+            elif op == "replace":
+                near = [m for m in range(a, b) if old[m]["native"]["id"] == new[n]["native"]["id"]]
+                if near:
+                    out[n] = max(near, key=lambda m: difflib.SequenceMatcher(None, old[m]["says"], new[n]["says"], autojunk=False).ratio())
+    return out
+
+
+def said(x):
+    return {"kind": x.get("kind"), "serious": x.get("severity") == "must_fix", "what": x.get("what") or x.get("why") or ""}
+
+
+def walk(app, run, part, recs, past, who):
+    """Read one part of one run from its first step to its last. past[n] is what happened to statement n so far."""
+    before = {}
+    for c in reversed(list(app.get_state_history(flow.conf(part)))):
+        v = c.values
+        if v.get("records") and not v.get("faults"):
+            now = flow.finish(v["records"], v)[0]
+            if recs is None:
+                past = [[{"step": "written", "by": who["writer"], "at": c.created_at[:10], "says": r["says"], "when": r["when"], "strength": r["strength"]}] for r in now]
+            elif [key(r) for r in now] != [key(r) for r in recs]:
+                up, then = parents(recs, now), past
+                past = []
+                for n, r in enumerate(now):
+                    m = up.get(n)
+                    h = list(then[m]) if m is not None else []
+                    if m is None or key(recs[m]) != key(r):
+                        h.append({"step": "mended" if m is not None else "added", "by": who["senior" if v.get("senior") else "writer"], "at": c.created_at[:10], "says": r["says"], "when": r["when"], "strength": r["strength"]})
+                    past.append(h)
+            recs = now
+        if recs:
+            at = {r["id"]: n for n, r in enumerate(recs)}
+            if v.get("looks", 0) > before.get("looks", 0):
+                again = before.get("looks", 0) > 0
+                got = collections.defaultdict(list)
+                if v.get("asked") and v.get("todo"):
+                    for x in v["asked"]:
+                        got[x.get("record")].append(said(x))
+                else:
+                    for i, w in (v.get("why") or {}).items():
+                        kind, _, what = w.partition(": ")
+                        got[i].append({"kind": kind, "serious": False, "what": what or w})
+                for n in (v.get("new") or []) if again else range(len(recs)):
+                    if n < len(recs):
+                        past[n].append({"step": "checked", "by": who["checker"], "at": c.created_at[:10], "said": got.get(recs[n]["id"], [])})
+            if v.get("rounds", 0) > before.get("rounds", 0):
+                for i in v.get("sent") or []:
+                    if i in at:
+                        past[at[i]].append({"step": "challenged", "by": who["challenger"], "at": c.created_at[:10], "said": [said(x) for x in v.get("problems") or [] if isinstance(x, dict) and x.get("record") == i]})
+        before = v
+    return recs, past, before
+
+
+def runs_of(names):
+    """Each run's own figures, and for each part the last run that finished it."""
+    runs, last, first = [], {}, {}
+    for name in names:
+        d = HERE / "runs" / name
+        p = json.loads((d / "plan.json").read_text(encoding="utf-8"))
+        log = flow.Log(d, p["cap"])
+        app = flow.graph(log, d, flow.opened(d))
+        who = {k: NAMES.get(m[0] if isinstance(m, list) else m, str(m)) for k, m in p["models"].items()}
+        ends = [e for e in log.read() if e["event"] == "end"]
+        cost = collections.Counter()
+        for e in ends:
+            cost[e.get("step", "other")] += e.get("cost") or 0
+        done = []
+        for part, eid, *_ in p["parts"]:
+            first.setdefault(part, (app, who))
+            if app.get_state(flow.conf(part)).values.get("piles"):
+                last[part] = (name, app, who, eid)
+                done.append(part)
+        planted = []
+        for i, target, kind in p.get("planted", []):
+            v = app.get_state(flow.conf(target + "+" + kind)).values
+            if v.get("pile"):
+                planted.append({"of": target, "kind": kind, "seen": target in (v.get("sent") or [])})
+        outside = {}
+        for i, ids in p.get("again", {}).items():
+            v = app.get_state(flow.conf(i + "+again")).values
+            for k in ids if v.get("problems") is not None else []:
+                outside[k] = [said(x) for x in v["problems"] if isinstance(x, dict) and x.get("record") == k]
+        runs.append({"id": name, "field": p["field"], "from": ends[0]["at"], "to": ends[-1]["at"], "cap": p["cap"], "cost": round(sum(cost.values()), 2), "steps": {k: round(c, 2) for k, c in cost.most_common()},
+                     "calls": len(ends), "parts": len(p["parts"]), "done": len(done), "planted": planted, "outside": [len(outside), sum(x["serious"] for L in outside.values() for x in L)],
+                     "who": who, "again": p.get("from"), "_outside": outside})
+    return runs, last, first
+
+
+def statements(runs, last, first):
+    out, history = collections.defaultdict(list), {}
+    for part, (name, app, who, eid) in last.items():
+        app0, who0 = first[part]
+        recs, past, v = walk(app0, name, part, None, None, who0)
+        if app0 is not app:
+            recs, past, v = walk(app, name, part, recs, past, who)
+        seen = next(r["_outside"] for r in runs if r["id"] == name)
+        for n, r in enumerate(recs):
+            i, p = r["id"], r["grounds"][1]["ref"]["place"]
+            h = past[n]
+            if i in seen:
+                h = h + [{"step": "outside", "by": who.get("outside", "GPT-6.3 Astra"), "at": h[-1]["at"], "said": seen[i]}]
+            history[i] = {"past": h, "sides": [{k: x.get(k) for k in ("what", "for", "against")} for x in v.get("sides") or [] if x.get("record") == i]}
+            out[r["grounds"][0]["ref"]["file"]["value"]].append({
+                "id": i, "says": r["says"], "when": r["when"].split(". ", 1)[-1], "strength": r["strength"], "kind": r["kind"], "run": name, "full": r["when"],
+                "quote": r["grounds"][1]["how"].replace("the report says: ", "", 1), "line": int(p["at"].split()[-1]), "pile": v["piles"][i],
+                "mended": sum(x["step"] == "mended" for x in h), "outside": sum(x["serious"] for x in seen[i]) if i in seen else None, "_row": r})
+    return out, history
+
+
+def studies(told):
+    out, files, store_bad, rows, quotes = [], {}, [], 0, [0, 0]
     for store in sorted((HERE.parent / "fields").glob("*/*/store")):
         field, source = store.parts[-3], store.parts[-2]
-        known = {}
-        for line in (store / "files.jsonl").read_text(encoding="utf-8").splitlines():
-            f = json.loads(line)
-            known[f["digest"]] = f
-        by_path = {}
+        known = {f["digest"]: f for f in map(json.loads, (store / "files.jsonl").read_text(encoding="utf-8").splitlines())}
+        store_bad += Store(store).check()
+        by_path = collections.defaultdict(list)
         for d, f in known.items():
             for at in [f] + f.get("also", []):
                 if at.get("at"):
-                    by_path.setdefault(at["at"], {})[d] = at
+                    by_path[at["at"]].append(d)
         here = []
         for d, f in known.items():
-            if f["kind"] != "experiment":
-                continue
-            e = json.loads((store / f["path"]).read_bytes())
-            refs = [("report", "sha-256:" + e["report_sha256"])]
-            refs += [("plan", "sha-256:" + p["sha256"]) for p in e["expected"]] if isinstance(e["expected"], list) else []
-            if e.get("object_sha256"):
-                refs.append(("what was read", "sha-256:" + e["object_sha256"]))
-            for t in e["tests"]:
-                now = [x for x, at in by_path.get(t, {}).items()]
-                refs += [("test", x) for x in now[-1:]]
-            for role, r in refs:
-                k = known[r]
-                files.setdefault(r, {"kind": WORDS.get(k["kind"], k["kind"]), "at": k.get("at") or k.get("path"), "repo": e["repo"], "commit": k.get("commit") or e["read_at"], "date": k.get("date", "")[:10]})
-            here.append((d, e, refs))
-        mine = [x for d, _, _ in here for x in said.get(d[8:], [])]
+            if f["kind"] == "experiment":
+                here.append((d, json.loads((store / f["path"]).read_bytes())))
+        mine = [x for d, _ in here for x in told.get(d[8:], [])]
         row = {}
         if mine:
             with tempfile.TemporaryDirectory() as t:
-                copy = Path(t) / "store"
-                shutil.copytree(store, copy)
+                shutil.copytree(store, Path(t) / "store")
                 (Path(t) / "new").mkdir()
                 for x in mine:
-                    (Path(t) / "new" / (x["id"] + ".json")).write_text(json.dumps(x["record"]), encoding="utf-8")
-                s = Store(copy).add(Path(t) / "new")
+                    (Path(t) / "new" / (x["id"] + ".json")).write_text(json.dumps(x["_row"]), encoding="utf-8")
+                s = Store(Path(t) / "store").add(Path(t) / "new")
                 row = {r["payload"]["record"]: r["payload"] for r in s.rows}
                 rows += len(row)
-        for d, e, refs in here:
-            st = []
-            for x in said.get(d[8:], []):
-                r, p = x["record"], x["record"]["grounds"][1]["ref"]["place"]
-                st.append({"id": r["id"], "says": r["says"], "when": r["when"].split(". ", 1)[-1], "strength": r["strength"], "kind": r["kind"],
-                           "quote": r["grounds"][1]["how"].replace("the report says: ", "", 1), "line": int(p["at"].split()[-1]),
-                           "disputed": x["pile"] == "disputed", "refs": (row.get(r["id"]) or {}).get("evidence_refs", []), "type": (row.get(r["id"]) or {}).get("attestation_type", "scores")})
+        for d, e in here:
+            refs = [("plan", "sha-256:" + p["sha256"]) for p in e["expected"]] if isinstance(e["expected"], list) else []
+            refs += [("what was read", "sha-256:" + e["object_sha256"])] if e.get("object_sha256") else []
+            refs += [("test", by_path[t][-1]) for t in e["tests"] if by_path.get(t)]
+            refs += [("report", "sha-256:" + e["report_sha256"])]
+            for _, r in refs:
+                k = known[r]
+                files.setdefault(r, {"kind": WORDS.get(k["kind"], k["kind"]), "at": k.get("at") or k.get("path"), "repo": e["repo"], "commit": k.get("commit") or e["read_at"], "date": k.get("date", "")[:10]})
+            says = told.get(d[8:], [])
+            if says:
+                text = flow.plain(flow.show(e, e["report"]))[0]
+                for x in says:
+                    quotes[1] += 1
+                    quotes[0] += flow.plain(x["quote"])[0].strip() in text
             plans = e["expected"] if isinstance(e["expected"], list) else []
-            studies.append({"id": e["id"], "field": field, "source": source, "asked": e["asked"], "date": e.get("first_on_record", e["date"])[:10], "digest": d,
-                            "repo": e["repo"], "commit": e["read_at"], "report": e["report"], "refs": [[a, b] for a, b in dict.fromkeys(refs)],
-                            "planned": any(p["before_the_report"] for p in plans), "says": st,
-                            "parts": [] if st else [f["words"] for f in e["findings"]]})
-    studies.sort(key=lambda s: (s["date"], s["field"], s["id"]))
-    out = HERE.parent / "docs" / "data.json"
-    out.write_text(json.dumps({"studies": studies, "files": files}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print("%d studies, %d files, %d statements, %d rows, %d KB" % (len(studies), len(files), sum(len(s["says"]) for s in studies), rows, out.stat().st_size // 1024))
+            out.append({"id": e["id"], "field": field, "source": source, "asked": e["asked"][0].upper() + e["asked"][1:], "date": e.get("first_on_record", e["date"])[:10], "digest": d, "repo": e["repo"], "commit": e["read_at"], "report": e["report"],
+                        "refs": [list(x) for x in dict.fromkeys(refs)], "planned": any(p["before_the_report"] for p in plans),
+                        "says": [{**{k: v for k, v in x.items() if k != "_row"}, "refs": row[x["id"]]["evidence_refs"], "row": {k: row[x["id"]].get(k) for k in ("type", "dimension", "score") if k in row[x["id"]]}} for x in says],
+                        "parts": [] if says else [f["words"] for f in e["findings"]]})
+    out.sort(key=lambda s: (s["date"], s["field"], s["id"]))
+    return out, files, store_bad, rows, quotes
+
+
+def gates(S, runs, store_bad, quotes):
+    """Grace's rule: ask it as a question, and never let a question nobody asked look like a pass."""
+    says = [x for s in S for x in s["says"]]
+    planted = [x for r in runs[-1:] for x in r["planted"]]
+    got, odd, split = sum(x["seen"] for x in planted), sum(x["outside"] or 0 for x in says), sum(x["pile"] == "disputed" for x in says)
+    done = sum(bool(s["says"]) for s in S)
+    return [
+        {"id": "files", "ask": "Is every file the one its record names?", "is": "no" if store_bad else "yes", "why": "%d problems found" % len(store_bad) if store_bad else "all %d studies match their fingerprints" % len(S)},
+        {"id": "quotes", "ask": "Is every quote really in its report?", "is": "yes" if quotes[0] == quotes[1] else "no", "why": "%d of %d found word for word" % tuple(quotes)},
+        {"id": "planted", "ask": "Does the checking catch mistakes planted on purpose?", "is": "yes" if planted and got == len(planted) else "no", "why": "%d of %d caught in the latest run" % (got, len(planted)), "go": {"view": "runs", "run": runs[-1]["id"]}},
+        {"id": "outside", "ask": "Does a model from another maker agree?", "is": "no" if odd else "yes", "why": "%d serious objections across %d statements it was shown" % (odd, sum(x["outside"] is not None for x in says)), "next": "Each objection gets checked against the report.", "go": {"view": "say", "only": "outside"}},
+        {"id": "disputed", "ask": "Is every dispute settled?", "is": "you" if split else "yes", "why": "%d statement%s still disputed" % (split, "" if split == 1 else "s"), "go": {"view": "say", "only": "disputed"}},
+        {"id": "decided", "ask": "Has a person decided what to keep?", "is": "you", "why": "%d statements are waiting" % len(says), "go": {"view": "engine"}},
+        {"id": "harvested", "ask": "Have all the listed studies been read this way?", "is": "later", "why": "%d of %d so far" % (done, len(S)), "go": {"view": "questions"}},
+        {"id": "signed", "ask": "Are the records signed?", "is": "later", "why": "none yet"},
+    ]
+
+
+def main(names):
+    runs, last, first = runs_of(names)
+    told, history = statements(runs, last, first)
+    S, files, bad, rows, quotes = studies(told)
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for r in runs:
+        r.pop("_outside")
+    news = [{"at": r["to"], "what": "run", "run": r["id"], "field": r["field"], "done": r["done"], "parts": r["parts"], "says": sum(x["run"] == r["id"] for s in S for x in s["says"])} for r in runs]
+    prompts = [{"name": n, "by": b, "text": t} for n, b, t in (
+        ("Writing the statements", "writer", flow.taught(flow.WRITE, "write")), ("The simple check", "checker", flow.taught(flow.LOOK, "look")), ("The check for missing conditions", "checker", flow.taught(flow.CONDITIONS, "look")),
+        ("Mending", "senior", flow.MEND), ("The challenge", "challenger", flow.taught(flow.CHALLENGE, "look")), ("Setting out both sides", "third", flow.SIDES))]
+    OUT.mkdir(parents=True, exist_ok=True)
+    for f, x in (("index", {"built": now, "studies": S, "files": files, "runs": runs, "gates": gates(S, runs, bad, quotes), "news": news, "lessons": flow.LESSONS, "prompts": prompts}), ("history", history), ("news", {"built": now, "news": news})):
+        (OUT / (f + ".json")).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        print("%-13s %5d KB" % (f + ".json", (OUT / (f + ".json")).stat().st_size // 1024))
+    print("%d studies, %d files, %d statements, %d rows, %d problems" % (len(S), len(files), sum(len(s["says"]) for s in S), rows, len(bad)))
 
 
 if __name__ == "__main__":

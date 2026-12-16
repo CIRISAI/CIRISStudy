@@ -181,7 +181,12 @@ with tempfile.TemporaryDirectory() as t:
     no = [k for k, v in pile.items() if k.startswith(fake.disputed) and v == "disputed"]
     dec.write_text(json.dumps({"keep": keep}))
     say("waits" in go(flow.decide, argparse.Namespace(decisions=dec), d) and not (store / "records").exists(), "a part waits until every statement in it has an answer")
-    dec.write_text(json.dumps({"keep": keep, "refuse": {no[0]: "x"}}))
+    page = lambda says: {"runs": {d.name: {"keep": keep, "refuse": {no[0]: "x"}, "read": {i: [says(x["says"]), x["when"]] for x in (r["record"] for r in rep) for i in [x["id"]] if i in keep + no}}}}
+    dec.write_text(json.dumps(page(lambda w: w + " Or so it was.")))
+    say("another wording" in go(flow.decide, argparse.Namespace(decisions=dec), d) and not (store / "records").exists(), "a decision made on another wording isn't taken")
+    dec.write_text(json.dumps({"runs": {"another": page(str)["runs"][d.name]}}))
+    say(not (go(flow.decide, argparse.Namespace(decisions=dec), d) or (store / "records").exists()), "a decision made for another run isn't taken")
+    dec.write_text(json.dumps(page(str)))
     out = go(flow.decide, argparse.Namespace(decisions=dec), d)
     s = flow.Store(store)
     say(sorted(s.bytes) == sorted(keep) and len(s.rows) == 2 and not s.waiting and not s.check(), "what was accepted goes in the store, with a row for each, and nothing else does")

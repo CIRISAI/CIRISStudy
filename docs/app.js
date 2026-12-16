@@ -1,300 +1,309 @@
-// The evidence graph. The drawing engine (./holon-draw), the building blocks (./ui.js) and the look (./styles.css) are
-// RATCHET's explorer's, copied and unedited. This file is the page's own: three views over ./data.json.
-//   map     every study, by date and field; a line joins two studies that used the same file
-//   study   one study: the files it used, the study, and what it found
-//   say     every statement, as a list to search
-import { createStage } from "./holon-draw/screen.js";
-import { card, item, fields, chip, doc, action, choice, data, hint, esc } from "./ui.js";
+// CIRIS Study's explorer. The look (./styles.css), the building blocks (./ui.js) and the drawing engine (./holon-draw) are RATCHET's
+// explorer's, copied and unedited. ./board.js is the step-by-step board, ./map.js the map. This file is the five views:
+//   today      can these findings be used, what is in the way, what waits for a person, what is new
+//   engine     one statement, step by step, from the plan to a person's decision
+//   runs       each harvest: what it did, what it cost, which planted mistakes it caught
+//   questions  every study and every statement, to search
+//   more       the map, what each step is shown, the lessons, the instructions
+// Each thing is told in one line first. Picking it opens the panel; long text in the panel is closed until it is asked for.
+import { card, item, field, fields, chip, doc, action, choice, data, hint, state, metric, esc } from "./ui.js";
+import { boardHtml, drawArrows } from "./board.js";
+import { createMap } from "./map.js";
 
-const SANS = '-apple-system, "Segoe UI", "DejaVu Sans", sans-serif';
-const STYLES = [{ px: 12, weight: "", family: SANS }, { px: 13, weight: "", family: SANS }, { px: 13, weight: "bold ", family: SANS }, { px: 16, weight: "bold ", family: SANS }];
-const T = { s12: 5, s13: 6, b13: 7, b16: 8 };
-const C = { bg: "#0b1018", band: "#101827", card: "#16223a", sel: "#1f3556", text: "#d6dee8", dim: "#93a0b3", white: "#f2f5f9", measured: "#3fb27f", open: "#d29922", disputed: "#e5534b", file: "#8fb0d8" };
-const FIELDS = [["nature", "Nature", "#5f9fe8"], ["agreement", "Agreement", "#b287fa"], ["models", "Models", "#2fc4c4"], ["conduct", "Conduct", "#9fc43f"], ["secrecy", "Secrecy", "#e0a04e"]];
-const COL = Object.fromEntries(FIELDS.map(([k, , c]) => [k, c])), FNAME = Object.fromEntries(FIELDS.map(([k, n]) => [k, n]));
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const plain = (s) => String(s).replaceAll("`", "");
-const words = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");   // a record's text, its code words set as code
+const FIELDS = [["nature", "Nature", "#5f9fe8", "How does the physical world work?"], ["agreement", "Agreement", "#b287fa", "When do many voices really know more than one?"], ["models", "Models", "#2fc4c4", "What happens inside a language model?"],
+  ["conduct", "Conduct", "#9fc43f", "Does an agent behave as it should, in every language?"], ["secrecy", "Secrecy", "#e0a04e", "Can it be read, forged or faked?"]];
+const FNAME = Object.fromEntries(FIELDS.map(([k, n]) => [k, n]));
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const day = (d) => `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]}`;
-const ROLE = { plan: "Plan", "what was read": "What was read", test: "Test", report: "Report" };
-const STRENGTH = { measured: "somebody looked", open: "argued, not looked at" };
+const when = (iso) => { const d = new Date(iso); return `${d.getDate()} ${MONTHS[d.getMonth()]}, ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const many = (n, w, p = w + "s") => `${n.toLocaleString("en")} ${n === 1 ? w : p}`;
+const STRENGTH = { measured: ["somebody looked", "pass"], open: ["argued", "amber"] };
+const KIND = { left_out: "Something was left out", wrong: "It was wrong", stronger: "It said more than the report does", unsure: "Unsure", not_split: "Two claims in one", quote: "The quote didn't support it", "the writer": "The writer was unsure" };
+const PLANT = { "number changed": "a number changed", "limit dropped": "a limit dropped", opposite: "a claim reversed", "wrong object": "the wrong thing named", "made general": "a claim made general", "called measured": "an argument called a measurement", "condition dropped": "a condition dropped" };
+const STEP = { write: "Writing", look: "Simple check", conditions: "Check for missing conditions", challenge: "Challenge", mend: "Mending", sides: "Setting out both sides", further: "Going back to the tests" };
+const VIEWS = ["today", "engine", "runs", "questions", "more", "map"];
 
 const $ = (id) => document.getElementById(id);
-const S = { view: "", id: null, pick: null, hover: null, scroll: { map: { x: null, y: 0 }, study: { x: null, y: 0 } }, ext: {}, q: "", strength: "", field: "", shown: 60, ready: false, errors: [], frames: 0 };
-let D, byId = new Map(), uses = new Map(), says = new Map(), near = new Map();
+const S = { view: "", study: null, say: null, box: null, cross: null, ver: null, col: 0, run: null, more: null, q: "", mode: "questions", field: "", shown: 40, leaving: false, open: new Set(), sheet: false };
+let D, H = null, byId = new Map(), says = new Map(), uses = new Map(), near = new Map(), map = null, M = null, list = [];
 
-// ------------------------------------------------------------------ drawing
-const canvas = $("stage");
-let DPR = window.devicePixelRatio || 1, hits = [], pending = false;
-const stage = createStage(canvas, { dpr: DPR, clear: [11 / 255, 16 / 255, 24 / 255, 1], styles: STYLES });
-const mctx = document.createElement("canvas").getContext("2d"), mcache = new Map();
-function measure(s, st) {
-  const k = st + "\0" + s; let w = mcache.get(k);
-  if (w === undefined) { const y = STYLES[st - 5]; mctx.font = `${y.weight}${y.px}px ${y.family}`; w = mctx.measureText(s).width; if (mcache.size > 20000) mcache.clear(); mcache.set(k, w); }
-  return w;
-}
-function fit(s, st, max) {
-  if (measure(s, st) <= max) return s;
-  let lo = 0, hi = s.length;
-  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (measure(s.slice(0, m) + "…", st) <= max) lo = m; else hi = m - 1; }
-  return lo ? s.slice(0, lo).trimEnd() + "…" : "";
-}
-function wrap(s, st, max, lines) {
-  const out = []; let cur = "";
-  for (const w of plain(s).split(/\s+/)) { const t = cur ? cur + " " + w : w; if (!cur || measure(t, st) <= max) cur = t; else { out.push(cur); cur = w; } }
-  if (cur) out.push(cur);
-  if (out.length > lines) { out[lines - 1] = fit(out.slice(lines - 1).join(" "), st, max); out.length = lines; }
-  return out.map((l) => fit(l, st, max));
-}
-const text = (s, st, x, y, c, max) => stage.text(max ? fit(String(s), st, max) : String(s), st, x, y, c, "left", "middle");
-const alpha = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
-function bend(x0, y0, x1, y1, w, c, d = Math.max(24, Math.abs(x1 - x0) * 0.45)) {
-  const p = [];
-  for (let i = 0; i <= 20; i++) { const t = i / 20, u = 1 - t; p.push([u * u * u * x0 + 3 * u * u * t * (x0 + d) + 3 * u * t * t * (x1 - d) + t * t * t * x1, u * u * u * y0 + 3 * u * u * t * y0 + 3 * u * t * t * y1 + t * t * t * y1]); }
-  stage.path(p, w, c, null, true);
-}
-const hit = (x, y, w, h, o) => hits.push({ x, y, w, h, ...o });
-function request() { if (!pending) { pending = true; requestAnimationFrame(frame); } }
-function frame() {
-  pending = false; S.frames++;
-  if (!S.ready || S.view === "say") return;
-  const W = canvas.clientWidth, H = canvas.clientHeight, d = window.devicePixelRatio || 1;
-  if (!W || !H) return;
-  if (d !== DPR) { DPR = d; stage.setDpr(d); }
-  if (canvas.width !== Math.round(W * DPR) || canvas.height !== Math.round(H * DPR)) { canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); }
-  hits = []; stage.begin();
-  (S.view === "map" ? drawMap : drawStudy)(W, H);
-  stage.end(canvas.width, canvas.height);
-}
-const clamp = () => {
-  const s = S.scroll[S.view], e = S.ext[S.view]; if (!s || !e) return;
-  s.x = Math.max(0, Math.min(s.x, e.w - canvas.clientWidth)); s.y = Math.max(0, Math.min(s.y, e.h - canvas.clientHeight));
-};
+// what a person has decided in this browser: {id: {keep, why, says, when}}. A decision is about the wording that was on the screen, so it
+// lapses when a later run words the statement differently.
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem("study." + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem("study." + k, JSON.stringify(v)); } catch { /* a private window */ } } };
+const current = () => Object.fromEntries(Object.entries(store.get("decisions", {})).filter(([k, v]) => says.has(k) && says.get(k).x.says === v.says && says.get(k).x.full === v.when));
+let chosen = {}, lastSeen = store.get("seen", ""), seenBefore = lastSeen;
 
-// ------------------------------------------------------------------ the map
-const STEP = 21, UP = 5, GUT = 118, HEAD = 74;
-function layMap(H) {
-  const dates = [...new Set(D.studies.map((s) => s.date))], cell = new Map();
-  for (const s of D.studies) { const k = s.date + s.field; if (!cell.has(k)) cell.set(k, []); cell.get(k).push(s); }
-  const lane = Math.max(UP * STEP + 24, (H - HEAD - 12) / FIELDS.length), pos = new Map(), cols = [];
-  let x = GUT;
-  for (const d of dates) {
-    const n = Math.max(...FIELDS.map(([f]) => Math.ceil((cell.get(d + f) || []).length / UP)));
-    const w = Math.max(50, n * STEP + 18);
-    FIELDS.forEach(([f], r) => (cell.get(d + f) || []).forEach((s, i, all) => {
-      const high = Math.min(all.length, UP);
-      pos.set(s.id, [x + 14 + Math.floor(i / UP) * STEP, HEAD + r * lane + lane / 2 + (i % UP - (high - 1) / 2) * STEP]);
-    }));
-    cols.push([d, x, w]); x += w;
-  }
-  return { pos, cols, lane, w: x + 16, h: HEAD + lane * FIELDS.length };
+const times = (n) => ["", "once", "twice"][n] || `${n} times`;
+const words = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const gh = (f, line) => `https://github.com/${f.repo}/blob/${f.commit}/${f.at.split("/").map(encodeURIComponent).join("/")}${line ? `${/\.md$/.test(f.at) ? "?plain=1" : ""}#L${line}` : ""}`;
+const link = (url, w) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(w)}</a>`;
+const base = (p) => p.split("/").pop();
+const fileOf = (s, role) => s.refs.filter((r) => r[0] === role).map((r) => [r[1], D.files[r[1]]]);
+const conditions = (w) => (w === "no other condition is given" ? "The report gives no other condition." : w[0].toUpperCase() + w.slice(1));
+const strength = (x) => chip(...(STRENGTH[x.strength] || [x.strength, "unk"]));
+const undecided = () => [...says.values()].filter(({ x }) => !chosen[x.id]);
+
+// ------------------------------------------------------------------ today
+function viewToday() {
+  const left = undecided(), G = D.gates.map((g) => (g.id === "decided" ? { ...g, is: left.length ? "you" : "yes", why: left.length ? `${many(left.length, "statement is", "statements are")} waiting` : "every statement has an answer in this browser" } : g));
+  const you = G.filter((g) => g.is === "you"), no = G.filter((g) => g.is === "no"), later = G.filter((g) => g.is === "later"), yes = G.filter((g) => g.is === "yes");
+  const fresh = seenBefore ? D.news.filter((n) => n.at > seenBefore) : [], n = Object.keys(chosen).filter((k) => says.has(k)).length;
+  const two = [...says.values()].find(({ x }) => x.pile === "disputed" && !chosen[x.id]);
+  const first = left.find(({ x }) => x.pile === "agreed");
+  return `<h2>Can these findings be used yet?</h2>
+    ${card("", `<p class="sentence">${you.length + no.length + later.length ? `Not yet. ${many(yes.length, "check")} passed and ${many(you.length + no.length + later.length, "thing is", "things are")} in the way.` : "Yes. Every check has passed."}</p>`, { cls: "head" })}
+    <h3>Waiting for a person</h3>
+    ${two ? card(`Settle ${many([...says.values()].filter(({ x }) => x.pile === "disputed" && !chosen[x.id]).length, "dispute")}`, `<p class="data">${words(two.x.says)}</p><p class="note">Two models still disagree about this one. Both sides are set out.</p>${action("See both sides", { cls: "primary", data: { goto: two.x.id, box: "challenge" } })}`, { cls: "todo" }) : ""}
+    ${first ? card(`Decide what to keep`, `<p>${many(left.length, "statement is", "statements are")} waiting${n ? `, and ${n.toLocaleString("en")} ${n === 1 ? "is" : "are"} decided in this browser` : ""}. Nothing counts as a finding until a person says so.</p>${action(n ? "Carry on" : "Start with the first one", { cls: "primary", data: { goto: first.x.id, box: "decide" } })}${n ? action("Save the decisions as a file", { data: { save: 1 } }) : ""}`, { cls: "todo" }) : ""}
+    ${!two && !first ? `<p>Nothing is waiting.</p>${n ? action("Save the decisions as a file", { cls: "primary", data: { save: 1 } }) : ""}` : ""}
+    <h3>${fresh.length ? `New since the last visit` : "Latest results"}</h3>
+    ${D.news.slice().reverse().map((x) => item(`${runName(D.runs.find((r) => r.id === x.run))}`, { pick: { run: x.run }, sub: `${FNAME[x.field]}. ${when(x.at)}`, flag: (fresh.includes(x) ? chip("new", "draft") : "") + runChip(D.runs.find((r) => r.id === x.run)) })).join("")}
+    <h3>In the way</h3>
+    ${no.concat(later).map((g) => item(esc(g.ask), { pick: { gate: g.id }, sub: esc(g.why), flag: chip(g.is === "no" ? "not passed" : "not yet", g.is === "no" ? "fail" : "unk") })).join("")}
+    ${doc(`Already passed: ${yes.length}`, yes.map((g) => field(g.ask, `${chip("yes", "pass")} ${esc(g.why)}`)).join(""))}
+    ${doc("How a finding gets here", `<ol>${["A study from before this process is found, with its plan, its report and its tests.", "One model draws statements out of the report, each with the report's own words.", "Code checks every quote. Other models look for what was left out or overstated, and it's mended.", "Where they still disagree, both sides are set out.", "A person decides what to keep."].map((x) => `<li>${x}</li>`).join("")}</ol>`)}`;
 }
-function drawMap(W, H) {
-  const L = layMap(H), sc = S.scroll.map; S.ext.map = { w: L.w, h: L.h }; if (sc.x === null) sc.x = L.w; clamp();
-  const at = (id) => { const p = L.pos.get(id); return [p[0] - sc.x, p[1] - sc.y]; };
-  FIELDS.forEach((f, r) => { if (r % 2 === 0) stage.rect(0, HEAD + r * L.lane - sc.y, W, L.lane, C.band); });
-  const on = S.hover && byId.has(S.hover) ? S.hover : S.pick && byId.has(S.pick) ? S.pick : null, kin = on ? near.get(on) : new Set();
-  for (const [a, set] of near) for (const b of set) if (a < b) {
-    const lit = a === on || b === on, [x0, y0] = at(a), [x1, y1] = at(b);
-    const mx = (x0 + x1) / 2 + (Math.abs(x1 - x0) < 30 ? 34 : 0), my = (y0 + y1) / 2 - (Math.abs(x1 - x0) < 30 ? 0 : 26), p = [];
-    for (let i = 0; i <= 16; i++) { const t = i / 16, u = 1 - t; p.push([u * u * x0 + 2 * u * t * mx + t * t * x1, u * u * y0 + 2 * u * t * my + t * t * y1]); }
-    stage.path(p, lit ? 2.5 : 1.5, lit ? C.white : on ? "rgba(143,176,216,0.2)" : "rgba(143,176,216,0.6)", null, true);
-  }
-  for (const s of D.studies) {
-    const [x, y] = at(s.id); if (x < -20 || x > W + 20) continue;
-    const lit = !on || s.id === on || kin.has(s.id), c = alpha(COL[s.field], lit ? 1 : 0.35);
-    if (s.says.length) stage.disc(x, y, 8, c); else { stage.disc(x, y, 8, C.bg); stage.strokeCircle(x, y, 7, 2, c); }
-    if (s.id === on) stage.strokeCircle(x, y, 11.5, 2, C.white);
-    if (y > HEAD - 8) hit(x - STEP / 2, y - STEP / 2, STEP, STEP, { open: s.id, id: s.id, tip: `${plain(s.asked)}\n${day(s.date)}, ${FNAME[s.field].toLowerCase()}. ${s.says.length ? `${s.says.length} statements` : "Statements not drawn out yet"}` });
-  }
-  stage.rect(0, 0, W, HEAD, C.bg);
-  for (const [d, x, w] of L.cols) if (x - sc.x > -w && x - sc.x < W) text(day(d), T.s12, x - sc.x + 6, 58, C.dim, w);
-  stage.rect(0, 46, GUT - 12, H, C.bg);
-  FIELDS.forEach(([f, n, c], r) => { const y = HEAD + r * L.lane + L.lane / 2 - sc.y; text(n, T.b13, 14, y - 8, c); text(`${D.studies.filter((s) => s.field === f).length} studies`, T.s12, 14, y + 10, C.dim); });
-  stage.rect(0, 0, W, 46, C.bg);
-  if (sc.x > 4) { for (let i = 0; i < 14; i++) stage.rect(GUT - 12 + i * 2, HEAD, 2, L.h - HEAD, `rgba(11,16,24,${0.9 * (1 - i / 14)})`); stage.rect(GUT - 12, 48, 62, 22, C.bg); text("‹ Earlier", T.b13, GUT - 8, 58, C.white); hit(GUT - 12, 46, 70, 26, { by: -1, id: "", tip: "Earlier studies" }); }
-  if (sc.x < L.w - W - 4) { stage.rect(W - 58, 48, 58, 22, C.bg); text("Later ›", T.b13, W - 50, 58, C.white); hit(W - 62, 46, 62, 26, { by: 1, id: "", tip: "Later studies" }); }
-  let x = 14; const key = (draw, word, w) => { if (x + w > W) return; draw(x + 8); text(word, T.s13, x + 22, 23, C.text); x += measure(word, T.s13) + 46; };
-  const D8 = "#c7d0dc";
-  key((a) => stage.disc(a, 23, 7, D8), "statements drawn out", 170);
-  key((a) => stage.strokeCircle(a, 23, 6, 2, D8), "not yet", 80);
-  key((a) => stage.line(a - 9, 23, a + 8, 23, 2, C.file), "used the same file", 150);
+function panelGate(id) {
+  const g = D.gates.find((x) => x.id === id);
+  side(`<h2>${esc(g.ask)}</h2><p>${chip({ yes: "yes", no: "not passed", you: "waiting for a person", later: "not yet" }[g.is], { yes: "pass", no: "fail", you: "draft", later: "unk" }[g.is])}</p><p>${esc(g.why[0].toUpperCase() + g.why.slice(1))}.</p>${g.next ? `<h3>What happens next</h3><p>${esc(g.next)}</p>` : ""}${g.go ? action({ runs: "See the run", say: "See the statements", engine: "Open the Engine", questions: "See the studies" }[g.go.view], { cls: "primary", data: { gate: g.id } }) : ""}`);
 }
 
-// ------------------------------------------------------------------ one study
-function layStudy(W) {
-  const s = byId.get(S.id), narrow = W < 720, pad = 18;
-  const fw = narrow ? 170 : Math.min(250, W * 0.24), gap = narrow ? 46 : Math.max(56, W * 0.07), mw = narrow ? 170 : 210, sw = Math.max(300, W - pad * 2 - fw - mw - gap * 2);
-  const n = [], xs = [pad, pad + fw + gap, pad + fw + gap + mw + gap];
-  let y = 84;
-  for (const [role, f] of s.refs) { const F = D.files[f], lines = wrap(F.at.split("/").pop(), T.s13, fw - 20, 2), h = 34 + lines.length * 17; n.push({ t: "file", id: f, role, lines, x: xs[0], y, w: fw, h, others: uses.get(f).size - 1 }); y += h + 10; }
-  let y2 = 84; const list = s.says.length ? s.says : s.parts.map((p, i) => ({ id: "part" + i, says: p, part: true }));
-  for (const a of list) { const lines = wrap(a.says, T.s13, sw - 28, a.part ? 1 : 3), h = 18 + lines.length * 17; n.push({ t: a.part ? "part" : "say", id: a.id, a, lines, x: xs[2], y: y2, w: sw, h }); y2 += h + 8; }
-  const lines = wrap(s.asked, T.b13, mw - 24, 6), h = lines.length * 18 + 66;
-  return { s, n, xs, fw, mw, sw, w: xs[2] + sw + pad, h: Math.max(y, y2) + 20, mid: { x: xs[1], w: mw, h, lines } };
+// ------------------------------------------------------------------ the engine: one statement, step by step
+function model(s, x) {
+  const h = x && H ? H[x.id] : null, past = h ? h.past : [], plans = fileOf(s, "plan"), read = fileOf(s, "what was read"), tests = fileOf(s, "test"), rep = fileOf(s, "report")[0];
+  const checks = past.filter((p) => p.step === "checked"), duels = past.filter((p) => p.step === "challenged"), out = past.find((p) => p.step === "outside"), mends = past.filter((p) => p.step === "mended" || p.step === "added");
+  const found = checks.reduce((n, p) => n + p.said.length, 0), lastDuel = duels[duels.length - 1], serious = (p) => p.said.filter((q) => q.serious).length, c = x && chosen[x.id];
+  const B = { plan: { name: "Plan", word: s.planned ? "written first" : plans.length ? "no earlier one" : "none found", tone: s.planned ? "pass" : "unk", line: plans.length ? base(plans[0][1].at) : "No plan is on record.", ran: !!plans.length },
+    object: { name: "What was read", word: read.length ? many(read.length, "file") : "not listed", tone: read.length ? "eval" : "unk", line: read.length ? base(read[0][1].at) : "The report names no single file.", ran: !!read.length },
+    tests: { name: "Tests", word: tests.length ? many(tests.length, "file") : "none listed", tone: tests.length ? "eval" : "unk", line: tests.length ? base(tests[0][1].at) : "No test file is listed.", ran: !!tests.length },
+    report: { name: "Report", word: x ? `line ${x.line}` : day(s.date), tone: "eval", line: base(rep[1].at), ran: true } };
+  if (!x) Object.assign(B, { words: { name: "Statement", word: "not yet", tone: "unk", line: "Nobody has drawn the statements out of this report.", ran: false }, cond: { name: "Conditions", word: "not yet", tone: "unk", line: "", ran: false }, code: { name: "Code", word: "not yet", tone: "unk", line: "", ran: false },
+    look: { name: "Simple check", word: "not yet", tone: "unk", line: "", ran: false }, challenge: { name: "Challenge", word: "not yet", tone: "unk", line: "", ran: false }, outside: { name: "Another maker", word: "not yet", tone: "unk", line: "", ran: false }, decide: { name: "Decision", word: "not yet", tone: "unk", line: "There's nothing to decide here yet.", ran: false } });
+  else Object.assign(B, {
+    words: { name: "Statement", word: STRENGTH[x.strength][0], tone: "draft", line: mends.length ? `Reworded ${times(mends.length)}.` : "As first written.", ran: true },
+    cond: { name: "Conditions", word: x.when === "no other condition is given" ? "none given" : "given", tone: x.when === "no other condition is given" ? "unk" : "draft", line: x.when === "no other condition is given" ? "The report gives none." : "When it holds is stated.", ran: true },
+    code: { name: "Code", word: "passed", tone: "pass", line: "The quote is in the report.", ran: true },
+    look: { name: "Simple check", word: found ? many(found, "remark") : checks.length ? "passed" : "did not run", tone: found ? "amber" : checks.length ? "pass" : "unk", line: checks.length ? `${checks[0].by} read it ${times(checks.length)}.` : "It was added after this check.", ran: !!checks.length },
+    challenge: { name: "Challenge", word: !duels.length ? "did not run" : x.pile === "disputed" ? "disputed" : "agreed", tone: !duels.length ? "unk" : x.pile === "disputed" ? "fail" : "pass", line: !duels.length ? "Nobody asked for one." : duels.some(serious) ? `${duels[0].by} objected ${times(duels.filter(serious).length)}.` : `${duels[0].by} found nothing serious.`, ran: !!duels.length },
+    outside: { name: "Another maker", word: !out ? "did not run" : serious(out) ? many(serious(out), "objection") : "agreed", tone: !out ? "unk" : serious(out) ? "fail" : "pass", line: out ? `${out.by} read it.` : "Only a sample goes here.", ran: !!out },
+    decide: { name: "Decision", word: !c ? "waiting" : c.keep ? "keep" : "leave out", tone: !c ? "act" : c.keep ? "pass" : "fail", line: c ? "Decided in this browser." : "Waiting for a person.", ran: true } });
+  B.sign = { name: "Signature", word: "not yet", tone: "unk", line: "No record is signed.", ran: false };
+  const box = (...ks) => ks.map((k) => ({ key: k, ...B[k] }));
+  return { s, x, past, sides: h ? h.sides : [], plans, read, tests, rep, checks, duels, out, mends,
+    columns: [{ title: "Planned", boxes: box("plan"), cross: { id: "ask", to: "the look" } }, { title: "Looked at", short: "Looked", boxes: box("object", "tests", "report"), cross: x ? { id: "quote", to: "the writer" } : null },
+      { title: "Drawn out", short: "Drawn", boxes: box("words", "cond"), cross: x ? { id: "first", to: "the checks" } : null }, { title: "Checked", boxes: box("code", "look", "challenge", "outside"), cross: x ? { id: "final", to: "a person" } : null }, { title: "Decided", boxes: box("decide", "sign"), cross: null }],
+    edges: [["plan", "object"], ["plan", "tests"], ["object", "report"], ["tests", "report"], ["report", "words"], ["report", "cond"], ["words", "code"], ["words", "look"], ["cond", "look"], ...(duels.length ? [["look", "challenge"]] : []), ["words", "challenge"], ["words", "outside"], ["code", "decide"], ["look", "decide"], ["challenge", "decide"], ["outside", "decide"]]
+      .filter(([a, b]) => B[a].ran !== false && B[b].ran !== false).map(([from, to]) => ({ from, to })) };
 }
-function drawStudy(W, H) {
-  const L = layStudy(W), sc = S.scroll.study, s = L.s; S.ext.study = { w: L.w, h: L.h }; if (sc.x === null) sc.x = W < 720 ? L.mid.x - 12 : 0; clamp();
-  const M = L.mid, my = Math.max(84, Math.min(H * 0.42 - M.h / 2, L.h - M.h - 20)), mx = M.x - sc.x, cy = my + M.h / 2, c = COL[s.field];
-  for (const k of L.n) {
-    const x = k.x - sc.x, y = k.y - sc.y + k.h / 2, on = S.pick === k.id || S.hover === k.id;
-    if (y < -200 || y > H + 200) continue;
-    if (k.t === "file") bend(x + k.w, y, mx, cy, on ? 2.5 : 1.5, on ? C.white : alpha(C.file, 0.45));
-    else { const cc = k.t === "part" ? "#5b6879" : k.a.disputed ? C.disputed : C[k.a.strength]; bend(mx + M.w, cy, x, y, on ? 2.5 : 1.2, on ? C.white : alpha(cc, 0.45)); }
-  }
-  for (const k of L.n) {
-    const x = k.x - sc.x, y = k.y - sc.y, on = S.pick === k.id, ho = S.hover === k.id;
-    if (y + k.h < 40 || y > H) continue;
-    stage.rect(x, y, k.w, k.h, on ? C.sel : ho ? "#1b2a46" : k.t === "part" ? C.band : C.card, 5);
-    if (k.t === "file") {
-      text(ROLE[k.role] || k.role, T.s12, x + 10, y + 14, C.file);
-      k.lines.forEach((l, i) => text(l, T.s13, x + 10, y + 33 + i * 17, C.text));
-      if (k.others) { const w = `in ${k.others + 1} studies`; text(w, T.s12, x + k.w - measure(w, T.s12) - 10, y + 14, C.white); }
-    } else {
-      stage.rect(x, y, 4, k.h, k.t === "part" ? "#5b6879" : k.a.disputed ? C.disputed : C[k.a.strength], 2);
-      k.lines.forEach((l, i) => text(l, T.s13, x + 16, y + 17 + i * 17, k.t === "part" ? C.dim : C.text));
-    }
-    if (k.t !== "part") hit(x, Math.max(y, 72), k.w, y + k.h - Math.max(y, 72), k.t === "file" ? { file: k.id, id: k.id, tip: D.files[k.id].at } : { say: k.id, id: k.id });
-  }
-  stage.rect(mx, my, M.w, M.h, c, 7); stage.rect(mx + 2, my + 2, M.w - 4, M.h - 4, "#121c2c", 6);
-  M.lines.forEach((l, i) => text(l, T.b13, mx + 12, my + 20 + i * 18, C.white));
-  text(`${FNAME[s.field]}, ${day(s.date)}`, T.s12, mx + 12, my + M.h - 36, c);
-  text(s.planned ? "Planned before the report" : "No earlier plan on record", T.s12, mx + 12, my + M.h - 17, C.dim, M.w - 20);
-  hit(mx, my, M.w, M.h, { study: s.id, id: s.id });
-  stage.rect(0, 0, W, 72, C.bg);
-  const n = s.says.length, heads = ["Its files", "The study", n ? `What it found: ${n} statements` : "Sections of its report. Statements not drawn out yet"];
-  heads.forEach((h, i) => text(h, T.b13, L.xs[i] - sc.x, 54, C.white, i === 2 ? L.sw : 220));
-  let x = 18; for (const [cc, w] of n ? [[C.measured, STRENGTH.measured], [C.open, STRENGTH.open], ...(s.says.some((a) => a.disputed) ? [[C.disputed, "still disputed"]] : [])] : []) { stage.rect(x, 16, 5, 14, cc, 2); text(w, T.s12, x + 12, 23, C.dim); x += measure(w, T.s12) + 34; }
+const versions = (m) => m.past.filter((p) => p.says);
+function viewEngine() {
+  const s = byId.get(S.study), x = S.say ? says.get(S.say).x : null;
+  if (x && !H) return `<h2>Engine</h2>${state("loading", hint("Loading what happened to this statement."))}`;
+  M = model(s, x);
+  const withSays = D.studies.filter((t) => t.field === s.field && (x ? t.says.length : true)), i = x ? list.indexOf(x.id) : -1, V = versions(M), v = S.ver === null ? V.length - 1 : S.ver, shown = V[v];
+  const label = (t) => `${t.asked}${D.studies.filter((u) => u.asked === t.asked).length > 1 ? ` (${t.id.split(".").pop().replaceAll("_", " ")})` : ""}`;
+  const pickers = choice("Field", "p-field", FIELDS.map(([k, n]) => [k, n]), s.field) + choice("Study", "p-study", withSays.map((t) => [t.id, label(t)]), s.id) + (x ? choice("Statement", "p-say", s.says.map((y, n) => [y.id, `${n + 1} of ${s.says.length}${chosen[y.id] ? (chosen[y.id].keep ? ", keep" : ", leave out") : ""}`]), x.id) : "");
+  const nav = x ? (i > 0 ? action("◀ Previous", { data: { step: -1 } }) : "") + (i < list.length - 1 ? action("Next ▶", { data: { step: 1 } }) : "") : "";
+  const controls = card("", doc(`Change statement <span class="chgnow">${esc(x ? `${s.says.indexOf(x) + 1} of ${s.says.length}` : "")}</span>`, pickers, { cls: "chg", id: "chg", open: !PHONE.matches || S.chg }) + `<span class="nav">${nav}</span>`, { cls: "controls" });
+  const trail = V.length > 1 ? `<p class="trail">${V.map((p, n) => chip(n === 0 ? "First wording" : n === V.length - 1 ? "Now" : `Wording ${n + 1}`, n === v ? "on" : "", { pick: { ver: n }, title: `Show wording ${n + 1} of ${V.length}` })).join(" → ")}</p>` : "";
+  const c = x && chosen[x.id];
+  const head = x ? card("", `<p class="sentence says data">${words(shown.says)}</p><p class="holds"><b>Holds when:</b> <span class="data">${words(conditions(shown.when.split(". ").length > 1 && shown !== V[V.length - 1] ? shown.when.split(". ").slice(1).join(". ") : shown === V[V.length - 1] ? x.when : shown.when))}</span></p>${trail}
+      ${v < V.length - 1 ? `<p class="note">This is an earlier wording. It was changed after a check.</p>` : S.leaving ? `<p class="why"><label for="why">Why leave it out?</label><input id="why" type="text" autocomplete="off" value="${esc((c && c.why) || "")}"></p>${action("Leave it out", { cls: "primary", data: { refuse: 1 } })}${action("Cancel", { data: { cancel: 1 } })}`
+      : `<div class="links-row">${c ? `<span class="done">${chip(c.keep ? "keep" : "leave out", c.keep ? "pass" : "fail")} ${c.keep ? "" : esc(c.why)}</span>${action("Change the decision", { data: { undo: 1 } })}` : action("Keep", { cls: "primary", data: { keep: 1 } }) + action("Leave out", { data: { leave: 1 } })}</div>`}`, { cls: "head" })
+    : card("", `<p class="sentence data">${words(s.asked)}</p><p>This study is listed, with its files. Its statements haven't been drawn out yet.</p>${s.parts.length ? doc("The report's own headings", `<ul>${s.parts.map((p) => `<li class="data">${words(p)}</li>`).join("")}</ul>`) : ""}`, { cls: "head" });
+  return `<h2>Engine</h2>${controls}${head}${hint(x ? "How this statement got here, left to right. Pick a step to see what it was given and what it said." : "What's on record so far. Grey steps haven't happened.")}${boardHtml(M, { sel: S.box, cross: S.cross, col: S.col, crossBody })}`;
+}
+const remark = (q) => `<div class="remark"><p>${chip(q.serious ? "serious" : "small", q.serious ? "fail" : "amber")} <b>${esc(KIND[q.kind] || q.kind || "Remark")}</b></p><p class="data">${words(q.what)}</p></div>`;
+const round = (p, n, of) => `${of > 1 ? `<h3>${["First", "Second", "Third", "Fourth"][n] || `Number ${n + 1}`} time, ${esc(p.by)}</h3>` : `<h3>${esc(p.by)} said</h3>`}${p.said.length ? p.said.map(remark).join("") : "<p>No objection.</p>"}`;
+const fileRow = ([d, f], line) => item(data(base(f.at)), { pick: { file: d }, sub: `${esc(f.repo.split("/")[1])}${f.date ? `, ${day(f.date)}` : ""}${uses.get(d).size > 1 ? `, in ${uses.get(d).size} studies` : ""}` });
+function crossBody(id) {
+  const { s, x, rep } = M, V = versions(M);
+  if (id === "ask") return `<p>The question:</p><blockquote class="data">${words(s.asked)}</blockquote>${M.plans.length ? `<p>${s.planned ? "And a plan, written before the report." : "The plan on record isn't older than the report, so it can't show what was expected beforehand."}</p>${M.plans.map((p) => fileRow(p)).join("")}` : `<p class="note">No plan is on record, so what was expected beforehand isn't known.</p>`}`;
+  if (id === "quote") return `<p>The report's own words, from line ${x.line}:</p><blockquote class="data">${words(x.quote)}</blockquote>${action(`Read line ${x.line} of the report`, { href: gh(rep[1], x.line), cls: "primary" })}`;
+  if (id === "first") return `<p>The statement as it was first written:</p><blockquote class="data">${words(V[0].says)}</blockquote>${fields([["Strength", STRENGTH[V[0].strength][0]], ["Conditions", words(V[0].when)]])}`;
+  return V.length > 1 ? `<p>The statement changed on the way. First:</p><blockquote class="data">${words(V[0].says)}</blockquote><p>Now:</p><blockquote class="data">${words(x.says)}</blockquote>${V[0].when !== V[V.length - 1].when ? `${doc("The conditions changed too", `<p>First: <span class="data">${words(V[0].when)}</span></p><p>Now: <span class="data">${words(V[V.length - 1].when)}</span></p>`)}` : ""}` : `<p>The statement went through unchanged:</p><blockquote class="data">${words(x.says)}</blockquote>`;
+}
+function panelBox(k) {
+  const { s, x, rep } = M, b = M.columns.flatMap((c) => c.boxes).find((y) => y.key === k); if (!b) return;
+  const top = `<h2>${esc(b.name)} ${chip(b.word, b.tone)}</h2>`, off = (t) => side(top + `<p>${t}</p>`);
+  if (k === "sign") return off("Records get signed after a person has decided. None has been signed so far.");
+  if (b.ran === false && ["words", "cond", "code", "decide"].includes(k) || !x && ["look", "challenge", "outside"].includes(k)) return off("This study's statements haven't been drawn out of its report yet.");
+  if (k === "plan") return side(top + (M.plans.length ? `<p>${s.planned ? "Written before the report, so it shows what was expected beforehand." : "The plan on record isn't older than the report."}</p>${M.plans.map((p) => fileRow(p)).join("")}` : "<p>No plan was found for this study. What was expected beforehand isn't known.</p>"));
+  if (k === "object") return side(top + (M.read.length ? `<p>What the study examined.</p>${M.read.map((p) => fileRow(p)).join("")}` : "<p>The report doesn't name one file that it examined.</p>"));
+  if (k === "tests") return side(top + (M.tests.length ? `<p>The tests written for this study.</p>${M.tests.map((p) => fileRow(p)).join("")}` : "<p>No test file is listed with this study.</p>"));
+  if (k === "report") return side(`${top}${x ? `<p>The words this statement rests on:</p><blockquote class="data">${words(x.quote)}</blockquote>${action(`Read line ${x.line} of the report`, { href: gh(rep[1], x.line), cls: "primary" })}` : action("Read the report", { href: gh(rep[1]), cls: "primary" })}<h3>The file</h3>${fileRow(rep)}${kin(s)}`);
+  if (k === "words") return side(`${top}<p class="data">${words(x.says)}</p>${fields([["Strength", x.strength === "measured" ? "The report describes a measurement, a run, a proof or a reading of the thing itself." : "The report reasons its way there."], ["Written by", esc(M.past[0].by)], ["Kind", esc(x.kind)]])}${M.mends.length ? `<h3>Earlier wordings</h3>${versions(M).slice(0, -1).map((p, n) => doc(n ? `Wording ${n + 1}, by ${esc(p.by)}` : `First, by ${esc(p.by)}`, `<p class="data">${words(p.says)}</p>`)).join("")}` : ""}${ceg(s, x)}`);
+  if (k === "cond") return side(`${top}<p class="data">${words(conditions(x.when))}</p>${fields([["Read from", esc(s.repo.split("/")[1])], ["Report written", esc(day(s.date))]])}`);
+  if (k === "code") return side(`${top}<p>Code looked for the quote in the report, word for word, and found it at line ${x.line}. It also checks that each number in the statement is in the report, and that the record is complete.</p><h3>What it was given</h3><p>The statement and the whole report.</p>${ceg(s, x)}`);
+  if (k === "look") return side(top + (M.checks.length ? `<p>A small model read the statement against the report, looking for what was left out, wrong or overstated.</p>${M.checks.map((p, n) => round(p, n, M.checks.length)).join("")}<h3>What it was given</h3><p>The statement, the whole report and the lessons from earlier harvests.</p>` : "<p>This statement was split off later, by a mend. The challenge read it instead.</p>"));
+  if (k === "challenge") return side(top + (M.duels.length ? `<p>A stronger model tried to find fault. It's asked when the simple check or the writer wasn't sure.</p>${M.duels.map((p, n) => round(p, n, M.duels.length)).join("")}${M.sides.map((q) => `<h3>Both sides</h3><p class="data">${words(q.what)}</p>${doc("The objection is right, because", `<p class="data">${words(q.for)}</p>`, { open: true })}${doc("The statement can stand, because", `<p class="data">${words(q.against)}</p>`, { open: true })}`).join("")}<h3>What it was given</h3><p>The statement, the whole report and the lessons. It wasn't told what the simple check said.${M.duels.length > 1 ? " After a serious objection, it's given the study's own tests as well." : ""}</p>` : "<p>The last simple check found nothing wrong and the writer was sure, so no challenge was needed.</p>"));
+  if (k === "outside") return side(top + (M.out ? `<p>A model from another maker read a sample of what had been agreed.</p>${round(M.out, 0, 1)}${M.out.said.some((q) => q.serious) ? `<p class="note">These objections haven't been checked against the report yet.</p>` : ""}` : "<p>Only a sample of the agreed statements is shown to a model from another maker. This one wasn't in it.</p>"));
+  if (k === "decide") { const c = chosen[x.id]; return side(`${top}<p>${c ? (c.keep ? "It's marked to keep." : `It's marked to leave out: ${esc(c.why)}`) : "A person decides whether this counts as a finding."}</p><p class="note">Decisions stay in this browser until they're saved as a file. The harness reads that file, and only then does anything change.</p>${Object.keys(chosen).length ? action("Save the decisions as a file", { data: { save: 1 } }) : ""}`); }
+}
+const kin = (s) => (near.get(s.id).size ? `<h3>Studies that share a file</h3>${[...near.get(s.id)].map((i) => studyRow(byId.get(i))).join("")}` : "");
+const ceg = (s, x) => doc("The CEG row", `${fields([["Type", data(x.row.type)], ["Dimension", data(x.row.dimension)], ["Statement", data(x.id)], ["Signed", "not yet"]])}<h3>Evidence it points to</h3>${x.refs.map((r) => `<p><span class="mono">${esc(r)}</span><br><span class="note">${r === s.digest ? "the study's record" : D.files[r] ? esc(D.files[r].at) : "a stored file"}</span></p>`).join("")}`, { cls: "tech" });
+function panelFile(d) {
+  const f = D.files[d], L = [...uses.get(d)].map((i) => byId.get(i));
+  side(`<h2 class="data">${esc(base(f.at))}</h2>${action("Open it on GitHub", { href: gh(f), cls: "primary" })}<h3>${L.length === 1 ? "In one study" : `In ${L.length} studies`}</h3>${L.map(studyRow).join("")}${doc("The record", fields([["Where", data(f.at)], ["Repository", esc(f.repo)], ["Date", esc(f.date || "not recorded")], ["Fingerprint", `<span class="mono">${esc(d)}</span>`], ["Commit", `<span class="mono">${esc(f.commit)}</span>`]]), { cls: "tech" })}`);
+}
+
+// ------------------------------------------------------------------ the runs
+const runName = (r) => (r.again ? "Second look" : "First read") + (r.done < r.parts && r.again ? ", stopped at its limit" : "") + (r.again && r.parts < D.runs[0].parts ? ", the rest" : "");
+const runChip = (r) => { const n = r.planted.filter((p) => p.seen).length; return r.planted.length ? chip(`${n} of ${r.planted.length} planted mistakes caught`, n === r.planted.length ? "pass" : "amber") : chip("stopped early", "unk"); };
+function viewRuns() {
+  return `<h2>Runs</h2>${hint("Each run reads reports and draws out statements. Mistakes are then planted on purpose, to see whether the checking catches them.")}${FIELDS.map(([k, n, , q]) => {
+    const R = D.runs.filter((r) => r.field === k), L = D.studies.filter((s) => s.field === k);
+    return card(esc(n), `<p>${esc(q)}</p>${R.length ? R.slice().reverse().map((r) => item(esc(runName(r)), { pick: { run: r.id }, sel: S.run === r.id, sub: `${when(r.to)}, $${r.cost.toFixed(2)}`, flag: runChip(r) })).join("") : `<p class="note">${many(L.length, "study", "studies")} listed. No run yet.</p>`}`, { cls: "battery b-" + k });
+  }).join("")}`;
+}
+function panelRun(id) {
+  const r = D.runs.find((y) => y.id === id), n = r.planted.filter((p) => p.seen).length, mine = [...says.values()].filter(({ x }) => x.run === id).length;
+  side(`<h2>${esc(runName(r))}</h2><p>${esc(FNAME[r.field])}, ${when(r.to)}. It finished ${r.done} of ${many(r.parts, "part")}${r.done < r.parts ? " before it reached its limit" : ""}. ${mine ? `${many(mine, "statement")} here come${mine === 1 ? "s" : ""} from it.` : "Later runs replaced its statements."}</p>
+    ${r.planted.length ? `<h3>Planted mistakes</h3><p>${n} of ${r.planted.length} caught.</p>${(() => { const row = (p) => item(esc(PLANT[p.kind] ? PLANT[p.kind][0].toUpperCase() + PLANT[p.kind].slice(1) : p.kind), { pick: says.has(p.of) ? { goto: p.of } : null, flag: chip(p.seen ? "caught" : "missed", p.seen ? "pass" : "fail") }); return [...r.planted.filter((p) => !p.seen).map(row), doc(`The ${n} it caught`, r.planted.filter((p) => p.seen).map(row).join(""))]; })().join("")}` : `<p class="note">No mistakes were planted in this run.</p>`}
+    ${r.outside[0] ? `<h3>A model from another maker</h3><p>${esc(r.who.outside)} read ${r.outside[0]} agreed statements and raised ${many(r.outside[1], "serious objection")}.</p>` : ""}
+    <h3>What it cost</h3><div>${metric(`$${r.cost.toFixed(2)}`, `of a $${r.cap.toFixed(2)} limit`)}</div>${doc("Step by step", fields(Object.entries(r.steps).map(([k, c]) => [STEP[k] || k, `$${c.toFixed(2)}`])))}
+    ${doc("Who did what", fields([["Writing", esc(r.who.writer)], ["Simple check", esc(r.who.checker)], ["Harder mending", esc(r.who.senior)], ["Challenge", esc(r.who.challenger)], ["Both sides", esc(r.who.third)], ["Another maker", esc(r.who.outside)]]))}`);
+}
+
+// ------------------------------------------------------------------ questions and statements, to search
+const MODES = [["questions", "studies"], ["all", "every statement"], ["waiting", "waiting for a decision"], ["open", "argued, not looked at"], ["disputed", "still disputed"], ["outside", "another maker objected"], ["kept", "decided here"]];
+function studyRow(s) {
+  const n = s.says.length, left = s.says.filter((x) => !chosen[x.id]).length;
+  return item(data(s.asked).replace(/`([^`]+)`/g, "$1"), { pick: { study: s.id }, sub: `${FNAME[s.field]}, ${day(s.date)}${D.studies.filter((u) => u.asked === s.asked).length > 1 ? `, ${esc(s.id.split(".").pop().replaceAll("_", " "))}` : ""}`, flag: (s.planned ? chip("planned first", "eval") : "") + (n ? chip(left ? `${many(n, "statement")}` : "all decided", left ? "draft" : "pass") : chip("not read yet", "unk")) });
+}
+const sayRow = ({ x, s }) => item(words(x.says), { pick: { goto: x.id }, cls: "say", sub: `${esc(s.asked)}, ${day(s.date)}`, flag: (x.pile === "disputed" ? chip("still disputed", "fail") : "") + (x.outside ? chip(many(x.outside, "objection"), "fail") : "") + strength(x) });
+function found() {
+  const q = S.q.toLowerCase().split(/\s+/).filter(Boolean), hit = (t) => q.every((w) => t.toLowerCase().includes(w));
+  if (S.mode === "questions") return D.studies.filter((s) => (!S.field || s.field === S.field) && hit(`${s.asked} ${s.id} ${s.parts.join(" ")} ${s.says.map((x) => x.says).join(" ")}`));
+  return [...says.values()].filter(({ x, s }) => (!S.field || s.field === S.field) && hit(`${x.says} ${x.when} ${s.asked} ${x.id}`) && { all: true, waiting: !chosen[x.id], open: x.strength === "open", disputed: x.pile === "disputed", outside: x.outside, kept: chosen[x.id] }[S.mode]);
+}
+function resultsHtml() {
+  const L = found(), Q = S.mode === "questions", row = Q ? studyRow : sayRow;
+  const count = `<p class="note" role="status">${Q ? many(L.length, "study", "studies") : many(L.length, "statement")}</p>`;
+  if (!L.length) return count + state("empty", hint("Nothing matches. Try fewer words, or show something else."));
+  if (Q && !S.q && !S.field) return FIELDS.map(([k, n, , q]) => { const I = L.filter((s) => s.field === k); return card(esc(n), `<p>${esc(q)}</p>${doc(`${many(I.length, "study", "studies")} <span class="dim">${I.filter((s) => s.says.length).length || "none"} read so far</span>`, I.slice().reverse().map(row).join(""), { cls: "runs-group", id: "g-" + k, open: S.open.has("g-" + k) })}`, { cls: "battery b-" + k }); }).join("");
+  return count + L.slice(0, S.shown).map(row).join("") + (L.length > S.shown ? action(`Show ${Math.min(40, L.length - S.shown)} more`, { data: { more: 1 } }) : "");
+}
+const viewQuestions = () => `<h2>Questions</h2>${hint("What each study asked, and what came out of it.")}<div class="find"><input id="q" type="search" placeholder="Search the studies and statements" aria-label="Search the studies and statements" value="${esc(S.q)}">${choice("Show", "mode", MODES, S.mode)}${choice("Field", "q-field", [["", "all"], ...FIELDS.map(([k, n]) => [k, n])], S.field)}</div><div id="list">${resultsHtml()}</div>`;
+
+// ------------------------------------------------------------------ more
+const SHOWN = { cols: ["Writer", "Simple check", "Challenge", "Harder mending", "Both sides", "Another maker", "A person"], rows: [["The question and the report", "yyyyyyy"], ["The plan, where there is one", "yyyyyyy"], ["The statement being checked", "myyyyyy"], ["What a checker objected to", "mnnyynt"], ["The study's own tests", "nnoyont"], ["Lessons from earlier harvests", "yyyynyt"], ["What other studies found", "nnnnnnt"]] };
+const MORE = [["map", "The map", "Every study by date, with lines between those that share a file."], ["shown", "What each step is shown", "Who gets to see what, and what's kept from them."], ["lessons", "Lessons", "How earlier harvests went wrong, and what stops it now."], ["prompts", "Instructions", "The exact words each model is given."]];
+function viewMore() {
+  return `<h2>More</h2>${hint("Views for a closer look.")}${MORE.map(([k, n, w]) => item(n, { pick: { more: k }, sub: w, sel: S.more === k })).join("")}`;
+}
+function panelMore(k) {
+  if (k === "shown") return side(`<h2>What each step is shown</h2><p>No model is shown what another study found. A reader who knows the last answer tends to find it again.</p>${SHOWN.cols.map((c, i) => doc(c, SHOWN.rows.map(([r, v]) => { const t = { y: ["yes", "pass"], m: ["only when mending", "amber"], o: ["if they were opened", "amber"], n: ["never", "unk"], t: ["yes, on this page", "pass"] }[v[i]]; return field(r, chip(...t)); }).join(""), { open: i === 0 })).join("")}`);
+  if (k === "lessons") return side(`<h2>Lessons</h2><p>What went wrong in one harvest is told to the next. What a study found never is.</p>${D.lessons.map((l) => doc(esc(l.says), `${fields([["Kept by", esc(l.kept_by)]])}${l.write ? `<h3>What the writer is told</h3><p>${esc(l.write)}</p>` : ""}${l.look ? `<h3>What the checkers are told</h3><p>${esc(l.look)}</p>` : ""}<h3>Where it was seen</h3><ul>${l.seen.map((z) => `<li class="data">${esc(z)}</li>`).join("")}</ul>`)).join("")}`);
+  side(`<h2>Instructions</h2><p>The exact words each step is given, before the report itself.</p>${D.prompts.map((p) => doc(`${esc(p.name)} <span class="dim">${esc(D.runs[D.runs.length - 1].who[p.by])}</span>`, `<pre class="data">${esc(p.text.trim())}</pre>`)).join("")}`);
 }
 
 // ------------------------------------------------------------------ the panel
 const PHONE = matchMedia("(max-width: 760px)");
-const gh = (f, line) => `https://github.com/${f.repo}/blob/${f.commit}/${f.at.split("/").map(encodeURIComponent).join("/")}${line ? `${/\.md$/.test(f.at) ? "?plain=1" : ""}#L${line}` : ""}`;
-const a = (url, w) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(w)}</a>`;
-function sheet(open) { S.sheet = open; document.body.classList.toggle("sheet-open", open); $("side").style.removeProperty("--drag"); request(); }
-function side(html, open = true) { $("sidebody").innerHTML = html; $("side").scrollTop = 0; sheet(open); }
-function width(w) { document.documentElement.style.setProperty("--sheet-w", Math.round(Math.max(300, Math.min(760, innerWidth * 0.6, w))) + "px"); S.w = w; request(); }
-const studyRow = (s) => item(words(s.asked), { pick: { open: s.id }, sub: `${FNAME[s.field]}, ${day(s.date)}, ${esc(s.id)}` });
-
-function panelStudy(id, open = true) {
-  const s = byId.get(id), kin = [...near.get(id)].map((x) => byId.get(x));
-  side(`<h2 class="data">${words(s.asked)}</h2>
-    ${fields([["Field", esc(FNAME[s.field])], ["Report written", esc(s.date)], ["Plan", s.planned ? "written before the report" : "none found from before the report"], ["Report", a(gh({ repo: s.repo, commit: s.commit, at: s.report }), s.report.split("/").pop())], ["Statements", s.says.length ? `${s.says.length}, all drafts` : "not drawn out yet"]])}
-    ${S.view === "study" && S.id === id ? "" : action("Open this study", { cls: "primary", data: { open: id } })}
-    ${kin.length ? `<h3>Studies that used one of the same files</h3>${kin.map(studyRow).join("")}` : `<p class="note">No other study here used the same files.</p>`}
-    ${doc("The record", fields([["Name", data(s.id)], ["Fingerprint", `<span class="mono">${esc(s.digest)}</span>`], ["Commit read", `<span class="mono">${esc(s.commit)}</span>`]]), { cls: "tech" })}`, open);
-}
-function panelFile(d) {
-  const f = D.files[d], list = [...uses.get(d)].map((x) => byId.get(x));
-  side(`<h2 class="data">${esc(f.at.split("/").pop())}</h2>
-    ${fields([["Where", data(f.at)], ["Repository", esc(f.repo)], ["Date", esc(f.date || "not recorded")]])}
-    ${action("Open it on GitHub", { href: gh(f), cls: "primary" })}
-    <h3>${list.length === 1 ? "Used by one study" : `Used by ${list.length} studies`}</h3>${list.map(studyRow).join("")}
-    ${doc("The record", fields([["Fingerprint", `<span class="mono">${esc(d)}</span>`], ["Commit", `<span class="mono">${esc(f.commit)}</span>`]]), { cls: "tech" })}`);
-}
-function panelSay(id) {
-  const { a: x, s } = says.get(id), rep = D.files[s.refs.find((r) => r[0] === "report")[1]];
-  const row = { attestation_type: x.type, dimension_of: x.kind, record: x.id, evidence_refs: x.refs, signature: null };
-  side(`<p class="says data">${words(x.says)}</p>
-    <p>${chip(STRENGTH[x.strength] || x.strength, x.strength === "measured" ? "pass" : "amber")} ${x.disputed ? chip("still disputed", "fail") : ""} ${chip("draft", "unk")}</p>
-    <h3>It holds when</h3><p class="data">${esc(x.when === "no other condition is given" ? "The report gives no other condition." : x.when).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>
-    <h3>The report's own words</h3><blockquote class="data">${words(x.quote)}</blockquote>
-    ${action(`Read line ${x.line} of the report`, { href: gh(rep, x.line), cls: "primary" })}
-    <h3>From this study</h3>${studyRow(s)}
-    ${doc("The CEG row", `${fields([["Type", data(x.type)], ["Statement", data(x.id)], ["Kind", data(x.kind)], ["Signed", "not yet"]])}
-      <h3>Evidence it points to</h3>${x.refs.map((r) => `<p><span class="mono">${esc(r)}</span><br><span class="note">${r === s.digest ? "the study's record" : D.files[r] ? esc(D.files[r].at) : "a stored file"}</span></p>`).join("")}`, { cls: "tech" })}`);
-}
-function idle() {
-  const n = D.studies.length, m = says.size;
-  side(`<h2>The evidence graph</h2><p>Each dot is one study. Pick one to see its files and what it found.</p>
-    <p>There are ${n} studies so far, and ${m} statements drawn from ${D.studies.filter((s) => s.says.length).length} of them. Every statement points to the line in the report that supports it.</p>
-    <p class="note">The statements are drafts. A person hasn't decided yet which to keep, and no row is signed.</p>
-    ${action("Open a study", { cls: "primary", data: { open: D.studies.filter((s) => s.says.length).sort((p, q) => near.get(q.id).size - near.get(p.id).size)[0].id } })}`, !PHONE.matches);
-}
-
-// ------------------------------------------------------------------ the list of statements
-function found() {
-  const q = S.q.toLowerCase().split(/\s+/).filter(Boolean);
-  return [...says.values()].filter(({ a: x, s }) => (!S.strength || (S.strength === "disputed" ? x.disputed : x.strength === S.strength)) && q.every((w) => (x.says + " " + x.when + " " + s.asked + " " + x.id).toLowerCase().includes(w)));
-}
-function listHtml() {
-  const L = found(), q = S.q.toLowerCase().split(/\s+/).filter(Boolean), other = D.studies.filter((s) => !s.says.length && q.length && !S.strength && q.every((w) => (s.asked + " " + s.parts.join(" ") + " " + s.id).toLowerCase().includes(w)));
-  return `<p class="note" role="status">${L.length === 1 ? "1 statement" : `${L.length} statements`}${other.length ? `, and ${other.length === 1 ? "1 study" : `${other.length} studies`} whose statements aren't drawn out yet` : ""}</p>
-    ${L.slice(0, S.shown).map(({ a: x, s }) => item(words(x.says), { pick: { say: x.id }, sel: S.pick === x.id, sub: `${words(s.asked)}, ${day(s.date)}`, flag: `${x.disputed ? chip("still disputed", "fail") : ""}${chip(STRENGTH[x.strength] || x.strength, x.strength === "measured" ? "pass" : "amber")}` })).join("")}
-    ${L.length > S.shown ? action(`Show ${Math.min(60, L.length - S.shown)} more`, { data: { more: 1 } }) : ""}
-    ${other.slice(0, 40).map(studyRow).join("")}
-    ${L.length + other.length ? "" : hint("Nothing matches. Try fewer or shorter words.")}`;
-}
-function drawList() {
-  if (!$("list")) $("view").innerHTML = `<div class="find"><input id="q" type="search" placeholder="Search the statements and studies" aria-label="Search the statements and studies" value="${esc(S.q)}">${choice("Show", "strength", [["", "all"], ["measured", STRENGTH.measured], ["open", STRENGTH.open], ["disputed", "still disputed"]], S.strength)}</div><div id="list"></div>`;
-  $("list").innerHTML = listHtml();
-}
+function sheet(open) { S.sheet = open; document.body.classList.toggle("sheet-open", open); $("side").style.removeProperty("--drag"); arrows(); }
+function side(html) { $("sidebody").innerHTML = html; $("side").scrollTop = 0; sheet(true); }
+function width(w) { document.documentElement.style.setProperty("--sheet-w", Math.round(Math.max(300, Math.min(760, innerWidth * 0.6, w))) + "px"); S.w = w; arrows(); }
+const arrows = () => requestAnimationFrame(() => { if (S.view === "engine" && M && !PHONE.matches) drawArrows(M, S.box); if (map) map.draw(); });
 
 // ------------------------------------------------------------------ moving around
-function go(view, id, pick, push = true) {
-  if (view === "study" && !byId.has(id)) id = S.id && byId.has(S.id) ? S.id : D.studies.find((s) => s.says.length).id;
-  const fresh = view !== S.view || (view === "study" && id !== S.id);
-  if (view === "study" && id !== S.id) S.scroll.study = { x: null, y: 0 };
-  S.view = view; if (view === "study") S.id = id; S.pick = pick || null; S.hover = null; $("tip").style.display = "none";
-  document.body.dataset.view = view; document.body.classList.toggle("canvasview", view !== "say");
-  $("view").hidden = view !== "say"; $("stagewrap").hidden = view === "say";
-  for (const b of document.querySelectorAll("#tabs button")) { const on = b.dataset.view === view; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }
-  const u = new URL(location.href); u.search = ""; u.searchParams.set("view", view); if (view === "study") u.searchParams.set("id", S.id); if (S.pick) u.searchParams.set("pick", S.pick);
-  if (push && u.href !== location.href) history.pushState(null, "", u);
-  if (view === "say") drawList();
-  if (says.has(S.pick)) { panelSay(S.pick); if (view === "study" && fresh) show(S.pick); }
-  else if (D.files[S.pick]) panelFile(S.pick);
-  else if (view === "study") panelStudy(S.id, !PHONE.matches);
-  else if (byId.has(S.pick)) panelStudy(S.pick);
-  else if (view === "map") idle();
-  else side("", false);
-  request();
+const DOM = { today: viewToday, engine: viewEngine, runs: viewRuns, questions: viewQuestions, more: viewMore };
+function render(keep = true) {
+  const v = $("view"), top = v.scrollTop, bx = $("board") ? $("board").scrollLeft : 0;
+  badge();
+  if (DOM[S.view]) { v.innerHTML = DOM[S.view](); v.scrollTop = keep ? top : 0; if ($("board") && PHONE.matches) $("board").scrollLeft = keep ? bx : 0; }
+  arrows();
 }
-function show(id) { requestAnimationFrame(() => { const k = layStudy(canvas.clientWidth).n.find((x) => x.id === id); if (k) { S.scroll.study.y = k.y - canvas.clientHeight / 2; if (PHONE.matches) S.scroll.study.x = k.x - 20; request(); } }); }
-function act(o) {
-  if (o.by) { S.scroll.map.x += o.by * (canvas.clientWidth - GUT) * 0.8; clamp(); return request(); }
-  if (o.open) return go("study", o.open);
-  if (o.say) return S.view === "say" ? (go("say", null, o.say)) : go("study", says.get(o.say).s.id, o.say);
-  if (o.file) return go("study", S.id, o.file);
-  if (o.study) { S.pick = null; panelStudy(o.study); }
+function panel() {
+  if (S.view === "engine" && S.cross) return side(`<h2>What crossed to ${esc(M.columns.find((c) => c.cross && c.cross.id === S.cross).cross.to)}</h2>${crossBody(S.cross)}`);
+  if (S.view === "engine" && S.box && M) return panelBox(S.box);
+  if (S.view === "runs" && S.run) return panelRun(S.run);
+  if (S.view === "more" && S.more) return panelMore(S.more);
+  if (S.view === "map" && S.study && S.sheet) return panelStudy(S.study);
+  $("sidebody").innerHTML = hint("Pick something to see more about it."); sheet(false);
 }
-const hitAt = (x, y) => { for (let i = hits.length - 1; i >= 0; i--) { const h = hits[i]; if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) return h; } return null; };
-function hover(h, x, y) {
-  const t = $("tip"); canvas.style.cursor = h ? "pointer" : "default";
-  if (h && h.tip) { t.textContent = h.tip; t.style.display = "block"; t.style.left = Math.max(4, Math.min(x + 14, canvas.clientWidth - t.offsetWidth - 6)) + "px"; t.style.top = (y + 18 + t.offsetHeight > canvas.clientHeight ? y - t.offsetHeight - 8 : y + 18) + "px"; } else t.style.display = "none";
-  const id = h ? h.id : null; if (id !== S.hover) { S.hover = id; request(); }
+function panelStudy(id) {
+  const s = byId.get(id);
+  side(`<h2 class="data">${words(s.asked)}</h2><p>${chip(s.says.length ? many(s.says.length, "statement") : "not read yet", s.says.length ? "draft" : "unk")} ${s.planned ? chip("planned first", "eval") : ""}</p>${action("Open it in the Engine", { cls: "primary", data: { study: id } })}${fields([["Field", esc(FNAME[s.field])], ["Report written", esc(day(s.date))]])}${s.says.length ? `<h3>What it found</h3>${s.says.slice(0, 4).map((x) => item(words(x.says), { pick: { goto: x.id } })).join("")}${s.says.length > 4 ? `<p class="note">And ${s.says.length - 4} more, in the Engine.</p>` : ""}` : ""}${kin(s)}`);
 }
-let down = null;
-const xy = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-canvas.addEventListener("pointerdown", (e) => { const [x, y] = xy(e); down = { x, y, sx: S.scroll[S.view].x, sy: S.scroll[S.view].y, moved: false }; canvas.setPointerCapture(e.pointerId); });
-canvas.addEventListener("pointermove", (e) => {
-  const [x, y] = xy(e);
-  if (!down) { if (e.pointerType === "mouse") hover(hitAt(x, y), x, y); return; }
-  if (Math.hypot(x - down.x, y - down.y) > 5) down.moved = true;
-  if (down.moved) { S.scroll[S.view].x = down.sx - x + down.x; S.scroll[S.view].y = down.sy - y + down.y; clamp(); hover(null); canvas.style.cursor = "grabbing"; request(); }
-});
-canvas.addEventListener("pointerup", (e) => { const d = down; down = null; canvas.style.cursor = "default"; if (d && !d.moved) { const h = hitAt(...xy(e)); if (h) act(h); } });
-canvas.addEventListener("pointercancel", () => { down = null; });
-canvas.addEventListener("pointerleave", () => hover(null));
-canvas.addEventListener("wheel", (e) => {
-  const s = S.scroll[S.view], ex = S.ext[S.view] || { h: 0 }, side = e.shiftKey || (!e.deltaX && ex.h <= canvas.clientHeight + 1);
-  s.x += side ? e.deltaY || e.deltaX : e.deltaX; if (!side) s.y += e.deltaY; clamp(); hover(null); request(); e.preventDefault();
-}, { passive: false });
-canvas.addEventListener("keydown", (e) => { const m = { ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60], PageDown: [0, 400], PageUp: [0, -400] }[e.key]; if (m) { const s = S.scroll[S.view]; s.x += m[0]; s.y += m[1]; clamp(); request(); e.preventDefault(); } });
+function url(push) {
+  const u = new URL(location.href), p = new URLSearchParams(); p.set("view", S.view);
+  if (S.view === "engine") { p.set("id", S.say || S.study); if (S.box) p.set("box", S.box); if (S.cross) p.set("cross", S.cross); }
+  if (S.view === "runs" && S.run) p.set("run", S.run); if (S.view === "more" && S.more) p.set("show", S.more); if (S.view === "questions" && S.mode !== "questions") p.set("only", S.mode);
+  u.search = p; if (u.href !== location.href) history[push ? "pushState" : "replaceState"](null, "", u);
+}
+async function go(view, o = {}, push = true) {
+  const moved = view !== S.view || (o.say && o.say !== S.say) || (o.study && o.study !== S.study);
+  if (o.say) { S.say = o.say; S.study = says.get(o.say).s.id; } else if (o.study) { const s = byId.get(o.study); S.study = s.id; S.say = s.says.length ? s.says[0].id : null; }
+  if (view === "engine" && !S.study) { const f = undecided()[0] || [...says.values()][0]; S.say = f.x.id; S.study = f.s.id; }
+  if (moved) { S.ver = null; S.leaving = false; S.col = 0; }
+  S.view = view; S.box = o.box ?? (view === "engine" && moved && !o.cross ? null : o.cross ? null : S.box); S.cross = o.cross || null; S.run = o.run || (view === "runs" && !moved ? S.run : null); S.more = o.more || null;
+  if (o.only) { S.mode = o.only; S.q = ""; S.field = ""; S.shown = 40; }
+  document.body.dataset.view = view; const canvas = view === "map"; document.body.classList.toggle("canvasview", canvas);
+  $("view").hidden = canvas; $("stagewrap").hidden = !canvas; $("tip").style.display = "none";
+  for (const b of document.querySelectorAll("#tabs button")) { const on = b.dataset.view === (view === "map" ? "more" : view); b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }
+  url(push);
+  if (canvas && !map) map = createMap($("stage"), $("tip"), { studies: D.studies, near, fields: FIELDS, pick: (id) => { S.study = id; S.say = null; panelStudy(id); } });
+  if (view === "today") { lastSeen = D.news[D.news.length - 1].at; store.set("seen", lastSeen); }
+  render(!moved);
+  if (view === "engine" && S.say && !H) { H = await (await fetch("data/history.json")).json(); render(false); }
+  panel();
+}
+function badge() {
+  const n = lastSeen ? D.news.filter((x) => x.at > lastSeen).length : 0, b = document.querySelector('#tabs [data-view="today"] .n');
+  b.textContent = n || ""; b.hidden = !n; b.setAttribute("aria-label", many(n, "new result")); document.title = `${n ? `(${n}) ` : ""}CIRIS Study`;
+}
+function decide(v) { const x = says.get(S.say).x; chosen = current(); if (v) chosen[S.say] = { ...v, says: x.says, when: x.full }; else delete chosen[S.say]; store.set("decisions", chosen); S.leaving = false; }
+function save() {
+  const L = Object.entries(chosen), out = { runs: {} };
+  for (const [k, v] of L) { const r = (out.runs[says.get(k).x.run] ??= { keep: [], refuse: {}, read: {} }); if (v.keep) r.keep.push(k); else r.refuse[k] = v.why; r.read[k] = [v.says, v.when]; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1) + "\n"], { type: "application/json" })); a.download = "decisions.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  notice(`Saved ${many(L.length, "decision")} to decisions.json.`);
+}
+let fade = 0;
+function notice(t, act = "") { $("notice").innerHTML = `<span>${esc(t)}</span>${act}`; $("notice").hidden = false; clearTimeout(fade); if (!act) fade = setTimeout(() => { $("notice").hidden = true; }, 5000); }
+function pickOne(o) {
+  if (o.goto) return go("engine", { say: o.goto }); if (o.study) return S.view === "map" ? panelStudy(o.study) : go("engine", { study: o.study }); if (o.run) return go("runs", { run: o.run });
+  if (o.more) return o.more === "map" ? go("map") : go("more", { more: o.more }); if (o.file) return panelFile(o.file); if (o.gate) return panelGate(o.gate);
+  if (o.box) { S.box = o.box; S.cross = null; url(true); render(); return panel(); }
+  if (o.ver !== undefined) { S.ver = o.ver; render(); }
+}
 document.addEventListener("click", (e) => {
-  const p = e.target.closest("[data-pick]"), o = e.target.closest("[data-open]");
-  if (p) act(JSON.parse(p.dataset.pick)); else if (o) go("study", o.dataset.open); else if (e.target.closest("[data-more]")) { S.shown += 60; drawList(); }
-  else if (e.target.closest("#sheetclose, #scrim")) sheet(false); else if (e.target.closest("#rail")) sheet(true);
+  const t = e.target.closest("[data-pick]"), b = e.target.closest("button[data-b=Action], #scrim"), d = b ? b.dataset : {};
+  if (t && !(b && t.contains(b))) return pickOne(JSON.parse(t.dataset.pick));
+  if (!b) return;
+  if (b.id === "sheetclose" || b.id === "scrim") { if (S.view === "engine") { S.box = null; S.cross = null; url(false); render(); } sheet(false); }
+  else if (b.id === "rail") sheet(true);
+  else if (d.goto) go("engine", { say: d.goto, box: d.box }); else if (d.study) go("engine", { study: d.study });
+  else if (d.gate) { const g = D.gates.find((x) => x.id === d.gate).go; go(g.view === "say" ? "questions" : g.view, g); }
+  else if (d.cross) { S.cross = d.cross; S.box = null; url(true); render(); panel(); }
+  else if (d.ecol) { S.col = +d.ecol; const x = $("board"); x.scrollTo({ left: S.col * x.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  else if (d.step) { const i = list.indexOf(S.say) + +d.step; go("engine", { say: list[i], box: S.box }); }
+  else if (d.keep) { decide({ keep: true }); const n = next(); notice("Marked to keep."); if (n) go("engine", { say: n, box: S.box }); else go("today"); }
+  else if (d.leave) { S.leaving = true; render(); $("why").focus(); } else if (d.cancel) { S.leaving = false; render(); }
+  else if (d.refuse) refuse(); else if (d.undo) { decide(null); render(); panel(); } else if (d.save) save();
+  else if (d.more) { S.shown += 40; $("list").innerHTML = resultsHtml(); } else if (d.reload) location.reload();
 });
+const next = () => { const i = list.indexOf(S.say); return list.slice(i + 1).concat(list.slice(0, i)).find((k) => !chosen[k]); };
+function refuse() { const w = $("why").value.trim(); if (!w) { $("why").focus(); return notice("Say why in a few words. The reason is kept with the record."); } decide({ keep: false, why: w }); const n = next(); notice("Marked to leave out."); if (n) go("engine", { say: n, box: S.box }); else go("today"); }
 document.addEventListener("keydown", (e) => {
-  const p = e.target.closest && e.target.closest("[data-pick]");
-  if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); act(JSON.parse(p.dataset.pick)); } else if (e.key === "Escape" && S.sheet) sheet(false);
+  const t = e.target.closest && e.target.closest("[data-pick]");
+  if (t && t.tagName !== "BUTTON" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); return pickOne(JSON.parse(t.dataset.pick)); }
+  if (e.target.id === "why" && e.key === "Enter") return refuse();
+  if (e.key === "Escape" && S.sheet) return $("sheetclose").click();
+  if (["SELECT", "INPUT"].includes(e.target.tagName) || e.target.id === "divider") return;
+  if (S.view === "engine" && S.say && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { const i = list.indexOf(S.say) + (e.key === "ArrowRight" ? 1 : -1); if (list[i]) go("engine", { say: list[i], box: S.box }); }
 });
-document.addEventListener("input", (e) => { if (e.target.id === "q") { S.q = e.target.value; S.shown = 60; drawList(); } });
-document.addEventListener("change", (e) => { if (e.target.id === "strength") { S.strength = e.target.value; S.shown = 60; drawList(); } });
-for (const b of document.querySelectorAll("#tabs button")) b.addEventListener("click", () => go(b.dataset.view, S.pick && says.has(S.pick) ? says.get(S.pick).s.id : byId.has(S.pick) ? S.pick : S.id));
-new ResizeObserver(request).observe($("stagewrap"));
-addEventListener("popstate", fromUrl);
+document.addEventListener("input", (e) => { if (e.target.id === "q") { S.q = e.target.value; S.shown = 40; $("list").innerHTML = resultsHtml(); } });
+document.addEventListener("change", (e) => {
+  const v = e.target.value, f = { mode: () => { S.mode = v; url(false); }, "q-field": () => { S.field = v; } }[e.target.id];
+  if (f) { f(); S.shown = 40; $("list").innerHTML = resultsHtml(); }
+  if (e.target.id === "p-field") { const L = D.studies.filter((s) => s.field === v); go("engine", { study: (L.find((s) => s.says.length) || L[L.length - 1]).id }); }
+  if (e.target.id === "p-study") go("engine", { study: v }); if (e.target.id === "p-say") go("engine", { say: v, box: S.box });
+});
+document.addEventListener("toggle", (e) => { const d = e.target; if (d.id === "chg" && PHONE.matches) S.chg = d.open; if (d.id && d.id.startsWith("g-")) S.open[d.open ? "add" : "delete"](d.id); }, true);
+document.addEventListener("scroll", (e) => { const b = e.target; if (b.id !== "board" || !PHONE.matches) return; S.col = Math.round(b.scrollLeft / b.clientWidth); for (const x of document.querySelectorAll("#estrip [data-ecol]")) x.classList.toggle("on", +x.dataset.ecol === S.col); }, true);
+for (const b of document.querySelectorAll("#tabs button")) b.addEventListener("click", () => go(b.dataset.view));
+addEventListener("resize", arrows); PHONE.addEventListener("change", () => render());
 {
   const dv = $("divider"); let drag = false;
   dv.addEventListener("pointerdown", (e) => { drag = true; dv.setPointerCapture(e.pointerId); e.preventDefault(); });
@@ -302,18 +311,28 @@ addEventListener("popstate", fromUrl);
   dv.addEventListener("pointerup", () => { drag = false; });
   dv.addEventListener("keydown", (e) => { const k = { ArrowLeft: 24, ArrowRight: -24 }[e.key]; if (k) { width((S.w || 400) + k); e.preventDefault(); } });
 }
-function fromUrl() { const q = new URLSearchParams(location.search), v = q.get("view"); go(["map", "study", "say"].includes(v) ? v : "map", q.get("id"), q.get("pick"), false); }
+function fromUrl() {
+  const q = new URLSearchParams(location.search), v = VIEWS.includes(q.get("view")) ? q.get("view") : "today", id = q.get("id"), o = {};
+  if (v === "engine") { if (says.has(id)) o.say = id; else if (byId.has(id)) o.study = id; S.box = null; if (q.get("box")) o.box = q.get("box"); if (q.get("cross")) o.cross = q.get("cross"); }
+  if (v === "runs" && D.runs.some((r) => r.id === q.get("run"))) o.run = q.get("run"); if (v === "more") o.more = q.get("show"); if (v === "questions") { const m = q.get("only"); S.mode = MODES.some((x) => x[0] === m) ? m : "questions"; }
+  return go(v, o, false);
+}
+addEventListener("popstate", fromUrl);
+// an open page asks once a minute whether something finished
+setInterval(async () => {
+  if (document.hidden) return;
+  try { const n = await (await fetch("data/news.json", { cache: "no-store" })).json(); if (n.built !== D.built) notice("New results are in.", action("Show them", { cls: "primary", data: { reload: 1 } })); } catch { /* offline: the page goes on working */ }
+}, 60000);
 
 // ------------------------------------------------------------------ start
 try {
-  const r = await fetch("data.json"); if (!r.ok) throw new Error(`data.json: ${r.status}`);
+  const r = await fetch("data/index.json"); if (!r.ok) throw new Error(`data/index.json: ${r.status}`);
   D = await r.json();
-  const order = ["plan", "what was read", "test", "report"];
-  for (const s of D.studies) { s.asked = s.asked[0].toUpperCase() + s.asked.slice(1); s.refs.sort((p, q) => order.indexOf(p[0]) - order.indexOf(q[0])); byId.set(s.id, s); near.set(s.id, new Set()); for (const x of s.says) says.set(x.id, { a: x, s }); for (const [, f] of s.refs) { if (!uses.has(f)) uses.set(f, new Set()); uses.get(f).add(s.id); } }
+  for (const s of D.studies) { byId.set(s.id, s); near.set(s.id, new Set()); for (const x of s.says) says.set(x.id, { x, s }); for (const [, f] of s.refs) { if (!uses.has(f)) uses.set(f, new Set()); uses.get(f).add(s.id); } }
   for (const set of uses.values()) for (const p of set) for (const q of set) if (p !== q) near.get(p).add(q);
-  $("about").innerHTML = `<p>Everything here comes from public files at fixed versions in CIRISLock, RATCHET and coherence-ratchet. The studies are those repositories' own. AI models drew out the statements, other models checked each one against its report, and code checked that every quote is really there.</p>
-    <p>"Somebody looked" means the report describes a measurement, a run, a proof or a reading of the thing itself. It doesn't say how strong the result is. "Argued" means the report reasons its way there.</p>
-    <p class="note">The page is built from the parts of ${a("https://cirisai.github.io/RATCHET/explorer/", "RATCHET's explorer")}, and the pictures are drawn by holon-draw. How the statements were drawn out is in ${a("https://github.com/CIRISAI/CIRISStudy/blob/main/HARVEST.md", "HARVEST.md")}.</p>`;
-  $("status").textContent = ""; S.ready = true; fromUrl();
-} catch (e) { $("status").textContent = `The graph didn't load (${e.message}). Reload the page to try again.`; S.errors.push(String(e)); }
-window.__graph = S;
+  list = [...says.keys()]; chosen = current();
+  FIELDS.sort((a, b) => D.studies.some((s) => s.field === b[0] && s.says.length) - D.studies.some((s) => s.field === a[0] && s.says.length));
+  $("about").innerHTML = `<p>Everything here comes from public files at fixed versions in CIRISLock, RATCHET and coherence-ratchet. The studies are those repositories' own. The statements are drafts drawn out by AI models. None has been kept by a person or signed.</p><p class="note">Written ${when(D.built)}. The look and the building blocks are ${link("https://cirisai.github.io/RATCHET/explorer/", "RATCHET's explorer")}, the drawing is holon-draw, and the statement of what's in the way follows ${link("https://github.com/CIRISAI/CIRISGrace", "CIRISGrace")}. How statements are drawn out is in ${link("https://github.com/CIRISAI/CIRISStudy/blob/main/HARVEST.md", "HARVEST.md")}.</p>`;
+  $("status").textContent = ""; await fromUrl();
+} catch (e) { console.error(e); $("status").textContent = `The page didn't load (${e.message}). Reload it to try again.`; }
+window.__study = S;
