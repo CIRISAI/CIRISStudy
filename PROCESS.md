@@ -20,7 +20,10 @@ happened in the project this grew out of.
 3. **Stake** (the AI). Say exactly what **thing** you're studying: beans from this packet, on this shelf. Then write
    down every possible answer before you look. That's your **stake**: "2 cm taller or more, music helps. 2 cm shorter or
    more, it hurts. Anything in between, no difference." Say who's going to look, what each of them will and won't be
-   shown, and what you expect them to see, alone and together. *A bar was set after seeing the number it had to judge.*
+   shown, and what you expect them to see, alone and together. Say how likely you think each answer is, and how many
+   runs you'll do. Three is usual when the question is truly open. Do fewer when the answer is nearly certain. Say now
+   what would surprise you enough to run it again, whether or not you'd like the answer. *A bar was set after seeing the
+   number it had to judge.*
 4. **Attack, then freeze** (someone who hasn't seen it). Let them look for holes, once. "What if the music plants get
    more sun?" Use a different kind of AI from the one that wrote it, because two of the same kind miss the same things.
    Ask what's missing, as well as what's wrong. Fix the holes, then seal the paper in an envelope. *A review was run
@@ -29,10 +32,11 @@ happened in the project this grew out of.
    agree. *Something was measured that wasn't the thing named.*
 6. **Check** (the computer). Try to trick the chart: sneak in a plant you know is 2 cm taller. That's a **check**. If
    the chart misses it, fix it, and write down what you changed before you go on. *One check couldn't fail.*
-7. **Run** (the computer). Do it three times, changing something that shouldn't matter each time: who measures, which
-   day, which plant goes first. Then look at all three together. If they agree, you have a **fact**. If they don't,
-   that's a clue, so write it down. Do fewer only if you can show that fewer is enough. *A table came back in 18 minutes
-   that should have taken 195 hours of computer time. Nothing had been computed.*
+7. **Run** (the computer). Do the runs you planned, changing something that shouldn't matter each time: who measures,
+   which day, which plant goes first. If the answer is a big surprise, do the extra runs you promised. Then look at all
+   of them together. If they agree, you have a **fact** about what was measured. If they don't, that's a clue, so write
+   it down. *A table came back in 18 minutes that should have taken 195 hours of computer time. Nothing had been
+   computed.*
 8. **Score** (the computer). Open the envelope. Exactly one answer came true, and it's too late to change what counts.
    *A headline left out a test that had failed.*
 9. **Conclude** (the AI, then a different kind of AI that hasn't seen the work). Say only what you earned. "These beans,
@@ -62,10 +66,10 @@ isn't one of the answers you wrote down, or if anything would go public.
 | **Lesson** | what went wrong before, how to spot it, and what to do | was it used, or is there a reason it doesn't apply? |
 | **Step** | who does what, in what order, and when to stop | was it done, in order? |
 | **Thing** | what you're studying, what it's called, and where its edges are | was the thing measured the thing named? |
-| **Stake** | every possible answer, and what would prove you wrong | was it sealed before the run? |
+| **Stake** | every possible answer, how likely each one is, and what would prove you wrong | was it sealed before the run? |
 | **Instrument** | what you measure with | does a second one, made separately, agree? |
 | **Check** | a trick to test the instrument | did it catch the planted mistake? |
-| **Fact** | what you measured, and under what conditions | did all three agree, and what did they show together? |
+| **Fact** | what you measured, and under what conditions | did all the runs agree, and what did they show together? |
 | **Proof** | what maths has already settled, and what it assumes | does the proof checker accept it? |
 | **Conclusion** | what you can fairly say, how sure you are, and what's left to do | does everything under it still stand? |
 | **Credit** | who got there first | was there a search, and is it written down where? |
