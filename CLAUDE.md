@@ -54,7 +54,7 @@ Decisions already made, so that they aren't reopened by accident:
 | Path | What |
 |---|---|
 | `PROCESS.md` | the eleven steps for new work. A copy is in CIRISHolon: change both together |
-| `HARVEST.md` | the seven steps for past work, the eight fields, the order of work |
+| `HARVEST.md` | the eight steps for past work, the eight fields, the order of work |
 | `LANGUAGE.md` | why the language is split the way it is |
 | `format/` | `ciris/study/0`: the spec, the schema, the checker, examples, tests |
 | `harness/flow.py` | the LangGraph workflow: price, write, check, challenge, stop for a dispute |

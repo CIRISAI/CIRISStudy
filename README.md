@@ -44,7 +44,7 @@ That needs Python and nothing else.
 |---|---|
 | [`PROCESS.md`](PROCESS.md) | the eleven steps, the thirteen things you write down, and the six things you can do with them |
 | [`LANGUAGE.md`](LANGUAGE.md) | how to write it all down so that a person can read it and a computer can check it |
-| [`HARVEST.md`](HARVEST.md) | how past work becomes records: eight fields, seven steps, and the order of work |
+| [`HARVEST.md`](HARVEST.md) | how past work becomes records: eight fields, eight steps, and the order of work |
 | [`format/`](format/FORMAT.md) | the record format, its checker, and real findings written in it |
 | [`harness/`](harness) | the workflow that writes and challenges records, and the store that keeps them |
 | [`fields/`](fields) | what each harvest has found so far |
