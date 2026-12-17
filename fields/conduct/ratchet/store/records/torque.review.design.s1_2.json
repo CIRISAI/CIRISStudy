@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.design.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:31:33-05:00",
+  "harvested": "2026-12-16",
+  "says": "The published 49-line diff is against accord-substituted.txt, not the shipped accord. ciris↔alt is 68 lines and substituted↔alt is 49. The extra 19 lines are the term table.",
+  "about": {
+    "what": "record",
+    "name": "STATUS.md 49-line diff claim"
+  },
+  "when": "RATCHET, torque.review.design, on record 2026-08-07. Verified by line diffs between the ciris, alt, substituted and neutral corpora.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab97a8edad10bae0caa442b418e709c4ea5a1331df15028f489000247f9e57b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/design.md",
+          "at": "line 62"
+        }
+      },
+      "how": "the report says: Verified: ciris↔alt = 68 lines, substituted↔alt = 49, substituted↔neutral = 49, and the two swap line-sets are identical."
+    }
+  ],
+  "native": {
+    "id": "torque.review.design S1",
+    "label": "section"
+  }
+}

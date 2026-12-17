@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.mlp0_1.s0_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-11T23:26:10-06:00",
+  "harvested": "2026-12-16",
+  "says": "For the mlp0 write, a donor that is a different word of the same POS and byte length, from a different story, changes the mean next-byte NLL over the next 8 positions by 0.32 nats. The report gives that as 235 times the 0.0014 nats from the same word's write taken from another story.",
+  "about": {
+    "what": "instrument",
+    "name": "mlp0 write patch ratio"
+  },
+  "when": "RATCHET, kindscope.mlp0_1, on record 2026-11-11. GoldWorm v6 base, one checkpoint, outer_val EXPLORE split only. The mlp0 write is replaced at the word's last byte and the full network is run forward. Δ is the mean next-byte NLL over positions t to t+7, truncated at the window end, minus the unpatched value. Only eligible tokens are patched: the form occurs in at least 2 explore stories and an other-word donor exists. Both donors come from a different story and are seeded. The comparator is the same-word donor, not the self-donor, which gave exactly 0.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4c9e8c6ee96fdc3b461fef6bf859baf48b7a117ee76d0ad5aacb5ad06914f9bb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/MLP0_1_RESULTS.md",
+          "at": "line 19"
+        }
+      },
+      "how": "the report says: another story moves the next 8 bytes by 0.0014 nats, a different same-POS same-length word by 0.32 — 235× more"
+    }
+  ],
+  "native": {
+    "id": "kindscope.mlp0_1 S0",
+    "label": "section"
+  }
+}

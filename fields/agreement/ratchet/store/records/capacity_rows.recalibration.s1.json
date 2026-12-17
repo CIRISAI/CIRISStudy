@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "capacity_rows.recalibration.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-10-13T16:14:18-05:00",
+  "harvested": "2026-12-16",
+  "says": "Values were proposed from data on 2026-10-09 and adopted via CIRISServer#758, folded into #753 and shipping in 0.5.225: sample_gate_rows 20, min_feature_dim 4, n_eff_floor 1.0, target_n_eff 4.5 (down from 8.0), window_rows unchanged at 500. The 4.5 target as a saturation policy is labelled a wager. Under the adopted rule Indeterminate emits nothing.",
+  "about": {
+    "what": "value",
+    "name": "scorer package values"
+  },
+  "when": "RATCHET, capacity_rows.recalibration, on record 2026-10-13. From 6,465 prod attestations, 440 subjects, 2026-08-01 to 2026-10-09. The 4.5 comes from 56 subjects, 53 of them unclaimed-bootstrap. Assumes the server gates on sample_size and bands on n_eff.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0cd879d36a92a31525ac6ce336641177de5f88ca87a1f019f2755616f7b83c49"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/capacity_rows/RECALIBRATION.md",
+          "at": "line 3"
+        }
+      },
+      "how": "the report says: **adopted** via CIRISServer#758, folded into #753 and shipping in **0.5.225** (fixes #757)"
+    }
+  ],
+  "native": {
+    "id": "capacity_rows.recalibration S1",
+    "label": "section"
+  }
+}

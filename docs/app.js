@@ -23,7 +23,8 @@ const KIND = { left_out: "Something was left out", wrong: "It was wrong", strong
 const PLANT = { "number changed": "a number changed", "limit dropped": "a limit dropped", opposite: "a claim reversed", "wrong object": "the wrong thing named", "made general": "a claim made general", "called measured": "an argument called a measurement", "condition dropped": "a condition dropped" };
 const STEP = { write: "Writing", look: "Simple check", conditions: "Check for missing conditions", challenge: "Challenge", mend: "Mending", outside: "Another maker's reading", sides: "Setting out both sides", further: "Going back to the tests" };
 const VIEWS = ["mission", "fields", "study", "needs", "engine", "runs", "questions", "more", "map"], TAB = { study: "fields", engine: "fields", runs: "more", questions: "more", map: "more" };
-const CONF = { high: ["high confidence", "pass"], medium: ["medium confidence", "eval"], low: ["low confidence", "amber"], checking: ["objection open", "unk"], person: ["needs a person", "act"], unread: ["not read yet", "unk"] };
+const CONF = { high: ["high confidence", "pass"], medium: ["medium confidence", "eval"], low: ["low confidence", "amber"], checking: ["objection open", "unk"], person: ["needs a person", "act"], unread: ["not read yet", "unk"], drawn: ["no answer yet", "unk"] };
+const STATUS = { yes: ["yes", "pass"], no: ["no", "fail"], partly: ["partly", "amber"], open: ["not settled", "unk"] };
 const ROUND = { broken: ["broken", "fail"], faults: ["faults found", "amber"], held: ["held", "pass"], declined: ["not attacked", "unk"] };
 const FOUND = { break: ["a break", "fail"], critical: ["a break", "fail"], high: ["serious", "fail"], fault: ["a fault", "amber"], medium: ["a fault", "amber"], "state machine": ["a fault", "amber"], overstated: ["said too much", "unk"], gap: ["left unsaid", "unk"], doc: ["wording", "unk"], wording: ["wording", "unk"], low: ["minor", "unk"] };
 const BY = { machine: ["proved by machine", "pass"], paper: ["proved on paper", "pass"], run: ["tested", "eval"], assumed: ["rests on an assumption", "amber"] };
@@ -51,18 +52,23 @@ let ways = store.get("directions", {});
 const openWays = () => D.directions.filter((w) => !ways[w.id]);
 const waiting = () => disputes().length + openWays().length;
 const conf = (c) => chip(...CONF[c]);
-const why = (x) => ({ high: "It was tried, the tests still pass, and models from two makers agree with it.", medium: "It was tried, the tests still pass, and the models that checked it agree. No other maker's model has read it.",
-  low: x.strength === "open" ? "The report argues it. Nobody ran it." : "It was tried, but not every test of that study passes today.", checking: "Another maker's model objected. The objection hasn't been checked against the report yet.", person: "The models still disagree about it." })[x.conf];
+const why = (x) => ({ high: "It was tried, the tests pass when run again, and models from two makers agree with it.",
+  medium: x.outside === 0 ? "It was tried, and models from two makers agree that the report bears it out. The tests haven't been run again here." : "It was tried, and the tests pass when run again. No other maker's model has read it.",
+  low: x.strength === "open" ? "The report argues it. Nobody ran it." : x.again === "failed" ? "It was tried, but not every test of that study passes today." : "It was tried, but the tests haven't been run again, and no other maker's model has read it.",
+  checking: "Another maker's model objected. The objection hasn't been checked against the report yet.", person: "The models still disagree about it." })[x.conf];
 
 // ------------------------------------------------------------------ a study: its answer, and the rounds that led there
 const attacked = (T) => T.rounds.filter((r) => r.result !== "declined");
 function answer(T) {
+  if (T.end) return esc(T.end.answer);
+  if (T.conf === "drawn") return "The reports have been read. The answer hasn't been drawn yet.";
   if (!T.rounds) return `Not read yet. ${many(T.reports.length, "report is", "reports are")} waiting.`;
   const last = attacked(T).at(-1), n = T.rounds.filter((r) => r.result === "broken" && r !== last).length;
   return last.result === "held" ? `Yes, as far as it has been tried. The last attack, on version ${last.version}, found no break. It was broken in ${many(n, "earlier round")}, and each break was answered.` : `Not yet. The last attack, on version ${last.version}, found ${last.result === "broken" ? "a break" : "faults"}.`;
 }
-const short = (T) => (T.rounds ? `${attacked(T).at(-1).result === "held" ? "Held" : "Failed"} the last of ${attacked(T).length} attacks` : `${many(T.reports.length, "report")} to read`);
-const topicRow = (T) => item(esc(T.asks), { pick: { topic: T.id }, cls: "topic", sub: short(T), flag: conf(T.conf) });
+const short = (T) => (T.end ? esc(T.end.short) : T.conf === "drawn" ? "The reports have been read" : T.rounds ? `${attacked(T).at(-1).result === "held" ? "Held" : "Failed"} the last of ${attacked(T).length} attacks` : `${many(T.reports.length, "report")} to read`);
+const topicRow = (T) => item(esc(T.asks), { pick: { topic: T.id }, cls: "topic", sub: short(T), flag: flagOf(T) });
+const flagOf = (T) => (T.end ? chip(...STATUS[T.end.status]) + " " : "") + (T.end && T.end.status === "open" && T.conf !== "person" ? "" : conf(T.conf));
 const spread = (L) => Object.keys(CONF).map((c) => [c, L.filter((x) => x.conf === c).length]).filter(([, n]) => n);
 function viewMission() {
   const fresh = seenBefore ? D.news.filter((n) => n.at > seenBefore) : [], n = waiting();
@@ -75,6 +81,17 @@ const viewFields = () => `<h2>Fields</h2>${hint("The same studies, by the kind o
 const promiseChips = (p) => p.by.map((b) => chip(...BY[b])).join("");
 function viewStudy() {
   const T = topics.get(S.topic), m = D.missions.find((x) => x.id === T.mission), back = `<p class="crumb">${action(`← ${FNAME[T.field]}`, { data: { to: "fields" } })}</p>`;
+  if (T.end) {
+    const E = T.end, L = T.reports.flatMap((i) => byId.get(i).says), row = (k) => (p, n) => item(words(p.says), { pick: { point: k + n }, sel: S.sub === k + n, flag: chip(many(p.from.length, "statement"), "draft") });
+    return `${back}<h2>${esc(T.asks)}</h2>
+    ${card("", `<p class="sentence">${answer(T)}</p><p>${flagOf(T)} ${E.status === "open" ? "The evidence so far doesn't settle it." : T.conf === "person" ? "The models still disagree about this answer." : "That's the confidence of the weakest point under the answer."}</p><p class="note">Drawn by ${esc(E.by[0])} from ${many(E.of, "statement")}, and checked by ${esc(E.by[1])}, from another maker. Where things stood on ${day(T.to)}.${E.behind ? " Some statements have changed since." : ""}</p>`, { cls: "head" })}
+    <h3>What it rests on</h3>${E.rests_on.map(row("w")).join("")}
+    ${E.against.length ? `<h3>What speaks against it, or limits it</h3>${E.against.map(row("a")).join("")}` : ""}
+    <h3>What would settle it</h3><p class="data next">${words(E.next)}</p>
+    ${E.said[0].length ? doc(`What ${esc(E.by[1])} objected to at first: ${E.said[0].length}`, `<ul>${E.said[0].map((q) => `<li class="data">${words(q.what)}</li>`).join("")}</ul><p class="note">Each was mended, and it then found ${E.said.at(-1).length ? `${E.said.at(-1).length} still open` : "nothing left to object to"}.</p>`) : ""}
+    ${doc(`What was drawn out of it: ${many(L.length, "statement")}`, spread(L).map(([c, n]) => field(many(n, "statement"), `${conf(c)} ${esc(why(L.find((x) => x.conf === c)))} ${action("See them", { data: { conf: c } })}`)).join(""))}
+    ${doc(`The ${many(T.reports.length, "report")}`, T.reports.map((i) => studyRow(byId.get(i))).join(""))}`;
+  }
   if (!T.rounds) return `${back}<h2>${esc(T.asks)}</h2>${card("", `<p class="sentence">${answer(T)}</p><p class="note">Written from ${day(T.since)} to ${day(T.to)}. The answer comes once the harvest has read them.</p>`, { cls: "head" })}
     ${doc(`The ${many(T.reports.length, "report")}`, T.reports.map((i) => studyRow(byId.get(i))).join(""))}`;
   const L = T.reports.flatMap((i) => byId.get(i).says), last = T.rounds.length - 1;
@@ -95,6 +112,10 @@ function panelPromise(n) {
     <h3>What it rests on</h3><p>${[p.by.includes("machine") && "A proof that a computer has checked.", p.by.includes("paper") && "A proof written out by hand. No computer has checked it.", p.by.includes("assumed") && "Something widely believed and not proved.", p.by.includes("run") && "Tests that try to break it and fail."].filter(Boolean).join(" ")}</p>
     ${p.tests.length ? doc(`${many(p.tests.length, "test")} that guard${p.tests.length === 1 ? "s" : ""} it`, `<ul>${p.tests.map((x) => `<li>${inFile(T, x.line, x.name.replaceAll("_", " "))}</li>`).join("")}</ul>`) : ""}
     ${doc("How it's met", `<p class="data">${words(p.how.replace(/\*/g, ""))}</p>`)}${doc("The whole case, in the design's words", `<p class="data">${words(p.state.replace(/\*/g, ""))}</p>`)}`);
+}
+function panelPoint(k) {
+  const T = topics.get(S.topic), against = k[0] === "a", p = T.end[against ? "against" : "rests_on"][+k.slice(1)];
+  side(`<h2>${against ? "A point against, or a limit" : "A point it rests on"}</h2><p class="data">${words(p.says)}</p><h3>It comes from</h3>${p.from.map((i) => { const { x, s } = says.get(i); return item(words(x.says), { pick: { goto: i }, cls: "say", sub: day(s.date), flag: conf(x.conf) }); }).join("")}`);
 }
 function panelRound(v) {
   const T = topics.get(S.topic), r = T.rounds.find((x) => x.version === v), top = r.found.filter((f) => f.weight < 3), rest = r.found.filter((f) => f.weight > 2), next = r.answered || T.rounds[T.rounds.indexOf(r) + 1]?.version;
@@ -160,7 +181,7 @@ function viewEngine() {
   const head = x ? card("", `<p class="sentence says data">${words(shown.says)}</p><p class="holds"><b>Holds when:</b> <span class="data">${words(conditions(shown.when.split(". ").length > 1 && shown !== V[V.length - 1] ? shown.when.split(". ").slice(1).join(". ") : shown === V[V.length - 1] ? x.when : shown.when))}</span></p>${trail}
       ${v < V.length - 1 ? `<p class="note">This is an earlier wording. It was changed after a check.</p>` : S.leaving ? `<p class="why"><label for="why">Why leave it out?</label><input id="why" type="text" autocomplete="off" value="${esc((c && c.why) || "")}"></p>${action("Leave it out", { cls: "primary", data: { refuse: 1 } })}${action("Cancel", { data: { cancel: 1 } })}`
       : x.conf !== "person" ? `<p class="conf">${conf(x.conf)} ${esc(why(x))}</p>` : `<div class="links-row">${c ? `<span class="done">${chip(c.keep ? "keep" : "leave out", c.keep ? "pass" : "fail")} ${c.keep ? "" : esc(c.why)}</span>${action("Change the decision", { data: { undo: 1 } })}` : action("Keep", { cls: "primary", data: { keep: 1 } }) + action("Leave out", { data: { leave: 1 } })}</div>`}`, { cls: "head" })
-    : card("", `<p class="sentence data">${words(s.asked)}</p><p>This study is listed, with its files. Its statements haven't been drawn out yet.</p>${s.parts.length ? doc("The report's own headings", `<ul>${s.parts.map((p) => `<li class="data">${words(p)}</li>`).join("")}</ul>`) : ""}`, { cls: "head" });
+    : card("", `<p class="sentence data">${words(s.asked)}</p><p>${s.read ? "This report was read. It has no finding in it, such as when it only sets out a plan." : "This report is listed, with its files. Its statements haven't been drawn out yet."}</p>${s.parts.length ? doc("The report's own headings", `<ul>${s.parts.map((p) => `<li class="data">${words(p)}</li>`).join("")}</ul>`) : ""}`, { cls: "head" });
   return `${controls}${head}${hint(x ? "How this statement got here, left to right. Pick a step to see what it was given and what it said." : "What's on record so far. Grey steps haven't happened.")}${boardHtml(M, { sel: S.box, cross: S.cross, col: S.col, crossBody })}`;
 }
 const remark = (q) => `<div class="remark"><p>${chip(q.serious ? "serious" : "small", q.serious ? "fail" : "amber")} <b>${esc(KIND[q.kind] || q.kind || "Remark")}</b></p><p class="data">${words(q.what)}</p></div>`;
@@ -177,7 +198,7 @@ function panelBox(k) {
   const { s, x, rep } = M, b = M.columns.flatMap((c) => c.boxes).find((y) => y.key === k); if (!b) return;
   const top = `<h2>${esc(b.name)} ${chip(b.word, b.tone)}</h2>`, off = (t) => side(top + `<p>${t}</p>`);
   if (k === "sign") return off("No record has been signed so far.");
-  if (b.ran === false && ["words", "cond", "code", "decide"].includes(k) || !x && ["look", "challenge", "outside"].includes(k)) return off("This study's statements haven't been drawn out of its report yet.");
+  if (b.ran === false && ["words", "cond", "code", "decide"].includes(k) || !x && ["look", "challenge", "outside"].includes(k)) return off(s.read ? "This report was read, and has no finding in it." : "This report's statements haven't been drawn out yet.");
   if (k === "plan") return side(top + (M.plans.length ? `<p>${s.planned ? "Written before the report, so it shows what was expected beforehand." : "The plan on record isn't older than the report."}</p>${M.plans.map((p) => fileRow(p)).join("")}` : "<p>No plan was found for this study. What was expected beforehand isn't known.</p>"));
   if (k === "object") return side(top + (M.read.length ? `<p>What the study examined.</p>${M.read.map((p) => fileRow(p)).join("")}` : "<p>The report doesn't name one file that it examined.</p>"));
   if (k === "tests") return side(top + (M.tests.length ? `<p>The tests written for this study.</p>${M.tests.map((p) => fileRow(p)).join("")}` : "<p>No test file is listed with this study.</p>"));
@@ -188,7 +209,7 @@ function panelBox(k) {
   if (k === "look") return side(top + (M.checks.length ? `<p>A small model read the statement against the report, looking for what was left out, wrong or overstated.</p>${M.checks.map((p, n) => round(p, n, M.checks.length)).join("")}<h3>What it was given</h3><p>The statement, the whole report and the lessons from earlier harvests.</p>` : "<p>This statement was split off later, by a mend. The challenge read it instead.</p>"));
   if (k === "challenge") return side(top + (M.duels.length ? `<p>A stronger model tried to find fault. It's asked when the simple check or the writer wasn't sure.</p>${M.duels.map((p, n) => round(p, n, M.duels.length)).join("")}${M.sides.map((q) => `<h3>Both sides</h3><p class="data">${words(q.what)}</p>${doc("The objection is right, because", `<p class="data">${words(q.for)}</p>`, { open: true })}${doc("The statement can stand, because", `<p class="data">${words(q.against)}</p>`, { open: true })}`).join("")}<h3>What it was given</h3><p>The statement, the whole report and the lessons. It wasn't told what the simple check said.${M.duels.length > 1 ? " After a serious objection, it's given the study's own tests as well." : ""}</p>` : "<p>The last simple check found nothing wrong and the writer was sure, so no challenge was needed.</p>"));
   if (k === "outside") return side(top + (M.out ? `<p>A model from another maker read the statement against the report.</p>${M.outs.map((p, n) => round(p, n, M.outs.length)).join("")}${M.outs.length > 1 ? `<p class="note">What it objected to went back to the stronger model, with the study's own tests. Then it looked once more.</p>` : x.conf === "checking" ? `<p class="note">These objections haven't been checked against the report yet.</p>` : ""}` : "<p>This statement hasn't been shown to a model from another maker.</p>"));
-  if (k === "decide" && x.conf !== "person") return side(`${top}<p>${esc(why(x))}</p><h3>How it's set</h3>${fields([["High", "It was tried, the study's tests still pass, and models from two makers agree."], ["Medium", "The same, but only one maker's models have read it."], ["Low", "It's argued and not tried, or a test no longer passes."], ["None yet", "Another maker's model objected, and the objection is still to be checked."]])}<p class="note">Nobody has to approve it. A person is asked only when the models can't settle it.</p>`);
+  if (k === "decide" && x.conf !== "person") return side(`${top}<p>${esc(why(x))}</p><h3>How it's set</h3>${fields([["High", "It was tried, the tests pass when run again, and models from two makers agree."], ["Medium", "It was tried, and only one of those two checks has been done."], ["Low", "It's argued and not tried, or a test no longer passes."]])}<p class="note">Nobody has to approve it. A person is asked only when the models can't settle it.</p>`);
   if (k === "decide") { const c = chosen[x.id]; return side(`${top}<p>${c ? (c.keep ? "It's marked to keep." : `It's marked to leave out: ${esc(c.why)}`) : "A person decides whether this counts as a finding."}</p><p class="note">Decisions stay in this browser until they're saved as a file. The harness reads that file, and only then does anything change.</p>${Object.keys(chosen).length ? action("Save the decisions as a file", { data: { save: 1 } }) : ""}`); }
 }
 const kin = (s) => (near.get(s.id).size ? `<h3>Reports that share a file</h3>${[...near.get(s.id)].map((i) => studyRow(byId.get(i))).join("")}` : "");
@@ -220,7 +241,7 @@ function panelRun(id) {
 const MODES = [["questions", "reports"], ["all", "every statement"], ["high", "high confidence"], ["medium", "medium confidence"], ["low", "low confidence"], ["checking", "objection open"], ["person", "needs a person"]];
 function studyRow(s) {
   const n = s.says.length;
-  return item(data(s.asked).replace(/`([^`]+)`/g, "$1"), { pick: { study: s.id }, sub: `${day(s.date)}${D.studies.filter((u) => u.asked === s.asked).length > 1 ? `, ${esc(s.id.split(".").pop().replaceAll("_", " "))}` : ""}`, flag: (s.planned ? chip("planned first", "eval") : "") + (n ? chip(many(n, "statement"), "draft") : chip("not read yet", "unk")) });
+  return item(data(s.asked).replace(/`([^`]+)`/g, "$1"), { pick: { study: s.id }, sub: `${day(s.date)}${D.studies.filter((u) => u.asked === s.asked).length > 1 ? `, ${esc(s.id.split(".").pop().replaceAll("_", " "))}` : ""}`, flag: (s.planned ? chip("planned first", "eval") : "") + (n ? chip(many(n, "statement"), "draft") : chip(s.read ? "no finding" : "not read yet", "unk")) });
 }
 const sayRow = ({ x, s }) => item(words(x.says), { pick: { goto: x.id }, cls: "say", sub: `${esc(topicOf.get(s.id).asks)}, ${day(s.date)}`, flag: conf(x.conf) });
 function found() {
@@ -267,7 +288,7 @@ function render(keep = true) {
 function panel() {
   if (S.view === "engine" && S.cross) return side(`<h2>What crossed to ${esc(M.columns.find((c) => c.cross && c.cross.id === S.cross).cross.to)}</h2>${crossBody(S.cross)}`);
   if (S.view === "engine" && S.box && M) return panelBox(S.box);
-  if (S.view === "study" && S.sub) return S.sub[0] === "r" ? panelRound(+S.sub.slice(1)) : panelPromise(+S.sub.slice(1));
+  if (S.view === "study" && S.sub) return S.sub[0] === "w" || S.sub[0] === "a" ? panelPoint(S.sub) : S.sub[0] === "r" ? panelRound(+S.sub.slice(1)) : panelPromise(+S.sub.slice(1));
   if (S.view === "runs" && S.run) return panelRun(S.run);
   if (S.view === "more" && S.more) return panelMore(S.more);
   if (S.view === "map" && S.study && S.sheet) return panelStudy(S.study);
@@ -275,7 +296,7 @@ function panel() {
 }
 function panelStudy(id) {
   const s = byId.get(id);
-  side(`<h2 class="data">${words(s.asked)}</h2><p>${chip(s.says.length ? many(s.says.length, "statement") : "not read yet", s.says.length ? "draft" : "unk")} ${s.planned ? chip("planned first", "eval") : ""}</p>${action("Open it in the Engine", { cls: "primary", data: { study: id } })}${fields([["Field", esc(FNAME[s.field])], ["Report written", esc(day(s.date))]])}${s.says.length ? `<h3>What it found</h3>${s.says.slice(0, 4).map((x) => item(words(x.says), { pick: { goto: x.id } })).join("")}${s.says.length > 4 ? `<p class="note">And ${s.says.length - 4} more, in the Engine.</p>` : ""}` : ""}${kin(s)}`);
+  side(`<h2 class="data">${words(s.asked)}</h2><p>${chip(s.says.length ? many(s.says.length, "statement") : s.read ? "no finding in it" : "not read yet", s.says.length ? "draft" : "unk")} ${s.planned ? chip("planned first", "eval") : ""}</p>${action("Open it in the Engine", { cls: "primary", data: { study: id } })}${fields([["Field", esc(FNAME[s.field])], ["Report written", esc(day(s.date))]])}${s.says.length ? `<h3>What it found</h3>${s.says.slice(0, 4).map((x) => item(words(x.says), { pick: { goto: x.id } })).join("")}${s.says.length > 4 ? `<p class="note">And ${s.says.length - 4} more, in the Engine.</p>` : ""}` : ""}${kin(s)}`);
 }
 function url(push) {
   const u = new URL(location.href), p = new URLSearchParams(); p.set("view", S.view);
@@ -318,7 +339,7 @@ function save() {
 let fade = 0;
 function notice(t, act = "") { $("notice").innerHTML = `<span>${esc(t)}</span>${act}`; $("notice").hidden = false; clearTimeout(fade); if (!act) fade = setTimeout(() => { $("notice").hidden = true; }, 5000); }
 function pickOne(o) {
-  if (o.goto) return go("engine", { say: o.goto }); if (o.topic) return go("study", { topic: o.topic }); if (o.round) return go("study", { topic: S.topic, sub: "r" + o.round }); if (o.promise) return go("study", { topic: S.topic, sub: "p" + o.promise }); if (o.study) return S.view === "map" ? panelStudy(o.study) : go("engine", { study: o.study }); if (o.run) return go("runs", { run: o.run });
+  if (o.goto) return go("engine", { say: o.goto }); if (o.topic) return go("study", { topic: o.topic }); if (o.round) return go("study", { topic: S.topic, sub: "r" + o.round }); if (o.point) return go("study", { topic: S.topic, sub: o.point }); if (o.promise) return go("study", { topic: S.topic, sub: "p" + o.promise }); if (o.study) return S.view === "map" ? panelStudy(o.study) : go("engine", { study: o.study }); if (o.run) return go("runs", { run: o.run });
   if (o.more) return ["map", "runs", "questions"].includes(o.more) ? go(o.more, { topic: null }) : go("more", { more: o.more }); if (o.file) return panelFile(o.file); if (o.gate) return panelGate(o.gate);
   if (o.box) { S.box = o.box; S.cross = null; url(true); render(); return panel(); }
   if (o.ver !== undefined) { S.ver = o.ver; render(); }

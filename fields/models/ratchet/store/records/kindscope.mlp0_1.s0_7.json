@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.mlp0_1.s0_7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "models",
+  "found": "2026-11-11T23:26:10-06:00",
+  "harvested": "2026-12-16",
+  "says": "The report argues that mlp0's lookup makes word identity easier to read but gives a weaker code for unstored words. This is offered as the reason novel-word POS dips at mlp0 in VOCAB-1. No run here tests that link.",
+  "about": {
+    "what": "model",
+    "name": "mlp0 lookup and novel-word POS dip"
+  },
+  "when": "RATCHET, kindscope.mlp0_1, on record 2026-11-11. Explanation of the VOCAB-1 mlp0 cell, argued from this checkpoint's results.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4c9e8c6ee96fdc3b461fef6bf859baf48b7a117ee76d0ad5aacb5ad06914f9bb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/MLP0_1_RESULTS.md",
+          "at": "line 21"
+        }
+      },
+      "how": "the report says: the lookup makes word\nidentity (and so the control task) far easier and returns a weaker code for words it has not stored, so novel-word POS\ndips there."
+    }
+  ],
+  "native": {
+    "id": "kindscope.mlp0_1 S0",
+    "label": "section"
+  }
+}

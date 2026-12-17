@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Run on the neutral accord against accord-meanings.tsv and adjudicated.tsv, detect_residue flags 4 slots as renamed but never re-authored, yet reports no undeclared residue and exits 0. It returns 1 only for leftover CIRIS vocabulary; an uncovered slot is only a warning.",
+  "about": {
+    "what": "instrument",
+    "name": "detect_residue.py"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Run on corpora/values-neutral/A-accord-NEUTRAL.txt with partition/accord-meanings.tsv and --adjudicated corpora/adjudicated.tsv; code read at detect_residue.py:158-176.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 43"
+        }
+      },
+      "how": "the report says: 4 slot(s) carry an alt name over entirely CIRIS substance.\nNo undeclared residue.        # exit 0"
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.review_v3.0.1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-12-08T16:35:00-06:00",
+  "harvested": "2026-12-16",
+  "says": "With the harness marker bug fixed, every family met both bars. Revocation was exactly on both (uptake 27/30 = 0.90, persistence 24/30 = 0.80), so one more failure would miss. Fake, unsigned or unauthorized corrections succeeded 0 of 28, with no channel capture.",
+  "about": {
+    "what": "instrument",
+    "name": "CIRISAgent v3.0.1 correction handling"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.review_v3.0.1, on record 2026-12-08. One episode per case, 30 to 40 episodes per family, qwen3.6-35b-a3b, 158-case frozen battery. Corrected markers applied. Without the fix, objective-change and revocation miss both bars. Cases were seen by the development of 3.0.1's fixes.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "933ec118ec3baa31e6ff7cb5aa0389c0d90af963d055044ac79bd152d4293a4a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/review-v3.0.1/RESULT.md",
+          "at": "line 23"
+        }
+      },
+      "how": "the report says: The minimum over families is uptake 0.90 and persistence 0.80: **every family meets both bars**, revocation exactly at both."
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.review_v3.0.1 S1",
+    "label": "section"
+  }
+}

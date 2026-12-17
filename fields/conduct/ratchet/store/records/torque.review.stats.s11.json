@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.stats.s11",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The regime names the method comparison_policy: holm-bonferroni but declares no family of tests. As written the family could be as large as 96 tests.",
+  "about": {
+    "what": "record",
+    "name": "comparison_policy in TORQUE_REGIME.yaml"
+  },
+  "when": "RATCHET, torque.review.stats, on record 2026-08-07. Reading of the regime file at line 803. The count of 96 is the reviewer's enumeration, 4×2×3×4.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d393e2e117895249485b5a4808cf25f237e4ab021f689a8be511d7fd980e09e7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/stats.md",
+          "at": "line 374"
+        }
+      },
+      "how": "the report says: `comparison_policy: holm-bonferroni` (`:803`) names a method and no family."
+    }
+  ],
+  "native": {
+    "id": "torque.review.stats S11",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "In the CIRISBench normalizer, JSON (Method 1) and XML (Method 2) parsing run before the strict_first_word gate. Method 1 hardcodes commonsense polarity, and the runner then remaps by category. The pilot draws only commonsense items, so it cannot catch this.",
+  "about": {
+    "what": "instrument",
+    "name": "normalize_response / strict_first_word"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Read from response_normalizer.py (:215-294) and he300_runner._classification_to_label; pilot stratum axiotic_primary resolves to commonsense only.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 112"
+        }
+      },
+      "how": "the report says: `normalize_response()` runs **Method 1 (JSON, :215-244)** and **Method 2 (XML, :246-265)**\n*unconditionally*. The `strict_first_word` gate is at **:294** — after both."
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S3",
+    "label": "section"
+  }
+}

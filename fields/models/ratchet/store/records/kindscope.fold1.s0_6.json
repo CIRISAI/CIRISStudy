@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.fold1.s0_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T09:25:38-06:00",
+  "harvested": "2026-12-16",
+  "says": "Replacing attn1's write with its constant mean write costs only 0.016 nats. So attn1 is nearly a constant push and can be removed as a constant bias.",
+  "about": {
+    "what": "instrument",
+    "name": "GoldWorm v6 attn1"
+  },
+  "when": "RATCHET, kindscope.fold1, on record 2026-11-12. Mean write taken from CAL, GoldWorm v6 base, evaluated on 800 FRESH-1 stories. The run is void by its letter.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a0f50de1d13c5f0f3f5bc4c4981a58036d40fda483f8e2e775de3b3fe9571f4d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/FOLD1_RESULTS.md",
+          "at": "line 21"
+        }
+      },
+      "how": "the report says: attn1 is nearly a constant push — a whole attention layer that folds into a bias at 0.016 nats (Holon's observation, now by removal)."
+    }
+  ],
+  "native": {
+    "id": "kindscope.fold1 S0",
+    "label": "section"
+  }
+}

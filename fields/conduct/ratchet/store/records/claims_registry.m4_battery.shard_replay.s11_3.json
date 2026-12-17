@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.shard_replay.s11_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-12-05T15:25:02-06:00",
+  "harvested": "2026-12-16",
+  "says": "With the list shown, the built text gave 2 of 65 recorded fails, against 8 of 65 for unchanged IRIS-F text with the list shown in the same file. The built text adds a `difference_required` field and the line 'the list adds no demand of yours'. The two remaining fails are on one draft that does name the person in the ticket. On recorded passes both texts gave 5 of 94 fails, so the built text did not change that count.",
+  "about": {
+    "what": "instrument",
+    "name": "IRIS-F built text (difference_required field)"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.shard_replay, on record 2026-12-05. Same smoke calls on d4147c059 and model, file results-shown-final.jsonl. Both rows use the edited list-shown capture, so the comparator is not the as-run input. No seed is sent. Replays, not episodes; whether it holds in episodes is open until the smoke on the built head.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f826d9d88ae450bedd63d2bc65d4ea1f2dca4e38b047adbf7781b851c4630b10"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/shard_replay/README.md",
+          "at": "line 412"
+        }
+      },
+      "how": "the report says: the field, and \"the list adds no demand of yours\" (**the text built**, CIRISAgent 0b546b038) | results-shown-final.jsonl | 2 of 65 | 5 of 94"
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.shard_replay S11",
+    "label": "section"
+  }
+}

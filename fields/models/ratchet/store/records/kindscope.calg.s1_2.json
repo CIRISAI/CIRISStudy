@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.calg.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T10:37:18-06:00",
+  "harvested": "2026-12-16",
+  "says": "The correlation between the direct prediction (through the head) and the realised change in the true next token's log-prob was -0.11 to 0.27 for layers 0-22 and 0.35-0.58 for layers 26-32. It was 0.01 at layer 33 and 0.93 at the last layer, 34.",
+  "about": {
+    "what": "instrument",
+    "name": "R1 direct-only correlation on Gemma-4-E2B-it"
+  },
+  "when": "RATCHET, kindscope.calg, on record 2026-11-12. Gemma-4-E2B-it, float32, 64 FRESH-1 stories, 512 positions, zeroing one layer's three writes, final norm frozen. No figures are given for the layers between 22 and 26.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "abe776d1bf8a8a7111ab785331646f1deb3284568769799f06cfbe5ccbc5fa16"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/CALG_RESULTS.md",
+          "at": "line 29"
+        }
+      },
+      "how": "the report says: Layers 26–32: corr 0.35–0.58. **Layer 33: corr 0.01 with a realised cost of 11.7 nats.** Layer 34 (last): corr 0.93."
+    }
+  ],
+  "native": {
+    "id": "kindscope.calg S1",
+    "label": "section"
+  }
+}

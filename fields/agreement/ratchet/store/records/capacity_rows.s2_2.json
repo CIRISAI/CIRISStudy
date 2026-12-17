@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "capacity_rows.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-10-08T20:56:35-05:00",
+  "harvested": "2026-12-16",
+  "says": "All 6,465 scores are 0.0. The count of 6,465 matches the export delivered on 2026-10-09, not the 6,315 rows counted in the canonical read of 2026-10-08.",
+  "about": {
+    "what": "record",
+    "name": "capacity scores"
+  },
+  "when": "RATCHET, capacity_rows, on record 2026-10-08. The 6,465 rows of the scoring export delivered 2026-10-09 (checksums verified). Scores were produced with the shipped values: gate 20 and placeholder target_n_eff 8.0, before the recalibration package.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d1beee24a7be53bbc8b682d673ec23ac290fc96a83455230115431da165cc330"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/capacity_rows/README.md",
+          "at": "line 45"
+        }
+      },
+      "how": "the report says: **All 6,465 scores are 0.0.**"
+    }
+  ],
+  "native": {
+    "id": "capacity_rows S2",
+    "label": "section"
+  }
+}

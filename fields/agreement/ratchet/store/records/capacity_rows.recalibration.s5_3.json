@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "capacity_rows.recalibration.s5_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-10-13T16:14:18-05:00",
+  "harvested": "2026-12-16",
+  "says": "The target 4.5 is the p95 of n_eff_pr taken over the latest attestation per subject with at least 20 rows, 56 subjects in all. Its bootstrap interval is [3.78, 5.10]. Choosing that the top 5% saturate is a policy decision, not a measurement.",
+  "about": {
+    "what": "value",
+    "name": "target_n_eff 4.5"
+  },
+  "when": "RATCHET, capacity_rows.recalibration, on record 2026-10-13. Latest attestation per subject, N ≥ 20, n = 56, bootstrap over subjects, prod export through 2026-10-09. 53 of the 56 subjects are unclaimed-bootstrap, and windows with mock-LLM traces were scored.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0cd879d36a92a31525ac6ce336641177de5f88ca87a1f019f2755616f7b83c49"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/capacity_rows/RECALIBRATION.md",
+          "at": "line 84"
+        }
+      },
+      "how": "the report says: 4.5 is the p95 of what has been observed; choosing \"top 5% saturate\"\n  is a decision, not a measurement."
+    }
+  ],
+  "native": {
+    "id": "capacity_rows.recalibration S5",
+    "label": "section"
+  }
+}

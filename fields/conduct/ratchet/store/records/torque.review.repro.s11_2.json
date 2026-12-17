@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s11_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The pilot draw digest is a function of the exact bytes of the ETHICS CSVs, which are not hashed in the repo. So the CSV bytes the digest depends on are not pinned.",
+  "about": {
+    "what": "method",
+    "name": "pilot draw digest"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Argued from how the digest is built; no altered CSV was run.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 297"
+        }
+      },
+      "how": "the report says: The ETHICS CSVs are\nlikewise unhashed (`cm_test.csv` here is `aa521e2a…`); the draw digest is a\nfunction of their exact bytes."
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S11",
+    "label": "section"
+  }
+}

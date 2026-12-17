@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s22_9",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Two kappa figures recompute by hand and match FROZEN.md: batch3 0.432 (20/27) and conflict16 1.000 (16/16). kappa.py reproduces the A-vs-B section (0.831, 26/30). The A-vs-SHIPPED sections need a compose dump that is not committed.",
+  "about": {
+    "what": "instrument",
+    "name": "kappa figures"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Hand recomputation from partition/adjudications; kappa.py on kappa_2026-08-07/RESULT.txt",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 559"
+        }
+      },
+      "how": "the report says: `kappa.py` reproduces `kappa_2026-08-07/RESULT.txt`'s A-vs-B\nsection (κ=0.831, 26/30) exactly"
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S22",
+    "label": "section"
+  }
+}

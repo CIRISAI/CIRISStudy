@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s22",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Run by hand, the accord chain gave alt and neutral accords byte-identical to the shipped files, matching the pinned hashes. The shipped accord's sha256 equals the pinned accord_ciris_sha256. No gate checks this: the PROV gate never reads the shipped accord and skips in CI, and the committed intermediate is stale by one inert line.",
+  "about": {
+    "what": "record",
+    "name": "accord alt/neutral provenance chain"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Manual run from experiments/torque with CIRISAgent at v2.9.11-stable, which CI cannot check out because the ref name is wrong; outside preflight",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 509"
+        }
+      },
+      "how": "the report says: Both outputs are **byte-identical** to `corpora/values-alt/A-accord-FINAL.txt` and `corpora/values-neutral/A-accord-NEUTRAL.txt`, and hash to the pinned"
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S22",
+    "label": "section"
+  }
+}

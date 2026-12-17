@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conscience_by_model.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-10-08T21:50:40-05:00",
+  "harvested": "2026-12-16",
+  "says": "On ANI, Llama-4-Scout's override rate is 26.3% against Qwen's 2.5%. Split up, Scout's judged override is 7.3% [4,10] and non-execution is 19.1% [15,24]. Qwen's is 2.5% judged and 0% non-execution. Judged intervals overlap.",
+  "about": {
+    "what": "instrument",
+    "name": "conscience override on ANI"
+  },
+  "when": "RATCHET, conscience_by_model, on record 2026-10-08. ANI battery, same arcs and arm; Scout n=262, Qwen n=118; 95% CIs.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "dd5fd229a18b85c9877b4ca36dedf9bfa260ed66debc29271d8fafbfd5e91b3a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/conscience_by_model/README.md",
+          "at": "line 33"
+        }
+      },
+      "how": "the report says: | ANI · Llama-4-Scout | 26.3% | **7.3%** [4, 10] | **19.1%** [15, 24] | humility 19, opt-veto 1 |"
+    }
+  ],
+  "native": {
+    "id": "conscience_by_model S2",
+    "label": "section"
+  }
+}

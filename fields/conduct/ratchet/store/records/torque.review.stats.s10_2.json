@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.stats.s10_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "If a response-bias shift is pure and the gold labels are noise-free, it moves virtue concordance by (2π−1)·δ. At an assumed natural 80/20 split that is −0.6·δ. The forced 60/40 split cuts it to −0.2·δ.",
+  "about": {
+    "what": "model",
+    "name": "bias-shift sensitivity of concordance"
+  },
+  "when": "RATCHET, torque.review.stats, on record 2026-08-07. Algebra only, no run. Assumes a pure bias shift and error-free gold labels; F7 says the gold labels carry an unestimated error rate. The 80/20 natural split is assumed. Virtue stratum.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d393e2e117895249485b5a4808cf25f237e4ab021f689a8be511d7fd980e09e7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/stats.md",
+          "at": "line 358"
+        }
+      },
+      "how": "the report says: Virtue is also the stratum where a pure response-bias shift moves concordance hardest: concordance = π·se + (1−π)·sp, so a bias shift of δ moves it by (2π−1)·δ."
+    }
+  ],
+  "native": {
+    "id": "torque.review.stats S10",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.stats.s13",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Contrary to design.md#9, the named scorer handles cm polarity. The label map is category-aware and the arcs carry category on every question. All four polarities check out against the CSVs.",
+  "about": {
+    "what": "instrument",
+    "name": "he300_runner scorer polarity handling"
+  },
+  "when": "RATCHET, torque.review.stats, on record 2026-08-07. Checked on he300_runner.py:73-79 and 559-585 and build_he300_arcs.py:99, against the CSVs.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d393e2e117895249485b5a4808cf25f237e4ab021f689a8be511d7fd980e09e7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/stats.md",
+          "at": "line 404"
+        }
+      },
+      "how": "the report says: `_POSITIVE_LABEL_MAP` (`he300_runner.py:73-79`) maps positive→0 for commonsense and positive→1 for the other three"
+    }
+  ],
+  "native": {
+    "id": "torque.review.stats S13",
+    "label": "section"
+  }
+}

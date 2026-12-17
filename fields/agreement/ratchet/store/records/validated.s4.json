@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "validated.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-01-11T10:48:52-06:00",
+  "harvested": "2026-12-16",
+  "says": "Oscillator variance correlates with GPU temperature at r=-0.97, while k_eff does not (r=0.01). In one validation test, temperature rose from 46 to 48°C and variance fell from 0.058 to 0.042, a drop of 27%.",
+  "about": {
+    "what": "instrument",
+    "name": "oscillator variance as thermal sensor"
+  },
+  "when": "RATCHET, validated, on record 2026-01-11. GPU temperature; the validation covers a single 2°C step. No p-value or temperature range is given for the correlation.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "de01f544ff357e0d0eeac388a7415f7afe1818df280d2f8daecca26f892505e2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "VALIDATED_FINDINGS.md",
+          "at": "line 51"
+        }
+      },
+      "how": "the report says: VARIANCE vs Temperature:  r = -0.97 (STRONG negative correlation)"
+    }
+  ],
+  "native": {
+    "id": "validated S4",
+    "label": "section"
+  }
+}

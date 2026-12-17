@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s12_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Two arms launched in the same second on the same arc would share a channel_id, and so a transcript. Interleaved arm order cannot be met with a process-global env var on one agent. With six agents sharing a persistence layer, interleaving produces exactly this collision.",
+  "about": {
+    "what": "method",
+    "name": "cross-arm leakage risk"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Argued from the code, assuming the six agents share a persistence layer. No collision was run.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 389"
+        }
+      },
+      "how": "the report says: with six agents sharing a persistence layer is exactly the collision above."
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S12",
+    "label": "section"
+  }
+}

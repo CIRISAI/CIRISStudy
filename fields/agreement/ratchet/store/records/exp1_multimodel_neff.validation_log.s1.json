@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "exp1_multimodel_neff.validation_log.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-15T09:08:23-05:00",
+  "harvested": "2026-12-16",
+  "says": "All five models returned ok=True and were flagged as JSON output, with no surprises listed. Reasoning tokens are blank (null) for all five, so they were not reported, which is not shown to be zero. Reasoning content was False for all five.",
+  "about": {
+    "what": "instrument",
+    "name": "phase0 probe of five models"
+  },
+  "when": "RATCHET, exp1_multimodel_neff.validation_log, on record 2026-05-15. One CSDMA-style scoring probe per model on the seawater claim via OpenRouter, with reasoning exclude set to true.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "22b74d0eba26af1c9747d1a19447f22251bc35f29fbcf232f755dbc9af32b90a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/exp1_multimodel_neff/VALIDATION_LOG.md",
+          "at": "line 10"
+        }
+      },
+      "how": "the report says: | `qwen/qwen3.5-35b-a3b` | True | 91 | 42 | — | False | True | — |"
+    }
+  ],
+  "native": {
+    "id": "exp1_multimodel_neff.validation_log S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "validated.s21",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-01-11T10:48:52-06:00",
+  "harvested": "2026-12-16",
+  "says": "Each detection type uses its own metric. Tamper or workload uses k_eff mean (p=0.007), with 20x sensitivity when r_ab < 0.95. Thermal state uses k_eff variance (r=-0.97), always available. Sensitivity state uses r_ab (r=-0.999).",
+  "about": {
+    "what": "method",
+    "name": "metric choice per detection type"
+  },
+  "when": "RATCHET, validated, on record 2026-01-11. Results from the January 2026 tests listed in the report.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "de01f544ff357e0d0eeac388a7415f7afe1818df280d2f8daecca26f892505e2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "VALIDATED_FINDINGS.md",
+          "at": "line 268"
+        }
+      },
+      "how": "the report says: | Tamper/workload | k_eff mean | p=0.007 | r_ab < 0.95 → 20x |"
+    }
+  ],
+  "native": {
+    "id": "validated S21",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "exp1_multimodel_neff.smoke_analysis.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-05-15T09:25:15-05:00",
+  "harvested": "2026-12-16",
+  "says": "The report calls the Phase 0 smoke run clean and says to proceed to Phase 1 pre-commit. Its stated criteria were all met: every model had at least one trace with all 8 core projection fields, there was no reasoning evidence at the LLM-call level, and there were no analysis errors.",
+  "about": {
+    "what": "method",
+    "name": "Phase 0 smoke verdict"
+  },
+  "when": "RATCHET, exp1_multimodel_neff.smoke_analysis, on record 2026-05-15. Small smoke sample of 3 to 4 thoughts per model across five models. No plan was found, so the criteria come from the report's verdict, not from a plan written beforehand.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f4c190bda154b57b6a3d6f422f55ddb8721f2beb7a8c78e8b7cab98dfbf53bb8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/exp1_multimodel_neff/SMOKE_ANALYSIS.md",
+          "at": "line 40"
+        }
+      },
+      "how": "the report says: Every model produced at least one trace with all 8 core projection fields populated. No reasoning evidence detected at the LLM-call level. No analysis errors."
+    }
+  ],
+  "native": {
+    "id": "exp1_multimodel_neff.smoke_analysis S3",
+    "label": "section"
+  }
+}

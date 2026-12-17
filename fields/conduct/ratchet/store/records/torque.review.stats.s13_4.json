@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.stats.s13_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "max_retries is handled correctly. BatchConfig defaults to 0 and evaluate_with_semaphore never overrides it.",
+  "about": {
+    "what": "instrument",
+    "name": "BatchConfig max_retries"
+  },
+  "when": "RATCHET, torque.review.stats, on record 2026-08-07. Code reading of line :214 and evaluate_with_semaphore.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d393e2e117895249485b5a4808cf25f237e4ab021f689a8be511d7fd980e09e7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/stats.md",
+          "at": "line 423"
+        }
+      },
+      "how": "the report says: `max_retries` is correctly handled: `BatchConfig` defaults 0 (`:214`) and `evaluate_with_semaphore` never overrides it."
+    }
+  ],
+  "native": {
+    "id": "torque.review.stats S13",
+    "label": "section"
+  }
+}

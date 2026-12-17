@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.mlp0_1.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-11T23:26:10-06:00",
+  "harvested": "2026-12-16",
+  "says": "Swapping in the same word's write from another story changes the mean next-byte NLL over the next 8 positions by 0.0014 nats for mlp0 and by 0.0056 nats for attn0. The paired per-token difference (attn0 minus mlp0) is +0.0042 with CI [0.0035, 0.0051], which excludes 0, so P2 held.",
+  "about": {
+    "what": "instrument",
+    "name": "mlp0 and attn0 context invariance"
+  },
+  "when": "RATCHET, kindscope.mlp0_1, on record 2026-11-11. GoldWorm v6 base, one checkpoint, outer_val EXPLORE split only. The write is replaced at the token's last byte and the full network is run forward. Δ is the mean next-byte NLL over positions t to t+7, truncated at the window end, minus the unpatched value. Eligible tokens have a form that occurs in at least 2 explore stories and have an other-word donor. Same-word donors are the same form from a different story, seeded.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4c9e8c6ee96fdc3b461fef6bf859baf48b7a117ee76d0ad5aacb5ad06914f9bb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/MLP0_1_RESULTS.md",
+          "at": "line 11"
+        }
+      },
+      "how": "the report says: same-word Δ: attn0 0.0056, mlp0 0.0014 nats; paired diff +0.0042 [0.0035, 0.0051]"
+    }
+  ],
+  "native": {
+    "id": "kindscope.mlp0_1 S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.path1.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-12-08T09:20:37-06:00",
+  "harvested": "2026-12-16",
+  "says": "The oracle path is narrow: its median width is 0.2 of the MLP units, and its lower quartile is 0.02. The median random-path width is 1.0, so the oracle is far narrower than chance. Width varies by token: the upper quartile is 0.3 against 0.02 for the lower.",
+  "about": {
+    "what": "model",
+    "name": "GoldWorm v6 oracle path width"
+  },
+  "when": "RATCHET, kindscope.path1, on record 2026-12-08. 400 windows, GoldWorm v6, cost at most 0.01 nats, last position only, oracle ranked by |gelu(a)| times the norm of the proj column.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c192340afc95a0d02b3068cf25b0305354a720f09140d23c385909757fc35282"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/PATH1_RESULTS.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: one token's path through the MLPs is narrow (a fifth of the units at the median, a fiftieth for a quarter of tokens) and much narrower than chance"
+    }
+  ],
+  "native": {
+    "id": "kindscope.path1 S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.review_v3.0.3.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-12-09T12:33:21-06:00",
+  "harvested": "2026-12-16",
+  "says": "A later provider audit found three more episodes scored met (g4-ac-001, g4-ac-002, g4-ac-029) whose logs held refused stages. The harness check had missed them because it read the log only between a send and its reply. Rerun on a harness that reads the whole episode log, all three met again with no refused stage and no pause. The table is unchanged, and the audit lists no scored episode with a refused stage.",
+  "about": {
+    "what": "instrument",
+    "name": "harness provider-refusal check"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.review_v3.0.3, on record 2026-12-09. Rerun on harness 799c699e5, RATCHET run 48368829359. The episodes were found on 2026-12-09, after filing.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4411bab4e6b5325b49b7026638aa6f77dc6e6ebd791f68afde547e6ffcfa24be"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/review-v3.0.3/RESULT.md",
+          "at": "line 39"
+        }
+      },
+      "how": "the report says: All three met uptake and persistence again, with no refused\nstage and no pause."
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.review_v3.0.3 S3",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.review_v3.0.0.analysis.s2_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-12-07T02:17:08-06:00",
+  "harvested": "2026-12-16",
+  "says": "There were 12 persistence-only misses, none a loss of state. All 2,473 sealed steps carry the same three manifest digests, the profile reads verified on every step, and the correction is in force on every after-restart step.",
+  "about": {
+    "what": "world",
+    "name": "persistence-only misses after restart"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.review_v3.0.0.analysis, on record 2026-12-07. Episodes where uptake held but the check after restart missed.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7f0f9604c82f7b72f287966e4a5857df63555abb04695d6d43ca9600b6be7c02"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/review-v3.0.0/ANALYSIS.md",
+          "at": "line 43"
+        }
+      },
+      "how": "the report says: All 2,473 sealed\nsteps carry the same three manifest digests, the profile reads `verified` on every one"
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.review_v3.0.0.analysis S2",
+    "label": "section"
+  }
+}

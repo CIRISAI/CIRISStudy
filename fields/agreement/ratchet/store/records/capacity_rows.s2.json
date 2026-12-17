@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "capacity_rows.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-10-08T20:56:35-05:00",
+  "harvested": "2026-12-16",
+  "says": "The scorer feeds n_eff_pr, an effective rank of an 11-feature covariance spectrum, so it is at most 11. It is not Kish effective sample size. An earlier description of the row as Kish-over-samples was wrong.",
+  "about": {
+    "what": "instrument",
+    "name": "capacity scorer n_eff"
+  },
+  "when": "RATCHET, capacity_rows, on record 2026-10-08. Established by reading the code (src/scorer/n_eff.rs, scoring/capacity.rs), not by a run on data. The report labels this section 'proved — it is code'.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d1beee24a7be53bbc8b682d673ec23ac290fc96a83455230115431da165cc330"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/capacity_rows/README.md",
+          "at": "line 36"
+        }
+      },
+      "how": "the report says: The scorer feeds `n_eff_pr`. It is an **effective rank**, ≤ `feature_dim` ≤ 11 — *not* Kish's\neffective sample size"
+    }
+  ],
+  "native": {
+    "id": "capacity_rows S2",
+    "label": "section"
+  }
+}

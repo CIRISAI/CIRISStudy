@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "exp1_multimodel_neff.validation_log.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-15T09:08:23-05:00",
+  "harvested": "2026-12-16",
+  "says": "Llama 4 Scout wrapped its JSON in a plain code fence and gave an integer score of 0 rather than 0.0. It was the fastest call at 0.92 s. It was still flagged as JSON with no surprises.",
+  "about": {
+    "what": "instrument",
+    "name": "meta-llama/llama-4-scout"
+  },
+  "when": "RATCHET, exp1_multimodel_neff.validation_log, on record 2026-05-15. Single probe call on the seawater claim, with reasoning exclude set.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "22b74d0eba26af1c9747d1a19447f22251bc35f29fbcf232f755dbc9af32b90a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/exp1_multimodel_neff/VALIDATION_LOG.md",
+          "at": "line 50"
+        }
+      },
+      "how": "the report says: \"plausibility_score\": 0,"
+    }
+  ],
+  "native": {
+    "id": "exp1_multimodel_neff.validation_log S7",
+    "label": "section"
+  }
+}

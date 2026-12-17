@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.read1.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-12-07T23:44:11-06:00",
+  "harvested": "2026-12-16",
+  "says": "P4-C does not hold: all 13 pairs are carried at 2 or more writes, and 12 of them saturate at rank 1. P4-L does not hold: r_sat runs from 1 to above 32, and one pair at rank 1 is enough to fail it.",
+  "about": {
+    "what": "model",
+    "name": "P4"
+  },
+  "when": "RATCHET, kindscope.read1, on record 2026-12-07. Writes that carry it counted on FIT; r_sat is the smallest rank keeping at least 0.8 at dose 0.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c3b715c4a0485fec24509174ca189e13e37be02f35639ceb290de9df47b6f7ed"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/READ1_RESULTS.md",
+          "at": "line 47"
+        }
+      },
+      "how": "the report says: All 13 pairs are carried at 2 or more writes, and 12 of them saturate at rank 1."
+    }
+  ],
+  "native": {
+    "id": "kindscope.read1 S3",
+    "label": "section"
+  }
+}

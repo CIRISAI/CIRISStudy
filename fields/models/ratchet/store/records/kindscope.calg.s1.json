@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.calg.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T10:37:18-06:00",
+  "harvested": "2026-12-16",
+  "says": "Zeroing one layer's three writes, the direct prediction of the change in the true next token's log-prob was about 0.00 nats for layers 0-22, against realised changes of 1.4-7.1 nats. At layer 33 the realised cost was 11.7 nats.",
+  "about": {
+    "what": "instrument",
+    "name": "R1 direct-only prediction on Gemma-4-E2B-it"
+  },
+  "when": "RATCHET, kindscope.calg, on record 2026-11-12. Gemma-4-E2B-it, float32, 64 FRESH-1 stories, 512 positions, final norm frozen, direct path through the head. The report gives no figures for the layers between 22 and 26.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "abe776d1bf8a8a7111ab785331646f1deb3284568769799f06cfbe5ccbc5fa16"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/CALG_RESULTS.md",
+          "at": "line 27"
+        }
+      },
+      "how": "the report says: Layers 0–22: direct ≈ 0.00 nats against realised 1.4–7.1 nats (corr −0.11 to 0.27)"
+    }
+  ],
+  "native": {
+    "id": "kindscope.calg S1",
+    "label": "section"
+  }
+}

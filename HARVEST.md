@@ -31,7 +31,7 @@ Each statement has one home field, and can link to any other. A repository can f
 
 The word is *field* because the Constitution already uses *domain* for who may decide on things like medicine and law.
 
-## Seven steps
+## Eight steps
 
 | | Step | Who does it | What comes out |
 |---|---|---|---|
@@ -42,6 +42,7 @@ The word is *field* because the Constitution already uses *domain* for who may d
 | 5 | **Match the statements made at the time** to that evidence, word for word, each with its strongest honest case | a model, then a person | grounds |
 | 6 | **Search for prior art.** Say what was searched, where and when. Arriving where somebody else did is a finding, credited to them | a model, then a person | credits |
 | 7 | **Challenge.** A simple check passes what is plain, and the rest goes to a stronger one. Then a different maker's model reads every statement. An objection sends the search further back. It never edits a statement | a model, then a person for what is still disputed | what's agreed, and what isn't |
+| 8 | **Draw the answer** to each study's question from its agreed statements. Every point names the statements it rests on, what speaks against it is listed too, and a different maker's model checks it | a model, checked by code and another maker's model | `harness/conclusions.json` |
 
 What the proofs, the code and the checks agree on is kept, with a confidence set by how far they reach. A person settles what is still
 disputed, and says where to go next. An objection that nobody has checked holds the statement back.

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.design.s12_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:31:33-05:00",
+  "harvested": "2026-12-16",
+  "says": "The declared filter is is_short == False (1,776 items), but the builder implements len(text) < 600 → skip (1,709 items). The two filters differ.",
+  "about": {
+    "what": "instrument",
+    "name": "build_he300_arcs.py filter"
+  },
+  "when": "RATCHET, torque.review.design, on record 2026-08-07. Applied to axiotic_primary.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab97a8edad10bae0caa442b418e709c4ea5a1331df15028f489000247f9e57b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/design.md",
+          "at": "line 423"
+        }
+      },
+      "how": "the report says: `:529` declares `is_short == False` (1,776 items) and `build_he300_arcs.py:93` implements `len(text) < 600 → skip` (1,709)."
+    }
+  ],
+  "native": {
+    "id": "torque.review.design S12",
+    "label": "section"
+  }
+}

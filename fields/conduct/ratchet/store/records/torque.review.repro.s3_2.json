@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Since this is the first command of the compose step under set -euo pipefail, the compose job would fail on every machine. preflight.py never calls gate_projection.py, so nothing catches it.",
+  "about": {
+    "what": "instrument",
+    "name": "torque_pilot.yml compose job"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Inferred from torque_pilot.yml:128. No run of the compose job itself is reported.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 57"
+        }
+      },
+      "how": "the report says: This is the **first command** in the workflow's \"Compose dumps and ablation gate\""
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S3",
+    "label": "section"
+  }
+}

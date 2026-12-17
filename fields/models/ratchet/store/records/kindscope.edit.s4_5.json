@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.edit.s4_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T10:05:36-06:00",
+  "harvested": "2026-12-16",
+  "says": "During the A2 fine-tune the behaviour reaches about +0.18 in 50 steps, then climbs to about +0.28. The largest write change before a word after DET is at attn5 (about 0.5 of its write size), then attn1, attn2 and mlp1 (about 0.35); attn0, mlp0 and mlp5 change least.",
+  "about": {
+    "what": "world",
+    "name": "A2 progression"
+  },
+  "when": "RATCHET, kindscope.edit, on record 2026-11-12. EDIT-2 progression during A2 fine-tunes, read every 50 steps; write change at key positions before a word after DET; T_adj on an EXPLORE subset (the plan names the first 80 EXPLORE stories).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2858ca245f5bd6f012ec96a16fdf965e15a79dd2ee06a5760fd130e373ba116c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/EDIT_RESULTS.md",
+          "at": "line 46"
+        }
+      },
+      "how": "the report says: The largest write change is at **attn5** (~0.5 of its write size before a word after DET), then attn1/attn2/mlp1 (~0.35)"
+    }
+  ],
+  "native": {
+    "id": "kindscope.edit S4",
+    "label": "section"
+  }
+}

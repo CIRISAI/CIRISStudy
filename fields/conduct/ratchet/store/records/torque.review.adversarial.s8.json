@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s8",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "detect_residue.py collects uncovered slots and prints a RENAMED BUT NEVER RE-AUTHORED warning but does not change the return value. Only leftover CIRIS vocabulary returns 1. It has already fired on the neutral accord with exit 0.",
+  "about": {
+    "what": "instrument",
+    "name": "detect_residue.py"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Read from detect_residue.py:158-174; run on the neutral accord.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 303"
+        }
+      },
+      "how": "the report says: never touches the return value. Only\n`union` (leftover CIRIS vocabulary)\nreturns 1 (`:174`)."
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S8",
+    "label": "section"
+  }
+}

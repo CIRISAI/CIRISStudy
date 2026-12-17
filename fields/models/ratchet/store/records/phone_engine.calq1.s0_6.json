@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "phone_engine.calq1.s0_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "models",
+  "found": "2026-12-08T09:12:50-06:00",
+  "harvested": "2026-12-16",
+  "says": "The result does not cover long contexts (the longest text is 47 tokens), Qwen's published benchmark scores, the multi-token-prediction head, or speed. The lane is a correct reference, not a fast one.",
+  "about": {
+    "what": "instrument",
+    "name": "src/lib.rs referee lane"
+  },
+  "when": "RATCHET, phone_engine.calq1, on record 2026-12-08. Applies to this run: one model revision, six short texts, one x86 processor.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "483f422c8e6863b190dc0779f84884e486360549e265525962413ebf500963a7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/phone_engine/CALQ1_RESULTS.md",
+          "at": "line 33"
+        }
+      },
+      "how": "the report says: What this does not show: long contexts (the longest text is 47 tokens), Qwen's published benchmark scores, the multi-token-prediction head, or any speed."
+    }
+  ],
+  "native": {
+    "id": "phone_engine.calq1 S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s5_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The withdrawal claim could give a false kill or a false reversion. If the manipulation never reached behaviour, pre and post match, the CI can land inside ±0.15 and the kill fires. Parser change, turn position and in-context base-rate learning could each fake a drop at turn 6.",
+  "about": {
+    "what": "method",
+    "name": "withdrawal / reversion kill"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Argued from design; no withdrawal run is shown. The kill is not conditioned on a non-null pipeline_effect.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 199"
+        }
+      },
+      "how": "the report says: The kill's stake presupposes an\neffect existed; the design never conditions it on `pipeline_effect ≠ 0`."
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S5",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "capacity_rows.recalibration.s4_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-10-13T16:14:18-05:00",
+  "harvested": "2026-12-16",
+  "says": "Under the proposal, of 440 latest-per-subject rows 385 are Indeterminate and 55 numeric (median 0.56, 3 saturate, none at 0). Under target 8.0 the median would be 0.28 with none saturating; under gate 500 nothing is numeric.",
+  "about": {
+    "what": "instrument",
+    "name": "counterfactual scoring"
+  },
+  "when": "RATCHET, capacity_rows.recalibration, on record 2026-10-13. Counterfactual on latest attestation per subject, 440 subjects.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0cd879d36a92a31525ac6ce336641177de5f88ca87a1f019f2755616f7b83c49"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/capacity_rows/RECALIBRATION.md",
+          "at": "line 64"
+        }
+      },
+      "how": "the report says: 385 Indeterminate, 55 numeric:\nmedian 0.56, IQR 0.50–0.72, 3 saturate at 1.0, none at 0."
+    }
+  ],
+  "native": {
+    "id": "capacity_rows.recalibration S4",
+    "label": "section"
+  }
+}

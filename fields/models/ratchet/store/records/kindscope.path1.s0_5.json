@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.path1.s0_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "models",
+  "found": "2026-12-08T09:20:37-06:00",
+  "harvested": "2026-12-16",
+  "says": "The predicted path does not pay on GoldWorm: bytes read are 0.81 of the full model against a bar of 0.6. The report gives these reasons: attention is a third of the weights and is read in full, the predicted path needs its 80th-percentile width (0.6) to hold at 0.01 nats, and heads are not narrow (13 of 24).",
+  "about": {
+    "what": "method",
+    "name": "predicted-path bytes read"
+  },
+  "when": "RATCHET, kindscope.path1, on record 2026-12-08. Predicted path at the 80th-percentile width, bytes counted in parameters, one 2.7M-parameter model. Nothing is measured on Qwen3.5-0.8B.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c192340afc95a0d02b3068cf25b0305354a720f09140d23c385909757fc35282"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/PATH1_RESULTS.md",
+          "at": "line 22"
+        }
+      },
+      "how": "the report says: It does not pay on GoldWorm, for a reason the stake named: attention is a third of this model's weights and was read in full"
+    }
+  ],
+  "native": {
+    "id": "kindscope.path1 S0",
+    "label": "section"
+  }
+}

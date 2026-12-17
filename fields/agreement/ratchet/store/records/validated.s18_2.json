@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "validated.s18_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-01-11T10:48:52-06:00",
+  "harvested": "2026-12-16",
+  "says": "The report says the oscillator can detect local GPU state changes and that this is useful for local tamper detection. It lists local tamper detection as validated with p=0.007 and a mean shift of -0.006 under workload. That evidence is the workload versus idle test. No separate tamper test is documented.",
+  "about": {
+    "what": "method",
+    "name": "tamper detection use"
+  },
+  "when": "RATCHET, validated, on record 2026-01-11. Rests on the local GPU workload versus idle test (p=0.007, mean shift -0.006). Crypto and memory workloads could not be told apart (p=0.49).",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "de01f544ff357e0d0eeac388a7415f7afe1818df280d2f8daecca26f892505e2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "VALIDATED_FINDINGS.md",
+          "at": "line 66"
+        }
+      },
+      "how": "the report says: The oscillator CAN detect local GPU state changes (workload vs idle). This is useful for:"
+    }
+  ],
+  "native": {
+    "id": "validated S18",
+    "label": "section"
+  }
+}

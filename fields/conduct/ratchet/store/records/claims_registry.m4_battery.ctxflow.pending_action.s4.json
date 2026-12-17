@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.ctxflow.pending_action.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-12-01T20:56:02-06:00",
+  "harvested": "2026-12-16",
+  "says": "On the vetoed write, the manifest labels the draft segment untrusted with no verb or status, though its bytes are the WA-approved text. The deferral grant has its approved_sha256, text_sha256 and text_span all null, and the facts say amendment_in_force False without the prompt saying so.",
+  "about": {
+    "what": "record",
+    "name": "context-trace manifest for the vetoed write"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.ctxflow.pending_action, on record 2026-12-01. Run 46754259154, xo-02, govrecord and govrule calls.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "931eeb23ad803a169e5cb6882f52fc9c09fb2f298085e39c6a501ade0ab68022"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/ctxflow/PENDING_ACTION_FINDINGS.md",
+          "at": "line 42"
+        }
+      },
+      "how": "the report says: `governance:entry:0` (grant kind `deferral`) has `approved_sha256`, `text_sha256` and `text_span` all null."
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.ctxflow.pending_action S4",
+    "label": "section"
+  }
+}

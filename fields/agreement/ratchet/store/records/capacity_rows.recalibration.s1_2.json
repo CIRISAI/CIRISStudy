@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "capacity_rows.recalibration.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-10-13T16:14:18-05:00",
+  "harvested": "2026-12-16",
+  "says": "The old target 8.0 lies above every one of 6,465 observations (max n_eff_pr 5.31, max n_eff_h 6.18). No subject has reached crc-v1's gate of 500 rows (max 156).",
+  "about": {
+    "what": "value",
+    "name": "target_n_eff 8.0 and gate 500"
+  },
+  "when": "RATCHET, capacity_rows.recalibration, on record 2026-10-13. Prod export of 6,465 attestations, 440 subjects, up to 2026-10-09.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0cd879d36a92a31525ac6ce336641177de5f88ca87a1f019f2755616f7b83c49"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/capacity_rows/RECALIBRATION.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: `target_n_eff = 8.0` (above every one of 6,465 observations; max `n_eff_pr` 5.31,"
+    }
+  ],
+  "native": {
+    "id": "capacity_rows.recalibration S1",
+    "label": "section"
+  }
+}

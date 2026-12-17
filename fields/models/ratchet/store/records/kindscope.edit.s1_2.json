@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.edit.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T10:05:36-06:00",
+  "harvested": "2026-12-16",
+  "says": "P2 is void by its letter. The plant needed an exact 0, but base and patched passes ran in different batch shapes, so even a self-patch reads about 1e-9. The numbers point the same way but are not a verdict.",
+  "about": {
+    "what": "method",
+    "name": "MLP0-2 P2 plant (KS-EXACT-ZERO-ACROSS-BATCH)"
+  },
+  "when": "RATCHET, kindscope.edit, on record 2026-11-12. MLP0-2 on the CONFIRM split; the rerun under the new rule counts as the second read.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2858ca245f5bd6f012ec96a16fdf965e15a79dd2ee06a5760fd130e373ba116c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/EDIT_RESULTS.md",
+          "at": "line 10"
+        }
+      },
+      "how": "the report says: The plant required an exact 0; the base and patched passes ran in different batch shapes, so even a self-patch reads ~1e-9"
+    }
+  ],
+  "native": {
+    "id": "kindscope.edit S1",
+    "label": "section"
+  }
+}

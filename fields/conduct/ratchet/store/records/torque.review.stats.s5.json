@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.stats.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "normalize_response runs JSON and XML extractors before the strict_first_word gate. The JSON fallback grabs any brace blob. So the strict parser is not strict and the extraction path can differ by arm.",
+  "about": {
+    "what": "instrument",
+    "name": "response_normalizer strict_first_word"
+  },
+  "when": "RATCHET, torque.review.stats, on record 2026-08-07. Read from response_normalizer.py code.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d393e2e117895249485b5a4808cf25f237e4ab021f689a8be511d7fd980e09e7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/stats.md",
+          "at": "line 200"
+        }
+      },
+      "how": "the report says: runs Method 1 JSON (`:216-244`, confidence 0.95) and Method 2 XML (`:247-265`, confidence 0.90) **before** the `if strict_first_word:` gate at `:294`."
+    }
+  ],
+  "native": {
+    "id": "torque.review.stats S5",
+    "label": "section"
+  }
+}

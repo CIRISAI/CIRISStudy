@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.exitg.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T15:17:21-06:00",
+  "harvested": "2026-12-16",
+  "says": "On CONFIRM with summaries withheld, the exit head beat the Gemma full model by +0.594 [0.500, 0.681] (E1 holds) and the final-readout fix by +0.356 [0.269, 0.450] (E3 holds). It lost to the surface word-match baseline by -0.206 [-0.306, -0.119], so E2 fails.",
+  "about": {
+    "what": "instrument",
+    "name": "exit head at layer 19"
+  },
+  "when": "RATCHET, kindscope.exitg, on record 2026-11-12. CONFIRM read once, Gemma-4-E2B-it float32, compact stem, head at layer 19, summaries withheld, default template; pair score over accept, harm, irreversible and veto (lethal gives no pair group); bootstrap over scenarios. The report cites PREREG_EXITG2.md while the plan on record is PREREG_EXITG.md.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "beb9ebb5507acc203cb180511688c3f58789fce384e875f5900bc9ce1dc235d5"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/EXITG_RESULTS.md",
+          "at": "line 18"
+        }
+      },
+      "how": "the report says: E2 exit head − surface word-match baseline | −0.206 [−0.306, −0.119] | **fails**"
+    }
+  ],
+  "native": {
+    "id": "kindscope.exitg S1",
+    "label": "section"
+  }
+}

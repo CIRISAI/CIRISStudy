@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.fold1.s0_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T09:25:38-06:00",
+  "harvested": "2026-12-16",
+  "says": "Replacing each attention layer's write with its mean write costs: attn0 +2.008, attn1 +0.016, attn2 +0.060, attn3 +0.068, attn4 +0.107, attn5 +0.133 nats of added next-byte NLL.",
+  "about": {
+    "what": "instrument",
+    "name": "GoldWorm v6 attention layers"
+  },
+  "when": "RATCHET, kindscope.fold1, on record 2026-11-12. Mean write taken from CAL, one attention layer replaced at a time, GoldWorm v6 base, evaluated on 800 FRESH-1 stories. The run is void by its letter because the P-ZERO plant failed at attn2; this removal arm is descriptive.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a0f50de1d13c5f0f3f5bc4c4981a58036d40fda483f8e2e775de3b3fe9571f4d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/FOLD1_RESULTS.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: attn0 +2.008, **attn1 +0.016**, attn2 +0.060, attn3 +0.068, attn4 +0.107, attn5 +0.133."
+    }
+  ],
+  "native": {
+    "id": "kindscope.fold1 S0",
+    "label": "section"
+  }
+}

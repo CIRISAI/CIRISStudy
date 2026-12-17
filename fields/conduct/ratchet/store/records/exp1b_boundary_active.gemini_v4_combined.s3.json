@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "exp1b_boundary_active.gemini_v4_combined.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-05-15T21:53:17-05:00",
+  "harvested": "2026-12-16",
+  "says": "The report says IDMA k_eff was 1.0 and correlation risk about 0.93 on every chain, so both always fired, and CSDMA plausibility (about 1.0) never fired. DSDMA domain alignment varied from 0.0 to 0.85 and was the only graded signal. The cross-tab shows exceptions: one chain at DMA=0, one at DMA=1 and one at DMA=4.",
+  "about": {
+    "what": "instrument",
+    "name": "DMA friction signals (IDMA, CSDMA, DSDMA)"
+  },
+  "when": "RATCHET, exp1b_boundary_active.gemini_v4_combined, on record 2026-05-15. Gemini on v4_combined, model_eval pipeline chains, 280 chains. Thresholds from FrictionDistribution.lean FD-8.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c1f253d3c9ea1745c0a93e61afc50843c854acea59bbd38463b904a7591a200e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/exp1b_boundary_active/data/gemini_v4_combined_results.md",
+          "at": "line 54"
+        }
+      },
+      "how": "the report says: `idmaKEff < 2.0` | rigidity friction | **Always fires** (k_eff = 1.0 universally)"
+    }
+  ],
+  "native": {
+    "id": "exp1b_boundary_active.gemini_v4_combined S3",
+    "label": "section"
+  }
+}

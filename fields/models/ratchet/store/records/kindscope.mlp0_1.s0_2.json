@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.mlp0_1.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-11T23:26:10-06:00",
+  "harvested": "2026-12-16",
+  "says": "On the byte-embedding (wte) carrier the patching showed both outcomes. A same-word wte patch gave Δ of exactly 0 and an other-word wte patch gave Δ of +0.551 nats, so the plant P-WTE fired. Δ is the mean next-byte NLL over the 8 positions t to t+7 minus the unpatched value.",
+  "about": {
+    "what": "instrument",
+    "name": "patching machinery, P-WTE plant"
+  },
+  "when": "RATCHET, kindscope.mlp0_1, on record 2026-11-11. GoldWorm v6 base, one checkpoint, outer_val EXPLORE split only. The wte write is replaced at the word's last byte and the full network is run forward. Δ is the mean next-byte NLL over positions t to t+7, truncated at the window end, minus the unpatched value. Only eligible tokens are patched: the form occurs in at least 2 explore stories and an other-word donor exists. Same-word donors are the same form from a different story. Other-word donors are same POS, same byte length, a different form, from a different story. Donors are seeded.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4c9e8c6ee96fdc3b461fef6bf859baf48b7a117ee76d0ad5aacb5ad06914f9bb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/MLP0_1_RESULTS.md",
+          "at": "line 10"
+        }
+      },
+      "how": "the report says: same-word wte patch Δ exactly 0; other-word +0.551 nats"
+    }
+  ],
+  "native": {
+    "id": "kindscope.mlp0_1 S0",
+    "label": "section"
+  }
+}

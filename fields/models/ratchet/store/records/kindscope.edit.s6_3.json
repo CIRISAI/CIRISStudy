@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.edit.s6_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "models",
+  "found": "2026-11-12T10:05:36-06:00",
+  "harvested": "2026-12-16",
+  "says": "With MLP0-2's η² on CONFIRM and MLP0-4's patching, H-SUFFIX holds on two independent tests: mlp0 is a lookup keyed on a word's final bytes, on this checkpoint.",
+  "about": {
+    "what": "model",
+    "name": "mlp0 suffix lookup (H-SUFFIX)"
+  },
+  "when": "RATCHET, kindscope.edit, on record 2026-11-12. MLP0-2 η² (CONFIRM first read; its P2 void) plus MLP0-4 patching on FRESH-1 stories 16,000–19,999; one checkpoint of GoldWorm v6 base.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2858ca245f5bd6f012ec96a16fdf965e15a79dd2ee06a5760fd130e373ba116c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/EDIT_RESULTS.md",
+          "at": "line 72"
+        }
+      },
+      "how": "the report says: With MLP0-2's η² (CONFIRM), H-SUFFIX holds on two independent tests: **mlp0 is a lookup keyed on a word's final bytes** (measured, this checkpoint)."
+    }
+  ],
+  "native": {
+    "id": "kindscope.edit S6",
+    "label": "section"
+  }
+}

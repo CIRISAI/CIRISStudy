@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.ctxflow.shards_review.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-12-01T10:56:29-06:00",
+  "harvested": "2026-12-16",
+  "says": "The built IRIS-V, IRIS-G and IRIS-F schemas and prompts are judged fit for purpose as prompts and schemas, with two gaps: G-rule has a single quote slot, and the action record shows tool calls without arguments. The report says both are fixable within the flat-schema rule. Gap 2 and the DEFER skip depend on engine wiring that is not built yet.",
+  "about": {
+    "what": "instrument",
+    "name": "IRIS-V, IRIS-G, IRIS-F schemas and prompts"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.ctxflow.shards_review, on record 2026-12-01. Desk check at befb34d1e against the TLA model and the v2.24.2 drafts; the gap 1 fix was desk-checked at a later commit, b3a7883ab. No live run. Gap 2, the assembler input sets and the DEFER skip are unbuilt (FSD §5).",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "08d20a4fe86fb79838cf0b624095f64be05cc53f4c6ad1843fedb33163098b98"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/ctxflow/SHARDS_REVIEW.md",
+          "at": "line 90"
+        }
+      },
+      "how": "the report says: The shards are fit for purpose as prompts and schemas. Whether the whole design works depends on that wiring and on a live measurement of G's readings."
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.ctxflow.shards_review S1",
+    "label": "section"
+  }
+}

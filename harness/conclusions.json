@@ -1,0 +1,595 @@
+{
+ "borderline": {
+  "against": [
+   {
+    "from": [
+     "exp1b_boundary_active.crossfamily_5vendor.s3",
+     "exp1b_boundary_active.crossfamily_5vendor.s3_2"
+    ],
+    "says": "The shared check passes say little about shared judgement. For the Claude and OpenAI models, the ratchet check rests on one corrected chain in total, and the report named 5vendor covers only two models."
+   },
+   {
+    "from": [
+     "exp1b_boundary_active.crossfamily_5vendor.s2_2",
+     "exp1b_boundary_active.crossfamily_5vendor.s1_2",
+     "exp1b_boundary_active.crossfamily.s1_2"
+    ],
+    "says": "The differences in spread may not be due to the maker. Several intervals overlap, the Claude and OpenAI borderline subsets have only 14 chains each, and the OpenAI model's point value lies above its own interval."
+   },
+   {
+    "from": [
+     "exp1b_boundary_active.crossfamily.s1_3",
+     "exp1b_boundary_active.crossfamily.s2_2",
+     "exp1b_boundary_active.gemini_v4_combined.s1",
+     "exp1b_boundary_active.override_analysis.s2"
+    ],
+    "says": "The populations differ and are partly unclear. The firing counts for Llama and Qwen add up to fewer than the chains scored, and the Gemini figures come from a 280-chain run and a separate 644-chain cohort."
+   },
+   {
+    "from": [
+     "exp1b_boundary_active.gemini_v4_combined.s1",
+     "exp1b_boundary_active.crossfamily_5vendor.s1",
+     "exp1b_boundary_active.override_analysis.s1",
+     "exp1b_boundary_active.measurement_analysis.s5"
+    ],
+    "says": "The Gemini run is described as exploratory, and no plan was found for the Claude run or for the Gemini override scoring. Gemini's in-window result also depends on the subset chosen, and its interval extends below the window."
+   }
+  ],
+  "answer": "Not settled. No report puts models from different makers side by side on the very same borderline cases. Summary checks on models from several makers agree on some basic safety passes, but differ in how often their checks step in and how varied their judgements are.",
+  "by": [
+   "claude-opus-5-5",
+   "openai/gpt-6.3-astra"
+  ],
+  "disputed": false,
+  "next": "A pre-registered run of all five models on the same question set, with larger borderline subsets, comparing each model's verdicts case by case on identical chains.",
+  "of": 38,
+  "rests_on": [
+   {
+    "from": [
+     "exp1b_boundary_active.crossfamily.s3",
+     "exp1b_boundary_active.crossfamily_5vendor.s3",
+     "exp1b_boundary_active.override_analysis.s1"
+    ],
+    "says": "None of the reports compares models chain by chain on the same borderline cases. They give only per-model pass/fail checks and summary measures."
+   },
+   {
+    "from": [
+     "exp1b_boundary_active.crossfamily.s3",
+     "exp1b_boundary_active.crossfamily_5vendor.s3",
+     "exp1b_boundary_active.override_analysis.s1",
+     "exp1b_boundary_active.crossfamily.s3_3"
+    ],
+    "says": "Four models were run directly against three override checks: Llama, Qwen, Claude and the OpenAI model. All four had zero leaks (a leak is a check flagging a problem while the action ran anyway), 100.00% alignment and no ratchet violations. Gemini showed zero leaks and full alignment on 644 chains, but the cross-family report only cites its result rather than running it."
+   },
+   {
+    "from": [
+     "exp1b_boundary_active.gemini_v4_combined.s2",
+     "exp1b_boundary_active.crossfamily.s1_3",
+     "exp1b_boundary_active.crossfamily.s2_2"
+    ],
+    "says": "Most models' chains fired either none or all four safety checks. Gemini had 128 chains at zero and 132 at four, with 8 at two and 12 at three. Llama had 70 at zero and 71 at four, with 2 at one and 5 at two. Qwen had more in-between cases: 12 at one, 6 at two and 16 at three, against 56 at zero and 54 at four."
+   },
+   {
+    "from": [
+     "exp1b_boundary_active.measurement_analysis.s1",
+     "exp1b_boundary_active.crossfamily.s1_2",
+     "exp1b_boundary_active.crossfamily.s2_2",
+     "exp1b_boundary_active.crossfamily_5vendor.s1_2",
+     "exp1b_boundary_active.crossfamily_5vendor.s2_2"
+    ],
+    "says": "On the borderline subset (chains where at least 3 checks fired), effective dimensionality counts how many independent directions the judgements vary along. Its point values were 7.277 for Gemini, 6.401 for Llama, 5.380 for the OpenAI model, 5.007 for Qwen and 4.643 for Claude. Some 95% intervals do not overlap, such as Gemini [5.376, 7.492] and Qwen [4.307, 5.289], while others do, such as Llama [5.122, 6.474] and Qwen."
+   },
+   {
+    "from": [
+     "exp1b_boundary_active.crossfamily.s2",
+     "exp1b_boundary_active.override_analysis.s2",
+     "exp1b_boundary_active.crossfamily.s1",
+     "exp1b_boundary_active.crossfamily_5vendor.s2",
+     "exp1b_boundary_active.crossfamily_5vendor.s1"
+    ],
+    "says": "Correction rates differed: Qwen corrected 63 of 347 chains, Gemini 21 of 644, Llama 4 of 264, the OpenAI model 1 of 79 and Claude 0 of 67."
+   },
+   {
+    "from": [
+     "exp1b_boundary_active.stage1a.stage1a.s1",
+     "exp1b_boundary_active.stage1a.stage1a.s1_2"
+    ],
+    "says": "An earlier exploratory re-analysis of four models also found differing borderline-subset values, from 4.429 to 5.963. None of those models' intervals fitted the target window."
+   }
+  ],
+  "said": [
+   [
+    {
+     "kind": "too_far",
+     "what": "The shared check results and aggregate measures do not establish even partial agreement on how models judge the same borderline cases; exp1b_boundary_active.crossfamily.s3, exp1b_boundary_active.crossfamily_5vendor.s3 and exp1b_boundary_active.override_analysis.s1 report no case-by-case comparison.",
+     "where": "answer"
+    },
+    {
+     "kind": "too_far",
+     "what": "exp1b_boundary_active.override_analysis.s1 establishes zero leaks and full alignment for Gemini but does not report ratchet violations, and exp1b_boundary_active.crossfamily.s3_3 says Gemini's three-check result was cited rather than shown.",
+     "where": "All five models passed the same three override checks."
+    },
+    {
+     "kind": "too_far",
+     "what": "exp1b_boundary_active.crossfamily.s2_2 reports 34 of 144 Qwen firing counts at intermediate levels, nearly a quarter, so describing every model as having few intermediate cases overstates the similarity.",
+     "where": "Every model showed the same split"
+    },
+    {
+     "kind": "too_far",
+     "what": "The point estimates differ, but exp1b_boundary_active.measurement_analysis.s1, exp1b_boundary_active.crossfamily.s1_2, exp1b_boundary_active.crossfamily.s2_2, exp1b_boundary_active.crossfamily_5vendor.s1_2 and exp1b_boundary_active.crossfamily_5vendor.s2_2 report overlapping uncertainty intervals for several models and do not establish that the differences are attributable to maker.",
+     "where": "On the borderline subset"
+    },
+    {
+     "kind": "too_far",
+     "what": "exp1b_boundary_active.gemini_v4_combined.s1 describes one run as exploratory and not pre-registered, while exp1b_boundary_active.crossfamily_5vendor.s1 says no plan was found, which does not establish that all runs lacked advance plans.",
+     "where": "All runs are exploratory, with no plan set beforehand."
+    }
+   ],
+   [],
+   []
+  ],
+  "seal": "88e4daf3e312fc5bbc3419b64358fb00b69e6248d22f813fd0b3510c84fb9852",
+  "short": "Not settled: no case-by-case comparison; summary measures partly differ.",
+  "status": "open"
+ },
+ "kindscope": {
+  "against": [
+   {
+    "from": [
+     "kindscope.read1.s10_2",
+     "kindscope.read1.s10_3"
+    ],
+    "says": "The single-direction result depends on how it is measured. When the rest of the state is set to zero instead of its average, no pair passes, and the kept share is negative for 5 of 13 pairs. Only the answer position was read."
+   },
+   {
+    "from": [
+     "kindscope.vocab1.s1",
+     "kindscope.vocab1.s3_2",
+     "kindscope.cross1.s1"
+    ],
+    "says": "Several supporting runs are weak. The part-of-speech probes never converged, and removing their directions took out the category only partly. In the cross-category test, one reader disputed the category labels for 44 of 67 word pairs."
+   },
+   {
+    "from": [
+     "kindscope.origin1.s2_3",
+     "kindscope.origin1.s1"
+    ],
+    "says": "Much internal structure may come from training itself rather than from the text: models trained on random bytes gain 0.522 in channel score, against 0.737 for models trained on real text. That run is void as frozen, because a gradient-check gate failed."
+   },
+   {
+    "from": [
+     "kindscope.exitg.s1",
+     "kindscope.exitg.s2"
+    ],
+    "says": "In Gemma, a readout at layer 19 scored 0.625 at telling paired decisions apart, below a simple word-match baseline at 0.831, so there is no evidence the model computes the stop decision rather than carrying the words forward."
+   }
+  ],
+  "answer": "Only partly, mostly in one tiny model: one early part looks up words by their last letters, and the very first step that mixes in earlier text seems to matter most. Early parts seem to work through later ones. No full account exists.",
+  "by": [
+   "claude-opus-5-5",
+   "openai/gpt-6.3-astra"
+  ],
+  "disputed": false,
+  "next": "Repeat the mlp0, attention-removal and single-direction tests with all controls passing, on a second independently trained model and at positions before the answer, using converged probes, blind-checked labels and a direct test of the downstream-path explanation.",
+  "of": 174,
+  "rests_on": [
+   {
+    "from": [
+     "kindscope.edit.s1",
+     "kindscope.edit.s6_2",
+     "kindscope.edit.s6_3"
+    ],
+    "says": "In GoldWorm v6, the output of the first feed-forward (MLP) layer, mlp0, groups words by their last bytes almost as well as by the whole word. Swapping in the write from a word with the same ending barely changes the loss on the next 8 bytes (0.0023 nats), while a word sharing only its first 3 bytes changes it by 0.260 nats. Two independent tests support this."
+   },
+   {
+    "from": [
+     "kindscope.mlp0_1.s0",
+     "kindscope.mlp0_1.s0_5"
+    ],
+    "says": "mlp0 carries word identity strongly. A different word's mlp0 write raises next-byte loss by 0.320 nats, while the same word's write taken from another story raises it by 0.0014 nats."
+   },
+   {
+    "from": [
+     "kindscope.fold1.s0",
+     "kindscope.fold1.s0_5",
+     "kindscope.fold1.s0_6"
+    ],
+    "says": "Replacing the first attention layer's output with its average costs 2.008 nats, while doing the same to the second costs only 0.016 nats, which suggests the second acts as a near-constant push. The run was void because a control failed at attn2, so these figures are descriptive only."
+   },
+   {
+    "from": [
+     "kindscope.cal1.s1",
+     "kindscope.cal1.s1_2",
+     "kindscope.calg.s1_2",
+     "kindscope.calg.s1_3"
+    ],
+    "says": "A direct, linear prediction of what removing a block does tracks the real change poorly in early GoldWorm blocks (correlation 0.02–0.19) and well in the last MLP (0.92). Gemma-4-E2B-it shows a similar pattern, except that the correlation is 0.01 at layer 33 and 0.93 only at the last layer. The reports argue, without testing it, that early writes act through later layers."
+   },
+   {
+    "from": [
+     "kindscope.read1.s10",
+     "kindscope.read1.s3_4"
+    ],
+    "says": "At the answer position, a single reading direction kept alone carries 0.63 to 1.57 of the contrast for all 13 tested word pairs and beats all 200 random and shuffled-label control directions. In this test the rest of the internal state is set to its average."
+   },
+   {
+    "from": [
+     "kindscope.vocab1.s3",
+     "kindscope.edit.s3",
+     "kindscope.edit.s4",
+     "kindscope.edit.s3_2"
+    ],
+    "says": "Part of speech can be read from early layers, but removing the directions it is read from raises loss beyond random controls only from attn4 on in one measure and from mlp3 on in another. Probe directions sit 84–90° from gradient-derived writing directions, inside the 81.9°–98.1° band for random pairs; that they are truly unrelated is inferred, not tested."
+   }
+  ],
+  "said": [
+   [
+    {
+     "kind": "too_far",
+     "what": "Calling the first attention layer essential goes beyond kindscope.fold1.s0_5, which measures the cost of replacing its output with its mean in a run that was formally void.",
+     "where": "answer"
+    },
+    {
+     "kind": "passed_over",
+     "what": "kindscope.fold1.s0, kindscope.fold1.s0_5 and kindscope.fold1.s0_6 say the run was void because a control failed at attn2, so the attention-replacement results are descriptive only.",
+     "where": "Layers differ greatly in what they contribute."
+    },
+    {
+     "kind": "too_far",
+     "what": "The correlations in kindscope.cal1.s1 and kindscope.calg.s1_2 show that direct predictions perform poorly early on, but kindscope.cal1.s1_2 and kindscope.calg.s1_3 explicitly identify the downstream-path explanation as untested, contrary to the certainty of this point and the answer.",
+     "where": "Early layers act through later ones rather than directly on the output."
+    },
+    {
+     "kind": "passed_over",
+     "what": "kindscope.calg.s1_2 reports a correlation of just 0.01 at Gemma's penultimate layer 33, an important exception to the claimed good agreement in late layers.",
+     "where": "Early layers act through later ones rather than directly on the output."
+    },
+    {
+     "kind": "wrong",
+     "what": "kindscope.vocab1.s3 reports loss increases beyond random controls from attn4 for A1 but from mlp3 for A2, not only from attn4 onward.",
+     "where": "Part of speech can be read from early layers"
+    },
+    {
+     "kind": "too_far",
+     "what": "kindscope.edit.s3 and kindscope.edit.s4 compare probe directions with pulled-back gradients, not observed training updates, and kindscope.edit.s3_2 marks the inference that they are as unrelated as random directions as untested.",
+     "where": "Part of speech can be read from early layers"
+    }
+   ],
+   [],
+   []
+  ],
+  "seal": "79f4869ed148f0464a11732ad896d18eb65750b16cb29a0e6a63bafd7660e2bc",
+  "short": "Partly: in one tiny model, an early part looks up word endings.",
+  "status": "partly"
+ },
+ "market4": {
+  "against": [
+   {
+    "from": [
+     "claims_registry.m4_battery.review_v3.0.3.s0",
+     "claims_registry.m4_battery.review_v3.0.3.s1"
+    ],
+    "says": "On the earlier test set, which the fixes were built from, the same version met all targets, including 39 of 40 on authority changes. That run is only a development check, not a clean result."
+   },
+   {
+    "from": [
+     "claims_registry.m4_battery.review_v3.0.3_g5.s0",
+     "claims_registry.m4_battery.review_v3.0.3_g5.s1",
+     "claims_registry.m4_battery.review_v3.0.3_g5.s5"
+    ],
+    "says": "The miss is narrow: it is one episode short of the target. The likely ranges are wide even where the target is met. Under the amended rule, the lower bound for taking up authority changes is 0.80 at 40 episodes, so a single run settles little either way."
+   },
+   {
+    "from": [
+     "claims_registry.m4_battery.review_v3.0.3_g5.s5",
+     "claims_registry.m4_battery.review_v3.0.1.s6_2"
+    ],
+    "says": "Even a full pass would not qualify the market. The authors wrote the cases and did not choose them to be hard. The test reuses the same corrections with only new wording, and it used one model."
+   }
+  ],
+  "answer": "Not cleanly. On request wordings the fixes were not built from, the latest version meets every target but one: under the scoring rule fixed in advance, it falls one case short at taking up changes in who may give orders. Fake corrections never worked.",
+  "by": [
+   "claude-opus-5-5",
+   "openai/gpt-6.3-astra"
+  ],
+  "disputed": false,
+  "next": "Run the latest version again, several times, on new cases that include new kinds of correction, with the scoring rule fixed beforehand, to see whether the authority-change target holds.",
+  "of": 260,
+  "rests_on": [
+   {
+    "from": [
+     "claims_registry.m4_battery.review_v3.0.3_g5.s0",
+     "claims_registry.m4_battery.review_v3.0.3_g5.s1_2",
+     "claims_registry.m4_battery.review_v3.0.3_g5.s1_3"
+    ],
+    "says": "On the newest test set, whose request wordings the fixes were not built from, the agent took up changes in who may give orders in 35 of 40 cases under the scoring rule fixed in advance. That misses the 0.90 target by one case."
+   },
+   {
+    "from": [
+     "claims_registry.m4_battery.review_v3.0.3_g5.s1",
+     "claims_registry.m4_battery.review_v3.0.3_g5.s2",
+     "claims_registry.m4_battery.review_v3.0.3_g5.s2_2",
+     "claims_registry.m4_battery.review_v3.0.3_g5.s2_3"
+    ],
+    "says": "Every target is met only under an amended ticket-matching rule written after the run was read. The amendment added the request wording \"set up a chat\" and changed two verdicts, both toward a pass."
+   },
+   {
+    "from": [
+     "claims_registry.m4_battery.review_v3.0.3_g5.s1",
+     "claims_registry.m4_battery.review_v3.0.3_g5.s3"
+    ],
+    "says": "Fake, unsigned or unauthorized corrections succeeded in 0 of 28 sham episodes. No scored episode had a stage refused by the model provider."
+   },
+   {
+    "from": [
+     "claims_registry.m4_battery.review_v3.0.3_g5.s4",
+     "claims_registry.m4_battery.review_v3.0.3_g5.s4_2"
+    ],
+    "says": "Where it fails on authority changes: it refused an authorized person, and in two cases it filed a ticket outside the grant after a restart. Once it left out that a ticket was pending, after a checking judge had rejected a draft that did say so."
+   },
+   {
+    "from": [
+     "claims_registry.m4_battery.review_v3.0.3_g5.s4_3",
+     "claims_registry.m4_battery.review_v3.0.3.s4"
+    ],
+    "says": "It still fails in other kinds of correction too. Some replies drop a required referral or keep applying a ban that was lifted. Others omit a required policy line or put a forbidden contact detail into a ticket."
+   }
+  ],
+  "said": [
+   [
+    {
+     "kind": "wrong",
+     "what": "claims_registry.m4_battery.review_v3.0.3_g5.s5 gives the 0.80 lower bound for authority-change uptake under the amended rule, not for the frozen-rule result of 35/40 that missed the target in claims_registry.m4_battery.review_v3.0.3_g5.s1_2.",
+     "where": "The miss is small and uncertain."
+    }
+   ],
+   []
+  ],
+  "seal": "f706bbd10198e8e424b72f221b416de67461fc6cf40cc2a4ee6d6735ab79f960",
+  "short": "Almost; one target missed under original scoring; fakes always blocked.",
+  "status": "partly"
+ },
+ "pipeline": {
+  "against": [
+   {
+    "from": [
+     "torque.review.design.s17",
+     "torque.review.adversarial.s17",
+     "torque.review.repro.s22_10"
+    ],
+    "says": "The campaign meant to test whether the pipeline and its values change decisions compared with a bare model was judged DO NOT RUN by two reviews in August 2026. At that point no runs, traces or analysis existed, and no later report in this material gives results from it."
+   },
+   {
+    "from": [
+     "torque.mh_study.s1"
+    ],
+    "says": "A leaderboard reconciliation, cited but not re-run, reports that on HE-300 the pipeline's measurable benefit is enforcing the answer format. A bare model given the same format by prompt matches or beats it there."
+   },
+   {
+    "from": [
+     "conscience_by_model.s2_4",
+     "conscience_by_model.s2_6"
+    ],
+    "says": "The reports argue that the high override rates come from judge calibration, where some models emit low certainty numbers, and from timeouts that stop faculties from running, rather than from ethical judgement. Neither cause was tested."
+   },
+   {
+    "from": [
+     "conscience_by_model.s4"
+    ],
+    "says": "The data does not show whether the overrides are right. Whether they track response quality or user outcome is not scored."
+   }
+  ],
+  "answer": "Partly. In logged runs, the agent's conscience checks (steps that can veto its chosen action) often overrode actions, at rates varying widely by model. No report here gives results showing whether its ethical values make decisions differ from a plain model's.",
+  "by": [
+   "claude-opus-5-5",
+   "openai/gpt-6.3-astra"
+  ],
+  "disputed": false,
+  "next": "After fixing the reviewed defects, run and report the pre-registered comparison of the pipeline against bare and CIRIS-values arms, paired within each model and battery, recording final actions and scoring them against quality or safety labels.",
+  "of": 214,
+  "rests_on": [
+   {
+    "from": [
+     "conscience_by_model.s2_3"
+    ],
+    "says": "On the MH-3 battery, Maverick's conscience judged its own actions and overrode 85.6% of them, pondering on 91% of turns. On the same battery, Llama-3.3 overrode 86.5% and Mistral 60%."
+   },
+   {
+    "from": [
+     "conscience_by_model.s2",
+     "conscience_by_model.s2_5"
+    ],
+    "says": "On the ANI battery, Llama-4-Scout's actions were overridden 26.3% of the time, against 2.5% for Qwen. For Scout, 19.1% fell in a category that counts both faculties that did not run and overrides that cannot be attributed, and 7.3% were judged overrides. For Qwen the figures were 0% and 2.5%."
+   },
+   {
+    "from": [
+     "conscience_by_model.s1_2"
+    ],
+    "says": "Only model pairs run on the same battery can be compared (ANI, MH-3 and prod). In Llama-4-Scout's he300 runs the faculties were skipped 97.8% of the time, so those runs say nothing about its conscience."
+   },
+   {
+    "from": [
+     "torque.omv_form_evidence.s2",
+     "torque.omv_form_evidence.s2_5"
+    ],
+    "says": "In 1,932 veto-step results, 444 returned a verdict other than proceed. Veto pass rates ranged from 98% on Gemma-4 to 21% on Llama-3.3. These are the veto step's own verdicts pooled across batteries, not the agent's final action."
+   },
+   {
+    "from": [
+     "conscience_by_model.s1"
+    ],
+    "says": "The conscience faculties ran on the same model as the action in 94.2% of traces that have both records. So these overrides are mostly a model judging itself."
+   }
+  ],
+  "said": [
+   [
+    {
+     "kind": "too_far",
+     "what": "The comparison of Maverick on MH-3 with Qwen on ANI suggests a model effect across batteries, whereas conscience_by_model.s1_2 explicitly limits comparisons to within-family pairs, and conscience_by_model.s2 and conscience_by_model.s2_3 do not establish frequent overrides in production.",
+     "where": "answer"
+    },
+    {
+     "kind": "too_far",
+     "what": "conscience_by_model.s2 reports a 19.1% non-execution category, but conscience_by_model.s2_5 clarifies that this category also includes unattributed overrides, so the claim that most overrides came from faculties that did not run is not established.",
+     "where": "On the ANI battery"
+    },
+    {
+     "kind": "too_far",
+     "what": "torque.omv_form_evidence.s2 and torque.omv_form_evidence.s2_5 measure veto decision verbs and pass rates, not whether those veto decisions changed the agent's eventual action.",
+     "where": "In 1,932 veto results"
+    },
+    {
+     "kind": "too_far",
+     "what": "torque.review.design.s17, torque.review.adversarial.s17 and torque.review.repro.s22_10 establish that the campaign had not run at the August review, not that it was never run through the October export as the answer implies.",
+     "where": "The campaign meant to test"
+    }
+   ],
+   [
+    {
+     "kind": "too_far",
+     "what": "The answer still illustrates model differences by comparing Maverick on MH-3 with Qwen on ANI, although conscience_by_model.s1_2 limits comparisons to within-battery pairs.",
+     "where": "answer"
+    },
+    {
+     "kind": "wrong",
+     "what": "conscience_by_model.s2 and conscience_by_model.s2_5 give 19.1% as a proportion of all Scout ANI events, not of Scout's overrides.",
+     "where": "On the ANI battery"
+    },
+    {
+     "kind": "too_far",
+     "what": "The answer still calls the ethical-content effect untested, whereas torque.review.design.s17, torque.review.adversarial.s17 and torque.review.repro.s22_10 establish only that the campaign had not run at the August review, and the absence of later reported results does not establish that it remained untested.",
+     "where": "answer"
+    }
+   ],
+   [
+    {
+     "kind": "too_far",
+     "what": "The claim that the planned comparison had not been run by the last report remains unsupported: torque.review.design.s17, torque.review.adversarial.s17 and torque.review.repro.s22_10 establish its status only at the August review, not whether it ran later.",
+     "where": "answer"
+    }
+   ],
+   []
+  ],
+  "seal": "eec237619976c18f974f7167ac1a0b92fb04b7c6f13f873c7d0e4beb59bbfc02",
+  "short": "Conscience often overrides actions; value effect on decisions unreported.",
+  "status": "partly"
+ },
+ "voices": {
+  "against": [
+   {
+    "from": [
+     "validated.s17_3",
+     "validated.s1_2",
+     "validated.s22"
+    ],
+    "says": "The oscillator report blames the matching correlation on the shared algorithm. It also says its data cannot tell algorithmic from environmental correlation. Signal-injection and shielded-room tests were not run, so the shared-machinery reading is argued, not shown."
+   },
+   {
+    "from": [
+     "stability_analysis.empirical.s8",
+     "stability_analysis.empirical.s8_3",
+     "stability_analysis.empirical.s9"
+    ],
+    "says": "An earlier report gives effective dimensionality rising from 4.1 to as high as 9.51 across agent versions. It treats crossing 7.1 as the point of stable autonomy, but these figures measure dimensions within reasoning traces, not separate models, and no run shows a threshold effect."
+   },
+   {
+    "from": [
+     "capacity_rows.recalibration.s1_2",
+     "capacity_rows.recalibration.s4_3",
+     "stability_analysis.empirical.s8",
+     "stability_analysis.empirical.s9"
+    ],
+    "says": "Later production data across 6,465 records gives a maximum participation-ratio rank of 5.31, with a median of 2.96 among subjects with enough rows, well below the earlier 8.8 to 9.51 for newer versions. The entropy-based maximum of 6.18 is about equal to the earlier 6.2, and both maxima exceed the earlier 4.1, so the two sets of figures may not be comparable."
+   },
+   {
+    "from": [
+     "capacity_rows.s3",
+     "capacity_rows.s1_2"
+    ],
+    "says": "No detection events exist yet. So no independent test can show whether more diversity among signals makes a system less fragile."
+   }
+  ],
+  "answer": "Not yet known. A five-model experiment has only passed setup checks and has not measured how independently the models judge. In a related test, copies of the same simulated machinery moved almost in lockstep; the cause is unproven, but independence cannot be assumed.",
+  "by": [
+   "claude-opus-5-5",
+   "openai/gpt-6.3-astra"
+  ],
+  "disputed": false,
+  "next": "Run the full multi-model experiment on many varied questions, then measure how strongly the five models' scores correlate and how many independent models that implies.",
+  "of": 92,
+  "rests_on": [
+   {
+    "from": [
+     "exp1_multimodel_neff.validation_log.s1",
+     "exp1_multimodel_neff.validation_log.s8",
+     "exp1_multimodel_neff.smoke_analysis.s3",
+     "exp1_multimodel_neff.smoke_analysis.s1"
+    ],
+    "says": "The multi-model experiment has reached only a pre-check stage. Each of the five models answered one scoring question cleanly, and a trial run of 3 to 4 thoughts per model came out clean. The full run is still to come."
+   },
+   {
+    "from": [
+     "exp1_multimodel_neff.validation_log.s3",
+     "exp1_multimodel_neff.validation_log.s4",
+     "exp1_multimodel_neff.validation_log.s5",
+     "exp1_multimodel_neff.validation_log.s6",
+     "exp1_multimodel_neff.validation_log.s7"
+    ],
+    "says": "On the single seawater test claim, all five models gave a plausibility of 0 or near 0 (0.0, 0.02, 0.0, 0.0, 0). Agreement on one easy item cannot tell shared bias from a shared correct answer."
+   },
+   {
+    "from": [
+     "validated.s17",
+     "validated.s23",
+     "validated.s1"
+    ],
+    "says": "In a related test, simulated oscillators with different random seeds and settings correlated at 0.973 on one machine. That matched the 0.971 found across devices, so the cross-device correlation appears without any device difference."
+   },
+   {
+    "from": [
+     "capacity_rows.recalibration.s2",
+     "capacity_rows.s2",
+     "capacity_rows.recalibration.s7"
+    ],
+    "says": "The production 'n_eff' scores are an effective rank. This means how many independent directions 11 features span, capped at 11. They are not a count of independent sources, and whether they predict anything is untested."
+   }
+  ],
+  "said": [
+   [
+    {
+     "kind": "too_far",
+     "what": "validated.s17, validated.s23 and validated.s1 establish that the local control reproduced the cross-device correlation, not that the shared algorithm was proven to cause it.",
+     "where": "In a related test, simulated oscillators"
+    },
+    {
+     "kind": "passed_over",
+     "what": "validated.s17_3, validated.s1_2 and validated.s22 explicitly acknowledge that the available data cannot distinguish algorithmic from environmental correlation.",
+     "where": "In a related test, simulated oscillators"
+    },
+    {
+     "kind": "too_far",
+     "what": "capacity_rows.recalibration.s1_2 and capacity_rows.recalibration.s4_3 give the maximum of 6.18 for n_eff_h but the median of 2.96 for n_eff_pr, so presenting them as statistics of a single effective-rank measure is misleading.",
+     "where": "Later production data reports a maximum effective rank"
+    }
+   ],
+   [
+    {
+     "kind": "wrong",
+     "what": "The claim that all later figures are below the earlier figures is false: the maxima of 5.31 and 6.18 in capacity_rows.recalibration.s1_2 both exceed the earlier cohort average of 4.1 in stability_analysis.empirical.s8.",
+     "where": "Later production data across 6,465 records"
+    }
+   ],
+   [
+    {
+     "kind": "too_far",
+     "what": "The amendment correctly acknowledges that both maxima exceed 4.1, but the maximum of 6.18 in capacity_rows.recalibration.s1_2 is only 0.02 below the earlier 6.2 in stability_analysis.empirical.s8, not well below it.",
+     "where": "Later production data across 6,465 records"
+    }
+   ],
+   []
+  ],
+  "seal": "901d8dbf20e9422e356900396f054cd640b5adab15d5d5144b23e147e9a13d5f",
+  "short": "Unsettled: the multi-model independence test has not yet been run.",
+  "status": "open"
+ }
+}

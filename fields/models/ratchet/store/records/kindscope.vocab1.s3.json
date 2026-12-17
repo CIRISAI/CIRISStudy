@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.vocab1.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T06:50:10-06:00",
+  "harvested": "2026-12-16",
+  "says": "Removing the pre-site probe's POS directions raised loss on word-initial bytes beyond 20 random rank-matched removals only from attn4 on (A1: attn4, mlp4, attn5, mlp5; A2 from mlp3). Early removals did nothing measurable, although POS is readable there.",
+  "about": {
+    "what": "model",
+    "name": "GoldWorm v6 amnesic POS removal"
+  },
+  "when": "RATCHET, kindscope.vocab1, on record 2026-11-12. INLP 3 rounds (27 dims removed), full forward, 20 random rank-matched controls, test stories. The probes defining the directions were unconverged, and INLP removed POS incompletely (probe accuracy after removal 0.26–0.67 vs majority 0.19), so the null early result may reflect incomplete removal.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2aa40021bdeee9ddb454600ecfed0f1e98bff2c78ed53ac2cfa2931773d10438"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/VOCAB1_RESULTS.md",
+          "at": "line 32"
+        }
+      },
+      "how": "the report says: Removing the pre-site probe's POS directions raises loss on word-initial bytes beyond 20 random rank-matched removals **only from attn4 on**"
+    }
+  ],
+  "native": {
+    "id": "kindscope.vocab1 S3",
+    "label": "section"
+  }
+}

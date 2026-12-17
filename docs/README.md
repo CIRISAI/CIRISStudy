@@ -18,12 +18,14 @@ round that led there. From a round, each finding opens to what was done about it
 
 | Confidence | When |
 |---|---|
-| high | It was tried, the tests still pass, and models from two makers agree. |
-| medium | The same, but only one maker's models have read it. |
+| high | It was tried, the tests pass when run again, and models from two makers agree. |
+| medium | It was tried, and only one of those two checks has been done. |
 | low | It's argued and not tried, or a test no longer passes. |
 | none yet | Another maker's model objected, and the objection is still to be checked. |
 
-A study is medium when its last attack found no break, and high when somebody from outside has attacked it too. A check that hasn't been done is never
+Where a study is a series of attacks, it's medium when the last one found no break, and high when somebody from outside has attacked it too.
+Where it isn't, `harness/conclude.py` draws the answer from the study's statements. Each point of it names the statements it rests on, and the
+answer has the confidence of its weakest point. A check that hasn't been done is never
 shown as passed. That rule is from [CIRISGrace](https://github.com/CIRISAI/CIRISGrace).
 
 It's built with the parts of [RATCHET's explorer](https://github.com/CIRISAI/RATCHET/tree/master/docs/explorer). `ui.js`, `styles.css` and

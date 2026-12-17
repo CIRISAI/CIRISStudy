@@ -58,6 +58,7 @@ Decisions already made, so that they aren't reopened by accident:
 | `LANGUAGE.md` | why the language is split the way it is |
 | `format/` | `ciris/study/0`: the spec, the schema, the checker, examples, tests |
 | `harness/flow.py` | the LangGraph workflow: price, write, check, challenge, stop for a dispute |
+| `harness/conclude.py` | draws a study's answer from its statements, with the evidence under each point |
 | `harness/page.py`, `harness/studies.json` | builds the data behind the page. `studies.json` says which reports belong to which study |
 | `docs/` | the page: missions and fields first, then studies, then how each statement was checked |
 | `harness/timeline.py` | puts everything a harvest has a time for in one list, in order |

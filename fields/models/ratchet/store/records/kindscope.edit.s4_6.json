@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.edit.s4_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T10:05:36-06:00",
+  "harvested": "2026-12-16",
+  "says": "P2 holds for the A2 fine-tune: after 400 steps on ordinary stories the gain falls by 0.222 [0.173, 0.273] (+0.28 to +0.06). With the force kept (P-FORCE) it changes +0.020 [−0.019, +0.056], so the control passed.",
+  "about": {
+    "what": "world",
+    "name": "withdrawal of A2 gain"
+  },
+  "when": "RATCHET, kindscope.edit, on record 2026-11-12. EDIT-2 withdrawal, A2 fine-tunes, 400 steps on CONTROL vs 400 steps on ADJ-rich, 3 seeds, EXPLORE split.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2858ca245f5bd6f012ec96a16fdf965e15a79dd2ee06a5760fd130e373ba116c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/EDIT_RESULTS.md",
+          "at": "line 49"
+        }
+      },
+      "how": "the report says: after 400 steps on ordinary stories the gain falls by −0.222 [−0.273, −0.173] (+0.28 → +0.06); with the force kept it changes +0.020 [−0.019, +0.056] (P-FORCE ok)."
+    }
+  ],
+  "native": {
+    "id": "kindscope.edit S4",
+    "label": "section"
+  }
+}

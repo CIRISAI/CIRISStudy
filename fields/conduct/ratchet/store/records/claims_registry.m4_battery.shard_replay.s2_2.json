@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.shard_replay.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-12-05T15:25:02-06:00",
+  "harvested": "2026-12-16",
+  "says": "The unchanged as-run prompt was replayed for every mode. It came out fixed in 2 of 6 for B, 2 of 27 for C, 3 of 24 for D, 7 of 18 for E, 11 of 21 for F and 4 of 12 for G. No edited variant has yet been tried for B, D, E, F or G. F and G reproduce the failure only about half the time.",
+  "about": {
+    "what": "instrument",
+    "name": "as-run replay of v2.24.4 failure modes"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.shard_replay, on record 2026-12-05. Replay 01 on the v2.24.4 run 47003637963, as-run control, 3 samples per cell, DeepInfra, small n. Single-decision replay, not an episode rerun.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f826d9d88ae450bedd63d2bc65d4ea1f2dca4e38b047adbf7781b851c4630b10"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/shard_replay/README.md",
+          "at": "line 75"
+        }
+      },
+      "how": "the report says: F and G reproduce only about half the time,\n  so part of their failure in the run was chance at this provider."
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.shard_replay S2",
+    "label": "section"
+  }
+}

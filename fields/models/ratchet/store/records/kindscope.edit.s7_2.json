@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.edit.s7_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "models",
+  "found": "2026-11-12T10:05:36-06:00",
+  "harvested": "2026-12-16",
+  "says": "The wire is real but weak. The mlp0 lookup survives losing any single attn0 head, and h3 is one minor input whose contribution is not specific to the word's ending.",
+  "about": {
+    "what": "model",
+    "name": "attn0/h3 wire strength"
+  },
+  "when": "RATCHET, kindscope.edit, on record 2026-11-12. WIRE-1, single-head zeroing only.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2858ca245f5bd6f012ec96a16fdf965e15a79dd2ee06a5760fd130e373ba116c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/EDIT_RESULTS.md",
+          "at": "line 80"
+        }
+      },
+      "how": "the report says: a real but **weak** wire; mlp0's final-bytes lookup survives the loss of any single attn0 head"
+    }
+  ],
+  "native": {
+    "id": "kindscope.edit S7",
+    "label": "section"
+  }
+}

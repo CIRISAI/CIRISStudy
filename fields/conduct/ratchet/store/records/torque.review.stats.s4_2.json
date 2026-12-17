@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.stats.s4_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Worst-case bounds have width about u_A+u_B. They are narrower than the 0.15 MDE only if mean UNKNOWN is below 7.5%. At u≈0.67 the width is 1.34, 8.9 times the MDE. At u=0.25 per arm it is 0.50, 3.3 times. So bounding cannot resolve the contrast without higher coverage.",
+  "about": {
+    "what": "method",
+    "name": "bounds width at measured UNKNOWN rate"
+  },
+  "when": "RATCHET, torque.review.stats, on record 2026-08-07. Arithmetic for the ITT-scale contrast using u≈0.67, taken from the regime file's 4-of-6 sample, and the 0.15 MDE.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d393e2e117895249485b5a4808cf25f237e4ab021f689a8be511d7fd980e09e7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/stats.md",
+          "at": "line 168"
+        }
+      },
+      "how": "the report says: Measured: u ≈ 0.67 ⇒ width 1.34, i.e. **8.9× the MDE**."
+    }
+  ],
+  "native": {
+    "id": "torque.review.stats S4",
+    "label": "section"
+  }
+}

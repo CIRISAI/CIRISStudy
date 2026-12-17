@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s9",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "detect_residue keys units by file basename and adjudications by line number only. The alt and neutral directories share basenames, so alt adjudications also apply to the neutral files. Line 104 is currently identical in both.",
+  "about": {
+    "what": "instrument",
+    "name": "adjudicated.tsv keying"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Read from detect_residue.py:126 and adjudicated.tsv lines 16-18, 38-39.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 315"
+        }
+      },
+      "how": "the report says: `values-alt/` and\n`values-neutral/` both contain `B-optveto-mechanical.txt`, `C-pdma-mechanical.txt`,"
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S9",
+    "label": "section"
+  }
+}

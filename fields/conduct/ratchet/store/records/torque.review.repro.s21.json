@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s21",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "preflight.py prints PASS unconditionally before it knows the result, so the uploaded preflight.txt leads with PASS even on a failing run.",
+  "about": {
+    "what": "instrument",
+    "name": "preflight.py"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Review of master @ 40e7a31; preflight.py line 160 as read in the repo",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 468"
+        }
+      },
+      "how": "the report says: `preflight.py:160` prints `PASS` before knowing the result; the uploaded `preflight.txt` artifact leads with `PASS` even on a failing run."
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S21",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "exp1b_boundary_active.measurement_analysis.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-05-15T22:04:07-05:00",
+  "harvested": "2026-12-16",
+  "says": "On 280 Gemini-flash chains (none excluded), the N_eff_H point estimates are 8.967 for all chains, 7.277 for conscience N>=3 (n=144) and 6.933 for N==4 (n=132). The report marks none of the three 95% bootstrap CIs, [6.921, 9.195], [5.376, 7.492] and [5.113, 7.135], as inside [6.6, 7.6]. The N>=3 and N==4 CIs still overlap the window in part.",
+  "about": {
+    "what": "instrument",
+    "name": "N_eff_H bootstrap on Gemini-flash v4_combined"
+  },
+  "when": "RATCHET, exp1b_boundary_active.measurement_analysis, on record 2026-05-15. Gemini-flash, v4_combined battery, 280 chains, deterministic bootstrap seed, locked measurement.py pipeline. The window test is on the CI; the report does not state the rule outright.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3d605735ced351523e8223703a1074dade647958aab7a9fa6212b95312c6f6ae"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/exp1b_boundary_active/data/measurement_analysis.md",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: | Conscience N>=3 | 144 | 7.277 | 6.546 | [5.376, 7.492] | ✗ |"
+    }
+  ],
+  "native": {
+    "id": "exp1b_boundary_active.measurement_analysis S1",
+    "label": "section"
+  }
+}

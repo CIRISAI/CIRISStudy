@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.calg.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T10:37:18-06:00",
+  "harvested": "2026-12-16",
+  "says": "Chunked prefill with cache matched one uncached pass to 3.8e-4 (bar 1e-3), but only at 6,144 tokens. It was not measured at 21k tokens.",
+  "about": {
+    "what": "instrument",
+    "name": "CAL-G-LONG chunked prefill check"
+  },
+  "when": "RATCHET, kindscope.calg, on record 2026-11-12. The L2 check was restated at 6,144 tokens after the memory probe. Full-length equivalence is stated, not measured.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "abe776d1bf8a8a7111ab785331646f1deb3284568769799f06cfbe5ccbc5fa16"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/CALG_RESULTS.md",
+          "at": "line 48"
+        }
+      },
+      "how": "the report says: L2 chunked prefill + cache vs one uncached pass (6,144 tokens) | 3.8e-4 | ≤ 1e-3"
+    }
+  ],
+  "native": {
+    "id": "kindscope.calg S2",
+    "label": "section"
+  }
+}

@@ -51,17 +51,21 @@ class Fake:
     asleep = False                          # the simple check sees no planted mistake
 
     def __init__(self):
-        self.calls, self.crash, self.prompts, self.mends, self.now, self.most = [], set(), [], [], 0, 0
+        self.calls, self.crash, self.prompts, self.mends, self.now, self.most, self.by = [], set(), [], [], 0, 0, []
+        self.meet, self.late = threading.Condition(), False
 
     def __call__(self, log, row, step, model, system, user, shape=None):
         log.hold(0.01)
         self.calls.append((row, step))
         self.prompts.append((row, step, user))
         log.settle(0.01, 0.01)
-        self.now += 1
-        self.most = max(self.most, self.now)
-        time.sleep(0.005)
-        self.now -= 1
+        with self.meet:                     # the first calls wait for each other, so a busy machine can't hide that they overlap
+            self.now += 1
+            self.most = max(self.most, self.now)
+            self.meet.notify_all()
+            self.meet.wait_for(lambda: self.most >= 6, timeout=0 if self.late else 10)
+            self.late = self.late or self.most < 6
+            self.now -= 1
         call = uuid.uuid4().hex
         log.add(event="start", call=call, row=row, step=step)
         if (row, step) in self.crash:
@@ -70,7 +74,8 @@ class Fake:
         log.add(event="end", call=call, row=row, step=step, cost=0.01)
         n = self.calls.count((row, step))
         if step in ("write", "mend"):
-            assert model == (flow.SENIOR if step == "mend" else flow.WRITER)
+            assert model in ((flow.SENIOR, flow.LAST) if step == "mend" else (flow.WRITER,))
+            self.by.append((row, model[0]))
             n = self.calls.count((row, "write")) + self.calls.count((row, "mend"))
             if row == self.stubborn:
                 return {"statements": [{"says": "x"}]}
@@ -189,7 +194,10 @@ with tempfile.TemporaryDirectory() as t:
     say(steps(fake.outsider) == ["write", "look", "conditions", "outside", "mend", "outside"] and of(fake.outsider) == ["agreed"] * 3, "its objection is mended by the senior writer, and it looks once more at what changed")
     two = [len(json.loads(u.split("<statements>\n")[1].split("\n</statements>")[0])) for r, s, u in fake.prompts if (r, s) == (fake.outsider, "outside")]
     say(two == [3, 1], "the second time it is shown only what changed")
-    say(sorted(of(fake.stands)) == ["agreed", "agreed", "disputed"] and steps(fake.stands)[-1] == "sides", "what the two makers still disagree on is a dispute")
+    say(sorted(of(fake.stands)) == ["agreed", "agreed", "disputed"] and steps(fake.stands)[-1] == "sides", "what is still disputed at the end waits for a person")
+    say([m for r, m in fake.by if r == fake.stands] == [flow.WRITER[0], flow.SENIOR[0], flow.LAST[0]] and steps(fake.stands).count("outside") == 3, "before that, a third model mends it once, and the other maker looks a last time")
+    late = [u for r, s, u in fake.prompts if (r, s) == (fake.stands, "outside")]
+    say("<objections>" not in late[0] and all("<objections>" in u for u in late[1:]), "after its first look, the other maker is asked only whether its objections were answered")
     say(of(crash) == ["agreed"] * 3 and fake.calls.count((crash, "write")) == 1, "after a crash it carries on from the last step, and doesn't pay for the writing twice")
     say(fake.most >= 6, "many parts are worked on at the same time")
     say("calls that never came back: 1" in out, "the call that died is still counted")
@@ -356,5 +364,29 @@ with tempfile.TemporaryDirectory() as t:
     except flow.Stop:
         ok = True
     say(ok, "a call that could pass the limit is never made")
+import conclude
+says = {"a.1": {"says": "It passed 35 of 40.", "full": "On one model. No other.", "date": "2026-12-01", "report": "a", "strength": "measured"},
+        "a.2": {"says": "It failed once.", "full": "On one model. No other.", "date": "2026-12-02", "report": "a", "strength": "measured"}}
+point = lambda x, *i: {"says": x, "from": list(i)}
+good = {"answer": "Mostly, in one model.", "short": "Mostly.", "status": "partly", "rests_on": [point("It passed 35 of 40.", "a.1"), point("It failed once.", "a.2"), point("Both were on one model.", "a.1", "a.2")], "against": [], "next": "Run it on another model."}
+wrong = lambda **k: conclude.faults({**good, **k}, says, "Does it pass?")
+say(not wrong(), "a sound conclusion passes the code's check")
+say(wrong(rests_on=good["rests_on"][:2] + [point("It held.", "a.9")]) and wrong(rests_on=good["rests_on"][:2] + [point("It held.")]), "a point has to name statements that exist")
+say(wrong(rests_on=good["rests_on"][:2] + [point("It passed 36 of 40.", "a.1")]) and wrong(answer="It passed 99 times."), "a number that isn't in the statements is refused")
+say(wrong(answer="word " * 60) and wrong(answer="We think so.") and wrong(rests_on=good["rests_on"][:2]), "too long, too thin, or speaking as \"we\" is refused")
+topic = {"id": "t", "asks": "Does it pass?"}
+say(conclude.seal(topic, says) != conclude.seal(topic, {**says, "a.2": {**says["a.2"], "says": "It failed twice."}}), "a conclusion shows when a statement under it has changed")
+real, calls = flow.ask, []
+def stand_in(log, i, step, *rest):
+    calls.append(step)
+    return good if step == "conclude" else {"problems": [{"kind": "too_far", "where": "answer", "what": "x"}] if stubborn or calls.count("object") == 1 else []}
+try:
+    flow.ask = stand_in
+    stubborn = False; c = conclude.conclude(None, topic, says)
+    say(not c["disputed"] and [len(x) for x in c["said"]] == [1, 0], "an objection is mended, and looked at again")
+    calls.clear(); stubborn = True; c = conclude.conclude(None, topic, says)
+    say(c["disputed"] and len(c["said"]) == conclude.LOOKS, "what is never settled is marked as disputed, for a person")
+finally:
+    flow.ask = real
 print("\n%s" % ("everything passed" if not bad else "%d WRONG" % bad))
 sys.exit(1 if bad else 0)

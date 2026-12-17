@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s12",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Arm identity lives only in the agent's process env var. The battery channel_id uses an arm-independent battery_id plus a second-resolution run timestamp, and no arm field is written to the manifest, channel id or result row.",
+  "about": {
+    "what": "instrument",
+    "name": "safety_battery channel_id and arm identity"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Read from the code: safety_battery.py:470, build_he300_arcs.py:194, research_overrides.py:61.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 391"
+        }
+      },
+      "how": "the report says: No `arm` field is written into the arc manifest, the channel id, or the result row."
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S12",
+    "label": "section"
+  }
+}

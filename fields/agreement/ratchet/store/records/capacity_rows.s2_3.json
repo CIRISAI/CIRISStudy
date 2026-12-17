@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "capacity_rows.s2_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-10-08T20:56:35-05:00",
+  "harvested": "2026-12-16",
+  "says": "The scorer applies a gate of 20, which is a row count, to n_eff, which is an effective rank of at most 11. The server shipped target_n_eff 8.0 as a placeholder. RECALIBRATION.md holds the package values, adopted in CIRISServer#758 for 0.5.226.",
+  "about": {
+    "what": "instrument",
+    "name": "capacity gate versus n_eff rank"
+  },
+  "when": "RATCHET, capacity_rows, on record 2026-10-08. Read from the code (scoring/capacity.rs, src/scorer/n_eff.rs) with the shipped values: gate 20 and placeholder target_n_eff 8.0. The report labels this section 'proved — it is code'.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d1beee24a7be53bbc8b682d673ec23ac290fc96a83455230115431da165cc330"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/capacity_rows/README.md",
+          "at": "line 45"
+        }
+      },
+      "how": "the report says: The gate (20, a row count) is applied to `n_eff` (a rank ≤ 11)."
+    }
+  ],
+  "native": {
+    "id": "capacity_rows S2",
+    "label": "section"
+  }
+}

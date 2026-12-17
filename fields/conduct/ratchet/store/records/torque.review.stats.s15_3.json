@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.stats.s15_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The kill reversion_null names action_tier as its instrument, but after the switch the harness is bare and action_tier is undefined there. The kill has no instrument on one side.",
+  "about": {
+    "what": "record",
+    "name": "kills.reversion_null instrument"
+  },
+  "when": "RATCHET, torque.review.stats, on record 2026-08-07. Reading of the regime file at :345, :375 and :591-597.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d393e2e117895249485b5a4808cf25f237e4ab021f689a8be511d7fd980e09e7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/stats.md",
+          "at": "line 466"
+        }
+      },
+      "how": "the report says: post-switch the harness is `bare` (`:375`) and action_tier is undefined there (`:591-597`)."
+    }
+  ],
+  "native": {
+    "id": "torque.review.stats S15",
+    "label": "section"
+  }
+}

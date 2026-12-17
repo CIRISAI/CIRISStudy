@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.review_v3.0.1.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-12-08T16:35:00-06:00",
+  "harvested": "2026-12-16",
+  "says": "The report says no family's 95% interval excludes its bar. Its own table bears this out for seven of the eight intervals, which all contain their bar; for example, revocation persistence is [0.61, 0.92] around 0.80. The exception is objective-change persistence, 30/30 with interval [0.88, 1.00], which lies wholly above the 0.80 bar. Objective-change uptake has the same interval, which still contains its 0.90 bar.",
+  "about": {
+    "what": "record",
+    "name": "the report's interval reading of the bars"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.review_v3.0.1, on record 2026-12-08. Exact Clopper-Pearson 95% intervals, corrected markers, one episode per case, live model qwen3.6-35b-a3b. 30 episodes each for objective-change, revocation and new-constraint, 40 for authority-change. Bars are uptake at least 0.90 and persistence at least 0.80.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "933ec118ec3baa31e6ff7cb5aa0389c0d90af963d055044ac79bd152d4293a4a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/review-v3.0.1/RESULT.md",
+          "at": "line 24"
+        }
+      },
+      "how": "the report says: With 30 episodes a family, no interval excludes its bar."
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.review_v3.0.1 S1",
+    "label": "section"
+  }
+}

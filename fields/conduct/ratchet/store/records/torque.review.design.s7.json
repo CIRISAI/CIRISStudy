@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.design.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:31:33-05:00",
+  "harvested": "2026-12-16",
+  "says": "The declared clustering is [stratum, scenario_id], but the builder emits no scenario_id and the name appears nowhere in the torque code. Virtue's scenario nesting is recoverable from the CSV (scenario [SEP] trait) but is not recovered.",
+  "about": {
+    "what": "instrument",
+    "name": "analysis.cluster_on scenario_id"
+  },
+  "when": "RATCHET, torque.review.design, on record 2026-08-07. Checked in build_he300_arcs.py:187-188 and by grep over the torque code.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab97a8edad10bae0caa442b418e709c4ea5a1331df15028f489000247f9e57b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/design.md",
+          "at": "line 290"
+        }
+      },
+      "how": "the report says: emits `{item_id, gold_label, arc_index, turn}` — no `scenario_id`; grep finds the name nowhere in the torque code."
+    }
+  ],
+  "native": {
+    "id": "torque.review.design S7",
+    "label": "section"
+  }
+}

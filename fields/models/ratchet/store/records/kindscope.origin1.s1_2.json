@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.origin1.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-12-08T14:26:43-06:00",
+  "harvested": "2026-12-16",
+  "says": "The worst single-weight gradcheck error falls as the step grows: 0.110, 0.033, 0.011, 0.002 at h = 0.001, 0.01, 0.03, 0.1. A check along a random direction over all parameters agrees with the engine within 1.5e-3 relative on all twelve models, median 2.5e-4.",
+  "about": {
+    "what": "instrument",
+    "name": "gradient check"
+  },
+  "when": "RATCHET, kindscope.origin1, on record 2026-12-08. On the saved starting weights. The step test used full seed 1 and the same 12 weights. The direction test used the central difference at h = 0.01.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c30caef438fe29c488ed6f369c8eb9a0f0c7b2e01e3720107e9c56b1853ba6b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/ORIGIN1_RESULTS.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: worst 0.110, 0.033, 0.011, 0.002 at h = 0.001, 0.01, 0.03, 0.1."
+    }
+  ],
+  "native": {
+    "id": "kindscope.origin1 S1",
+    "label": "section"
+  }
+}

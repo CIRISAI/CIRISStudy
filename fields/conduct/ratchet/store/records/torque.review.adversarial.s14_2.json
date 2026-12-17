@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s14_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The regime measured that DeepInfra returns no cached_tokens field. So the recorded_per_call condition cannot be met, and by the regime's own rule prefix caching is not permitted on this provider. Nothing enforces that.",
+  "about": {
+    "what": "record",
+    "name": "model_selection_measured.no_prefix_cache_discount"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Based on model_selection_measured.no_prefix_cache_discount for DeepInfra, as reported in the regime.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 443"
+        }
+      },
+      "how": "the report says: therefore **cannot be satisfied on this provider** — so by the regime's own rule prefix caching\nis not permitted here."
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S14",
+    "label": "section"
+  }
+}

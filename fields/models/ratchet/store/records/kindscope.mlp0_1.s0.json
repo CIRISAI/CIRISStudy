@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.mlp0_1.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-11T23:26:10-06:00",
+  "harvested": "2026-12-16",
+  "says": "At a word's last byte, η² by word form is 0.844 for mlp0 and 0.589 for attn0. The difference is +0.254, with 95% CI [0.244, 0.259], which excludes 0. The null 95th percentile is 0.014, far below both η². P1 held.",
+  "about": {
+    "what": "instrument",
+    "name": "GoldWorm v6 mlp0 and attn0 writes"
+  },
+  "when": "RATCHET, kindscope.mlp0_1, on record 2026-11-11. GoldWorm v6 base, one checkpoint, outer_val EXPLORE split only, forms with at least 20 occurrences. The null permutes form labels (200 draws). The CI is a 1,000-draw story bootstrap. Float32 forwards on an RTX 4090 Laptop.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4c9e8c6ee96fdc3b461fef6bf859baf48b7a117ee76d0ad5aacb5ad06914f9bb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/MLP0_1_RESULTS.md",
+          "at": "line 9"
+        }
+      },
+      "how": "the report says: P1 η²(mlp0) > η²(attn0) by word form | 0.844 vs 0.589; diff +0.254 [0.244, 0.259]; null 95th pct 0.014 | **holds**"
+    }
+  ],
+  "native": {
+    "id": "kindscope.mlp0_1 S0",
+    "label": "section"
+  }
+}

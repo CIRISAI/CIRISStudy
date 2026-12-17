@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "capacity_rows.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-10-08T20:56:35-05:00",
+  "harvested": "2026-12-16",
+  "says": "There is no fleet-wide read endpoint for capacity rows. The one-shot class-only read needs the owner's go. An export was delivered on 2026-10-09 with 6,465 rows and verified checksums.",
+  "about": {
+    "what": "record",
+    "name": "capacity row access"
+  },
+  "when": "RATCHET, capacity_rows, on record 2026-10-08. capacity:* is federation-tier. The proposed read was for 6,315 rows in one dimension, and the delivery is dated a day after the experiment.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d1beee24a7be53bbc8b682d673ec23ac290fc96a83455230115431da165cc330"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/capacity_rows/README.md",
+          "at": "line 94"
+        }
+      },
+      "how": "the report says: Delivered 2026-10-09: `/home/emoore/ratchet-trace-export/scoring/` (0700), 6,465 rows, checksums verified."
+    }
+  ],
+  "native": {
+    "id": "capacity_rows S5",
+    "label": "section"
+  }
+}

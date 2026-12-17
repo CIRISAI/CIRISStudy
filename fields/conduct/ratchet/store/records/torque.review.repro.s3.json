@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "gate_projection.py crashes with KeyError 'primary' against the current regime, because the corpus block has no primary key after commit 4e7afc5.",
+  "about": {
+    "what": "instrument",
+    "name": "gate_projection.py"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Run standalone as python3 gate_projection.py --regime TORQUE_REGIME.yaml --out /tmp/rg.yaml, on master 40e7a31.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 49"
+        }
+      },
+      "how": "the report says: holds[\"corpus\"] = r[\"corpus\"][\"primary\"]\nKeyError: 'primary'"
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S3",
+    "label": "section"
+  }
+}

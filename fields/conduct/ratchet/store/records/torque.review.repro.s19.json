@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s19",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Adjudications are keyed by bare filename. values-alt and values-neutral have identically named files, and the sweep uses one table for both arms.",
+  "about": {
+    "what": "instrument",
+    "name": "detect_residue.py adjudication keys"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Read from detect_residue.py:126, adjudicated.tsv and preflight.py:93; master @ 40e7a31.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 434"
+        }
+      },
+      "how": "the report says: Both\n`values-alt/` and `values-neutral/` contain identically named files, and\n`preflight.py:93` sweeps both with the same adjudication table"
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S19",
+    "label": "section"
+  }
+}

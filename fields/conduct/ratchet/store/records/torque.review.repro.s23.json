@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s23",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The review's verdict is that the work is not externally reproducible today. CI cannot run (findings 1–2), and the two provenance gates silently no-op off the author's machine (3–4).",
+  "about": {
+    "what": "method",
+    "name": "TORQUE external reproducibility"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Review of master @ 40e7a31; rests on the runs in findings 1–4",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 581"
+        }
+      },
+      "how": "the report says: **Not externally reproducible today** — CI cannot run (findings 1–2), the two\ngates that would establish provenance silently no-op off this machine (3–4)"
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S23",
+    "label": "section"
+  }
+}

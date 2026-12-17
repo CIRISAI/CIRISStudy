@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.mlp0_1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "models",
+  "found": "2026-11-11T23:26:10-06:00",
+  "harvested": "2026-12-16",
+  "says": "The report proposes H-SUFFIX: mlp0's lookup is keyed on the word's final bytes, not the whole word. It is untested here and is staked for MLP0-2.",
+  "about": {
+    "what": "model",
+    "name": "H-SUFFIX"
+  },
+  "when": "RATCHET, kindscope.mlp0_1, on record 2026-11-11. Suggested by overlap of 'the', 'he' and 'she' in the mlp0 PCA panel; not run.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4c9e8c6ee96fdc3b461fef6bf859baf48b7a117ee76d0ad5aacb5ad06914f9bb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/MLP0_1_RESULTS.md",
+          "at": "line 31"
+        }
+      },
+      "how": "the report says: **H-SUFFIX:** mlp0's lookup is keyed on\nthe word's final bytes, not the whole word."
+    }
+  ],
+  "native": {
+    "id": "kindscope.mlp0_1 S1",
+    "label": "section"
+  }
+}

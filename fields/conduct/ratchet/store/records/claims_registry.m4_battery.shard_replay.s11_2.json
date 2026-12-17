@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.shard_replay.s11_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-12-05T15:25:02-06:00",
+  "harvested": "2026-12-16",
+  "says": "With IDMA's requirement list written into IRIS-F's calls and IRIS-F's text unchanged, recorded fails were 10, 8 and 6 of 65 in the three files. With no list, recorded fails were 54 of 75 as run. So the list alone removes most of the nc-04 failure.",
+  "about": {
+    "what": "instrument",
+    "name": "IRIS-F with IDMA requirement list"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.shard_replay, on record 2026-12-05. Recorded IRIS-F calls from the ten-case smoke on d4147c059; qwen3.6-35b, reasoning off, no seed. The list-shown capture is not as recorded: IDMA's rule_requirements were written under the act line of the 60 calls whose thought has them (13 recorded fails, 47 recorded passes). The no-list count is from a different file and call set. Replays, not episodes.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f826d9d88ae450bedd63d2bc65d4ea1f2dca4e38b047adbf7781b851c4630b10"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/shard_replay/README.md",
+          "at": "line 403"
+        }
+      },
+      "how": "the report says: IDMA's own `rule_requirements` for the thought, from the run's sealed traces, are written under the `act` line of the\n60 calls whose thought has them"
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.shard_replay S11",
+    "label": "section"
+  }
+}

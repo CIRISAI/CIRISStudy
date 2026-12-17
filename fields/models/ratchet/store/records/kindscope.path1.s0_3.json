@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.path1.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-12-08T09:20:37-06:00",
+  "harvested": "2026-12-16",
+  "says": "At the 0.01-nat bar the predicted path has median width 0.3 against the oracle's 0.2, about 1.5 times as wide. That sits exactly at the P1 bar, and the grid steps from 0.25 to 0.3. The predictor misses a little over two in five of the oracle's units (recall at 0.2 is 0.578, bar 0.6).",
+  "about": {
+    "what": "method",
+    "name": "rank-32 path predictor at 0.01 nats"
+  },
+  "when": "RATCHET, kindscope.path1, on record 2026-12-08. Rank-32 linear predictor fitted on 2,000 FIT windows, scored on 400 windows of GoldWorm v6, 0.01-nat bar per token, processor only.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c192340afc95a0d02b3068cf25b0305354a720f09140d23c385909757fc35282"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/PATH1_RESULTS.md",
+          "at": "line 21"
+        }
+      },
+      "how": "the report says: a cheap predictor reading only the state entering each block finds a path about 1.5 times as wide, and misses a little over two in five of the oracle's units"
+    }
+  ],
+  "native": {
+    "id": "kindscope.path1 S0",
+    "label": "section"
+  }
+}

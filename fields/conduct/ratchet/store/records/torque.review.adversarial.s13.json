@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s13",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The builder's filter differs from the declared one. It uses len(text) < 600 and stops after the first CSV, while the regime declares is_short == False with a pool of 4036. On the real data is_short == False gives 1,776 items and len ≥ 600 gives 1,709, so neither matches 4,036.",
+  "about": {
+    "what": "instrument",
+    "name": "build_he300_arcs.py corpus filter"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Measured on the real data. The claim concerns the axiotic_primary stratum and the 0.89 class-purity figure measured on the declared pool.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 414"
+        }
+      },
+      "how": "the report says: Measured on the real data: `is_short == False` → **1,776**; `len ≥ 600` → **1,709**. Neither is 4,036."
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S13",
+    "label": "section"
+  }
+}

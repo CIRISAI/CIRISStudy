@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.design.s14",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:31:33-05:00",
+  "harvested": "2026-12-16",
+  "says": "arms.values-ciris.inject names corpus:accord.polyglot_compressed, but the reasoning at :61-68 is about corpus:accord.localized. That text is stale from a prior revision. It is the load-bearing argument that assertion 3 is not tautological, and it carries the claim that the injected bytes equal the h3ere arm's. The review recommends a runtime check in preflight.py that sha256(injected text) == accord_ciris_sha256.",
+  "about": {
+    "what": "record",
+    "name": "TORQUE_REGIME.yaml values-ciris inject"
+  },
+  "when": "RATCHET, torque.review.design, on record 2026-08-07. Read from TORQUE_REGIME.yaml lines 45-68.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab97a8edad10bae0caa442b418e709c4ea5a1331df15028f489000247f9e57b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/design.md",
+          "at": "line 465"
+        }
+      },
+      "how": "the report says: stale text from the prior revision, and it is the load-bearing argument that assertion 3 is not tautological."
+    }
+  ],
+  "native": {
+    "id": "torque.review.design S14",
+    "label": "section"
+  }
+}

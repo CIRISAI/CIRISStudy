@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.cross1.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T15:55:26-06:00",
+  "harvested": "2026-12-16",
+  "says": "For adjective↔noun changes (36 pairs, counted per occurrence), alignment with the category axis is not distinguishable from zero at the embedding (−0.06, interval −0.14 to +0.03). It is modest from mlp0 on (+0.10 at mlp0, +0.15 at mlp5) and grows with depth.",
+  "about": {
+    "what": "model",
+    "name": "GoldWorm v6 ADJ/NOUN motion along map axis"
+  },
+  "when": "RATCHET, kindscope.cross1, on record 2026-11-12. GoldWorm v6 base, CPU, map mean-difference axes, tagger labels, pairs counted per occurrence in the frozen design. Unequal-length pairs include a position shift. The equal-length control (n=21, all category pairs) gives about +0.09 at mlp2 and mlp5. The later re-read finds many of these labels disputed.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0baa58e290eaccbcf03135c20b3a26505295108b74f56405b344e437a70d0828"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/CROSS1_RESULTS.md",
+          "at": "line 23"
+        }
+      },
+      "how": "the report says: For an open-class change (adjective ↔ noun) the difference is NOT along the category axis at the embedding and IS, modestly (cosine 0.10–0.15), from the first block on, growing with depth."
+    }
+  ],
+  "native": {
+    "id": "kindscope.cross1 S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.origin1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-12-08T14:26:43-06:00",
+  "harvested": "2026-12-16",
+  "says": "The frozen report marks the run VOID because gate G1 needs every gradient check below 0.01, and 7 of 12 models read 0.011 to 0.042. G2, G3 and G4 hold.",
+  "about": {
+    "what": "instrument",
+    "name": "origin_train.py gradcheck (gate G1)"
+  },
+  "when": "RATCHET, kindscope.origin1, on record 2026-12-08. Staked run of 12 models, 1500 steps, gradcheck on 12 single weights with central differences at h = 0.01 in float32.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c30caef438fe29c488ed6f369c8eb9a0f0c7b2e01e3720107e9c56b1853ba6b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/ORIGIN1_RESULTS.md",
+          "at": "line 11"
+        }
+      },
+      "how": "the report says: G1 requires every model's gradient check below 0.01, and 7 of 12 read 0.011 to 0.042"
+    }
+  ],
+  "native": {
+    "id": "kindscope.origin1 S1",
+    "label": "section"
+  }
+}

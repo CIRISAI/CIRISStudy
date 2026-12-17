@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s15_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Preflight reports 19 pass, 0 fail. Some gates could not catch the defects by design. The detector's slot warning cannot fail the gate, and the B1 compose-dump check is deferred, so the one check that would fire on unvaried blocks cannot run.",
+  "about": {
+    "what": "instrument",
+    "name": "preflight.py"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Preflight run on the current build. Defects 8 and 7 are read from detect_residue.py and preflight.py.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 491"
+        }
+      },
+      "how": "the report says: `preflight.py` currently returns\n   **19 pass, 0 fail** on a build in which:"
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S15",
+    "label": "section"
+  }
+}

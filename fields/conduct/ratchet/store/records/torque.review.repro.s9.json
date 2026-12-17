@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s9",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "partition/FROZEN.md pins the digest of accord.tsv (32 SWAP), not accord-meanings.tsv (49 SWAP), which the corpora were built from. The correct digest 4135ffff appears only in ACCORD_DONE.md and not in the regime pins.",
+  "about": {
+    "what": "record",
+    "name": "partition/FROZEN.md"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Checked by running partition.py freeze on partition/accord-meanings.tsv.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 238"
+        }
+      },
+      "how": "the report says: `4135ffff` appears in exactly one place — `corpora/values-alt/ACCORD_DONE.md:4`"
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S9",
+    "label": "section"
+  }
+}

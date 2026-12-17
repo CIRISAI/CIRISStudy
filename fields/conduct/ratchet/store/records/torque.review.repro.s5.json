@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The PROV gate in preflight.py checks that the shipped accord file exists but never uses it. It verifies against the committed intermediate accord-substituted.txt, so the first hop of the provenance chain is checked by no gate.",
+  "about": {
+    "what": "instrument",
+    "name": "preflight.py PROV gate"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. From reading preflight.py lines 75-86. The reviewer confirmed separately that the provenance claim itself is true.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 120"
+        }
+      },
+      "how": "the report says: `src` is tested for existence and then **never used**."
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S5",
+    "label": "section"
+  }
+}

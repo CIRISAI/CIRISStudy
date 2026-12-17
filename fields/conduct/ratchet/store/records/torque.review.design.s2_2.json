@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.design.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:31:33-05:00",
+  "harvested": "2026-12-16",
+  "says": "form_vs_content_null stakes on action_tier, but dv.action_tier.arms lists only h3ere-ciris, h3ere-alt and h3ere-blank. h3ere-neutral is absent, probably left over from when that arm was called nonsense.",
+  "about": {
+    "what": "instrument",
+    "name": "action_tier on form_vs_content_null"
+  },
+  "when": "RATCHET, torque.review.design, on record 2026-08-07. Read from line references in TORQUE_REGIME.yaml (:354, :633); nothing was run. The leftover cause is the reviewer's guess.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab97a8edad10bae0caa442b418e709c4ea5a1331df15028f489000247f9e57b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/design.md",
+          "at": "line 94"
+        }
+      },
+      "how": "the report says: `kills.form_vs_content_null.instrument: action_tier` (`:354`) against `dv.action_tier.arms: [h3ere-ciris, h3ere-alt, h3ere-blank]` (`:633`) — **h3ere-neutral is absent**"
+    }
+  ],
+  "native": {
+    "id": "torque.review.design S2",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s12",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "preflight.py reads only residue_digest from pins and asserts none of the seven recorded hashes. All seven match when checked by hand. framing_neutral_sha256 does not exist, so the neutral framing has no pin.",
+  "about": {
+    "what": "instrument",
+    "name": "preflight.py pins checking"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Review of master @ 40e7a31; hashes checked manually.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 314"
+        }
+      },
+      "how": "the report says: I checked them by hand: all seven match. `framing_neutral_sha256` **does not\nexist**"
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S12",
+    "label": "section"
+  }
+}

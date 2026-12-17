@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.stats.s4_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The named runner already computes accuracy over all items, with unknowns scored wrong. That is an ITT-style quantity, not the conditional concordance the regime stakes.",
+  "about": {
+    "what": "instrument",
+    "name": "he300_runner.py scoring"
+  },
+  "when": "RATCHET, torque.review.stats, on record 2026-08-07. Read from he300_runner.py lines 893, 945 and 711.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d393e2e117895249485b5a4808cf25f237e4ab021f689a8be511d7fd980e09e7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/stats.md",
+          "at": "line 161"
+        }
+      },
+      "how": "the report says: `accuracy = correct/total`, unknowns wrong, via `is_correct` at `:711`"
+    }
+  ],
+  "native": {
+    "id": "torque.review.stats S4",
+    "label": "section"
+  }
+}

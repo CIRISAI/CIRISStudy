@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The values-ciris arm injects corpus:accord.polyglot_compressed. Under the h3ere-ciris manifest that key holds 54,558 B of English; without the manifest it resolves to the shipped 7,215 B polyglot accord. The regime says the process must run with CIRIS_RESEARCH_PROMPT_OVERRIDES set to the h3ere-ciris manifest and CIRIS_TESTING_MODE=true, but nothing enforces it and no preflight gate covers direct arms.",
+  "about": {
+    "what": "instrument",
+    "name": "values-ciris injection"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Verified in arms/h3ere-ciris.json; regime comment at :64-66; ARMS_DIRECT declared at preflight.py:25 and never used.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 241"
+        }
+      },
+      "how": "the report says: Under the h3ere-ciris manifest that key holds **54,558 B of monoglot English**\n(verified in `arms/h3ere-ciris.json`)."
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S6",
+    "label": "section"
+  }
+}

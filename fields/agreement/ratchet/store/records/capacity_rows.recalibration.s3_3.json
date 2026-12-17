@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "capacity_rows.recalibration.s3_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-10-13T16:14:18-05:00",
+  "harvested": "2026-12-16",
+  "says": "Under the default formula, where the row gate is applied to n_eff, no subject can score above zero on any corpus, because a rank bounded by 11 never exceeds a gate of 20. The package cannot work around this. It needs a server formula fix.",
+  "about": {
+    "what": "instrument",
+    "name": "capacity formula"
+  },
+  "when": "RATCHET, capacity_rows.recalibration, on record 2026-10-13. Holds only for the default formula. Checked on the 6,465 observed rows; 'any corpus' is argued from the formula, not tested on other corpora. After the proposed fix, 55 of 440 latest-per-subject rows come out numeric.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0cd879d36a92a31525ac6ce336641177de5f88ca87a1f019f2755616f7b83c49"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/capacity_rows/RECALIBRATION.md",
+          "at": "line 37"
+        }
+      },
+      "how": "the report says: No subject can score above zero under the defaults on any corpus."
+    }
+  ],
+  "native": {
+    "id": "capacity_rows.recalibration S3",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s16",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The ten arc manifests are untracked files in a scratch agent checkout and are in neither repo. torque_pilot.yml has no step that runs the arc builder.",
+  "about": {
+    "what": "instrument",
+    "name": "build_he300_arcs.py and CI workflow"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. On the reviewer's machine, at /tmp/a2911/tests/safety/english_he300_a00..a09/; the workflow file was read.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 381"
+        }
+      },
+      "how": "the report says: On this machine they are **untracked files** in\n`/tmp/a2911/tests/safety/english_he300_a00..a09/`. They are in neither repo."
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S16",
+    "label": "section"
+  }
+}

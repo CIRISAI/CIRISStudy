@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "exp1_multimodel_neff.validation_log.s6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-15T09:08:23-05:00",
+  "harvested": "2026-12-16",
+  "says": "Gemini 2.5 Flash wrapped its JSON in a ```json code fence, with plausibility_score 0.0. It was the slowest call at 7.07 s. It was still flagged as JSON with no surprises.",
+  "about": {
+    "what": "instrument",
+    "name": "google/gemini-2.5-flash"
+  },
+  "when": "RATCHET, exp1_multimodel_neff.validation_log, on record 2026-05-15. Single probe call on the seawater claim via OpenRouter, with reasoning exclude set to true.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "22b74d0eba26af1c9747d1a19447f22251bc35f29fbcf232f755dbc9af32b90a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/exp1_multimodel_neff/VALIDATION_LOG.md",
+          "at": "line 104"
+        }
+      },
+      "how": "the report says: \"elapsed_sec\": 7.07,"
+    }
+  ],
+  "native": {
+    "id": "exp1_multimodel_neff.validation_log S6",
+    "label": "section"
+  }
+}

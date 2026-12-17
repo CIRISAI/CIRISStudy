@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.cal1.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-11T21:40:39-06:00",
+  "harvested": "2026-12-16",
+  "says": "With tanh GELU the port gives outer-val bpb 1.007349038 against the published 1.007349040 (diff 1.7e-9, bar 1e-3). The erf form gives 1.007342959 (diff 6.1e-6), which also passes.",
+  "about": {
+    "what": "instrument",
+    "name": "CAL-1 port of GoldWorm v6, check C1"
+  },
+  "when": "RATCHET, kindscope.cal1, on record 2026-11-11. GoldWorm v6, one checkpoint, local CPU, torch 2.15.0+cpu, 129,429 windowed positions in outer_val.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "9a5c6afc3f17d9b73cdcf08e6f7a3288129cdc71249f5321eb2cc325f8dc45cc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/CAL1_RESULTS.md",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: with tanh GELU it reproduces the authors' number to nine digits."
+    }
+  ],
+  "native": {
+    "id": "kindscope.cal1 S0",
+    "label": "section"
+  }
+}

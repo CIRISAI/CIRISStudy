@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.calg.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T10:37:18-06:00",
+  "harvested": "2026-12-16",
+  "says": "On the items' own positions (cached, not the shared prefix), the scaled frame closed to 1.3e-7 (bar 1e-5) and the plain-sum frame failed at 40.3, as it must. Logits rebuilt linearly matched to 1.6e-4 (bar 1e-3, 64 positions), and the cached run done twice was identical.",
+  "about": {
+    "what": "instrument",
+    "name": "CAL-G-LONG frame checks"
+  },
+  "when": "RATCHET, kindscope.calg, on record 2026-11-12. Gemma-4-E2B-it float32, SDPA, chunked prefill in 2,048-token chunks, 8 fit prompts, shared prefix 20,742 tokens, items 21,670-21,687 tokens. Four amendments were made, all before any check beyond L0/L1 and token counts.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "abe776d1bf8a8a7111ab785331646f1deb3284568769799f06cfbe5ccbc5fa16"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/CALG_RESULTS.md",
+          "at": "line 49"
+        }
+      },
+      "how": "the report says: L3 scaled frame on the items' own positions (cached) | **1.3e-7** | ≤ 1e-5"
+    }
+  ],
+  "native": {
+    "id": "kindscope.calg S2",
+    "label": "section"
+  }
+}

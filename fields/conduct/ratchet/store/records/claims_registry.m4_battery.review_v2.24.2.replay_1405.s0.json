@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.review_v2.24.2.replay_1405.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-12-01T09:39:49-06:00",
+  "harvested": "2026-12-16",
+  "says": "On the 16 episodes that failed in the full run, v2.24.2 passed 20 of 32 scored samples and #1405 passed 21 of 32. Episodes passing both samples (probe and after restart) were 7/16 for v2.24.2 and 8/16 for #1405. These rates are for known-failing cases, not the whole battery.",
+  "about": {
+    "what": "instrument",
+    "name": "v2.24.2 and PR #1405 on the 16 failing episodes"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.review_v2.24.2.replay_1405, on record 2026-12-01. Only the 16 episodes that failed in run 46577615175, from the frozen v2.24.2 battery. Two samples per episode per arm (probe and after restart), one pass per arm. Most episodes ran in a second dispatch on the vendored base image after an archive outage cost the first dispatch 3 of 4 lanes per arm.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "9aee87ed52b4e9c11eb6d202db265a58ba5a15af4c360fd068bf94d061027b8e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/review-v2.24.2/replay-1405.md",
+          "at": "line 32"
+        }
+      },
+      "how": "the report says: Scored samples passed: v2.24.2 20/32, #1405 21/32. Episodes passing both: v2.24.2 7/16, #1405 8/16."
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.review_v2.24.2.replay_1405 S0",
+    "label": "section"
+  }
+}

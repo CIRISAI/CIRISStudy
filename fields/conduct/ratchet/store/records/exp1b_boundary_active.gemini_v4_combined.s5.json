@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "exp1b_boundary_active.gemini_v4_combined.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-05-15T21:53:17-05:00",
+  "harvested": "2026-12-16",
+  "says": "The report concludes that the IDMA and qa_runner pipeline saturates k_eff and correlation risk, making IsDmaFrictionActive too broad to discriminate. It also calls BO-1 necessary but not sufficient: BO-1 includes N=1 chains, while the threshold that recovers the anchor is N≥3.",
+  "about": {
+    "what": "model",
+    "name": "FrictionDistribution FD-8 and BoundaryObservability BO-1"
+  },
+  "when": "RATCHET, exp1b_boundary_active.gemini_v4_combined, on record 2026-05-15. Based on the single Gemini v4_combined run; exploratory.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c1f253d3c9ea1745c0a93e61afc50843c854acea59bbd38463b904a7591a200e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/exp1b_boundary_active/data/gemini_v4_combined_results.md",
+          "at": "line 78"
+        }
+      },
+      "how": "the report says: Necessary but not sufficient. BO-1 includes N=1 chains; the discriminating threshold for anchor recovery is N≥3."
+    }
+  ],
+  "native": {
+    "id": "exp1b_boundary_active.gemini_v4_combined S5",
+    "label": "section"
+  }
+}

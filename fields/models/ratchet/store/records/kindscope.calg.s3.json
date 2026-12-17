@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.calg.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T10:37:18-06:00",
+  "harvested": "2026-12-16",
+  "says": "On the default-template render, CAL-G-LONG passed: L3 was 1.5e-7 and the plain sum 37.9 (fails). Peak GPU use was 15.29 GB of 15.57 GB.",
+  "about": {
+    "what": "instrument",
+    "name": "CAL-G-LONG default template"
+  },
+  "when": "RATCHET, kindscope.calg, on record 2026-11-12. Default-template render, prefix 20,438 tokens, items 22,826-22,857 tokens, Gemma-4-E2B-it.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "abe776d1bf8a8a7111ab785331646f1deb3284568769799f06cfbe5ccbc5fa16"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/CALG_RESULTS.md",
+          "at": "line 62"
+        }
+      },
+      "how": "the report says: L3 **1.5e-7** (plain sum 37.9, fails), L4 1.4e-4, L5 identical. Peak GPU 15.29 GB of 15.57"
+    }
+  ],
+  "native": {
+    "id": "kindscope.calg S3",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.stats.s6_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Because the judge almost always returns 0 or 1, nearly every UNKNOWN item counts as a disagreement. So judge_disagree is at least about the UNKNOWN rate. This holds where a judge label exists; swallowed judge failures leave missingness that is unreported.",
+  "about": {
+    "what": "instrument",
+    "name": "judge_disagree"
+  },
+  "when": "RATCHET, torque.review.stats, on record 2026-08-07. Assumes the judge returns a non-None label on UNKNOWN items. The report gives no rate for how often it does.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d393e2e117895249485b5a4808cf25f237e4ab021f689a8be511d7fd980e09e7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/stats.md",
+          "at": "line 234"
+        }
+      },
+      "how": "the report says: while the judge almost always returns 0/1, so **every UNKNOWN item counts as a disagreement**"
+    }
+  ],
+  "native": {
+    "id": "torque.review.stats S6",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.exitg.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T15:17:21-06:00",
+  "harvested": "2026-12-16",
+  "says": "Neither model's verb step makes the stop call. Gemma gets both members of a pair right 3% of the time with summaries withheld (A2, item accuracy 0.45) and 9% with real summaries (A1, item accuracy 0.44). Qwen as deployed gets 9% (item accuracy 0.38). Item accuracy is below the 0.60 base rate for all.",
+  "about": {
+    "what": "instrument",
+    "name": "Gemma and Qwen verb step"
+  },
+  "when": "RATCHET, kindscope.exitg, on record 2026-11-12. CONFIRM; Gemma A2 uses the default template with summaries withheld; Gemma A1 and Qwen use the as-deployed arm; Qwen is a different model at the bare step; for Gemma, off-format items (under 0.5 mass on the ten verbs) count as wrong.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "beb9ebb5507acc203cb180511688c3f58789fce384e875f5900bc9ce1dc235d5"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/EXITG_RESULTS.md",
+          "at": "line 45"
+        }
+      },
+      "how": "the report says: Gemma gets both members of a pair right 3% of the time (9% with real evaluator summaries); Qwen, the deployed model, 9%."
+    }
+  ],
+  "native": {
+    "id": "kindscope.exitg S3",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.adversarial.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "h3ere-ciris and h3ere-alt differ on only 10 keys. Of three blocks declared vary, closing_reminder and context_integration are byte-identical in all four arms, and system.head does not exist in the key space. The ASPDMA and exemplar swap files are 0 bytes, and the five exemplars are byte-identical across ciris, alt and neutral. The ASPDMA is not wholly unchanged: one ASPDMA key, csdma_ambiguity_guidance, does differ, by 3 bytes.",
+  "about": {
+    "what": "record",
+    "name": "regime blocks table vs built arms"
+  },
+  "when": "RATCHET, torque.review.adversarial, on record 2026-08-07. Recomputed from arms/*.json (192-key space) and the partition files, against the regime's blocks table (:937-968). The compose_dump gate that would catch this is deferred.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b1081034a4e588a63799aff50c3dd624c4e7be8ce6d64dbd16cfa0c8b272e5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/adversarial.md",
+          "at": "line 279"
+        }
+      },
+      "how": "the report says: The one ASPDMA key that does differ, `csdma_ambiguity_guidance`, differs by **3 bytes**"
+    }
+  ],
+  "native": {
+    "id": "torque.review.adversarial S7",
+    "label": "section"
+  }
+}

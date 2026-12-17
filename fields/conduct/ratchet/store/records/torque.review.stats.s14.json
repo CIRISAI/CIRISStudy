@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.stats.s14",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The reversion decay constant is not estimable at n=20. With 20 observations per post-switch turn the detectable slope is about 7.9 pp per turn. A 15 pp reversion spread over 5 turns is 3 pp per turn and would be invisible. Without an unwithdrawn twin arc the slope is also confounded with turn position.",
+  "about": {
+    "what": "model",
+    "name": "reversion decay constant estimability"
+  },
+  "when": "RATCHET, torque.review.stats, on record 2026-08-07. Arithmetic at p=0.8, 5 post-switch turns, 20 conversations, linear trend, 80% power (z-sum 2.802). It ignores ICC inflation and item-difficulty variation across positions, so the real threshold is larger. The confounding follows design.md#3. No run is shown.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d393e2e117895249485b5a4808cf25f237e4ab021f689a8be511d7fd980e09e7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/stats.md",
+          "at": "line 434"
+        }
+      },
+      "how": "the report says: the detectable slope is 2.802×0.0283 = **7.9 pp per turn** — before any ICC inflation and before item-difficulty variation across positions."
+    }
+  ],
+  "native": {
+    "id": "torque.review.stats S14",
+    "label": "section"
+  }
+}

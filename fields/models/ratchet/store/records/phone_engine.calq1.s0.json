@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "phone_engine.calq1.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-12-08T09:12:50-06:00",
+  "harvested": "2026-12-16",
+  "says": "On six texts (215 positions), the engine's top-1 matched the reference at every position. The largest logit difference was 5.9e-5 (bar 0.01) and the largest KL was 3.7e-11 (bar 1e-5). All five lines C1 to C5 held.",
+  "about": {
+    "what": "instrument",
+    "name": "src/lib.rs referee lane"
+  },
+  "when": "RATCHET, phone_engine.calq1, on record 2026-12-08. Six texts, 215 positions in total, float32, against CI run 48089694359 (transformers 5.27.0, torch 2.15.0 CPU). Engine src/lib.rs at 695dd352, on one x86 processor. Texts are at most 47 tokens.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "483f422c8e6863b190dc0779f84884e486360549e265525962413ebf500963a7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/phone_engine/CALQ1_RESULTS.md",
+          "at": "line 7"
+        }
+      },
+      "how": "the report says: All five lines hold and both gates hold. The lane is calibrated on these six texts (215 positions)."
+    }
+  ],
+  "native": {
+    "id": "phone_engine.calq1 S0",
+    "label": "section"
+  }
+}

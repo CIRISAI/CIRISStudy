@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.mlp0_1.s0_8",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-11T23:26:10-06:00",
+  "harvested": "2026-12-16",
+  "says": "POS stays readable after mlp0 with native probes at 0.91–1.00. An attn0-trained probe read after mlp0 falls, often below base rate (AUX 0.98 → 0.54). This shows the attn0 reading does not transfer, but not whether the change is a rotation or a shift of offset or scale.",
+  "about": {
+    "what": "instrument",
+    "name": "POS probes attn0 to mlp0 transfer"
+  },
+  "when": "RATCHET, kindscope.mlp0_1, on record 2026-11-11. Descriptive, no bar; one-vs-rest POS probes at the last byte, EXPLORE split.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4c9e8c6ee96fdc3b461fef6bf859baf48b7a117ee76d0ad5aacb5ad06914f9bb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/MLP0_1_RESULTS.md",
+          "at": "line 25"
+        }
+      },
+      "how": "the report says: an attn0-trained probe read after\nmlp0 falls, often below base rate (AUX 0.98 → 0.54)"
+    }
+  ],
+  "native": {
+    "id": "kindscope.mlp0_1 S0",
+    "label": "section"
+  }
+}

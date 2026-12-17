@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "Unit F in values-alt has two differing files. unit_keys.py picks the authored one, which the arm manifest ships. preflight.py picks the stale -mechanical file, which holds the unswapped CIRIS line, so the residue sweep audits a file the experiment does not use.",
+  "about": {
+    "what": "instrument",
+    "name": "unit_keys.py and preflight.py resolvers"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Checked by reading both resolvers and grepping the manifest. 6 of 7 alt units and 7 of 7 neutral units reproduce.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 178"
+        }
+      },
+      "how": "the report says: `preflight.py:94-98` resolves `-mechanical.txt` **first** — so the residue sweep audits the stale file."
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S7",
+    "label": "section"
+  }
+}

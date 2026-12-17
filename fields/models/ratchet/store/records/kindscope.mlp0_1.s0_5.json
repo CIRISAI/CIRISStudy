@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.mlp0_1.s0_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-11T23:26:10-06:00",
+  "harvested": "2026-12-16",
+  "says": "For mlp0 at the word's last byte, an other-word donor's write changes the mean next-byte NLL over the next 8 positions by 0.320 nats. The same word's write from another story changes it by 0.0014 nats. The paired per-token difference is +0.318 with CI [0.307, 0.330], which excludes 0, so P3 held.",
+  "about": {
+    "what": "instrument",
+    "name": "mlp0 word identity patching"
+  },
+  "when": "RATCHET, kindscope.mlp0_1, on record 2026-11-11. GoldWorm v6 base, one checkpoint, outer_val EXPLORE split only. The mlp0 write is replaced at the token's last byte and the full network is run forward. Δ is the mean next-byte NLL over positions t to t+7, truncated at the window end, minus the unpatched value. Only eligible tokens are patched: the form occurs in at least 2 explore stories and an other-word donor exists. Other-word donors are same POS, same byte length, a different form, from a different story. Same-word donors are the same form from a different story, not the token's own write. Donors are seeded.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4c9e8c6ee96fdc3b461fef6bf859baf48b7a117ee76d0ad5aacb5ad06914f9bb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/MLP0_1_RESULTS.md",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: mlp0 other-word 0.320 vs same-word 0.0014 nats; diff +0.318 [0.307, 0.330]"
+    }
+  ],
+  "native": {
+    "id": "kindscope.mlp0_1 S0",
+    "label": "section"
+  }
+}

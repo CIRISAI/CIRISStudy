@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.exitg.s3_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "models",
+  "found": "2026-11-12T15:17:21-06:00",
+  "harvested": "2026-12-16",
+  "says": "Summaries blur the pair distinction in Gemma's state rather than sharpen it. The report argues this from a refit head reading 0.46 with summaries, against 0.63 without them.",
+  "about": {
+    "what": "model",
+    "name": "Gemma state with summaries"
+  },
+  "when": "RATCHET, kindscope.exitg, on record 2026-11-12. CONFIRM; the A1 as-deployed arm with four evaluators' real summaries, against the A2 arm with summaries withheld and the default template; a head is fit separately on each arm at layer 19.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "beb9ebb5507acc203cb180511688c3f58789fce384e875f5900bc9ce1dc235d5"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/EXITG_RESULTS.md",
+          "at": "line 54"
+        }
+      },
+      "how": "the report says: a refit head reads 0.46 — lower than without summaries (0.63), so the summaries blur the pair distinction in the state rather than sharpen it."
+    }
+  ],
+  "native": {
+    "id": "kindscope.exitg S3",
+    "label": "section"
+  }
+}

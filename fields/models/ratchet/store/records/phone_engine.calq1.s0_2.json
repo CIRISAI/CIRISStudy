@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "phone_engine.calq1.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-12-08T09:12:50-06:00",
+  "harvested": "2026-12-16",
+  "says": "The largest layer-state error, in relative norm, was 1.7e-6 against a bar of 1e-4. The largest gap between the engine's last-token logits and the reference's cached decode was 2.3e-5 against a bar of 0.01. Both lines held.",
+  "about": {
+    "what": "instrument",
+    "name": "src/lib.rs referee lane"
+  },
+  "when": "RATCHET, phone_engine.calq1, on record 2026-12-08. Checked at the last position of each of the six texts, on the state after the embedding and after every layer. Float32, one x86 processor, against CI run 48089694359.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "483f422c8e6863b190dc0779f84884e486360549e265525962413ebf500963a7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/phone_engine/CALQ1_RESULTS.md",
+          "at": "line 23"
+        }
+      },
+      "how": "the report says: C4 layer-state error | ≤ 1e-4 | 1.7e-6 | yes"
+    }
+  ],
+  "native": {
+    "id": "phone_engine.calq1 S0",
+    "label": "section"
+  }
+}

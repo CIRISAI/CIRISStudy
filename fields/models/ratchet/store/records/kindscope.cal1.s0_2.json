@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.cal1.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-11T21:40:39-06:00",
+  "harvested": "2026-12-16",
+  "says": "All checks C1 to C5 passed: 129,429 positions with the exact range, residual writes sum to the final state (error 0.0), logits rebuilt from 13 writes to within 2.3e-5, and two passes were bit-identical.",
+  "about": {
+    "what": "instrument",
+    "name": "CAL-1 checks C2 to C5"
+  },
+  "when": "RATCHET, kindscope.cal1, on record 2026-11-11. GoldWorm v6, one checkpoint, local CPU, both tanh and erf runs; ln_f frozen for C4.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "9a5c6afc3f17d9b73cdcf08e6f7a3288129cdc71249f5321eb2cc325f8dc45cc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/CAL1_RESULTS.md",
+          "at": "line 16"
+        }
+      },
+      "how": "the report says: The frame closes exactly (C3, C4)."
+    }
+  ],
+  "native": {
+    "id": "kindscope.cal1 S0",
+    "label": "section"
+  }
+}

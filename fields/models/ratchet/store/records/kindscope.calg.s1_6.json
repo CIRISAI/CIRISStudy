@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.calg.s1_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "models",
+  "found": "2026-11-12T10:37:18-06:00",
+  "harvested": "2026-12-16",
+  "says": "The deployed Q4 file is argued to be the same frame in a different precision class, because it stores the same scales as separate tensors. No run on it was made.",
+  "about": {
+    "what": "record",
+    "name": "Q4 GGUF layer output scale tensors"
+  },
+  "when": "RATCHET, kindscope.calg, on record 2026-11-12. Argued from tensor names; the GGUF was not run.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "abe776d1bf8a8a7111ab785331646f1deb3284568769799f06cfbe5ccbc5fa16"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/CALG_RESULTS.md",
+          "at": "line 31"
+        }
+      },
+      "how": "the report says: The deployed Q4 file stores the same scales as separate tensors (`blk.N.layer_output_scale`), so it is the same frame in a different precision class."
+    }
+  ],
+  "native": {
+    "id": "kindscope.calg S1",
+    "label": "section"
+  }
+}

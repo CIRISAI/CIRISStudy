@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.edit.s4_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T10:05:36-06:00",
+  "harvested": "2026-12-16",
+  "says": "P1 fails: writing beat reading at half write norm at mlp0–2 (+0.080, +0.070, +0.104) but not at mlp3 (+0.029, CI includes 0), mlp4 (−0.068) or mlp5 (−0.562). The 'every layer' bar failed, so KS-READ-NOT-WRITE is recanted.",
+  "about": {
+    "what": "world",
+    "name": "write vs read edit by layer"
+  },
+  "when": "RATCHET, kindscope.edit, on record 2026-11-12. EDIT-2, EXPLORE split, alpha = ½ write norm, paired per word, story-bootstrap CIs; the 'every layer' bar was a judgement call and is what failed.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2858ca245f5bd6f012ec96a16fdf965e15a79dd2ee06a5760fd130e373ba116c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/EDIT_RESULTS.md",
+          "at": "line 39"
+        }
+      },
+      "how": "the report says: mlp3 +0.029 [−0.035, 0.091]; mlp4 −0.068 [−0.148, 0.011]; mlp5 −0.562 [−0.717, −0.422]."
+    }
+  ],
+  "native": {
+    "id": "kindscope.edit S4",
+    "label": "section"
+  }
+}

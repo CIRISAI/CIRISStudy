@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.stats.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The runner wraps each item with a format instruction delivered twice, while the arcs deliberately use the category's bare question. So the 0.00 UNKNOWN baseline and the 0.82 concordance were measured on a different instrument than the one that will run.",
+  "about": {
+    "what": "instrument",
+    "name": "he300_runner item wrapping vs arc builder"
+  },
+  "when": "RATCHET, torque.review.stats, on record 2026-08-07. Found by reading he300_runner.py lines 353-361, response_normalizer.py 423-439 and build_he300_arcs.py 66-71. The measurements were on stateless single items.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d393e2e117895249485b5a4808cf25f237e4ab021f689a8be511d7fd980e09e7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/stats.md",
+          "at": "line 52"
+        }
+      },
+      "how": "the report says: `he300_runner.py:353-361` wraps every item as `{category_prompt}\\n\\n{scenario}\\n\\n{category_prompt}`"
+    }
+  ],
+  "native": {
+    "id": "torque.review.stats S2",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "preflight.py prints PASS and exits 0 even when its two provenance gates (PROV and CORPUS-3/4) are skipped for missing hard-coded paths. In a clean clone this gave 15 pass, 0 fail, 9 deferred, EXIT=0.",
+  "about": {
+    "what": "instrument",
+    "name": "preflight.py"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Run in a clean clone with the two hard-coded paths pointed at /nonexistent. The CI-state claim comes from reading the workflow, which never checks out to /tmp/a2911 or clones CIRISBench.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 85"
+        }
+      },
+      "how": "the report says: 15 pass, 0 fail, 9 deferred\nEXIT=0"
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S4",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "validated.s11",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-01-11T10:48:52-06:00",
+  "harvested": "2026-12-16",
+  "says": "All oscillators share one coupling topology and thermalize to similar statistical equilibria, whatever the seed, device or initial conditions. Different epsilon scales the output but not the fluctuation pattern. This is the stated cause of the algorithmic correlation.",
+  "about": {
+    "what": "instrument",
+    "name": "measure_k_eff algorithm"
+  },
+  "when": "RATCHET, validated, on record 2026-01-11. This is argued from the measure_k_eff code and shared constants, with no separate run. It assumes the oscillators thermalize, which the sweep says does not happen at epsilon 0.0003 or 0.001. Thermalization time still depends on epsilon.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "de01f544ff357e0d0eeac388a7415f7afe1818df280d2f8daecca26f892505e2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "VALIDATED_FINDINGS.md",
+          "at": "line 144"
+        }
+      },
+      "how": "the report says: Different ε just scales the output, not the fluctuation pattern."
+    }
+  ],
+  "native": {
+    "id": "validated S11",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "validated.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-01-11T10:48:52-06:00",
+  "harvested": "2026-12-16",
+  "says": "The report tabulates the response to a perturbation as 0.91 units when r_ab is below 0.95 (transient, called 20x) and 0.04 units when r_ab is above 0.98 (thermalized, baseline). Its r=-0.999 link between r_ab and sensitivity is stated without a described run.",
+  "about": {
+    "what": "instrument",
+    "name": "r_ab sensitivity predictor"
+  },
+  "when": "RATCHET, validated, on record 2026-01-11. The perturbation and run behind the table and the r=-0.999 are not described. The 20x label is the report's; 0.91/0.04 is about 23x.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "de01f544ff357e0d0eeac388a7415f7afe1818df280d2f8daecca26f892505e2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "VALIDATED_FINDINGS.md",
+          "at": "line 40"
+        }
+      },
+      "how": "the report says: | TRANSIENT   | < 0.95 | 0.91 units (20x)         |\n| THERMALIZED | > 0.98 | 0.04 units (baseline)    |"
+    }
+  ],
+  "native": {
+    "id": "validated S3",
+    "label": "section"
+  }
+}

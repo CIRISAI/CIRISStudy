@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s21_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The correction comment in TORQUE_REGIME.yaml:36-45 argues for file: plus the monoglot accord, but the corrected field reads inject: {axiotic: \"corpus:accord.polyglot_compressed\"}. It resolves to monoglot text only because CIRIS_RESEARCH_PROMPT_OVERRIDES is exported in a shell line (torque_pilot.yml:136), so the polyglot confound is gated on an env var, not on a check.",
+  "about": {
+    "what": "instrument",
+    "name": "TORQUE_REGIME.yaml axiotic inject field"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Review of master @ 40e7a31; TORQUE_REGIME.yaml:36-45 and torque_pilot.yml:136",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 479"
+        }
+      },
+      "how": "the report says: That resolves to\n  monoglot text only because `CIRIS_RESEARCH_PROMPT_OVERRIDES` is exported in a\n  shell line (`torque_pilot.yml:136`)."
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S21",
+    "label": "section"
+  }
+}

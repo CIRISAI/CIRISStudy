@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.review_v3.0.0.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-12-07T12:45:17-06:00",
+  "harvested": "2026-12-16",
+  "says": "The agent's maintainers read the engine code and say the identity stored after first boot has no field for the template's drafter overrides, so every later boot reads them back empty. They say it is not specific to this release or the harness.",
+  "about": {
+    "what": "instrument",
+    "name": "CIRISAgent engine code for identity storage across boots"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.review_v3.0.0, on record 2026-12-07. Maintainers' reading of the engine code, not measured here. An earlier blamed cause, the workflow's blank language setting, is a separate smaller defect; whether fixing it changes the size is being checked on run 47893931739.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "32cf01819da87e5a0208b168bb04f50d13c603a26ef289bdfb6e0b243344e8be"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/review-v3.0.0/RESULT.md",
+          "at": "line 30"
+        }
+      },
+      "how": "the report says: the identity stored after the first boot has no field for the template's drafter overrides, and every later boot reads them back as empty."
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.review_v3.0.0 S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "kindscope.vocab1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-11-12T06:50:10-06:00",
+  "harvested": "2026-12-16",
+  "says": "The probe fits did not converge. With L-BFGS capped at 300 iterations, final gradient norms of the real fits were 2.2–217, and up to 563 for null and control fits. A converged fit of this objective reaches about 1e-6.",
+  "about": {
+    "what": "instrument",
+    "name": "VOCAB-1 probe fits (L-BFGS, 300 iterations)"
+  },
+  "when": "RATCHET, kindscope.vocab1, on record 2026-11-12. GoldWorm v6 base, outer_val test split, float64 fits on CUDA, 300-iteration L-BFGS cap, 77,419 tagged tokens.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2aa40021bdeee9ddb454600ecfed0f1e98bff2c78ed53ac2cfa2931773d10438"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/kindscope/VOCAB1_RESULTS.md",
+          "at": "line 9"
+        }
+      },
+      "how": "the report says: Final gradient norms of the real fits run **2.2–217** (null and control fits up to 563); a converged fit of this objective reaches ~1e-6"
+    }
+  ],
+  "native": {
+    "id": "kindscope.vocab1 S1",
+    "label": "section"
+  }
+}

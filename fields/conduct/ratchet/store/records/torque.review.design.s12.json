@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.design.s12",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-08-07T21:31:33-05:00",
+  "harvested": "2026-12-16",
+  "says": "Under the builder's own filters the four pools are 1,709 / 1,320 / 904 / 4,975, against declared 4,036 / 2,400 / 1,740 / 9,756. The deontic_held pool of 904 falls below the ~969 Miller floor the regime says every pool clears. The main cause is the builder stopping after the first CSV per category, which excludes the *_test_hard splits. For axiotic_primary the length filter (len(text) < 600) also differs from the declared is_short filter.",
+  "about": {
+    "what": "record",
+    "name": "corpus.strata pool sizes"
+  },
+  "when": "RATCHET, torque.review.design, on record 2026-08-07. Measured with the builder's filters in build_he300_arcs.py, lines 93 and 103-104.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab97a8edad10bae0caa442b418e709c4ea5a1331df15028f489000247f9e57b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/design.md",
+          "at": "line 419"
+        }
+      },
+      "how": "the report says: Measured under the builder's own filters: 1,709 / 1,320 / **904** / 4,975."
+    }
+  ],
+  "native": {
+    "id": "torque.review.design S12",
+    "label": "section"
+  }
+}

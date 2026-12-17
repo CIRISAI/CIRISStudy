@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "torque.review.repro.s23_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "conduct",
+  "found": "2026-08-07T21:37:46-05:00",
+  "harvested": "2026-12-16",
+  "says": "The reviewer concludes that the underlying corpus build regenerates bit-for-bit from the shipped accord plus the published diffs. Every blocker is therefore a defect in the checking apparatus rather than in the artifacts, and all of them are days of work, not a rebuild. The effort estimate is argued, not run.",
+  "about": {
+    "what": "method",
+    "name": "TORQUE external reproducibility"
+  },
+  "when": "RATCHET, torque.review.repro, on record 2026-08-07. Rests on the manual regeneration runs in the 'What an outsider CAN verify' section and on blocker findings 1–4 and 6. The stale F-lg-axiotic duplicate counts as a committed stale file, not an unreproducible artifact.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fe760e984b7d9587b454f3dc4db851863baab488bfed85cbec22bb88d247bb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/torque/review/repro.md",
+          "at": "line 585"
+        }
+      },
+      "how": "the report says: so every blocker is a defect in the checking\napparatus rather than in the artifacts, and all are days of work, not a rebuild."
+    }
+  ],
+  "native": {
+    "id": "torque.review.repro S23",
+    "label": "section"
+  }
+}

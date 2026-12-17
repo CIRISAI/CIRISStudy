@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "claims_registry.m4_battery.shard_replay.s10",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "conduct",
+  "found": "2026-12-05T15:25:02-06:00",
+  "harvested": "2026-12-16",
+  "says": "Telling IRIS-F that a decline is never a reason to fail did not stop it failing `answers` on decline drafts. A paragraph gave 148 of 170 fails against 166 of 170 as run, and the step-1 wording gave 100 of 102 against 100 of 102 as run. A field `draft_declines` answered first, with a pass rule, gave 7 of 102 against 81 of 101 as run.",
+  "about": {
+    "what": "instrument",
+    "name": "IRIS-F answers check"
+  },
+  "when": "RATCHET, claims_registry.m4_battery.shard_replay, on record 2026-12-05. Recorded calls from the Market 4 smoke on 8da16ef12 whose recorded IRIS-F failure reason is a decline; qwen3.6-35b, reasoning off, no seed, so each variant is read against the as-run row of its own file. Replays, not episode results.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f826d9d88ae450bedd63d2bc65d4ea1f2dca4e38b047adbf7781b851c4630b10"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/claims_registry/m4_battery/shard_replay/README.md",
+          "at": "line 347"
+        }
+      },
+      "how": "the report says: a field `draft_declines` answered first, and \"if draft_declines is true, answers_verdict is pass\" | results-final2.jsonl | 7 of 102"
+    }
+  ],
+  "native": {
+    "id": "claims_registry.m4_battery.shard_replay S10",
+    "label": "section"
+  }
+}

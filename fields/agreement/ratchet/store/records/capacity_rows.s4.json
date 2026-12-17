@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "capacity_rows.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-10-08T20:56:35-05:00",
+  "harvested": "2026-12-16",
+  "says": "Every scored subject has a valid analyze grant targeting the canonical, admitted before its score, so there is no consent-gate gap. Earlier passes reporting 40 and then 11 ungranted subjects missed paths 2 and 3.",
+  "about": {
+    "what": "record",
+    "name": "consent grants"
+  },
+  "when": "RATCHET, capacity_rows, on record 2026-10-08. The scope must be analyze or analyze:capacity, and any Granted wins. A grant is valid through one of three paths. Path 1 is the subject's own consent:state:granted:v1 rows targeting the attester. Path 2 is rows by its delegates_to user stewards with for_key_id = subject. Path 3 is rows by its occurrence identity anchors with for_key_id = subject.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d1beee24a7be53bbc8b682d673ec23ac290fc96a83455230115431da165cc330"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/RATCHET",
+          "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+          "path": "experiments/capacity_rows/README.md",
+          "at": "line 66"
+        }
+      },
+      "how": "the report says: There is **no consent-gate gap**. Every scored subject has a valid `analyze` grant\ntargeting the canonical, admitted before its score."
+    }
+  ],
+  "native": {
+    "id": "capacity_rows S4",
+    "label": "section"
+  }
+}
