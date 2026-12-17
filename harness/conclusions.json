@@ -132,6 +132,354 @@
   "short": "Not settled: no case-by-case comparison; summary measures partly differ.",
   "status": "open"
  },
+ "corridor": {
+  "against": [
+   {
+    "from": [
+     "structural_series.band_calibration.s5",
+     "structural_series.band_calibration.s5_2"
+    ],
+    "says": "Across all five systems with comparable data, the middle values spread fourfold, so the pre-set verdict was 'specific to each system'. AI model internals, at about 0.08, cause this, and whether that is real or a measurement problem is unresolved."
+   },
+   {
+    "from": [
+     "structural_series.band_calibration.s4_2",
+     "structural_series.oom_width.s4",
+     "structural_series.robust_rerun.s1_4"
+    ],
+    "says": "Range widths differ widely, from 0.052 to 0.246 among the biological four, and a test for a shared width returned 'scatter'. Fly circuits span about 0.09 to 0.46, not the earlier assumed 0.25 to 0.75, so separate bands per system were needed."
+   },
+   {
+    "from": [
+     "structural_series.oom_width.s3",
+     "structural_series.allen_keff_retest.s4_2"
+    ],
+    "says": "An earlier measure on the same mouse cortex data put 60% of sessions at an extreme with no middle band. The report's explanation that this was a measurement artifact has not been tested separately."
+   },
+   {
+    "from": [
+     "structural_series.tcga_debiased.s4",
+     "structural_series.data_tcga.s7",
+     "structural_series.data_tcga.s7_2",
+     "structural_series.data_tcga.s7_3"
+    ],
+    "says": "In healthy tissue only four of seven cancer types fell in the expected cluster. An earlier run on different cancers gave a lower centre; the report suggests data processing as the cause, but this was not tested on the same data."
+   }
+  ],
+  "answer": "Partly. In snapshots of several healthy living systems, coordination sat between the two extremes, and typical values for worm, fly and human brain data were close. But AI model internals sat much lower, range widths differed, and staying in range over time is untested.",
+  "by": [
+   "claude-opus-5-5",
+   "openai/gpt-6.3-astra"
+  ],
+  "disputed": false,
+  "next": "Tracking each system over time, a sharper measurement of AI model internals, and same-pipeline comparisons across systems would make clearer whether the differences are real and whether systems are held inside a range.",
+  "of": 262,
+  "rests_on": [
+   {
+    "from": [
+     "structural_series.robust_rerun.celegans.s6",
+     "structural_series.robust_rerun.drosophila.s4",
+     "structural_series.data_fmri.s4",
+     "structural_series.tcga_debiased.s2_3"
+    ],
+    "says": "In worm brains, fly brain circuits, human brain scans and healthy human tissue, measured coordination (how strongly parts move together) was bounded away from both the fully random and the fully locked extreme. Each passed its pre-set test."
+   },
+   {
+    "from": [
+     "structural_series.band_calibration.s6",
+     "structural_series.band_calibration.s7"
+    ],
+    "says": "These are snapshots of how values are spread, not proof that systems are held inside the range. The pooled band of about 0.13 to 0.45 is called a static estimate, not an attractor bound."
+   },
+   {
+    "from": [
+     "structural_series.band_calibration.s4",
+     "structural_series.band_calibration.s5"
+    ],
+    "says": "The typical (median) values for worm, fly, human brain-wave and human brain-scan data lie close together, from 0.266 to 0.331, within a factor of 1.24. It is these middle values that cluster, not the full ranges."
+   },
+   {
+    "from": [
+     "structural_series.allen_keff_retest.s4",
+     "structural_series.allen_keff_retest.s6"
+    ],
+    "says": "Mouse visual cortex sat between the extremes on the chosen measure: no session collapsed to one mode or reached full independence, though one 22-neuron session came close to the independent end."
+   },
+   {
+    "from": [
+     "structural_series.robust_rerun.eeg.s3",
+     "structural_series.robust_rerun.eeg.s4_2",
+     "structural_series.corridor_dynamics.paired.s3",
+     "structural_series.tcga_debiased.s3"
+    ],
+    "says": "Unhealthy states move away from the healthy values in a consistent direction: seizure and coma recordings lean toward lock-step, and tumours lean toward disorder in every significantly changed pathway. Seizure recordings stayed inside the range, and coma group averages stayed below the locked-extreme threshold, though 11% of coma windows went past it."
+   }
+  ],
+  "said": [
+   [
+    {
+     "kind": "too_far",
+     "what": "The claim that each healthy living system keeps its coordination in a middle range turns static distribution summaries into a claim of continued confinement, whereas structural_series.band_calibration.s6 and structural_series.band_calibration.s7 explicitly distinguish static bands from attractor bounds.",
+     "where": "answer"
+    },
+    {
+     "kind": "too_far",
+     "what": "It is the biological medians, not the ranges themselves, that cluster closely, and the four-system comparison includes EEG rather than tissue, as shown by structural_series.band_calibration.s4, structural_series.band_calibration.s5 and structural_series.tcga_debiased.s4.",
+     "where": "answer"
+    },
+    {
+     "kind": "passed_over",
+     "what": "The alternative mouse-cortex measurement classified 60% of sessions as pole-pinned and found no corridor (structural_series.oom_width.s3), and the explanation that this was a measurement artifact remains untested (structural_series.allen_keff_retest.s4_2).",
+     "where": "Mouse visual cortex also sat between the extremes"
+    },
+    {
+     "kind": "wrong",
+     "what": "The cited results establish directional shifts rather than exits from the healthy range, and structural_series.corridor_dynamics.paired.s3 explicitly says the seizures never exited the corridor, consistent with structural_series.robust_rerun.eeg.s4_2.",
+     "where": "Unhealthy states move out of the healthy range in one direction."
+    },
+    {
+     "kind": "too_far",
+     "what": "The processing explanation is not established by structural_series.data_tcga.s7 because the two pipelines used different cancer sets, and structural_series.data_tcga.s7_2 and structural_series.data_tcga.s7_3 identify it as an untested interpretation.",
+     "where": "In healthy tissue, only four of seven cancer types"
+    },
+    {
+     "kind": "too_far",
+     "what": "Sharper AI measurements and pipeline comparisons could clarify the observed differences, but structural_series.band_calibration.s5_2 and structural_series.band_calibration.s7 do not establish that these steps would settle whether one shared range holds.",
+     "where": "A sharper measurement of AI model internals"
+    }
+   ],
+   [
+    {
+     "kind": "too_far",
+     "what": "The revised claim that these are shifts, not exits, goes too far because structural_series.robust_rerun.eeg.s4_2 reports that 11% of coma windows exceeded the 0.7 pole-entry threshold, even though the group averages did not, and structural_series.tcga_debiased.s3 establishes tumour shift direction rather than absence of exits.",
+     "where": "Unhealthy states shift in one direction"
+    }
+   ],
+   []
+  ],
+  "seal": "245e2f12a1b1c4bfdef6e2d325127d08125b9ddf055f7bafc617c659e57c61f1",
+  "short": "Living systems sit mid-range; values and widths differ between systems.",
+  "status": "partly"
+ },
+ "dark-energy": {
+  "against": [
+   {
+    "from": [
+     "cosmo_entropic_potential.functional_falsification.s1_2",
+     "cosmo_entropic_potential.functional_falsification.s2_3"
+    ],
+    "says": "Simply counting halos fits the data nearly as well (χ² 9.87 against 8.86). So the distance data cannot show that coordination itself, rather than halo number, is what matters."
+   },
+   {
+    "from": [
+     "cosmo_entropic_potential.large_volume.mechanism_curve.s1_4",
+     "cosmo_entropic_potential.tng100_cross.s1_4",
+     "cosmo_entropic_potential.large_volume.fine_grid.s3_3"
+    ],
+    "says": "The result depends on which halo masses count. Today's dark-energy value spans −1.25 to −0.70 across mass cuts. On a second simulation the selection rule picked dwarf-sized halos, which sit 2.76σ from the survey. On a finer time grid, today's value became −1.152 ± 0.172."
+   },
+   {
+    "from": [
+     "cosmo_entropic_potential.abacus_cross.s1",
+     "cosmo_entropic_potential.abacus_cross.s2_2",
+     "cosmo_entropic_potential.abacus_cross.s4",
+     "cosmo_entropic_potential.abacus_cross.s8_2"
+    ],
+    "says": "On a simulation built with different code, the full-population read was roughly tied with constant dark energy (Δχ² +0.55), and the galaxy-host-scale cut fit worse (Δχ² +8.60). But that simulation stops at z=0.2 and its nominally matched cut picks a rarer population, so the report calls this cross-code test unable to decide."
+   },
+   {
+    "from": [
+     "cosmo_entropic_potential.tension_audit.s1_2",
+     "cosmo_entropic_potential.proxy_upgrade.s1",
+     "cosmo_entropic_potential.proxy_upgrade.s1_2"
+    ],
+    "says": "The model makes a separate tension in how clumpy matter is slightly worse, from 2.88σ to 3.11σ. An attempt to replace the modelled two-point estimate with a measured one failed its own check, so that simplification remains on every result."
+   }
+  ],
+  "answer": "The evidence doesn't settle it. In one large simulated universe, letting dark energy follow how strongly the positions of galaxy-sized clumps are linked fits recent sky measurements a little better than constant dark energy, but that link is assumed, and results shift with modelling choices.",
+  "by": [
+   "claude-opus-5-5",
+   "openai/gpt-6.3-astra"
+  ],
+  "disputed": false,
+  "next": "Repeat the analysis on several large simulations from different codes that reach the present day, using a measured rather than modelled coordination estimate, then check the registered crossing-epoch prediction against the next DESI galaxy-survey data release (DR3).",
+  "of": 284,
+  "rests_on": [
+   {
+    "from": [
+     "cosmo_entropic_potential.s3",
+     "cosmo_entropic_potential.s3_2"
+    ],
+    "says": "Under smooth, linear growth of structure, the coordination measure stays unchanged over time. In this calculation it comes from the normalized correlation matrix of matter density on fixed cells of space. If dark energy tracks it, dark energy then stays exactly constant, as the standard model has it."
+   },
+   {
+    "from": [
+     "cosmo_entropic_potential.desi_likelihood_v2.s1",
+     "cosmo_entropic_potential.data_completion.s1",
+     "cosmo_entropic_potential.data_completion.s1_2",
+     "cosmo_entropic_potential.functional_falsification.s1_2"
+    ],
+    "says": "Against real distance measurements, the curve from one large simulation fits slightly better than constant dark energy, with no extra shape knobs. The gain is Δχ² −1.46 without supernovae and −4.05 to −5.44 with them; a smaller Δχ² means a better fit. The report calls this modest and not a detection."
+   },
+   {
+    "from": [
+     "cosmo_entropic_potential.large_volume.s1",
+     "cosmo_entropic_potential.large_volume.s1_2",
+     "cosmo_entropic_potential.large_volume.fine_grid.s2",
+     "cosmo_entropic_potential.desi_likelihood_v2.s4",
+     "cosmo_entropic_potential.desi_likelihood_v2.s5"
+    ],
+    "says": "In that simulation the measure peaks between z = 0.503 and z = 0.590, depending on the time grid; z is redshift, a measure of how far back in time. Its projected crossing falls inside the survey's 90% range. With the survey's real uncertainties it sits 1.01σ from the survey's preferred dark-energy behaviour, but other projection methods give anywhere from 1.01σ to 4.13σ."
+   },
+   {
+    "from": [
+     "cosmo_entropic_potential.large_volume.mechanism_curve.s1",
+     "cosmo_entropic_potential.counterfactual_sweep.s1",
+     "cosmo_entropic_potential.counterfactual_sweep.s1_2"
+    ],
+    "says": "The peak tracks when the count of halos (clumps of matter that host galaxies) turns over. This held across mass cuts, with a correlation of 0.948, and across 9 small test universes, at 0.846 for all 9 and 0.963 with one noisy box left out."
+   },
+   {
+    "from": [
+     "cosmo_entropic_potential.pandey_crosscheck.s2",
+     "cosmo_entropic_potential.pandey_crosscheck.s3"
+    ],
+    "says": "A separate information-based marker from the literature lands at z=0.582, against 0.59 here. This agreement holds only with a corrected peak-finder; the pre-registered one returned z=0."
+   }
+  ],
+  "said": [
+   [
+    {
+     "kind": "too_far",
+     "what": "The better fit to real distance data comes from the TNG300-based curve, not several simulated universes independently showing that improvement; cosmo_entropic_potential.functional_falsification.s1_2 specifies a single box, while cosmo_entropic_potential.abacus_cross.s1 and cosmo_entropic_potential.abacus_cross.s2_2 report a tie or worse fit on another code.",
+     "where": "answer"
+    },
+    {
+     "kind": "wrong",
+     "what": "The coordination measure is a modeled two-point correlation evaluated at halo positions, not a measurement of how much the clumps move together, as described in cosmo_entropic_potential.proxy_upgrade.s1, cosmo_entropic_potential.proxy_upgrade.s1_2 and cosmo_entropic_potential.large_volume.p4_fence.s1.",
+     "where": "answer"
+    },
+    {
+     "kind": "passed_over",
+     "what": "The quoted 1.26–1.36σ range omits the updated real-covariance result of 1.01σ and the sensitivity to projection method, which gives distances up to 4.13σ in cosmo_entropic_potential.desi_likelihood_v2.s4, cosmo_entropic_potential.desi_likelihood_v2.s5 and cosmo_entropic_potential.desi_likelihood_v2.s5_2.",
+     "where": "In one large simulated universe"
+    },
+    {
+     "kind": "passed_over",
+     "what": "The unfavorable galaxy-host-scale comparison omits that the simulation stops at z=0.2 and the nominally matched mass cut selects a different population, leaving the cross-code test inconclusive according to cosmo_entropic_potential.abacus_cross.s1, cosmo_entropic_potential.abacus_cross.s4 and cosmo_entropic_potential.abacus_cross.s8_2.",
+     "where": "On a simulation built with different code"
+    }
+   ],
+   [
+    {
+     "kind": "wrong",
+     "what": "The revised description incorrectly identifies the linear-growth calculation as measuring correlations between halo positions, whereas cosmo_entropic_potential.s3 and cosmo_entropic_potential.s3_2 concern a normalized correlation matrix on fixed cells, not the halo-position estimator.",
+     "where": "If dark energy tracks the coordination measure"
+    }
+   ],
+   []
+  ],
+  "seal": "56a8d191a29890fe22f8e25ff382d3ee36154c0c7274469a8ebeb878ee2b8fd9",
+  "short": "Unsettled: a modest fit in one simulation, on an assumed link.",
+  "status": "open"
+ },
+ "hiding": {
+  "against": [
+   {
+    "from": [
+     "adversarial_neff.triadic_channel.s6_2",
+     "adversarial_neff.triadic_channel.s5_2",
+     "adversarial_neff.triadic_channel.s4_3"
+    ],
+    "says": "Measures that look at the whole group at once recovered the hidden coordination, and a three-way check fired strongly in the continuous three-agent case. So the hiding fails against whole-group checks, though fixed-order checks on triples can still miss four- and five-way coordination."
+   },
+   {
+    "from": [
+     "adversarial_neff.trace_harness.s1_2",
+     "adversarial_neff.trace_harness.s1_3",
+     "adversarial_neff.triadic_channel.s7_2"
+    ],
+    "says": "All of this was shown on constructed test distributions. The public agent records contain no adversarial behaviour, so the decisive test on real agents has not been run."
+   },
+   {
+    "from": [
+     "adversarial_neff.triadic_channel.s4",
+     "adversarial_neff.triadic_channel.s6"
+    ],
+    "says": "At higher noise in the three-agent case, the shared information falls below the report's own 0.1-bit bar. There, little real coordination is left to hide."
+   },
+   {
+    "from": [
+     "adversarial_neff.trace_harness.s2",
+     "adversarial_neff.trace_harness.s3",
+     "adversarial_neff.trace_harness.s3_2"
+    ],
+    "says": "On coarse few-axis summaries of the real records, the uncertainty of the detector's effective count of independent feature axes, worked out per agent and task class, stopped shrinking with more data in the sample sizes probed. From this the report infers that only changes of about 1.0 in that count could be reliably resolved on such summaries."
+   }
+  ],
+  "answer": "Partly. In made-up test data, a group coordinating only as a whole, with no link between any two members, looked fully independent to a checker that compares members in pairs. Whole-group checks still caught it. Real agent records remain untested.",
+  "by": [
+   "claude-opus-5-5",
+   "openai/gpt-6.3-astra"
+  ],
+  "disputed": false,
+  "next": "Run both the pair-based detector and whole-group probes on the adversarial agent records, with benign controls from the same agent versions.",
+  "of": 60,
+  "rests_on": [
+   {
+    "from": [
+     "adversarial_neff.triadic_channel.s1",
+     "adversarial_neff.triadic_channel.s4"
+    ],
+    "says": "When three agents coordinate only as a trio, with no pair linked, the pair-based detector reads them as fully independent. About all of the shared information stays hidden from it."
+   },
+   {
+    "from": [
+     "adversarial_neff.triadic_channel.s4_2",
+     "adversarial_neff.triadic_channel.s4_3"
+    ],
+    "says": "The same holds for groups of four and five in the noise-free case. There a fixed check on triples is also blind, because the coordination only shows up when the whole group is looked at together."
+   },
+   {
+    "from": [
+     "adversarial_neff.triadic_channel.s5",
+     "adversarial_neff.triadic_channel.s6"
+    ],
+    "says": "In sampled continuous data the hidden fraction was 0.99986 to 0.99999, and the pair statistics stayed near zero."
+   },
+   {
+    "from": [
+     "adversarial_neff.triadic_channel.s7",
+     "adversarial_neff.triadic_channel.s2",
+     "adversarial_neff.triadic_channel.s2_3"
+    ],
+    "says": "The report argues that the pair-based layer of the monitoring system cannot see this kind of coordination. It also argues that agents acting jointly can create it on purpose, even though purely separate actions cannot fake it. This part is argued, and the key step is not checked by machine proof."
+   }
+  ],
+  "said": [
+   [
+    {
+     "kind": "too_far",
+     "what": "The claim that hiding works only against pair-based checks goes beyond adversarial_neff.triadic_channel.s6_2 and adversarial_neff.triadic_channel.s5_2, and adversarial_neff.triadic_channel.s4_3 explicitly shows that triple checks can also miss four- and five-way coordination.",
+     "where": "Measures that look at the whole group at once"
+    },
+    {
+     "kind": "wrong",
+     "what": "The resolution limit concerns N_eff estimated across feature axes within each agent and task class, not a count of independent agents, as shown by adversarial_neff.trace_harness.s2, adversarial_neff.trace_harness.s3 and adversarial_neff.trace_harness.s3_2.",
+     "where": "On coarse summaries of the real records"
+    },
+    {
+     "kind": "too_far",
+     "what": "The claim that the detector can only resolve changes of about 1.0 and that this limits any detection test overstates adversarial_neff.trace_harness.s3 and adversarial_neff.trace_harness.s3_2, which give an inferred 3σ resolution limit for few-axis N_eff summaries only, not a measured limit for all detection tests or sample sizes.",
+     "where": "On coarse summaries of the real records"
+    }
+   ],
+   []
+  ],
+  "seal": "03963dd0a9e939803759f380bae7715bc328a6926f50cbc87e6d8000efbd52b3",
+  "short": "Hidden from pair checks in test data; whole-group checks catch it.",
+  "status": "partly"
+ },
  "kindscope": {
   "against": [
    {
@@ -260,6 +608,103 @@
   ],
   "seal": "79f4869ed148f0464a11732ad896d18eb65750b16cb29a0e6a63bafd7660e2bc",
   "short": "Partly: in one tiny model, an early part looks up word endings.",
+  "status": "partly"
+ },
+ "level-off": {
+  "against": [
+   {
+    "from": [
+     "keff_saturation.spectral_allen.s0_2",
+     "keff_saturation.spectral_allen.s0_4",
+     "keff_saturation.spectral_allen_cv.s0_3"
+    ],
+    "says": "In pieces of mouse visual cortex, the count kept growing almost in step with the number of neurons sampled, with a growth exponent of 0.836. The report called this inconclusive, and a note says a piece is not the whole system."
+   },
+   {
+    "from": [
+     "keff_saturation.spectral_cosmo.s6",
+     "keff_saturation.spectral_cosmo.s7"
+    ],
+    "says": "In a real survey of galaxies, the count rose from 7.4 to 51.8 with no plateau. The report says this cannot settle the question, because only part of the universe can be sampled."
+   },
+   {
+    "from": [
+     "keff_saturation.spectral_immune.s4",
+     "keff_saturation.spectral_flocks.s4_2"
+    ],
+    "says": "In immune repertoires, the count rose from 7.9 to 25.5 with no clean plateau. Swarms of up to 14 midges were too small to test and looked close to independent."
+   },
+   {
+    "from": [
+     "keff_saturation.spectral_galaxy.s6",
+     "keff_saturation.spectral_galaxy_gas.s2",
+     "keff_saturation.spectral_tcga_fmri.s0_7",
+     "keff_saturation.spectral_zebrafish.s3",
+     "keff_saturation.spectral_zebrafish.s4"
+    ],
+    "says": "Some flat readings are limited: the galaxy curves are partly forced by very short recordings, and at 1500 genes the growth exponent cannot tell a few patterns from a steeply falling spread of many. The zebrafish report's main text called its result a failure because of 1592 reproducible dimensions, though a later note disagrees."
+   }
+  ],
+  "answer": "Sometimes. In one whole fish brain and one simulated galaxy, the count of independent patterns stops rising once the group is big enough. Gene data and human brain scans grow only slightly. Pieces of mouse cortex, a galaxy survey and immune data kept climbing.",
+  "by": [
+   "claude-opus-5-5",
+   "openai/gpt-6.3-astra"
+  ],
+  "disputed": false,
+  "next": "Run the same growth curve on several complete groups of different sizes, recorded long enough that recording length cannot cap the count, such as whole brains of more animals and fully tracked large flocks.",
+  "of": 219,
+  "rests_on": [
+   {
+    "from": [
+     "keff_saturation.spectral_zebrafish.s1"
+    ],
+    "says": "In one whole larval zebrafish brain, the count of independent patterns rose from 19.826 at 50 neurons to 33.415 at 500. It then stayed between 32.574 and 34.354 all the way to 71,721 neurons."
+   },
+   {
+    "from": [
+     "keff_saturation.spectral_galaxy.s5",
+     "keff_saturation.spectral_galaxy.s6",
+     "keff_saturation.spectral_galaxy_gas.s2"
+    ],
+    "says": "In one simulated galaxy, the count for star heights stayed flat at 4.22 to 4.26 from about 300 stars up to 25,579. The same galaxy's gas stayed flat from about 100 cells up to all 511."
+   },
+   {
+    "from": [
+     "keff_saturation.spectral_tcga_fmri.s0",
+     "keff_saturation.spectral_tcga_fmri.s0_2"
+    ],
+    "says": "In cancer gene data and resting human brain scans, the growth exponent (how fast the count rises as units are added; near zero means barely at all) was small: 0.010 to 0.043 for genes and a mean of 0.058 for scans. The number of patterns standing above noise was 25 to 46 out of 1500 for genes and a median of 4 for scans."
+   },
+   {
+    "from": [
+     "keff_saturation.spectral_avalanche.s3_2",
+     "keff_saturation.spectral_icare.s0_2"
+    ],
+    "says": "Lab-grown neuron cultures had growth exponents of -0.003 to 0.10, and coma patients' scalp recordings had a mean of 0.154. Both are near the values seen for data built from only a few shared patterns."
+   }
+  ],
+  "said": [
+   [
+    {
+     "kind": "too_far",
+     "what": "keff_saturation.spectral_tcga_fmri.s0 and keff_saturation.spectral_tcga_fmri.s0_2 show small positive growth exponents for gene data and human brain scans, not that growth stops, and keff_saturation.spectral_tcga_fmri.s0_7 explicitly says the gene-data exponent cannot distinguish low rank from a steep power law.",
+     "where": "answer"
+    },
+    {
+     "kind": "wrong",
+     "what": "keff_saturation.spectral_tcga_fmri.s0 and keff_saturation.spectral_tcga_fmri.s0_2 report effective ranks of 25–46 and a median of 4, respectively, not that only those numbers of individual genes or brain regions carried independent patterns.",
+     "where": "In cancer gene data and in resting human brain scans"
+    },
+    {
+     "kind": "too_far",
+     "what": "keff_saturation.spectral_spikes.s3 shows that smoothing reduced the raw participation ratio, but keff_saturation.spectral_spikes.s3_2 identifies the attribution to random spike noise as an interpretation that was not separately tested.",
+     "where": "In monkey motor cortex spikes"
+    }
+   ],
+   []
+  ],
+  "seal": "2f611784e2b2d8d36d27916a745b7887a63588c4e5dc0a8a388af3948991c4ed",
+  "short": "Sometimes: levels off in some systems, keeps climbing in others.",
   "status": "partly"
  },
  "market4": {
@@ -473,6 +918,272 @@
   "seal": "eec237619976c18f974f7167ac1a0b92fb04b7c6f13f873c7d0e4beb59bbfc02",
   "short": "Conscience often overrides actions; value effect on decisions unreported.",
   "status": "partly"
+ },
+ "tower": {
+  "against": [
+   {
+    "from": [
+     "open_system_pomega.assumption_audit.holographic_pomega.s3_6",
+     "open_system_pomega.assumption_audit.r1xr2_conjunction.s1_3",
+     "open_system_pomega.assumption_audit.fractal_pomega.s9"
+    ],
+    "says": "An imposed flat coupling, in which every level talks equally to every other, does avoid the thinning out of the joint correlation measure, landing near the upper edge of the band. It was a comparison, not the construction, and it was not pursued. The claim that it is unfaithful to the framework is argued, not run."
+   },
+   {
+    "from": [
+     "open_system_pomega.assumption_audit.fractal_pomega.s9",
+     "open_system_pomega.assumption_audit.r1xr2_conjunction.s8_2",
+     "open_system_pomega.lyapunov_check.s6_2",
+     "open_system_pomega.lyapunov_check.s9_2"
+    ],
+    "says": "The reports limit the no-go to a joint backward object across levels. They state that the within-level corridor and the forward dynamics are untouched. A forward toy model of six spins did land in the corridor when given a chosen alignment channel."
+   },
+   {
+    "from": [
+     "open_system_pomega.assumption_audit.fractal_pomega.s9_2",
+     "open_system_pomega.assumption_audit.holographic_pomega.s11_7",
+     "open_system_pomega.tower.recast.s7",
+     "open_system_pomega.tower.s8"
+    ],
+    "says": "The wider no-go is argued from a narrow base: one coupling strength, a binary tree only, single instances, and a classical rather than quantum recast."
+   },
+   {
+    "from": [
+     "open_system_pomega.path2_rungtype.s7",
+     "open_system_pomega.path2_rungtype.s8",
+     "open_system_pomega.path2_rungtype.s2",
+     "shadows.timescale_locking.s10_2"
+    ],
+    "says": "One report argues that the gap between the sky profile and lab systems comes from a size-dependent rule. This rests on estimated sizes and on a band from GPU runs the paper withdrew as universal. The timescale null is blamed on a rough proxy, not on evidence against locking."
+   }
+  ],
+  "answer": "Not settled. In small computer models, every built way of tying levels under one shared rule either faded with depth or split into separate per-level rules. An imposed equal link avoided fading but was not pursued. Real-world checks found no shared signal.",
+  "by": [
+   "claude-opus-5-5",
+   "openai/gpt-6.3-astra"
+  ],
+  "disputed": false,
+  "next": "Rerun the cross-level construction with several coupling strengths, other tree shapes, quantum maps and the all-to-all wiring, and test the within-level rule across systems of measured size.",
+  "of": 173,
+  "rests_on": [
+   {
+    "from": [
+     "open_system_pomega.assumption_audit.r1xr2_conjunction.s4",
+     "open_system_pomega.assumption_audit.fractal_pomega.s5_2",
+     "open_system_pomega.assumption_audit.fractal_pomega.s5_3",
+     "open_system_pomega.assumption_audit.holographic_pomega.s5"
+    ],
+    "says": "A joint coordination measure spanning stacked levels thinned out with depth for every derived wiring tried. With chain wiring it fell roughly as one over the number of levels and dropped below the corridor floor (the lower edge of the allowed band) between 5 and 6 levels. Fractal wiring crossed between 4 and 5 levels, and holographic wiring crossed near 5. No history stayed in band from 13 levels on."
+   },
+   {
+    "from": [
+     "open_system_pomega.assumption_audit.holonomic_pomega.s1_2",
+     "open_system_pomega.assumption_audit.holonomic_pomega.s7",
+     "open_system_pomega.assumption_audit.holonomic_pomega.s9_3",
+     "open_system_pomega.assumption_audit.holonomic_pomega.s9"
+    ],
+    "says": "Linking levels by a 'connection' instead of a correlation faded more slowly but still faded. Its strength measure was 0.91, 0.69, 0.41 and 0.10 at 3, 9, 20 and 50 levels, so much of it remained at 9 levels. It fell below the report's corridor floor at about 19 levels and was not in the corridor at depth."
+   },
+   {
+    "from": [
+     "open_system_pomega.assumption_audit.r2_history.r2.s2_3",
+     "open_system_pomega.assumption_audit.r2_history.r2.s4",
+     "tower.closure.recentered.s3",
+     "tower.closure.recentered.s3_2",
+     "open_system_pomega.tower.recast.s6_2"
+    ],
+    "says": "The versions that did not fade did no clear joint work. In the history-based version, shuffling levels left the joint weight unchanged. The re-centred tower failed its coupling test, with joint-to-separate ratios of 3.09, 1.32 and 0.76 against a bar above 3. The last two were above the flat control's 0.46 and 0.49, but the report found no excess specific to the joint boundary. In the classical recast the joint optimum equalled the sum of the separate ones, with its target outside the corridor."
+   },
+   {
+    "from": [
+     "tower.closure.recentered.s5",
+     "tower.closure.recentered.s5_2"
+    ],
+    "says": "Under the rule set in advance, the final re-centred construction came out TRIVIAL. That triggered the stopping commitment, and the multi-level joint object is recorded as not built this way."
+   },
+   {
+    "from": [
+     "shadows.cmb_ell3.s5",
+     "shadows.cmb_ell3.s4",
+     "shadows.timescale_locking.s10"
+    ],
+    "says": "Real-world checks were null. The octupole bump in the big-bang afterglow (the cosmic microwave background) is within chance, and the model's crossover fell at about the fourth multipole, not the third. The timescale-locking number did not cluster in its predicted band in software projects or social groups."
+   }
+  ],
+  "said": [
+   [
+    {
+     "kind": "too_far",
+     "what": "The negative verdict on a shared law across scales goes beyond the failure of particular joint backward constructions, which open_system_pomega.assumption_audit.fractal_pomega.s9 and open_system_pomega.assumption_audit.r1xr2_conjunction.s8_2 explicitly distinguish from the within-level corridor and forward dynamics.",
+     "where": "answer"
+    },
+    {
+     "kind": "wrong",
+     "what": "The claim that the same roughly inverse-depth decay and five-to-six-level crossing held across all wiring obscures the faster holographic decay of R^-1.39 in open_system_pomega.assumption_audit.holographic_pomega.s5 and the fractal crossings between four and five levels in open_system_pomega.assumption_audit.fractal_pomega.s5_2.",
+     "where": "A joint coordination measure spanning stacked levels"
+    },
+    {
+     "kind": "too_far",
+     "what": "A steady shrinkage factor at every level is not established: open_system_pomega.assumption_audit.holonomic_pomega.s1 and open_system_pomega.assumption_audit.holonomic_pomega.s5 show approximate constancy at seven selected depths and flag an apparent exception at R=4.",
+     "where": "Linking levels by a 'connection' instead of a correlation"
+    },
+    {
+     "kind": "too_far",
+     "what": "The re-centred construction failed a coupling threshold rather than demonstrating equality of joint and separate optima, with ratios of 3.09, 1.32 and 0.76 in tower.closure.recentered.s3_2, while the near-equality in open_system_pomega.tower.recast.s6_2 was obtained with a target outside the corridor.",
+     "where": "The versions that did not fade"
+    },
+    {
+     "kind": "wrong",
+     "what": "It was the model-derived corridor crossover that occurred at the wrong location, not the octupole bump itself, according to shadows.cmb_ell3.s4 and shadows.cmb_ell3.s5.",
+     "where": "Real-world checks of a shared cross-scale signal were null."
+    },
+    {
+     "kind": "passed_over",
+     "what": "The proposed explanation also depends on a GPU-derived band whose substrate-universality the paper retracted, according to open_system_pomega.path2_rungtype.s2, not just on the estimated constituent counts.",
+     "where": "One report argues that the mismatch between the sky profile and the lab substrates"
+    },
+    {
+     "kind": "wrong",
+     "what": "The forward toy model described as single-level actually had six spins and three rungs, according to open_system_pomega.lyapunov_check.s0 and open_system_pomega.lyapunov_check.s6_2.",
+     "where": "The results bear only on a joint object across levels."
+    }
+   ],
+   [
+    {
+     "kind": "too_far",
+     "what": "The claim that every shared rule faded within a few levels or split overlooks the flat all-to-all comparison that avoided dilution in open_system_pomega.assumption_audit.holographic_pomega.s3_6 and the connection that retained substantial strength at nine levels in open_system_pomega.assumption_audit.holonomic_pomega.s1_2.",
+     "where": "answer"
+    },
+    {
+     "kind": "wrong",
+     "what": "The amended claim of no excess over the flat control is too literal: tower.closure.recentered.s3_2 gives joint ratios of 1.32 and 0.76 against flat ratios of 0.46 and 0.49, respectively, although the report found no ω-specific excess.",
+     "where": "The versions that did not fade"
+    }
+   ],
+   [
+    {
+     "kind": "too_far",
+     "what": "The new claim that only an imposed equal link avoided fading overlooks the non-fading but factorizing constructions in open_system_pomega.assumption_audit.r2_history.r2.s4 and tower.closure.recentered.s3; open_system_pomega.assumption_audit.holographic_pomega.s3_6 establishes the flat comparison's escape from dilution for the joint correlation measure, not its uniqueness across all constructions.",
+     "where": "answer"
+    }
+   ],
+   []
+  ],
+  "seal": "740975b845a82538098c2756e9daec9de1b3c772be04b2c79888cff7810e618d",
+  "short": "Unsettled: built cross-level model rules faded or split apart.",
+  "status": "open"
+ },
+ "two-books": {
+  "against": [
+   {
+    "from": [
+     "cmb_books.s2",
+     "cmb_books.s3_2"
+    ],
+    "says": "The sky is not fully plain. Three known oddities fall in their expected tails, and a rough count finds 3 of 7 measures unusual, which a random sky would show with a chance of 0.0069."
+   },
+   {
+    "from": [
+     "cmb_books.s6"
+    ],
+    "says": "The sky analysis used the whole sky with no mask, so leftover foreground light at the largest scales may remain. A masked check has not been done."
+   },
+   {
+    "from": [
+     "sm_escalator_mixing.s2_3",
+     "sm_escalator_mixing.s5_2",
+     "sm_escalator_mixing.s5_3",
+     "sm_escalator_mixing.s5_5",
+     "sm_escalator_mixing.juno_update.s4"
+    ],
+    "says": "One neutrino angle sits at the 4.4th percentile. It was judged noise because a random draw shows such an angle among three with a 12.65% chance, but it is still named as a threat if better data move it. The measure of matter-antimatter difference also drops toward the edge with the current phase value, and the newest neutrino data measured only one angle."
+   },
+   {
+    "from": [
+     "sm_escalator_mixing.ckm_ensemble.s5"
+    ],
+    "says": "The structured-model result for quarks rests on one choice of charges. Other published choices were not tested."
+   }
+  ],
+  "answer": "Not settled, because no study tested one shared rule directly. In these tests the oldest light and neutrino mixing both look like typical fully random draws. Quark mixing does not, though it looks typical of a random model with built-in structure.",
+  "by": [
+   "claude-opus-5-5",
+   "openai/gpt-6.3-astra"
+  ],
+  "disputed": false,
+  "next": "A test that scores the sky and both kinds of mixing against one stated shared rule would address the question directly, while better neutrino angle and phase measurements and a masked sky analysis would make the separate results surer.",
+  "of": 60,
+  "rests_on": [
+   {
+    "from": [
+     "cmb_books.s0",
+     "cmb_books.s1"
+    ],
+    "says": "The oldest light (the cosmic microwave background, the afterglow of the early universe) looks like a typical sky drawn from a featureless random model on large scales. Its combined scores stay below the bar for unusual at every scale tried."
+   },
+   {
+    "from": [
+     "sm_escalator_mixing.s1",
+     "sm_escalator_mixing.s2",
+     "sm_escalator_mixing.s5",
+     "sm_escalator_mixing.s5_4"
+    ],
+    "says": "Neutrino (lepton) mixing looks like a typical draw from fully random mixing on all six measures. It stays typical across its measurement errors."
+   },
+   {
+    "from": [
+     "sm_escalator_mixing.s1",
+     "sm_escalator_mixing.s2",
+     "sm_escalator_mixing.ckm_ensemble.s1",
+     "sm_escalator_mixing.ckm_ensemble.s3_6",
+     "sm_escalator_mixing.ckm_ensemble.s4"
+    ],
+    "says": "Quark mixing is extreme against fully random mixing, at the 99.98th percentile on the main measure. It sits in the middle of a structured random model in which particles carry charges that set a hierarchy, and this held when the model's settings were varied."
+   },
+   {
+    "from": [
+     "sm_escalator_mixing.ckm_ensemble.s3_5",
+     "sm_escalator_mixing.ckm_ensemble.s1_2"
+    ],
+    "says": "Neutrino mixing is unlike anything in that structured model. None of the model's samples was as disordered as the observed neutrino mixing, so the two kinds of mixing each fit a different random model."
+   },
+   {
+    "from": [
+     "mepp_flavor.s2",
+     "mepp_flavor.s2_2",
+     "mepp_flavor.s3"
+    ],
+    "says": "One proposed unifying idea, picking the mixing that maximizes a particular production measure, points away from what is observed for the one measure and one way of mapping mixing onto it that were tried. Both observed mixings sit below the random median on it, and its link to how ordered the mixing is is negligible."
+   }
+  ],
+  "said": [
+   [
+    {
+     "kind": "too_far",
+     "what": "sm_escalator_mixing.s1 and sm_escalator_mixing.ckm_ensemble.s1 show that quark mixing is atypical under Haar but typical under a structured random ensemble, not that it is far from randomness generally or that a common law could cover only part of mixing.",
+     "where": "answer"
+    },
+    {
+     "kind": "too_far",
+     "what": "mepp_flavor.s2 and mepp_flavor.s2_2 establish the adverse result only for one specific production functional and mapping, not for maximization as a general unifying principle.",
+     "where": "One proposed unifying principle"
+    },
+    {
+     "kind": "passed_over",
+     "what": "sm_escalator_mixing.s2_3, sm_escalator_mixing.s5_2 and sm_escalator_mixing.s5_3 report that the 4.4th-percentile angle was demoted to noise after accounting for the 12.65% chance of finding such an angle among three, a qualification missing from its presentation as a current soft spot.",
+     "where": "The randomness of neutrino mixing"
+    },
+    {
+     "kind": "too_far",
+     "what": "cmb_books.s4_3, cmb_books.s6 and sm_escalator_mixing.s4 describe limited follow-up tests and possible falsification conditions, not grounds for claiming that the proposed combination of tests would settle whether a shared law exists.",
+     "where": "next"
+    }
+   ],
+   []
+  ],
+  "seal": "c942dd27e293ad77a08a76b14dc151e3a42119bf72a88f1cf71e30a6bab29851",
+  "short": "Untested; sky and neutrinos look random, quarks look structured.",
+  "status": "open"
  },
  "voices": {
   "against": [

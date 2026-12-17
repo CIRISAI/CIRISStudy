@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.data_fmri.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T10:09:50-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the 139 ABIDE controls the median debiased ρ was 0.266 (range 0.156 to 0.645), with IQR 0.134. The median raw ρ was 0.291 and the median noise floor 0.112. The median participation-ratio k_eff was 8.0, and the median Kish k_eff was 3.71.",
+  "about": {
+    "what": "record",
+    "name": "ρ_debiased distribution in the ABIDE control sample"
+  },
+  "when": "coherence-ratchet, structural_series.data_fmri, on record 2026-05-21. n=139 ABIDE controls, CC200, no GSR, full sample with all motion levels. ρ_debiased = sqrt(raw² − floor²), with the floor from 5 phase-randomized surrogate draws.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a1a2bf360227ab2f7ff1cf2b773fc5cfb137af164f40a129af191f6447ddc275"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/data_fmri/RESULTS.md",
+          "at": "line 44"
+        }
+      },
+      "how": "the report says: ρ_debiased percentiles: 5th 0.168 · 25th 0.214 · median 0.266 · 75th 0.349 · 95th 0.464. IQR 0.134."
+    }
+  ],
+  "native": {
+    "id": "structural_series.data_fmri S3",
+    "label": "section"
+  }
+}
