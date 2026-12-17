@@ -9,15 +9,18 @@ FOLDER is a source's folder under fields/. FOLDER/source.json says where to look
     take, leave    patterns for the reports that belong to this field, and for those that don't
     report, plan   patterns for what a report and a plan are called
     plans          plans that can't be found by name: {report: [plan, ...]}
+    trace          true to look for each report's numbers in the files kept with it, and to name the scripts that wrote those files
 
 It writes evidence.tsv, changes.tsv, experiments.json, findings.tsv and the store, as Lock's collector and loader do. A report's
-sections stand where Lock's reports have labelled findings. A plan with no report is listed in unread.tsv, and so is why.
+sections stand where Lock's reports have labelled findings. A plan with no report is listed in unread.tsv, and so is why. With trace,
+traced.tsv lists every number looked for and where it was found, and each experiment carries the same under "traced".
 """
 import csv, hashlib, json, re, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from store import Store, digest, write
+from trace import trace, LUCK
 
 DULL = re.compile(r"^\W*(\d+[.)]?\s*)?(files?|artifacts?|reproduc\w*|provenance|references?|how to (run|reproduce)|commands?|scripts?|see also|contents|sources?|data files)\b.{0,25}$", re.I)
 STOP = {"results", "result", "report", "prereg", "preregistration", "registration", "summary", "readme", "findings", "verdict", "md", "protocol", "notes"}
@@ -104,10 +107,27 @@ def main(folder):
                                 for p in use[r]] or {"missing": "no plan was found for it"},
                    "tests": [], "verdict": "", "answers": []})
         flat += [[i, a, "section", r, n, w] for a, w, n in sec]
+    traced, last = [], {}
+    if src.get("trace"):
+        every, cache = [p for p in paths if any_of(src["report"], p)], {}
+        for date, what, path, blob, commit, words in rows:
+            last[path] = (commit, date)
+        for e in ex:
+            e["traced"], e["tests"] = trace(e["report"], body(e["report"]).decode("utf-8"), paths, every, body, cache)
+            traced += [[e["id"], x["line"], x["number"], x["how"], x["reach"], x["in"], x["at"], x["as"], x["places"], x["chance"], " ".join(x["shares"])] for x in e["traced"]["found"]]
+            traced += [[e["id"], x["line"], x["number"], "not found", "", "", "", "", 0, "", ""] for x in e["traced"]["not_found"]]
+        have = {(x[0], x[2]) for x in ev}
+        for kind, group in (("script", {t for e in ex for t in e["tests"]}), ("data", {x["in"] for e in ex for x in e["traced"]["found"]})):
+            for p in sorted(group):
+                b = body(p)
+                if (sha(b), p) not in have:
+                    have.add((sha(b), p))
+                    ev.append([sha(b), kind, p, *last[p], len(b), "yes"])
     for f, hd, rs in (("evidence.tsv", ["sha256", "kind", "path", "commit", "date", "bytes", "on_main_now"], ev),
                       ("changes.tsv", ["date", "what", "path", "sha256", "commit", "words"], changes),
                       ("findings.tsv", ["experiment", "label", "kind", "report", "line", "words"], flat),
-                      ("unread.tsv", ["plan", "why"], [[p, "no report was found for it"] for p in unread])):
+                      ("unread.tsv", ["plan", "why"], [[p, "no report was found for it"] for p in unread]),
+                      ("traced.tsv", ["experiment", "line", "number", "how", "reach", "file", "at", "as", "places", "chance", "shares"], traced))[:5 if src.get("trace") else 4]:
         with (folder / f).open("w", encoding="utf-8", newline="") as h:
             w = csv.writer(h, delimiter="\t", lineterminator="\n")
             w.writerow(hd)
@@ -135,6 +155,13 @@ def main(folder):
     bad = Store(store).make().check()
     print("at %s: %d experiments, %d with a plan on record first, %d sections, %d plans with no report, %d wrong" % (
         head[:12], len(ex), sum(isinstance(e["expected"], list) and any(p["before_the_report"] for p in e["expected"]) for e in ex), len(flat), len(unread), len(bad)))
+    if src.get("trace"):
+        t = [e["traced"] for e in ex]
+        firm = lambda x: [r for r in x["found"] if r["chance"] <= LUCK]
+        named = lambda x: [r for r in x["found"] if r["chance"] > LUCK and r["shares"]]
+        print("traced: of %d numbers, %d found with little chance of luck, %d more where the line and the place share a name, %d found weakly, %d not found; %d found only in a folder below; %d reports with none of the first two; %d numbers too short to look for; %d scripts named" % (
+            sum(x["numbers"] for x in t), sum(len(firm(x)) for x in t), sum(len(named(x)) for x in t), sum(len(x["found"]) - len(firm(x)) - len(named(x)) for x in t), sum(len(x["not_found"]) for x in t),
+            sum(r["reach"] == "below" for x in t for r in x["found"]), sum(not firm(x) and not named(x) and x["numbers"] > 0 for x in t), sum(x["too_short"] for x in t), len({p for e in ex for p in e["tests"]})))
     return 1 if bad else 0
 
 

@@ -64,6 +64,102 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/entanglement_ledger/entanglement_ledger.py",
+  "experiments/entanglement_ledger/make_figures.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1.0",
+    "at": "tfim.g[19]",
+    "chance": 0.5,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/entanglement_ledger/results.json",
+    "line": 20,
+    "number": "1.00",
+    "places": 5,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.6931471805599454",
+    "at": "families.GHZ.quantum.S_site[0]",
+    "chance": 0.5344,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/entanglement_ledger/results.json",
+    "line": 39,
+    "number": "0.693",
+    "places": 23,
+    "reach": "named",
+    "shares": [
+     "ghz"
+    ]
+   },
+   {
+    "as": "4.158883083359672",
+    "at": "families.GHZ.quantum.T_total",
+    "chance": 0.5,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/entanglement_ledger/results.json",
+    "line": 40,
+    "number": "4.16",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "ghz",
+     "quantum",
+     "total"
+    ]
+   },
+   {
+    "as": "10.397207708399181",
+    "at": "families.GHZ.quantum.Q_pair",
+    "chance": 0.1233,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/entanglement_ledger/results.json",
+    "line": 40,
+    "number": "10.4",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "ghz",
+     "pair",
+     "quantum"
+    ]
+   },
+   {
+    "as": "31.762084735364592",
+    "at": "families.GHZ.basis_sweep.S[1]",
+    "chance": 0.1233,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/entanglement_ledger/results.json",
+    "line": 43,
+    "number": "31.8",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "basis",
+     "ghz",
+     "sweep"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 0,
+   "named": 1
+  },
+  "not_found": [],
+  "not_text": 4,
+  "numbers": 5,
+  "too_big": 0,
+  "too_short": 27
+ },
  "verdict": ""
 }

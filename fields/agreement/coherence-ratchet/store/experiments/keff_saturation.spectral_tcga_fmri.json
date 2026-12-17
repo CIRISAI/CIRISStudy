@@ -29,6 +29,144 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/keff_saturation/spectral_test_tcga_fmri.py",
+  "experiments/keff_saturation/spectral_test.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1500.0",
+    "at": "sessions.ketamine.windows[298].t_center",
+    "chance": 0.076,
+    "files": 3,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory_george.json",
+    "line": 8,
+    "number": "1500",
+    "places": 19,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.371",
+    "at": "tcga.calibration.powerlaw_a0.6",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_tcga_fmri.json",
+    "line": 9,
+    "number": "0.371",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.696",
+    "at": "tcga.calibration.noise",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_tcga_fmri.json",
+    "line": 9,
+    "number": "0.696",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "noise"
+    ]
+   },
+   {
+    "as": "1.11",
+    "at": "tcga.integrated_rationale",
+    "chance": 1.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_tcga_fmri.json",
+    "line": 12,
+    "number": "1.11",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.18",
+    "at": "tcga.integrated_rationale",
+    "chance": 1.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_tcga_fmri.json",
+    "line": 12,
+    "number": "1.18",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1218",
+    "at": "tcga.per_cancer[0].T",
+    "chance": 0.076,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_tcga_fmri.json",
+    "line": 12,
+    "number": "1218",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.198",
+    "at": "fmri.calibration.powerlaw_a1.0",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_tcga_fmri.json",
+    "line": 22,
+    "number": "0.198",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.592",
+    "at": "fmri.calibration.powerlaw_a0.6",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_tcga_fmri.json",
+    "line": 22,
+    "number": "0.592",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.946",
+    "at": "fmri.calibration.noise",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_tcga_fmri.json",
+    "line": 22,
+    "number": "0.946",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "noise"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 4,
+   "beside": 48,
+   "named": 0
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 9,
+  "too_big": 0,
+  "too_short": 41
+ },
  "verdict": ""
 }

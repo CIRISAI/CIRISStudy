@@ -37,6 +37,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "format"), str(HERE)]
 import study
 from store import Store, digest
+from trace import words as traced
 
 HOME = Path.home()
 # model, dollars per million tokens in and out, most tokens it may write, effort
@@ -916,8 +917,9 @@ def graph(log, d, saver):
         return {**out, "problems": s["problems"] if p is None else serious(s["problems"]) + p, "sent": s["sent"] if p is None else ids}
 
     def further(s):
-        """Somebody objected, so the search goes further back: the reader's own tests."""
-        e, text = s["experiment"], ""
+        """Somebody objected, so the search goes further back: the reader's own tests, and where code found the report's numbers."""
+        e = s["experiment"]
+        text = traced(e)
         for t in e["tests"]:
             text += "==== %s\n%s\n" % (t, show(e, t))
         if len(text) > TESTS:
@@ -1013,7 +1015,7 @@ def price(a, d):
         want = len(s["labels"]) * (1.8 if a_run(s) else 1.2) + 5 * s["held"]
         n += want
         wrote, recs = 900 + 230 * want, 260 * want
-        tests = min(TESTS, sum(len(show(e, t)) for t in e["tests"])) / 3.6
+        tests = min(TESTS, len(traced(e)) + sum(len(show(e, t)) for t in e["tests"])) / 3.6
         m = tok(material(s))
         look = pay(CHECKER, (m + recs + 900) * 1.25, 700)                                 # Claude counts more tokens for the same text
         wr = pay(WRITER, (m + tok(WRITE)) * 1.25, wrote)

@@ -63,6 +63,56 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/adversarial_neff/trace_harness/harness_neff.py",
+  "experiments/adversarial_neff/trace_harness/harness_db.py",
+  "experiments/adversarial_neff/trace_harness/loader.py",
+  "experiments/adversarial_neff/trace_harness/power_probe.py",
+  "experiments/adversarial_neff/trace_harness/combine_results.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "2.8090189060542587",
+    "at": "groups.Scout/real_user_web.core4.neff_pr",
+    "chance": 0.0967,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/adversarial_neff/trace_harness/results_neff.json",
+    "line": 22,
+    "number": "2.81",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "real",
+     "scout",
+     "user"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 3,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 4,
+    "number": "6465"
+   },
+   {
+    "line": 37,
+    "number": "2.07"
+   },
+   {
+    "line": 37,
+    "number": "1.04"
+   }
+  ],
+  "not_text": 0,
+  "numbers": 4,
+  "too_big": 0,
+  "too_short": 27
+ },
  "verdict": ""
 }

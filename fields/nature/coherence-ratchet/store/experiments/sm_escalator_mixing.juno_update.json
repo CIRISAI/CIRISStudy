@@ -57,6 +57,174 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/sm_escalator_mixing/rigor/rigor.py",
+  "experiments/sm_escalator_mixing/run_mixing.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "0.308",
+    "at": "cases.PMNS_NuFit60_NO_loweroctant.sin2_12",
+    "chance": 0.0978,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 16,
+    "number": "0.308",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "nufit",
+     "sin"
+    ]
+   },
+   {
+    "as": "0.24972526619633778",
+    "at": "haar.sin2_12.quantiles.25",
+    "chance": 0.0109,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 27,
+    "number": "0.2497",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "quantiles"
+    ]
+   },
+   {
+    "as": "0.4998900396294474",
+    "at": "haar.sin2_12.quantiles.50",
+    "chance": 0.0109,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 27,
+    "number": "0.4999",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "quantiles"
+    ]
+   },
+   {
+    "as": "30.8275",
+    "at": "cases.PMNS_NuFit60_NO_loweroctant.haar_percentile.sin2_12",
+    "chance": 0.0026,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 28,
+    "number": "30.83",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "nufit",
+     "percentile"
+    ]
+   },
+   {
+    "as": "31.813562499999996",
+    "at": "stat3_error_bands.cases.PMNS_NuFit60_NO_loweroctant.haar_pct_band.S_onehot[0]",
+    "chance": 0.0054,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 34,
+    "number": "31.81",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "band",
+     "haar"
+    ]
+   },
+   {
+    "as": "99.981",
+    "at": "cases.CKM_PDG2024.haar_percentile.MI",
+    "chance": 0.0026,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 83,
+    "number": "99.98",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "ckm",
+     "percentile"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 1,
+   "beside": 1,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 12,
+    "number": "2511.14593"
+   },
+   {
+    "line": 12,
+    "number": "59.1"
+   },
+   {
+    "line": 16,
+    "number": "0.3092"
+   },
+   {
+    "line": 17,
+    "number": "7.50"
+   },
+   {
+    "line": 28,
+    "number": "30.82"
+   },
+   {
+    "line": 34,
+    "number": "30.94"
+   },
+   {
+    "line": 34,
+    "number": "30.07"
+   },
+   {
+    "line": 45,
+    "number": "140295"
+   },
+   {
+    "line": 45,
+    "number": "2511.19408"
+   },
+   {
+    "line": 50,
+    "number": "0.256"
+   },
+   {
+    "line": 51,
+    "number": "0.341"
+   },
+   {
+    "line": 52,
+    "number": "0.283"
+   },
+   {
+    "line": 53,
+    "number": "0.318"
+   },
+   {
+    "line": 54,
+    "number": "0.331"
+   }
+  ],
+  "not_text": 0,
+  "numbers": 20,
+  "too_big": 0,
+  "too_short": 57
+ },
  "verdict": ""
 }

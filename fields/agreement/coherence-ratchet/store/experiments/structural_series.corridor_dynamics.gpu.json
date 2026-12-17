@@ -84,6 +84,197 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/structural_series/corridor_dynamics/gpu/verify_corridor_exit.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "4090",
+    "at": "instrument",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/structural_series/corridor_dynamics/gpu/results_corridor_exit.json",
+    "line": 4,
+    "number": "4090",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.021419506151863044",
+    "at": "corridor_exit_rate_per_sec",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/corridor_dynamics/gpu/results_corridor_exit.json",
+    "line": 13,
+    "number": "0.0214",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "corridor",
+     "exit",
+     "rate"
+    ]
+   },
+   {
+    "as": "46.68641718021221",
+    "at": "tau_mean_sec",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/corridor_dynamics/gpu/results_corridor_exit.json",
+    "line": 14,
+    "number": "46.7",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "mean"
+    ]
+   },
+   {
+    "as": "51.29316313120036",
+    "at": "runs[0].fit.tau",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/corridor_dynamics/gpu/results_corridor_exit.json",
+    "line": 29,
+    "number": "51.3",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "45.47896171609938",
+    "at": "runs[1].fit.tau",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/corridor_dynamics/gpu/results_corridor_exit.json",
+    "line": 29,
+    "number": "45.5",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "43.3",
+    "at": "gates.C3_not_window_dominated.note",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/structural_series/corridor_dynamics/gpu/results_corridor_exit.json",
+    "line": 29,
+    "number": "43.3",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.008216558117935",
+    "at": "runs[0].fit.A",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/corridor_dynamics/gpu/results_corridor_exit.json",
+    "line": 74,
+    "number": "1.01",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "fit"
+    ]
+   },
+   {
+    "as": "1.128677960932322",
+    "at": "runs[2].fit.A",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/corridor_dynamics/gpu/results_corridor_exit.json",
+    "line": 74,
+    "number": "1.13",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "fit"
+    ]
+   },
+   {
+    "as": "1.184951902550183",
+    "at": "gates.C5_reproducible.max_over_min",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/corridor_dynamics/gpu/results_corridor_exit.json",
+    "line": 75,
+    "number": "1.18",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "max",
+     "min",
+     "reproducible"
+    ]
+   },
+   {
+    "as": "4",
+    "at": "instrument",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/structural_series/corridor_dynamics/gpu/results_corridor_exit.json",
+    "line": 135,
+    "number": "4.00",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "corridor"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 0,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 25,
+    "number": "46.4"
+   },
+   {
+    "line": 25,
+    "number": "48.0"
+   },
+   {
+    "line": 25,
+    "number": "40.9"
+   },
+   {
+    "line": 32,
+    "number": "46.1"
+   },
+   {
+    "line": 43,
+    "number": "1000"
+   },
+   {
+    "line": 134,
+    "number": "4.02"
+   },
+   {
+    "line": 138,
+    "number": "2.33"
+   }
+  ],
+  "not_text": 0,
+  "numbers": 17,
+  "too_big": 0,
+  "too_short": 88
+ },
  "verdict": ""
 }

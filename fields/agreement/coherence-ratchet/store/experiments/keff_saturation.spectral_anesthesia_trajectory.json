@@ -78,6 +78,644 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/keff_saturation/entropy_production.py",
+  "experiments/keff_saturation/spectral_anesthesia_trajectory.py",
+  "experiments/keff_saturation/spectral_axis_independence.py",
+  "experiments/keff_saturation/spectral_galaxy_db.py",
+  "experiments/keff_saturation/spectral_test.py",
+  "experiments/keff_saturation/spectral_anesthesia_trajectory_post.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1.107745935565899",
+    "at": "sessions.propofol.windows[111].db_z_circ_top",
+    "chance": 0.7989,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 15,
+    "number": "1.11",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "propofol"
+    ]
+   },
+   {
+    "as": "1.0",
+    "at": "ketamine.k_eff.sep.cliffs",
+    "chance": 0.7989,
+    "files": 2,
+    "how": "same",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 15,
+    "number": "1.00",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "ketamine"
+    ]
+   },
+   {
+    "as": "1.0744321634519476",
+    "at": "sessions.ketamine.windows[28].db_z_circ_sum",
+    "chance": 1.0,
+    "files": 13,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory_george.json",
+    "line": 26,
+    "number": "1.07",
+    "places": 25,
+    "reach": "beside",
+    "shares": [
+     "ketamine",
+     "windows"
+    ]
+   },
+   {
+    "as": "3.973625125493385",
+    "at": "sessions.ketamine.windows[8].db_z_winding",
+    "chance": 0.7989,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 26,
+    "number": "3.97",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "ketamine",
+     "windows"
+    ]
+   },
+   {
+    "as": "-4.889742747905105",
+    "at": "sessions.ketamine.windows[14].db_z_winding",
+    "chance": 0.7989,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 26,
+    "number": "4.89",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "ketamine",
+     "windows"
+    ]
+   },
+   {
+    "as": "1000",
+    "at": "meta.nnull",
+    "chance": 0.0118,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 63,
+    "number": "1000",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "spectral"
+    ]
+   },
+   {
+    "as": "19.82485684709574",
+    "at": "sessions.propofol.windows[4].k_eff",
+    "chance": 0.1633,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 79,
+    "number": "19.8",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "10.364242114258042",
+    "at": "sessions.propofol.windows[4].db_z_circ_sum",
+    "chance": 0.1633,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 79,
+    "number": "10.4",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "circ"
+    ]
+   },
+   {
+    "as": "16.590023624694695",
+    "at": "sessions.propofol.windows[12].k_eff",
+    "chance": 0.1633,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 80,
+    "number": "16.6",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "18.573780808087573",
+    "at": "sessions.propofol.windows[8].k_eff",
+    "chance": 0.1633,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 81,
+    "number": "18.6",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "17.557856577543667",
+    "at": "sessions.propofol.windows[17].k_eff",
+    "chance": 0.1633,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 82,
+    "number": "17.6",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "0.12990541749390308",
+    "at": "sessions.propofol.windows[192].rho_kish",
+    "chance": 0.2511,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 83,
+    "number": "0.130",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "kish"
+    ]
+   },
+   {
+    "as": "0.22007812180059264",
+    "at": "sessions.propofol.windows[34].rho_kish",
+    "chance": 0.2511,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 84,
+    "number": "0.220",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "kish"
+    ]
+   },
+   {
+    "as": "0.11624896725716785",
+    "at": "sessions.propofol.windows[64].rho_kish",
+    "chance": 0.2511,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 85,
+    "number": "0.116",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "kish"
+    ]
+   },
+   {
+    "as": "15.258357622007706",
+    "at": "sessions.ketamine.windows[0].k_eff",
+    "chance": 0.1633,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 97,
+    "number": "15.3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "15.78879848994169",
+    "at": "sessions.ketamine.windows[15].k_eff",
+    "chance": 0.1633,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 98,
+    "number": "15.8",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "11.689864618223133",
+    "at": "sessions.ketamine.windows[32].k_eff",
+    "chance": 0.1633,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 99,
+    "number": "11.7",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "0.13277219665431333",
+    "at": "sessions.propofol.windows[98].rho_kish",
+    "chance": 0.2511,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 100,
+    "number": "0.133",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "kish"
+    ]
+   },
+   {
+    "as": "0.15720225268295657",
+    "at": "sessions.propofol.windows[82].rho_kish",
+    "chance": 0.2511,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 101,
+    "number": "0.157",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "kish"
+    ]
+   },
+   {
+    "as": "0.14864299194007466",
+    "at": "sessions.propofol.windows[191].rho_kish",
+    "chance": 0.2511,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 102,
+    "number": "0.149",
+    "places": 8,
+    "reach": "named",
+    "shares": [
+     "kish"
+    ]
+   },
+   {
+    "as": "0.18151858335536783",
+    "at": "sessions.propofol.windows[52].rho_kish",
+    "chance": 0.2511,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 103,
+    "number": "0.182",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "kish"
+    ]
+   },
+   {
+    "as": "1285.0",
+    "at": "sessions.ketamine.windows[255].t_center",
+    "chance": 0.0118,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 104,
+    "number": "1285",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.2176521624984842",
+    "at": "sessions.ketamine.windows[161].rho_kish",
+    "chance": 0.2511,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 104,
+    "number": "0.218",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "kish"
+    ]
+   },
+   {
+    "as": "1495.0",
+    "at": "sessions.ketamine.windows[297].t_center",
+    "chance": 0.0118,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 105,
+    "number": "1495",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.17456599150723953",
+    "at": "sessions.propofol.windows[132].rho_kish",
+    "chance": 0.2511,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 105,
+    "number": "0.175",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "kish"
+    ]
+   },
+   {
+    "as": "13.929995230572661",
+    "at": "propofol.k_eff.sep.awake",
+    "chance": 0.0231,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 116,
+    "number": "13.93",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "eff",
+     "propofol"
+    ]
+   },
+   {
+    "as": "6.198996801148951",
+    "at": "propofol.k_eff.sep.deep",
+    "chance": 0.7989,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 116,
+    "number": "6.20",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "deep",
+     "eff",
+     "propofol"
+    ]
+   },
+   {
+    "as": "3.101304039184155",
+    "at": "propofol.db_winding.sep.awake",
+    "chance": 0.7989,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 117,
+    "number": "3.10",
+    "places": 8,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "propofol",
+     "winding"
+    ]
+   },
+   {
+    "as": "2.3383725669233644",
+    "at": "propofol.db_winding.sep.deep",
+    "chance": 0.7989,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 117,
+    "number": "2.34",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "deep",
+     "propofol",
+     "winding"
+    ]
+   },
+   {
+    "as": "5.431187951525452",
+    "at": "propofol.db_circ.sep.awake",
+    "chance": 0.7989,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 118,
+    "number": "5.43",
+    "places": 9,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "circ",
+     "propofol"
+    ]
+   },
+   {
+    "as": "13.765930072200346",
+    "at": "ketamine.k_eff.sep.awake",
+    "chance": 0.0231,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 119,
+    "number": "13.77",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "eff",
+     "ketamine"
+    ]
+   },
+   {
+    "as": "5.253333450729182",
+    "at": "ketamine.k_eff.sep.deep",
+    "chance": 0.7989,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 119,
+    "number": "5.25",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "deep",
+     "eff",
+     "ketamine"
+    ]
+   },
+   {
+    "as": "3.2747305196048955",
+    "at": "ketamine.db_winding.sep.awake",
+    "chance": 0.7989,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 120,
+    "number": "3.27",
+    "places": 7,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "ketamine",
+     "winding"
+    ]
+   },
+   {
+    "as": "4.335669231546433",
+    "at": "ketamine.db_winding.sep.deep",
+    "chance": 0.7989,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 120,
+    "number": "4.34",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "deep",
+     "ketamine",
+     "winding"
+    ]
+   },
+   {
+    "as": "5.557349283172043",
+    "at": "ketamine.db_circ.sep.awake",
+    "chance": 0.7989,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 121,
+    "number": "5.56",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "circ",
+     "ketamine"
+    ]
+   },
+   {
+    "as": "6.856005278944438",
+    "at": "ketamine.db_circ.sep.deep",
+    "chance": 0.7989,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 121,
+    "number": "6.86",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "circ",
+     "deep",
+     "ketamine"
+    ]
+   },
+   {
+    "as": "17.740735117648793",
+    "at": "sessions.propofol.windows[16].k_eff",
+    "chance": 0.1633,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 124,
+    "number": "17.7",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "13.765930072200346",
+    "at": "ketamine.k_eff.sep.awake",
+    "chance": 0.1633,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/anesthesia_trajectory_ordering.json",
+    "line": 150,
+    "number": "13.8",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "eff",
+     "ketamine"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 4,
+   "beside": 46,
+   "named": 2
+  },
+  "not_found": [
+   {
+    "line": 49,
+    "number": "20120730"
+   },
+   {
+    "line": 49,
+    "number": "1098"
+   },
+   {
+    "line": 50,
+    "number": "20120719"
+   },
+   {
+    "line": 50,
+    "number": "1502"
+   },
+   {
+    "line": 142,
+    "number": "115250"
+   },
+   {
+    "line": 143,
+    "number": "86245"
+   }
+  ],
+  "not_text": 7,
+  "numbers": 44,
+  "too_big": 0,
+  "too_short": 236
+ },
  "verdict": ""
 }

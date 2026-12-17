@@ -50,6 +50,121 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/keff_saturation/tngsubbox_reanalyze.py",
+  "experiments/keff_saturation/spectral_anesthesia_trajectory_post.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1.63",
+    "at": "caveats[0]",
+    "chance": 1.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_tngsubbox.json",
+    "line": 1,
+    "number": "1.63",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4.516972663712886",
+    "at": "sessions.ketamine.windows[202].k_eff",
+    "chance": 1.0,
+    "files": 11,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 6,
+    "number": "4.52",
+    "places": 33,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "3.162675859964858",
+    "at": "saturation.logT.PR_keff",
+    "chance": 1.0,
+    "files": 13,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_tngsubbox.json",
+    "line": 6,
+    "number": "3.16",
+    "places": 30,
+    "reach": "beside",
+    "shares": [
+     "logt"
+    ]
+   },
+   {
+    "as": "-2.8326047054389796",
+    "at": "[0].db_z_circ_top",
+    "chance": 1.0,
+    "files": 15,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/baseline_windows_ketamine_george.json",
+    "line": 6,
+    "number": "2.83",
+    "places": 29,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "-1.3417284831646967",
+    "at": "estimator_check.equilibrium_z",
+    "chance": 1.0,
+    "files": 12,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_tngsubbox.json",
+    "line": 9,
+    "number": "1.34",
+    "places": 23,
+    "reach": "beside",
+    "shares": [
+     "equilibrium",
+     "estimator"
+    ]
+   },
+   {
+    "as": "2.26",
+    "at": "caveats[1]",
+    "chance": 1.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_tngsubbox.json",
+    "line": 9,
+    "number": "2.26",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.28",
+    "at": "line 38",
+    "chance": 1.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/macaque_poisson_null/supplement.stdout",
+    "line": 13,
+    "number": "2.28",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 4,
+   "beside": 48,
+   "named": 0
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 7,
+  "too_big": 0,
+  "too_short": 28
+ },
  "verdict": ""
 }

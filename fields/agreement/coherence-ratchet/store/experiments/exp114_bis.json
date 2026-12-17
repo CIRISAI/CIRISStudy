@@ -78,6 +78,458 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/exp114_bis/run_rig.py",
+  "experiments/exp114_bis/run.py",
+  "experiments/exp114_bis/run_lorenz.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "4090",
+    "at": "config.substrate",
+    "chance": 0.0004,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 4,
+    "number": "4090",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rig"
+    ]
+   },
+   {
+    "as": "580.142",
+    "at": "line 2",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/exp114_bis/run_rig.stdout",
+    "line": 4,
+    "number": "580.142",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "rig"
+    ]
+   },
+   {
+    "as": "1.0921",
+    "at": "analysis.compare_to_exp114.exp114_beta_point",
+    "chance": 0.02,
+    "files": 3,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results.json",
+    "line": 5,
+    "number": "1.09",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "exp"
+    ]
+   },
+   {
+    "as": "4000",
+    "at": "config.T_measure",
+    "chance": 0.0004,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/exp114_bis/results.json",
+    "line": 11,
+    "number": "4000",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.0921",
+    "at": "analysis.compare_to_exp114.exp114_beta_point",
+    "chance": 0.0003,
+    "files": 3,
+    "how": "same",
+    "in": "experiments/exp114_bis/results.json",
+    "line": 21,
+    "number": "1.0921",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "exp"
+    ]
+   },
+   {
+    "as": "0.03279",
+    "at": "analysis.compare_to_exp114.exp114_dt_c",
+    "chance": 0.0132,
+    "files": 2,
+    "how": "same",
+    "in": "experiments/exp114_bis/results_lorenz.json",
+    "line": 21,
+    "number": "0.03279",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "exp"
+    ]
+   },
+   {
+    "as": "0.9784",
+    "at": "analysis.compare_to_exp114.exp114_r_squared",
+    "chance": 0.4189,
+    "files": 3,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results.json",
+    "line": 21,
+    "number": "0.978",
+    "places": 93,
+    "reach": "named",
+    "shares": [
+     "exp"
+    ]
+   },
+   {
+    "as": "1.1529467544478225",
+    "at": "analysis.main_fit_power_law.beta",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 22,
+    "number": "1.1529",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "rig"
+    ]
+   },
+   {
+    "as": "1.1461558587169123",
+    "at": "analysis.bootstrap_beta.beta_ci95[0]",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 22,
+    "number": "1.1462",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rig"
+    ]
+   },
+   {
+    "as": "1.159500869995605",
+    "at": "analysis.bootstrap_beta.beta_ci95[1]",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 22,
+    "number": "1.1595",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rig"
+    ]
+   },
+   {
+    "as": "0.033145984826692544",
+    "at": "analysis.main_fit_power_law.dt_c",
+    "chance": 0.0132,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 22,
+    "number": "0.03315",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "rig"
+    ]
+   },
+   {
+    "as": "0.9706638116346563",
+    "at": "analysis.main_fit_power_law.r_squared",
+    "chance": 0.1597,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 22,
+    "number": "0.9707",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "rig"
+    ]
+   },
+   {
+    "as": "1.721114699300931",
+    "at": "analysis.main_fit_power_law.beta",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results.json",
+    "line": 23,
+    "number": "1.7211",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "3.999999999999862",
+    "at": "analysis.bootstrap_beta.beta_ci95[1]",
+    "chance": 0.02,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results.json",
+    "line": 23,
+    "number": "4.00",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.03285670212364078",
+    "at": "analysis.main_fit_power_law.dt_c",
+    "chance": 0.12,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_lorenz.json",
+    "line": 24,
+    "number": "0.0329",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "lorenz"
+    ]
+   },
+   {
+    "as": "0.9710409316527816",
+    "at": "analysis.alternatives.sigmoid.r_squared",
+    "chance": 0.1597,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 32,
+    "number": "0.9710",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "sigmoid"
+    ]
+   },
+   {
+    "as": "-382.00254614802185",
+    "at": "analysis.alternatives.sigmoid.AIC",
+    "chance": 0.0002,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 32,
+    "number": "382.00",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "aic",
+     "sigmoid"
+    ]
+   },
+   {
+    "as": "-381.3556233959563",
+    "at": "analysis.main_fit_power_law.AIC",
+    "chance": 0.0002,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 33,
+    "number": "381.36",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "aic",
+     "law",
+     "power"
+    ]
+   },
+   {
+    "as": "0.9681859698439303",
+    "at": "analysis.alternatives.exp.r_squared",
+    "chance": 0.1597,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 34,
+    "number": "0.9682",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "exp"
+    ]
+   },
+   {
+    "as": "-379.3013463633566",
+    "at": "analysis.alternatives.exp.AIC",
+    "chance": 0.0002,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 34,
+    "number": "379.30",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "aic",
+     "exp"
+    ]
+   },
+   {
+    "as": "0.9634788402119082",
+    "at": "analysis.alternatives.linear.r_squared",
+    "chance": 0.1597,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 35,
+    "number": "0.9635",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "linear"
+    ]
+   },
+   {
+    "as": "-374.4021253396167",
+    "at": "analysis.alternatives.linear.AIC",
+    "chance": 0.0002,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 35,
+    "number": "374.40",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "aic",
+     "linear"
+    ]
+   },
+   {
+    "as": "0.276740617350401",
+    "at": "analysis.susceptibility_exponent_gamma.gamma",
+    "chance": 0.1597,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 42,
+    "number": "0.2767",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.30589854055359894",
+    "at": "analysis.susceptibility_exponent_gamma.r_squared_of_log_fit",
+    "chance": 0.4189,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 43,
+    "number": "0.306",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "fit"
+    ]
+   },
+   {
+    "as": "1.1529467544478225",
+    "at": "analysis.main_fit_power_law.beta",
+    "chance": 0.02,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 49,
+    "number": "1.15",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "fit",
+     "law",
+     "power"
+    ]
+   },
+   {
+    "as": "1.1461558587169123",
+    "at": "analysis.bootstrap_beta.beta_ci95[0]",
+    "chance": 0.0024,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 53,
+    "number": "1.146",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rig"
+    ]
+   },
+   {
+    "as": "1.159500869995605",
+    "at": "analysis.bootstrap_beta.beta_ci95[1]",
+    "chance": 0.0024,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 53,
+    "number": "1.160",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rig"
+    ]
+   },
+   {
+    "as": "1.1529467544478225",
+    "at": "analysis.main_fit_power_law.beta",
+    "chance": 0.0024,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/exp114_bis/results_rig.json",
+    "line": 65,
+    "number": "1.153",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "fit",
+     "law",
+     "power"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 2,
+   "named": 3
+  },
+  "not_found": [
+   {
+    "line": 4,
+    "number": "13.0"
+   },
+   {
+    "line": 34,
+    "number": "2.70"
+   },
+   {
+    "line": 35,
+    "number": "7.60"
+   }
+  ],
+  "not_text": 0,
+  "numbers": 31,
+  "too_big": 0,
+  "too_short": 75
+ },
  "verdict": ""
 }

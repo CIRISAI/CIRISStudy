@@ -57,6 +57,462 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/cosmo_entropic_potential/data_completion/aggregate.py",
+  "experiments/cosmo_entropic_potential/data_completion/des_sensitivity.py",
+  "experiments/cosmo_entropic_potential/data_completion/family_discrimination.py",
+  "experiments/cosmo_entropic_potential/data_completion/isw_check.py",
+  "experiments/cosmo_entropic_potential/data_completion/joint_fit.py",
+  "experiments/cosmo_entropic_potential/data_completion/sne_likelihood.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1580",
+    "at": "provenance.sne",
+    "chance": 0.0418,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 10,
+    "number": "1580",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "sne"
+    ]
+   },
+   {
+    "as": "1701",
+    "at": "provenance.sne",
+    "chance": 0.0418,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 10,
+    "number": "1701",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "sne"
+    ]
+   },
+   {
+    "as": "1397.169292884204",
+    "at": "bao_cmb_sne.framework.chi2",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 15,
+    "number": "1397.17",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "framework",
+     "sne"
+    ]
+   },
+   {
+    "as": "1401.2228324563546",
+    "at": "bao_cmb_sne.LCDM.chi2",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 15,
+    "number": "1401.22",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "sne"
+    ]
+   },
+   {
+    "as": "1395.6354849771014",
+    "at": "bao_cmb_sne.CPL.chi2",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 15,
+    "number": "1395.64",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "cpl",
+     "sne"
+    ]
+   },
+   {
+    "as": "-4.053539572150612",
+    "at": "bao_cmb_sne.deltas.chi2_framework_minus_LCDM",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 15,
+    "number": "4.05",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "framework",
+     "sne"
+    ]
+   },
+   {
+    "as": "-2.4661920928974723",
+    "at": "bao_cmb_sne.deltas.dAIC_framework_minus_CPL",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 15,
+    "number": "2.47",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "cpl",
+     "framework",
+     "sne"
+    ]
+   },
+   {
+    "as": "-13.214195811597847",
+    "at": "bao_cmb_sne.deltas.dBIC_framework_minus_CPL",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 15,
+    "number": "13.21",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "cpl",
+     "framework",
+     "sne"
+    ]
+   },
+   {
+    "as": "1396.440197897035",
+    "at": "bao_sne.framework.chi2",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 16,
+    "number": "1396.44",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "framework",
+     "sne"
+    ]
+   },
+   {
+    "as": "1400.369310004824",
+    "at": "bao_sne.LCDM.chi2",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 16,
+    "number": "1400.37",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "sne"
+    ]
+   },
+   {
+    "as": "1395.585801149164",
+    "at": "bao_sne.CPL.chi2",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 16,
+    "number": "1395.59",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "cpl",
+     "sne"
+    ]
+   },
+   {
+    "as": "-3.929112107789024",
+    "at": "bao_sne.deltas.chi2_framework_minus_LCDM",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 16,
+    "number": "3.93",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "framework",
+     "sne"
+    ]
+   },
+   {
+    "as": "-3.1456032521289217",
+    "at": "bao_sne.deltas.dAIC_framework_minus_CPL",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 16,
+    "number": "3.15",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "cpl",
+     "framework",
+     "sne"
+    ]
+   },
+   {
+    "as": "-5.440239099652672",
+    "at": "bao_cmb_sne.deltas.chi2_framework_minus_LCDM",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/des_results.json",
+    "line": 23,
+    "number": "5.44",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "des"
+    ]
+   },
+   {
+    "as": "-1.7565248111955043",
+    "at": "bao_cmb_sne.deltas.dAIC_framework_minus_CPL",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/des_results.json",
+    "line": 23,
+    "number": "1.76",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "cpl",
+     "des"
+    ]
+   },
+   {
+    "as": "-12.785034116828228",
+    "at": "bao_cmb_sne.deltas.dBIC_framework_minus_CPL",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/des_results.json",
+    "line": 23,
+    "number": "12.79",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "cpl",
+     "des"
+    ]
+   },
+   {
+    "as": "-4.741034686377361",
+    "at": "bao_sne.deltas.chi2_framework_minus_LCDM",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/des_results.json",
+    "line": 24,
+    "number": "4.74",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "des"
+    ]
+   },
+   {
+    "as": "-2.2328335606650853",
+    "at": "bao_sne.deltas.dAIC_framework_minus_CPL",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/des_results.json",
+    "line": 24,
+    "number": "2.23",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "cpl",
+     "des"
+    ]
+   },
+   {
+    "as": "-13.26025205634437",
+    "at": "bao_sne.deltas.dBIC_framework_minus_CPL",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/des_results.json",
+    "line": 24,
+    "number": "13.26",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "cpl",
+     "des"
+    ]
+   },
+   {
+    "as": "1.4631",
+    "at": "line 584",
+    "chance": 0.81,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/data/Pantheon+SH0ES.dat",
+    "line": 27,
+    "number": "1.46",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "pantheon"
+    ]
+   },
+   {
+    "as": "-0.8880001676551863",
+    "at": "bao_cmb_sne.CPL.w0",
+    "chance": 0.2456,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/results.json",
+    "line": 32,
+    "number": "0.888",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bao"
+    ]
+   },
+   {
+    "as": "0.274",
+    "at": "bao_cmb_sne.framework_profile_Om[34][0]",
+    "chance": 0.2456,
+    "files": 2,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/data_completion/des_results.json",
+    "line": 32,
+    "number": "0.274",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "bao",
+     "framework"
+    ]
+   },
+   {
+    "as": "0.45849776611165316",
+    "at": "variants.extensive_S.proj_crossing_z",
+    "chance": 0.2456,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/family_results.json",
+    "line": 49,
+    "number": "0.458",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "crossing",
+     "extensive"
+    ]
+   },
+   {
+    "as": "0.7556089747675834",
+    "at": "variants.intensive_S_over_k.proj_crossing_z",
+    "chance": 0.2456,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/family_results.json",
+    "line": 50,
+    "number": "0.756",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "crossing",
+     "intensive"
+    ]
+   },
+   {
+    "as": "0.385",
+    "at": "bao_cmb_sne.framework_profile_Om[145][0]",
+    "chance": 0.2456,
+    "files": 2,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/data_completion/des_results.json",
+    "line": 51,
+    "number": "0.385",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-0.8386389699252048",
+    "at": "variants.count_k.proj_w0",
+    "chance": 0.2456,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/family_results.json",
+    "line": 56,
+    "number": "0.839",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-0.5801698046786863",
+    "at": "variants.count_k.proj_wa",
+    "chance": 0.2456,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/data_completion/family_results.json",
+    "line": 56,
+    "number": "0.580",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 2,
+   "named": 4
+  },
+  "not_found": [],
+  "not_text": 2,
+  "numbers": 27,
+  "too_big": 0,
+  "too_short": 18
+ },
  "verdict": ""
 }

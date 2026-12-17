@@ -56,6 +56,56 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/cosmo_entropic_potential/proxy_upgrade/abacus_run_cpu.py",
+  "experiments/cosmo_entropic_potential/proxy_upgrade/cpu_fallback.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1600",
+    "at": "records[7].n_nonpos_1.0x",
+    "chance": 0.0119,
+    "files": 2,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/proxy_upgrade/cpu_fallback_results.json",
+    "line": 11,
+    "number": "1600",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "20000",
+    "at": "cap",
+    "chance": 0.001,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/proxy_upgrade/abacus_cpu_results.json",
+    "line": 33,
+    "number": "20000",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "cap"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 1,
+   "named": 3
+  },
+  "not_found": [
+   {
+    "line": 39,
+    "number": "25.6"
+   }
+  ],
+  "not_text": 11,
+  "numbers": 3,
+  "too_big": 0,
+  "too_short": 28
+ },
  "verdict": ""
 }

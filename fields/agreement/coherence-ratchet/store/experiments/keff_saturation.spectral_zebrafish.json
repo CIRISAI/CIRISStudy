@@ -57,6 +57,554 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/keff_saturation/zebrafish_finalize.py",
+  "experiments/keff_saturation/spectral_test.py",
+  "experiments/keff_saturation/spectral_test_allen_cv.py",
+  "experiments/keff_saturation/spectral_zebrafish.py",
+  "experiments/keff_saturation/spectral_zebrafish_condition.py",
+  "experiments/keff_saturation/db_control_v2.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "71721",
+    "at": "conditions[0].N",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish_condition.json",
+    "line": 5,
+    "number": "71721",
+    "places": 6,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "7879",
+    "at": "zebrafish.T",
+    "chance": 0.076,
+    "files": 4,
+    "how": "same",
+    "in": "experiments/keff_saturation/db_control_v2_results.json",
+    "line": 14,
+    "number": "7879",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "zebrafish"
+    ]
+   },
+   {
+    "as": "19.82637222598224",
+    "at": "saturation_curve[0].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 22,
+    "number": "19.826",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "25.94579122381111",
+    "at": "saturation_curve[1].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 23,
+    "number": "25.946",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "28.981385745467506",
+    "at": "saturation_curve[2].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 24,
+    "number": "28.981",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "33.41523299314007",
+    "at": "saturation_curve[3].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 25,
+    "number": "33.415",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1000",
+    "at": "conditions[0].saturation_curve[4].Np",
+    "chance": 0.0012,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish_condition.json",
+    "line": 26,
+    "number": "1000",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "32.57367343033926",
+    "at": "saturation_curve[4].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 26,
+    "number": "32.574",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "33.61786123970504",
+    "at": "saturation_curve[5].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 27,
+    "number": "33.618",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4000",
+    "at": "conditions[0].saturation_curve[6].Np",
+    "chance": 0.0012,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish_condition.json",
+    "line": 28,
+    "number": "4000",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "33.08515203723965",
+    "at": "saturation_curve[6].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 28,
+    "number": "33.085",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "8000",
+    "at": "conditions[0].saturation_curve[7].Np",
+    "chance": 0.0012,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish_condition.json",
+    "line": 29,
+    "number": "8000",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "34.3544880062998",
+    "at": "saturation_curve[7].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 29,
+    "number": "34.354",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "16000",
+    "at": "conditions[0].saturation_curve[8].Np",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish_condition.json",
+    "line": 30,
+    "number": "16000",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "33.91228828991335",
+    "at": "saturation_curve[8].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 30,
+    "number": "33.912",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "32000",
+    "at": "conditions[0].saturation_curve[9].Np",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish_condition.json",
+    "line": 31,
+    "number": "32000",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "33.91959848112574",
+    "at": "saturation_curve[9].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 31,
+    "number": "33.920",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "50000",
+    "at": "conditions[0].saturation_curve[10].Np",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish_condition.json",
+    "line": 32,
+    "number": "50000",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "34.09658774832069",
+    "at": "saturation_curve[10].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 32,
+    "number": "34.097",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "34.18670387020246",
+    "at": "saturation_curve[11].PR",
+    "chance": 0.0338,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 33,
+    "number": "34.187",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "34.19",
+    "at": "full_recording.PR_full",
+    "chance": 0.0043,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish_condition.json",
+    "line": 35,
+    "number": "34.19",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "full"
+    ]
+   },
+   {
+    "as": "5000",
+    "at": "beta_upper_range[0]",
+    "chance": 0.076,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 36,
+    "number": "5000",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "beta"
+    ]
+   },
+   {
+    "as": "16.13697592785445",
+    "at": "mp_edge",
+    "chance": 0.2158,
+    "files": 3,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 42,
+    "number": "16.14",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "edge"
+    ]
+   },
+   {
+    "as": "1089.7361131463056",
+    "at": "surr_top_eig",
+    "chance": 0.0008,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 42,
+    "number": "1089.74",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "eig"
+    ]
+   },
+   {
+    "as": "9737.196090773887",
+    "at": "top_eigs[0]",
+    "chance": 0.0079,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 43,
+    "number": "9737.2",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "4318.066134224906",
+    "at": "top_eigs[1]",
+    "chance": 0.0079,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 43,
+    "number": "4318.1",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "2634.147482599712",
+    "at": "top_eigs[2]",
+    "chance": 0.0079,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 43,
+    "number": "2634.1",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "2484.0538498182977",
+    "at": "top_eigs[3]",
+    "chance": 0.0079,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 43,
+    "number": "2484.1",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "2239.731985152874",
+    "at": "top_eigs[4]",
+    "chance": 0.0079,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 43,
+    "number": "2239.7",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "1877.1864665055843",
+    "at": "top_eigs[5]",
+    "chance": 0.0079,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 43,
+    "number": "1877.2",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "1429.0075287185527",
+    "at": "top_eigs[6]",
+    "chance": 0.0079,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 43,
+    "number": "1429.0",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "1373.4432955645618",
+    "at": "top_eigs[7]",
+    "chance": 0.0079,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 43,
+    "number": "1373.4",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "1592",
+    "at": "compare.zebrafish",
+    "chance": 0.076,
+    "files": 2,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_galaxy.json",
+    "line": 46,
+    "number": "1592",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "16.064386426375897",
+    "at": "cv.noise_free_keff",
+    "chance": 0.2158,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 47,
+    "number": "16.06",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "free",
+     "noise"
+    ]
+   },
+   {
+    "as": "1.3576601677958908",
+    "at": "cv.alpha",
+    "chance": 0.7171,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 49,
+    "number": "1.358",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "alpha"
+    ]
+   },
+   {
+    "as": "1.0427557365761833",
+    "at": "primary_20ms.nulls.A.samples_abs_z[148]",
+    "chance": 1.0,
+    "files": 12,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/macaque_poisson_null/results.json",
+    "line": 49,
+    "number": "1.04",
+    "places": 36,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "34.19",
+    "at": "full_recording.PR_full",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish_condition.json",
+    "line": 53,
+    "number": "34.2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "full"
+    ]
+   },
+   {
+    "as": "16.1",
+    "at": "verdict_note",
+    "chance": 0.7222,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 53,
+    "number": "16.1",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 4,
+   "beside": 47,
+   "named": 1
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 38,
+  "too_big": 0,
+  "too_short": 39
+ },
  "verdict": ""
 }

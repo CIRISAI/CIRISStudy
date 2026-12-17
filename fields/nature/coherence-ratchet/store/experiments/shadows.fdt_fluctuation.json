@@ -91,6 +91,294 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/shadows/fdt_fluctuation/analyse_fdt.py",
+  "experiments/shadows/fdt_fluctuation/fdt_fluctuation_gpu.py",
+  "experiments/shadows/fdt_fluctuation/fdt_fluctuation_llm.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "4090",
+    "at": "substrate",
+    "chance": 0.0006,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/shadows/fdt_fluctuation/results_fdt_gpu.json",
+    "line": 11,
+    "number": "4090",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.2171377813879658",
+    "at": "per_regime.corridor[1].rho_mean",
+    "chance": 0.0308,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 29,
+    "number": "0.2171",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "corridor",
+     "mean",
+     "regime"
+    ]
+   },
+   {
+    "as": "0.010820283634412729",
+    "at": "per_regime.corridor[0].rho_std",
+    "chance": 0.0644,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 29,
+    "number": "0.0108",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "corridor",
+     "regime"
+    ]
+   },
+   {
+    "as": "0.9733787727470615",
+    "at": "per_regime.rigidity[0].rho_mean",
+    "chance": 0.0308,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 30,
+    "number": "0.9734",
+    "places": 7,
+    "reach": "named",
+    "shares": [
+     "mean",
+     "regime",
+     "rigidity"
+    ]
+   },
+   {
+    "as": "0.022407380676445484",
+    "at": "per_regime.rigidity[0].rho_std",
+    "chance": 0.0644,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 30,
+    "number": "0.0224",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "regime",
+     "rigidity"
+    ]
+   },
+   {
+    "as": "0.01",
+    "at": "calibration[3].m",
+    "chance": 0.0644,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/shadows/fdt_fluctuation/results_fdt_gpu.json",
+    "line": 31,
+    "number": "0.0100",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0214",
+    "at": "fdt_link_honest_verdict",
+    "chance": 0.0644,
+    "files": 2,
+    "how": "same",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 44,
+    "number": "0.0214",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.8344753247567955",
+    "at": "per_regime.corridor[0].lf_hf_power_ratio",
+    "chance": 0.45,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 63,
+    "number": "1.83",
+    "places": 19,
+    "reach": "named",
+    "shares": [
+     "corridor",
+     "power",
+     "ratio"
+    ]
+   },
+   {
+    "as": "1.7597205141845316",
+    "at": "per_regime.corridor[1].lf_hf_power_ratio",
+    "chance": 0.45,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 64,
+    "number": "1.76",
+    "places": 19,
+    "reach": "named",
+    "shares": [
+     "corridor",
+     "power",
+     "ratio"
+    ]
+   },
+   {
+    "as": "1.5343105314112238",
+    "at": "per_regime.corridor[2].lf_hf_power_ratio",
+    "chance": 0.45,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 65,
+    "number": "1.53",
+    "places": 19,
+    "reach": "named",
+    "shares": [
+     "corridor",
+     "power",
+     "ratio"
+    ]
+   },
+   {
+    "as": "0.845276975504825",
+    "at": "per_regime.rigidity[0].R2_lorentzian",
+    "chance": 0.2844,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 80,
+    "number": "0.845",
+    "places": 14,
+    "reach": "named",
+    "shares": [
+     "lorentzian",
+     "regime",
+     "rigidity"
+    ]
+   },
+   {
+    "as": "2400",
+    "at": "stationarity_check.note",
+    "chance": 0.0006,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 89,
+    "number": "2400",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.9659",
+    "at": "stationarity_check.rigidity.thirds_mean[0]",
+    "chance": 0.2844,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 95,
+    "number": "0.966",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.9903",
+    "at": "stationarity_check.rigidity.thirds_mean[1]",
+    "chance": 0.2844,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 95,
+    "number": "0.990",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.9941",
+    "at": "stationarity_check.rigidity.thirds_mean[2]",
+    "chance": 0.2844,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 95,
+    "number": "0.994",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.2173",
+    "at": "stationarity_check.corridor.thirds_mean[0]",
+    "chance": 0.0308,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 98,
+    "number": "0.2173",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "corridor"
+    ]
+   },
+   {
+    "as": "0.2174",
+    "at": "stationarity_check.corridor.thirds_mean[1]",
+    "chance": 0.0308,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 98,
+    "number": "0.2174",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "corridor"
+    ]
+   },
+   {
+    "as": "0.2177",
+    "at": "stationarity_check.corridor.thirds_mean[2]",
+    "chance": 0.0308,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/shadows/fdt_fluctuation/analysis_fdt.json",
+    "line": 98,
+    "number": "0.2177",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "corridor"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 0,
+   "named": 3
+  },
+  "not_found": [],
+  "not_text": 0,
+  "numbers": 18,
+  "too_big": 0,
+  "too_short": 87
+ },
  "verdict": ""
 }

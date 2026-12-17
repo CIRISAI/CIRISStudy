@@ -70,6 +70,54 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/cosmo_entropic_potential/thirdness/jackknife.py",
+  "experiments/cosmo_entropic_potential/thirdness/discriminator/analyze.py",
+  "experiments/cosmo_entropic_potential/thirdness/discriminator/poisson_surrogate.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "-0.5382965017442112",
+    "at": "snapshots[17].surr_mean.S2.8.0",
+    "chance": 0.9589,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/thirdness/discriminator/poisson_results.json",
+    "line": 23,
+    "number": "0.538",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "mean"
+    ]
+   },
+   {
+    "as": "-0.35596645497647533",
+    "at": "snapshots[5].surr_mean.S2.16.0",
+    "chance": 0.9589,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/thirdness/discriminator/poisson_results.json",
+    "line": 24,
+    "number": "0.356",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "mean"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 3,
+   "beside": 6,
+   "named": 0
+  },
+  "not_found": [],
+  "not_text": 0,
+  "numbers": 2,
+  "too_big": 0,
+  "too_short": 89
+ },
  "verdict": ""
 }

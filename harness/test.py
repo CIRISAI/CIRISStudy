@@ -388,5 +388,22 @@ try:
     say(c["disputed"] and len(c["said"]) == conclude.LOOKS, "what is never settled is marked as disputed, for a person")
 finally:
     flow.ask = real
+import trace
+tr = "# R\n\nOn 2026-07-11 the drift was 0.83 over 5,000 tries, and tau was 0.412 (see `out.json`).\n\n| arm | share |\n|---|---|\n| ketamine | 43.2% |\n\nThe bound is 7.25, and build 4312bb8c ran it.\n"
+held = {"x/R.md": tr.encode(), "x/out.json": json.dumps({"tau": 0.41249, "tries": 5000, "arms": {"ketamine": {"share": 0.4321}}}).encode(),
+        "x/many.txt": "\n".join("%.3f" % (k / 1000) for k in range(100, 1000)).encode(), "x/run.py": b"open('out.json', 'w')", "x/other.py": b"pass",
+        "x/sub/R.md": b"", "x/sub/deep.json": b'{"bound": 7.2512}'}
+t, tests = trace.trace("x/R.md", tr, list(held), ["x/R.md", "x/sub/R.md"], held.get, {})
+got = {r["number"]: r for r in t["found"]}
+say(t["numbers"] == 4 and set(got) == {"5000", "0.412", "43.2%", "7.25"}, "a date, a name with digits in it and a number of two figures aren't looked for")
+say((got["0.412"]["how"], got["0.412"]["at"], got["0.412"]["reach"]) == ("rounds", "tau", "named") and got["5000"]["how"] == "same", "a number is found where the report's file holds it, the same or rounded")
+say(got["43.2%"]["how"] == "percent" and got["43.2%"]["shares"] == ["ketamine", "share"], "a percent matches a share, and the names the line and the place have in common are kept")
+say(got["7.25"]["reach"] == "below" and got["0.412"]["chance"] <= trace.LUCK, "a folder with a report of its own is looked in last")
+held["x/R.md"] = b"The drift was 0.555."
+weak = trace.trace("x/R.md", "The drift was 0.555.", list(held), ["x/R.md"], held.get, {})[0]["found"][0]
+say(weak["in"] == "x/many.txt" and weak["chance"] == 1.0, "a file that holds every number of that size matches by luck, and the match says so")
+say(tests == ["x/run.py"], "the script that names the file a number was found in becomes a test")
+e = {**experiment("kind.drift", 1), "sort": "run", "traced": t}
+say("0.412 is in x/out.json at tau, as 0.41249" in flow.traced(e) and flow.traced(experiment("a.v1.read", 1)) == "", "the trace is put into words for whoever is sent further back, and an experiment without one gives none")
 print("\n%s" % ("everything passed" if not bad else "%d WRONG" % bad))
 sys.exit(1 if bad else 0)

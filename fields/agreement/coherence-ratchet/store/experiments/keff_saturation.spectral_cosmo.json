@@ -71,6 +71,519 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/keff_saturation/spectral_cosmo.py",
+  "experiments/keff_saturation/spectral_axis_independence.py",
+  "experiments/keff_saturation/spectral_content.py",
+  "experiments/keff_saturation/spectral_flocks.py",
+  "experiments/keff_saturation/spectral_grayscreen_db.py",
+  "experiments/keff_saturation/spectral_test_allen_cv.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "389751",
+    "at": "n_galaxies",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 33,
+    "number": "389751",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "galaxies"
+    ]
+   },
+   {
+    "as": "1.0617883589999786",
+    "at": "sessions[5].alpha",
+    "chance": 1.0,
+    "files": 13,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_allen_cv.json",
+    "line": 60,
+    "number": "1.06",
+    "places": 30,
+    "reach": "beside",
+    "shares": [
+     "alpha"
+    ]
+   },
+   {
+    "as": "20.458588325721166",
+    "at": "sessions[21].blocks.drifting_gratings.k_eff_cov",
+    "chance": 0.7233,
+    "files": 3,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_content.json",
+    "line": 61,
+    "number": "20.5",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "0.27942919817247075",
+    "at": "[33].subsample[2][2]",
+    "chance": 0.9778,
+    "files": 4,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_drosophila.json",
+    "line": 61,
+    "number": "0.279",
+    "places": 6,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.0786695226144",
+    "at": "conditions.spontaneous.rank.subsample[4][2]",
+    "chance": 1.0,
+    "files": 13,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_grayscreen_db.json",
+    "line": 61,
+    "number": "1.08",
+    "places": 28,
+    "reach": "beside",
+    "shares": [
+     "rank"
+    ]
+   },
+   {
+    "as": "0.5287314035214121",
+    "at": "[1].subsample[6][2]",
+    "chance": 0.9778,
+    "files": 8,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results.json",
+    "line": 62,
+    "number": "0.529",
+    "places": 13,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.65",
+    "at": "matched_N_control.alpha_vs_N.visual.540",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_axis_independence.json",
+    "line": 63,
+    "number": "0.650",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "alpha"
+    ]
+   },
+   {
+    "as": "0.6933374462040566",
+    "at": "takes[3].beta_sub",
+    "chance": 0.9778,
+    "files": 3,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 64,
+    "number": "0.693",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "beta",
+     "sub"
+    ]
+   },
+   {
+    "as": "51.76440895416891",
+    "at": "PR_keff",
+    "chance": 0.002,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 73,
+    "number": "51.76",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "3.5594807773423502",
+    "at": "mp_edge",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 73,
+    "number": "3.56",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "edge"
+    ]
+   },
+   {
+    "as": "0.574442047898201",
+    "at": "beta_sub",
+    "chance": 0.0144,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 73,
+    "number": "0.574",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "beta"
+    ]
+   },
+   {
+    "as": "0.7449956457830684",
+    "at": "alpha_powerlaw",
+    "chance": 0.0144,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 73,
+    "number": "0.745",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "alpha"
+    ]
+   },
+   {
+    "as": "10.673217677177552",
+    "at": "subsample[1][1]",
+    "chance": 0.02,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 79,
+    "number": "10.7",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "13.72188698141681",
+    "at": "subsample[2][1]",
+    "chance": 0.02,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 79,
+    "number": "13.7",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "19.058469873108827",
+    "at": "subsample[3][1]",
+    "chance": 0.02,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 79,
+    "number": "19.1",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "23.66691390260404",
+    "at": "subsample[4][1]",
+    "chance": 0.02,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 79,
+    "number": "23.7",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "31.358213142019174",
+    "at": "subsample[5][1]",
+    "chance": 0.02,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 79,
+    "number": "31.4",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "37.24031267375683",
+    "at": "subsample[6][1]",
+    "chance": 0.02,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 79,
+    "number": "37.2",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "42.03806637540266",
+    "at": "subsample[7][1]",
+    "chance": 0.02,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 79,
+    "number": "42.0",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "47.01581475679243",
+    "at": "subsample[8][1]",
+    "chance": 0.02,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 79,
+    "number": "47.0",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "51.76440895416891",
+    "at": "PR_keff",
+    "chance": 0.02,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 79,
+    "number": "51.8",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "6.077007652142841",
+    "at": "top_eigs[0]",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 81,
+    "number": "6.08",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "5.52102815707028",
+    "at": "top_eigs[1]",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 81,
+    "number": "5.52",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "-4.956731072762375",
+    "at": "[74].db_z_circ_top",
+    "chance": 1.0,
+    "files": 9,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/baseline_windows_ketamine_george.json",
+    "line": 81,
+    "number": "4.96",
+    "places": 11,
+    "reach": "beside",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "4.539116497956616",
+    "at": "top_eigs[3]",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 81,
+    "number": "4.54",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "4.121842547099014",
+    "at": "top_eigs[4]",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 81,
+    "number": "4.12",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "3.8706337266923536",
+    "at": "top_eigs[5]",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_cosmo.json",
+    "line": 81,
+    "number": "3.87",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "top"
+    ]
+   },
+   {
+    "as": "0.674511122593199",
+    "at": "sessions.propofol.windows[103].db_z_circ_sum",
+    "chance": 0.9778,
+    "files": 4,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory_george.json",
+    "line": 87,
+    "number": "0.675",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.6361212555776806",
+    "at": "head_to_head.visual_visualcortex[1].rank.subsample[2][2]",
+    "chance": 0.9778,
+    "files": 3,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_axis_independence.json",
+    "line": 87,
+    "number": "0.636",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "36.78946133881191",
+    "at": "per_subject[69].k_avg",
+    "chance": 0.7233,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_fmri_averaging_null.json",
+    "line": 87,
+    "number": "36.8",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.58",
+    "at": "matched_N_control.alpha_vs_N.visual.300",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_axis_independence.json",
+    "line": 88,
+    "number": "0.580",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "alpha"
+    ]
+   },
+   {
+    "as": "0.7525575613429123",
+    "at": "per_recording.awake[22].top_eigs[3]",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 88,
+    "number": "0.753",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "30.30288966512232",
+    "at": "cultures[3].covariance.bin20ms.top_eigs[0]",
+    "chance": 0.7233,
+    "files": 3,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_avalanche.json",
+    "line": 88,
+    "number": "30.3",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.5773104985173532",
+    "at": "sessions.propofol.windows[196].db_z_circ_sum",
+    "chance": 0.9778,
+    "files": 5,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory_george.json",
+    "line": 88,
+    "number": "0.577",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 4,
+   "beside": 47,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 33,
+    "number": "130240"
+   },
+   {
+    "line": 62,
+    "number": "49.3"
+   },
+   {
+    "line": 63,
+    "number": "64.5"
+   },
+   {
+    "line": 64,
+    "number": "70.7"
+   }
+  ],
+  "not_text": 7,
+  "numbers": 38,
+  "too_big": 0,
+  "too_short": 68
+ },
  "verdict": ""
 }

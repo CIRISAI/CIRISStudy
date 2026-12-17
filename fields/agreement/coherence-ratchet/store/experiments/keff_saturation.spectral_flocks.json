@@ -71,6 +71,273 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/keff_saturation/spectral_flocks.py",
+  "experiments/keff_saturation/spectral_anesthesia_trajectory_post.py",
+  "experiments/keff_saturation/spectral_test_allen.py",
+  "experiments/keff_saturation/db_control_v2.py",
+  "experiments/keff_saturation/db_positive_control.py",
+  "experiments/keff_saturation/finance_dynamics.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "10.506075653045786",
+    "at": "sweep_100ms.nulls.B0.samples_abs_z[69]",
+    "chance": 0.0037,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/macaque_poisson_null/results.json",
+    "line": 28,
+    "number": "10.5061",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "8.506567509620695",
+    "at": "sessions.ketamine.windows[53].k_eff",
+    "chance": 1.0,
+    "files": 7,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 57,
+    "number": "8.51",
+    "places": 13,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "8.910864978695653",
+    "at": "sessions[1].subsample[0][1]",
+    "chance": 1.0,
+    "files": 9,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_allen.json",
+    "line": 58,
+    "number": "8.91",
+    "places": 12,
+    "reach": "beside",
+    "shares": [
+     "subsample"
+    ]
+   },
+   {
+    "as": "4.040838875109465",
+    "at": "sessions.propofol.windows[32].k_eff",
+    "chance": 1.0,
+    "files": 12,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 59,
+    "number": "4.04",
+    "places": 49,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "5.076540904534877",
+    "at": "[25].k_eff",
+    "chance": 1.0,
+    "files": 11,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/baseline_windows_ketamine_george.json",
+    "line": 60,
+    "number": "5.08",
+    "places": 15,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "7.62904219528683",
+    "at": "sessions.ketamine.windows[346].k_eff",
+    "chance": 1.0,
+    "files": 6,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory_george.json",
+    "line": 61,
+    "number": "7.63",
+    "places": 10,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "11.8",
+    "at": "verdict_inputs.N_mean",
+    "chance": 0.7244,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 63,
+    "number": "11.8",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "mean"
+    ]
+   },
+   {
+    "as": "19179",
+    "at": "pooled_xi_scaling.n_frames",
+    "chance": 0.0011,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 78,
+    "number": "19179",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "frames",
+     "pooled"
+    ]
+   },
+   {
+    "as": "1004",
+    "at": "clone_size.per_sample[6].nclones",
+    "chance": 0.076,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_immune.json",
+    "line": 78,
+    "number": "1004",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.347",
+    "at": "xi_shuffle_control.REAL.xi_over_L_median",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 81,
+    "number": "0.347",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "median"
+    ]
+   },
+   {
+    "as": "0.949",
+    "at": "xi_shuffle_control.REAL.slope_logxi_logL",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 81,
+    "number": "0.949",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "150.8",
+    "at": "xi_shuffle_control.REAL.xi_median_mm",
+    "chance": 0.087,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 90,
+    "number": "150.8",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "median",
+     "real"
+    ]
+   },
+   {
+    "as": "19168",
+    "at": "xi_shuffle_control.SHUFFLE.n_frames",
+    "chance": 0.0011,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 91,
+    "number": "19168",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "frames",
+     "shuffle"
+    ]
+   },
+   {
+    "as": "0.358",
+    "at": "xi_shuffle_control.SHUFFLE.xi_over_L_median",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 91,
+    "number": "0.358",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "median",
+     "shuffle"
+    ]
+   },
+   {
+    "as": "152.4",
+    "at": "xi_shuffle_control.SHUFFLE.xi_median_mm",
+    "chance": 0.087,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 91,
+    "number": "152.4",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "median",
+     "shuffle"
+    ]
+   },
+   {
+    "as": "0.941",
+    "at": "xi_shuffle_control.SHUFFLE.slope_logxi_logL",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 91,
+    "number": "0.941",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "logl",
+     "shuffle",
+     "slope"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 4,
+   "beside": 48,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 15,
+    "number": "10.6084"
+   }
+  ],
+  "not_text": 7,
+  "numbers": 17,
+  "too_big": 0,
+  "too_short": 71
+ },
  "verdict": ""
 }

@@ -71,6 +71,299 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/keff_saturation/rent_stock/rent_stock.py",
+  "experiments/keff_saturation/rent_stock/rent_stock_calibration.py",
+  "experiments/keff_saturation/rent_stock/rent_partial.py",
+  "experiments/keff_saturation/rent_stock/rent_stock_figs.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "20260710",
+    "at": "meta.seed",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/rent_stock/results.json",
+    "line": 26,
+    "number": "20260710",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "seed"
+    ]
+   },
+   {
+    "as": "-0.14628105012722514",
+    "at": "george/propofol[148].epr_nats_per_s",
+    "chance": 0.7922,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/raw_window_metrics.json",
+    "line": 35,
+    "number": "0.146",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "propofol"
+    ]
+   },
+   {
+    "as": "0.36653098235992615",
+    "at": "chibi/propofol[115].epr_z",
+    "chance": 0.7922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/raw_window_metrics.json",
+    "line": 35,
+    "number": "0.367",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "chibi",
+     "propofol"
+    ]
+   },
+   {
+    "as": "-0.10319964820069968",
+    "at": "chibi/propofol[202].epr_z",
+    "chance": 0.7922,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/raw_window_metrics.json",
+    "line": 35,
+    "number": "0.103",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "chibi",
+     "propofol"
+    ]
+   },
+   {
+    "as": "0.1576989987328971",
+    "at": "chibi/ketamine[202].epr_nats_per_s",
+    "chance": 0.7922,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/raw_window_metrics.json",
+    "line": 36,
+    "number": "0.158",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "chibi",
+     "ketamine"
+    ]
+   },
+   {
+    "as": "-0.33105749617713587",
+    "at": "chibi/propofol[78].epr_nats_per_s",
+    "chance": 0.7922,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/raw_window_metrics.json",
+    "line": 36,
+    "number": "0.331",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "chibi"
+    ]
+   },
+   {
+    "as": "0.24094965642813804",
+    "at": "sessions.chibi/ketamine.partials.z_circ|S_closed.r_partial_time_epoch",
+    "chance": 0.7922,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/results.json",
+    "line": 37,
+    "number": "0.241",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "chibi",
+     "circ",
+     "ketamine",
+     "partial"
+    ]
+   },
+   {
+    "as": "0.3516518116370047",
+    "at": "chibi/ketamine[46].epr_nats_per_s",
+    "chance": 0.7922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/raw_window_metrics.json",
+    "line": 37,
+    "number": "0.352",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "chibi",
+     "ketamine"
+    ]
+   },
+   {
+    "as": "0.187",
+    "at": "sessions.chibi/propofol.partials.z_circ|S_closed.p_boot_sign",
+    "chance": 0.7922,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/rent_stock/results.json",
+    "line": 38,
+    "number": "0.187",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "propofol"
+    ]
+   },
+   {
+    "as": "0.12518322377911034",
+    "at": "george/propofol[243].epr_z",
+    "chance": 0.7922,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/raw_window_metrics.json",
+    "line": 39,
+    "number": "0.125",
+    "places": 6,
+    "reach": "beside",
+    "shares": [
+     "george",
+     "propofol"
+    ]
+   },
+   {
+    "as": "-0.3186800827503647",
+    "at": "pooled.mag_circ|S_direct.pooled_propofol.fe_ci[0]",
+    "chance": 0.7922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/results.json",
+    "line": 39,
+    "number": "0.319",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "circ",
+     "propofol"
+    ]
+   },
+   {
+    "as": "0.12355483448626554",
+    "at": "sessions.george/propofol.partials.epr|S_direct.ci95_time_epoch[1]",
+    "chance": 0.7922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/results.json",
+    "line": 39,
+    "number": "0.124",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "george",
+     "propofol"
+    ]
+   },
+   {
+    "as": "0.105",
+    "at": "sessions.george/propofol.partials.z_wind|S_closed.p_boot_sign",
+    "chance": 0.7922,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/rent_stock/results.json",
+    "line": 40,
+    "number": "0.105",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "george"
+    ]
+   },
+   {
+    "as": "0.17207551869755158",
+    "at": "sessions.george/ketamine.partials.z_wind|S_closed.raw_spearman",
+    "chance": 0.7922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/results.json",
+    "line": 41,
+    "number": "0.172",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "george",
+     "ketamine"
+    ]
+   },
+   {
+    "as": "0.34577951306119536",
+    "at": "chibi/propofol[37].epr_z",
+    "chance": 0.7922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/raw_window_metrics.json",
+    "line": 41,
+    "number": "0.346",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "-0.1347449036389801",
+    "at": "sessions.chibi/ketamine.partials.mag_circ|S_direct.raw_spearman",
+    "chance": 0.7922,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/results.json",
+    "line": 43,
+    "number": "0.135",
+    "places": 6,
+    "reach": "beside",
+    "shares": [
+     "circ",
+     "sessions"
+    ]
+   },
+   {
+    "as": "0.20723934063628607",
+    "at": "sessions.chibi/ketamine.partials.mag_wind|S_closed.ci95[1]",
+    "chance": 0.7922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/rent_stock/results.json",
+    "line": 44,
+    "number": "0.207",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "ketamine"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 3,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 8,
+    "number": "1151"
+   },
+   {
+    "line": 34,
+    "number": "0.194"
+   }
+  ],
+  "not_text": 1,
+  "numbers": 19,
+  "too_big": 0,
+  "too_short": 49
+ },
  "verdict": ""
 }

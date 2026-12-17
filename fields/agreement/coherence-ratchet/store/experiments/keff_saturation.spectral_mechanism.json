@@ -43,6 +43,631 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/keff_saturation/spectral_mechanism.py",
+  "experiments/keff_saturation/spectral_anesthesia_trajectory_post.py",
+  "experiments/keff_saturation/spectral_content.py",
+  "experiments/keff_saturation/db_control_v2.py",
+  "experiments/keff_saturation/spectral_test.py",
+  "experiments/keff_saturation/spectral_zebrafish.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "71721",
+    "at": "N_neurons",
+    "chance": 0.0011,
+    "files": 2,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_zebrafish.json",
+    "line": 5,
+    "number": "71721",
+    "places": 10,
+    "reach": "beside",
+    "shares": [
+     "neurons",
+     "zebrafish"
+    ]
+   },
+   {
+    "as": "7879",
+    "at": "zebrafish.T",
+    "chance": 0.076,
+    "files": 4,
+    "how": "same",
+    "in": "experiments/keff_saturation/db_control_v2_results.json",
+    "line": 5,
+    "number": "7879",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "zebrafish"
+    ]
+   },
+   {
+    "as": "1.0",
+    "at": "conditions[0].driver_dim",
+    "chance": 1.0,
+    "files": 37,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 15,
+    "number": "1.00",
+    "places": 530,
+    "reach": "beside",
+    "shares": [
+     "dim",
+     "driver"
+    ]
+   },
+   {
+    "as": "11.6202242604576",
+    "at": "[26].k_eff",
+    "chance": 0.7244,
+    "files": 10,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/baseline_windows_ketamine.json",
+    "line": 15,
+    "number": "11.6",
+    "places": 22,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "7.574078967550036",
+    "at": "sessions.propofol.windows[182].k_eff",
+    "chance": 1.0,
+    "files": 9,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 15,
+    "number": "7.57",
+    "places": 13,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "0.1458675098178096",
+    "at": "conditions[0].stim_locked_var_frac",
+    "chance": 0.9778,
+    "files": 13,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 15,
+    "number": "0.146",
+    "places": 50,
+    "reach": "beside",
+    "shares": [
+     "frac",
+     "locked",
+     "stim",
+     "var"
+    ]
+   },
+   {
+    "as": "9.517850113722076",
+    "at": "conditions[0].residual_noise_free_keff",
+    "chance": 1.0,
+    "files": 4,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 15,
+    "number": "9.52",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "residual"
+    ]
+   },
+   {
+    "as": "1771",
+    "at": "conditions[1].T",
+    "chance": 0.076,
+    "files": 2,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 16,
+    "number": "1771",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "46.641235752525525",
+    "at": "conditions[1].neural_PR_fullN",
+    "chance": 0.7244,
+    "files": 3,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 16,
+    "number": "46.6",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "neural"
+    ]
+   },
+   {
+    "as": "17.361304620278716",
+    "at": "conditions[1].noise_free_keff",
+    "chance": 0.2179,
+    "files": 4,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 16,
+    "number": "17.36",
+    "places": 6,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "17.876358225574542",
+    "at": "conditions[1].residual_noise_free_keff",
+    "chance": 0.2179,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 16,
+    "number": "17.88",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "residual"
+    ]
+   },
+   {
+    "as": "25.752218275007472",
+    "at": "conditions[2].neural_PR_fullN",
+    "chance": 0.7244,
+    "files": 4,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 17,
+    "number": "25.8",
+    "places": 6,
+    "reach": "beside",
+    "shares": [
+     "neural"
+    ]
+   },
+   {
+    "as": "11.057139249309529",
+    "at": "saturation_curve[8][1]",
+    "chance": 0.2179,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/finance_fullmarket_results.json",
+    "line": 17,
+    "number": "11.06",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.1",
+    "at": "sweep_100ms.dt_s",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/macaque_poisson_null/results.json",
+    "line": 17,
+    "number": "0.100",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "11.705343370242623",
+    "at": "summary.per_stimulus.natural_movie_three.k_eff_cov_dec_sd",
+    "chance": 0.2179,
+    "files": 5,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_content.json",
+    "line": 17,
+    "number": "11.71",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "1.9930924661965768",
+    "at": "conditions[3].driver_dim",
+    "chance": 1.0,
+    "files": 11,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 18,
+    "number": "1.99",
+    "places": 29,
+    "reach": "beside",
+    "shares": [
+     "dim",
+     "driver"
+    ]
+   },
+   {
+    "as": "29.92295016329329",
+    "at": "conditions[3].neural_PR_fullN",
+    "chance": 0.7244,
+    "files": 3,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 18,
+    "number": "29.9",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "neural"
+    ]
+   },
+   {
+    "as": "10.925783087081184",
+    "at": "[79].k_eff",
+    "chance": 0.2179,
+    "files": 4,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/baseline_windows_propofol.json",
+    "line": 18,
+    "number": "10.93",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "11.280196650628948",
+    "at": "conditions[3].residual_noise_free_keff",
+    "chance": 0.2179,
+    "files": 4,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 18,
+    "number": "11.28",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "residual"
+    ]
+   },
+   {
+    "as": "1310.0",
+    "at": "sessions.ketamine.windows[260].t_center",
+    "chance": 0.076,
+    "files": 7,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 19,
+    "number": "1310",
+    "places": 8,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2",
+    "at": "[0].eff_rank_surr",
+    "chance": 1.0,
+    "files": 31,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results.json",
+    "line": 19,
+    "number": "2.00",
+    "places": 239,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "18.423490075280064",
+    "at": "sessions[10].blocks.natural_movie_three.k_eff_cov_dec",
+    "chance": 0.7244,
+    "files": 10,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_content.json",
+    "line": 19,
+    "number": "18.4",
+    "places": 18,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "5.8811097142919255",
+    "at": "sessions.ketamine.windows[128].k_eff",
+    "chance": 1.0,
+    "files": 8,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 19,
+    "number": "5.88",
+    "places": 20,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "0.2497787789180211",
+    "at": "conditions[4].stim_locked_var_frac",
+    "chance": 0.9778,
+    "files": 5,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 19,
+    "number": "0.250",
+    "places": 6,
+    "reach": "beside",
+    "shares": [
+     "frac",
+     "locked",
+     "stim",
+     "var"
+    ]
+   },
+   {
+    "as": "11.67161226568163",
+    "at": "conditions[4].residual_noise_free_keff",
+    "chance": 0.2179,
+    "files": 4,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 19,
+    "number": "11.67",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "residual"
+    ]
+   },
+   {
+    "as": "1.3516341203100328",
+    "at": "conditions[5].driver_dim",
+    "chance": 1.0,
+    "files": 13,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 20,
+    "number": "1.35",
+    "places": 32,
+    "reach": "beside",
+    "shares": [
+     "dim",
+     "driver"
+    ]
+   },
+   {
+    "as": "28.68435380222397",
+    "at": "sessions[1].blocks.drifting_gratings.k_eff_cov",
+    "chance": 0.7244,
+    "files": 7,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_content.json",
+    "line": 20,
+    "number": "28.7",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "10.064496015860806",
+    "at": "ordering.propofol.k_eff.mid",
+    "chance": 0.2179,
+    "files": 7,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 20,
+    "number": "10.06",
+    "places": 8,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "12.539176548488799",
+    "at": "conditions[5].residual_noise_free_keff",
+    "chance": 0.2179,
+    "files": 4,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 20,
+    "number": "12.54",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "residual"
+    ]
+   },
+   {
+    "as": "17.416036279706653",
+    "at": "[12].k_eff",
+    "chance": 0.7244,
+    "files": 12,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/baseline_windows_propofol.json",
+    "line": 21,
+    "number": "17.4",
+    "places": 29,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "8.642295246273823",
+    "at": "sessions[14].blocks.spontaneous.k_eff_cov",
+    "chance": 1.0,
+    "files": 6,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_content.json",
+    "line": 21,
+    "number": "8.64",
+    "places": 9,
+    "reach": "beside",
+    "shares": [
+     "eff",
+     "spontaneous"
+    ]
+   },
+   {
+    "as": "18.850105721094746",
+    "at": "sessions.propofol.windows[21].k_eff",
+    "chance": 0.7244,
+    "files": 9,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 22,
+    "number": "18.9",
+    "places": 11,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "8.853001167000409",
+    "at": "sessions.ketamine.windows[102].k_eff",
+    "chance": 1.0,
+    "files": 9,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_anesthesia_trajectory.json",
+    "line": 22,
+    "number": "8.85",
+    "places": 12,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "0.13716223604976113",
+    "at": "conditions[7].stim_locked_var_frac",
+    "chance": 0.9778,
+    "files": 14,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 22,
+    "number": "0.137",
+    "places": 58,
+    "reach": "beside",
+    "shares": [
+     "frac",
+     "locked",
+     "stim",
+     "var"
+    ]
+   },
+   {
+    "as": "8.120835626678026",
+    "at": "[91].k_eff",
+    "chance": 1.0,
+    "files": 9,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/baseline_windows_ketamine_george.json",
+    "line": 22,
+    "number": "8.12",
+    "places": 9,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "14.922449080356861",
+    "at": "[41].k_eff",
+    "chance": 0.7244,
+    "files": 12,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/baseline_windows_ketamine.json",
+    "line": 23,
+    "number": "14.9",
+    "places": 28,
+    "reach": "beside",
+    "shares": [
+     "eff"
+    ]
+   },
+   {
+    "as": "8.39",
+    "at": "line 89",
+    "chance": 1.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/macaque_poisson_null/run.stdout",
+    "line": 23,
+    "number": "8.39",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "-0.10397460450020646",
+    "at": "analysis.pearson_keff_vs_nfeat",
+    "chance": 0.9778,
+    "files": 14,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 28,
+    "number": "0.104",
+    "places": 21,
+    "reach": "beside",
+    "shares": [
+     "pearson"
+    ]
+   },
+   {
+    "as": "10.244833093836107",
+    "at": "analysis.stimulus_keff_mean",
+    "chance": 0.2179,
+    "files": 4,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 31,
+    "number": "10.24",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "mean",
+     "stimulus"
+    ]
+   },
+   {
+    "as": "8.515856848853254",
+    "at": "analysis.spontaneous_keff_mean",
+    "chance": 1.0,
+    "files": 7,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_mechanism.json",
+    "line": 31,
+    "number": "8.52",
+    "places": 8,
+    "reach": "beside",
+    "shares": [
+     "mean",
+     "spontaneous"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 4,
+   "beside": 48,
+   "named": 0
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 40,
+  "too_big": 0,
+  "too_short": 33
+ },
  "verdict": ""
 }

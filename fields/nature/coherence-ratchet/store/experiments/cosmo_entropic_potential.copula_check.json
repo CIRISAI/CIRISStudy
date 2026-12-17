@@ -78,6 +78,302 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/cosmo_entropic_potential/copula_check/copula_check.py",
+  "experiments/cosmo_entropic_potential/copula_check/report_numbers.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "20000",
+    "at": "estimator_validation.cases[0].n",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 14,
+    "number": "20000",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.12167312931586455",
+    "at": "estimator_validation.cases[0].truth",
+    "chance": 0.0059,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 14,
+    "number": "0.12167",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "truth"
+    ]
+   },
+   {
+    "as": "0.12312099146920064",
+    "at": "estimator_validation.cases[0].mean",
+    "chance": 0.0059,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 15,
+    "number": "0.12312",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.00593493282438621",
+    "at": "estimator_validation.cases[0].std",
+    "chance": 0.3589,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 15,
+    "number": "0.00593",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.001447862153336088",
+    "at": "estimator_validation.cases[0].bias",
+    "chance": 0.3589,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 15,
+    "number": "0.00145",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "bias"
+    ]
+   },
+   {
+    "as": "800000",
+    "at": "a_true_mi_invariance.n_ladder[5]",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 21,
+    "number": "800000",
+    "places": 37,
+    "reach": "named",
+    "shares": [
+     "ladder",
+     "true"
+    ]
+   },
+   {
+    "as": "3.1911251440021107",
+    "at": "b_rank_flatness.S_pearson_empirical[0]",
+    "chance": 0.0026,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 37,
+    "number": "3.1911",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "pearson"
+    ]
+   },
+   {
+    "as": "0.3276722331301044",
+    "at": "b_rank_flatness.S_pearson_empirical[23]",
+    "chance": 0.0554,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 37,
+    "number": "0.3277",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "pearson"
+    ]
+   },
+   {
+    "as": "3.196618432313319",
+    "at": "b_rank_flatness.S_rank_empirical[0]",
+    "chance": 0.0026,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 38,
+    "number": "3.1966",
+    "places": 24,
+    "reach": "named",
+    "shares": [
+     "rank"
+    ]
+   },
+   {
+    "as": "3.1888524621973398",
+    "at": "b_rank_flatness.S_linear",
+    "chance": 0.0026,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 40,
+    "number": "3.1889",
+    "places": 86,
+    "reach": "named",
+    "shares": [
+     "linear"
+    ]
+   },
+   {
+    "as": "0.41946885794554506",
+    "at": "c_threshold_dpi.small_rho_ratio_mean",
+    "chance": 0.0554,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 47,
+    "number": "0.4195",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "ratio",
+     "small"
+    ]
+   },
+   {
+    "as": "0.40528473456935116",
+    "at": "c_threshold_dpi.cases[0].two_over_pi_squared",
+    "chance": 0.0554,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 48,
+    "number": "0.4053",
+    "places": 13,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-0.27371456777852415",
+    "at": "d_cosmology.dlnS_dlna_pearson[55]",
+    "chance": 0.0554,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 58,
+    "number": "0.2737",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "dlna",
+     "dlns",
+     "pearson"
+    ]
+   },
+   {
+    "as": "-0.9093098704609405",
+    "at": "d_cosmology.w_pearson[51]",
+    "chance": 0.3989,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 58,
+    "number": "0.909",
+    "places": 10,
+    "reach": "named",
+    "shares": [
+     "pearson"
+    ]
+   },
+   {
+    "as": "-0.04609003371107364",
+    "at": "d_cosmology.dlnS_dlna_rank_today_mean",
+    "chance": 0.2122,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 60,
+    "number": "0.0461",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "dlna",
+     "dlns",
+     "rank",
+     "today"
+    ]
+   },
+   {
+    "as": "0.14844044350480826",
+    "at": "d_cosmology.dlnS_dlna_rank_today_sd",
+    "chance": 0.3989,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 60,
+    "number": "0.148",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "dlna",
+     "dlns",
+     "rank",
+     "today"
+    ]
+   },
+   {
+    "as": "0.060600557296535615",
+    "at": "d_cosmology.dlnS_dlna_rank_today_sem",
+    "chance": 0.2122,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 60,
+    "number": "0.0606",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "dlna",
+     "dlns",
+     "rank",
+     "sem",
+     "today"
+    ]
+   },
+   {
+    "as": "0.02020018576551187",
+    "at": "d_cosmology.w_rank_today_err",
+    "chance": 0.2122,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_check/results.json",
+    "line": 63,
+    "number": "0.0202",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 0,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 37,
+    "number": "2.861"
+   }
+  ],
+  "not_text": 4,
+  "numbers": 19,
+  "too_big": 0,
+  "too_short": 42
+ },
  "verdict": ""
 }

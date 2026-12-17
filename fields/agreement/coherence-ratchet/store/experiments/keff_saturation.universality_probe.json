@@ -71,6 +71,125 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/keff_saturation/spectral_arousal.py",
+  "experiments/keff_saturation/spectral_flocks.py",
+  "experiments/keff_saturation/spectral_immune.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "3.356015905373489",
+    "at": "stats.k_eff.coma.mean",
+    "chance": 1.0,
+    "files": 12,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 24,
+    "number": "3.36",
+    "places": 20,
+    "reach": "beside",
+    "shares": [
+     "coma",
+     "eff"
+    ]
+   },
+   {
+    "as": "2.75",
+    "at": "reference_nulls.calcium_celegans_median_absz",
+    "chance": 1.0,
+    "files": 2,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_axis_independence.json",
+    "line": 24,
+    "number": "2.75",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.347",
+    "at": "xi_shuffle_control.REAL.xi_over_L_median",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 69,
+    "number": "0.347",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "real"
+    ]
+   },
+   {
+    "as": "0.358",
+    "at": "xi_shuffle_control.SHUFFLE.xi_over_L_median",
+    "chance": 0.9778,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_flocks.json",
+    "line": 69,
+    "number": "0.358",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "-3.076957076740643",
+    "at": "[7].db_z_winding",
+    "chance": 1.0,
+    "files": 15,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/baseline_windows_ketamine.json",
+    "line": 73,
+    "number": "3.08",
+    "places": 40,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.3375786256118056",
+    "at": "clone_size.alpha_median",
+    "chance": 1.0,
+    "files": 15,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_immune.json",
+    "line": 76,
+    "number": "2.34",
+    "places": 39,
+    "reach": "beside",
+    "shares": [
+     "clone",
+     "size"
+    ]
+   },
+   {
+    "as": "4.986172650386729",
+    "at": "stats.db_absz.awake.median",
+    "chance": 1.0,
+    "files": 11,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 99,
+    "number": "4.99",
+    "places": 18,
+    "reach": "beside",
+    "shares": [
+     "awake"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 4,
+   "beside": 48,
+   "named": 0
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 7,
+  "too_big": 0,
+  "too_short": 37
+ },
  "verdict": ""
 }

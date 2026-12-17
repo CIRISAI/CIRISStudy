@@ -84,6 +84,407 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/structural_series/data_tcga/03_corridor_test.py",
+  "experiments/structural_series/data_tcga/02_compute_rho.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "45",
+    "at": "C3_drift.per_cancer.STAD.n_sig",
+    "chance": 0.03,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 10,
+    "number": "45.0",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "cancer"
+    ]
+   },
+   {
+    "as": "0.31682927348782247",
+    "at": "THCA.pathways.HALLMARK_HEME_METABOLISM.rho_tumor",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/rho_by_cancer_pathway.json",
+    "line": 39,
+    "number": "0.317",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "cancer",
+     "thca",
+     "tumor"
+    ]
+   },
+   {
+    "as": "0.3005416140954789",
+    "at": "C1_band.THCA.tumor_median",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 39,
+    "number": "0.301",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "band",
+     "thca",
+     "tumor"
+    ]
+   },
+   {
+    "as": "0.23917509467125414",
+    "at": "LUSC.pathways.HALLMARK_HEDGEHOG_SIGNALING.ci_tumor[1]",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/rho_by_cancer_pathway.json",
+    "line": 40,
+    "number": "0.239",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "cancer",
+     "lusc",
+     "tumor"
+    ]
+   },
+   {
+    "as": "0.17781022161024604",
+    "at": "C1_band.LUSC.tumor_median",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 40,
+    "number": "0.178",
+    "places": 8,
+    "reach": "beside",
+    "shares": [
+     "band",
+     "lusc",
+     "tumor"
+    ]
+   },
+   {
+    "as": "0.32860595560216044",
+    "at": "C1_band.LIHC.median",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 41,
+    "number": "0.329",
+    "places": 11,
+    "reach": "beside",
+    "shares": [
+     "band",
+     "lihc"
+    ]
+   },
+   {
+    "as": "0.1246358259940879",
+    "at": "C1_band.LIHC.iqr",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 41,
+    "number": "0.125",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "band",
+     "iqr",
+     "lihc"
+    ]
+   },
+   {
+    "as": "0.23474076712460823",
+    "at": "C1_band.LIHC.tumor_median",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 41,
+    "number": "0.235",
+    "places": 9,
+    "reach": "beside",
+    "shares": [
+     "band",
+     "lihc",
+     "tumor"
+    ]
+   },
+   {
+    "as": "0.32844335048169054",
+    "at": "C1_band.HNSC.median",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 42,
+    "number": "0.328",
+    "places": 16,
+    "reach": "beside",
+    "shares": [
+     "band",
+     "hnsc"
+    ]
+   },
+   {
+    "as": "0.22458483172980653",
+    "at": "C1_band.HNSC.tumor_median",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 42,
+    "number": "0.225",
+    "places": 12,
+    "reach": "beside",
+    "shares": [
+     "band",
+     "hnsc",
+     "tumor"
+    ]
+   },
+   {
+    "as": "0.3739756741764877",
+    "at": "THCA.pathways.HALLMARK_ANDROGEN_RESPONSE.rho_tumor",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/rho_by_cancer_pathway.json",
+    "line": 43,
+    "number": "0.374",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "cancer",
+     "tumor"
+    ]
+   },
+   {
+    "as": "0.21483163105089864",
+    "at": "C1_band.STAD.tumor_median",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 43,
+    "number": "0.215",
+    "places": 11,
+    "reach": "beside",
+    "shares": [
+     "stad",
+     "tumor"
+    ]
+   },
+   {
+    "as": "0.37747835984724426",
+    "at": "THCA.pathways.HALLMARK_INTERFERON_GAMMA_RESPONSE.ci_tumor[1]",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/rho_by_cancer_pathway.json",
+    "line": 44,
+    "number": "0.377",
+    "places": 12,
+    "reach": "beside",
+    "shares": [
+     "cancer",
+     "tumor"
+    ]
+   },
+   {
+    "as": "0.2662638531586393",
+    "at": "KIRP.pathways.HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION.rho_tumor",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/rho_by_cancer_pathway.json",
+    "line": 44,
+    "number": "0.266",
+    "places": 12,
+    "reach": "beside",
+    "shares": [
+     "cancer",
+     "kirp",
+     "tumor"
+    ]
+   },
+   {
+    "as": "0.34180888485782956",
+    "at": "C1_band.KICH.median",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 45,
+    "number": "0.342",
+    "places": 8,
+    "reach": "beside",
+    "shares": [
+     "band",
+     "kich"
+    ]
+   },
+   {
+    "as": "0.3092127242412672",
+    "at": "C1_band.KICH.tumor_median",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 45,
+    "number": "0.309",
+    "places": 13,
+    "reach": "beside",
+    "shares": [
+     "band",
+     "kich",
+     "tumor"
+    ]
+   },
+   {
+    "as": "0.3378190411819536",
+    "at": "LUSC.pathways.HALLMARK_MYC_TARGETS_V1.rho_tumor",
+    "chance": 0.5233,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/rho_by_cancer_pathway.json",
+    "line": 48,
+    "number": "0.338",
+    "places": 6,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.28547141178758473",
+    "at": "C1_band.THCA.p25",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 48,
+    "number": "0.285",
+    "places": 8,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.38801491979040265",
+    "at": "THCA.pathways.HALLMARK_NOTCH_SIGNALING.ci_normal[1]",
+    "chance": 0.5233,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/rho_by_cancer_pathway.json",
+    "line": 48,
+    "number": "0.388",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.15896793765699316",
+    "at": "LUSC.pathways.HALLMARK_ESTROGEN_RESPONSE_EARLY.ci_tumor[0]",
+    "chance": 0.5233,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/rho_by_cancer_pathway.json",
+    "line": 48,
+    "number": "0.159",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.6250161584252969",
+    "at": "KIRP.pathways.HALLMARK_MYC_TARGETS_V1.rho_normal",
+    "chance": 0.5233,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/rho_by_cancer_pathway.json",
+    "line": 48,
+    "number": "0.625",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "-0.1568482919675391",
+    "at": "C3_drift.per_cancer.STAD.median_delta",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 92,
+    "number": "0.157",
+    "places": 8,
+    "reach": "beside",
+    "shares": [
+     "cancer",
+     "median",
+     "stad"
+    ]
+   },
+   {
+    "as": "-0.11739186366342104",
+    "at": "C3_drift.per_cancer.KIRP.median_delta",
+    "chance": 0.5233,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 93,
+    "number": "0.117",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "cancer",
+     "kirp",
+     "median"
+    ]
+   },
+   {
+    "as": "-0.12259310065295385",
+    "at": "sample_size_control.STAD.median_delta_subsampled",
+    "chance": 0.5233,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/data_tcga/results/corridor_test.json",
+    "line": 120,
+    "number": "0.123",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "median",
+     "stad"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 3,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 11,
+    "number": "1263"
+   }
+  ],
+  "not_text": 2,
+  "numbers": 25,
+  "too_big": 0,
+  "too_short": 208
+ },
  "verdict": ""
 }

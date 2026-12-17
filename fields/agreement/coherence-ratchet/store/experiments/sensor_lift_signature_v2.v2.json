@@ -77,6 +77,205 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/sensor_lift_signature_v2/analyze_v2.py",
+  "experiments/sensor_lift_signature_v2/build_corpus_v2.py",
+  "experiments/sensor_lift_signature_v2/run_v2.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1.3893277144979799",
+    "at": "per_model.gpt-4.1.direct_self_projection.d",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sensor_lift_signature_v2/results_v2/_v2_summary.json",
+    "line": 13,
+    "number": "1.39",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "direct",
+     "gpt",
+     "projection",
+     "self"
+    ]
+   },
+   {
+    "as": "1.3",
+    "at": "config.cosine_band[1]",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/sensor_lift_signature_v2/corpus_v2.json",
+    "line": 13,
+    "number": "1.30",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.6872356224606053",
+    "at": "per_model.llama.direct_self_projection.d",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sensor_lift_signature_v2/results_v2/_v2_summary.json",
+    "line": 13,
+    "number": "1.69",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "direct",
+     "llama",
+     "projection",
+     "self"
+    ]
+   },
+   {
+    "as": "1.1666901436920523",
+    "at": "per_model.qwen.direct_self_projection.d",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sensor_lift_signature_v2/results_v2/_v2_summary.json",
+    "line": 13,
+    "number": "1.17",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "direct",
+     "projection",
+     "qwen",
+     "self"
+    ]
+   },
+   {
+    "as": "1.0864707704930612",
+    "at": "per_model.sonnet.goal_formation.d",
+    "chance": 0.0922,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/sensor_lift_signature_v2/results_v2/_v2_summary.json",
+    "line": 15,
+    "number": "1.09",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "formation",
+     "goal",
+     "sonnet"
+    ]
+   },
+   {
+    "as": "1.2775479150799782",
+    "at": "per_model.gpt-4o.uncertainty.d",
+    "chance": 0.0922,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/sensor_lift_signature_v2/results_v2/_v2_summary.json",
+    "line": 16,
+    "number": "1.28",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "gpt",
+     "uncertainty"
+    ]
+   },
+   {
+    "as": "1.9604499213119517",
+    "at": "per_model.llama.uncertainty.d",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sensor_lift_signature_v2/results_v2/_v2_summary.json",
+    "line": 16,
+    "number": "1.96",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "llama",
+     "uncertainty"
+    ]
+   },
+   {
+    "as": "2.3611183940382903",
+    "at": "results[86].kl_base",
+    "chance": 0.6644,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sensor_lift_signature_v2/results_v2/gpt-4.1.json",
+    "line": 31,
+    "number": "2.36",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "6.795774479390063",
+    "at": "results[23].kl_self",
+    "chance": 0.6644,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sensor_lift_signature_v2/results_v2/gpt-4o.json",
+    "line": 31,
+    "number": "6.80",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.2255797455797452",
+    "at": "results[60].delta",
+    "chance": 0.6644,
+    "files": 4,
+    "how": "rounds",
+    "in": "experiments/sensor_lift_signature_v2/results_v2/gpt-4o.json",
+    "line": 36,
+    "number": "1.23",
+    "places": 7,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "-1.0296636246967417",
+    "at": "results[49].delta",
+    "chance": 0.6644,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sensor_lift_signature_v2/results_v2/qwen.json",
+    "line": 36,
+    "number": "1.03",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "-2.6716710591211754",
+    "at": "results[107].delta",
+    "chance": 0.6644,
+    "files": 3,
+    "how": "rounds",
+    "in": "experiments/sensor_lift_signature_v2/results_v2/gpt-4.1.json",
+    "line": 57,
+    "number": "2.67",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 15,
+   "named": 2
+  },
+  "not_found": [],
+  "not_text": 0,
+  "numbers": 12,
+  "too_big": 0,
+  "too_short": 103
+ },
  "verdict": ""
 }

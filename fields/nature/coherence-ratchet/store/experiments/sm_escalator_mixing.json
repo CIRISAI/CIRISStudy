@@ -70,6 +70,425 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/sm_escalator_mixing/run_mixing.py",
+  "experiments/sm_escalator_mixing/rigor/rigor.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "200000",
+    "at": "n_haar",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 4,
+    "number": "200000",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "haar"
+    ]
+   },
+   {
+    "as": "2410.05380",
+    "at": "measurement_models.NuFit6.0",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 7,
+    "number": "2410.05380",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "36.6755",
+    "at": "cases.PMNS_NuFit60_NO_loweroctant.haar_percentile.MI",
+    "chance": 0.0233,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 13,
+    "number": "36.7",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "haar",
+     "percentile",
+     "pmns"
+    ]
+   },
+   {
+    "as": "37.8305",
+    "at": "cases.PMNS_NuFit60_NO_upperoctant.haar_percentile.MI",
+    "chance": 0.0233,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 14,
+    "number": "37.8",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "haar",
+     "percentile",
+     "pmns"
+    ]
+   },
+   {
+    "as": "99.981",
+    "at": "cases.CKM_PDG2024.haar_percentile.MI",
+    "chance": 0.0026,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 15,
+    "number": "99.98",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "ckm",
+     "haar",
+     "percentile"
+    ]
+   },
+   {
+    "as": "99.9025",
+    "at": "cases.CKM_PDG2024.haar_percentile.PR_sv",
+    "chance": 0.0233,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 15,
+    "number": "99.9",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "ckm",
+     "haar",
+     "percentile"
+    ]
+   },
+   {
+    "as": "-1.98",
+    "at": "cases.PMNS_NuFit60_NO_loweroctant.params.delta",
+    "chance": 0.0511,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 29,
+    "number": "1.98",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "99.995",
+    "at": "cases.CKM_PDG2024.haar_percentile.S_onehot",
+    "chance": 0.0,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 32,
+    "number": "100.00",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "99.97399999999999",
+    "at": "cases.CKM_PDG2024.haar_percentile.d_anarchy",
+    "chance": 0.0026,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 32,
+    "number": "99.97",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "anarchy"
+    ]
+   },
+   {
+    "as": "0.9563713393111786",
+    "at": "cases.CKM_PDG2024.MI",
+    "chance": 0.0978,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 37,
+    "number": "0.956",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "ckm"
+    ]
+   },
+   {
+    "as": "15.866666666666667",
+    "at": "stat1_joint_typicality.cases.PMNS_NuFit60_NO_loweroctant.spatial_outlyingness_pct",
+    "chance": 0.0467,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 98,
+    "number": "15.9",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "pmns",
+     "spatial"
+    ]
+   },
+   {
+    "as": "99.995",
+    "at": "cases.CKM_PDG2024.haar_percentile.S_onehot",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 100,
+    "number": "99.995",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "ckm"
+    ]
+   },
+   {
+    "as": "99.599",
+    "at": "stat1_joint_typicality.cases.CKM_PDG2024.normalscores_outlyingness_pct",
+    "chance": 0.0054,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 100,
+    "number": "99.60",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "ckm"
+    ]
+   },
+   {
+    "as": "0.12654",
+    "at": "stat2_theta13_lookelsewhere.P_at_least_one_angle_in_lower_4.4pct",
+    "chance": 0.0017,
+    "files": 1,
+    "how": "percent",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 110,
+    "number": "12.65%",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "least",
+     "one"
+    ]
+   },
+   {
+    "as": "0.1266472758131605",
+    "at": "stat2_theta13_lookelsewhere.independence_baseline_lower_union",
+    "chance": 0.0017,
+    "files": 1,
+    "how": "percent",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 111,
+    "number": "12.66%",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "baseline",
+     "independence",
+     "lower"
+    ]
+   },
+   {
+    "as": "0.242015",
+    "at": "stat2_theta13_lookelsewhere.P_at_least_one_angle_outside_central_pm4.4pct_twosided",
+    "chance": 0.0144,
+    "files": 1,
+    "how": "percent",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 112,
+    "number": "24.2%",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3000",
+    "at": "stat3_error_bands.n_mc",
+    "chance": 0.0002,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 116,
+    "number": "3000",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "bands",
+     "error"
+    ]
+   },
+   {
+    "as": "97.5",
+    "at": "stat3_error_bands.band",
+    "chance": 0.0467,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 117,
+    "number": "97.5",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "99.981",
+    "at": "cases.CKM_PDG2024.haar_percentile.MI",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/sm_escalator_mixing/results.json",
+    "line": 118,
+    "number": "99.981",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "ckm"
+    ]
+   },
+   {
+    "as": "33.77605",
+    "at": "stat3_error_bands.cases.PMNS_NuFit60_NO_loweroctant.haar_pct_band.MI[0]",
+    "chance": 0.0467,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 119,
+    "number": "33.8",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "bands",
+     "pmns"
+    ]
+   },
+   {
+    "as": "39.04275",
+    "at": "stat3_error_bands.cases.PMNS_NuFit60_NO_loweroctant.haar_pct_band.MI[1]",
+    "chance": 0.0467,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 119,
+    "number": "39.0",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "bands",
+     "pmns"
+    ]
+   },
+   {
+    "as": "43.650087500000005",
+    "at": "stat3_error_bands.cases.PMNS_NuFit60_NO_loweroctant.haar_pct_band.MI[2]",
+    "chance": 0.0467,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 119,
+    "number": "43.7",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "bands",
+     "pmns"
+    ]
+   },
+   {
+    "as": "37.0589125",
+    "at": "stat3_error_bands.cases.PMNS_NuFit60_NO_upperoctant.haar_pct_band.MI[0]",
+    "chance": 0.0467,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 119,
+    "number": "37.1",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "bands",
+     "pmns"
+    ]
+   },
+   {
+    "as": "41.598749999999995",
+    "at": "stat3_error_bands.cases.PMNS_NuFit60_NO_upperoctant.haar_pct_band.MI[1]",
+    "chance": 0.0467,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 119,
+    "number": "41.6",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "bands",
+     "pmns"
+    ]
+   },
+   {
+    "as": "45.7902",
+    "at": "stat3_error_bands.cases.PMNS_NuFit60_NO_upperoctant.haar_pct_band.MI[2]",
+    "chance": 0.0467,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 119,
+    "number": "45.8",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "bands",
+     "pmns"
+    ]
+   },
+   {
+    "as": "246.6",
+    "at": "measurement_models.note",
+    "chance": 0.0006,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/sm_escalator_mixing/rigor/rigor_results.json",
+    "line": 124,
+    "number": "246.6",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 1,
+   "beside": 1,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 62,
+    "number": "2410.23343"
+   }
+  ],
+  "not_text": 0,
+  "numbers": 27,
+  "too_big": 0,
+  "too_short": 82
+ },
  "verdict": ""
 }

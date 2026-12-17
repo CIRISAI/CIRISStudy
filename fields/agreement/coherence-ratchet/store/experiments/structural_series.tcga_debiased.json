@@ -63,6 +63,647 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/structural_series/tcga_debiased/analyze.py",
+  "experiments/structural_series/tcga_debiased/debias_tcga.py",
+  "experiments/structural_series/tcga_debiased/debias_sig.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "0.3169625925951095",
+    "at": "THCA.pathways.HALLMARK_FATTY_ACID_METABOLISM.normal.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 42,
+    "number": "0.317",
+    "places": 13,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "raw",
+     "thca"
+    ]
+   },
+   {
+    "as": "0.10464588456357019",
+    "at": "THCA.pathways.HALLMARK_ADIPOGENESIS.normal.floor",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 42,
+    "number": "0.105",
+    "places": 46,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "floor",
+     "thca"
+    ]
+   },
+   {
+    "as": "0.29927131582038674",
+    "at": "THCA.pathways.HALLMARK_FATTY_ACID_METABOLISM.normal.rho_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 42,
+    "number": "0.299",
+    "places": 21,
+    "reach": "named",
+    "shares": [
+     "deb",
+     "debiased",
+     "thca"
+    ]
+   },
+   {
+    "as": "0.2308333148133377",
+    "at": "THCA.pathways.HALLMARK_APICAL_SURFACE.tumor.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 42,
+    "number": "0.231",
+    "places": 13,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "raw",
+     "thca"
+    ]
+   },
+   {
+    "as": "0.38955622862760647",
+    "at": "LIHC.pathways.HALLMARK_MYC_TARGETS_V2.tumor.rho_deb",
+    "chance": 0.5378,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 42,
+    "number": "0.390",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "deb",
+     "debiased"
+    ]
+   },
+   {
+    "as": "0.23946761925806914",
+    "at": "LUSC.pathways.HALLMARK_OXIDATIVE_PHOSPHORYLATION.tumor.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 43,
+    "number": "0.239",
+    "places": 18,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "lusc",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.11337347869364336",
+    "at": "LUSC.pathways.HALLMARK_ALLOGRAFT_REJECTION.normal.floor",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 43,
+    "number": "0.113",
+    "places": 44,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "floor",
+     "lusc"
+    ]
+   },
+   {
+    "as": "0.21043388900334786",
+    "at": "LUSC.pathways.HALLMARK_INFLAMMATORY_RESPONSE.tumor.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 43,
+    "number": "0.210",
+    "places": 14,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "lusc",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.17046907115333415",
+    "at": "HNSC.pathways.HALLMARK_APICAL_SURFACE.tumor.rho_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 43,
+    "number": "0.170",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "deb",
+     "debiased"
+    ]
+   },
+   {
+    "as": "0.32760290445532847",
+    "at": "LUSC.pathways.HALLMARK_MYC_TARGETS_V2.normal.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 43,
+    "number": "0.328",
+    "places": 16,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "lusc",
+     "raw"
+    ]
+   },
+   {
+    "as": "10.027062777148405",
+    "at": "STAD.pathways.HALLMARK_IL6_JAK_STAT3_SIGNALING.tumor.k_eff_pr",
+    "chance": 0.1289,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 43,
+    "number": "10.0",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "eff"
+    ]
+   },
+   {
+    "as": "0.329197461285532",
+    "at": "LIHC.pathways.HALLMARK_APOPTOSIS.normal.rho_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 44,
+    "number": "0.329",
+    "places": 17,
+    "reach": "named",
+    "shares": [
+     "deb",
+     "debiased",
+     "lihc"
+    ]
+   },
+   {
+    "as": "0.1144982704694569",
+    "at": "LIHC.pathways.HALLMARK_ADIPOGENESIS.normal.floor",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 44,
+    "number": "0.114",
+    "places": 50,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "floor",
+     "lihc"
+    ]
+   },
+   {
+    "as": "0.30821890291261717",
+    "at": "THCA.pathways.HALLMARK_BILE_ACID_METABOLISM.normal.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 44,
+    "number": "0.308",
+    "places": 7,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.1339577037728152",
+    "at": "LUSC.pathways.HALLMARK_BILE_ACID_METABOLISM.tumor.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 44,
+    "number": "0.134",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.21466998382680275",
+    "at": "LIHC.pathways.HALLMARK_IL2_STAT5_SIGNALING.tumor.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 44,
+    "number": "0.215",
+    "places": 19,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "lihc",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.4359836392808625",
+    "at": "THCA.pathways.HALLMARK_MITOTIC_SPINDLE.normal.rho_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 44,
+    "number": "0.436",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "deb",
+     "debiased"
+    ]
+   },
+   {
+    "as": "0.12233503004982824",
+    "at": "HNSC.pathways.HALLMARK_ADIPOGENESIS.normal.floor",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 45,
+    "number": "0.122",
+    "places": 48,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "floor",
+     "hnsc"
+    ]
+   },
+   {
+    "as": "0.3047101943277276",
+    "at": "HNSC.pathways.HALLMARK_APICAL_SURFACE.normal.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 45,
+    "number": "0.305",
+    "places": 19,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "hnsc",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.24107189919399963",
+    "at": "HNSC.pathways.HALLMARK_TNFA_SIGNALING_VIA_NFKB.tumor.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 45,
+    "number": "0.241",
+    "places": 13,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "hnsc",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.45198994281420707",
+    "at": "LIHC.pathways.HALLMARK_MYC_TARGETS_V1.tumor.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 45,
+    "number": "0.452",
+    "places": 7,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.3739756741764877",
+    "at": "THCA.pathways.HALLMARK_ANDROGEN_RESPONSE.tumor.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 46,
+    "number": "0.374",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.1358751815395903",
+    "at": "STAD.pathways.HALLMARK_ALLOGRAFT_REJECTION.normal.floor",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 46,
+    "number": "0.136",
+    "places": 50,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "floor",
+     "stad"
+    ]
+   },
+   {
+    "as": "0.34775619776923766",
+    "at": "LUSC.pathways.HALLMARK_G2M_CHECKPOINT.tumor.rho_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 46,
+    "number": "0.348",
+    "places": 14,
+    "reach": "named",
+    "shares": [
+     "deb",
+     "debiased"
+    ]
+   },
+   {
+    "as": "0.37736515980537183",
+    "at": "KIRP.pathways.HALLMARK_APOPTOSIS.normal.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 47,
+    "number": "0.377",
+    "places": 18,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "kirp",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.14433680780019467",
+    "at": "KIRP.pathways.HALLMARK_ADIPOGENESIS.normal.floor",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 47,
+    "number": "0.144",
+    "places": 37,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "floor",
+     "kirp"
+    ]
+   },
+   {
+    "as": "0.3485254220768863",
+    "at": "KIRP.pathways.HALLMARK_APOPTOSIS.normal.rho_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 47,
+    "number": "0.349",
+    "places": 16,
+    "reach": "named",
+    "shares": [
+     "deb",
+     "debiased",
+     "kirp"
+    ]
+   },
+   {
+    "as": "0.2951721907886407",
+    "at": "THCA.pathways.HALLMARK_IL6_JAK_STAT3_SIGNALING.tumor.rho_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 47,
+    "number": "0.295",
+    "places": 18,
+    "reach": "named",
+    "shares": [
+     "deb",
+     "debiased"
+    ]
+   },
+   {
+    "as": "0.34158129987802593",
+    "at": "THCA.pathways.HALLMARK_DNA_REPAIR.normal.rho_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 48,
+    "number": "0.342",
+    "places": 11,
+    "reach": "named",
+    "shares": [
+     "deb",
+     "debiased"
+    ]
+   },
+   {
+    "as": "0.16439318078354817",
+    "at": "KICH.pathways.HALLMARK_ADIPOGENESIS.normal.floor",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 48,
+    "number": "0.164",
+    "places": 36,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "floor",
+     "kich"
+    ]
+   },
+   {
+    "as": "0.29988898184675805",
+    "at": "KICH.pathways.HALLMARK_MYOGENESIS.normal.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 48,
+    "number": "0.300",
+    "places": 9,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "kich",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.25653694273673944",
+    "at": "KICH.pathways.HALLMARK_HEME_METABOLISM.normal.rho_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 48,
+    "number": "0.257",
+    "places": 14,
+    "reach": "named",
+    "shares": [
+     "deb",
+     "debiased",
+     "kich"
+    ]
+   },
+   {
+    "as": "0.42491846210931233",
+    "at": "THCA.pathways.HALLMARK_UNFOLDED_PROTEIN_RESPONSE.tumor.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 48,
+    "number": "0.425",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "debiased",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.3116795387830889",
+    "at": "THCA.pathways.HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION.tumor.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 51,
+    "number": "0.312",
+    "places": 19,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.2610723676961825",
+    "at": "THCA.pathways.HALLMARK_UV_RESPONSE_UP.normal.rho_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 51,
+    "number": "0.261",
+    "places": 17,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.3665857055582494",
+    "at": "THCA.pathways.HALLMARK_UNFOLDED_PROTEIN_RESPONSE.normal.rho_raw",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 51,
+    "number": "0.367",
+    "places": 16,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-0.11224597715847415",
+    "at": "LUSC.pathways.HALLMARK_HEDGEHOG_SIGNALING.delta_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 51,
+    "number": "0.112",
+    "places": 13,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.6081319116380668",
+    "at": "KIRP.pathways.HALLMARK_MYC_TARGETS_V1.normal.rho_deb",
+    "chance": 0.5378,
+    "files": 2,
+    "how": "rounds",
+    "in": "experiments/structural_series/tcga_debiased/results_debiased.json",
+    "line": 51,
+    "number": "0.608",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 0,
+   "named": 2
+  },
+  "not_found": [
+   {
+    "line": 15,
+    "number": "59427"
+   },
+   {
+    "line": 47,
+    "number": "0.510"
+   }
+  ],
+  "not_text": 0,
+  "numbers": 40,
+  "too_big": 0,
+  "too_short": 104
+ },
  "verdict": ""
 }

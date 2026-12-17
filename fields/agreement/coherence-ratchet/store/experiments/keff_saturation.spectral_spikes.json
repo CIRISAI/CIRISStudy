@@ -71,6 +71,399 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/keff_saturation/spectral_spikes.py",
+  "experiments/keff_saturation/macaque_poisson_null/supplement.py",
+  "experiments/keff_saturation/db_control_v2.py",
+  "experiments/keff_saturation/db_positive_control.py",
+  "experiments/keff_saturation/finance_dynamics.py",
+  "experiments/keff_saturation/finance_fullmarket.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "12.806793631017905",
+    "at": "S1_precision_20ms.nulls.A.outer_abs_z.z_outer",
+    "chance": 0.7189,
+    "files": 11,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/macaque_poisson_null/supplement_results.json",
+    "line": 5,
+    "number": "12.8",
+    "places": 41,
+    "reach": "beside",
+    "shares": [
+     "outer"
+    ]
+   },
+   {
+    "as": "1.66",
+    "at": "line 27",
+    "chance": 1.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/macaque_poisson_null/supplement.stdout",
+    "line": 6,
+    "number": "1.66",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.22",
+    "at": "line 40",
+    "chance": 1.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/macaque_poisson_null/run.stdout",
+    "line": 6,
+    "number": "2.22",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "13.14",
+    "at": "line 109",
+    "chance": 0.216,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/macaque_poisson_null/run.stdout",
+    "line": 15,
+    "number": "13.14",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "44.029788783958374",
+    "at": "robustness[5].abs_z",
+    "chance": 0.0041,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 16,
+    "number": "44.03",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.74",
+    "at": "line 37",
+    "chance": 1.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/macaque_poisson_null/supplement.stdout",
+    "line": 17,
+    "number": "1.74",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "11.27",
+    "at": "line 36",
+    "chance": 0.216,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/macaque_poisson_null/supplement.stdout",
+    "line": 17,
+    "number": "11.27",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.8540696186842234",
+    "at": "saturation.whole_session.top_eigs[4]",
+    "chance": 0.0356,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 17,
+    "number": "1.85",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "11.263198304724863",
+    "at": "[57].k_eff",
+    "chance": 0.7189,
+    "files": 14,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/baseline_windows_ketamine.json",
+    "line": 25,
+    "number": "11.3",
+    "places": 33,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.75",
+    "at": "reference_nulls.calcium_celegans_median_absz",
+    "chance": 0.0356,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 26,
+    "number": "2.75",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "calcium",
+     "median"
+    ]
+   },
+   {
+    "as": "29.2",
+    "at": "source_asset",
+    "chance": 0.04,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 33,
+    "number": "29.2",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "131669",
+    "at": "gate.n_spikes",
+    "chance": 0.0,
+    "files": 3,
+    "how": "same",
+    "in": "experiments/keff_saturation/macaque_poisson_null/results.json",
+    "line": 41,
+    "number": "131669",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "spikes"
+    ]
+   },
+   {
+    "as": "293.6653",
+    "at": "span_s",
+    "chance": 0.0013,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 41,
+    "number": "293.7",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "spikes"
+    ]
+   },
+   {
+    "as": "14684",
+    "at": "saturation.whole_session.T",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 51,
+    "number": "14684",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "session",
+     "whole"
+    ]
+   },
+   {
+    "as": "3000",
+    "at": "saturation.move_aligned.T",
+    "chance": 0.0002,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 52,
+    "number": "3000",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "aligned",
+     "move"
+    ]
+   },
+   {
+    "as": "8.830001120229488",
+    "at": "detailed_balance.whole_session.z",
+    "chance": 0.0356,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 70,
+    "number": "8.83",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "session",
+     "whole"
+    ]
+   },
+   {
+    "as": "-5.814655950741469",
+    "at": "detailed_balance.move_aligned.z",
+    "chance": 0.0356,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 71,
+    "number": "5.81",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "aligned",
+     "move"
+    ]
+   },
+   {
+    "as": "4.63834945168835",
+    "at": "robustness[0].abs_z",
+    "chance": 0.0356,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 92,
+    "number": "4.64",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "131.82427067873735",
+    "at": "robustness[0].PR",
+    "chance": 0.0013,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 92,
+    "number": "131.8",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "10.257131371682437",
+    "at": "robustness[1].abs_z",
+    "chance": 0.0041,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 93,
+    "number": "10.26",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "110.71599505347424",
+    "at": "robustness[1].PR",
+    "chance": 0.0013,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 93,
+    "number": "110.7",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "117.2381762451799",
+    "at": "saturation.whole_session.PR",
+    "chance": 0.0013,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 94,
+    "number": "117.2",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "17.340755084182373",
+    "at": "robustness[3].abs_z",
+    "chance": 0.0041,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 95,
+    "number": "17.34",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "86.9993860943361",
+    "at": "saturation.whole_session.subsample[7][1]",
+    "chance": 0.04,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 95,
+    "number": "87.0",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "23.1298419052734",
+    "at": "robustness[4].abs_z",
+    "chance": 0.0041,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 96,
+    "number": "23.13",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "87.1264410954046",
+    "at": "robustness[4].PR",
+    "chance": 0.04,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 96,
+    "number": "87.1",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "58.10478752031435",
+    "at": "robustness[5].PR",
+    "chance": 0.04,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_spikes.json",
+    "line": 97,
+    "number": "58.1",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 4,
+   "beside": 47,
+   "named": 1
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 27,
+  "too_big": 0,
+  "too_short": 92
+ },
  "verdict": ""
 }

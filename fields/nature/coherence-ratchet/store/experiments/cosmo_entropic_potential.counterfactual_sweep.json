@@ -56,6 +56,89 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/cosmo_entropic_potential/counterfactual_sweep/sweep.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "0.845769342383906",
+    "at": "verdict_stats.mechanism_lock_corr",
+    "chance": 0.1422,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/counterfactual_sweep/results.json",
+    "line": 13,
+    "number": "0.846",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "corr"
+    ]
+   },
+   {
+    "as": "1.0476023211521182",
+    "at": "cosmologies[0].k_of_a[4].z",
+    "chance": 0.0311,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/counterfactual_sweep/results.json",
+    "line": 20,
+    "number": "1.05",
+    "places": 23,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.3631687545470044",
+    "at": "cosmologies[0].k_of_a[3].z",
+    "chance": 0.0311,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/counterfactual_sweep/results.json",
+    "line": 20,
+    "number": "1.36",
+    "places": 28,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-1.1866799407667337",
+    "at": "cosmologies[7].w_today",
+    "chance": 0.0311,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/counterfactual_sweep/results.json",
+    "line": 29,
+    "number": "1.19",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 0,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 14,
+    "number": "0.963"
+   },
+   {
+    "line": 14,
+    "number": "0.185"
+   },
+   {
+    "line": 15,
+    "number": "0.948"
+   }
+  ],
+  "not_text": 93,
+  "numbers": 7,
+  "too_big": 0,
+  "too_short": 56
+ },
  "verdict": ""
 }

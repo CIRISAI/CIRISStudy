@@ -64,6 +64,142 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/cosmo_entropic_potential/copula_stress/tier1_verify.py",
+  "experiments/cosmo_entropic_potential/copula_stress/tier2_lognormal.py",
+  "experiments/cosmo_entropic_potential/copula_stress/tier3_lowz.py",
+  "experiments/cosmo_entropic_potential/copula_stress/tier3_nbody.py",
+  "experiments/cosmo_entropic_potential/copula_stress/make_figures.py",
+  "experiments/cosmo_entropic_potential/copula_stress/shot_null/analyze.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "0.29244879315889954",
+    "at": "tier3.snapshots[1].configs[7].mean_offdiag_rankcorr",
+    "chance": 0.28,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_stress/results.json",
+    "line": 28,
+    "number": "0.292",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "mean"
+    ]
+   },
+   {
+    "as": "-10.023101888471217",
+    "at": "tier3.snapshots[5].configs[8].gap_matched_z",
+    "chance": 0.0311,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_stress/results.json",
+    "line": 28,
+    "number": "10.0%",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "gap"
+    ]
+   },
+   {
+    "as": "3.008131071630377",
+    "at": "tier3.snapshots[0].z",
+    "chance": 0.1244,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_stress/results.json",
+    "line": 29,
+    "number": "3.01",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.2849916469752635",
+    "at": "tier3.snapshots[0].configs[7].mean_offdiag_rankcorr",
+    "chance": 0.28,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_stress/results.json",
+    "line": 29,
+    "number": "0.285",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "mean"
+    ]
+   },
+   {
+    "as": "-0.10461282739189033",
+    "at": "tier2.cases[15].pearson_rel_error",
+    "chance": 0.28,
+    "files": 1,
+    "how": "percent",
+    "in": "experiments/cosmo_entropic_potential/copula_stress/results.json",
+    "line": 29,
+    "number": "10.5%",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.1615872788761837",
+    "at": "ngp.S1.rbar",
+    "chance": 0.2978,
+    "files": 1,
+    "how": "percent",
+    "in": "experiments/cosmo_entropic_potential/copula_stress/shot_null/results_snap033.json",
+    "line": 29,
+    "number": "16.2%",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2",
+    "at": "tier1.cases[0].m",
+    "chance": 0.1244,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/copula_stress/results.json",
+    "line": 79,
+    "number": "2.00",
+    "places": 31,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.3621567092549245",
+    "at": "tier3.snapshots[0].configs[2].I_ksg_surrogate",
+    "chance": 0.1244,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/copula_stress/results.json",
+    "line": 79,
+    "number": "1.36",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 7,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 72,
+    "number": "38000"
+   }
+  ],
+  "not_text": 0,
+  "numbers": 9,
+  "too_big": 0,
+  "too_short": 73
+ },
  "verdict": ""
 }

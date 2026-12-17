@@ -71,6 +71,163 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/keff_saturation/spectral_arousal.py",
+  "experiments/keff_saturation/entropy_production.py",
+  "experiments/keff_saturation/spectral_test.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "2.749584447233206",
+    "at": "stats.k_eff.awake.mean",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 39,
+    "number": "2.75",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "eff"
+    ]
+   },
+   {
+    "as": "3.356015905373489",
+    "at": "stats.k_eff.coma.mean",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 39,
+    "number": "3.36",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "coma",
+     "eff"
+    ]
+   },
+   {
+    "as": "1.6608919218497427",
+    "at": "stats.rho_bar.cohen_d_awake_minus_coma",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 40,
+    "number": "1.66",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "coma"
+    ]
+   },
+   {
+    "as": "4.986172650386729",
+    "at": "stats.db_absz.awake.median",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 42,
+    "number": "4.99",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "median"
+    ]
+   },
+   {
+    "as": "3.5219181657957",
+    "at": "stats.db_absz.coma.median",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 42,
+    "number": "3.52",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "coma",
+     "median"
+    ]
+   },
+   {
+    "as": "2.5010456123629186",
+    "at": "eyes_open_only_sensitivity.k_eff.awake_eyes_open.mean",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 46,
+    "number": "2.50",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "eff"
+    ]
+   },
+   {
+    "as": "1.0073483274267574",
+    "at": "per_recording.coma[1].top_eigs[2]",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 47,
+    "number": "1.01",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "coma"
+    ]
+   },
+   {
+    "as": "1.6666035793103995",
+    "at": "eyes_open_only_sensitivity.rho_bar.cohen_d",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 47,
+    "number": "1.67",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.838450657972397",
+    "at": "stats.k_eff.coma.min",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/keff_saturation/spectral_results_arousal.json",
+    "line": 51,
+    "number": "1.84",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "eff"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 4,
+   "beside": 47,
+   "named": 1
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 9,
+  "too_big": 0,
+  "too_short": 50
+ },
  "verdict": ""
 }

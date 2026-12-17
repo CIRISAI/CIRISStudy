@@ -84,6 +84,621 @@
  },
  "sort": "run",
  "spec": "ciris/study-experiment/0",
- "tests": [],
+ "tests": [
+  "experiments/cosmo_entropic_potential/abacus_cross/finalize.py",
+  "experiments/cosmo_entropic_potential/abacus_cross/run_fullT8.py",
+  "experiments/cosmo_entropic_potential/abacus_cross/run_science.py",
+  "experiments/cosmo_entropic_potential/abacus_cross/run_v2.py",
+  "experiments/cosmo_entropic_potential/abacus_cross/run_abacus_cross.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "3.008272754919608",
+    "at": "z_grid[0]",
+    "chance": 0.008,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 6,
+    "number": "3.008",
+    "places": 6,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.2",
+    "at": "z_grid[9]",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 6,
+    "number": "0.200",
+    "places": 10,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.351",
+    "at": "VERDICT.one_line",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 19,
+    "number": "0.351",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.346",
+    "at": "VERDICT.one_line",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 20,
+    "number": "0.346",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.62",
+    "at": "VERDICT.maha_vs_likelihood_note",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 23,
+    "number": "1.62",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "likelihood",
+     "maha"
+    ]
+   },
+   {
+    "as": "3.28",
+    "at": "VERDICT.maha_vs_likelihood_note",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 23,
+    "number": "3.28",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "likelihood",
+     "maha"
+    ]
+   },
+   {
+    "as": "7.425e11",
+    "at": "truncation_diagnostic.note",
+    "chance": 0.0002,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 26,
+    "number": "7.425e11",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "truncation"
+    ]
+   },
+   {
+    "as": "62.5",
+    "at": "gate_v2.subtile_Mpch",
+    "chance": 0.0211,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 33,
+    "number": "62.5",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "2.109e11",
+    "at": "truncation_diagnostic.note",
+    "chance": 0.0002,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 37,
+    "number": "2.109e11",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "2326098",
+    "at": "counts.full_2.109e11[9]",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 37,
+    "number": "2326098",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "full"
+    ]
+   },
+   {
+    "as": "-0.9246363113282801",
+    "at": "full_2.109e11.8.S_total_analysis.w0",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 37,
+    "number": "0.925",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "full"
+    ]
+   },
+   {
+    "as": "701786",
+    "at": "counts.corner_7.425e11[9]",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 38,
+    "number": "701786",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "corner"
+    ]
+   },
+   {
+    "as": "-0.9937380470734416",
+    "at": "corner_7.425e11.8.S_total_analysis.w0",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 38,
+    "number": "0.994",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "corner"
+    ]
+   },
+   {
+    "as": "-0.41354435265967915",
+    "at": "corner_7.425e11.8.S_total_analysis.wa",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 38,
+    "number": "0.414",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "corner"
+    ]
+   },
+   {
+    "as": "3.13",
+    "at": "VERDICT.maha_vs_likelihood_note",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 38,
+    "number": "3.13",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "maha"
+    ]
+   },
+   {
+    "as": "8.6",
+    "at": "VERDICT.maha_vs_likelihood_note",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 38,
+    "number": "8.60",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "maha"
+    ]
+   },
+   {
+    "as": "-1.0028999480664247",
+    "at": "corner_7.425e11.4.S_total_analysis.w0",
+    "chance": 0.008,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 39,
+    "number": "1.003",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "corner"
+    ]
+   },
+   {
+    "as": "-0.38633289834284035",
+    "at": "corner_7.425e11.4.S_total_analysis.wa",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 39,
+    "number": "0.386",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "corner"
+    ]
+   },
+   {
+    "as": "3.269005595445281",
+    "at": "corner_7.425e11.4.S_total_analysis.maha",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 39,
+    "number": "3.27",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "corner",
+     "maha"
+    ]
+   },
+   {
+    "as": "8.67878272246765",
+    "at": "corner_7.425e11.4.S_total_analysis.chi2_minus_lcdm",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 39,
+    "number": "8.68",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "corner"
+    ]
+   },
+   {
+    "as": "2.2575710922569074",
+    "at": "corner_7.425e11.2.S_total_analysis.z_peak",
+    "chance": 0.008,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 40,
+    "number": "2.258",
+    "places": 8,
+    "reach": "named",
+    "shares": [
+     "corner",
+     "peak"
+    ]
+   },
+   {
+    "as": "-0.9566840521010187",
+    "at": "corner_7.425e11.2.S_total_analysis.w0",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 40,
+    "number": "0.957",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "corner"
+    ]
+   },
+   {
+    "as": "3.378273411648615",
+    "at": "corner_7.425e11.2.S_total_analysis.maha",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 40,
+    "number": "3.38",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "corner",
+     "maha"
+    ]
+   },
+   {
+    "as": "1.5326804821275317",
+    "at": "corner_7.425e11.2.S_total_analysis.chi2_minus_lcdm",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 40,
+    "number": "1.53",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "corner"
+    ]
+   },
+   {
+    "as": "0.370",
+    "at": "full_2.109e11.T4_note",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 44,
+    "number": "0.370",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "full"
+    ]
+   },
+   {
+    "as": "1.4128597380699117",
+    "at": "gate.tiled.2.analysis.maha_to_exact",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 51,
+    "number": "1.41",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "exact",
+     "maha"
+    ]
+   },
+   {
+    "as": "1.5028976713536264",
+    "at": "gate.tiled.4.analysis.maha_to_exact",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 51,
+    "number": "1.50",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "exact",
+     "maha"
+    ]
+   },
+   {
+    "as": "1.4188483745805056",
+    "at": "gate.tiled.8.analysis.maha_to_exact",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 51,
+    "number": "1.42",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "exact",
+     "maha"
+    ]
+   },
+   {
+    "as": "0.012861465460956912",
+    "at": "VERDICT.gate_v2_fidelity.mean_median_frac_err",
+    "chance": 0.0467,
+    "files": 1,
+    "how": "percent",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 63,
+    "number": "1.29%",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "mean",
+     "median"
+    ]
+   },
+   {
+    "as": "0.8333",
+    "at": "grid_caveat.method",
+    "chance": 0.01,
+    "files": 1,
+    "how": "same",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 77,
+    "number": "0.8333",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "grid"
+    ]
+   },
+   {
+    "as": "-0.7666191523146305",
+    "at": "grid_caveat.tng_full_grid.w0",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 78,
+    "number": "0.767",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-0.7423928100872467",
+    "at": "grid_caveat.tng_full_grid.wa",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 78,
+    "number": "0.742",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-0.834446131822375",
+    "at": "grid_caveat.tng_on_abacus_grid.w0",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 78,
+    "number": "0.834",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-0.5482995503536947",
+    "at": "grid_caveat.tng_on_abacus_grid.wa",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 78,
+    "number": "0.548",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.19409325973355196",
+    "at": "grid_caveat.delta.wa",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 78,
+    "number": "0.194",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.45849776611165316",
+    "at": "grid_caveat.tng_full_grid.cross_z",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 78,
+    "number": "0.458",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.4325427454501427",
+    "at": "grid_caveat.tng_on_abacus_grid.cross_z",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 78,
+    "number": "0.433",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.3626340790730724",
+    "at": "grid_caveat.tng_full_grid.maha",
+    "chance": 0.0667,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 89,
+    "number": "1.36",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "tng"
+    ]
+   },
+   {
+    "as": "0.74020398850532",
+    "at": "a_grid[8]",
+    "chance": 0.0922,
+    "files": 1,
+    "how": "rounds",
+    "in": "experiments/cosmo_entropic_potential/abacus_cross/results.json",
+    "line": 107,
+    "number": "0.740",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "grid"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 0,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 50,
+    "number": "1.329e13"
+   },
+   {
+    "line": 55,
+    "number": "1.04%"
+   },
+   {
+    "line": 55,
+    "number": "1.73%"
+   },
+   {
+    "line": 60,
+    "number": "20260711"
+   },
+   {
+    "line": 68,
+    "number": "2.109e9"
+   },
+   {
+    "line": 100,
+    "number": "1000"
+   }
+  ],
+  "not_text": 0,
+  "numbers": 45,
+  "too_big": 0,
+  "too_short": 96
+ },
  "verdict": ""
 }
