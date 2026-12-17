@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "f11_verification.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-22T16:55:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "The k-body cross-rung invariant tau_k was far below the corridor floor 0.10 at every depth in both cases. At R=9 the raw plug-in tau_R was 0.0024 (shuffled null 0.00081), and 0 of 7 k=3 windows were in band. Rung occupancy was near-independent (pairwise TC about 0.001 bits).",
+  "about": {
+    "what": "instrument",
+    "name": "build_kbody_pomega.py"
+  },
+  "when": "coherence-ratchet, f11_verification, on record 2026-05-22. R2 history-space simulator with per-rung-independent management, 4M histories per depth, CUDA; R=9 has 56,242 all-emerged histories; binary occupancy indicators; R=3 to 13. Raw values are plug-in estimates with finite-sample bias.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "643b2a944045b7b4576f11675dffbc54e6c852584ccae30d046afcc16d4b20d8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/f11_verification/RESULTS.md",
+          "at": "line 102"
+        }
+      },
+      "how": "the report says: 0 of every k-body hyperedge window is in band, at every depth."
+    }
+  ],
+  "native": {
+    "id": "f11_verification S4",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-10T02:11:37-05:00",
+  "harvested": "2026-12-17",
+  "says": "The horizon masks give dlnS/dlna at a=1 from about 1e-15 to 1e-2 in size, far short of the needed -0.486. The report calls this 2-5 orders of magnitude short, but the event hard mask (-1.7e-15) is far smaller still. Shrinking horizons (event, Hubble) give negative values (w>-1), and the growing particle horizon gives positive values (+5.1e-6 gauss, +1.3e-3 exp; w<-1).",
+  "about": {
+    "what": "instrument",
+    "name": "causal horizon mask"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential, on record 2026-07-10. 128-cell two-scale point set (dense 4^3 at 20 Mpc/h plus sparse 4^3 at 1200 Mpc/h). Gaussian, exp and hard kernels. The kernel is a modeling choice, not a derivation.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "44716f69ca569db0292962efa0e5188dd0ed873f93fa409ecc0e70251243a40b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/SUMMARY.md",
+          "at": "line 170"
+        }
+      },
+      "how": "the report says: shrinking horizons (event, Hubble) give `S↓ ⇒ w > -1`; the growing particle horizon gives `S↑ ⇒ w < -1`"
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential S5",
+    "label": "section"
+  }
+}

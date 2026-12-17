@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_subbox.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-02T16:15:20-05:00",
+  "harvested": "2026-12-17",
+  "says": "Of four candidate datasets, none is both fine-cadence and open. TNG subboxes (~2400–7900 snaps, Δt ≈ 1–8 Myr) return HTTP 403 or 'Failed session auth' without an API key. FIRE-2 DR2 core suite (601 snaps/sim, ≈25 Myr for MW-mass) lists anonymously, but every file returns HTTP 403, and it offers whole snapshots only, with no server-side gas or region cutout. CAMELS is fully open but has 34 snaps in total. AGORA has 2 outputs.",
+  "about": {
+    "what": "record",
+    "name": "fine-cadence gas dataset access"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_subbox, on record 2026-07-02. Access was tried autonomously with no API key or Globus credentials. The FIRE-2 cadence figure is for MW-mass runs. The report gives no date for the attempts beyond the experiment date.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d6c980de168ed077936a1a5882e7c44b54dc9dae7fcdf45618fcaed57882bab5"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_subbox_summary.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: Directory *listing* is anonymous (601 snapdirs visible), but **every file returns HTTP 403** (any extension, Referer, UA)."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_subbox S1",
+    "label": "section"
+  }
+}

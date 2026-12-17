@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.oom_width.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T12:54:23-05:00",
+  "harvested": "2026-12-17",
+  "says": "The computed log-widths, log10(upper/lower), run from 0.161 decades (C. elegans) to 1.000 (cross-rung g/J). The others are LLM 0.676, GPU reference 0.633, TCGA 0.594, fMRI 0.441, A3+ 0.340 and CMB 0.234. Allen mouse cortex gives 1.304. It is excluded from the cluster statistic as a falsifier: 60% of its sessions are pole-pinned and it has no corridor band.",
+  "about": {
+    "what": "instrument",
+    "name": "per-corridor log-width table"
+  },
+  "when": "coherence-ratchet, structural_series.oom_width, on record 2026-05-21. Widths are computed from the bounds stated in each source. The table lists nine entries. The cluster test uses the seven coordinated corridors. Allen is excluded as a falsifier. The GPU corridor is listed only as a reference and is not in the statistic.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3a9fc664f05b8fee0c4e2b63ec8977730d14bd08ed9c0d62562dabedc9daad5d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/oom_width/RESULT.md",
+          "at": "line 40"
+        }
+      },
+      "how": "the report says: Allen is excluded from the cluster statistic per pre-registration: it is a falsifier — 60% of sessions pole-pinned at chaos, no corridor band."
+    }
+  ],
+  "native": {
+    "id": "structural_series.oom_width S3",
+    "label": "section"
+  }
+}

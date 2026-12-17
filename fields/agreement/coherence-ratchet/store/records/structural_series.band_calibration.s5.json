@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.band_calibration.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T20:37:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "Per-substrate ρ_mid spans 0.082–0.331, a factor of 4.04×, above the pre-registered ~2× threshold, so the pre-registered verdict is SUBSTRATE-SPECIFIC. The four biological substrates' ρ_mid (0.266–0.331) lie within 1.24×. The LLM at about 0.08 is the lone outlier that drives the spread, and the report says it is unresolved whether that is a real difference or an artifact of the LLM ρ measurement.",
+  "about": {
+    "what": "world",
+    "name": "cross-substrate ρ_mid spread"
+  },
+  "when": "coherence-ratchet, structural_series.band_calibration, on record 2026-05-21. Five substrates with debiased ρ on disk; the bar is ~2× spread in ρ_mid. LLM ρ uses only ~500 tokens with a marginal noise floor, so the report says the 4× spread should not be read as physics before a sharper LLM measurement. The cluster concerns median ρ_mid only; band widths w differ widely (0.052 to 0.246 across the biological four).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e11702c9bdbdeb2d7df08ee690591422a967551a655f9f45c3b288cd8340d0a9"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/band_calibration/RESULTS.md",
+          "at": "line 74"
+        }
+      },
+      "how": "the report says: Per-substrate ρ_mid spans **0.082 – 0.331**, a factor of **4.04×** — this exceeds the pre-registered ~2× clustering threshold."
+    }
+  ],
+  "native": {
+    "id": "structural_series.band_calibration S5",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.corridor_dynamics.gpu_blockpair.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T16:10:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "The verdict is FIT-FAILURE NULL: the pre-committed real-fit gate G2 failed as a whole, while G1, G3 and G4 passed. No timescale g/J is reported, because J rests on fits that did not pass the gate. In all six block-fits R² was about 0.22-0.28 and τ was at or near its 137-200 s bound.",
+  "about": {
+    "what": "instrument",
+    "name": "gate G2 and verdict"
+  },
+  "when": "coherence-ratchet, structural_series.corridor_dynamics.gpu_blockpair, on record 2026-05-21. CIRISArray block pair (two halves of one array) on a real RTX 4090 Laptop GPU; 3 resets, 120 s each at 10 Hz; pre-registered model r∞ + A·exp(-t/τ) with τ bounded to [1,200] s; G2 needs every block of every run to pass; G1's pass is called vacuous and G4 passed in 2 of 3 runs",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "97d187cb6be677c685e7e8176bdbc25d0092a0f9ba8c1020d2ac30077e3ffccc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/corridor_dynamics/gpu_blockpair/RESULTS.md",
+          "at": "line 21"
+        }
+      },
+      "how": "the report says: the canonical TIMESCALE g/J is NOT cleanly measurable even"
+    }
+  ],
+  "native": {
+    "id": "structural_series.corridor_dynamics.gpu_blockpair S2",
+    "label": "section"
+  }
+}

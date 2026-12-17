@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_cosmo.s5_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-02T15:23:03-05:00",
+  "harvested": "2026-12-17",
+  "says": "On synthetic data at N=125, T=159, alpha was 1.06 for low-rank r=3, 1.08 for power-law a=1.0, 0.73 for a=0.6, 0.58 for a=0.3 and 0.50 for pure noise. The report says alpha recovers the injected slope and the estimator is validated at this grain.",
+  "about": {
+    "what": "instrument",
+    "name": "k_eff estimator (alpha)"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_cosmo, on record 2026-07-02. Synthetic data only, at N=125, T=159. Synthetics calibrate the estimator and do not enter the verdict.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "32d02ac05f3d641103cb989d748fa5a586baadba98ce286f994c4469a62a9cec"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_cosmo_summary.md",
+          "at": "line 66"
+        }
+      },
+      "how": "the report says: beta cleanly separates saturation (~0) from power-law growth (0.3-0.7); alpha recovers the injected slope. Estimator validated at this grain."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_cosmo S5",
+    "label": "section"
+  }
+}

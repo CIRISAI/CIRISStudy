@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.large_volume.p4_fence.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-11T14:45:01-05:00",
+  "harvested": "2026-12-17",
+  "says": "With the count held at k=8606, the mean entropic potential S falls from 1544.05 (z=3.01) to 688.86 (z=0). The global-OLS log-slope is -0.513 (w=-0.829). The present-day spline slope is -0.020 (w_today=-0.993). The peak is at the z=3 boundary.",
+  "about": {
+    "what": "instrument",
+    "name": "fixed-k entropic potential S on TNG300-1 subsamples"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.large_volume.p4_fence, on record 2026-07-11. TNG300-1 (205 Mpc/h), one realization, fixed k=8606 subsample, n_draw=8 per snapshot after z=3, threshold 7.425e11 Msun/h, fixed z=0 xi kernel. The z=3 point is a single draw with no scatter bar.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6bb4c2d673896bd0ed0d0cde8aff7c39025f01ad8a11ed6a51f7d0b232c08b8a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/large_volume/p4_fence/SUMMARY.md",
+          "at": "line 7"
+        }
+      },
+      "how": "the report says: the entropic potential `S` **falls** monotonically as structure grows, `1544.05 → 688.86`, peak at the z=3 *boundary* (not interior)."
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.large_volume.p4_fence S1",
+    "label": "section"
+  }
+}

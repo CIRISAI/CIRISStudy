@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.corridor_dynamics.gpu.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T13:40:41-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the instrumented runs k_eff itself does not fall monotonically; it drifts from 0.00 to 0.15. The report says this is not a trajectory of ρ down the corridor.",
+  "about": {
+    "what": "instrument",
+    "name": "k_eff signal"
+  },
+  "when": "coherence-ratchet, structural_series.corridor_dynamics.gpu, on record 2026-05-21. Three instrumented runs on one device, after a reset that randomises all three banks, evolved unmaintained with step_with_noise(0.01) (γM = 0), 120 s at 10 Hz.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c0c55ca0c50554f02e7f85ffe8ef85b6e82e0bf79a2c205dd8b6a7236a749607"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/corridor_dynamics/gpu/RESULTS.md",
+          "at": "line 54"
+        }
+      },
+      "how": "the report says: `k_eff` itself does *not* monotonically fall — in\nthe instrumented runs it drifts 0.00 → 0.15."
+    }
+  ],
+  "native": {
+    "id": "structural_series.corridor_dynamics.gpu S3",
+    "label": "section"
+  }
+}

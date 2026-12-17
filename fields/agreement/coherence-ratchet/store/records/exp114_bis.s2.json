@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "exp114_bis.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-20T09:51:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "On the rig the 4-parameter power-law fit gave β = 1.1529 with 95% bootstrap CI [1.1462, 1.1595] and R² 0.9707. The original Exp 114 value of 1.0921 lies below this CI (Δβ +0.061). The original published no CI.",
+  "about": {
+    "what": "instrument",
+    "name": "CIRISArray Sentinel on RTX 4090, power-law β"
+  },
+  "when": "coherence-ratchet, exp114_bis, on record 2026-05-20. GPU rig (RTX 4090 Laptop, CIRISArray Sentinel), lorenz_dt sweep, 50 dt values × 30 trials. The original had 9 × 5 points on a different software stack. The report's AIC comparison finds a sigmoid fits the same data equally well (ΔAIC 0.64), and its susceptibility test fails (R² 0.31). So this β is a fit parameter, not a confirmed critical exponent.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ad20becf1ec276dad5f3649f445e1eebf09d6d130a45ea910592e1397ecd153a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/exp114_bis/REPORT.md",
+          "at": "line 26"
+        }
+      },
+      "how": "the report says: Δβ rig-vs-original: +0.061** — the original 1.0921 sits **below** the 95% CI of the replication."
+    }
+  ],
+  "native": {
+    "id": "exp114_bis S2",
+    "label": "section"
+  }
+}

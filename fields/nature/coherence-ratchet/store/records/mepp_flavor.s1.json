@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "mepp_flavor.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-12T11:17:27-05:00",
+  "harvested": "2026-12-17",
+  "says": "Both pre-committed provenance checks passed. The general sigma_max_N1(C) reproduced the frozen sigma_max_N1(rho,k) on the Kish object to 8e-15 relative error. -ln det C_copula(V) matched functionals(V)['S_onehot'] to 0.0 on the observed cases.",
+  "about": {
+    "what": "instrument",
+    "name": "sigma_max_N1_general and copula_C"
+  },
+  "when": "coherence-ratchet, mepp_flavor, on record 2026-07-12. Run before any flavor use. The Kish object was checked on the frozen source. The copula check was run on the observed cases.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ccf0ab0080f1153da2a1b86c9159f9b61f6a8ec80a48964f4d8c2d4937d81a20"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/mepp_flavor/SUMMARY.md",
+          "at": "line 13"
+        }
+      },
+      "how": "the report says: reproduces the frozen `corridor_ceiling/sigma_max.py::sigma_max_N1(rho,k)` on the Kish object to 8e-15 relative error."
+    }
+  ],
+  "native": {
+    "id": "mepp_flavor S1",
+    "label": "section"
+  }
+}

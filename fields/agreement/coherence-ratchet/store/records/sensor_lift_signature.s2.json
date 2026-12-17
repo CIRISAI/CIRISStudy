@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sensor_lift_signature.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-20T09:51:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "Mean δ in the statement category was negative for all five models, from -0.8494 (Qwen) to -6.4560 (gpt-4o-mini). Mean δ was positive in reasoning and identity for all five models.",
+  "about": {
+    "what": "instrument",
+    "name": "per-category mean δ"
+  },
+  "when": "coherence-ratchet, sensor_lift_signature, on record 2026-05-20. Per-category mean of KL_self minus KL_base, 20 pairs per category, five models. Together models (Qwen, Llama) used top_logprobs capped at 5 versus 20 for OpenAI. The results tables do not say why the statement category is negative.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1323fd26c9c32ecdbf84e18001e8a9413e2ed05370af1e755b11230a40795247"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/sensor_lift_signature/REPORT.md",
+          "at": "line 22"
+        }
+      },
+      "how": "the report says: | gpt-4o-mini | -6.4560 | +2.3600 | +3.2667 | +0.4856 | +2.4863 | -3.1921 |"
+    }
+  ],
+  "native": {
+    "id": "sensor_lift_signature S2",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "audit_pointer.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-22T15:40:13-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report judges H-readout FAIL against a bar of at least 9 of 10 cells within 15%. The plan says only \"within tolerance\" and gives neither number.",
+  "about": {
+    "what": "record",
+    "name": "H-readout acceptance bar"
+  },
+  "when": "coherence-ratchet, audit_pointer, on record 2026-05-22. Bar as stated in the report and the code, not in the plan.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a393738689b804cee65ebd080be6e635ea6673d38c9c658d057d3e7e53ce7fb2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/audit_pointer/RESULTS.md",
+          "at": "line 100"
+        }
+      },
+      "how": "the report says: Tolerance requires ≥ 9/10. FAIL."
+    }
+  ],
+  "native": {
+    "id": "audit_pointer S3",
+    "label": "section"
+  }
+}

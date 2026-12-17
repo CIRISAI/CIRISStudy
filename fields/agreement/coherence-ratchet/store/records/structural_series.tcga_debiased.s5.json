@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.tcga_debiased.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T21:25:53-05:00",
+  "harvested": "2026-12-17",
+  "says": "KICH has 66 tumour samples, below the pre-registered minimum of 100. It is reported and flagged but excluded from the primary pool, as in the raw run.",
+  "about": {
+    "what": "method",
+    "name": "KICH sample size limit"
+  },
+  "when": "coherence-ratchet, structural_series.tcga_debiased, on record 2026-05-21. Pre-registered tumour-n minimum of 100.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f41e84bdf803b4799392a50f2ce75af7a1d1d39caa94fa5a2e436f20bab89da4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/tcga_debiased/RESULTS.md",
+          "at": "line 119"
+        }
+      },
+      "how": "the report says: KICH is below the pre-registered tumour-n minimum (66 < 100); reported,\n  flagged, excluded from the primary pool — as in the raw run."
+    }
+  ],
+  "native": {
+    "id": "structural_series.tcga_debiased S5",
+    "label": "section"
+  }
+}

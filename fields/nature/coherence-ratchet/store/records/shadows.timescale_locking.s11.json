@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "shadows.timescale_locking.s11",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-05-22T15:53:41-05:00",
+  "harvested": "2026-12-17",
+  "says": "Across the 15 OSS repos, J (the integrated autocorrelation time of weekly commits) spans about two orders of magnitude. In the table it runs from 1.22 weeks (C2a elastic_orig) to 118.61 weeks (K3 django).",
+  "about": {
+    "what": "world",
+    "name": "OSS J range"
+  },
+  "when": "coherence-ratchet, shadows.timescale_locking, on record 2026-05-22. 15 OSS repos; weekly commit-count series over the on-disk window, zero-filled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "774f50f55574a9e5212b1868f77d2c0d03dc9244b91b40fec011e12772d74ba5"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/shadows/timescale_locking/RESULTS.md",
+          "at": "line 186"
+        }
+      },
+      "how": "the report says: it ranges over two orders of magnitude (1.9 wk for left-pad to 119 wk for django) and is a genuine internal-relaxation-time read"
+    }
+  ],
+  "native": {
+    "id": "shadows.timescale_locking S11",
+    "label": "section"
+  }
+}

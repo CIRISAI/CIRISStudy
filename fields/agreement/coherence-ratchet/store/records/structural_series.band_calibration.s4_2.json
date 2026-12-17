@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.band_calibration.s4_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T20:37:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "EEG interictal has the smallest IQR (0.036) of all five substrates, and the narrowest half-width among the biological four (w=0.052). LLM internals have a smaller w (0.042), although the report's prose calls EEG the tightest band by far. C. elegans is the widest (w=0.246).",
+  "about": {
+    "what": "world",
+    "name": "per-substrate band widths"
+  },
+  "when": "coherence-ratchet, structural_series.band_calibration, on record 2026-05-21. w=(p95−p5)/2 from the band table.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e11702c9bdbdeb2d7df08ee690591422a967551a655f9f45c3b288cd8340d0a9"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/band_calibration/RESULTS.md",
+          "at": "line 59"
+        }
+      },
+      "how": "the report says: | LLM internals (3 models) | 48 | 0.082 | 0.047 | [0.052, 0.136] | 0.042 | 7.34 – 19.25 |"
+    }
+  ],
+  "native": {
+    "id": "structural_series.band_calibration S4",
+    "label": "section"
+  }
+}

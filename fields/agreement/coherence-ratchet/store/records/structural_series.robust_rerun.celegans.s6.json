@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.celegans.s6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T19:19:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "All four pre-registered criteria were met. C1: p5 0.157 against a bar above 0.05. C2: p95 0.650 against below 0.90, and median k_eff 3.9 against above 1.5. C3: IQR 0.196 against at most 0.30, and max 0.872 against below 0.95. C4: 829 of 832 worms (99.6%) kept at least one class with ρ_deb > 0.05, against a bar of at least 60%.",
+  "about": {
+    "what": "method",
+    "name": "pre-registered criteria C1–C4"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun.celegans, on record 2026-05-21. 832 included worms, whole-brain debiased ρ; thresholds fixed before computing. PASS needs C1, C2 and C3; C4 is a rider.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "85f836197d5674f2c65b752956fbdd5bea1edec3672c4d9178fca9aa2c81428e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/celegans/RESULTS.md",
+          "at": "line 108"
+        }
+      },
+      "how": "the report says: C1 ∧ C2 ∧ C3 → **PASS**. C4 confirms the per-class banded structure"
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun.celegans S6",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.data_tcga.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T10:32:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "The pooled healthy median over the 6 primary cancers (300 pathway-values) was 0.338, against 0.27 reported by the earlier 5-cancer work.",
+  "about": {
+    "what": "world",
+    "name": "pooled healthy median"
+  },
+  "when": "coherence-ratchet, structural_series.data_tcga, on record 2026-05-21. GDC STAR-Counts log2(TPM+1), 6 primary cancers; the 0.27 comes from different cancers in the earlier Xena-based work",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6da156a00528fe8db2920cfbf4d1bbefbcdc460d4ea689a676ed9261e67e0a22"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/data_tcga/RESULT.md",
+          "at": "line 154"
+        }
+      },
+      "how": "the report says: The pooled healthy median here is **0.34**, higher than the existing\n   work's reported 0.27."
+    }
+  ],
+  "native": {
+    "id": "structural_series.data_tcga S7",
+    "label": "section"
+  }
+}

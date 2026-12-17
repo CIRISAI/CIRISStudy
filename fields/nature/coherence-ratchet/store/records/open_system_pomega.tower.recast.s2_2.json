@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "open_system_pomega.tower.recast.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-05-22T08:28:04-05:00",
+  "harvested": "2026-12-17",
+  "says": "The tower is a directed feed-forward chain, so there is no backward coupling and a greedy per-map sweep is a correct solver. The report treats this as the structural reason for the trivial result.",
+  "about": {
+    "what": "method",
+    "name": "greedy chain solver"
+  },
+  "when": "coherence-ratchet, open_system_pomega.tower.recast, on record 2026-05-22. Argued from the structure: tau(W_n) depends only on W_n and p_n, and p_n depends only on earlier maps.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "72af2b83637626edef58f15325a133e44a0ce73e29cfb13ff92cf0fc20af9b27"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/open_system_pomega/tower/recast/RESULTS.md",
+          "at": "line 66"
+        }
+      },
+      "how": "the report says: The tower is a **directed feed-forward chain**, not a frustrated loop."
+    }
+  ],
+  "native": {
+    "id": "open_system_pomega.tower.recast S2",
+    "label": "section"
+  }
+}

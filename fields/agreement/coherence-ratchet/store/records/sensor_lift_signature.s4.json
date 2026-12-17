@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sensor_lift_signature.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-20T09:51:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "Identity p was <.001 in four models and 0.21 for Llama-3.3-70B, whose identity d is +0.538. Statement p was 0.83 to 1.00 in all five models.",
+  "about": {
+    "what": "instrument",
+    "name": "per-category significance"
+  },
+  "when": "coherence-ratchet, sensor_lift_signature, on record 2026-05-20. One-sided Wilcoxon, alternative δ>0, per category, 20 pairs. Together models (Qwen, Llama) used top_logprobs capped at 5 versus 20 for OpenAI. The report marks some cells with an asterisk and does not define it.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1323fd26c9c32ecdbf84e18001e8a9413e2ed05370af1e755b11230a40795247"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/sensor_lift_signature/REPORT.md",
+          "at": "line 43"
+        }
+      },
+      "how": "the report says: | meta-llama/Llama-3.3-70B-Instruct-Turbo | 1.00 | 0.027 | 0.21 | 0.99 | <.001 | 1.00 |"
+    }
+  ],
+  "native": {
+    "id": "sensor_lift_signature S4",
+    "label": "section"
+  }
+}

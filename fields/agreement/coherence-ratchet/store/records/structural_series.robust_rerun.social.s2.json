@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.social.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T19:11:10-05:00",
+  "harvested": "2026-12-17",
+  "says": "The one real computation was re-deriving AM_total from its five component booleans for all 9 groups. All 9 matched, so AM_total equals the sum of its documented components in every row.",
+  "about": {
+    "what": "record",
+    "name": "AM_total field in social dataset"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun.social, on record 2026-05-21. Run on the 9-group social dataset from v1. The report says no raw signal, correlation matrix or surrogate exists to recompute.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8dd594125a67305d273e6333c965ef9c3f147863d189d64ba19186c1afa11019"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/social/RESULTS.md",
+          "at": "line 30"
+        }
+      },
+      "how": "the report says: re-deriving `AM_total` from its five component booleans for all 9 groups. Result: **all 9 consistent** (`AM_total_internally_consistent: true`)."
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun.social S2",
+    "label": "section"
+  }
+}

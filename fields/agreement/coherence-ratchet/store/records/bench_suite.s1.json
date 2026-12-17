@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "bench_suite.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-12T01:27:11-05:00",
+  "harvested": "2026-12-17",
+  "says": "After the cut, the measured decay rate was γ_cut = 1.965 ± 0.084 over five realizations (mean 2SE CI [1.889, 2.040]). The registered band was [1.972, 2.149], set from γ̂ = 2.061 before the cut. The CI overlaps the band, while the point estimate lies just below its lower edge. The report calls this 'inside the registered band' and gives the bet a PASS.",
+  "about": {
+    "what": "instrument",
+    "name": "rent-cut decay rate on the jitter-driven oscillator array"
+  },
+  "when": "coherence-ratchet, bench_suite, on record 2026-07-12. Oscillator array on real GPU timing jitter, ρ* = 0.30, five independent realizations. The band was registered before the cut. The plan's pass rule needs three things: γ_cut CI overlapping the band in at least 4 of 5 repeats, rent>0 and σ̂>0 while held, and rent→0 after the cut. The run code instead judged the 5-repeat mean 2SE CI against the band, and kept the per-run tally only for transparency.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "52388fcec22cbfdc14dd03fde6c5441e2c756118d2ba6324af06aeba65acafcd"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/bench_suite/SUMMARY.md",
+          "at": "line 14"
+        }
+      },
+      "how": "the report says: measured decay γ_cut = **1.965 ± 0.084**, mean 2SE CI [1.889, 2.040] — **inside the registered band**."
+    }
+  ],
+  "native": {
+    "id": "bench_suite S1",
+    "label": "section"
+  }
+}

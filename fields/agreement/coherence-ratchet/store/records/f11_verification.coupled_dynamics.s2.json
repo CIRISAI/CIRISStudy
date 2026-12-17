@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "f11_verification.coupled_dynamics.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-22T10:39:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "At g=1, q=1, N=4M, the independent control gave TC_genuine 0.00 at every R. Global parity gave about 1 bit at all R (0.999 at R=13), with tau_k falling 0.125 to 0.083 from R=9 to 13. Block parity gave 1,1,2,3,3,3.999 bits for R=3..13, with tau_k 0.375 to 0.333. Vouching gave R-1 bits with rho 1.000 and tau_k 1.000.",
+  "about": {
+    "what": "instrument",
+    "name": "run_coupled.py scaling run"
+  },
+  "when": "coherence-ratchet, f11_verification.coupled_dynamics, on record 2026-07-22. g=1, q=1, N=4M, R=3 to 13, bias-subtracted; null scatter <=0.0015 at R=13.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7d4669cc1e61034711a2a6fcada3f1997c2f4a0002bdd540a62ef62af12b49cc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/f11_verification/coupled_dynamics/SUMMARY.md",
+          "at": "line 65"
+        }
+      },
+      "how": "the report says: `block_parity` = floor(R/3) bits (**extensive — grows with R**); `vouching` = R-1 bits (all rungs locked equal)."
+    }
+  ],
+  "native": {
+    "id": "f11_verification.coupled_dynamics S2",
+    "label": "section"
+  }
+}

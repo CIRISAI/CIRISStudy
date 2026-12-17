@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_content.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-07-02T19:37:18-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report labels the result MIXED: 'partial / metric-dependent driver-tracking'. It cites the debiased ordinal rho of -0.74 and the raw k_eff_cov ordinal rho of -0.32. Elsewhere the report shows a positive within-session mean for raw k_eff_cov (+0.206, 0.62 of sessions above 0) and a significant drop for natural vs gratings on the fair readout (p=0.0123).",
+  "about": {
+    "what": "world",
+    "name": "driver tracking verdict"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_content, on record 2026-07-02. Rests on the pooled four-point ordinal test, the within-session tests over 21 sessions and the paired contrasts. The code's MIXED branch is reached when neither the CONTENT bar (ordinal rho > 0.5, within-session mean > 0.25, natural_vs_spont frac+ >= 0.65) nor the flat bar (|rho| < 0.4 and |within mean| < 0.25) is met. No plan was found for it.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "63c21db5c5897a38bddc50d6b7b5de44d1a1d68b46c9f0993656db0b87ee7276"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_content_summary.md",
+          "at": "line 40"
+        }
+      },
+      "how": "the report says: debiased rank ordinal rho=-0.74, raw k_eff_cov rho=-0.32: partial / metric-dependent driver-tracking."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_content S4",
+    "label": "section"
+  }
+}

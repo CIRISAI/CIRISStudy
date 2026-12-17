@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.corridor_dynamics.gpu.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T13:40:41-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the committed E4 results, under a swept synchronising stress, function (workload-detection latency, false-positive rate) degrades by more than 50% once k_eff drops below about 4.0 (keff_critical = 4.02; latency 4.02, FP 4.00).",
+  "about": {
+    "what": "record",
+    "name": "expE4_results.json"
+  },
+  "when": "coherence-ratchet, structural_series.corridor_dynamics.gpu, on record 2026-05-21. k_eff lowered by sweeping a synchronising stress; read from existing committed expE4_results.json, not re-run; descriptive only.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c0c55ca0c50554f02e7f85ffe8ef85b6e82e0bf79a2c205dd8b6a7236a749607"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/corridor_dynamics/gpu/RESULTS.md",
+          "at": "line 132"
+        }
+      },
+      "how": "the report says: E4 sweeps a synchronising stress and finds the system's function (workload-\ndetection latency, false-positive rate) degrades >50% once **k_eff drops below\n≈ 4.0**"
+    }
+  ],
+  "native": {
+    "id": "structural_series.corridor_dynamics.gpu S7",
+    "label": "section"
+  }
+}

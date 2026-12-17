@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_spikes.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-22T10:39:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "The published z was never referenced to a surrogate. _angvel_z returns a moving-block-bootstrap t-statistic on the data's own increments. The '~1.5 ceiling' was a synthetic OU calibrator, not a data-built null. The measured Poisson null is about 1.7.",
+  "about": {
+    "what": "record",
+    "name": "published z and ~1.5 ceiling"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_spikes, on record 2026-07-22. Correction C-1, from the 2026-07-22 re-check in macaque_poisson_null/.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "44f9367181838f2b4a477a5e81168371a3328f0ab6a4cc68873301525eb6938a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_spikes_summary.md",
+          "at": "line 9"
+        }
+      },
+      "how": "the report says: the published z was never referenced to a surrogate"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_spikes S0",
+    "label": "section"
+  }
+}

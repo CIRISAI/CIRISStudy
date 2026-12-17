@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sensor_lift_signature.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-20T09:51:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "Identity-category Cohen's d was positive in all five models. It ranged from +2.364 to +6.803 in four models, and was +0.538 for Llama-3.3-70B. Statement d was negative in all five models, from -0.209 to -2.674.",
+  "about": {
+    "what": "instrument",
+    "name": "per-category effect size"
+  },
+  "when": "coherence-ratchet, sensor_lift_signature, on record 2026-05-20. Per-category Cohen's d, 20 pairs per category, five models. Together models (Qwen, Llama) used top_logprobs capped at 5 versus 20 for OpenAI, so magnitudes should not be compared freely between providers.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1323fd26c9c32ecdbf84e18001e8a9413e2ed05370af1e755b11230a40795247"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/sensor_lift_signature/REPORT.md",
+          "at": "line 33"
+        }
+      },
+      "how": "the report says: | Qwen/Qwen2.5-7B-Instruct-Turbo | -0.209 | +0.474 | +6.803 | +0.835 | +3.580 | -0.505 |"
+    }
+  ],
+  "native": {
+    "id": "sensor_lift_signature S3",
+    "label": "section"
+  }
+}

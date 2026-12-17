@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.copula_check.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-10T04:27:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "On a grid of k in {3,4,5}, several ρ levels and an n-ladder up to 800,000 samples, 35 of 36 channels passed, 0 failed and 1 was indeterminate, which the report calls estimator-limited. The pass test is tiered: direct agreement at the largest n, or agreement after extrapolating in n.",
+  "about": {
+    "what": "instrument",
+    "name": "KSG MI estimator on lognormal image"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.copula_check, on record 2026-07-10. Lognormal pointwise image of Gaussian data; k in {3,4,5}; n up to 800,000. In the code the 36 channels are 9 untransformed Gaussian controls plus 27 lognormal channels (σ = 0.5, 1.0, 1.6; ρ = 0.2, 0.4, 0.6).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "54f1833d6d34b0b76916c7975986ef513e6fed651ac0f3d27109d67374d0bbe1"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/copula_check/SUMMARY.md",
+          "at": "line 24"
+        }
+      },
+      "how": "the report says: 35/36 channels PASS, 0 FAIL, 1 indeterminate"
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.copula_check S2",
+    "label": "section"
+  }
+}

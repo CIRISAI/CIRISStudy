@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.corridor_dynamics.gpu_blockpair.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T16:10:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report says G2 fails in all six block-fits, but its own table and the coded gate do not bear that out. G2 as pre-registered and coded tests convergence, r∞ in [-0.1, 0.3], A in [0.5, 1.5] and drop ≥ 0.3. By the table only two fits miss these: run 1 block 0 (r∞ 0.381) and run 3 block 1 (r∞ 0.362). The other four meet them. Low R² and overshoot below zero are not G2 criteria. G2 still fails overall, because every block must pass.",
+  "about": {
+    "what": "record",
+    "name": "report's claim that G2 fails in all six block-fits"
+  },
+  "when": "coherence-ratchet, structural_series.corridor_dynamics.gpu_blockpair, on record 2026-05-21. Reading the report's per-block table (3 runs x 2 blocks) against the G2 rule in measure_blockpair_gj.py and the pre-registration; all six fits are assumed to have converged, as the table gives fitted values for each",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "97d187cb6be677c685e7e8176bdbc25d0092a0f9ba8c1020d2ac30077e3ffccc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/corridor_dynamics/gpu_blockpair/RESULTS.md",
+          "at": "line 74"
+        }
+      },
+      "how": "the report says: Every block fails G2's real-fit conditions: R² ≈ 0.22–0.28"
+    }
+  ],
+  "native": {
+    "id": "structural_series.corridor_dynamics.gpu_blockpair S2",
+    "label": "section"
+  }
+}

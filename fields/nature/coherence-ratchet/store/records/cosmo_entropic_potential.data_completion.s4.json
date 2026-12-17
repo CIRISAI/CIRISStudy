@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.data_completion.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-11T14:45:01-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report lists these limits: θ* compression, not the full CMB likelihood; Ωm profiled; SNe duplicates between compilations not cross-checked, each used separately and never jointly; A_ISW numbers fetched, not re-derived; the family ranking uses DESI's ill-conditioned CPL-space crossing posterior, so it is a ranking, not a kill; the sne_only configuration is degenerate and reported as null by design.",
+  "about": {
+    "what": "method",
+    "name": "stated caveats"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.data_completion, on record 2026-07-11. Applies to the joint fits, ISW check and family ranking in this report. A note says the DES sensitivity script was run by the orchestrator after the agent idled, and that all numbers are executed output.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c54b7ed8c6d26bd2008abeb85c7bb3321b14e37ef6056b45b58065ff937c25e9"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/data_completion/SUMMARY.md",
+          "at": "line 64"
+        }
+      },
+      "how": "the report says: the family ranking uses DESI's CPL-space crossing\nposterior, which is itself ill-conditioned (the reason it's a ranking, not a kill)"
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.data_completion S4",
+    "label": "section"
+  }
+}

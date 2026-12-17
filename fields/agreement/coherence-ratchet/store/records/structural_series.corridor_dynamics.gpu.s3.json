@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.corridor_dynamics.gpu.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T13:40:41-05:00",
+  "harvested": "2026-12-17",
+  "says": "r(t) is the Pearson correlation between adjacent 5 s windows of one device's k_eff series. It starts at about 0.8–0.9 and the fit gives r∞ ≈ 0.000 ± 0.02.",
+  "about": {
+    "what": "instrument",
+    "name": "r(t) temporal autocorrelation of k_eff"
+  },
+  "when": "coherence-ratchet, structural_series.corridor_dynamics.gpu, on record 2026-05-21. Instrumented runs, single device, unmaintained after reset with step_with_noise(0.01). The report describes the definition but does not quote the code lines.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c0c55ca0c50554f02e7f85ffe8ef85b6e82e0bf79a2c205dd8b6a7236a749607"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/corridor_dynamics/gpu/RESULTS.md",
+          "at": "line 60"
+        }
+      },
+      "how": "the report says: r∞ ≈ 0.000 ± 0.02 confirms it\nrelaxes all the way to the chaos pole, not to a residual band."
+    }
+  ],
+  "native": {
+    "id": "structural_series.corridor_dynamics.gpu S3",
+    "label": "section"
+  }
+}

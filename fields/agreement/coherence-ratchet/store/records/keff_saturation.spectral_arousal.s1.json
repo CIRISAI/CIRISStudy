@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_arousal.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-02T18:03:45-05:00",
+  "harvested": "2026-12-17",
+  "says": "The comparison used 9 post-cardiac-arrest coma subjects (iCARE, of 10 files; 0432 dropped for a flat/saturated central window) and 13 awake subjects (26 recordings, eegmmidb eyes-open and eyes-closed baselines).",
+  "about": {
+    "what": "record",
+    "name": "datasets"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_arousal, on record 2026-07-02. iCARE 2023 scalp EEG vs PhysioNet eegmmidb resting baselines R01 and R02; different datasets.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "db4cd6152fe76634b6bb65b480651aa1b42c497668b14ff21dc197ed55bce799"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_arousal_summary.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: its central 60 s window (and everything past ~10 % of the record) is a flat/saturated block — 0 non-flat channels under the fixed central-window QC rule."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_arousal S1",
+    "label": "section"
+  }
+}

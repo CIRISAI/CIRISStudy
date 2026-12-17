@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_allen_cv.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-02T14:49:22-05:00",
+  "harvested": "2026-12-17",
+  "says": "The run gave a median noise_free_keff of 4.8 (range 1.0-37.1, 95% CI 4.2-11.6) against a framework ceiling of about 10. Dims above the strict surrogate ceiling had median 0 (range 0-2). The report calls this a lower bound for cross-neuron coordination, since surrogates preserve each neuron's power spectrum. The note says this k_eff is a level at fixed N from a subsample, not the system's.",
+  "about": {
+    "what": "world",
+    "name": "Allen cortex noise_free_keff"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_allen_cv, on record 2026-07-02. 21 real Allen sessions, N 21 to 240 neurons (a subsample), CV-positive spectrum, phase-randomized surrogates. The level is at fixed N and not a test of saturation.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "530909afb891de3ed7a46861851fb13b70d4a586b2e6615b957b379bce7d42fc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_allen_cv_summary.md",
+          "at": "line 25"
+        }
+      },
+      "how": "the report says: **noise_free_keff** (PR of the CV-positive spectrum): median **4.8** (range 1.0-37.1, 95% CI [4.2, 11.6]). Framework ceiling ~10."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_allen_cv S1",
+    "label": "section"
+  }
+}

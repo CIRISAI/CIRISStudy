@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "bench_suite.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-12T01:27:11-05:00",
+  "harvested": "2026-12-17",
+  "says": "The integral fluctuation theorem ⟨e^(−ΔS_tot)⟩ = 1 held at κ = 1 at both operating points, with values 0.988 [0.974, 1.003] and 1.002 [0.989, 1.018]. The Crooks slopes were 0.95 and 1.04, with overlapping CIs. The report treats this as one state-independent κ.",
+  "about": {
+    "what": "instrument",
+    "name": "single-κ fluctuation theorem on the jitter bath"
+  },
+  "when": "coherence-ratchet, bench_suite, on record 2026-07-12. Real-jitter OU array at two ρ* values (0.30 and 0.60 in the plan). For ideal Gaussian white noise with exact dynamics the identity is analytic. The test is whether real GPU jitter plus finite-dt discretization preserve it. The plan's addendum named the housekeeping-heat form as the observable, but the run code tested the direct total-entropy IFT CI together with the overlap of the Crooks CIs.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "52388fcec22cbfdc14dd03fde6c5441e2c756118d2ba6324af06aeba65acafcd"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/bench_suite/SUMMARY.md",
+          "at": "line 38"
+        }
+      },
+      "how": "the report says: The exact integral FT ⟨e^(−ΔS_tot)⟩ = 1 holds at **κ = 1** at both operating points\n(0.988 [0.974, 1.003] and 1.002 [0.989, 1.018])"
+    }
+  ],
+  "native": {
+    "id": "bench_suite S3",
+    "label": "section"
+  }
+}

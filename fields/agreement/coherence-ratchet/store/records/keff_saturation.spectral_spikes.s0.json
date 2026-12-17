@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_spikes.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-22T10:39:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "The |z| = 8.8 result at 20 ms survives a Poisson-count-matched null: 0 of 2000 surrogates reach it (outer z about +12.8). The count-matched null (1.66) is below the phase-randomized null it replaces (2.22).",
+  "about": {
+    "what": "instrument",
+    "name": "winding-rate |z| detector"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_spikes, on record 2026-07-22. Macaque MC_Maze_Small, 20 ms bins, 2000 Poisson-count-matched surrogates. The published z is a moving-block-bootstrap t-statistic on the data's own increments, not referenced to a surrogate. The 2.22 phase-randomized null holds at 20 ms and rises to 13.14 at 200 ms.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "44f9367181838f2b4a477a5e81168371a3328f0ab6a4cc68873301525eb6938a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_spikes_summary.md",
+          "at": "line 5"
+        }
+      },
+      "how": "the report says: 0 of 2000 surrogates reach it (outer z ≈ +12.8), and the count-matched\n> null (1.66) sits *below* the phase-randomized null it replaces (2.22)"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_spikes S0",
+    "label": "section"
+  }
+}

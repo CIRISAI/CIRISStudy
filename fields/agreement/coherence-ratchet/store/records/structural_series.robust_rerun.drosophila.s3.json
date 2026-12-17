@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.drosophila.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T19:08:26-05:00",
+  "harvested": "2026-12-17",
+  "says": "Debiasing lowered the per-rung median rho by 1.5% to 3.5%, comparing the raw median with the debiased median. The per-rung median surrogate floors were 0.023 to 0.098.",
+  "about": {
+    "what": "method",
+    "name": "phase-randomization debiasing"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun.drosophila, on record 2026-05-21. Walking-only data. Floor is the mean over 20 phase-randomized surrogates per recording, then the median across recordings. The percentages compare medians, not single recordings.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b635edffd007d2e9f91d0f197526f9462c2c44cb5a74d41ad5119670f0b6c7d3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/drosophila/RESULTS.md",
+          "at": "line 39"
+        }
+      },
+      "how": "the report says: The debiasing **does not change the conclusion at any rung.**"
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun.drosophila S3",
+    "label": "section"
+  }
+}

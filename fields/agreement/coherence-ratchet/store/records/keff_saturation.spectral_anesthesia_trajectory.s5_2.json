@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_anesthesia_trajectory.s5_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-09T16:21:13-05:00",
+  "harvested": "2026-12-17",
+  "says": "Propofol DB crossings were 128 s (winding, CI 115 to 250) and 183 s (circulation, CI 86 to 245), both CIs wide. Ketamine DB rose from awake to deep, winding 3.27 to 4.34 and circulation 5.56 to 6.86. Its detector crossings (46 s, 121 s) were scored spurious.",
+  "about": {
+    "what": "instrument",
+    "name": "DB axis levels and crossing times"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_anesthesia_trajectory, on record 2026-07-09. Chibi, one session per agent, broadband 1-100 Hz. Awake levels are Session1 medians. For ketamine the awake lead-in in Session2 is only about 3 windows, so the rise is a cross-sub-recording comparison. p-values are inflated by window overlap.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e240878683c5389d025d9f4b973527b8e7e2ce72395077f6986bd1cc75aaa21d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_anesthesia_trajectory_summary.md",
+          "at": "line 120"
+        }
+      },
+      "how": "the report says: | ketamine | DB winding (Axis 2a) | 3.27 | **4.34** ↑ | 0.32 | 1e-04 | *(spurious; no drop)* |"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_anesthesia_trajectory S5",
+    "label": "section"
+  }
+}

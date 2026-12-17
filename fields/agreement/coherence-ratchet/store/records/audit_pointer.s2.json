@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "audit_pointer.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-22T15:40:13-05:00",
+  "harvested": "2026-12-17",
+  "says": "Across the 10-cell g/J grid, the measured momentum shift δ⟨P_M⟩ had a median ratio of −0.59 to the AAV prediction 2λ·Var(P_M)·Im⟨A⟩_w, so it had the wrong sign. The report calls this ~40% magnitude.",
+  "about": {
+    "what": "instrument",
+    "name": "AAV momentum shift of the γM pointer"
+  },
+  "when": "coherence-ratchet, audit_pointer, on record 2026-05-22. Two-level adjacent-rung system, FFT-momentum γM pointer on a finite lattice, λ=0.002, 10-point g/J grid.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a393738689b804cee65ebd080be6e635ea6673d38c9c658d057d3e7e53ce7fb2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/audit_pointer/RESULTS.md",
+          "at": "line 57"
+        }
+      },
+      "how": "the report says: Across the g/J grid the **median ratio is −0.59** — wrong sign, ~40% magnitude. The AAV momentum-shift formula fails for this pointer."
+    }
+  ],
+  "native": {
+    "id": "audit_pointer S2",
+    "label": "section"
+  }
+}

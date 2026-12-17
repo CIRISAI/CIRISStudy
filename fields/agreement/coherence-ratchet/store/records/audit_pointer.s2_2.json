@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "audit_pointer.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-22T15:40:13-05:00",
+  "harvested": "2026-12-17",
+  "says": "The coordinate shift δ⟨Q_M⟩ tracked its AAV prediction, with a median ratio of +1.06 across the g/J grid.",
+  "about": {
+    "what": "instrument",
+    "name": "AAV coordinate shift of the γM pointer"
+  },
+  "when": "coherence-ratchet, audit_pointer, on record 2026-05-22. Same simulation, λ=0.002, 10-point g/J grid.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a393738689b804cee65ebd080be6e635ea6673d38c9c658d057d3e7e53ce7fb2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/audit_pointer/RESULTS.md",
+          "at": "line 59"
+        }
+      },
+      "how": "the report says: (δ⟨Q_M⟩ vs its AAV prediction: median ratio +1.06 — the *coordinate* shift does track Re⟨A⟩_w; only the momentum channel is broken.)"
+    }
+  ],
+  "native": {
+    "id": "audit_pointer S2",
+    "label": "section"
+  }
+}

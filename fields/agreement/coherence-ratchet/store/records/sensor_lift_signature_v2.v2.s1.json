@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sensor_lift_signature_v2.v2.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-20T09:51:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "The matrix gives these per-class verdicts: DSP PARTIAL, MetaCognitive FAIL, GoalFormation PASS, Uncertainty PASS, SurfaceReflexive PASS, ExternalReference PASS. MetaCognitive d values had mixed signs, from −0.51 to +0.89. DSP d ranged from +0.61 (sonnet) to +1.69 (llama).",
+  "about": {
+    "what": "world",
+    "name": "per-class d and verdicts"
+  },
+  "when": "coherence-ratchet, sensor_lift_signature_v2.v2, on record 2026-05-20. 112 cosine-matched instances, 5 models. The Sonnet column (e.g. DSP +0.61, MC +0.35) comes from sample-based KL at max_tokens=1, which the report says hits an instrumentation floor that caps its effect sizes from above.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ce46292c48a0015ee9b4ca7b5c8038fa23142738c86aebfcb6643fc46d17e203"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/sensor_lift_signature_v2/REPORT_v2.md",
+          "at": "line 14"
+        }
+      },
+      "how": "the report says: | meta_cognitive | −0.38 | +0.65 | −0.51 | +0.89 | +0.35 | **FAIL** |"
+    }
+  ],
+  "native": {
+    "id": "sensor_lift_signature_v2.v2 S1",
+    "label": "section"
+  }
+}

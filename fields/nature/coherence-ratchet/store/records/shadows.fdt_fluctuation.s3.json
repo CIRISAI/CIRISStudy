@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "shadows.fdt_fluctuation.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-05-22T16:06:49-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the corridor (m = 0.01) the ρ fluctuation spectrum is white in all three runs. Lorentzian R² was 0.0004, −0.024 and −0.073, the low/high-frequency power ratio was 1.83, 1.76 and 1.53, and the ACF τ was 0.75, 0.49 and 0.50 s. No slow feature near 47 s was seen.",
+  "about": {
+    "what": "instrument",
+    "name": "GPU corridor ρ spectrum"
+  },
+  "when": "coherence-ratchet, shadows.fdt_fluctuation, on record 2026-05-22. GPU oscillator array with maintenance term, ρ = r_ab, three corridor runs of 12 000 steps at 0.1 s per step.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b07bc5feb1c0617d7fe1b192ee97db3489c2c652fd05f2245c6088faeaeca03"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/shadows/fdt_fluctuation/RESULTS.md",
+          "at": "line 67"
+        }
+      },
+      "how": "the report says: R² ≈ 0 against a Lorentzian; the fit corner rails to the Nyquist frequency (meaningless); the low-frequency/high-frequency power ratio is ≈ 1.6"
+    }
+  ],
+  "native": {
+    "id": "shadows.fdt_fluctuation S3",
+    "label": "section"
+  }
+}

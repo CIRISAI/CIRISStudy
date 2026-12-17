@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-10T02:11:37-05:00",
+  "harvested": "2026-12-17",
+  "says": "Under linear growth S did not change with epoch. The largest relative deviation max |S(a)/S(1) - 1| over a in [0.1,1] was 7.5e-15 for the analytic matrix (S = 3.7589016914918) and 1.6e-15 for the sampled matrix (S = 109.6; 500 Gaussian realizations, 64 cells).",
+  "about": {
+    "what": "instrument",
+    "name": "s_of_a.py linear invariance"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential, on record 2026-07-10. Linear theory, flat LCDM, a in [0.1,1]. The random-field run used a 2048 Mpc/h box with 128 Mpc/h cells. It kept a 4^3 sub-block of the 16^3 grid to avoid an exact null eigenvector (min eigenvalue 0.0118, condition number 428).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "44716f69ca569db0292962efa0e5188dd0ed873f93fa409ecc0e70251243a40b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/SUMMARY.md",
+          "at": "line 92"
+        }
+      },
+      "how": "the report says: Both at machine precision (fig1)."
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential S3",
+    "label": "section"
+  }
+}

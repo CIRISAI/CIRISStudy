@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.s1_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T19:21:55-05:00",
+  "harvested": "2026-12-17",
+  "says": "For EEG the healthy debiased rho is 0.270. Seizure shifts it by +0.030 and coma by +0.20 to +0.23, both rigidity-leaning. The k_eff falls 6.5→5.6→3.3, and the report says the v1 text reproduces to 3 decimals.",
+  "about": {
+    "what": "record",
+    "name": "EEG debiased numbers"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun, on record 2026-05-21. EEG out-corridor substrate (CHB-MIT seizure, I-CARE coma); debiased rho with phase-randomized surrogate floor; participation-ratio k_eff. The report does not label which condition each k_eff value belongs to.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6e429935d63b7099a4ee593140b67b1233be32e7180ad45c6bb27b1c858d5aec"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/RESULTS.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: healthy 0.270, seizure +0.030, coma +0.20–0.23; k_eff 6.5→5.6→3.3"
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun S1",
+    "label": "section"
+  }
+}

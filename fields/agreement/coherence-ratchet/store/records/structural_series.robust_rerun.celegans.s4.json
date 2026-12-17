@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.celegans.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T19:19:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "Whole-brain median raw ρ is 0.357 and the median surrogate floor is 0.176. The median debiased ρ is 0.312, with a 5th percentile of 0.157, a 95th percentile of 0.650 and an IQR of 0.196. The median canonical k_eff is 3.9 (range 1.2–12.9).",
+  "about": {
+    "what": "world",
+    "name": "whole-brain debiased ρ and k_eff"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun.celegans, on record 2026-05-21. 832 worms, whole-brain level, debiased with 20 phase-randomized surrogates; k_eff is the participation ratio of the covariance spectrum.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "85f836197d5674f2c65b752956fbdd5bea1edec3672c4d9178fca9aa2c81428e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/celegans/RESULTS.md",
+          "at": "line 53"
+        }
+      },
+      "how": "the report says: median ρ drops 0.357 → 0.312, and the 5th percentile\nstays at 0.157 — well above the chaos cutoff (0.05)."
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun.celegans S4",
+    "label": "section"
+  }
+}

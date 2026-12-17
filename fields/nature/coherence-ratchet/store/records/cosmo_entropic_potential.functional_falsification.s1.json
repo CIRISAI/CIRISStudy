@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.functional_falsification.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-11T14:45:01-05:00",
+  "harvested": "2026-12-17",
+  "says": "Three alternatives are marked FAILS against DESI DR2. F2 marginal negentropy has chi2 13.3 (count) and 29.1 (mass), F3 variance has 15.0 (count) and 95.4 (mass), and the external PEDE model has 26.2, against LCDM 10.32. These three failing rows have w_today below -1 (F2 -1.08/-1.30, F3 -1.11/-1.77, PEDE -1.145) and no interior peak. F1 Shannon and F4 count are not marked FAILS; they sit mid-pack at chi2 9.83 to 10.22.",
+  "about": {
+    "what": "instrument",
+    "name": "F2, F3, F5 fits against DR2"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.functional_falsification, on record 2026-07-11. F2 and F3 are computed on the same TNG300-1 halo catalogs; PEDE is an external zero-parameter model, not built from the catalogs. All are mapped through rho_DE ∝ F(a) and fit to DESI DR2 BAO plus theta* anchor with two fitted parameters (Omega_m, scale). Single box, no supernovae.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "642783d4819c9230284edf792dca20f1c2a257c094606927495d003b97023ac8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/functional_falsification/SUMMARY.md",
+          "at": "line 24"
+        }
+      },
+      "how": "the report says: F3: variance σ² (count / mass) | −1.11 / −1.77 | none | 15.0 / 95.4 | 19.0 / 99.4 | **FAILS**"
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.functional_falsification S1",
+    "label": "section"
+  }
+}

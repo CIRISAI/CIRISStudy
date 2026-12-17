@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.tcga_debiased.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T21:25:53-05:00",
+  "harvested": "2026-12-17",
+  "says": "The run re-used the 7 on-disk TCGA cancers (THCA, LUSC, LIHC, HNSC, STAD, KIRP, KICH; 59,427 genes) with no synthetic data and no new GDC fetch. The floor was a per-gene permutation surrogate with N=20 draws, and debiased ρ = sqrt(max(raw² − floor², 0)). The report says the \"twelve-cancer\" phrasing combines this run with a prior disjoint 5-cancer set.",
+  "about": {
+    "what": "method",
+    "name": "debiased TCGA re-run design"
+  },
+  "when": "coherence-ratchet, structural_series.tcga_debiased, on record 2026-05-21. 7 on-disk cancers; STAR-Counts log2(TPM+1) matrices; permutation surrogate N=20 draws.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f41e84bdf803b4799392a50f2ce75af7a1d1d39caa94fa5a2e436f20bab89da4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/tcga_debiased/RESULTS.md",
+          "at": "line 18"
+        }
+      },
+      "how": "the report says: The fetch record is 7 cancers (THCA, LUSC, LIHC, HNSC, STAD, KIRP, KICH), not twelve; the \"twelve-cancer\" phrasing combines this run with a prior disjoint 5-cancer set."
+    }
+  ],
+  "native": {
+    "id": "structural_series.tcga_debiased S1",
+    "label": "section"
+  }
+}

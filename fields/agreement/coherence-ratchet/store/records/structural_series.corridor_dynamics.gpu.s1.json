@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.corridor_dynamics.gpu.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T13:40:41-05:00",
+  "harvested": "2026-12-17",
+  "says": "The three instrumented GPU runs gave a decay time τ = 46.7 ± 4.9 s for r(t), the temporal autocorrelation of one device's k_eff. This gives 1/τ = 0.0214 ± 0.0022 s⁻¹. The across-run SD is 4.1 s and the mean per-fit error is 2.6 s.",
+  "about": {
+    "what": "instrument",
+    "name": "r(t) decay time of GPU k_eff autocorrelation"
+  },
+  "when": "coherence-ratchet, structural_series.corridor_dynamics.gpu, on record 2026-05-21. Three instrumented runs only (n=3), RTX 4090 Laptop GPU, 2048 ossicles, 120 s at 10 Hz, unmaintained after reset. The six-run spread is 40.9–51.3 s. The report ties 46.7 s to the coupling regime, citing Exp 53.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c0c55ca0c50554f02e7f85ffe8ef85b6e82e0bf79a2c205dd8b6a7236a749607"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/corridor_dynamics/gpu/RESULTS.md",
+          "at": "line 13"
+        }
+      },
+      "how": "the report says: GPU-substrate corridor-exit rate  =  1/τ  =  0.0214 ± 0.0022  s⁻¹\n                  τ  =  46.7 ± 4.9 s   (across-run SD 4.1 s; mean per-fit error 2.6 s)"
+    }
+  ],
+  "native": {
+    "id": "structural_series.corridor_dynamics.gpu S1",
+    "label": "section"
+  }
+}

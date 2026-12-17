@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.tcga_debiased.s3_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T21:25:53-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report gives the sign-consistency of the debiased delta with the raw delta as 43–50 of 50 pathways per cancer, and calls the raw delta all-negative.",
+  "about": {
+    "what": "world",
+    "name": "sign consistency debiased vs raw"
+  },
+  "when": "coherence-ratchet, structural_series.tcga_debiased, on record 2026-05-21. Per cancer, 7 cancers, 50 Hallmark pathways each, tumour minus healthy debiased ρ, no significance gate. analyze.py counts only non-zero debiased deltas, so its denominator can be below 50.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f41e84bdf803b4799392a50f2ce75af7a1d1d39caa94fa5a2e436f20bab89da4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/tcga_debiased/RESULTS.md",
+          "at": "line 85"
+        }
+      },
+      "how": "the report says: Sign-consistency of the debiased delta against the\nall-negative raw delta is 43–50/50 per cancer."
+    }
+  ],
+  "native": {
+    "id": "structural_series.tcga_debiased S3",
+    "label": "section"
+  }
+}

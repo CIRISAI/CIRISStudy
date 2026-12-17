@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_zebrafish.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-07-02T16:06:50-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report body calls the result a falsification of the corridor claim. It cites PR that keeps climbing (beta_topdecade 0.006, PR at full N 34.2) and 1592 noise-free CV dims with k_eff 16.1 >> 10. A team-lead note that says it supersedes this verdict calls it a confirmation instead. The note says the body used the wrong criterion, a raw count of reproducible dims rather than k_eff. It also says PR saturates flat to full N (beta about 0) and the cross-validated alpha of about 1.4-1.6 is steep.",
+  "about": {
+    "what": "method",
+    "name": "k_eff saturation verdict"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_zebrafish, on record 2026-07-02. The body's verdict uses the whole recording of 71721 neurons across 9 visual conditions, with alpha 1.358. The note's alpha of 1.4-1.6 may come from the finalizer's within-condition 15,000-neuron subsample runs. The report does not say which.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b9ecdb2a22444872b9e4b272d87ce7a433667f502addfc39d0c7f4af727bd538"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_zebrafish_summary.md",
+          "at": "line 3"
+        }
+      },
+      "how": "the report says: That uses the WRONG criterion (raw reproducible-dim COUNT, not k_eff). By the\n> framework's saturation criterion the complete zebrafish brain is a CONFIRMATION"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_zebrafish S4",
+    "label": "section"
+  }
+}

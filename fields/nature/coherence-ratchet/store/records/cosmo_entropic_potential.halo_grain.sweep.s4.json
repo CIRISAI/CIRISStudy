@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.halo_grain.sweep.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-10T02:50:42-05:00",
+  "harvested": "2026-12-17",
+  "says": "With a covariance measured from the halo field (Ledoit-Wolf shrinkage, delta about 0.67-0.75), S still rises with an interior peak: 3^3 grid peak at z=1.05, 4^3 grid at z=0.77. w_global is about -1.0, and the report says the magnitude is not interpretable.",
+  "about": {
+    "what": "instrument",
+    "name": "measured-covariance variant"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.halo_grain.sweep, on record 2026-07-10. One config, 6 realizations, fixed-dimension grid (op_A-like channel, not extensive B-total).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "51e9724b3681286ff663e56d6296c03acc37369bb5f02b9cee2f3a92303f2fb7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/halo_grain/sweep/SUMMARY.md",
+          "at": "line 135"
+        }
+      },
+      "how": "the report says: swapping model-ξ for a measured covariance does NOT flip the sign.** `S`\nstill rises with an interior peak."
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.halo_grain.sweep S4",
+    "label": "section"
+  }
+}

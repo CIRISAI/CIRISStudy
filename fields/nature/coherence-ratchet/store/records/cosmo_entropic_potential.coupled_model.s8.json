@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.coupled_model.s8",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-11T14:45:01-05:00",
+  "harvested": "2026-12-17",
+  "says": "18 cells reached the PSD boundary, all on the most asymmetric vectors: 17 on asym_29 and 1 on pair25_x2. Two cases appear: B_stock/s2 at starvation (b=0.05-0.15, rho_g about 0.83-0.91) and C_rate/s1 across b=0.35-0.95 on asym_29.",
+  "about": {
+    "what": "instrument",
+    "name": "PSD boundary encounters"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.coupled_model, on record 2026-07-11. In the code, integration stops when min eig(G) falls to 1e-4 (PSD_TOL). This is a numerical threshold, not exact loss of positive-definiteness.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0661973915f5acf07e4e7735df8d068c04101e22b0e68710409cf3b76ee769b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/coupled_model/SUMMARY.md",
+          "at": "line 164"
+        }
+      },
+      "how": "the report says: All 18 are on the most-asymmetric vectors -- 17 on `asym_29` (2,9), 1 on `pair25_x2`"
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.coupled_model S8",
+    "label": "section"
+  }
+}

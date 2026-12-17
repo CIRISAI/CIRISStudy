@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "f11_verification.coupled_dynamics.s6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-22T10:39:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "On the pre-registered gates, independent failed G1 and G4 (diluting/empty). Global parity passed G1-G4 on raw TC only, since G4 is defined on raw TC. Its tau_k dilutes. Block parity passed on raw TC and the tau_k band. Vouching failed G2 and G3 (rho=1, tau_k=1), so it is Secondness.",
+  "about": {
+    "what": "method",
+    "name": "pre-registered gates G1-G4"
+  },
+  "when": "coherence-ratchet, f11_verification.coupled_dynamics, on record 2026-07-22. Scaling run at g=1, q=1, R=3 to 13. G4 is defined on raw TC_genuine. The noise-fragile and noise-robust labels come from the separate reliability sweep at q=0.9 and 0.7, not from the gates.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7d4669cc1e61034711a2a6fcada3f1997c2f4a0002bdd540a62ef62af12b49cc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/f11_verification/coupled_dynamics/SUMMARY.md",
+          "at": "line 142"
+        }
+      },
+      "how": "the report says: `global_parity` — G1-G4 ok on **raw** TC -> non-diluting-raw, but tau_k-diluting and noise-fragile (reported, not hidden)."
+    }
+  ],
+  "native": {
+    "id": "f11_verification.coupled_dynamics S6",
+    "label": "section"
+  }
+}

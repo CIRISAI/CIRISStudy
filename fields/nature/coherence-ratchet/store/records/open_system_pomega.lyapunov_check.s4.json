@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "open_system_pomega.lyapunov_check.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-10T02:11:37-05:00",
+  "harvested": "2026-12-17",
+  "says": "dS/dt is not single-signed. It is positive at 100% of steps from maxmix, 63% from plus_product and 42% from ghz_soft. D is non-increasing at 100% of steps from all three. Switching the Hamiltonian off does not restore S-monotonicity (29–56% wrong-sign steps).",
+  "about": {
+    "what": "instrument",
+    "name": "lindblad_entropic_flow.py"
+  },
+  "when": "coherence-ratchet, open_system_pomega.lyapunov_check, on record 2026-07-10. Baseline α = decay, γ_M = 0.5; three initial conditions; S_ss = 0.0146.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c59faa30663ac1795145ca303ca054572e3535df952f00a381dfac72f2102390"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/open_system_pomega/lyapunov_check/SUMMARY.md",
+          "at": "line 104"
+        }
+      },
+      "how": "the report says: `D(ρ‖ρ_ss)` **is** monotone non-increasing at 100% of steps from every IC — the true Lyapunov function."
+    }
+  ],
+  "native": {
+    "id": "open_system_pomega.lyapunov_check S4",
+    "label": "section"
+  }
+}

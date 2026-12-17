@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.oom_width.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T12:54:23-05:00",
+  "harvested": "2026-12-17",
+  "says": "The pre-registered test returned SCATTER. Criterion (a), every width in [0.6, 1.5] decades, failed: 5 of 7 corridors fell below 0.6 (fMRI 0.44, TCGA 0.59, C. elegans 0.16, CMB 0.23, A3+ 0.34). Criterion (b), sample std < 0.30 decade, passed with std 0.29. Widths range 0.16–1.00 decades, mean 0.49. Both criteria were required.",
+  "about": {
+    "what": "method",
+    "name": "pre-registered cluster criterion"
+  },
+  "when": "coherence-ratchet, structural_series.oom_width, on record 2026-05-21. 7 coordinated corridors under the pre-registered rule. Allen is excluded as a falsifier. Only g/J (1.00) and LLM (0.68) are in band. The g/J band was chosen as a decade wide by definition, as the report says elsewhere.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3a9fc664f05b8fee0c4e2b63ec8977730d14bd08ed9c0d62562dabedc9daad5d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/oom_width/RESULT.md",
+          "at": "line 48"
+        }
+      },
+      "how": "the report says: (a) every width in [0.6, 1.5] decades** — **FAIL.** 5 of 7 fall *below* 0.6"
+    }
+  ],
+  "native": {
+    "id": "structural_series.oom_width S4",
+    "label": "section"
+  }
+}

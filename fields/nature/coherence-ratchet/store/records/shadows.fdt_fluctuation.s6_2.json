@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "shadows.fdt_fluctuation.s6_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-05-22T16:06:49-05:00",
+  "harvested": "2026-12-17",
+  "says": "The run script's auto-verdict reported 'discrimination = True'. That test only checked that the three ρ means were distinct, which is not the shape discrimination the pre-registration asks for.",
+  "about": {
+    "what": "instrument",
+    "name": "auto-verdict discrimination test"
+  },
+  "when": "coherence-ratchet, shadows.fdt_fluctuation, on record 2026-05-22. fdt_fluctuation_gpu.py auto-verdict; it checks that the rounded ρ means are distinct.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b07bc5feb1c0617d7fe1b192ee97db3489c2c652fd05f2245c6088faeaeca03"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/shadows/fdt_fluctuation/RESULTS.md",
+          "at": "line 133"
+        }
+      },
+      "how": "the report says: The script's auto-verdict reported \"discrimination = True\", but that test only checked the three ρ means were distinct"
+    }
+  ],
+  "native": {
+    "id": "shadows.fdt_fluctuation S6",
+    "label": "section"
+  }
+}

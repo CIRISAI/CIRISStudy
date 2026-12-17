@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.tcga_debiased.s3_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T21:25:53-05:00",
+  "harvested": "2026-12-17",
+  "says": "Two figures in the report do not fit together. If every raw delta is negative and at least 43 of 50 debiased deltas keep that sign in each of the 7 cancers, the chaos-ward debiased deltas must number more than the 296 of 350 the report gives. The report does not note or explain the gap.",
+  "about": {
+    "what": "record",
+    "name": "sign-consistency vs ungated chaos-ward count"
+  },
+  "when": "coherence-ratchet, structural_series.tcga_debiased, on record 2026-05-21. 7 cancers with 50 pathways each (350 in all), ungated debiased deltas. The arithmetic assumes every raw delta is negative, as the report says, and a denominator of 50 per cancer. The report shows no per-cancer sign-consistency counts.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f41e84bdf803b4799392a50f2ce75af7a1d1d39caa94fa5a2e436f20bab89da4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/tcga_debiased/RESULTS.md",
+          "at": "line 83"
+        }
+      },
+      "how": "the report says: the all-cancer chaos-ward share of debiased deltas is\n296/350 (264/300 primary)"
+    }
+  ],
+  "native": {
+    "id": "structural_series.tcga_debiased S3",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sensor_lift_signature_v2.v2.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-20T09:51:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "Sonnet via OpenRouter sample-based KL at max_tokens=1, temperature 1 hit an instrumentation floor. Many records show kl_self = kl_base = 0.",
+  "about": {
+    "what": "instrument",
+    "name": "Sonnet sample-based KL"
+  },
+  "when": "coherence-ratchet, sensor_lift_signature_v2.v2, on record 2026-05-20. Sonnet sample-based path, first-token distribution only",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ce46292c48a0015ee9b4ca7b5c8038fa23142738c86aebfcb6643fc46d17e203"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/sensor_lift_signature_v2/REPORT_v2.md",
+          "at": "line 47"
+        }
+      },
+      "how": "the report says: Many sonnet records show `kl_self = kl_base = 0` (both empirical distributions collapse to single-point at the Laplace smoothing floor)."
+    }
+  ],
+  "native": {
+    "id": "sensor_lift_signature_v2.v2 S3",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_anesthesia_george.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-09T14:38:34-05:00",
+  "harvested": "2026-12-17",
+  "says": "The ordering of maintenance withdrawal before k_eff collapse could not be resolved in George. The midpoint crossings are on non-collapsing signals, and their CIs are very wide (propofol k_eff 128 s, CI [119,647]; ketamine winding 438 s, CI [62,455]).",
+  "about": {
+    "what": "method",
+    "name": "ordering analysis"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_anesthesia_george, on record 2026-07-09. George, both agents; midpoint-crossing time with block-bootstrap CI.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e86089daabbb6b965617c3d5b82e687c792e01f2bbb1b7469322f1f2e72217c0"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_anesthesia_george_summary.md",
+          "at": "line 102"
+        }
+      },
+      "how": "the report says: PF: k_eff \"cross\" 128 s CI[119,647]; KT: DB winding \"cross\" 438 s CI[62,455] — CIs span the whole induction"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_anesthesia_george S5",
+    "label": "section"
+  }
+}

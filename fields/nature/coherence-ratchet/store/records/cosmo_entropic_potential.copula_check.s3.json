@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.copula_check.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-10T04:27:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "Across the nonlinearity sweep, S_pearson read 3.1911 at σ = 0.05 and 0.3277 at σ = 1.6, a loss of about 90% of its value. The report's table lists a change of −2.861. That figure is not exactly the difference of the two listed endpoint values, which is slightly larger in size.",
+  "about": {
+    "what": "instrument",
+    "name": "S_pearson (−ln det C_pearson) over the σ ramp"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.copula_check, on record 2026-07-10. s_of_a cell geometry, 27 cells, 20 Mpc/h spacing, lognormal pointwise map, σ from 0.05 to 1.6. The two endpoint values are the empirical Pearson values in results.json. The code computes its decline statistic from the analytic Pearson curve, not from these empirical endpoints.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "54f1833d6d34b0b76916c7975986ef513e6fed651ac0f3d27109d67374d0bbe1"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/copula_check/SUMMARY.md",
+          "at": "line 40"
+        }
+      },
+      "how": "the report says: The Pearson functional loses 90% of its value across the nonlinearity"
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.copula_check S3",
+    "label": "section"
+  }
+}

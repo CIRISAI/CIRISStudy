@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_galaxy_gas.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-02T16:08:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the gas cell-by-cell matrix, the participation ratio (k_eff) is 5.83 for logρ, 8.43 for v_r and 4.84 for logT. Each stays flat from N'≈100 up to the full 511 cells. Modes clearing the phase-randomized surrogate number 2 for logρ, 3 for v_r and 2 for logT.",
+  "about": {
+    "what": "instrument",
+    "name": "gas Eulerian cell-correlation matrix of simulated galaxy"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_galaxy_gas, on record 2026-07-02. CAMELS IllustrisTNG L25n256 CV_0, main progenitor of subhalo 0. 8³ disk-aligned Eulerian grid, ±60 kpc/h, 511 cells populated in all snapshots. Only 16 snapshots, z=1.05 to 0, so PR is bounded by the T=16 ceiling. The report restricts to z≲1 because the galaxy is fragmented at higher z. It does not say the result holds earlier.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3164edd24ee57b8a117192652fd498fd1471a60de989dd14e6adbee7345f946b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_galaxy_gas_summary.md",
+          "at": "line 43"
+        }
+      },
+      "how": "the report says: PR plateaus well below the T=16 ceiling and stays flat as cells are added to the full 511; only 2–3 modes clear the phase-randomized surrogate."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_galaxy_gas S2",
+    "label": "section"
+  }
+}

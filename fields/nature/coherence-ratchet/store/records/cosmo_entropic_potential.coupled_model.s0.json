@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.coupled_model.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-11T14:45:01-05:00",
+  "harvested": "2026-12-17",
+  "says": "The closed-form two-level spectrum matched numpy.eigvalsh on explicit matrices over 2160 grid cells (D <= 60) plus 2000 random heterogeneous draws. Max |k_eff difference| was 2.8e-14, max |-lndet difference| was 7e-12, and the PSD diagnostic matched to 3e-15.",
+  "about": {
+    "what": "instrument",
+    "name": "closed-form two-level spectrum"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.coupled_model, on record 2026-07-11. Grid cells with D <= 60 and 2000 random heterogeneous draws. The report doesn't say what D the random draws used.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0661973915f5acf07e4e7735df8d068c04101e22b0e68710409cf3b76ee769b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/coupled_model/SUMMARY.md",
+          "at": "line 30"
+        }
+      },
+      "how": "the report says: max |k_eff_closed - numpy| = 2.8e-14, max |-lndet_closed - numpy| = 7e-12"
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.coupled_model S0",
+    "label": "section"
+  }
+}

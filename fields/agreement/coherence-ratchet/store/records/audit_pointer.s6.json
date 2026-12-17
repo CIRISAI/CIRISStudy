@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "audit_pointer.s6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-05-22T15:40:13-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report concludes the audit-pointer observable fails harder than w3's direct observable. w3 failed from noise (1/48 cells passed the gate); this one fails structurally in the apparatus. This simulation has no sampling noise.",
+  "about": {
+    "what": "method",
+    "name": "audit pointer versus w3 direct observable"
+  },
+  "when": "coherence-ratchet, audit_pointer, on record 2026-05-22. Compares this exact simulation to w3's earlier result as reported here.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a393738689b804cee65ebd080be6e635ea6673d38c9c658d057d3e7e53ce7fb2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/audit_pointer/RESULTS.md",
+          "at": "line 164"
+        }
+      },
+      "how": "the report says: w3 was blocked by noise; the audit pointer is blocked by the geometry of the construction."
+    }
+  ],
+  "native": {
+    "id": "audit_pointer S6",
+    "label": "section"
+  }
+}

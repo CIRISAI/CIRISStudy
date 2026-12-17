@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "shadows.fdt_fluctuation.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-05-22T16:06:49-05:00",
+  "harvested": "2026-12-17",
+  "says": "In Qwen2.5-0.5B, the within-layer attention-head ρ was 0.022, 0.027 and 0.029 for corridor, rigidity and chaos decoding. It stayed pinned near zero and did not discriminate the regimes (pole_discrimination = False).",
+  "about": {
+    "what": "instrument",
+    "name": "LLM attention-head ρ"
+  },
+  "when": "coherence-ratchet, shadows.fdt_fluctuation, on record 2026-05-22. Qwen2.5-0.5B, real weights, 512-token runway, mid-stack layer; corridor T = 0.8, rigidity greedy, chaos T = 2.0.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4b07bc5feb1c0617d7fe1b192ee97db3489c2c652fd05f2245c6088faeaeca03"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/shadows/fdt_fluctuation/RESULTS.md",
+          "at": "line 139"
+        }
+      },
+      "how": "the report says: The within-layer attention-head correlation ρ sat at 0.022 / 0.027 / 0.029 for corridor / rigidity / chaos decoding — pinned near zero, no discrimination"
+    }
+  ],
+  "native": {
+    "id": "shadows.fdt_fluctuation S7",
+    "label": "section"
+  }
+}

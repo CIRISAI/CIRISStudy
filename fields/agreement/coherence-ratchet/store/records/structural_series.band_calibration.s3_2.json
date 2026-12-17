@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.band_calibration.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T20:37:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "GPU was left out of the static-band pool because the files in corridor_dynamics/gpu* are corridor-exit relaxation runs (k_eff / r decaying after a perturbation). There is no healthy in-corridor ρ distribution on disk. The report says this is by construction, not a data gap.",
+  "about": {
+    "what": "record",
+    "name": "GPU files in corridor_dynamics/gpu*"
+  },
+  "when": "coherence-ratchet, structural_series.band_calibration, on record 2026-05-21. Based on reading the corridor_dynamics/gpu* files on disk; GPU supplies dρ/dt dynamics, not a static band.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e11702c9bdbdeb2d7df08ee690591422a967551a655f9f45c3b288cd8340d0a9"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/band_calibration/RESULTS.md",
+          "at": "line 42"
+        }
+      },
+      "how": "the report says: There is no healthy in-corridor ρ distribution on disk."
+    }
+  ],
+  "native": {
+    "id": "structural_series.band_calibration S3",
+    "label": "section"
+  }
+}

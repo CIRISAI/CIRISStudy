@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sensor_lift_signature_v2.v2.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-20T09:51:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "v1 DSP d ranged 2.36–6.80 (4 of 5 models). v2 DSP d ranged 0.61–1.69 (5 of 5). v1 Statement d was negative across 5 models (−0.21 to −2.67), against v2 SurfaceReflexive −0.34 to +0.31. Both overall verdicts were PARTIAL, but on different grounds.",
+  "about": {
+    "what": "record",
+    "name": "v1 vs v2 comparison"
+  },
+  "when": "coherence-ratchet, sensor_lift_signature_v2.v2, on record 2026-05-20. v1 used edit-distance matching and v2 cosine matching. The table lists v2 as 4 vendors and 5 models, while the plan says five vendors. Sonnet's v2 d is floor-limited.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ce46292c48a0015ee9b4ca7b5c8038fa23142738c86aebfcb6643fc46d17e203"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/sensor_lift_signature_v2/REPORT_v2.md",
+          "at": "line 61"
+        }
+      },
+      "how": "the report says: v1 missed aggregate threshold; v2 misses one specific per-class threshold (DSP magnitude)."
+    }
+  ],
+  "native": {
+    "id": "sensor_lift_signature_v2.v2 S4",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.eeg.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T19:07:36-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report lists seizure durations of 27, 40, 51, 90, 93 and 101 s, median 70.5 s, all under 2 min. This persistence reading is carried over unchanged from v1. This re-run does not re-test it.",
+  "about": {
+    "what": "world",
+    "name": "seizure duration"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun.eeg, on record 2026-05-21. 6 CHB-MIT chb01 seizures. Coma persistence is by construction (ventilation, temperature management, sedation). The values were reported for completeness, not re-analysed.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "eb1b338cb79f3a8c3947c9162896715c9610779b43eda7f546586d91ec07c07c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/eeg/RESULTS.md",
+          "at": "line 100"
+        }
+      },
+      "how": "the report says: This re-run does not re-litigate persistence; it concerns only the ρ estimator. The paper-v1 persistence reading is untouched."
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun.eeg S7",
+    "label": "section"
+  }
+}

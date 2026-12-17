@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.thirdness.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-22T10:39:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report's caveats say R=4 is near the NGP grid scale (cell about 3.2 Mpc/h), so its magnitude is doubtful, and call R=8 the clean detection. They say the copula-bispectrum cross-check was specified but not run, and that halo tracers are biased. They call for a sub-volume jackknife, which Result 2 then ran.",
+  "about": {
+    "what": "method",
+    "name": "estimator caveats"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.thirdness, on record 2026-07-22. Single TNG300-1 box with NGP assignment. The banner contradicts the claim that no caveat touches the detection: CIC anti-aliasing halves R8 and the surrogate was the wrong null.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e8b0554def95f746b5f4365ee4629f72a1438e4ede8f382b1ebc1e5792773733"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/thirdness/SUMMARY.md",
+          "at": "line 80"
+        }
+      },
+      "how": "the report says: **R=4 is near the NGP grid scale (cell ≈ 3.2 Mpc/h)** — aliasing could differ between clustered real and phase-random surrogate fields"
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.thirdness S5",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "corridor_ceiling.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-11T14:45:01-05:00",
+  "harvested": "2026-12-17",
+  "says": "Under N1 (D=I, actuated drive ‖QC⁻¹‖_F² ≤ P), σ_max scales as (1−ρ) and falls to about 2% of its ρ=0.1 value by the pole. Under N3 (bare stirring Tr[QᵀQ] ≤ P), σ_max scales as 1/(1−ρ) for k≥3 and as 1/(1−ρ²) for k=2, and rises about 25–50×. Under N2 (spectral bound ‖B‖₂ ≤ b, b=3), σ_max declines, then hits an infeasibility wall at ρ=0.667=1−1/b. The report says the trend is uniform across k from 2 to 50.",
+  "about": {
+    "what": "model",
+    "name": "σ_max under N1, N2, N3"
+  },
+  "when": "coherence-ratchet, corridor_ceiling, on record 2026-07-11. Equicorrelation OU with Kish covariance; k in {2,3,5,10,50}; N1 and N3 at fixed budget P, N2 at fixed timescale b=3; ratios read from ρ=0.1 to the pole end of the grid.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "34af0e882a6de6b1c037284ea6f3cf5eb30435042e37c4d097f9e1e6b5000387"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/corridor_ceiling/SUMMARY.md",
+          "at": "line 40"
+        }
+      },
+      "how": "the report says: N1 falls to ~2% of its ρ=0.1 value by the pole; N3\nrises ~25–50×. N2 (b=3) declines then hits an infeasibility wall at ρ=0.667 = 1−1/b."
+    }
+  ],
+  "native": {
+    "id": "corridor_ceiling S3",
+    "label": "section"
+  }
+}

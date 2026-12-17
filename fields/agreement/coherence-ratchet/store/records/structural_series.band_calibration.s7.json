@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.band_calibration.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-05-21T20:37:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "The pooled band [0.13, 0.45] is close to the framework's quoted corridor (0.1, 0.43), but the report calls this only a consistency check, not a derivation. Attractor bounds remain gated on per-substrate dρ/dt.",
+  "about": {
+    "what": "value",
+    "name": "pooled band vs quoted corridor"
+  },
+  "when": "coherence-ratchet, structural_series.band_calibration, on record 2026-05-21. Static band only; the quoted corridor is inherited from the GPU substrate.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e11702c9bdbdeb2d7df08ee690591422a967551a655f9f45c3b288cd8340d0a9"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/band_calibration/RESULTS.md",
+          "at": "line 117"
+        }
+      },
+      "how": "the report says: but that closeness is a consistency check, not a derivation."
+    }
+  ],
+  "native": {
+    "id": "structural_series.band_calibration S7",
+    "label": "section"
+  }
+}

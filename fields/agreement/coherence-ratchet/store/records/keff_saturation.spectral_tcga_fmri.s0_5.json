@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_tcga_fmri.s0_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-02T14:38:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "In TCGA with samples as units, there was one giant eigenvalue (about N) then a flat bulk, with 4–9 spikes and PR 1.11–1.18. The spike count was 4 at N=329 and 9 at N=1218.",
+  "about": {
+    "what": "world",
+    "name": "TCGA sample-orientation spectrum"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_tcga_fmri, on record 2026-07-02. TCGA, samples as units, N from 329 to 1218.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6a02efa5f81491b8ad467e0b7f17c2d6410a67dee29dd6d6dfbb4a613673311c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_tcga_fmri_summary.md",
+          "at": "line 11"
+        }
+      },
+      "how": "the report says: 1 giant eigenvalue (~N) then flat MP bulk, 4–9 spikes, PR 1.11–1.18**; spike count NOT growing with N (N=329→4, N=1218→9)"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_tcga_fmri S0",
+    "label": "section"
+  }
+}

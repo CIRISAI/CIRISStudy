@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.allen_keff_retest.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-05-21T20:43:36-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report finds the pre-registered corridor branch met: k_eff_emp is bounded, well below N and well above 1. Median k_eff_emp is 9.73 against median N of 126, about 13 times lower, and no session collapsed to 1 or reached k_eff_emp ≈ N.",
+  "about": {
+    "what": "method",
+    "name": "pre-registered corridor verdict"
+  },
+  "when": "coherence-ratchet, structural_series.allen_keff_retest, on record 2026-05-21. The same 25 spontaneous-epoch sessions. The plan's corridor branch was 'bounded range well below N and well above 1', with no numeric bar. The closest session to N has k_eff_emp/N of 0.876 with 22 neurons.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a93bf78286f13331313e41ef0517b2e2541c3409f3f1b873ea728a9429103dad"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/allen_keff_retest/RESULTS.md",
+          "at": "line 78"
+        }
+      },
+      "how": "the report says: Median `k_eff_emp` = 9.73 against median N = 126 — a factor of ~13 compression. Not one session has `k_eff_emp` collapse to 1 (rigidity) and not one has `k_eff_emp` ≈ N (chaos)."
+    }
+  ],
+  "native": {
+    "id": "structural_series.allen_keff_retest S4",
+    "label": "section"
+  }
+}

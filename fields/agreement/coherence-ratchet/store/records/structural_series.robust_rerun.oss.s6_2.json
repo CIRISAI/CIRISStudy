@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.oss.s6_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-05-21T19:11:10-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report concludes that Mode (iii) is empty (0/15) and that v1's three-mode finding stands. The first run reported FAIL on Tenacity. The 0/15 holds after an adjudication test added after that run: Tenacity's trailing-104-week distinct-author count (85) moved it to Mode (ii).",
+  "about": {
+    "what": "method",
+    "name": "Mode (iii) = 0 verdict after rubric amendment"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun.oss, on record 2026-05-21. Under the amended rubric that counts active maintenance of any provenance as γM(t). The script sends a Mode (iii) candidate to Mode (ii) when it has 5 or more distinct authors in the trailing 104 weeks. Tenacity's weekly pattern is still non-corridor (rigid_w 0.47, multi_w 0.15).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e0539964d2a4eb666663042e649da0a971a1133d681a5ad55e791a09580e7e80"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/oss/RESULTS.md",
+          "at": "line 87"
+        }
+      },
+      "how": "the report says: The one rubric-edge case (Tenacity) was\na pre-registration specification gap, adjudicated transparently on an\northogonal measure, and resolved to Mode (ii)."
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun.oss S6",
+    "label": "section"
+  }
+}

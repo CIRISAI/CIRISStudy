@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_grayscreen_db.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-09T14:38:34-05:00",
+  "harvested": "2026-12-17",
+  "says": "For drifting gratings, phase-randomizing the same data gave winding |z| 17.11, above the real 6.21, so the report treats gratings winding as corrupted and uses circulation only (real 15.92 vs null 1.13). Winding null ceilings were clean for spontaneous (1.24) and movie (1.41).",
+  "about": {
+    "what": "instrument",
+    "name": "winding estimator"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_grayscreen_db, on record 2026-07-09. Session 721123822, 403 VIS units, 20 ms bins; gratings T=34179, spontaneous T=15063, movie T=30026. Gratings winding is left out of the verdict.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "139b6b774c83079a92119fd463c0841fffacdb16acb103751d0a662a27ef517f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_grayscreen_db_summary.md",
+          "at": "line 67"
+        }
+      },
+      "how": "the report says: phase-randomizing the\n  same data gives winding \\|z\\| = **17.11 > the real 6.21**"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_grayscreen_db S3",
+    "label": "section"
+  }
+}

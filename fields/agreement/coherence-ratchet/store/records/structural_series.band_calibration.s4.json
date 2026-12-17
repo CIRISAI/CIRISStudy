@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.band_calibration.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T20:37:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "Median debiased ρ (ρ_mid) is 0.312 for C. elegans (832 worms over 12 studies), 0.331 for Drosophila (57 recordings), 0.269 for EEG interictal (1324 10 s windows), 0.266 for fMRI (139 control subjects) and 0.082 for LLM internals (48 transformer layers over 3 models). The counts are of different units, not of comparable independent subjects.",
+  "about": {
+    "what": "world",
+    "name": "per-substrate debiased ρ medians"
+  },
+  "when": "coherence-ratchet, structural_series.band_calibration, on record 2026-05-21. Debiased ρ values on disk; noise floor is phase-randomized (neural, EEG, fMRI) or per-unit shuffle (LLM), removed in quadrature.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e11702c9bdbdeb2d7df08ee690591422a967551a655f9f45c3b288cd8340d0a9"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/band_calibration/RESULTS.md",
+          "at": "line 55"
+        }
+      },
+      "how": "the report says: | C. elegans (whole-brain) | 832 | 0.312 | 0.196 | [0.157, 0.650] | 0.246 | 1.54 – 6.38 |"
+    }
+  ],
+  "native": {
+    "id": "structural_series.band_calibration S4",
+    "label": "section"
+  }
+}

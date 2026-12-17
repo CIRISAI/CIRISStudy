@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.data_tcga.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T10:32:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "In all 7 cancers healthy |ρ| was off both poles (p90 at most 0.53, p10 at least 0.20) and tightly spread (IQR 0.078–0.125, all ≤0.15), so criteria (a), (b) and (c) held for all 7. Criterion (d), median within [0.17,0.35], failed for STAD (0.374) and KIRP (0.377), so those two were labelled BROAD-SPREAD. Four primary cancers (THCA, LUSC, LIHC, HNSC) met all four criteria.",
+  "about": {
+    "what": "world",
+    "name": "healthy-tissue pathway |ρ| band"
+  },
+  "when": "coherence-ratchet, structural_series.data_tcga, on record 2026-05-21. Healthy/matched-normal tissue, 50 Hallmark pathways per cancer, GDC STAR-Counts log2(TPM+1); KICH was BAND-CONSISTENT but its tumor n was insufficient",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6da156a00528fe8db2920cfbf4d1bbefbcdc460d4ea689a676ed9261e67e0a22"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/data_tcga/RESULT.md",
+          "at": "line 55"
+        }
+      },
+      "how": "the report says: The two BROAD-SPREAD verdicts (STAD, KIRP) fail criterion **(d) only**:\ntheir healthy median (0.374, 0.377) sits just above the recalibrated A3+\nband ceiling of 0.35."
+    }
+  ],
+  "native": {
+    "id": "structural_series.data_tcga S2",
+    "label": "section"
+  }
+}

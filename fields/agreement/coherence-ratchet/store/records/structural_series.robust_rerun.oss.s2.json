@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.oss.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T19:11:10-05:00",
+  "harvested": "2026-12-17",
+  "says": "Re-deriving rigid_w and multi_w independently from the 15 raw commit JSONs matched v1 for all 15 repos, to the rounding precision v1 reported. The recomputation confirmed v1 and corrected nothing.",
+  "about": {
+    "what": "instrument",
+    "name": "rigid_w and multi_w proxy computation"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun.oss, on record 2026-05-21. Recomputed from the 15 raw GitHub commit JSONs, using the v1 proxy definitions.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e0539964d2a4eb666663042e649da0a971a1133d681a5ad55e791a09580e7e80"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/oss/RESULTS.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: all 15 repos' `rigid_w` and `multi_w` match v1 to the rounding precision v1 reported (`all_proxy_metrics_match_v1: true`)."
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun.oss S2",
+    "label": "section"
+  }
+}

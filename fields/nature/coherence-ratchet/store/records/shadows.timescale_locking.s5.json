@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "shadows.timescale_locking.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-05-22T15:53:41-05:00",
+  "harvested": "2026-12-17",
+  "says": "The plan wrote the quantity as g/J. The report instead computes the lock number g·J, because J is a time and g is a rate. It applies the same band [0.3, 3] and calls this a notation clarification, not a change to the test or the band.",
+  "about": {
+    "what": "method",
+    "name": "g/J versus g·J"
+  },
+  "when": "coherence-ratchet, shadows.timescale_locking, on record 2026-05-22. Applied to both the OSS and social data. The change was made when the results were written, after the plan. The plan does not mention g·J.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "774f50f55574a9e5212b1868f77d2c0d03dc9244b91b40fec011e12772d74ba5"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/shadows/timescale_locking/RESULTS.md",
+          "at": "line 108"
+        }
+      },
+      "how": "the report says: We report `g·J` and apply the pre-registered O(1) band [0.3, 3] to it. This is a notation clarification, not a redefinition of the test or the band."
+    }
+  ],
+  "native": {
+    "id": "shadows.timescale_locking S5",
+    "label": "section"
+  }
+}

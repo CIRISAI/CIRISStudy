@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_cosmo.s6_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-02T15:23:03-05:00",
+  "harvested": "2026-12-17",
+  "says": "Re-tiling at 48 Mpc/h (N=64, T=192) gave beta 0.675, alpha 0.636, PR 36.8. At 60 Mpc/h (N=64, T=85) it gave beta 0.580, alpha 0.753, PR 30.3. The report says all tilings give the same regime, with beta about 0.58-0.68 and alpha about 0.64-0.75 throughout.",
+  "about": {
+    "what": "world",
+    "name": "SDSS re-tiling robustness check"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_cosmo, on record 2026-07-02. Same SDSS wedge, re-tiled at 48 and 60 Mpc/h with N=64; the 50 Mpc/h tiling (N=125) is the main run.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "32d02ac05f3d641103cb989d748fa5a586baadba98ce286f994c4469a62a9cec"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_cosmo_summary.md",
+          "at": "line 86"
+        }
+      },
+      "how": "the report says: re-tiling at other resolutions gives the same regime -- 48 Mpc/h (N=64,T=192): beta=0.675, alpha=0.636, PR=36.8"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_cosmo S6",
+    "label": "section"
+  }
+}

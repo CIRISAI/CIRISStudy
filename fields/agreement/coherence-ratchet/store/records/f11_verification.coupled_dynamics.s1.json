@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "f11_verification.coupled_dynamics.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-22T10:39:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the model, disjoint 3-body parity blocks gave raw TC that grew with R (3.00 bits at R=9, 3.999 at R=13). Their tau_k was 0.375 at R=9 and 0.333 at R=13, inside the (0.10, 0.43) band, and pairwise rho was about 0.0005. Global parity gave raw TC of about 1 bit at all R, but its tau_k fell from 0.125 to 0.083.",
+  "about": {
+    "what": "model",
+    "name": "block_parity coupling"
+  },
+  "when": "coherence-ratchet, f11_verification.coupled_dynamics, on record 2026-07-22. Model coupling only, not real dynamics. g=1, q=1 (perfect management), N=4M, R=3 to 13, bias-subtracted against a shuffled null. tau_k is the only coordinate with a defined band; corridor bounds on the raw TC scale are uncalibrated, so 'in-corridor' is measure-relative.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7d4669cc1e61034711a2a6fcada3f1997c2f4a0002bdd540a62ef62af12b49cc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/f11_verification/coupled_dynamics/SUMMARY.md",
+          "at": "line 33"
+        }
+      },
+      "how": "the report says: is non-diluting on **both** measures (raw TC extensive; tau_k ~ 0.30-0.38 **inside (0.10, 0.43)**), has rho ~ 0, is not rigidity, **and is robust to per-rung noise**."
+    }
+  ],
+  "native": {
+    "id": "f11_verification.coupled_dynamics S1",
+    "label": "section"
+  }
+}

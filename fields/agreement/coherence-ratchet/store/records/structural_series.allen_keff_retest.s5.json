@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.allen_keff_retest.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T20:43:36-05:00",
+  "harvested": "2026-12-17",
+  "says": "The two observables disagree: k_eff_kish has median 23.48 and k_eff_emp has median 9.73 across the 25 sessions.",
+  "about": {
+    "what": "instrument",
+    "name": "k_eff_kish vs k_eff_emp"
+  },
+  "when": "coherence-ratchet, structural_series.allen_keff_retest, on record 2026-05-21. Same 25 sessions. k_eff_kish = N/(1 + rho_deb·(N−1)), where rho_deb is the mean |pairwise corr| debiased by a phase-randomized surrogate floor.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a93bf78286f13331313e41ef0517b2e2541c3409f3f1b873ea728a9429103dad"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/allen_keff_retest/RESULTS.md",
+          "at": "line 105"
+        }
+      },
+      "how": "the report says: `k_eff_kish` (median 23.48) and `k_eff_emp` (median 9.73) do not agree"
+    }
+  ],
+  "native": {
+    "id": "structural_series.allen_keff_retest S5",
+    "label": "section"
+  }
+}

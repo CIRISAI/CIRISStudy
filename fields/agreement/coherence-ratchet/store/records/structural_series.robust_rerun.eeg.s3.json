@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.eeg.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T19:07:36-05:00",
+  "harvested": "2026-12-17",
+  "says": "Debiased rho means are 0.270 for healthy interictal (1324 windows), 0.300 for seizure (39), 0.496 for coma Good (60) and 0.474 for coma Poor (117). Debiased displacements from interictal are +0.030, +0.226 and +0.204. Raw v1 numbers were reproduced to 3 decimals.",
+  "about": {
+    "what": "instrument",
+    "name": "debiased rho estimator"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun.eeg, on record 2026-05-21. CHB-MIT chb01 and 6 I-CARE patients, 10-s windows; interictal count is 1324 vs v1's 1322 because of the canonical estimator's 4-valid-channel gate.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "eb1b338cb79f3a8c3947c9162896715c9610779b43eda7f546586d91ec07c07c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/eeg/RESULTS.md",
+          "at": "line 39"
+        }
+      },
+      "how": "the report says: Seizure / ictal (CHB-MIT) | 39 | 0.316 | **0.300** | 0.098 | +0.034 | **+0.030** | 5.61"
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun.eeg S3",
+    "label": "section"
+  }
+}

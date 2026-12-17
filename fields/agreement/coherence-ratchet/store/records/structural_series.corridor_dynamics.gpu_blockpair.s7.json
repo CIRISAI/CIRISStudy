@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.corridor_dynamics.gpu_blockpair.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T16:10:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "The debiased cross-block coupling g was 0.0044 and 0.0088 in runs 1 and 2. In run 3 it was 0.0000, because raw g (0.0011) fell below its shuffle floor (0.0023). G4 passed in 2 of 3 runs. g_raw was about 0.001-0.01.",
+  "about": {
+    "what": "instrument",
+    "name": "cross-block coupling g"
+  },
+  "when": "coherence-ratchet, structural_series.corridor_dynamics.gpu_blockpair, on record 2026-05-21. 3 resets; lagged predictive coupling with block-shuffle debiasing, 50 shuffles",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "97d187cb6be677c685e7e8176bdbc25d0092a0f9ba8c1020d2ac30077e3ffccc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/corridor_dynamics/gpu_blockpair/RESULTS.md",
+          "at": "line 141"
+        }
+      },
+      "how": "the report says: G4 (g not noise-dominated in the majority) passes 2/3 — but barely: run 3's `g` fell entirely below its shuffle floor."
+    }
+  ],
+  "native": {
+    "id": "structural_series.corridor_dynamics.gpu_blockpair S7",
+    "label": "section"
+  }
+}

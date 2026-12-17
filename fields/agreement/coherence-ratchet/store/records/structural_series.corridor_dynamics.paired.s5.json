@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.corridor_dynamics.paired.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T12:19:24-05:00",
+  "harvested": "2026-12-17",
+  "says": "In Qwen2.5-1.5B, the collapse-2 (\"a b a b\" greedy) state crosses the rigidity threshold |rho|>0.7 at about token 80 of a 200-token run. The NOTES treat greedy decoding as active maintenance and rate the case Mode (ii), so it fails criterion 3.",
+  "about": {
+    "what": "record",
+    "name": "noncorr_tech NOTES (Qwen2.5-1.5B)"
+  },
+  "when": "coherence-ratchet, structural_series.corridor_dynamics.paired, on record 2026-05-21. Qwen2.5-1.5B collapse-2 greedy runs of 200 tokens; |rho| reaches about 0.71; criteria 1 and 4 pass.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "547666530ad6b43945b48d7502d7479a2271b2792a2fa40ffe5ac710051088d1"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/corridor_dynamics/paired/RESULTS.md",
+          "at": "line 72"
+        }
+      },
+      "how": "the report says: the non-corridor state is\n  maintained, not unmaintained."
+    }
+  ],
+  "native": {
+    "id": "structural_series.corridor_dynamics.paired S5",
+    "label": "section"
+  }
+}

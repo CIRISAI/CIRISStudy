@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "tower.closure.recentered.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-05-22T11:10:41-05:00",
+  "harvested": "2026-12-17",
+  "says": "The earlier run centred its penalty at 0.5, outside the corridor band (0.10, 0.43), and had tau_in_band_count = 0 at all 14 depths. The re-run moved the centre to 0.265, leaving band, width and beta_pin unchanged.",
+  "about": {
+    "what": "instrument",
+    "name": "build_tower_closure.py"
+  },
+  "when": "coherence-ratchet, tower.closure.recentered, on record 2026-05-22. Forward-backward two-state tower, 14-depth scan, same seed. CUDA, cupy 13.6.0, float64, RTX 4090, 2169 s.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "888c533493893f51f41b9b6852da00d3803653b441e25d3dcb41c5e2830968ff"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/open_system_pomega/tower/closure/recentered/RESULTS.md",
+          "at": "line 18"
+        }
+      },
+      "how": "the report says: The fix was exactly one change to `build_tower_closure.py`: the penalty centre moved to the **actual corridor centre**, τ_c = ρ_c = **0.265**"
+    }
+  ],
+  "native": {
+    "id": "tower.closure.recentered S1",
+    "label": "section"
+  }
+}

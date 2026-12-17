@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_spikes.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-22T10:39:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "The debiased effective rank is small, stated as 2 to 8 across every binning and smoothing setting. The table of six settings shows 5 to 8. Raw 20 ms counts give PR about 117 and β about 0.85. As smoothing suppresses shot noise, PR falls from 132 to 58 and the effective rank holds at 5 to 6 in the text.",
+  "about": {
+    "what": "world",
+    "name": "macaque motor cortex effective rank"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_spikes, on record 2026-07-22. Macaque spikes, effective rank above the phase-randomized surrogate floor. The robustness table has 10 ms rows with rank 8 and 20 ms σ=1 also 8, so 5 to 6 holds only for the smoother settings. The report does not show where 2 occurs.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "44f9367181838f2b4a477a5e81168371a3328f0ab6a4cc68873301525eb6938a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_spikes_summary.md",
+          "at": "line 56"
+        }
+      },
+      "how": "the report says: The debiased effective\nrank (eigenvalues above the phase-randomized surrogate floor) is **small: 2–8**\nacross every binning/smoothing setting."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_spikes S3",
+    "label": "section"
+  }
+}

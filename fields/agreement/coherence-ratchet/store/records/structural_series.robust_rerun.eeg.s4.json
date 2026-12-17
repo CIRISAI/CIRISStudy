@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.eeg.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T19:07:36-05:00",
+  "harvested": "2026-12-17",
+  "says": "Debiasing leaves the displacements nearly unchanged (seizure +0.034 to +0.030, coma-good +0.220 to +0.226, coma-poor +0.205 to +0.204). Absolute means shift down by at most about 0.017. The phase-randomized floor is 0.074-0.098 across groups.",
+  "about": {
+    "what": "instrument",
+    "name": "phase-randomized noise floor"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun.eeg, on record 2026-05-21. Same windows; the floor is subtracted in quadrature.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "eb1b338cb79f3a8c3947c9162896715c9610779b43eda7f546586d91ec07c07c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/eeg/RESULTS.md",
+          "at": "line 62"
+        }
+      },
+      "how": "the report says: The shift is largest where the floor is largest (seizure floor 0.098, the highest) but never exceeds ~0.017."
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun.eeg S4",
+    "label": "section"
+  }
+}

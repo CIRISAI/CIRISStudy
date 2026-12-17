@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "open_system_pomega.assumption_audit.fractal_pomega.s6_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-05-22T14:11:24-05:00",
+  "harvested": "2026-12-17",
+  "says": "The shuffle gap shrinks with depth for all three topologies, so H1 (gap real and growing with R) is not met. Ultrametric goes from 0.3775 at R=3 to 0.0176 at R=13, then 0.0188 at R=20. So it does not fall strictly at every step, although the report's prose calls the fall monotonic.",
+  "about": {
+    "what": "model",
+    "name": "H1"
+  },
+  "when": "coherence-ratchet, open_system_pomega.assumption_audit.fractal_pomega, on record 2026-05-22. R=3, 5, 9, 13 and 20; H1 bar is a gap that is real and grows with R.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "66fc2bec12b733cfe4cb01f6d04f08a175bd41857b15988aa965fd510493b9cd"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/open_system_pomega/assumption_audit/fractal_pomega/RESULTS.md",
+          "at": "line 186"
+        }
+      },
+      "how": "the report says: | 13 | 0.0458 | 0.0198 | 0.0176 |"
+    }
+  ],
+  "native": {
+    "id": "open_system_pomega.assumption_audit.fractal_pomega S6",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.tcga_debiased.s2_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T21:25:53-05:00",
+  "harvested": "2026-12-17",
+  "says": "Every healthy IQR stays between 0.084 and 0.134. The highest p90 is 0.51 and the lowest p10 is 0.17, so no cancer moves to either pole. The report states the bounded-band signature is unchanged by debiasing.",
+  "about": {
+    "what": "world",
+    "name": "healthy band spread after debiasing"
+  },
+  "when": "coherence-ratchet, structural_series.tcga_debiased, on record 2026-05-21. Per-cancer debiased healthy ρ across 7 cancers.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f41e84bdf803b4799392a50f2ce75af7a1d1d39caa94fa5a2e436f20bab89da4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/tcga_debiased/RESULTS.md",
+          "at": "line 55"
+        }
+      },
+      "how": "the report says: Every healthy IQR stays tight (0.084–0.134, all\n≤0.15); no p90 near rigidity (max 0.51), no p10 near chaos (min 0.17)."
+    }
+  ],
+  "native": {
+    "id": "structural_series.tcga_debiased S2",
+    "label": "section"
+  }
+}

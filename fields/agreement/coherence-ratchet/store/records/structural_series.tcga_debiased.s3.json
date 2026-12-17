@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.tcga_debiased.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T21:25:53-05:00",
+  "harvested": "2026-12-17",
+  "says": "Of the 350 pathways tested across 7 cancers, 173 clear the non-overlapping bootstrap 95% CI gate on debiased ρ. All 173 are chaos-ward and none is rigidity-ward (167/167 over the 6 primary cancers). The raw run had 201 significant. KICH contributes 6 of the 173 and is flagged as insufficient n. The 'all chaos-ward' applies only to this significant subset.",
+  "about": {
+    "what": "world",
+    "name": "tumour chaos-ward drift under debiasing"
+  },
+  "when": "coherence-ratchet, structural_series.tcga_debiased, on record 2026-05-21. 7 cancers, 350 pathways, tumour vs healthy debiased ρ, B=500 bootstrap, debiased per resample. Gate is non-overlapping 95% CIs. KICH has insufficient tumour n.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f41e84bdf803b4799392a50f2ce75af7a1d1d39caa94fa5a2e436f20bab89da4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/tcga_debiased/RESULTS.md",
+          "at": "line 76"
+        }
+      },
+      "how": "the report says: **Debiased total: 173/173 chaos-ward, 0 rigidity-ward** (167/167 over the 6\nprimary cancers)."
+    }
+  ],
+  "native": {
+    "id": "structural_series.tcga_debiased S3",
+    "label": "section"
+  }
+}

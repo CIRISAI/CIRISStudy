@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.eeg.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T19:07:36-05:00",
+  "harvested": "2026-12-17",
+  "says": "The v1 EEG out-corridor direction reproduces under debiased rho and participation-ratio k_eff. Seizure and both coma-outcome groups sit rigidity-ward of healthy interictal EEG. The group means do not reach the strict 0.7 pole-entry threshold, although 11% of coma windows exceed 0.7.",
+  "about": {
+    "what": "instrument",
+    "name": "debiased rho estimator on the v1 EEG window set"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun.eeg, on record 2026-05-21. One CHB-MIT patient (chb01, 6 seizure files, 39 ictal windows) and 6 I-CARE patients (4 Poor, 2 Good, one EEG file each, first 5 min). 10-s windows, 1-40 Hz band-pass, 20 phase-randomized surrogates per window, seed 0. The criterion is a displacement above 0.005. The report doesn't give a significance test.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "eb1b338cb79f3a8c3947c9162896715c9610779b43eda7f546586d91ec07c07c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/eeg/RESULTS.md",
+          "at": "line 13"
+        }
+      },
+      "how": "the report says: seizure and both coma-outcome groups sit rigidity-ward of healthy interictal EEG. The strict 0.7 mean-pairwise rigidity pole-entry threshold is still not reached"
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun.eeg S1",
+    "label": "section"
+  }
+}

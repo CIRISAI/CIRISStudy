@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.band_calibration.s6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T20:37:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "The biological-4 pool gives ρ_mid 0.290, w 0.160 and band [0.130, 0.450]. The report recommends it as the first empirical estimate of P_ω's master parameters because it excludes the LLM outlier. The all-5 pool gives ρ_mid 0.269, w 0.148 and band [0.121, 0.417]. It is reported for completeness and is pulled down by the outlier.",
+  "about": {
+    "what": "value",
+    "name": "pooled ρ_mid and w"
+  },
+  "when": "coherence-ratchet, structural_series.band_calibration, on record 2026-05-21. Pooled as the median of per-substrate medians and the median of per-substrate w, with equal weight per substrate. These are static-band estimates, not attractor bounds.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e11702c9bdbdeb2d7df08ee690591422a967551a655f9f45c3b288cd8340d0a9"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/band_calibration/RESULTS.md",
+          "at": "line 109"
+        }
+      },
+      "how": "the report says: The all-5 pool is reported for completeness; it is pulled down by the outlier."
+    }
+  ],
+  "native": {
+    "id": "structural_series.band_calibration S6",
+    "label": "section"
+  }
+}

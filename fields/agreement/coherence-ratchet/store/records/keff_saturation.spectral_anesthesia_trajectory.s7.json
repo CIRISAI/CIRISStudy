@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_anesthesia_trajectory.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-07-09T16:21:13-05:00",
+  "harvested": "2026-12-17",
+  "says": "The ordering is not shown to hold across frequency bands, since only broadband 1-100 Hz was run. The report also says the DB transition time cannot be measured precisely enough to beat the k_eff transition. That k_eff CI is ±4 s, the propofol figure; ketamine's k_eff CI was 175 to 270 s.",
+  "about": {
+    "what": "method",
+    "name": "band and DB precision limits"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_anesthesia_trajectory, on record 2026-07-09. Single broadband analysis, one monkey, one session per agent.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e240878683c5389d025d9f4b973527b8e7e2ce72395077f6986bd1cc75aaa21d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_anesthesia_trajectory_summary.md",
+          "at": "line 185"
+        }
+      },
+      "how": "the report says: this run does not re-scan bands, so the ordering\n  is **not established as band-robust**"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_anesthesia_trajectory S7",
+    "label": "section"
+  }
+}

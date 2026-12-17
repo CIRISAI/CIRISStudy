@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_allen_cv.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-02T14:49:22-05:00",
+  "harvested": "2026-12-17",
+  "says": "Across 21 real Allen sessions (N 21 to 240, median 152), block-interleaved cross-validation found a median of 50 CV-positive intrinsic dimensions (range 1-143). The report's own line says cortex is not low-rank. The later LOW-RANK verdict in the same report is explicitly superseded by the team-lead note at the top.",
+  "about": {
+    "what": "world",
+    "name": "Allen visual cortex CV-positive dimensions"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_allen_cv, on record 2026-07-02. Real Allen data, 21 sessions, N 21 to 240 neurons per session, 5-s block-interleaved cross-validation, dims counted above the 95th-percentile phase-randomized surrogate. The note calls this a subsample at the wrong grain, whose k_eff is not the system's.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "530909afb891de3ed7a46861851fb13b70d4a586b2e6615b957b379bce7d42fc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_allen_cv_summary.md",
+          "at": "line 24"
+        }
+      },
+      "how": "the report says: **(a) CV-positive intrinsic dims** (noise removed): median **50** (range 1-143). Cortex is NOT low-rank."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_allen_cv S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sensor_lift_signature.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-20T09:51:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "Under the pre-registered rules, 0 of 5 models met PASS (p<0.01 and d>0.5) and 2 of 5 met FAIL, so the decision is PARTIAL. In the aggregate table gpt-4o (d=0.468) and Qwen2.5-7B (d=0.497) had p<.001 with d just under 0.5. gpt-4.1 (d=0.307) met neither PASS nor FAIL.",
+  "about": {
+    "what": "method",
+    "name": "pre-registered decision rule"
+  },
+  "when": "coherence-ratchet, sensor_lift_signature, on record 2026-05-20. Pre-registered rules applied to the aggregate row of each of five models, 120 pairs each. FAIL needs p>0.05 or d<0.2 in a majority of models, so 2 of 5 is not enough for FAIL.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1323fd26c9c32ecdbf84e18001e8a9413e2ed05370af1e755b11230a40795247"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/sensor_lift_signature/REPORT.md",
+          "at": "line 47"
+        }
+      },
+      "how": "the report says: Models passing PASS criteria: **0/5**"
+    }
+  ],
+  "native": {
+    "id": "sensor_lift_signature S5",
+    "label": "section"
+  }
+}

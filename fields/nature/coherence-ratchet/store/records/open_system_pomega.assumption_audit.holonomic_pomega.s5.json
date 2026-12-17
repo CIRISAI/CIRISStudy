@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "open_system_pomega.assumption_audit.holonomic_pomega.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-05-22T15:14:14-05:00",
+  "harvested": "2026-12-17",
+  "says": "At the seven depths R = 3, 5, 9, 13, 20, 30 and 50, the per-rung eigenvalue specrad^(1/(R-1)) lies between 0.9651 and 0.9656. Across the 12 tabulated depths, hol_trace is erratic and non-monotone, ranging from 0.0095 to 0.2974. hol_id_dist stays between 0.9959 and 1.4134.",
+  "about": {
+    "what": "instrument",
+    "name": "holonomy depth table"
+  },
+  "when": "coherence-ratchet, open_system_pomega.assumption_audit.holonomic_pomega, on record 2026-05-22. d = 64. The main table has 12 depths from R=3 to 50. The eigenvalue table has seven of them. Constancy at other depths is not shown in these tables.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5edc8aeab8450854a95e5d8e055763df63ef885c8b06cda2276471b87245ecbc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/open_system_pomega/assumption_audit/holonomic_pomega/RESULTS.md",
+          "at": "line 174"
+        }
+      },
+      "how": "the report says: **Constant to four decimals.** `hol_specrad(R) = 0.9655^(R-1)` — an exact area law."
+    }
+  ],
+  "native": {
+    "id": "open_system_pomega.assumption_audit.holonomic_pomega S5",
+    "label": "section"
+  }
+}

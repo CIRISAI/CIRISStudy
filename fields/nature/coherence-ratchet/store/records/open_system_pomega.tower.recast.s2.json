@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "open_system_pomega.tower.recast.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-05-22T08:28:04-05:00",
+  "harvested": "2026-12-17",
+  "says": "The tower was built as d=3 distributions pushed forward by column-stochastic coarse-graining channels W_n. tau(W_n) is the normalized mutual information. The sanity check gave tau=1.000 for a permutation channel and 0.000 for a fully mixing channel. Independent re-solves of h_min agree to about 1e-7.",
+  "about": {
+    "what": "instrument",
+    "name": "build_tower_recast.py tau(W_n) construction"
+  },
+  "when": "coherence-ratchet, open_system_pomega.tower.recast, on record 2026-05-22. Within-rung penalty (rho_n - 0.5)^2 and cross-rung penalty (tau - 0.5)^2. Pools of 60k channels plus 12 rounds of local refinement.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "72af2b83637626edef58f15325a133e44a0ce73e29cfb13ff92cf0fc20af9b27"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/open_system_pomega/tower/recast/RESULTS.md",
+          "at": "line 52"
+        }
+      },
+      "how": "the report says: a permutation channel (n+1 relabels n) gives τ = 1.000 (rigidity pole); the fully-mixing channel (n+1 independent of n) gives τ = 0.000 (chaos pole)."
+    }
+  ],
+  "native": {
+    "id": "open_system_pomega.tower.recast S2",
+    "label": "section"
+  }
+}

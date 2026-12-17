@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "adversarial_neff.trace_harness.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-11T22:09:45-05:00",
+  "harvested": "2026-12-17",
+  "says": "The N_eff estimators (PR and equicorrelation) ran stably per agent per task class on a coarse 4-axis proxy. Scout/real_user gave N_eff_PR = 2.81 and mean correlation 0.17 (n=36), with a wide bootstrap CI. This is not comparable to the paper's 7.1/9 scale.",
+  "about": {
+    "what": "instrument",
+    "name": "Harness A N_eff estimator"
+  },
+  "when": "coherence-ratchet, adversarial_neff.trace_harness, on record 2026-07-11. Benign public data, coarse 4-axis proxy, matched class, preliminary, n=36.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0901e60958ff8ff9a05971423cfe3d3a2a42c1b48b00e29e7a4d5d2f333e7c16"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/adversarial_neff/trace_harness/SUMMARY.md",
+          "at": "line 22"
+        }
+      },
+      "how": "the report says: Scout/real_user N_eff_PR = 2.81, ρ̄ = 0.17 (n=36, wide bootstrap CI — read the CI)."
+    }
+  ],
+  "native": {
+    "id": "adversarial_neff.trace_harness S2",
+    "label": "section"
+  }
+}

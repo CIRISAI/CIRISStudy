@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sensor_lift_signature_v2.v2.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-20T09:51:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "The pre-registered DSP bar (d ≥ 1.5 and p < 0.001 in at least 4 of 5 models) was met by 1 of 5 models (Llama). DSP direction was positive at p < .001 in 4 of 5 models, with Sonnet at p = .014. DSP d ranged 0.61 to 1.69.",
+  "about": {
+    "what": "world",
+    "name": "DSP effect vs pre-registered bar"
+  },
+  "when": "coherence-ratchet, sensor_lift_signature_v2.v2, on record 2026-05-20. Cosine-matched corpus, 112 instances, 5 models. Sonnet's d is capped by the report's instrumentation floor, so one of the four misses is floor-limited.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ce46292c48a0015ee9b4ca7b5c8038fa23142738c86aebfcb6643fc46d17e203"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/sensor_lift_signature_v2/REPORT_v2.md",
+          "at": "line 33"
+        }
+      },
+      "how": "the report says: Required `d ≥ 1.5 ∧ p < 0.001` in ≥4/5 models. Achieved by 1/5 (Llama)."
+    }
+  ],
+  "native": {
+    "id": "sensor_lift_signature_v2.v2 S2",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.abacus_cross.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-11T14:45:01-05:00",
+  "harvested": "2026-12-17",
+  "says": "Gate v1 failed at the cluster threshold 1.329e13 (~35k halos): maha_to_exact was 1.41/1.50/1.42 for T=2/4/8, above the 1.0 bar. T=4 and T=8 also broke at the single z=3 snapshot, where 145 halos are spread over 64 or 512 tiles.",
+  "about": {
+    "what": "instrument",
+    "name": "nested-tile gate v1"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.abacus_cross, on record 2026-07-11. Whole-box exact-det at the cluster threshold, the only regime exact-det could reach",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d336dc096130193115bcff5975c44c371a97dbca6af984d87dbc369f017c5820"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/abacus_cross/SUMMARY.md",
+          "at": "line 51"
+        }
+      },
+      "how": "the report says: It failed: maha_to_exact = 1.41/1.50/1.42 (T=2/4/8) > 1.0."
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.abacus_cross S3",
+    "label": "section"
+  }
+}

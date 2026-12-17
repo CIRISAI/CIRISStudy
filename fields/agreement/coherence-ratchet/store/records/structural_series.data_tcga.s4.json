@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.data_tcga.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T10:32:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "All 201 significant pathway shifts (non-overlapping 95% CI) across the 7 cancers were chaos-ward and none were rigidity-ward. C3 was given as CHAOS-DRIFT CONFIRMED with 5/6 primary cancers passing; THCA was excluded for having only 4 significant pathways, all chaos-ward.",
+  "about": {
+    "what": "world",
+    "name": "tumor drift direction"
+  },
+  "when": "coherence-ratchet, structural_series.data_tcga, on record 2026-05-21. Full unequal-n comparison (tumor n 66–150 vs normal n 25–59), 50 Hallmark pathways, 7 TCGA cancers. The minimum of 5 significant pathways per cancer is applied in the code and report but is not stated in the pre-registered C3 rule.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6da156a00528fe8db2920cfbf4d1bbefbcdc460d4ea689a676ed9261e67e0a22"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/data_tcga/RESULT.md",
+          "at": "line 100"
+        }
+      },
+      "how": "the report says: 5/6 primary cancers have ≥5\nsignificant pathways and ≥70% — in fact 100% — chaos-ward; THCA has only\n4 significant pathways, below the count threshold"
+    }
+  ],
+  "native": {
+    "id": "structural_series.data_tcga S4",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "open_system_pomega.lyapunov_check.s4_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-10T02:11:37-05:00",
+  "harvested": "2026-12-17",
+  "says": "S ends at the same interior S_ss = 0.0146 from both sides: it rises from maxmix and falls from ghz_soft (13.23). The approach is not monotone from two starts: S moves toward S_ss in only 79% of steps from plus_product and 90% from ghz_soft. From plus_product it overshoots S_ss by +0.032 and relaxes back.",
+  "about": {
+    "what": "world",
+    "name": "S trajectories toward S_ss"
+  },
+  "when": "coherence-ratchet, open_system_pomega.lyapunov_check, on record 2026-07-10. Baseline α = decay, γ_M = 0.5; three initial conditions (maxmix, plus_product, ghz_soft); Z-readout correlation matrix; S_ss = 0.0146.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c59faa30663ac1795145ca303ca054572e3535df952f00a381dfac72f2102390"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/open_system_pomega/lyapunov_check/SUMMARY.md",
+          "at": "line 103"
+        }
+      },
+      "how": "the report says: from plus_product and ghz_soft, S overshoots and relaxes back (plus_product overshoots `S_ss` by +0.032). So S is not itself monotone."
+    }
+  ],
+  "native": {
+    "id": "open_system_pomega.lyapunov_check S4",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "open_system_pomega.assumption_audit.r1xr2_conjunction.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-05-22T13:07:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "Resume from on-disk partial results was checked before the long run. R=5 was dropped from the JSON and re-run, R=3 and 4 were skipped, and R=5 was recomputed bit-identical.",
+  "about": {
+    "what": "method",
+    "name": "resume from partial results"
+  },
+  "when": "coherence-ratchet, open_system_pomega.assumption_audit.r1xr2_conjunction, on record 2026-05-22. Checked before the main run.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "393f188bca748cae76430dc38841826b460706bd3532cd13bfc4d91b73206d2b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/open_system_pomega/assumption_audit/R1xR2_conjunction/RESULTS.md",
+          "at": "line 71"
+        }
+      },
+      "how": "the report says: dropped R=5 from the JSON,\nre-ran, confirmed R=3,4 skipped and R=5 recomputed bit-identical"
+    }
+  ],
+  "native": {
+    "id": "open_system_pomega.assumption_audit.r1xr2_conjunction S2",
+    "label": "section"
+  }
+}

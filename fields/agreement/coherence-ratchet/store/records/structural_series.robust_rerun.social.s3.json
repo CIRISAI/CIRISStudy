@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.robust_rerun.social.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T19:11:10-05:00",
+  "harvested": "2026-12-17",
+  "says": "All five pre-registered tests pass on the 9-group dataset. Medians of T_persist: corridor 374 y (bar >= 250), rigidity 23 y (bar <= 50), chaos 0.83 y (bar <= 5). H4 (rigidity LD <= 24 months in >= 3 of 4 groups) held at the minimum, 3/4: LD = 0, 0, 3, and NA, with the NA group counted in the 4 but not as meeting the bar. H5 held: rigidity AM_total was 5, 4, 5, 4 (bar >= 3).",
+  "about": {
+    "what": "record",
+    "name": "social dataset H1-H5 tests"
+  },
+  "when": "coherence-ratchet, structural_series.robust_rerun.social, on record 2026-05-21. Re-run from the v1 dataset of 9 social groups (4 rigidity, 2 chaos, 3 corridor), thresholds fixed beforehand. The plan words H5 as applying to rigidity groups with non-trivial persistence; the report applies it to all four rigidity groups.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8dd594125a67305d273e6333c965ef9c3f147863d189d64ba19186c1afa11019"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/robust_rerun/social/RESULTS.md",
+          "at": "line 44"
+        }
+      },
+      "how": "the report says: | H4 rigidity `LD` ≤ 24 mo | ≥ 3 of 4 groups | 3/4 (LD = 0, 0, 3, NA) | PASS |"
+    }
+  ],
+  "native": {
+    "id": "structural_series.robust_rerun.social S3",
+    "label": "section"
+  }
+}

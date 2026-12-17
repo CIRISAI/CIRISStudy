@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "open_system_pomega.lyapunov_check.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-10T02:11:37-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the baseline decay model the single-ρ chain rule gives R² = −0.82 (maxmix) and 0.27 (plus_product), but 0.99 from ghz_soft, where the state is near-uniform. In the exchange-symmetric alignment model R² is 0.99992, 0.99906 and 0.99986, and dS/dt is single-signed at 100% of steps.",
+  "about": {
+    "what": "instrument",
+    "name": "chain-rule test dS/dt = (∂S/∂ρ̄)(dρ̄/dt)"
+  },
+  "when": "coherence-ratchet, open_system_pomega.lyapunov_check, on record 2026-07-10. Decay model at γ_M = 0.5 versus exchange-symmetric α = alignment model at γ_M = 0.2, where C is exactly uniform; S_ss = 4.366 for alignment.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c59faa30663ac1795145ca303ca054572e3535df952f00a381dfac72f2102390"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/open_system_pomega/lyapunov_check/SUMMARY.md",
+          "at": "line 120"
+        }
+      },
+      "how": "the report says: It works only when the state is near-uniform (GHZ relaxation is effectively one-dimensional in ρ); it fails when C is genuinely non-uniform."
+    }
+  ],
+  "native": {
+    "id": "open_system_pomega.lyapunov_check S5",
+    "label": "section"
+  }
+}

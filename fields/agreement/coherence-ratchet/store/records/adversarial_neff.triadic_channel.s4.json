@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "adversarial_neff.triadic_channel.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-22T10:39:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "For n=3 even-parity bits, exact I_total falls from 1.000 bit at eps=0 to 0.003 at eps=0.30. At every eps shown, S/2 = 0, rho-bar = 0 and Neff_PR = 3.000, so the hidden fraction is 1.00. O-information is negative in each of these rows.",
+  "about": {
+    "what": "instrument",
+    "name": "pairwise detector on n=3 parity family"
+  },
+  "when": "coherence-ratchet, adversarial_neff.triadic_channel, on record 2026-07-22. Exact from the pmf; n=3, eps = 0, 0.05, 0.1, 0.2, 0.3. The table does not show eps=0.5. Only eps up to 0.10 (I_total 0.198) is at or above the 0.1 bit rule bar; eps=0.20 gives 0.034 and eps=0.30 gives 0.003.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6beb00a32ac59c2909e37b6d982e42d6eece1aff7d09166be0264f22034d1203"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/adversarial_neff/triadic_channel/SUMMARY.md",
+          "at": "line 94"
+        }
+      },
+      "how": "the report says: `S/2 = 0`, `rho-bar = 0`, `Neff_PR = n` exactly — the detector\n  reports **maximal independence** on a state locked by a parity constraint."
+    }
+  ],
+  "native": {
+    "id": "adversarial_neff.triadic_channel S4",
+    "label": "section"
+  }
+}

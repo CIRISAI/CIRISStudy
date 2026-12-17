@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.coupled_model.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-11T14:45:01-05:00",
+  "harvested": "2026-12-17",
+  "says": "For D_need, the Jacobian's max real eigenvalue was within 1e-6 of zero in 147 of 187 interior cells. Its range and median print as +0.000. The other rules had max real eigenvalue from -1.000 to -0.340, with median -1.000 and no marginal cells.",
+  "about": {
+    "what": "instrument",
+    "name": "Jacobian stability classes"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.coupled_model, on record 2026-07-11. Interior cells, finite-difference (n+1)-channel Jacobian. Marginal is defined as |max Re| < 1e-6.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0661973915f5acf07e4e7735df8d068c04101e22b0e68710409cf3b76ee769b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/coupled_model/SUMMARY.md",
+          "at": "line 151"
+        }
+      },
+      "how": "the report says: Need-proportional allocation is MARGINAL (zero Jacobian eigenvalue, 147/187 interior cells)"
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.coupled_model S7",
+    "label": "section"
+  }
+}

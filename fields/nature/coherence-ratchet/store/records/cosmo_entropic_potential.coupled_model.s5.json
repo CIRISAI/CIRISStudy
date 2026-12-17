@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.coupled_model.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-11T14:45:01-05:00",
+  "harvested": "2026-12-17",
+  "says": "For B_stock/s1 at D=56, the sector rho stays far above rho_g at every budget shown. At b=0.35 rho_g is .63 while r2=.998 and r5=.989, near rigidity. At b=0.65 the values are .31/.994/.960. At b=0.95 they are .015/.899/.597, so the sectors are well below rigidity there. The report reads this as the global channel starving the sectors. It describes C_rate/s1 the same way, but C_rate/s1 has no row in the table.",
+  "about": {
+    "what": "instrument",
+    "name": "rho_g vs sector rho, pairwise-proxy rules"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.coupled_model, on record 2026-07-11. pair25_x8, D=56, linear alpha, per_pair, b=0.35/0.65/0.95.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0661973915f5acf07e4e7735df8d068c04101e22b0e68710409cf3b76ee769b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/coupled_model/SUMMARY.md",
+          "at": "line 109"
+        }
+      },
+      "how": "the report says: B_stock/s1 | rho_g=.63 r2=**.998** r5=**.989** | .31/.994/.960 | .015/.899/.597"
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.coupled_model S5",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_twopole.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-02T19:07:42-05:00",
+  "harvested": "2026-12-17",
+  "says": "In broadband (1–100 Hz), k_eff fell in both agents: propofol 14.9 to 6.4 and ketamine 14.5 to 5.3, both p=3.7e-5. Both therefore went to rigidity, and ketamine's shift was slightly larger than propofol's. Recovery returned k_eff toward awake (13.2 propofol, 12.7 ketamine).",
+  "about": {
+    "what": "world",
+    "name": "broadband k_eff under propofol and ketamine"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_twopole, on record 2026-07-02. Broadband 1–100 Hz, monkey Chibi, 12 non-overlapping 20 s windows per state, matched awake vs drug.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cfd81f83650fc0d83f0ed67011795867a778287fd22d3fbbce089aedba372433"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_twopole_summary.md",
+          "at": "line 63"
+        }
+      },
+      "how": "the report says: Both agents move to the **same** pole (k_eff↓, ρ↑). Ketamine, predicted to go to chaos, goes to rigidity *more strongly* than propofol."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_twopole S4",
+    "label": "section"
+  }
+}

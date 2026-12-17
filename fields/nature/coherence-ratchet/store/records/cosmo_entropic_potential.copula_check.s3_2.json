@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.copula_check.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-10T04:27:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "Across the same sweep, S_rank (Gaussian-rank correlation) read 3.1966 at both σ = 0.05 and σ = 1.6. The report gives its max |dev| as 0.0078 and says it does not move at the third decimal. S_linear is 3.1889.",
+  "about": {
+    "what": "instrument",
+    "name": "S_rank (Gaussian-rank functional) over the σ ramp"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.copula_check, on record 2026-07-10. s_of_a cell geometry, 27 cells, 20 Mpc/h spacing, lognormal pointwise map of a Gaussian field, σ from 0.05 to 1.6. In the code the rank curve on a shared Gaussian draw is the same at every σ by construction; scatter is measured from independent draws per σ.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "54f1833d6d34b0b76916c7975986ef513e6fed651ac0f3d27109d67374d0bbe1"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/copula_check/SUMMARY.md",
+          "at": "line 41"
+        }
+      },
+      "how": "the report says: the rank functional does not move at the third decimal."
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.copula_check S3",
+    "label": "section"
+  }
+}

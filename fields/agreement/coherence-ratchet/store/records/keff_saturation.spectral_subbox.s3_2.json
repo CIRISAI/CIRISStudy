@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_subbox.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-07-02T16:15:20-05:00",
+  "harvested": "2026-12-17",
+  "says": "The preferred TNG path is for the user to register free at tng-project.org and supply an API key. Then the target galaxy's gas cutout would be fetched for a few hundred subbox snapshots. These would be built into a disk-aligned Eulerian gas-cell matrix and run through ep.entropy_production on the top modes plus the (log-density, log-T) winding. The report says this drops straight into the validated pipeline.",
+  "about": {
+    "what": "method",
+    "name": "TNG subbox analysis plan"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_subbox, on record 2026-07-02. This needs a TNG API key from the user. TNG access probes returned 403 or auth failure. The report shows no TNG gas data fetched and no analysis run, so readiness for subbox data is stated, not shown.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d6c980de168ed077936a1a5882e7c44b54dc9dae7fcdf45618fcaed57882bab5"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_subbox_summary.md",
+          "at": "line 53"
+        }
+      },
+      "how": "the report says: Either path drops straight into the validated pipeline"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_subbox S3",
+    "label": "section"
+  }
+}

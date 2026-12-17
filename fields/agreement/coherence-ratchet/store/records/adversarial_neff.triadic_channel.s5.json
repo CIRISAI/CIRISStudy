@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "adversarial_neff.triadic_channel.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-22T10:39:21-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the continuous case linear and copula S/2 show the same rounded values, between 3e-6 and 2e-5, across all five p values. The hidden fraction runs from 0.99986 to 0.99999. Bias-corrected I_total runs from 0.989 bits at p=1 to 0.189 at p=0.5.",
+  "about": {
+    "what": "instrument",
+    "name": "linear and copula S on sign-parity x amplitude"
+  },
+  "when": "coherence-ratchet, adversarial_neff.triadic_channel, on record 2026-07-22. n=3, N=200k, binned plug-in I_total with per-column shuffle null. The sampler mixes parity-constrained signs (weight p) with independent signs (weight 1-p), so p=0.5 is still partly coordinated, not the independent endpoint the plan named.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6beb00a32ac59c2909e37b6d982e42d6eece1aff7d09166be0264f22034d1203"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/adversarial_neff/triadic_channel/SUMMARY.md",
+          "at": "line 117"
+        }
+      },
+      "how": "the report says: Copula-`S` is as blind as linear-`S`** — a purely-triadic coordination survives the copula\n  transform untouched"
+    }
+  ],
+  "native": {
+    "id": "adversarial_neff.triadic_channel S5",
+    "label": "section"
+  }
+}

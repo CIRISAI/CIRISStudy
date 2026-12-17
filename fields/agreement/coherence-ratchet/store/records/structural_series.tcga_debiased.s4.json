@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.tcga_debiased.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-05-21T21:25:53-05:00",
+  "harvested": "2026-12-17",
+  "says": "The pre-registered healthy-band test was judged met on the pooled value: pooled debiased healthy ρ_mid is 0.312, inside the ≈0.27–0.33 cluster and off both poles. Per cancer it is mixed: four of seven (THCA, LIHC, HNSC, KICH) are in the cluster, LUSC (0.210) is below it, and STAD (0.348) and KIRP (0.349) are slightly above. The report concludes TCGA joins the debiased pool.",
+  "about": {
+    "what": "world",
+    "name": "healthy band test"
+  },
+  "when": "coherence-ratchet, structural_series.tcga_debiased, on record 2026-05-21. Pre-registered bar: ρ_mid off both poles and within about 0.27–0.33. Pooled value is over the 6 primary cancers. Per-cancer values are over 7 cancers. Debiased with a permutation floor.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f41e84bdf803b4799392a50f2ce75af7a1d1d39caa94fa5a2e436f20bab89da4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/tcga_debiased/RESULTS.md",
+          "at": "line 93"
+        }
+      },
+      "how": "the report says: YES. Pooled debiased healthy ρ_mid = **0.312**, inside the [0.27, 0.33]\nbiological cluster."
+    }
+  ],
+  "native": {
+    "id": "structural_series.tcga_debiased S4",
+    "label": "section"
+  }
+}

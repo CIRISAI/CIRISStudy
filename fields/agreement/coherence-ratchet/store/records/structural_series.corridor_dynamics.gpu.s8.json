@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.corridor_dynamics.gpu.s8",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T13:40:41-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the committed E1 results with two independent 8-sensor clusters, block-aware k_eff stayed at about 2.0 across all four configs (demonstrated_block = true). Achieved ρ_intra was about 0.15–0.29 and ρ_inter about −0.34 to −0.09, so the clusters never synchronised strongly and found_resilient = false.",
+  "about": {
+    "what": "record",
+    "name": "expE1_results.json"
+  },
+  "when": "coherence-ratchet, structural_series.corridor_dynamics.gpu, on record 2026-05-21. Two independent 8-sensor clusters, four configs; read from existing committed expE1_results.json, not re-run; small correlations only.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c0c55ca0c50554f02e7f85ffe8ef85b6e82e0bf79a2c205dd8b6a7236a749607"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/corridor_dynamics/gpu/RESULTS.md",
+          "at": "line 168"
+        }
+      },
+      "how": "the report says: the\nclusters never reached strong synchronisation — so E1 demonstrates the\n*mechanism* (block-aware k_eff > naïve k_eff) rather than a high-ρ resilient\noperating point"
+    }
+  ],
+  "native": {
+    "id": "structural_series.corridor_dynamics.gpu S8",
+    "label": "section"
+  }
+}

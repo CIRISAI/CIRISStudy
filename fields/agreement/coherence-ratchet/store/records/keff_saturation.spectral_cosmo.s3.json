@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_cosmo.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-02T15:23:03-05:00",
+  "harvested": "2026-12-17",
+  "says": "The SDSS DR17 query returned 389,751 real galaxies. The cuts were class GALAXY, zWarning=0, z in [0.02,0.15], and a contiguous NGC window of ra in [130,240] and dec in [0,60].",
+  "about": {
+    "what": "record",
+    "name": "SDSS DR17 galaxy sample"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_cosmo, on record 2026-07-02. SDSS DR17 SkyServer SQL service, contiguous NGC window; the data were cached to a parquet file.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "32d02ac05f3d641103cb989d748fa5a586baadba98ce286f994c4469a62a9cec"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_cosmo_summary.md",
+          "at": "line 32"
+        }
+      },
+      "how": "the report says: Selection: `class='GALAXY'`, `zWarning=0`, `z in [0.02,0.15]`, contiguous NGC"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_cosmo S3",
+    "label": "section"
+  }
+}

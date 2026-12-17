@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "cosmo_entropic_potential.halo_grain.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-10T02:30:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "In this 25 Mpc/h catalog, halo counts above fixed mass thresholds did not drop with time, except a mild late decline at 1e11. Above 1e11 Msun/h k went 217 to 398 (peak z~0.8) to 364 (about 9% late decline). Above 1e12 it went 11 to 53 and plateaued. Above 1e13 it went 0 to 9. The most massive halo grew 10x (4.3e12 to 4.5e13).",
+  "about": {
+    "what": "world",
+    "name": "halo count k(z) above fixed mass thresholds"
+  },
+  "when": "coherence-ratchet, cosmo_entropic_potential.halo_grain, on record 2026-07-10. CAMELS IllustrisTNG CV fiducial, 25 Mpc/h box, 10 snapshots z=3.0 to 0.0, thresholds 1e11, 1e12 and 1e13 Msun/h. The 1e13 count is volume-limited (<=9 halos) and 1e12 counts are small. The report says the box is too small for the merger-dominated regime.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "21a2379e742c11b9a65db12fb2c25e138fa8133a7a79a6c136a2099872f22e64"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/cosmo_entropic_potential/halo_grain/SUMMARY.md",
+          "at": "line 80"
+        }
+      },
+      "how": "the report says: the cumulative unit count above a fixed threshold **grows or plateaus** -- the \"rigidity: k drops\" premise is empirically **false** here."
+    }
+  ],
+  "native": {
+    "id": "cosmo_entropic_potential.halo_grain S3",
+    "label": "section"
+  }
+}

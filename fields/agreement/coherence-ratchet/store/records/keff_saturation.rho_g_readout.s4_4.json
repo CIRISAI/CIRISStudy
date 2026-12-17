@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.rho_g_readout.s4_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-07-11T14:45:01-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report says that on neural and genomic substrates the dominant mode is signed and structured, and its mean pairwise correlation sits far below 1/√L. The only ρ_dir numbers it gives for this are for C. elegans. In the code, the Drosophila, fMRI, TCGA (genomic) and zebrafish entries come from stored spectra with ρ_dir set to None, so their mean pairwise correlation was not computed directly.",
+  "about": {
+    "what": "world",
+    "name": "neural/genomic dominant mode vs 1/√L"
+  },
+  "when": "coherence-ratchet, keff_saturation.rho_g_readout, on record 2026-07-11. Stated in the corrected bottom line. Direct ρ_dir exists only for C. elegans among the neural/genomic substrates; the others use stored top eigenvalues, N and PR.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fc1d5af5acf97e6a96d6d5ac818343cbfeec14331de844fd23e8e44b9bd6db66"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/rho_g_readout/SUMMARY.md",
+          "at": "line 75"
+        }
+      },
+      "how": "the report says: On neural/genomic substrates the dominant mode is signed and structured, its\nmean pairwise correlation sits far below 1/√L"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.rho_g_readout S4",
+    "label": "section"
+  }
+}

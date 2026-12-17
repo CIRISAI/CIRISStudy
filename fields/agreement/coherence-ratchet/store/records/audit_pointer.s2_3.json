@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "audit_pointer.s2_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-22T15:40:13-05:00",
+  "harvested": "2026-12-17",
+  "says": "The commutator [Q_M,P_M] is i in expectation on the pointer state (0.000 + 1.000i), but its bulk operator deviation from iI is 1.08, order 1.",
+  "about": {
+    "what": "instrument",
+    "name": "pointer commutator [Q_M,P_M]"
+  },
+  "when": "coherence-ratchet, audit_pointer, on record 2026-05-22. FFT spectral momentum on a finite 256-point lattice; deviation measured on the bulk away from edges.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a393738689b804cee65ebd080be6e635ea6673d38c9c658d057d3e7e53ce7fb2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/audit_pointer/RESULTS.md",
+          "at": "line 48"
+        }
+      },
+      "how": "the report says: the **bulk operator deviation** `|[Q_M,P_M] − iI| = 1.08` is order-1. The commutator is i in expectation only"
+    }
+  ],
+  "native": {
+    "id": "audit_pointer S2",
+    "label": "section"
+  }
+}

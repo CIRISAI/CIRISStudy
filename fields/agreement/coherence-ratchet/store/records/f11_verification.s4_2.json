@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "f11_verification.s4_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-22T16:55:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "The shuffled-null control shows most of the measured tau_R at large R is finite-sample bias: at R=13, 0.0478 of 0.0504. The excess left is +0.0016 at R=9 and +0.0027 at R=13, which the report puts 40–60 times below the 0.10 floor.",
+  "about": {
+    "what": "instrument",
+    "name": "bias_control_kbody.py"
+  },
+  "when": "coherence-ratchet, f11_verification, on record 2026-05-22. Shuffled null permutes each rung's occupancy column; R=7 to 13; 8,437 histories at R=13. Measured in the R2 simulator, which draws each rung's management independently, so this describes the simulator, not shown for the framework's true dynamics.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "643b2a944045b7b4576f11675dffbc54e6c852584ccae30d046afcc16d4b20d8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/f11_verification/RESULTS.md",
+          "at": "line 122"
+        }
+      },
+      "how": "the report says: At R=13, **95% of the measured τ_R is finite-sample bias**"
+    }
+  ],
+  "native": {
+    "id": "f11_verification S4",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_subbox.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "agreement",
+  "found": "2026-07-02T16:15:20-05:00",
+  "harvested": "2026-12-17",
+  "says": "For FIRE-2, after the user authenticates Globus, a dwarf (m10q_res30) at every 3rd snapshot (~200 snapshots) would be pulled. The report says the existing Eulerian gas-cell builder in spectral_galaxy_gas.py runs unchanged on the longer list. This was not run.",
+  "about": {
+    "what": "instrument",
+    "name": "spectral_galaxy_gas.py gas-cell builder"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_subbox, on record 2026-07-02. Requires user-supplied Globus authentication. The report does not say it ran the builder on FIRE-2 data.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d6c980de168ed077936a1a5882e7c44b54dc9dae7fcdf45618fcaed57882bab5"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_subbox_summary.md",
+          "at": "line 49"
+        }
+      },
+      "how": "the report says: The existing Eulerian gas-cell builder in `spectral_galaxy_gas.py` runs unchanged on the longer snapshot list."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_subbox S3",
+    "label": "section"
+  }
+}

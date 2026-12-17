@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_avalanche.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-03T16:40:51-05:00",
+  "harvested": "2026-12-17",
+  "says": "Culture 1-1-25 had an avalanche size exponent of τ = 1.47 (KS 0.05) and a covariance k_eff of 1.48 with effective rank 1, in the same recording. The report counts 1 culture as PASS (avalanche-critical and covariance-bounded) and 0 as COLLIDE (avalanche-critical and covariance not bounded), out of five.",
+  "about": {
+    "what": "world",
+    "name": "avalanche criticality with bounded covariance in culture 1-1-25"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_avalanche, on record 2026-07-03. Five Wagenaar cultures (DIV 25–33), real data. τ at dt = mean IEI; covariance at 20 ms. The critical call uses the exponent and goodness-of-fit, not σ. In the code it needs τ in 1.2–2.1, KS < 0.10 and a power law preferred over an exponential.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ff9e8cc80d3750a57246b82ec974f10efb731f2dc50462cff3ef8b6114660f64"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_avalanche_summary.md",
+          "at": "line 74"
+        }
+      },
+      "how": "the report says: PASS (avalanche-critical + covariance-bounded, same recording): 1 culture (1-1-25)."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_avalanche S4",
+    "label": "section"
+  }
+}

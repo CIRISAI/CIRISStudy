@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.crossrung_extension.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T21:37:56-05:00",
+  "harvested": "2026-12-17",
+  "says": "For C. elegans neuron→functional-class, 340 of 919 worms met inclusion and gave a ratio. The 579 excluded worms missed inclusion criteria (492 had <3 usable classes, 87 had <4 classified neurons).",
+  "about": {
+    "what": "instrument",
+    "name": "C. elegans cross-rung measurement"
+  },
+  "when": "coherence-ratchet, structural_series.crossrung_extension, on record 2026-05-21. worm_data_short.parquet, 11 source datasets. The report states inclusion as ≥3 of 4 classes with ≥3 classified neurons each and aligned trace length ≥12. The code also keeps only traces of length ≥100 with nonzero variance before counting classified neurons.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f6ff3592d117d6928e4d7a0f959d5f9814687b5dd60b82b4509244992a9f75d5"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/crossrung_extension/RESULTS.md",
+          "at": "line 80"
+        }
+      },
+      "how": "the report says: **340 of 919 worms** clear inclusion and yield a usable ratio; 579 are excluded (492 have < 3 usable functional classes"
+    }
+  ],
+  "native": {
+    "id": "structural_series.crossrung_extension S3",
+    "label": "section"
+  }
+}

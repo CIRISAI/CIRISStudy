@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_arousal.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-02T18:03:45-05:00",
+  "harvested": "2026-12-17",
+  "says": "Awake k_eff was lower than coma (2.75 vs 3.36; d = -0.76, Mann-Whitney p = 0.11). This is opposite to the prediction but not significant.",
+  "about": {
+    "what": "world",
+    "name": "awake vs coma k_eff"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_arousal, on record 2026-07-02. 9 coma vs 13 awake subjects (26 recordings, eyes-open and eyes-closed mixed); matched 19-channel, 128 Hz, 1-40 Hz, central 60 s windows; cross-dataset.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "db4cd6152fe76634b6bb65b480651aa1b42c497668b14ff21dc197ed55bce799"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_arousal_summary.md",
+          "at": "line 39"
+        }
+      },
+      "how": "the report says: **k_eff** (participation ratio) | 2.75 | **3.36** | d = −0.76, MW p = 0.11 | **OPPOSITE** (coma higher)"
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_arousal S3",
+    "label": "section"
+  }
+}

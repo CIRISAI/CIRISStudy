@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "structural_series.allen_keff_retest.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-05-21T20:43:36-05:00",
+  "harvested": "2026-12-17",
+  "says": "The participation ratio from the directly fetched NWB files reproduced the original run's k_eff on session 627823695 to four decimals (11.6923 vs 11.6923).",
+  "about": {
+    "what": "instrument",
+    "name": "extraction pipeline (keff_retest.py)"
+  },
+  "when": "coherence-ratchet, structural_series.allen_keff_retest, on record 2026-05-21. Data fetched directly from the Allen Brain Observatory API and read from HDF5, because allensdk would not install under Python 3.12. The report names this one session as the check; it does not say whether others were checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a93bf78286f13331313e41ef0517b2e2541c3409f3f1b873ea728a9429103dad"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/structural_series/allen_keff_retest/RESULTS.md",
+          "at": "line 31"
+        }
+      },
+      "how": "the report says: the participation ratio reproduces the original run's `k_eff` to four decimals on session 627823695 (11.6923 vs 11.6923 in `data_allen/results.json`)"
+    }
+  ],
+  "native": {
+    "id": "structural_series.allen_keff_retest S2",
+    "label": "section"
+  }
+}

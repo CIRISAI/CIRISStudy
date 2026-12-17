@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "keff_saturation.spectral_anesthesia_trajectory.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "agreement",
+  "found": "2026-07-09T16:21:13-05:00",
+  "harvested": "2026-12-17",
+  "says": "Under propofol, k_eff held about 17-19 through injection and early induction, then fell from 17.6 at 130 s to 5.1 at 150 s and stayed low. The detailed-balance estimators stayed noisy with no collapse aligned to it; circulation spiked back to about 10 at 290 s.",
+  "about": {
+    "what": "world",
+    "name": "propofol k_eff and DB trajectory"
+  },
+  "when": "coherence-ratchet, keff_saturation.spectral_anesthesia_trajectory, on record 2026-07-09. Chibi, propofol Session2, 20 s windows at 5 s step, broadband 1-100 Hz, representative rows only.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e240878683c5389d025d9f4b973527b8e7e2ce72395077f6986bd1cc75aaa21d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/coherence-ratchet",
+          "commit": "c486125d6903f208502eaf6e0804aa6bd84be240",
+          "path": "experiments/keff_saturation/spectral_anesthesia_trajectory_summary.md",
+          "at": "line 89"
+        }
+      },
+      "how": "the report says: **collapses sharply between t≈130 and 150 s** (17.6 → 5.1) and stays low."
+    }
+  ],
+  "native": {
+    "id": "keff_saturation.spectral_anesthesia_trajectory S3",
+    "label": "section"
+  }
+}
