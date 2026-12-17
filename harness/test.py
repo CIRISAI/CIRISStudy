@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Run the whole workflow with stand-ins for the models and for git. No network and no money.  Run: .venv/bin/python test.py"""
-import argparse, contextlib, hashlib, io, json, sys, tempfile, uuid
+import argparse, contextlib, hashlib, io, json, sys, tempfile, threading, time, uuid
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flow
+real_ask = flow.ask
 import gather
 
 bad = 0
@@ -40,19 +41,27 @@ def one(L):
             "when": "the attacker can send as many messages as they like, one after another", "quote": "The reader sent %d messages in a row and the lock lost count" % (n + 100), "unsure": ""}
 
 
+flow.SIDE_BY_SIDE = 1                       # so that the order of calls can be read below
+
+
 class Fake:
     stubborn = slow = disputed = mended = fussy = lost = None
     up = ()                                 # parts where the simple check sends one statement up
-    unsure = blind = simple = bare = forgets = None
+    unsure = blind = simple = bare = forgets = outsider = stands = None
+    asleep = False                          # the simple check sees no planted mistake
 
     def __init__(self):
-        self.calls, self.crash, self.prompts, self.mends = [], set(), [], []
+        self.calls, self.crash, self.prompts, self.mends, self.now, self.most = [], set(), [], [], 0, 0
 
     def __call__(self, log, row, step, model, system, user, shape=None):
         log.hold(0.01)
         self.calls.append((row, step))
         self.prompts.append((row, step, user))
         log.settle(0.01, 0.01)
+        self.now += 1
+        self.most = max(self.most, self.now)
+        time.sleep(0.005)
+        self.now -= 1
         call = uuid.uuid4().hex
         log.add(event="start", call=call, row=row, step=step)
         if (row, step) in self.crash:
@@ -92,15 +101,22 @@ class Fake:
             if row == self.blind:
                 return None
             if "+" in row:
-                return {"look": [said(row.split("+")[0], "wrong")]}
+                return {"look": [] if self.asleep else [said(row.split("+")[0], "wrong")]}
             if row == self.simple:
                 return {"look": [said(ids[0], "stronger")] if n == 1 else []}
             return {"look": [said(ids[0], "unsure")] if row in self.up else []}
+        if step == "outside":
+            assert model == flow.ASTRA
+            ids = [r["id"] for r in json.loads(user.split("<statements>\n")[1].split("\n</statements>")[0])]
+            p = {"record": ids[0], "kind": "left_out", "severity": "must_fix", "what": "y"}
+            if "+" in row:
+                return {"problems": [{**p, "record": row.split("+")[0]}]}
+            if row in (self.stands, self.disputed) or row == self.outsider and n == 1:
+                return {"problems": [p]}
+            return {"problems": [{**p, "record": "nobody"}] if row == self.lost else []}
         if step == "challenge":
             ids = [r["id"] for r in json.loads(user.split("<statements>\n")[1].split("\n</statements>")[0])]
             p = {"record": ids[0], "kind": "wrong", "severity": "must_fix", "what": "x"}
-            if "+" in row:
-                return {"problems": [{**p, "record": i} for i in ids]}
             if row == self.disputed or row == self.mended and n == 1:
                 return {"problems": [p]}
             if row == self.lost:
@@ -118,7 +134,7 @@ def go(f, *a):
 with tempfile.TemporaryDirectory() as t:
     store = Path(t) / "fields/secrecy/pretend/store"
     (store / "experiments").mkdir(parents=True)
-    names = ["lock.v%d.review" % k for k in range(1, 10)]
+    names = ["lock.v%d.review" % k for k in range(1, 12)]
     files = []
     for k, i in enumerate(names):
         b = json.dumps(experiment(i, 12 if k == 0 else 2)).encode()
@@ -129,15 +145,16 @@ with tempfile.TemporaryDirectory() as t:
     ask = lambda cap: argparse.Namespace(store=str(store), only=None, cap=cap, seed=1)
     fake = flow.ask = Fake()
     out = go(flow.price, ask(5.0), d)
-    say("9 experiments, 10 parts" in out and not fake.calls and not d.exists(), "a price is given without a call, and without starting anything")
+    say("11 experiments, 12 parts" in out and not fake.calls and not d.exists(), "a price is given without a call, and without starting anything")
     go(flow.run, ask(0.0), d)
     p = json.loads((d / "plan.json").read_text())
-    say(len(p["parts"]) == 10 and not fake.calls, "with a limit of nothing, the parts are planned and no call is made")
+    say(len(p["parts"]) == 12 and not fake.calls, "with a limit of nothing, the parts are planned and no call is made")
     say([x[2:] for x in p["parts"][:2]] == [[["F%d" % k for k in range(1, 11)], False], [["F11", "F12"], True]], "a long experiment is cut in pieces, and only the last takes what held")
     p["cap"] = 9.0
     p.pop("planted", None)
     (d / "plan.json").write_text(json.dumps(p))
-    fake.stubborn, fake.slow, fake.disputed, crash, fake.mended, fake.fussy, fake.lost, fake.simple = names[1:]
+    fake.stubborn, fake.slow, fake.disputed, crash, fake.mended, fake.fussy, fake.lost, fake.simple, fake.outsider, fake.stands = names[1:]
+    fake.asleep = True
     fake.crash = {(crash, "look")}
     fake.up = {fake.disputed, fake.mended, fake.fussy, fake.lost}
     fake.forgets = fake.bare = fake.simple
@@ -155,26 +172,32 @@ with tempfile.TemporaryDirectory() as t:
     sent = lambda i: [len(json.loads(u.split("<statements>\n")[1].split("\n</statements>")[0])) for r, s, u in fake.prompts if (r, s) == (i, "challenge")]
     say(sent(fake.unsure) == [1] and sent(fake.fussy) == [1], "only the statement in doubt is sent up, whether the writer or the checker doubted it")
     say(sent(fake.blind) == [3], "when the simple check gives no answer, everything is sent up")
-    say(of(fake.simple) == ["agreed"] * 3 and [s for r, s in fake.calls if r == fake.simple] == ["write", "look", "conditions", "write", "write", "look"],
+    say(of(fake.simple) == ["agreed"] * 3 and [s for r, s in fake.calls if r == fake.simple] == ["write", "look", "conditions", "write", "write", "look", "outside"],
         "a simple problem is mended and checked again by the same small model, and goes no further")
     say([m for r, m in fake.mends if r == fake.simple]== [[fake.simple + ".f1", fake.simple + ".f2"]] * 2, "a mend is asked for the statements it is about and no others, and asked again when one is forgotten")
     seen2 = [u for r, s, u in fake.prompts if (r, s) == (fake.simple, "look")][1]
     say(len(json.loads(seen2.split("<statements>\n")[1].split("\n</statements>")[0])) == 2, "and only those are checked again")
     say((fake.disputed, "mend") in fake.calls and fake.calls.count((fake.disputed, "write")) == 1, "a serious objection is mended by the senior writer")
-    say(fake.calls.count((fake.disputed, "challenge")) == 2 and (fake.disputed, "sides") in fake.calls, "after two rounds it stops, and both sides are set out")
+    say(fake.calls.count((fake.disputed, "challenge")) == 2 and (fake.disputed, "sides") in fake.calls, "after two rounds each it stops, and both sides are set out")
     first, last = [[u for r, s, u in fake.prompts if r == fake.disputed and s in w] for w in (("write", "mend"), ("challenge",))]
     say(all("the_readers_test" not in x[0] and "the_readers_test" in x[1] for x in (first, last)), "an objection sends both models further back, to the reader's own tests")
     say(of(fake.mended) == ["agreed"] * 3 and any(r["first"] for r in rep if r["part"] == fake.mended), "what was mended is agreed, and the first objection is kept on record")
     say(of(fake.fussy) == ["agreed"] * 3 and fake.calls.count((fake.fussy, "write")) == 1, "a minor objection holds nothing up")
-    say(sorted(of(fake.lost)) == ["agreed", "agreed", "disputed"], "an objection that names no statement counts against all that were sent up")
+    say(of(fake.lost) == ["disputed"] * 3, "an objection that names no statement counts against all that were shown")
+    steps = lambda i: [s for r, s in fake.calls if r == i]
+    say(all(steps(i)[-1] == "outside" and steps(i).count("outside") == 1 and of(i) == ["agreed"] * 3 for i in (fake.slow, fake.fussy, crash)), "a model from another maker reads every statement before it counts as agreed")
+    say(steps(fake.outsider) == ["write", "look", "conditions", "outside", "mend", "outside"] and of(fake.outsider) == ["agreed"] * 3, "its objection is mended by the senior writer, and it looks once more at what changed")
+    two = [len(json.loads(u.split("<statements>\n")[1].split("\n</statements>")[0])) for r, s, u in fake.prompts if (r, s) == (fake.outsider, "outside")]
+    say(two == [3, 1], "the second time it is shown only what changed")
+    say(sorted(of(fake.stands)) == ["agreed", "agreed", "disputed"] and steps(fake.stands)[-1] == "sides", "what the two makers still disagree on is a dispute")
     say(of(crash) == ["agreed"] * 3 and fake.calls.count((crash, "write")) == 1, "after a crash it carries on from the last step, and doesn't pay for the writing twice")
+    say(fake.most >= 6, "many parts are worked on at the same time")
     say("calls that never came back: 1" in out, "the call that died is still counted")
     q = json.loads((d / "plan.json").read_text())
     pl = q["planted"]
-    say(len(pl) >= 10 and len({x[1] for x in pl}) == len(pl) and "%d of %d seen" % (len(pl), len(pl)) in out and all(pile[x[1]] == "agreed" for x in pl),
+    say(len(pl) >= 10 and len({x[1] for x in pl}) == len(pl) and "0 of %d seen by the simple check, %d more by another maker" % (len(pl), len(pl)) in out and all(pile[x[1]] == "agreed" for x in pl),
         "mistakes are planted, each in a different agreed statement, and the count of those seen is shown")
-    say(not any("+" in r and s == "challenge" and not r.endswith("+again") for r, s in fake.calls), "a planted mistake tests the simple check, and costs no dear call")
-    say(len(q["again"]) == 2 and all(pile[i] == "agreed" for x in q["again"].values() for i in x) and out.count("serious objections") == 2, "two parts that the simple check passed are shown to the challenger as well")
+    say(not any("+" in r and s == "challenge" for r, s in fake.calls), "a mistake the simple check misses is shown to the other maker")
     say(not (d / "kept").exists() and not (store / "records").exists(), "nothing is kept before a person decides")
     dec = Path(t) / "d.json"
     settle = lambda x: (dec.write_text(json.dumps(x)), go(flow.decide, argparse.Namespace(decisions=dec), d))[1]
@@ -184,11 +207,11 @@ with tempfile.TemporaryDirectory() as t:
     plain = sorted(k for k in pile if home_of[k] not in stuck)
     keep = [k for k, v in pile.items() if k.startswith(fake.disputed) and v == "agreed"]
     no = [k for k, v in pile.items() if k.startswith(fake.disputed) and v == "disputed"]
-    shown = json.loads((d / "plan.json").read_text())["again"]       # the stand-in from another maker objects to all it is shown
-    plain = [k for k in plain if home_of[k] not in shown]
+    app, odd = flow.graph(None, d, flow.opened(d)), home_of[plain[0]]       # an earlier run had the other maker read a sample, afterwards
+    app.update_state(flow.conf(odd + "+again"), {"problems": [{"record": plain[0], "severity": "must_fix", "what": "x"}]}, as_node="sort")
+    plain = [k for k in plain if home_of[k] != odd]
     out = settle({})
-    say(len(shown) == 2 and all("%s waits" % i in out and "has an objection to check" in out and not [k for k in inside() if home_of[k] == i] for i in shown),
-        "an objection from another maker holds its part back until it has been checked")
+    say(odd + " waits: " in out and "has an objection to check" in out and not [k for k in inside() if home_of[k] == odd], "an objection that nobody has looked into holds its part back")
     say(inside() == plain and plain, "what the checks agree on is kept, and nobody is asked")
     say("%s is disputed" % no[0] in out, "a dispute waits for a person")
     page = lambda says: {"runs": {d.name: {"keep": [], "refuse": {no[0]: "x"}, "read": {r["record"]["id"]: [says(r["record"]["says"]), r["record"]["when"]] for r in rep if r["record"]["id"] in no}}}}
@@ -200,6 +223,72 @@ with tempfile.TemporaryDirectory() as t:
     say(inside() == sorted(plain + keep) and len(s.rows) == len(s.bytes) and not s.waiting and not s.check(), "what was accepted goes in the store, with a row for each, and nothing else does")
     say(all(r["payload"]["evidence_refs"][1] in s.files for r in s.rows), "each row names its experiment")
     say("not waiting" in go(flow.decide, argparse.Namespace(decisions=dec), d), "a decision can't be made twice")
+
+# The real ask(), with a stand-in for the provider.
+real_claude, M = flow.claude, ("claude-x", 1.0, 1.0, 10, "low")
+
+
+def provider(*does):
+    does, seen, lock = list(does), [], threading.Lock()
+
+    def call(model, system, user, shape):
+        with lock:
+            seen.append(time.monotonic())
+            x = does.pop(0) if does else None
+        time.sleep(0.05)
+        if x:
+            raise x
+        return '{"ok": 1}', "finished", "claude-x", 1, 1, 0.001, 0.0
+    flow.claude, flow.GATES = call, {}
+    return seen
+
+
+with tempfile.TemporaryDirectory() as t:
+    log = flow.Log(Path(t), 5.0)
+    ask1 = lambda i=0: real_ask(log, "row%d" % i, "write", M, "s", "u")
+    jit, flow.random.uniform = flow.random.uniform, lambda a, b: 0.0 if a == 0 else 0.02
+    at = provider(flow.Refused(429, 0.3))
+    ok = ask1() == {"ok": 1}
+    say(ok and len(at) == 2 and 0.3 <= at[1] - at[0] < 1.0 and flow.gate("claude-x").limit < flow.AT_ONCE, "told to slow down, it waits as long as it was asked to, and sends fewer at a time")
+    at = provider(*[flow.Refused(429, 0.2)] * 4)
+    with flow.cf.ThreadPoolExecutor(8) as ex:
+        out = list(ex.map(ask1, range(8)))
+    say(out == [{"ok": 1}] * 8 and len(at) == 12 and flow.AT_ONCE / 2 <= flow.gate("claude-x").limit, "calls refused together cut the number once, everybody waits, and none is lost")
+    provider(flow.Refused(500), OSError("gone"))
+    say(ask1() == {"ok": 1} and flow.gate("claude-x").limit == flow.AT_ONCE, "a fault or a lost connection is tried again, and slows nobody else")
+    old, flow.PATIENCE = flow.PATIENCE, 0.1
+    provider(*[flow.Refused(529, 0.2)] * 9)
+    try:
+        ask1(); ok = False
+    except flow.Stop:
+        ok = True
+    flow.PATIENCE = old
+    say(ok, "a provider that stays down stops the run, which can carry on later. It's never taken for an answer")
+    provider(flow.Refused(400, None, "Your credit balance is too low"))
+    try:
+        ask1(); ok = False
+    except flow.Stop:
+        ok = True
+    say(ok and abs(log.held) < 1e-9 and flow.gate("claude-x").now == 0, "so does an empty account, and nothing stays set aside")
+    flow.random.uniform, flow.claude = jit, real_claude
+h = {"anthropic-ratelimit-input-tokens-limit": "1000", "anthropic-ratelimit-input-tokens-remaining": "20",
+     "anthropic-ratelimit-input-tokens-reset": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 9))}
+say(5 < flow.low(h) < 10 and flow.low({**h, "anthropic-ratelimit-input-tokens-remaining": "500"}) == 0.0, "when nearly all of a minute's share is used, it holds back before it's refused")
+
+with tempfile.TemporaryDirectory() as t:
+    log, got = flow.Log(Path(t), 1.0), []
+    log.hold(0.6)
+    w = threading.Thread(target=lambda: got.append(log.hold(0.6)))
+    w.start(); time.sleep(0.1)
+    waits = not got
+    log.settle(0.6, 0.1); w.join(5)
+    say(waits and got == [None] and abs(log.held - 0.6) < 1e-9, "near the limit, a call waits for what the others really cost")
+    log.settle(0.6, 0.6)
+    try:
+        log.hold(0.6); ok = False
+    except flow.Stop:
+        ok = True
+    say(ok, "and is refused when the money is gone")
 
 say(all(m[0].startswith("claude-") for m in (flow.WRITER, flow.CHECKER, flow.SENIOR)) and not flow.ASTRA[0].startswith(("claude-", "anthropic/")), "the outside check comes from a different maker than the writer")
 home, flow.HOME = flow.HOME, Path("/nowhere")
@@ -261,6 +350,7 @@ say(flow.serious([{"what": "x"}, {"severity": "minor"}]) == [{"what": "x"}], "an
 with tempfile.TemporaryDirectory() as t:
     log = flow.Log(Path(t), 1.0)
     log.hold(0.9)
+    log.settle(0.9, 0.9)
     try:
         log.hold(0.2); ok = False
     except flow.Stop:

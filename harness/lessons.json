@@ -1,13 +1,13 @@
 [
  {"id": "condition-dropped",
   "says": "A true finding was told without what it depends on.",
-  "seen": ["lock: round_sent stops an early drop, told as if always; it fails when the state was saved before the proof left", "lock: no pair was parted, told as if for every stated condition; the run also kept one save that isn't stated"],
+  "seen": ["lock: round_sent stops an early drop, told as if always; it fails when the state was saved before the proof left", "lock: no pair was parted, told as if for every stated condition; the run also kept one save that isn't stated", "lock: changed bytes let a message through, without the report's limit that the changed part is zero where the keys are", "lock: a leak's size, told without the one setup it was worked out for", "lock: what reused bytes give away, without who has to be watching and where the messages have to line up"],
   "kept_by": "instruction, planted mistake",
   "write": "Before you write that no other condition is given, look at the rest of the report for where this fails, what it was run with, and what had to happen first. Put that in \"when\".",
   "look": "A statement that says no other condition is given is the likeliest to have lost one."},
  {"id": "argued-told-as-run",
   "says": "Something the report worked out on paper was harvested as measured.",
-  "seen": ["lock: five statements from a list the report itself headed as argued, or as reasoned through", "lock: an adjusted tag let through one time in four, worked out on paper and not run"],
+  "seen": ["lock: five statements from a list the report itself headed as argued, or as reasoned through", "lock: an adjusted tag let through one time in four, worked out on paper and not run", "lock: the cost of locking a pair out, estimated in the report and harvested as measured"],
   "kept_by": "instruction, planted mistake",
   "write": "Many reports say in one place what was run and what was only argued. Find that place first, and let it settle \"strength\".",
   "look": "If the report lists what was run and what was argued, check every \"strength\" against that list."},
@@ -24,9 +24,9 @@
   "look": "Check that a fault isn't told as bigger than the report says it is, or a success as safer."},
  {"id": "exception-elsewhere",
   "says": "A statement about all or none was contradicted by an exception in another part of the same report.",
-  "seen": ["lock: the theorems say what the page says, while another finding names one that doesn't", "lock: the model differs in three ways, while the report lists more"],
+  "seen": ["lock: the theorems say what the page says, while another finding names one that doesn't", "lock: the model differs in three ways, while the report lists more", "lock: a round refused only for one reason, while the report names a second check", "lock: a refused message changes nothing, while the report says in the same breath that it counts against the budget"],
   "kept_by": "instruction",
-  "write": "For any \"all\", \"none\", \"only\" or \"every\", search the whole report for an exception before you write it.",
+  "write": "For any \"all\", \"none\", \"only\" or \"every\", search the whole report for an exception before you write it. The same goes for \"nothing changes\" and \"is refused only\".",
   "look": "For any \"all\", \"none\", \"only\" or \"every\", search the whole report for an exception."},
  {"id": "neighbour-lost",
   "says": "Mending one statement rewrote the others under the same heading, and good ones disappeared.",
@@ -42,5 +42,9 @@
   "seen": ["lock: where two readers shared a report, the second one's run was put under the first"],
   "kept_by": "instruction",
   "write": "When the report tells what an earlier study or another reader found, don't harvest it as a finding of this one.",
-  "look": "Check that each finding is this experiment's own, and not an earlier study's or another reader's."}
+  "look": "Check that each finding is this experiment's own, and not an earlier study's or another reader's."},
+ {"id": "one-maker-agrees-with-itself",
+  "says": "Statements that two models from one maker had passed still had real mistakes in them.",
+  "seen": ["lock: seven of sixteen objections from another maker's model held up against the report, and the stronger model had already looked at four of those statements and let them stand"],
+  "kept_by": "code: a model from another maker reads every statement before it counts as agreed"}
 ]

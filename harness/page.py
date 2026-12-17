@@ -84,6 +84,10 @@ def walk(app, run, part, recs, past, who):
                 for i in v.get("sent") or []:
                     if i in at:
                         past[at[i]].append({"step": "challenged", "by": who["challenger"], "at": c.created_at[:10], "said": [said(x) for x in v.get("problems") or [] if isinstance(x, dict) and x.get("record") == i]})
+            if v.get("outs", 0) > before.get("outs", 0) and v.get("ext") is not None:
+                for i in v.get("ext_ids") or []:
+                    if i in at:
+                        past[at[i]].append({"step": "outside", "by": who["outside"], "at": c.created_at[:10], "said": [said(x) for x in v["ext"] if isinstance(x, dict) and x.get("record") == i]})
         before = v
     return recs, past, before
 
@@ -111,14 +115,16 @@ def runs_of(names):
         for i, target, kind in p.get("planted", []):
             v = app.get_state(flow.conf(target + "+" + kind)).values
             if v.get("pile"):
-                planted.append({"of": target, "kind": kind, "seen": target in (v.get("sent") or [])})
+                planted.append({"of": target, "kind": kind, "seen": target in (v.get("sent") or []) or target in [x.get("record") for x in flow.serious(v.get("ext")) if isinstance(x, dict)]})
         outside = {}
         for i, ids in p.get("again", {}).items():
             v = app.get_state(flow.conf(i + "+again")).values
             for k in ids if v.get("problems") is not None else []:
                 outside[k] = [said(x) for x in v["problems"] if isinstance(x, dict) and x.get("record") == k]
+        mine = [app.get_state(flow.conf(x[0])).values for x in p["parts"]]
+        read = [len(outside) + sum(v.get("ext_n") or 0 for v in mine), sum(x["serious"] for L in outside.values() for x in L) + sum(len(flow.serious(v.get("ext_first"))) for v in mine)]
         runs.append({"id": name, "field": p["field"], "from": ends[0]["at"], "to": ends[-1]["at"], "cap": p["cap"], "cost": round(sum(cost.values()), 2), "steps": {k: round(c, 2) for k, c in cost.most_common()},
-                     "calls": len(ends), "parts": len(p["parts"]), "done": len(done), "planted": planted, "outside": [len(outside), sum(x["serious"] for L in outside.values() for x in L)],
+                     "calls": len(ends), "parts": len(p["parts"]), "done": len(done), "planted": planted, "outside": read,
                      "who": who, "again": p.get("from"), "_outside": outside})
     return runs, last, first
 
@@ -140,7 +146,7 @@ def statements(runs, last, first):
             out[r["grounds"][0]["ref"]["file"]["value"]].append({
                 "id": i, "says": r["says"], "when": r["when"].split(". ", 1)[-1], "strength": r["strength"], "kind": r["kind"], "run": name, "full": r["when"],
                 "quote": r["grounds"][1]["how"].replace("the report says: ", "", 1), "line": int(p["at"].split()[-1]), "pile": v["piles"][i],
-                "mended": sum(x["step"] == "mended" for x in h), "outside": sum(x["serious"] for x in seen[i]) if i in seen else None, "_row": r})
+                "mended": sum(x["step"] == "mended" for x in h), "outside": sum(x["serious"] for x in seen[i]) if i in seen else next((sum(x["serious"] for x in y["said"]) for y in reversed(h) if y["step"] == "outside"), None), "_row": r})
     return out, history
 
 
