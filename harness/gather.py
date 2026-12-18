@@ -103,6 +103,13 @@ def main(folder):
         when.setdefault(path, []).append((commit, date))
         if b and not any(e[0] == sha(b) and e[2] == path for e in ev):
             ev.append([sha(b), "plan" if path not in reports else "report", path, commit, date, len(b), "yes" if b == body(path) else "no"])
+    # a merge can leave a file unlike every side it joined, and the walk gives that version no line. It is the version that is
+    # read, so it is listed, at the last commit that touched the file. When a file changed is left as the walk has it.
+    have = {(e[0], e[2]) for e in ev}
+    for p in sorted(mine | set(unread)):
+        if (sha(body(p)), p) not in have:
+            commit, date = git("log", "-1", "--format=%H\t%cI", head, "--", p).strip().split("\t")
+            ev.append([sha(body(p)), "plan" if p not in reports else "report", p, commit, date, len(body(p)), "yes"])
     ex, flat, seen = [], [], set()
     for r in sorted(reports, key=lambda r: when[r][0][1]):
         text, i = body(r).decode("utf-8"), name(r)

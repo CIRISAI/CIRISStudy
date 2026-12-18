@@ -346,6 +346,30 @@ with tempfile.TemporaryDirectory() as t:                 # a repository whose re
     apart = [l.split("\t") for l in (f / "traced.tsv").read_text().splitlines()[1:] if l.split("\t")[4] == "kept"]
     say([a[2:6] for a in apart] == [["61.375", "same", "kept", "runs/one/steps.log"]] and ["data", "runs/one/steps.log"] in kept and x[0]["traced"]["looked_in"]["kept"] == 1,
         "a number the report gives without naming a file is found in the run the source says is kept apart, and that file is listed too")
+with tempfile.TemporaryDirectory() as t:                 # a plan that both sides of a merge changed, and the merge settled in words of its own
+    r, f = Path(t) / "Twice", Path(t) / "fields" / "models" / "twice"
+    r.mkdir(); f.mkdir(parents=True)
+    g = lambda *a, check=True: subprocess.run(["git", "-C", str(r), "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *a], check=check, capture_output=True)
+    plan = "# The plan\n\nThe bar is 0.1 per step, set before the run.\n"
+    g("init", "-q", "-b", "main"); (r / "X_PREREG.md").write_text(plan); g("add", "."); g("commit", "-q", "-m", "the plan")
+    (r / "X_RESULTS.md").write_text(text); g("add", "."); g("commit", "-q", "-m", "the report")
+    g("checkout", "-q", "-b", "side"); (r / "X_PREREG.md").write_text(plan + "A note from the side.\n"); g("add", "."); g("commit", "-q", "-m", "side")
+    g("checkout", "-q", "main"); (r / "X_PREREG.md").write_text(plan + "A note from main.\n"); g("add", "."); g("commit", "-q", "-m", "main")
+    g("merge", "-q", "--no-ff", "--no-commit", "side", check=False)
+    (r / "X_PREREG.md").write_text(plan + "A note that neither side wrote.\n"); g("add", "."); g("commit", "-q", "-m", "merge, settled in new words")
+    (f / "source.json").write_text(json.dumps({"repo": "CIRISAI/Twice", "branch": "main", "report": ["_RESULTS\\.md$"], "plan": ["_PREREG\\.md$"], "take": ["."], "plans": {"X_RESULTS.md": ["X_PREREG.md"]}}))
+    home, Path.home = Path.home, classmethod(lambda c: Path(t))
+    try:
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            gather.main(f)
+    finally:
+        Path.home = home
+    x = json.loads((f / "experiments.json").read_text())["experiments"][0]
+    held = [json.loads(l) for l in (f / "store" / "files.jsonl").read_text().splitlines()]
+    now = "sha-256:" + x["expected"][0]["sha256"]
+    say(x["expected"][0]["sha256"] == hashlib.sha256((plan + "A note that neither side wrote.\n").encode()).hexdigest() and [h["at"] for h in held if h["digest"] == now] == ["X_PREREG.md"]
+        and sum(h.get("at") == "X_PREREG.md" for h in held) == 4 and "0 wrong" in o.getvalue(),
+        "a version that only a merge made is listed with the others: it is the one that is read")
 
 import survey, path as way
 with tempfile.TemporaryDirectory() as t:                 # a small repository with a plan of work, to survey and to find the path in
