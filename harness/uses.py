@@ -6,11 +6,11 @@
     uses.py run NAME FOLDER [GROUP] --cap DOLLARS        judge, check, and let another maker read what was kept
     uses.py status NAME
 
-FOLDER is a source's folder under fields/, with the path.tsv and questions.json that path.py wrote and a store of statements.
+FOLDER is a source's folder under fields/, with what gather.py, survey.py and path.py wrote, and a store of statements.
 
 A statement is tried against a question for one of three reasons, and tries.tsv says which:
 
-    path      the report it was written from is on the question's path: `names`, `linked`, `named+1` or `ranked`, as path.py found it
+    path      it was written from a report of an experiment on the question's path: `names`, `linked`, `named+1` or `ranked`, as path.py found it
     words     it shares the most words with the question, of all the statements in the store
     planted   it comes from another field's store and bears on nothing here. A reader that ties it has made a mistake
 
@@ -33,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flow
-from path import Ranker, upto
+from path import Ranker, reports_of, upto
 from store import Store
 
 JUDGE, CHECK, OUTSIDE = flow.WRITER, flow.CHECKER, flow.ASTRA
@@ -110,8 +110,8 @@ def tries(folder, group=None, foreign=None, seed=0):
     qs, groups = kept["questions"], kept.get("groups", {})
     mine = upto(qs, groups, group) if group else {i: "" for i in qs}
     recs = statements(folder / "store")
-    report = {e["report"]: e["id"] for e in json.loads((folder / "experiments.json").read_text(encoding="utf-8"))["experiments"]}
-    by = collections.defaultdict(list)                        # the statements of each experiment, by the report they were written from
+    of, report = reports_of(folder)                           # a path leads to an experiment, and so to every report of it
+    by = collections.defaultdict(list)                        # the statements written from each report
     for i in recs:
         by[owner(i, set(report.values()))].append(i)
     rows = list(csv.DictReader((folder / "path.tsv").open(encoding="utf-8"), delimiter="\t"))
@@ -122,9 +122,10 @@ def tries(folder, group=None, foreign=None, seed=0):
         got = collections.OrderedDict()
         for how in ("names", "linked", "named+1", "ranked"):
             for x in rows:
-                if x["question"] == q and x["how"] == how and x["document"] in report:
-                    for i in sorted(by.get(report[x["document"]], [])):
-                        got.setdefault(i, (how, x["rank"]))
+                if x["question"] == q and x["how"] == how:
+                    for e in sorted(set(of.get(x["experiment"], [])) | ({report[x["document"]]} if x["document"] in report else set())):
+                        for i in sorted(by.get(e, [])):
+                            got.setdefault(i, (how, x["rank"]))
         got = collections.OrderedDict(list(got.items())[:MOST - WORDS])
         for n, (i, s) in enumerate(rk.first(qs[q]["words"], WORDS * 3) if rk else [], 1):
             if len(got) >= MOST or sum(v[0] == "words" for v in got.values()) >= WORDS:

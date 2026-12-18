@@ -99,6 +99,13 @@ def questions(text, q):
     return out, groups
 
 
+def reports_of(folder):
+    """{experiment, as survey.py names it: the names gather.py gave its reports}. A path leads to an experiment, and so to every report of it."""
+    by = {e["report"]: e["id"] for e in json.loads((folder / "experiments.json").read_text(encoding="utf-8"))["experiments"]}
+    cards = [json.loads(x) for x in (folder / "cards.jsonl").read_text(encoding="utf-8").splitlines()[1:]]
+    return {k: sorted(by[p] for p in v.get("report", []) if p in by) for k, v in experiments(cards).items()}, by
+
+
 def upto(qs, groups, last):
     """{question: the first group that needs it}, for the groups up to `last`, with what their questions need first."""
     first = {}

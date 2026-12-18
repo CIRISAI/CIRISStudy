@@ -804,7 +804,7 @@ with tempfile.TemporaryDirectory() as t:
     use = go(batch.usage, argparse.Namespace(name="r"), t / "b")
     say("if direct" in use and use.count("answered") == len(b.sent) and "made directly" in use, "what each batch held and cost can be listed")
 
-import uses
+import uses, ledger
 from store import Store, study
 with tempfile.TemporaryDirectory() as t:                 # tying statements to the questions they bear on
     t = Path(t)
@@ -821,11 +821,13 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements to t
     (f / "questions.json").write_text(json.dumps({"repo": "CIRISAI/Small", "commit": COMMIT, "file": "PLAN.md", "groups": {"M1": {"adds": ["T1", "T2"], "words": ""}, "M2": {"adds": ["T3"], "words": ""}},
         "questions": {"T1": {"words": "ALPHA-1 drift on the bench", "needs": []}, "T2": {"words": "measure tidal locking of the inner moons", "needs": ["T1"]}, "T3": {"words": "Something later", "needs": []}}}))
     (f / "experiments.json").write_text(json.dumps({"experiments": [{"id": "x.alpha1", "report": "x/ALPHA1_RESULTS.md"}, {"id": "y.moons", "report": "y/MOONS_RESULTS.md"}]}))
-    (f / "path.tsv").write_text("question\tgroup\thow\trank\tdocument\texperiment\tstate\nT1\tM1\tnames\t\tx/ALPHA1_RESULTS.md\tx/ALPHA1\trun, with a plan\n")
+    (f / "path.tsv").write_text("question\tgroup\thow\trank\tdocument\texperiment\tstate\nT1\tM1\tnames\t\tx/ALPHA1_STAKE.md\tx/ALPHA1\trun, with a plan\n")
+    (f / "cards.jsonl").write_text("\n".join(json.dumps(c) for c in [{"repo": "CIRISAI/Small"}, {"path": "x/ALPHA1_STAKE.md", "role": "plan", "experiment": "x/ALPHA1"},
+                                                                    {"path": "x/ALPHA1_RESULTS.md", "role": "report", "experiment": "x/ALPHA1"}]) + "\n")
     T, qs, planted, recs, kept = uses.tries(f, "M1", far, 7)
     say(list(T) == ["T1", "T2"] and {i: h for i, h, _ in T["T1"] if h != "planted"} == {"x.alpha1.s1": "names", "x.alpha1.s2": "names"}
         and {i: h for i, h, _ in T["T2"] if h != "planted"} == {"y.moons.s1": "words", "y.moons.s2": "words"} and sum(h == "planted" for i, h, _ in T["T1"]) == 3
-        and "y.bread.s1" not in [i for x in T.values() for i, _, _ in x], "a question is tried against the statements on its path and those that share its words, with three planted from another field")
+        and "y.bread.s1" not in [i for x in T.values() for i, _, _ in x], "a question is tried against the statements of the experiments on its path, reached through a plan too, and those that share its words, with three planted")
     shown_to = []
 
     def reader(log, row, step, model, system, user, shape=None):
@@ -860,6 +862,13 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements to t
         out = go(uses.run, argparse.Namespace(name="v", folder=str(f), group="M1", foreign=str(far), seed=7, cap=1.0), t / "runs" / "v", f)
         say("shown to the other maker as ties: 6, refused: 0" in out and not [p for p in (t / "runs" / "v" / "kept").glob("*.json") if "planted" in p.name or "agent" in p.name],
             "when every reader lets a planted statement stand it is counted as missed, and still not written")
+        go(ledger.main, [str(f), "M1"])
+        led = {x.split("\t")[0]: dict(zip((f / "ledger.tsv").read_text().splitlines()[0].split("\t"), x.split("\t"))) for x in (f / "ledger.tsv").read_text().splitlines()[1:]}
+        say(list(led) == ["T1", "T2"] and [led["T1"][k] for k in ("experiments", "run, with a plan", "reports", "reports read", "statements", "ties", "as test")] == ["1", "1", "1", "1", "2", "2", "2"]
+            and led["T2"]["experiments"] == "0" and led["T2"]["ties"] == "1" and led["T2"]["needs"] == "T1" and led["T1"]["needed_by"] == "T2",
+            "the ledger counts, for each question, the experiments on its path, the reports read, the statements, and the ties kept")
+        say("never that a question is answered" in (f / "ledger.md").read_text() and "Rules compared with results: not looked for yet" in (f / "ledger.md").read_text()
+            and "| 2 test |" in (f / "ledger.md").read_text(), "and it tells nothing found apart from nothing looked for yet")
     finally:
         flow.ask = real
 
