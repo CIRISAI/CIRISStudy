@@ -28,6 +28,7 @@ A `use` says a statement bears on a question. It never says the statement is tru
 Every `use` written here is pending, and stays so until a signed method exists for it to come under: the format asks for one.
 """
 import argparse, collections, csv, hashlib, json, random, re, sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -66,6 +67,39 @@ def statements(store):
     return {i: r for i, r in Store(store).records.items() if r.get("type") == "statement"}
 
 
+def owner(i, experiments):
+    """The experiment a statement was written from: the longest of their names that its own name starts with."""
+    return max((e for e in experiments if i.startswith(e + ".")), key=len, default=None)
+
+
+def asker(d, log):
+    """A way to ask that reads back an answer already paid for, so a run that stopped carries on where it was."""
+    (d / "answers").mkdir(parents=True, exist_ok=True)
+
+    def ask(row, step, model, system, user, shape):
+        f = d / "answers" / (hashlib.sha256(json.dumps([model[0], model[4], system, user, shape]).encode()).hexdigest()[:20] + ".json")
+        if f.exists():
+            return json.loads(f.read_text(encoding="utf-8"))["object"]
+        o = flow.ask(log, row, step, model, system, user, shape)
+        if o is not None:
+            f.write_text(json.dumps({"object": o}, ensure_ascii=False), encoding="utf-8")
+        return o
+    return ask
+
+
+def each(items, work):
+    """Work on several at once and keep their order. Returns what each gave, and the stop that ended it early, if one did."""
+    with ThreadPoolExecutor(flow.AT_ONCE) as pool:
+        out, stop = [], None
+        for f in [pool.submit(work, x) for x in items]:
+            try:
+                out.append(f.result())
+            except flow.Stop as e:
+                out.append(None)
+                stop = stop or e
+    return out, stop
+
+
 def words(r):
     return " ".join([r["says"], r["about"].get("name", "") if isinstance(r.get("about"), dict) else "", r["when"] if isinstance(r.get("when"), str) else ""])
 
@@ -76,10 +110,10 @@ def tries(folder, group=None, foreign=None, seed=0):
     qs, groups = kept["questions"], kept.get("groups", {})
     mine = upto(qs, groups, group) if group else {i: "" for i in qs}
     recs = statements(folder / "store")
+    report = {e["report"]: e["id"] for e in json.loads((folder / "experiments.json").read_text(encoding="utf-8"))["experiments"]}
     by = collections.defaultdict(list)                        # the statements of each experiment, by the report they were written from
     for i in recs:
-        by[re.sub(r"\.s\d+(_\d+)?$", "", i)].append(i)
-    report = {e["report"]: e["id"] for e in json.loads((folder / "experiments.json").read_text(encoding="utf-8"))["experiments"]}
+        by[owner(i, set(report.values()))].append(i)
     rows = list(csv.DictReader((folder / "path.tsv").open(encoding="utf-8"), delimiter="\t"))
     rk = Ranker({i: words(r) for i, r in recs.items()}) if recs else None
     far = statements(foreign) if foreign else {}
@@ -155,51 +189,45 @@ def run(a, d, folder):
     plan.write_text(json.dumps(p, indent=1) + "\n", encoding="utf-8")
     folder = Path(p["folder"])
     T, qs, planted, recs, kept = tries(folder, p["group"], p["foreign"], p["seed"])
-    log = flow.Log(d, p["cap"])
-    (d / "answers").mkdir(exist_ok=True)
+    log = flow.Log(d, a.cap)
+    ask, where = asker(d, log), kept.get("file") or "its plan"
 
-    def ask(row, step, model, system, user, shape):
-        """An answer already paid for is read back, so a run that stopped carries on where it was."""
-        f = d / "answers" / (hashlib.sha256(json.dumps([model[0], model[4], system, user, shape]).encode()).hexdigest()[:20] + ".json")
-        if f.exists():
-            return json.loads(f.read_text(encoding="utf-8"))["object"]
-        o = flow.ask(log, row, step, model, system, user, shape)
-        if o is not None:
-            f.write_text(json.dumps({"object": o}, ensure_ascii=False), encoding="utf-8")
-        return o
-    out, where, silent = [], kept.get("file") or "its plan", 0
-    try:
-        for q, tried in T.items():
-            task = task_of(kept, q)
-            for text, lab in lots(q, tried, recs, planted, task):
-                o = ask(q, "sort", JUDGE, SORT, text, TIES)
-                silent += o is None
-                ties = collections.OrderedDict((t["label"], t) for t in (o or {}).get("ties", []) if t.get("label") in lab and t.get("role") in ROLES)
-                fake = {l for l, i in lab.items() if i in planted}
-                why, ran, caught = {}, [], collections.defaultdict(list)
-                for step, model in (("check", CHECK), ("outside", OUTSIDE)):
-                    left = collections.OrderedDict((l, t) for l, t in ties.items() if l not in why and l not in fake)
-                    if not left:
-                        break
-                    put = collections.OrderedDict((l, left.get(l) or ties.get(l) or STOCK) for l in lab if l in left or l in fake)
-                    o2 = ask(q, step, model, DOUBT, "<question>\n%s\n</question>\n\n<ties>\n%s\n</ties>" % (task, shown(lab, put, recs, planted)), WRONG)
-                    if o2 is None:                      # a reader that gave no answer has let nothing stand
-                        why.update({l: (step, "no answer") for l in left})
-                        continue
-                    ran.append(step)
-                    for w in o2.get("wrong", []):
-                        if w.get("label") in left:
-                            why[w["label"]] = (step, w.get("why", ""))
-                        elif w.get("label") in fake:
-                            caught[w["label"]].append(step)
-                how = {i: (h, r) for i, h, r in tried}
-                for l, i in lab.items():
-                    t = ties.get(l)
-                    out.append({"question": q, "statement": i, "tried": how[i][0], "rank": how[i][1], "tied": bool(t), "role": t["role"] if t else "", "why": t["why"] if t else "",
-                                "refused_by": why[l][0] if l in why else "", "refusal": why[l][1] if l in why else "", "planted": i in planted,
-                                **({"shown_to": ran, "caught_by": caught[l]} if i in planted else {})})
-    finally:
-        (d / "ties.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    def one(q):
+        task, rows, silent = task_of(kept, q), [], 0
+        for text, lab in lots(q, T[q], recs, planted, task):
+            o = ask(q, "sort", JUDGE, SORT, text, TIES)
+            silent += o is None
+            ties = collections.OrderedDict((t["label"], t) for t in (o or {}).get("ties", []) if t.get("label") in lab and t.get("role") in ROLES)
+            fake = {l for l, i in lab.items() if i in planted}
+            why, ran, caught = {}, [], collections.defaultdict(list)
+            for step, model in (("check", CHECK), ("outside", OUTSIDE)):
+                left = collections.OrderedDict((l, t) for l, t in ties.items() if l not in why and l not in fake)
+                if not left:
+                    break
+                put = collections.OrderedDict((l, left.get(l) or ties.get(l) or STOCK) for l in lab if l in left or l in fake)
+                o2 = ask(q, step, model, DOUBT, "<question>\n%s\n</question>\n\n<ties>\n%s\n</ties>" % (task, shown(lab, put, recs, planted)), WRONG)
+                if o2 is None:                      # a reader that gave no answer has let nothing stand
+                    why.update({l: (step, "no answer") for l in left})
+                    continue
+                ran.append(step)
+                for w in o2.get("wrong", []):
+                    if w.get("label") in left:
+                        why[w["label"]] = (step, w.get("why", ""))
+                    elif w.get("label") in fake:
+                        caught[w["label"]].append(step)
+            how = {i: (h, r) for i, h, r in T[q]}
+            for l, i in lab.items():
+                t = ties.get(l)
+                rows.append({"question": q, "statement": i, "tried": how[i][0], "rank": how[i][1], "tied": bool(t), "role": t["role"] if t else "", "why": t["why"] if t else "",
+                             "refused_by": why[l][0] if l in why else "", "refusal": why[l][1] if l in why else "", "planted": i in planted,
+                             **({"shown_to": ran, "caught_by": caught[l]} if i in planted else {})})
+        return rows, silent
+    got, stop = each(list(T), one)
+    out, silent = [x for g in got if g for x in g[0]], sum(g[1] for g in got if g)
+    (d / "ties.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if stop:
+        print("stopped: %s. Nothing is written to the store. Run it again and it carries on from here" % stop)
+        return 1
     if silent:
         print("%d calls to the first reader gave no answer: run it again and they are made again" % silent)
     name = folder.name

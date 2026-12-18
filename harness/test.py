@@ -862,5 +862,104 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements to t
             "when every reader lets a planted statement stand it is counted as missed, and still not written")
     finally:
         flow.ask = real
+
+import stakes
+with tempfile.TemporaryDirectory() as t:                 # what a plan said beforehand, against what was found
+    t = Path(t)
+    r, f, far = t / "Bench", t / "fields" / "nature" / "bench", t / "fields" / "conduct" / "other" / "store"
+    (r / "x").mkdir(parents=True); f.mkdir(parents=True); (far / "records").mkdir(parents=True)
+    g = lambda *a: subprocess.run(["git", "-C", str(r), "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True)
+    put = lambda name, text, words: ((r / "x" / name).write_text(text), g("add", "."), g("commit", "-q", "-m", words))
+    stake = "# ALPHA-1\n\nG1: the drift is at most 0.30 per step on the bench, or the claim fails. G1 is given a chance of 0.7 to be met. Three runs.\n\nG5: the read is repeated at night.\n"
+    report = "# ALPHA-1: the read\n\n## The bench\nOn the bench the drift was 0.2537 per step, in each of three runs. Meanwhile the loaf rose in the oven beside the bench.\n"
+    g("init", "-q", "-b", "main")
+    put("ALPHA1_STAKE.md", stake, "the stake")
+    put("ALPHA1_RESULTS.md", report, "the first read")
+    put("ALPHA1_AMEND1.md", "# Amendment 1\n\nG2: the drift at double load is at most 0.50 per step. G2 is given a chance of 0.8 to be met.\n", "an amendment, before the second read")
+    put("ALPHA1_RESULTS.md", report + "\n## Double load\nAt double load the drift was 0.61 per step. The bench stayed within one degree through the read.\n", "the second read")
+    put("ALPHA1_STAKE.md", stake + "\nG3: the bench stays within one degree through the read. G3 is given a chance of 0.8 to be met.\n", "a rule written in after its result")
+    put("ALPHA1_AMEND2.md", "# Amendment 2\n\nG4: the drift is read on the bench and nowhere else.\n", "an amendment, after everything")
+    (f / "source.json").write_text(json.dumps({"repo": "CIRISAI/Bench", "branch": "main", "report": ["_RESULTS\\.md$"], "plan": ["_STAKE\\.md$", "_AMEND\\d\\.md$"], "take": ["."],
+                                               "plans": {"x/ALPHA1_RESULTS.md": ["x/ALPHA1_STAKE.md", "x/ALPHA1_AMEND1.md", "x/ALPHA1_AMEND2.md"]}}))
+    home, Path.home, flow_home, flow.HOME, flip, stakes.FLIP = Path.home, classmethod(lambda c: t), flow.HOME, t, stakes.FLIP, 1
+    real = flow.ask
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            gather.main(f)
+        e = json.loads((f / "experiments.json").read_text())["experiments"][0]
+        head = subprocess.run(["git", "-C", str(r), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        one_s = lambda i, says, quote: {"spec": "ciris/study/0", "type": "statement", "id": i, "author": "CIRISStudy harness", "held": "reported", "kind": "fact", "says": says,
+                                        "about": {"what": "world", "name": "the bench"}, "when": "Bench, %s, on record 2026-12-01. Three runs." % e["id"], "strength": "measured",
+                                        "grounds": [{"role": "source", "ref": {"place": {"repo": "CIRISAI/Bench", "commit": head, "path": "x/ALPHA1_RESULTS.md"}}, "how": "the report says: " + quote}]}
+        S = {"s1": ("The drift on the bench was 0.2537 per step, under G1's bar, in three runs.", "On the bench the drift was 0.2537 per step"),
+             "s2": ("At double load the drift was 0.61 per step, over G2's bar.", "At double load the drift was 0.61 per step"),
+             "s3": ("The bench stayed within one degree.", "The bench stayed within one degree through the read"), "s4": ("The loaf rose.", "the loaf rose in the oven beside the bench")}
+        for k, (says, quote) in S.items():
+            (f / "store" / "records" / ("%s.%s.json" % (e["id"], k))).write_text(json.dumps(one_s("%s.%s" % (e["id"], k), says, quote)))
+        for n in range(3):
+            (far / "records" / ("z.agent.s%d.json" % n)).write_text(json.dumps(one_s("z.agent.s%d" % n, "An agent refused request number %d." % n, "x")))
+        rule = lambda plan, clause, quote, st="", match="", **k: {"plan": plan, "clause": clause, "quote": quote, "expected": "what " + clause + " asks", "chance": "", "chance_quote": "", "chance_for": "",
+                                                                  "planned": 0, "statement": st, "state": "scored" if match else "", "match": match, "effect": "", "verdict": "", "finished": 0, "why": "", **k}
+        truth, asked = {"G1": "met", "G2": "missed", "G3": "met", "G4": "met", "G8": "met"}, []
+
+        def reader(log, row, step, model, system, user, shape=None):
+            call = uuid.uuid4().hex
+            log.add(event="start", call=call, row=row, step=step)
+            log.add(event="end", call=call, row=row, step=step, cost=0.01)
+            asked.append((step, model[0], user))
+            if step == "rules":
+                P = {m.group(2): m.group(1) for m in re.finditer(r"^==== (p\d+): (\S+),", user, re.M)}
+                L = {says: l for l, says in re.findall(r"^(s\d+)\. (.*)$", user, re.M)}
+                p1, p2, p3 = (P["x/ALPHA1_%s.md" % x] for x in ("STAKE", "AMEND1", "AMEND2"))
+                s = {k: L[v[0]] for k, v in S.items()}
+                return {"rules": [
+                    rule(p1, "G1", "the drift is at most 0.30 per step on the bench", s["s1"], "met", chance="0.7", chance_quote="G1 is given a chance of 0.7 to be met", chance_for="came_out",
+                         planned=3, finished=3, verdict="PASS", effect="none"),
+                    rule(p2, "G2", "the drift at double load is at most 0.50 per step", s["s2"], "missed", chance="0.8", chance_quote="G2 is given a chance of 0.8 to be met", chance_for="other"),
+                    rule(p1, "G3", "the bench stays within one degree through the read", s["s3"], "met", chance="0.9", chance_quote="G3 is given a chance of 0.8 to be met", chance_for="came_out"),
+                    rule(p3, "G4", "the drift is read on the bench and nowhere else", s["s1"], "met"),
+                    rule(p1, "G5", "the read is repeated at night"),
+                    rule(p1, "G6", "the moon is full on the night of the read"),
+                    rule(p1, "G7", "the read is repeated at night", L["An agent refused request number 0."] if "An agent refused request number 0." in L else next(l for x, l in L.items() if "agent" in x), "met"),
+                    rule(p1, "G8", "the drift is at most 0.30 per step on the bench", s["s4"], "met"),
+                    rule(p1, "G10", "the read is repeated at night", s["s2"], state="void")]}
+            blocks = re.findall(r"^(c\d+)\. Plan p\d+, rule: (\S+)\n(.*?)Judged: scored, (\w+)", user, re.M | re.S)
+            if step.endswith("+"):
+                return {"wrong": [{"label": l, "why": "turned round"} for l, c, _, m in blocks if truth[c] != m]} if step == "check+" else {"wrong": []}
+            return {"wrong": [{"label": l, "why": "about a loaf"} for l, c, body, m in blocks if step == "check" and "loaf" in body]}
+        flow.ask = reader
+        a = argparse.Namespace(name="s", folder=str(f), only=None, foreign=str(far), seed=3, cap=1.0)
+        out = go(stakes.run, a, t / "runs" / "s", f)
+        kept = {json.loads(p.read_text())["clause"]: json.loads(p.read_text()) for p in (t / "runs" / "s" / "kept").glob("*.json")}
+        say(sorted(kept) == ["G1", "G2", "G3", "G4"], "a rule that a statement reports on, and three readers let stand, becomes a comparison")
+        say([kept[k]["sealed"] for k in ("G1", "G2", "G3", "G4")] == ["before", "before", "unknown", "after"],
+            "sealed is told from when the rule's words and the result's words were first on record: an amendment before the second read is before, a rule written in afterwards is not")
+        v1 = hashlib.sha256(stake.encode()).hexdigest()
+        say(kept["G1"]["stake"]["file"]["value"] == v1 and kept["G3"]["stake"]["file"]["value"] != v1 and len(kept["G1"]["sealed_by"]) == 2 and kept["G1"]["sealed_by"][0]["place"]["path"] == "x/ALPHA1_STAKE.md",
+            "the stake is the version of the plan that stood before the result, with the two places that say so")
+        say(kept["G1"]["chance"] == "0.7" and kept["G2"]["chance"] == "0.2" and "do not hold" in kept["G3"]["chance"]["missing"] and kept["G4"]["chance"] == {"missing": "the stake gives none"},
+            "a chance is kept only when the plan's words hold the number, and code takes it from one when it was for the other answer")
+        say(kept["G1"]["runs"] == {"planned": 3, "finished": 3} and "missing" in kept["G2"]["runs"] and kept["G1"]["verdict"] == "PASS" and kept["G1"]["effect"] == "none" and kept["G2"]["match"] == "missed",
+            "runs, the report's own word and the effect are kept where they are given")
+        st = Store(f / "store")
+        ready = {x["payload"]["record"] for x in st.rows if not x.get("checks") and not str(x["payload"]["score"]).startswith("-")}
+        say(all(st.records[x["id"]]["type"] == "comparison" and x["id"] in ready for x in kept.values()) and not [w for w in st.waiting if ".vs." in w["record"]],
+            "the comparisons are in the store with the versions they name, and each has a row ready to sign")
+        doubt = [l.split("\t") for l in (t / "runs" / "s" / "doubt.tsv").read_text().splitlines()[1:]]
+        bare = [l.split("\t")[2] for l in (t / "runs" / "s" / "unreported.tsv").read_text().splitlines()[1:]]
+        say(sorted((x[2], x[5]) for x in doubt) == [("G10", "code"), ("G8", "check")] and bare == ["G5"],
+            "what a reader refused, and what does not fit the format, is listed for a person; a rule with no statement is listed apart")
+        say("1 more dropped" in out and "a rule was tied to one 1 times" in out and "shown to the check 1 times, and refused 1" in out and "shown to the other maker 1 times, and refused 0" in out,
+            "a rule whose words are not in the plan is dropped, and planted mistakes are counted for each reader")
+        say(not any(e["id"] + ".s" in u or "z.agent" in u for _, _, u in asked) and {m for s, m, _ in asked if s.startswith("outside")} == {flow.ASTRA[0]} and len(asked) == 5,
+            "a reader is never shown a record's id, and the last reader is from another maker")
+        go(stakes.run, a, t / "runs" / "s", f)
+        say(len(asked) == 5, "run again, nothing is asked twice")
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            stakes.listing(f)
+        say("1  every plan in a commit the report's first was built on" not in o.getvalue() and "1  some plan, and not every one" in o.getvalue() and (f / "sealed.tsv").exists(),
+            "and code alone lists which plans were on record before the report first was")
+    finally:
+        Path.home, flow.HOME, stakes.FLIP, flow.ask = home, flow_home, flip, real
 print("\n%s" % ("everything passed" if not bad else "%d WRONG" % bad))
 sys.exit(1 if bad else 0)
