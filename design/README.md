@@ -8,3 +8,9 @@ CIRISHolon's. They were written before this repository had a name, so they don't
 - [`COMPARISON.md`](COMPARISON.md): which needs are met, partly met or missing.
 - [`ASTRA_QUESTION.md`](ASTRA_QUESTION.md) and [`ASTRA_REVIEW.md`](ASTRA_REVIEW.md): an outside review, whole. Its
   history is from memory and hasn't been checked.
+
+Written here, and not copied:
+
+- [`M4.md`](M4.md): proposed on 2026-12-17 and not agreed. What CIRISHolon holds toward its fourth publication milestone,
+  what reading it closely would cost, and what a new experiment has to carry to be kept the day it ends. Its counts were
+  made by scripts that are not in the repository yet.
