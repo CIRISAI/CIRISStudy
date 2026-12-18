@@ -77,6 +77,17 @@ def main(folder):
             meta, path = line.split("\t")
             m = meta.split()
             rows.append([date, {"A": "added", "M": "changed", "D": "removed", "T": "changed"}[m[4][0]], path, m[3], commit, words])
+    # a file that came in with a merge has no line of its own in the walk above: ask for its history by name
+    order = {c: n for n, c in enumerate(git("rev-list", "--reverse", "--topo-order", head).split())}
+    for p in sorted((set(reports) | set(allplans)) - {x[2] for x in rows}):
+        was = None
+        for line in git("log", "--reverse", "--topo-order", "--format=%H\t%cI\t%s", head, "--", p).splitlines():
+            commit, date, words = line.split("\t", 2)
+            now = (git("ls-tree", commit, "--", p).split() + [""] * 3)[2]
+            if now != (was or ""):
+                rows.append([date, "removed" if not now else "changed" if was else "added", p, now or "0" * 40, commit, words])
+            was = now
+    rows.sort(key=lambda x: order[x[4]])
     use = {r: plans_for(r, allplans, src.get("plans", {})) for r in reports}
     mine = set(reports) | {p for x in use.values() for p in x}
     unread = [p for p in allplans if p not in mine and any_of(src["take"], p) and not any_of(src.get("leave", []), p)]
@@ -100,7 +111,6 @@ def main(folder):
         title = re.search(r"^# +(.+)$", text, re.M)
         sec = sections(text)
         # a plan counts as made before only if it was on record in an earlier commit than the report
-        order = {c: n for n, c in enumerate(dict.fromkeys(x[4] for x in rows))}
         before = [p for p in use[r] if order[when[p][0][0]] < order[when[r][0][0]]]
         ex.append({"id": i, "sort": "run", "asked": (title.group(1) if title else r).strip(), "report": r, "report_sha256": sha(body(r)),
                    "object": {"missing": "the report says what was studied"}, "date": when[r][-1][1], "commit": when[r][-1][0], "first_on_record": when[r][0][1],
@@ -123,6 +133,8 @@ def main(folder):
                 b = body(p)
                 if (sha(b), p) not in have:
                     have.add((sha(b), p))
+                    if p not in last:                                  # it came in with a merge
+                        last[p] = tuple(git("log", "-1", "--format=%H\t%cI", head, "--", p).strip().split("\t"))
                     ev.append([sha(b), kind, p, *last[p], len(b), "yes"])
     for f, hd, rs in (("evidence.tsv", ["sha256", "kind", "path", "commit", "date", "bytes", "on_main_now"], ev),
                       ("changes.tsv", ["date", "what", "path", "sha256", "commit", "words"], changes),

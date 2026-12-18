@@ -315,6 +315,34 @@ say(gather.name("README.md") == "readme" and gather.name("a/b/RESULTS.md") == "a
     "a report at the top of a repository with a plain name still has an id")
 say(gather.plans_for("k/EDIT1_RESULTS.md", ["k/PREREG_EDIT1.md", "k/PREREG_EDIT2.md"], {}) == ["k/PREREG_EDIT1.md"] and gather.plans_for("a/RESULTS.md", ["a/PREREGISTRATION.md", "b/PREREGISTRATION.md"], {}) == ["a/PREREGISTRATION.md"]
     and not gather.plans_for("k/CAL_RESULTS.md", ["k/PREREG_EDIT1.md"], {}), "a report gets its own plan, and never a neighbour's")
+with tempfile.TemporaryDirectory() as t:                 # a repository whose report came in with a merge, as CIRISHolon's do
+    import subprocess
+    r, f = Path(t) / "Pretend", Path(t) / "fields" / "models" / "pretend"
+    r.mkdir(); f.mkdir(parents=True)
+    g = lambda *a: subprocess.run(["git", "-C", str(r), "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True)
+    g("init", "-q", "-b", "main")
+    (r / "X_PREREG.md").write_text("# The plan\n\nThe bar is 0.1 per step, set before the run.\n")
+    g("add", "."); g("commit", "-q", "-m", "the plan")
+    g("checkout", "-q", "-b", "side"); (r / "other.txt").write_text("x\n"); g("add", "."); g("commit", "-q", "-m", "side work")
+    g("checkout", "-q", "main"); (r / "more.txt").write_text("y\n"); g("add", "."); g("commit", "-q", "-m", "main work")
+    g("merge", "-q", "--no-ff", "--no-commit", "side")
+    (r / "X_RESULTS.md").write_text(text + "\n## Mean\nThe mean drift was 0.2537 per step over the 40 trials kept in `data.csv`, and nothing else was changed in that run.\n")
+    (r / "data.csv").write_text("what,value\nmean_drift,0.2537\n")
+    (r / "run.py").write_text("open('data.csv').read()\n"); g("add", "."); g("commit", "-q", "-m", "merge, with the report and its data written in it")
+    (f / "source.json").write_text(json.dumps({"repo": "CIRISAI/Pretend", "branch": "main", "report": ["_RESULTS\\.md$"], "plan": ["_PREREG\\.md$"], "take": ["."],
+                                               "plans": {"X_RESULTS.md": ["X_PREREG.md"]}, "trace": True}))
+    home, Path.home = Path.home, classmethod(lambda c: Path(t))
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            gather.main(f)
+    finally:
+        Path.home = home
+    x = json.loads((f / "experiments.json").read_text())["experiments"]
+    kept = [l.split("\t")[1:3] for l in (f / "evidence.tsv").read_text().splitlines()[1:]]
+    say(len(x) == 1 and x[0]["expected"][0]["before_the_report"] is True and x[0]["first_on_record"],
+        "a report that came in with a merge still has its time, and its plan still counts as made before it")
+    say(["data", "data.csv"] in kept, "and a file its numbers were found in, which came in with the same merge, is listed with its commit")
+
 e = {"id": "kind.drift", "sort": "run", "repo": "CIRISAI/Pretend", "read_at": COMMIT, "report": "R.md", "date": "2026-12-01", "asked": "A run", "expected": [], "answers": [],
      "findings": [{"label": a, "kind": "section", "words": w, "line": str(n), "report": "R.md"} for a, w, n in gather.sections(text)]}
 s = {"experiment": e, "file": "0" * 64, "field": "models", "today": "2026-12-16", "labels": ["S1", "S3"], "held": False, "report": text, "plan": "The bar is 0.1 per step."}
