@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.lorentz1.s2_6.vs.w1_ward_identity",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.lorentz1.s2_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f7dd6fc4edaf6baf742e60037a78c3e9f687be895d63d65828549c7dd346ccd2"
+  },
+  "at": "conformance/unify/LORENTZ1_STAKE.md, in the words: (W1) `ward_residual` and `ward_residual_full` below `1e-14` at eight transfers up to `|q_a| ~ 3` and three frame frequencies"
+ },
+ "clause": "W1 Ward identity",
+ "expected": "Ward residual below 1e-14 at eight transfers.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1f072fba0223c161f44abe6dab73c96bf8ce6876",
+    "path": "conformance/unify/LORENTZ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e8b89f3e98ea2bc1d73d69ac3e42609e51ae713c",
+    "path": "conformance/unify/LORENTZ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-01"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

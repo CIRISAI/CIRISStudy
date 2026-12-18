@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field8.s7_2.vs.plant_i_sign_of_h_o_contact_term",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field8.s7_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "26c10e2eb6e1419a543d32035125f40f7e867dd16766a8d38936b5d85882a301"
+  },
+  "at": "conformance/water_observatory/FIELD8_PREREG.md, in the words: G-C1 must fail at the linear 2.9 Å node by `2·|p_HO(2.9 Å)|` to `1e-10`; carrier `|p_HO(2.9 Å)| ≥ 1e-4`"
+ },
+ "clause": "Plant (i) — sign of H–O contact term",
+ "expected": "G-C1 shifts by 2·|p_HO(2.9 Å)| to 1e-10 with carrier at least 1e-4.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a2273189064c6872b98b3dad8b9d3326007c1ee1",
+    "path": "conformance/water_observatory/FIELD8_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f7cd1e83ac7917206dbdd25c44be538c8aecd026",
+    "path": "conformance/water_observatory/FIELD8_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fires"
+}

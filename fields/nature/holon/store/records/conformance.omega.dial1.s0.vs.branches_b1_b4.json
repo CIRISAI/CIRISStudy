@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.dial1.s0.vs.branches_b1_b4",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.dial1.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "15092452a392acebf3ca8be43709107874f8ac21acfa658eef546ebd72edad71"
+  },
+  "at": "conformance/omega/DIAL1_STAKE.md, in the words: B4: D2 or D3 fails: an\n  uneven slow drive does not move the share as argued, with the values."
+ },
+ "clause": "Branches B1-B4",
+ "expected": "The first applicable branch is reported; B4 if D2 or D3 fails, B2 if all hold.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "32ced29d257864682eeedbce56a7cdca753807b9",
+    "path": "conformance/omega/DIAL1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d0441d8d2ff73f4f138c769ebc7d266b666a061c",
+    "path": "conformance/omega/DIAL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "B4"
+}

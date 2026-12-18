@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.b2.s12.vs.g4_energy_ledger_closes",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.b2.s12"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "78f94f78fbd75d1ff2a3205813df8a1dfc121aacd6b7a5bce5ab3cca3f56156e"
+  },
+  "at": "conformance/water_observatory/B2_PREREG.md, in the words: drift_peak ≤ drift_bound()` AND `work_columns_ok()`."
+ },
+ "clause": "G4 — energy ledger closes",
+ "expected": "Over at least 20000 steps the drift stays within the bound and the work columns agree.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f2539f1cf81748c1a279c5b6ecc51c1627a9bcf9",
+    "path": "conformance/water_observatory/B2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "19a6e08f6de47df84af106cb064aa0c1b0420852",
+    "path": "conformance/water_observatory/B2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 20000,
+  "finished": 20000
+ },
+ "state": "void",
+ "verdict": "VOID under V2",
+ "why": "The staked 1e-6 Ha plant is far below the 6.24e-3 bound, so the gate cannot resolve it and the arm is void."
+}

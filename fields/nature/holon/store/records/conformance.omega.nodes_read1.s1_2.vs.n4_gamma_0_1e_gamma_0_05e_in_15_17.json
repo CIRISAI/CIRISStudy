@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.nodes_read1.s1_2.vs.n4_gamma_0_1e_gamma_0_05e_in_15_17",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.nodes_read1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d1c3bf5dc1ec57b1bb42d2f89c14d170dcbed844226cf4e4e18c2b2973dfa5cf"
+  },
+  "at": "conformance/omega/NODES_READ1_STAKE.md, in the words: `Gamma(0.1 e) / Gamma(0.05 e)` lies in `[15, 17]` for each of the three directions (paper `15.95` to `16.0`)."
+ },
+ "clause": "N4 – Gamma(0.1e)/Gamma(0.05e) in [15,17]",
+ "expected": "The ratio lies in 15 to 17 for each of the three directions.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a5ab82fbbe4a6faba50941fae1407b8edc06b034",
+    "path": "conformance/omega/NODES_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9e60c8a79c1d7bf4c6326ee7678447ef3a6bcdc7",
+    "path": "conformance/omega/NODES_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

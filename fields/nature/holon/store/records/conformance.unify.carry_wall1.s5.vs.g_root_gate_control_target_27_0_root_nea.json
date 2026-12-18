@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.carry_wall1.s5.vs.g_root_gate_control_target_27_0_root_nea",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.carry_wall1.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e91101054b9c6f18579e2767333ae4dd3599b8cced0086256fb3fcfd89761955"
+  },
+  "at": "conformance/unify/CARRY_WALL1_STAKE.md, in the words: the control has a root near `x = 1.445` (one loop: `ln x = (27.0 - 26.33) / 1.819 = 0.368`); at every root `abs (1/alpha (M_s) - t) <= 1e-8` and `abs D <= 1e-6`"
+ },
+ "clause": "G-ROOT gate: control target 27.0 root near x = 1.445",
+ "expected": "The control at 27.0 roots near x = 1.445 with residual at most 1e-8 and D at most 1e-6.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5af8892acb364994bb045ea10fc198353c99285f",
+    "path": "conformance/unify/CARRY_WALL1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "93b35f23fbf422b02a579e030dc18cb162850678",
+    "path": "conformance/unify/CARRY_WALL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "green"
+}

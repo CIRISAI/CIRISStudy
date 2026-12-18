@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.rank.stabfid45_rust.s0_3.vs.g3_half_per_task_check_at_k_9_10",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.rank.stabfid45_rust.s0_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "aeab92df6cbf973e433f9a076ce041f2e8e0bec0bebaa96d96af8b7b9ea87d1f"
+  },
+  "at": "conformance/rank/STABFID45_PREREG.md, in the words: At `K = 9` (T9) and `K = 10` (T10): `64` seeded random tasks each, per-task `tot` from the GPU probe equals the Python brute force (max over all `2^{K-1}` last columns and `2^K` shifts) EXACTLY, on all `64`."
+ },
+ "clause": "G3-half per-task check at K=9,10",
+ "expected": "All 64 seeded tasks at each of n=9 and n=10 must match the brute force exactly.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "309083129f34cd865958c57fad0ae91a298af709",
+    "path": "conformance/rank/STABFID45_PREREG.md",
+    "at": "the rule's words, on record 2026-11-29"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ba03fc2ba7c4632e1e91e8522e253afd67c07523",
+    "path": "conformance/rank/STABFID45_RUST_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-29"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 128,
+  "finished": 128
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passed"
+}

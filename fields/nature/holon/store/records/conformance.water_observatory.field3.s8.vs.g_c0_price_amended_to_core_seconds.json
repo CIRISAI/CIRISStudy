@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field3.s8.vs.g_c0_price_amended_to_core_seconds",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field3.s8"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "11e66036925b491b7a2879f40221e4c0d8f736a54f8a1c604465aed2e6260684"
+  },
+  "at": "conformance/water_observatory/FIELD3_AMENDMENT_1.md, in the words: `cpu_seconds` (user + system, the runner's own reading from `/proc/self/stat`) is at most `57600` core-seconds"
+ },
+ "clause": "G-C0 price amended to core-seconds",
+ "expected": "2.9 Å node cpu_seconds between 1450 and 57600.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "39ba587e01c33e88c604d36b84472e2e2cc558de",
+    "path": "conformance/water_observatory/FIELD3_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15f19bfccc288d22c74e0f94af7977c1378d6e6d",
+    "path": "conformance/water_observatory/FIELD3_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "ADMITTED"
+}

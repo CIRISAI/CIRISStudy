@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field4.s1_5.vs.g_d1_terms_are_the_derivative",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field4.s1_5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "170f191b79dcf198126653518498d2a100013073d3f9f6f58599c43a77e0ce0f"
+  },
+  "at": "conformance/water_observatory/FIELD4_PREREG.md, in the words: `|F − (−∂E_seam)| / |F| ≤ 1e-8` on every component where `|F| > 1e-10`."
+ },
+ "clause": "G-D1 — terms are the derivative",
+ "expected": "Finite-difference relative error at most 1e-8 on every component.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "729c45e2a74bc2465fcd52926d2ee1e26d83716c",
+    "path": "conformance/water_observatory/FIELD4_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "322e74287b864c694e976debad22d033ce455354",
+    "path": "conformance/water_observatory/FIELD4_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passes"
+}

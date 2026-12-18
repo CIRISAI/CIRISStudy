@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.select1.s1.vs.sel_1_compression_rule_and_plants",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.select1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ead7081d7805b7797ce9fb68b9745d442a84cdff2d704de4cc34f9b3f9fd6e4f"
+  },
+  "at": "conformance/scene/SELECT1_PREREG.md, in the words: planted coupled summary **P-COUPLED** is marked `CARRIED` on `10/10` (`100%`) AND planted decoupled closed oscillator **P-DECOUPLED** is marked `REJECTED` on `10/10` (`100%`)."
+ },
+ "clause": "SEL-1 — compression rule and plants",
+ "expected": "P-COUPLED CARRIED on 10/10 seeds and P-DECOUPLED REJECTED on 10/10 seeds.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ab2cb78011e8ae955c3bae3f5b18076f27ccb7e3",
+    "path": "conformance/scene/SELECT1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "38a922ba3e029eb0c6d9f2f72e65687b04c79f20",
+    "path": "conformance/scene/SELECT1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 20,
+  "finished": 20
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.drift2_modes.s0_10.vs.line_l_p6_local_gain_keeps_rescale_at_lo",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.drift2_modes.s0_10"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b0a0137db5eacb5e85b59f4dd375578c3e8b4d757dfa593cadca45e3f900dd0d"
+  },
+  "at": "conformance/omega/DRIFT2_STAKE.md, in the words: L-KEEPS: P6 holds. L-LOSES: otherwise: B0 (decided by A4, A5)."
+ },
+ "clause": "Line L (P6): local gain keeps rescale at low k",
+ "expected": "G_8^flat keeps c1 within 0.03 of N on pairs with |j_a|<=2.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "422e75755adc7bd68d5e40644191a1c746b7efbc",
+    "path": "conformance/omega/DRIFT2_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cc28420f7e445ddbbf877424d7a640b1d5efc4c6",
+    "path": "conformance/omega/DRIFT2_RESULTS_MODES.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "In the wall arm, which needs line gates green; line set red on G-CONE."
+}

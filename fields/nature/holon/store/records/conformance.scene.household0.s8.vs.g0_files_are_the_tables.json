@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.household0.s8.vs.g0_files_are_the_tables",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.household0.s8"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "bdd48626c0d4676c28cca6e3ff8c3efc3198f5a42116736c0e6f154c5c8466bf"
+  },
+  "at": "conformance/scene/HOUSEHOLD0_PREREG.md, in the words: national households from B25009 equal those from B25032 to 1; block-group households sum to tract households nationally within 0.1 %; national persons per household lies between `2.3` and `2.8`. If not, nothing runs."
+ },
+ "clause": "G0 files are the tables",
+ "expected": "All G0 checks pass or nothing runs.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3297bff1e1f4ccb084837d7e5e4eae6ff0634f2a",
+    "path": "conformance/scene/HOUSEHOLD0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5b7979a110ef1806c3546f261fc9321d810ba9a4",
+    "path": "conformance/scene/HOUSEHOLD0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Gate stopped runs 1 and 2 on the reader errors; passed on run 3."
+}

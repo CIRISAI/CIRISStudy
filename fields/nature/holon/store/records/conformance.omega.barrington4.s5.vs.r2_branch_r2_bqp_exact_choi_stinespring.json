@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington4.s5.vs.r2_branch_r2_bqp_exact_choi_stinespring",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington4.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "75bdfcedcfcfa334fbd8d5d48d46550cb5e913d46acacc1df9b66c95a17fb0ad"
+  },
+  "at": "conformance/omega/BARRINGTON4_STAKE.md, in the words: Choi `min_eig >= -tol_short` for all `e in {0, 0.5, 29/35, 1}`, Stinespring 4-qubit trace matches mixed 2-qubit circuit `<= tol_short`, and trace distance contracts on `16/16` pairs"
+ },
+ "clause": "R2 branch R2-BQP-EXACT: Choi, Stinespring, trace-distance contraction",
+ "expected": "Choi min_eig >= -1e-12 at all four e values, Stinespring match within 1e-12, contraction on 16/16 pairs.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2b3c24d3b763c16db10986f6e31286c313327d01",
+    "path": "conformance/omega/BARRINGTON4_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5547b145ea3bbb42ef54d52c32d1279d739d046",
+    "path": "conformance/omega/BARRINGTON4_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 16,
+  "finished": 16
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

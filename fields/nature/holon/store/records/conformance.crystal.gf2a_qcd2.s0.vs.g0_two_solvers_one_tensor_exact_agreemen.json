@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.gf2a_qcd2.s0.vs.g0_two_solvers_one_tensor_exact_agreemen",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.gf2a_qcd2.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8a079d7ba26cb839ed74d264bc75146648f1b7adf16cc29a4edd8acb824b9feb"
+  },
+  "at": "conformance/crystal/GF2A_QCD2_PREREG.md, in the words: at every FCI-and-DMRG point (N = 8, both x, all three sectors) `|E₀(FCI) − E₀(DMRG, χ=64)| ≤ 1e-6`, and the dense gauge of plant (i) passes. Else the instrument is wrong and nothing is read."
+ },
+ "clause": "G0 — two solvers, one tensor (exact agreement FCI vs DMRG)",
+ "expected": "FCI and DMRG (χ=64) energies agree within 1e-6 at N=8 for both x and all three sectors, and the dense gauge of plant (i) passes.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4d7625345ecfedc0cdb18f52f6fd23dc5c48ddef",
+    "path": "conformance/crystal/GF2A_QCD2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f9f59d62e47b96a35a5eba2264cceb456dd1fcd5",
+    "path": "conformance/crystal/GF2A_QCD2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 12, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "fired",
+ "why": "MPS arm missed the 1e-6 bar at χ=64 (2.8e-2, 4.8e-3, 1.2e-4, 2.0e-4); exact arm passed."
+}

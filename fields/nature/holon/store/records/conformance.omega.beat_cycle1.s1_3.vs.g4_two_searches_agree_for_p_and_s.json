@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.beat_cycle1.s1_3.vs.g4_two_searches_agree_for_p_and_s",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.beat_cycle1.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d735bf3f3fc8386e9ac893aeed0d4ed5e0ec660a3f60d95ed1e64e54e3259563"
+  },
+  "at": "conformance/omega/BEAT_CYCLE1_STAKE.md, in the words: **G4 (two searches).** For P and for S the two searches return the same nodes."
+ },
+ "clause": "G4 two searches agree for P and S",
+ "expected": "Both searches return the same nodes for P and for S.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "31dd5f6fb36937b922a82dd5824d7450e3cb020a",
+    "path": "conformance/omega/BEAT_CYCLE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c35797ea43613b3cae9770ef812881fd94b74333",
+    "path": "conformance/omega/BEAT_CYCLE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "passes for P, fails for S",
+ "why": "G4 failed for S because its zeros are not isolated, though it passed for P."
+}

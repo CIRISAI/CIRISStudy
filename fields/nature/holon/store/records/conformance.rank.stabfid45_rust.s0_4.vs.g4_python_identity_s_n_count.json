@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.rank.stabfid45_rust.s0_4.vs.g4_python_identity_s_n_count",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.rank.stabfid45_rust.s0_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "aeab92df6cbf973e433f9a076ce041f2e8e0bec0bebaa96d96af8b7b9ea87d1f"
+  },
+  "at": "conformance/rank/STABFID45_PREREG.md, in the words: the Python identity\n  `Σ_k [n,k]_2 2^{n-k} 2^{k(k+3)/2} = |S_n|` holds for `n = 1..10`."
+ },
+ "clause": "G4 Python identity |S_n| count",
+ "expected": "The identity holds exactly for n=1..10.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "309083129f34cd865958c57fad0ae91a298af709",
+    "path": "conformance/rank/STABFID45_PREREG.md",
+    "at": "the rule's words, on record 2026-11-29"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ba03fc2ba7c4632e1e91e8522e253afd67c07523",
+    "path": "conformance/rank/STABFID45_RUST_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-29"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 10,
+  "finished": 10
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "holds"
+}

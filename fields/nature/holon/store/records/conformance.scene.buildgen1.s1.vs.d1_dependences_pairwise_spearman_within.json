@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.buildgen1.s1.vs.d1_dependences_pairwise_spearman_within",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.buildgen1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c8c1468ddc0333dfc608866ccaf1be6c527a8237eb266dead239090c4753da47"
+  },
+  "at": "conformance/scene/BUILDGEN1_PREREG.md, in the words: Met: D1a at least 9 of 10 AND D1b at least 14 of 16. *Kill:* D1a 6 or fewer, OR D1b 10 or fewer. Otherwise neither."
+ },
+ "clause": "D1 dependences: pairwise Spearman within survey bar",
+ "expected": "Met if D1a at least 9 of 10 and D1b at least 14 of 16 pairs are within the bar; killed if D1a 6 or fewer or D1b 10 or fewer.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9fa6b437159e4bfdd04b3ef56069a6d55f72c872",
+    "path": "conformance/scene/BUILDGEN1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "21c1581b4535ff8d4ee65684de52d5198f85185a",
+    "path": "conformance/scene/BUILDGEN1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "killed"
+}

@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.workloads1.s1_6.vs.s4_gpu_n_4096_measurement",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.workloads1.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e50a2bc37befa07ea17a198e92eb2d7a73718fad930ed6c466d7756574b57c20"
+  },
+  "at": "conformance/omega/WORKLOADS1_STAKE.md, in the words: global-memory line buffers at both `n = 512` and `n = 4096`, `B = 256` independent lines in parallel"
+ },
+ "clause": "S4 GPU n=4096 measurement",
+ "expected": "GPU line kernel measured at n=512 and n=4096.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fc2482585542ba86eeaa7e7bed7ad67dfa98a13",
+    "path": "conformance/omega/WORKLOADS1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7cd4cfc63d2be81e03bd3d8d3813a0c68f39503a",
+    "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 9, and the statement does not say how many finished"
+ },
+ "state": "not_run",
+ "why": "GPU n=4096 was cut off by the 180 s timeout and marked unrun."
+}

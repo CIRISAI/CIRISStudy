@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington4.s7.vs.r4_branch_r4_bqp_constant_cuts_cyclic_st",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington4.s7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "75bdfcedcfcfa334fbd8d5d48d46550cb5e913d46acacc1df9b66c95a17fb0ad"
+  },
+  "at": "conformance/omega/BARRINGTON4_STAKE.md, in the words: all `5` cyclic starts are unitarily conjugate to `F_0` (`<= tol_short`) with identical trace `2 cos k_1 cos k_2 cos k_3` on `64/64` midpoint momenta, and genuine cuts `F_6`, `F_7` equal `U_0(k)` (`<= tol_short`"
+ },
+ "clause": "R4 branch R4-BQP-CONSTANT-CUTS: cyclic starts and refinement cuts",
+ "expected": "All 5 cyclic starts conjugate to F_0 with identical trace on 64/64 momenta, and F_6, F_7 equal U_0 within 1e-12.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2b3c24d3b763c16db10986f6e31286c313327d01",
+    "path": "conformance/omega/BARRINGTON4_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5547b145ea3bbb42ef54d52c32d1279d739d046",
+    "path": "conformance/omega/BARRINGTON4_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 64,
+  "finished": 64
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

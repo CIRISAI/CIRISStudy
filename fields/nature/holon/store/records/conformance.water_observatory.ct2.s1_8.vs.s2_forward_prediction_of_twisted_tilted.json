@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.ct2.s1_8.vs.s2_forward_prediction_of_twisted_tilted",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.ct2.s1_8"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "836abaf58397ae7faafab98776539d0c8f3da36c0ff14eb30cc447bb95599e94"
+  },
+  "at": "conformance/water_observatory/CT2_PREREG.md, in the words: **(a)** `|E_pred − ΔE_exact| ≤ max(0.25·|ΔE_exact|, 5e-4)`; **(b)** the total misses but the transfer term is within `max(0.25·|E_CT|, 2e-4)`"
+ },
+ "clause": "S2 — forward prediction of twisted, tilted, bent bond",
+ "expected": "Predicted total within 25% (or 5e-4 hartree) of exact for branch (a).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "adf2ea530f28f97af274a9effbbc34c31291e5c6",
+    "path": "conformance/water_observatory/CT2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f4fd86f24cf69f9392697c6e73f63a5425ab8f6b",
+    "path": "conformance/water_observatory/CT2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "branch (a)"
+}

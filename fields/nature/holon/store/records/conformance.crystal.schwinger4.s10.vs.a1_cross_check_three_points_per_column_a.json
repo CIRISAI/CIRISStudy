@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.schwinger4.s10.vs.a1_cross_check_three_points_per_column_a",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.schwinger4.s10"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2ea911ff70babfdb1c3e9a24a1ab463d4a56b4b557e2bc3d6ebf8df002e94e15"
+  },
+  "at": "conformance/crystal/SCHWINGER4_PREREG.md, in the words: three cross-check\npoints per column (`E0` and two `E2(d)` at χ = 40) agree with the Python\ndriver within the χ-premise band"
+ },
+ "clause": "A1 cross-check: three points per column agree with Python driver",
+ "expected": "Three cross-check points per column agree between the engine and Python drivers within max(1e-4, 0.05·|V|).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a0de3699fc784c21c862fcd43cbd36b083d8761e",
+    "path": "conformance/crystal/SCHWINGER4_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2eecd42819bca9e313657985b00bbb0a72209efa",
+    "path": "conformance/crystal/SCHWINGER4_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "met"
+}

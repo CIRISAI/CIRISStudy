@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.embed.s1_5.vs.g4_one_fixed_point",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.embed.s1_5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2c200eb2860dcf61381d248910506370df8e96779d703bec0afad1a2601fec62"
+  },
+  "at": "conformance/water_observatory/EMBED_PREREG.md, in the words: converge (largest charge change `< 1e-9`) within 100 iterations to the same charges within `1e-8` per centre and the same `E_emb` within `1e-10` hartree."
+ },
+ "clause": "G4 — one fixed point",
+ "expected": "Both starts converge to the same fixed point on every dimer node.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b8e2f802bc5fd4f8114c84059acf8bfe7212fe45",
+    "path": "conformance/water_observatory/EMBED_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d061d9a5a9cac9761d89949e0edda8926b45c656",
+    "path": "conformance/water_observatory/EMBED_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 10,
+  "finished": 10
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.gravity.einstein_adm1.s0.vs.plant_i_broken_twist",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.gravity.einstein_adm1.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a2af895a6dbdb082f526b881980b67eb07a9bf0521a1a71c82455f9f26ccfada"
+  },
+  "at": "conformance/gravity/EINSTEIN_ADM1_PREREG.md, in the words: replace T by the NON-covariant map (g_a,g_b) ↦ (g_a, b₀ g_b) for a fixed b₀ ≠ 1 (left-multiplication by a non-central constant breaks conjugation-covariance); B3 must fire."
+ },
+ "clause": "Plant (i) broken twist",
+ "expected": "B3 must fire on the broken-twist plant; a missed plant voids.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7ace62832e3744356de6d03dd19faa66b92e94f4",
+    "path": "conformance/gravity/EINSTEIN_ADM1_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "805259fc273463aaa7346f6a93b176f49bae3986",
+    "path": "conformance/gravity/EINSTEIN_ADM1_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fired"
+}

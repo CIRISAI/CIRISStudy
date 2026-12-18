@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.embed2.s1_7.vs.g1_hellmann_feynman_on_the_field",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.embed2.s1_7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5d3d99b802f896970d91022bc625b3cd7a4a346be61765097535e37ce7c1cfba"
+  },
+  "at": "conformance/water_observatory/EMBED2_PREREG.md, in the words: it must equal `Σ_μν P_A,μν J[P_B]_μν − Σ_a Z_a V_B^el(R_a)` from A's embedded density to `≤ 1e-7` hartree. 1 configuration, and the same at 3.0 Å. 2 points."
+ },
+ "clause": "G1 Hellmann-Feynman on the field",
+ "expected": "Finite-difference derivative matches the analytic one to 1e-7 Ha at 5.0 and 3.0 Å.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b88e90414357721342c8063cb6aafbfea8f175b2",
+    "path": "conformance/water_observatory/EMBED2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "bcef807f85889adf0124f39ed25bc407dca968ea",
+    "path": "conformance/water_observatory/EMBED2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed"
+}

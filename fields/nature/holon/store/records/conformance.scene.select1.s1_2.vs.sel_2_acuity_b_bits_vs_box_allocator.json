@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.select1.s1_2.vs.sel_2_acuity_b_bits_vs_box_allocator",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.select1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ead7081d7805b7797ce9fb68b9745d442a84cdff2d704de4cc34f9b3f9fd6e4f"
+  },
+  "at": "conformance/scene/SELECT1_PREREG.md, in the words: G1 (momentum) and G2 (energy ledger) pass on `100%` (`18/18`) of budget points (`9` budgets × `2` allocators) at `spacing = 3.0` bohr"
+ },
+ "clause": "SEL-2 — ACUITY-B bits vs box allocator",
+ "expected": "G1 and G2 pass on 18/18 budget points at 3.0 bohr; otherwise SEL-2 is VOID.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ab2cb78011e8ae955c3bae3f5b18076f27ccb7e3",
+    "path": "conformance/scene/SELECT1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "38a922ba3e029eb0c6d9f2f72e65687b04c79f20",
+    "path": "conformance/scene/SELECT1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 18,
+  "finished": 18
+ },
+ "state": "void",
+ "verdict": "VOID / KILLED",
+ "why": "G2 ledger passed only 9/18, so under the plan the gate failure voids SEL-2."
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.gravity.closure2.s1.vs.plant_i_channel_blindness_control",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.gravity.closure2.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c2e61b5f3cca9092725c185e9951a1570b1e77e8c075281434ae7158576d95a7"
+  },
+  "at": "conformance/gravity/CLOSURE2_PREREG.md, in the words: must be v_conf-EQUAL and v_PS-DIFFERENT. Convicts both channels' definitions at once."
+ },
+ "clause": "Plant (i) — channel-blindness control",
+ "expected": "States differing only in electric content are v_conf-equal and v_PS-different; a miss voids.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e6b662b8e834cc8121ca22357de12062f3fbccc7",
+    "path": "conformance/gravity/CLOSURE2_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "42a0d5aa644f52e23d3cb516568fea3d20089ef6",
+    "path": "conformance/gravity/CLOSURE2_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 1, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "missed",
+ "why": "The electric triples read (1,1,1) on every state tested, so the original v_PS did not distinguish the states."
+}

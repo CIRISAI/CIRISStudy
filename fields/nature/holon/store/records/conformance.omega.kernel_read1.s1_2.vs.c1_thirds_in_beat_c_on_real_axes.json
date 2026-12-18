@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.kernel_read1.s1_2.vs.c1_thirds_in_beat_c_on_real_axes",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.kernel_read1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "4b21063bdb0fa00a84d95bd826eea750510a121868426d7740e379b3ba5af358"
+  },
+  "at": "conformance/omega/KERNEL_READ1_STAKE.md, in the words: In beat C the fractions are `1/3` and `2/3`, each within 2 %, and `D(3)` is not zero: `|T D(3)| > 1e-6`."
+ },
+ "clause": "C1: thirds in beat C on real axes",
+ "expected": "Beat C fractions are 1/3 and 2/3 within 2%, with |T D(3)| above 1e-6.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0ab4fec0e7d72db5ce757e534aa2f1931f4c8dbd",
+    "path": "conformance/omega/KERNEL_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "539ce76e2264f62ea11fe3af607b8f2b92dccde5",
+    "path": "conformance/omega/KERNEL_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "failed",
+ "why": "T x D(3) is -1.1e-13, and the placements do not fall on a line."
+}

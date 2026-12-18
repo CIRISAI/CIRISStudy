@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.hand6.s4_2.vs.section_5_d_is_negative_at_the_closing_0",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.hand6.s4_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3565fcaf062d0229f789e4a5b9e4c4b23af643fe002b7f619eadcce4d5014e79"
+  },
+  "at": "conformance/unify/HAND6_STAKE.md, in the words: In the window `(0.79448, 1]` the price rises from `-∞` at `0.79448`, so a zero of `d` lies in the window exactly when `d > 0` somewhere in it."
+ },
+ "clause": "Section 5: d is negative at the closing 0.79448 by derivation",
+ "expected": "Light's price is -infinity at the closing 0.79448, so the sequence of signs starts with minus there.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5a26dd609e4452e82ead44a3de9ad7c8b1c58319",
+    "path": "conformance/unify/HAND6_STAKE.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0a9751fc9ef500fda35d3c8edda169e93733a26b",
+    "path": "conformance/unify/HAND6_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "The sign at the closing is taken by derivation, not read."
+}

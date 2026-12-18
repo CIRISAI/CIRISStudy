@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.household0_de.s7.vs.s6_buildings_reading_with_13_alarm",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.household0_de.s7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3fc2be21e3a72ff72b5edfb2573cdead783e896db20957aa841f546d387f969b"
+  },
+  "at": "conformance/scene/HOUSEHOLD0_DE_PREREG.md, in the words: A top-band value under `13` is printed as an alarm."
+ },
+ "clause": "S6 buildings, reading with 13+ alarm",
+ "expected": "Alarm fires if the top-band dwellings per building is under 13.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "745fe7859e48dc78f6a7a0d7fbb41f491ad986e1",
+    "path": "conformance/scene/HOUSEHOLD0_DE_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cd5a31060cf7d58834a690637bc8032cbb7ea40f",
+    "path": "conformance/scene/HOUSEHOLD0_DE_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "alarm did not fire"
+}

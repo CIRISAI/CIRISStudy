@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.selector.selector6.s4.vs.s1_census_completeness_against_a000001",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.selector.selector6.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b97d1306c34a3ca5ff3559042b94d6b948ee74e490512412ac72c8246d185018"
+  },
+  "at": "conformance/selector/SELECTOR6_PREREG.md, in the words: per-order count == A000001(n) for every primary order, else that order VOIDs."
+ },
+ "clause": "S1: census completeness against A000001",
+ "expected": "Census count equals A000001(n) at every order 1..63.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fb899dc12b591f9a5fe770ce868025bacce67d92",
+    "path": "conformance/selector/SELECTOR6_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a7686dacba7b10730c3076287f159c3f3f70f1fd",
+    "path": "conformance/selector/SELECTOR6_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

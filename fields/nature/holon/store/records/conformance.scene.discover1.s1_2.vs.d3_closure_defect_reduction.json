@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.discover1.s1_2.vs.d3_closure_defect_reduction",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.discover1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8da4802d07ff7c6528027784da2f01e0c6f2581c4f4e62d2f7dc3e85a9469f7e"
+  },
+  "at": "conformance/scene/DISCOVER1_PREREG.md, in the words: augmenting the coarse view with the top-3 `SELECT-1`-discovered modes reduces the macro closure defect RMS by `>= 50%` (`defect_aug / defect_coarse <= 0.50`)."
+ },
+ "clause": "D3 - closure-defect reduction",
+ "expected": "Defect ratio at most 0.50 after augmenting with discovered modes.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dc740c65f082d0a88af74045882f42210bd5c182",
+    "path": "conformance/scene/DISCOVER1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2fb09a44006c17e27f2c5ccd19a154d23ad0aa9e",
+    "path": "conformance/scene/DISCOVER1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "KILLED"
+}

@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.longrange.s16.vs.section_11_price_refusal",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.longrange.s16"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7889b461c2a1c0bb772569b99b57a316516a846eaf0dcb13f5f74a710f826bf6"
+  },
+  "at": "conformance/water_observatory/LONGRANGE_PREREG.md, in the words: a `CLASS-MIX-FENCED` run whose curve setup completes in under 1200 s — under half the priced O–O time — is REFUSED as not having generated that curve"
+ },
+ "clause": "Section 11 price refusal",
+ "expected": "Curve setup under 1200 s is refused and the reading is void.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6e46d012085b343e81a8e839dd9f1a7c97f3b084",
+    "path": "conformance/water_observatory/LONGRANGE_PREREG.md",
+    "at": "the rule's words, on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "50d51d553d53b6ff977867a8f45c20f126ecfbcb",
+    "path": "conformance/water_observatory/LONGRANGE_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "verdict": "VOID",
+ "why": "The price gate fired at 1021.5 s against the 1200 s floor."
+}

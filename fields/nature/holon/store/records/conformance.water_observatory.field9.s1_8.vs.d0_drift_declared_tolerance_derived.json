@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field9.s1_8.vs.d0_drift_declared_tolerance_derived",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field9.s1_8"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3e150b9a0bbe33e4dda6d15242495a057d2404bcb820aae3fd97cb578a159bf7"
+  },
+  "at": "conformance/water_observatory/FIELD9_PREREG.md, in the words: the wall's per-reading tolerance is `max(δ/2 · E_exch, 1e-4)` with `δ` the larger relative spread of the exponent between the two families over the three classes, written to the record before the fit."
+ },
+ "clause": "D0 — drift declared, tolerance derived",
+ "expected": "The exponent spread δ is measured and written before the wall fit, and sets the wall tolerance as max(δ/2·E_exch, 1e-4).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "29e525bd03ab356bff794993511867ba8ef3d46e",
+    "path": "conformance/water_observatory/FIELD9_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3fa29af5e08d512d7f9568faed88d8fc65b55cfe",
+    "path": "conformance/water_observatory/FIELD9_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

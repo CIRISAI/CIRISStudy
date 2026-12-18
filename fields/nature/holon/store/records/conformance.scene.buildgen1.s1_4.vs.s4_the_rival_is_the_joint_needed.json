@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.buildgen1.s1_4.vs.s4_the_rival_is_the_joint_needed",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.buildgen1.s1_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c8c1468ddc0333dfc608866ccaf1be6c527a8237eb266dead239090c4753da47"
+  },
+  "at": "conformance/scene/BUILDGEN1_PREREG.md, in the words: Met: the rival is outside D1's bar on at least 4 of 6 AND the generator meets D1. *Kill:* the rival is within the bar on at least 5 of 6. Otherwise neither."
+ },
+ "clause": "S4 the rival: is the joint needed",
+ "expected": "Met if the rival is outside the bar on at least 4 of 6 pairs and the generator meets D1; killed if within the bar on at least 5 of 6.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9fa6b437159e4bfdd04b3ef56069a6d55f72c872",
+    "path": "conformance/scene/BUILDGEN1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "21c1581b4535ff8d4ee65684de52d5198f85185a",
+    "path": "conformance/scene/BUILDGEN1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "verdict": "neither",
+ "why": "The rival was outside the bar on 6 of 6, but S4 needs D1 met, which it was not."
+}

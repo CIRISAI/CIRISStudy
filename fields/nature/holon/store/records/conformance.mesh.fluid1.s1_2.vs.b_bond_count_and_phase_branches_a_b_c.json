@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.mesh.fluid1.s1_2.vs.b_bond_count_and_phase_branches_a_b_c",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.mesh.fluid1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e8a0c11fe5fd213b79fb713b9d952d262c7a87c9afb9a4b7049658e068be2ae8"
+  },
+  "at": "conformance/mesh/FLUID1_PREREG.md, in the words: **(a)** the bond graph spans the torus and the bonds per particle are within a factor of 1.5 of the molecular box's `1.18`; **(b)** it spans but the count is outside that band; **(c)** it does not span."
+ },
+ "clause": "B — bond count and phase, branches (a),(b),(c)",
+ "expected": "The bond graph was expected to span the torus with bonds per particle within a factor of 1.5 of 1.18.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a91ccab6a6ca5a423e71c26b4724ba8c890bf301",
+    "path": "conformance/mesh/FLUID1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d7c627ecc2c3556ff25bc57972d309312669f876",
+    "path": "conformance/mesh/FLUID1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-06"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "branch (c)"
+}

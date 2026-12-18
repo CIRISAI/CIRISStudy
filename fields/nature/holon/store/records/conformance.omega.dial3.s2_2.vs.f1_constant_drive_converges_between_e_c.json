@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.dial3.s2_2.vs.f1_constant_drive_converges_between_e_c",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.dial3.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "dbbddbee8f0b83398b9b0a00ecf12b12fe4bd1628cc072bc63f47a8fc730c884"
+  },
+  "at": "conformance/omega/DIAL3_STAKE.md, in the words: `|ds_i(E_c) - ds_i(E_b)|` is below the larger of `0.15 |ds_i(E_c)|` and `0.00006`."
+ },
+ "clause": "F1 constant drive converges between E_c and E_b",
+ "expected": "At eps 0.03 and 0.06, E_c and E_b shifts differ by less than the larger of 15% or 0.00006 for each share.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "65a30344f66042cbb90b1db4a7605984a70489c7",
+    "path": "conformance/omega/DIAL3_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "05a0dfa862284874bcc1e2ffe26edd83b008d86b",
+    "path": "conformance/omega/DIAL3_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met"
+}

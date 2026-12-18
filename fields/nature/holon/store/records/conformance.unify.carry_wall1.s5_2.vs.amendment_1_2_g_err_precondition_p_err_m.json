@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.carry_wall1.s5_2.vs.amendment_1_2_g_err_precondition_p_err_m",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.carry_wall1.s5_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d6fdae2bd9cbd4012d0802bcdb5b4ef3f595c092e81d75a87a3420586da7cd4d"
+  },
+  "at": "conformance/unify/CARRY_WALL1_AMEND1.md, in the words: A survivor that fails it turns G-ERR red. This is not a new refusal route. P-ERR, `m_S = -1`, must fail it."
+ },
+ "clause": "Amendment 1.2: G-ERR precondition, P-ERR must fail it",
+ "expected": "P-ERR with m_S = -1 fails the precondition and turns G-ERR red.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8667c7d30599edbb401d29df000f743030fcabf7",
+    "path": "conformance/unify/CARRY_WALL1_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "93b35f23fbf422b02a579e030dc18cb162850678",
+    "path": "conformance/unify/CARRY_WALL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "convicts"
+}

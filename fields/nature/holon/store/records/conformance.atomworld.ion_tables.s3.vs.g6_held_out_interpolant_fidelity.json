@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.ion_tables.s3.vs.g6_held_out_interpolant_fidelity",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.ion_tables.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "cbbf5ad5a4c29eee9f1b0acb457177f4246033de98890403bb4da9c76cea26b0"
+  },
+  "at": "conformance/atomworld/ION_TABLES_PREREG.md, in the words: Max `|ΔE|` REPORTED; kill if `> 1e-4` Ha."
+ },
+ "clause": "G6 held-out interpolant fidelity",
+ "expected": "Max |ΔE| over 24 held-out points is at most 1e-4 Ha, and nonzero.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cce77f67cb398339546414aabcc7ddb71ad068c2",
+    "path": "conformance/atomworld/ION_TABLES_PREREG.md",
+    "at": "the rule's words, on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cb7aa2c116841bf9a6fdca7420c9e5440d1fe2b2",
+    "path": "conformance/atomworld/ION_TABLES_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 24,
+  "finished": 24
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passed"
+}

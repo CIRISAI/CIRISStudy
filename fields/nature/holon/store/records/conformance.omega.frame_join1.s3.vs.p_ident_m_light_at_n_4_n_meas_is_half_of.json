@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.frame_join1.s3.vs.p_ident_m_light_at_n_4_n_meas_is_half_of",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.frame_join1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6"
+  },
+  "at": "conformance/omega/FRAME_JOIN1_STAKE.md, in the words: `m_light(N)` at `N = 4 N_meas` must equal half the staked 2.24 meV, `1.120 +- 0.005` meV."
+ },
+ "clause": "P-ident: m_light at N = 4 N_meas is half of 2.24 meV",
+ "expected": "1.120 +- 0.005 meV.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "98cae98db870b0bade1ac94b317140029ae88611",
+    "path": "conformance/omega/FRAME_JOIN1_STAKE.md",
+    "at": "the rule's words, on record 2026-11-29"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d37bc2cd9941f312dc22dfbfc9d4cadb0b2b09a8",
+    "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

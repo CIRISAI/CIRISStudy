@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.nodes_read1.s1_2.vs.n5_directional_spread_below_2_1e_3",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.nodes_read1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d1c3bf5dc1ec57b1bb42d2f89c14d170dcbed844226cf4e4e18c2b2973dfa5cf"
+  },
+  "at": "conformance/omega/NODES_READ1_STAKE.md, in the words: The spread, `(max - min) / mean`, of `Gamma` over the three directions at `|q| = 0.05` is below `2.1e-3` (paper `6.9e-4`)."
+ },
+ "clause": "N5 – directional spread below 2.1e-3",
+ "expected": "The spread of Gamma over three directions at |q|=0.05 is below 2.1e-3.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a5ab82fbbe4a6faba50941fae1407b8edc06b034",
+    "path": "conformance/omega/NODES_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9e60c8a79c1d7bf4c6326ee7678447ef3a6bcdc7",
+    "path": "conformance/omega/NODES_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

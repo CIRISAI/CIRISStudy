@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.baryo.overshoot1.s1_2.vs.gate_d_banked_peaks_reproduced",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.baryo.overshoot1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "40218be23ac0a379d8896a9f46f061d619299e580e320739fcac150e7b814d98"
+  },
+  "at": "conformance/baryo/OVERSHOOT1_PREREG.md, in the words: the instrument's `Tr_peak/Tr0` by the runner's own grid and peak rule within 1.0 % of the banked value (2.7336 and 2.8477;"
+ },
+ "clause": "Gate (d) banked peaks reproduced",
+ "expected": "Runner peaks within 1.0 % and kappa within 1.25 of banked values.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d8572ff1132daa944c50d597d9a6bf75901949b8",
+    "path": "conformance/baryo/OVERSHOOT1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-29"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c04c88862289f6b624bfc9b0d28fca01c1655aa5",
+    "path": "conformance/baryo/OVERSHOOT1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-29"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.join_rate1.s4.vs.g_sm_pin_eq_97_at_paper_s_sm_running_rep",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.join_rate1.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "96ab26a1883332c51f708573ab0dd72ec11fb1e3ec030c4517da97d40886776f"
+  },
+  "at": "conformance/unify/JOIN_RATE1_STAKE.md, in the words: `gamma^fl / T` is within `0.005e-3` of `5.19e-3` at `T = 1e7` GeV and of `4.83e-3` at `T = 1e13` GeV"
+ },
+ "clause": "G-SM-PIN: Eq. (97) at paper's SM running reproduces 5.19e-3 and 4.83e-3",
+ "expected": "Rate within 0.005e-3 of 5.19e-3 at 1e7 GeV and of 4.83e-3 at 1e13 GeV.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3a477001c5fb346aaae7e9b6843898941f8769e7",
+    "path": "conformance/unify/JOIN_RATE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "33bc71d73b9426ecaf4c3c1cdf0c28e95ea55391",
+    "path": "conformance/unify/JOIN_RATE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-13"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "GREEN"
+}

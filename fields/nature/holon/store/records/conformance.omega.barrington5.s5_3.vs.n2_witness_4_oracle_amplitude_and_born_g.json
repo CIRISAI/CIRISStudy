@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington5.s5_3.vs.n2_witness_4_oracle_amplitude_and_born_g",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington5.s5_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "71893c963d98969d982b77e3b03fcbe9b28ee90c135e9599426b27f9519ce92d"
+  },
+  "at": "conformance/omega/BARRINGTON5_STAKE.md, in the words: verify `U_f = H^(x n) O_f H^(x n)` matches `<0^n| U_f |0^n> = 1 - 2 s / N` (`<= tol_short`) and `P_Born(0^n | s=0) - P_Born(0^n | s=1) = 4/N - 4/N^2`"
+ },
+ "clause": "N2 witness 4: oracle amplitude and Born gap",
+ "expected": "Return amplitude equals 1-2s/N and the Born gap equals 4/N-4/N^2 within 1e-12 for n=4,6,8.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9d2e5a8bc703dfb12f9cc4e8b33c759dbe367301",
+    "path": "conformance/omega/BARRINGTON5_STAKE.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "95871935ac38bbdaffc0d23304e60608aa963d62",
+    "path": "conformance/omega/BARRINGTON5_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

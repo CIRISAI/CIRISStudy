@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.seam.s1_2.vs.g1_monomer_pin_de_dr_1e_6",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.seam.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a754b7ec5a3d1adaf1e963979616b09b9a0308b1a0a6518e5351828c2f43cf50"
+  },
+  "at": "conformance/water_observatory/SEAM_PREREG.md, in the words: `|dE/dR| ≤ 1e-6`\n  hartree/bohr at `R_HF = 1.8794379298` bohr. 1 pin."
+ },
+ "clause": "G1 monomer pin |dE/dR|<=1e-6",
+ "expected": "Gradient at the pinned HF bond length is at most 1e-6 hartree/bohr.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b58dc0e42eae398e44e43186a31176dba5995932",
+    "path": "conformance/water_observatory/SEAM_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6f9a154c9cfddb961bc5872dc047f82388d96658",
+    "path": "conformance/water_observatory/SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed"
+}

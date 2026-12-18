@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.presencegen1.s4.vs.s1_how_long_a_spell_away_lasts",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.presencegen1.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6f6925acc47b87c271b0b04af9ba10f250181e1b551820c3bf00dbf120ea4880"
+  },
+  "at": "conformance/scene/PRESENCEGEN1_PREREG.md, in the words: Met: G3 within `0.03` on both and G1 outside on at least one. *Kill:* G1 within on both."
+ },
+ "clause": "S1 (how long a spell away lasts)",
+ "expected": "G3 within 0.03 on both shares of spells and G1 outside on at least one; killed if G1 is within on both.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0de05da1385bb95e5d7285375e0d3290622d0176",
+    "path": "conformance/scene/PRESENCEGEN1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0def7ebe6c8171bdd706d199da5509df7efc732c",
+    "path": "conformance/scene/PRESENCEGEN1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "The script stopped at the frame's failed gate before it scored any stake."
+}

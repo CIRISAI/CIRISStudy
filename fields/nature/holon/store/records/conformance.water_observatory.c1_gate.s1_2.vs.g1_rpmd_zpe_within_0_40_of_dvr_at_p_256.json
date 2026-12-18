@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.c1_gate.s1_2.vs.g1_rpmd_zpe_within_0_40_of_dvr_at_p_256",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.c1_gate.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3a3a89376f39b82da181de3062c1077d0ceb4ca0c6a8478687d08224c4e02208"
+  },
+  "at": "conformance/water_observatory/C1_GATE_PREREG.md, in the words: At `P = 256`, `|ZPE_RPMD(H2) - ZPE_DVR(H2)| <= 0.40%` of `ZPE_DVR(H2)`, with the quoted statistical error `<= 0.12%`."
+ },
+ "clause": "G1 — RPMD ZPE within 0.40% of DVR at P=256, error ≤0.12%",
+ "expected": "H2 ZPE at P=256 within 0.40% of the DVR value with statistical error at most 0.12%.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "03241e00c1d01766411d3b219de48dfefd5f9fa6",
+    "path": "conformance/water_observatory/C1_GATE_PREREG.md",
+    "at": "the rule's words, first on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "03241e00c1d01766411d3b219de48dfefd5f9fa6",
+    "path": "conformance/water_observatory/C1_GATE_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.mesh.edge0.s1_6.vs.g1b_gravity_settles_the_dense_phase",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.mesh.edge0.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "18be82a6762baf53da7ae3d9a4b088ae82990a30cbff763e74af4359c812b162"
+  },
+  "at": "conformance/mesh/EDGE0_PREREG.md, in the words: with gravity on, the dense phase's centre of mass drifts along gravity and the control with gravity off does not, per seed; **(b)** it does not move, or the control moves too."
+ },
+ "clause": "G1B — gravity settles the dense phase",
+ "expected": "With gravity on the dense phase drifts along gravity and the gravity-off control does not.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "151fc79da97e3879980ed64b43a0771cb51f3ac4",
+    "path": "conformance/mesh/EDGE0_PREREG.md",
+    "at": "the rule's words, on record 2026-09-07"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0927a0e260494310a8b1a72d1a0cb976def76e38",
+    "path": "conformance/mesh/EDGE0_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-07"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "(b)"
+}

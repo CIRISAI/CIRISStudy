@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.arith1.s3_2.vs.g1_count_of_listed_algebras",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.arith1.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "9885d26feaba7c56f83cdc9906c76f56b130ebc5f96fec621a18cd4df25ebf80"
+  },
+  "at": "conformance/ARITH1_STAKE.md, in the words: `groups()` returns `30` listed algebras (A1-A8, B2-B8, C3-C8, D4-D8, E6, E7, F4, G2); E8, also of rank 8, is the thirty-first and is not in `groups()`."
+ },
+ "clause": "G1 count of listed algebras",
+ "expected": "groups() returns 30 listed algebras, with E8 the thirty-first and not listed.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+    "path": "conformance/ARITH1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+    "path": "conformance/ARITH1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "corrected"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.higgs1.s3.vs.gates_g_pin_ll_g_pin_m_g_pin_h_g_node_g",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.higgs1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "32c545b836ea8857ff4928166f4dc1ea0277e63ca669ffdfe1d96c2c20440659"
+  },
+  "at": "conformance/unify/HIGGS1_STAKE.md, in the words: a red gate means no staked read is taken; each plant must convict its gate"
+ },
+ "clause": "Gates G-PIN-LL, G-PIN-M, G-PIN-H, G-NODE, G-TOP, G-MAX, G-MONO, G-ROOT, G-ERR with plants",
+ "expected": "Every gate passes and every plant convicts its gate; Node-Rust gap within 64 eps m_h^2.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3d92eb7b1f1fc6557c9541f6c8e9d756017af165",
+    "path": "conformance/unify/HIGGS1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f5158b2f015f05ab2c499f04015371fdbf810a8a",
+    "path": "conformance/unify/HIGGS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-13"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "green"
+}

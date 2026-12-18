@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field3.s1.vs.s3_retention_under_seam_law",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field3.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "915cab13eca40a7237b8c8bb1e5b252484b8a3df8ccf0606c2eac8300ad4127c"
+  },
+  "at": "conformance/water_observatory/FIELD3_PREREG.md, in the words: at 293 K `f_SEAM ≥ 0.5` on the dimer and on the ring ⇒ the seam law holds water's hydrogen bond at room temperature"
+ },
+ "clause": "S3 retention under seam law",
+ "expected": "f_SEAM at least 0.5 at 293 K on dimer and ring.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "01a92f53a06bcf23204f369996c5665c80a07bde",
+    "path": "conformance/water_observatory/FIELD3_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15f19bfccc288d22c74e0f94af7977c1378d6e6d",
+    "path": "conformance/water_observatory/FIELD3_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 4, and the statement does not say how many finished"
+ },
+ "state": "not_run",
+ "why": "No wall harvested under S1 (c), so the frozen seam arms did not run."
+}

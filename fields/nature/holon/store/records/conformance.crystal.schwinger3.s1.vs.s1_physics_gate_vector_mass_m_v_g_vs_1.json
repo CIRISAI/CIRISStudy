@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.schwinger3.s1.vs.s1_physics_gate_vector_mass_m_v_g_vs_1",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.schwinger3.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d3c26bc9985ba5c9a38624c954f1879523ba4a3548f2c277f1b98842f88304bd"
+  },
+  "at": "conformance/crystal/SCHWINGER3_PREREG.md, in the words: the vector-mass verdict is **M_V/g within 1/√π ± 0.05**. Branch (a) inside the band ⇒ the crystal referee reproduces the continuum Schwinger vector mass."
+ },
+ "clause": "S1 physics gate: vector mass M_V/g vs 1/√π",
+ "expected": "The extrapolated M_V/g lies within 0.05 of 1/√π (about 0.564); with fewer than 3 posable columns the gate is void.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "343776e12f8e60edd08ded5d57a33a22061caa3a",
+    "path": "conformance/crystal/SCHWINGER3_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "909d153711f7626b87fee938f8c62f39034b7a09",
+    "path": "conformance/crystal/SCHWINGER3_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-31"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 18,
+  "finished": 18
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "branch (a)"
+}

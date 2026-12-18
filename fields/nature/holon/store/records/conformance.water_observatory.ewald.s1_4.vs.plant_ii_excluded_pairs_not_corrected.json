@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.ewald.s1_4.vs.plant_ii_excluded_pairs_not_corrected",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.ewald.s1_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d5be505d5d28e1ff2d4c3e436599ad448a047f514d166335e1458cc406eb921e"
+  },
+  "at": "conformance/water_observatory/EWALD_PREREG.md, in the words: On the E4 dimer at `L = 40`: E4's agreement with the open box must fail by at least `1e-3` hartree; carrier: `Σ_intra qq·erf(αr)/r ≥ 1e-3`"
+ },
+ "clause": "Plant (ii) excluded pairs not corrected",
+ "expected": "At L=40 the plant makes the deviation from the open box at least 1e-3 hartree, with carrier at least 1e-3.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "80f58761a8b68233efd71b2f19b3b00b253858af",
+    "path": "conformance/water_observatory/EWALD_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15f19bfccc288d22c74e0f94af7977c1378d6e6d",
+    "path": "conformance/water_observatory/EWALD_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fires"
+}

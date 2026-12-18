@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.saturation2.s20.vs.plant_i_sign_flip",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.saturation2.s20"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a4c2f8033c72c62ee5fb0c5f2cc48f789d21cd39c6eb9ea7e0918a555490c33d"
+  },
+  "at": "conformance/atomworld/SATURATION2_PREREG.md, in the words: negating the (O,H,H) table must invert G1's bent-vs-unbent preference (carrier: the geometry shift, asserted large)."
+ },
+ "clause": "Plant (i) — sign flip",
+ "expected": "Negating the table inverts the bent-vs-unbent preference.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "75f1a872b6d8a4166b8d83e00d23bb0287e21fde",
+    "path": "conformance/atomworld/SATURATION2_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "58a56ab0b848b90feeccebf6aa397df699f432b3",
+    "path": "conformance/atomworld/SATURATION2_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "caught"
+}

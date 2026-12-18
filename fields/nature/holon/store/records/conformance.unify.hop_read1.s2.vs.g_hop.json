@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.hop_read1.s2.vs.g_hop",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.hop_read1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "84eab2f32d83f58f8516790a8f4cbed7b70baa2cc7577c6892a4d935a37f77c7"
+  },
+  "at": "conformance/unify/HOP_READ1_STAKE.md, in the words: For each frame `r` and every `m` on both blocks, the product of the frame's five hop blocks (the newest on the left) equals the frame block `B^r_m` within `40 eps` a word."
+ },
+ "clause": "G-HOP",
+ "expected": "The product of five hops equals the frame block within 40 eps, and the plant is convicted.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "44a2e34932a7d27b902248d2c07f031fc5e2270e",
+    "path": "conformance/unify/HOP_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-15"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b144cd93aaa2b0fa4efcd9ecf98ecd8c0f100c1f",
+    "path": "conformance/unify/HOP_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-15"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "green"
+}

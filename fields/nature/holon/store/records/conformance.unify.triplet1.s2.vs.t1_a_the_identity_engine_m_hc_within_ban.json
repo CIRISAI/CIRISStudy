@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.triplet1.s2.vs.t1_a_the_identity_engine_m_hc_within_ban",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.triplet1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "aec23f6221e7bf0d03fd2d833e322dffc4913f044c4ce2f41d994eb714faf03d"
+  },
+  "at": "conformance/unify/TRIPLET1_STAKE.md, in the words: the engine's two-loop `M_HC` is within `[0.8, 1.25]` of (F1) evaluated on the engine's own MSSM-only `M_U`, `D` and `L_w`. HIT iff all five."
+ },
+ "clause": "T1 (A, the identity): engine M_HC within band of F1",
+ "expected": "Engine M_HC lies within 0.8 to 1.25 of F1 at all five m_S values.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fab122b94ac1b7b1eb1fd6eaa9564af8b98b9eb1",
+    "path": "conformance/unify/TRIPLET1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3179826da08451710bd0b76792fd141730670737",
+    "path": "conformance/unify/TRIPLET1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-01"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 5,
+  "finished": 5
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "MISSED"
+}

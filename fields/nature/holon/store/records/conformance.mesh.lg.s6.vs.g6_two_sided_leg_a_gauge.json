@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.mesh.lg.s6.vs.g6_two_sided_leg_a_gauge",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.mesh.lg.s6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f0190b292dcd758ca65426ba510d6b8636990178c648a8595008a8f09e0e6104"
+  },
+  "at": "conformance/mesh/LG_PREREG.md, in the words: HPP-4 per-line drift EXACT zero over 2,000 steps; FHP-6 per-line drift nonzero within 100 steps. Both required."
+ },
+ "clause": "G6 — two-sided Leg-A gauge",
+ "expected": "HPP-4 per-line momentum has zero drift over 2,000 steps and FHP-6 drifts within 100 steps.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b381b9ace1e8d82f206529cecd70e844c9c2a6b1",
+    "path": "conformance/mesh/LG_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "048a5c2d5db34a46df63075edf9de5a30c50a17d",
+    "path": "conformance/mesh/LG_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

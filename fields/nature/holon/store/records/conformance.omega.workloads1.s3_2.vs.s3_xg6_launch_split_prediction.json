@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.workloads1.s3_2.vs.s3_xg6_launch_split_prediction",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.workloads1.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e50a2bc37befa07ea17a198e92eb2d7a73718fad930ed6c466d7756574b57c20"
+  },
+  "at": "conformance/omega/WORKLOADS1_STAKE.md, in the words: `s_launch(4)` and `s_launch(16)` are `< 5 %` (`B-LOW`)."
+ },
+ "clause": "S3 XG6 launch-split prediction",
+ "expected": "s_launch(4) and s_launch(16) below 5%, B-LOW.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fc2482585542ba86eeaa7e7bed7ad67dfa98a13",
+    "path": "conformance/omega/WORKLOADS1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7cd4cfc63d2be81e03bd3d8d3813a0c68f39503a",
+    "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 9, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "B-HIGH"
+}

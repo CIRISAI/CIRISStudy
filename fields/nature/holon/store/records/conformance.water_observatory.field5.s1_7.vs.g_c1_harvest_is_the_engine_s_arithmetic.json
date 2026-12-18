@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field5.s1_7.vs.g_c1_harvest_is_the_engine_s_arithmetic",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field5.s1_7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7979a8de4af7492034e34e51d7ded7c1e4a2839c0a4e6bf735aad709708b21d0"
+  },
+  "at": "conformance/water_observatory/FIELD5_PREREG.md, in the words: the engine's seam-law interaction on each linear node (its DIFFERENCE against the acceptor at 40 bohr) equals `[E_q(R) − E_q(40)] + p_HO(R) + wall(R) + disp(R)` from the formulas to `1e-10` hartree"
+ },
+ "clause": "G-C1 — harvest is the engine's arithmetic",
+ "expected": "Engine seam-law interaction equals the formula sum to 1e-10 hartree on all 6 nodes.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1888798d1fd32e21e35ad06dac1c0be192455662",
+    "path": "conformance/water_observatory/FIELD5_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d8cd8d9a25e8643e1caeff7b3dc9d9a2a018e70",
+    "path": "conformance/water_observatory/FIELD5_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passes",
+ "why": "Wall term was zero since no wall was harvested."
+}

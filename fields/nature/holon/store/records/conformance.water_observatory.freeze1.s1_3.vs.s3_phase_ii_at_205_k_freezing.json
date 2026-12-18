@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.freeze1.s1_3.vs.s3_phase_ii_at_205_k_freezing",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.freeze1.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "cb6f4f5d5b10ccfa388be93eaa7545e29f8cade6f5e688e977978cefb76af545"
+  },
+  "at": "conformance/water_observatory/FREEZE1_PREREG.md, in the words: `>= 1` network candidate (`q_tet`, `f_ice`, `n_hb`, `var_q`, or `d = 2` product/rectifier) is `Carried` with held-out defect reduction `>= 0.05` (`>= 5%`), strictly exceeding its `300 K` equilibrium price."
+ },
+ "clause": "S3 Phase II at 205 K freezing",
+ "expected": "At least one network candidate carried at 205 K with at least 5% defect reduction, above its 300 K value.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "69ae29fdbd113046f3c2d1c398a230c659652c2f",
+    "path": "conformance/water_observatory/FREEZE1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b33b9285682bb609f53cf7b70e78565bf685359b",
+    "path": "conformance/water_observatory/FREEZE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "MET"
+}

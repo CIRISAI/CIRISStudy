@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.kept_read1.s2_3.vs.g_replay_k_replay_gate",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.kept_read1.s2_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3046fc6a4deace8dab0b56eb829f82f38255fa534023f5aa6d3d6dc6b2e6e45a"
+  },
+  "at": "conformance/unify/KEPT_READ1_AMEND2.md, in the words: On the new host every gate stage reruns, and `read` runs twice; the two new reads must equal each other and `logs/read_1.txt` byte for byte (scheduler lines removed)"
+ },
+ "clause": "G-REPLAY-K replay gate",
+ "expected": "The new reads equal each other and the recorded read byte for byte, and the series log equals the old one apart from G-PLACE lines.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "bcfa8a4ee6e3a51c92f99918ff48f944d9c9c241",
+    "path": "conformance/unify/KEPT_READ1_AMEND2.md",
+    "at": "the rule's words, on record 2026-12-15"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7844fb3de078a2960099e3c0f386d98380838972",
+    "path": "conformance/unify/KEPT_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-15"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "byte-equal"
+}

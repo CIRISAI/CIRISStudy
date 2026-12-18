@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_xcheck2.s1_2.vs.xp_1_dense_referee_amended_run",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_xcheck2.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "271865469849f7c97136d6051cc3896352ce2dea6d5a585d7bae7ea2c30c4e6b"
+  },
+  "at": "conformance/qasm/QVM_XCHECK2_AMENDMENT_1.md, in the words: `0/20` violations of `\\|a_P - a_dense\\| <= eps_P + 1e-12`, AND `>= 10/20` with `eps_P > 1e-5`."
+ },
+ "clause": "XP-1 dense referee (amended run)",
+ "expected": "0 violations out of 20 and at least 10/20 with eps_P > 1e-5.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "46a9ec9c053110d69f322a1ef48fd0bab47b0a45",
+    "path": "conformance/qasm/QVM_XCHECK2_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c9cf751f61b9e8eca1bc2107dd8359f58f724701",
+    "path": "conformance/qasm/QVM_XCHECK2_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 20,
+  "finished": 20
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "MET"
+}

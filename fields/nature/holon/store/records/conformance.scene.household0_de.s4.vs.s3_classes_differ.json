@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.household0_de.s4.vs.s3_classes_differ",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.household0_de.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3fc2be21e3a72ff72b5edfb2573cdead783e896db20957aa841f546d387f969b"
+  },
+  "at": "conformance/scene/HOUSEHOLD0_DE_PREREG.md, in the words: The largest difference between resolved classes is at least the households-per-leaf budget in persons per household, or at least `0.03` in the one-person share. *Kill:* both under half."
+ },
+ "clause": "S3 classes differ",
+ "expected": "Resolved classes differ by at least about 0.10 in persons per household or 0.03 in one-person share.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "745fe7859e48dc78f6a7a0d7fbb41f491ad986e1",
+    "path": "conformance/scene/HOUSEHOLD0_DE_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cd5a31060cf7d58834a690637bc8032cbb7ea40f",
+    "path": "conformance/scene/HOUSEHOLD0_DE_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

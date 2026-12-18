@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.tscan_hbond_search.s1.vs.tscan_s2_fourier_chart_vs_cell_chart_hel",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.tscan_hbond_search.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f81a6b6e0bc5a312795769fa99414a13c3eebabb6834e489fe2aacf2c9115a52"
+  },
+  "at": "conformance/water_observatory/TSCAN_HBOND_SEARCH_PREREG.md, in the words: the Fourier chart's held-out fraction of the bound is `≥ 0.8` at every T; the cell chart's is below it at every T. Kill: the ordering reverses at any T."
+ },
+ "clause": "TSCAN S2: Fourier chart vs cell chart held-out fraction of bound",
+ "expected": "Fourier chart at least 0.8 of the bound at every T, cell chart below it; kill if the ordering reverses.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "46eb6db23a4560ca3f9db67670c81a9adf547418",
+    "path": "conformance/water_observatory/TSCAN_HBOND_SEARCH_PREREG.md",
+    "at": "the rule's words, on record 2026-09-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "067dc1b6022ddc2aaa76c3817f93653419c5ee2c",
+    "path": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

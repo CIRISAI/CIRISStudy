@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.discover1.s1.vs.d1_blind_discovery_recall_top_3",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.discover1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8da4802d07ff7c6528027784da2f01e0c6f2581c4f4e62d2f7dc3e85a9469f7e"
+  },
+  "at": "conformance/scene/DISCOVER1_PREREG.md, in the words: The top-3 modes predicted blind by `SELECT-1` from the sub-critical pilot achieve recall `>= 2/3` (`>= 66.7%`) on the true supercritical top-3 breakdown modes AND strictly beat the sub-critical energy-only baseline"
+ },
+ "clause": "D1 - blind discovery recall (top-3)",
+ "expected": "SELECT-1 top-3 recall at least 2/3 and strictly above energy-only recall.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dc740c65f082d0a88af74045882f42210bd5c182",
+    "path": "conformance/scene/DISCOVER1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2fb09a44006c17e27f2c5ccd19a154d23ad0aa9e",
+    "path": "conformance/scene/DISCOVER1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "KILLED"
+}

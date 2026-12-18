@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.acd.acd1.s7.vs.s2_a1_homogeneous_control_r0_vs_r1_on_u",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.acd.acd1.s7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "014d6b4d50db231d18ff0a3a10f770182c46c2794881e44c81c111c9ad88e1ac"
+  },
+  "at": "conformance/acd/ACD1_AMENDMENT_1.md, in the words: `R0'` satisfies the homogeneity precondition `mean(active_area) < 0.001` AND yields `0` carried structural candidates on `u_mass`; simultaneously `R1'` yields `>= 1` carried structural candidate on `u_mass` with `frac_defect_reduced >= 0.10`."
+ },
+ "clause": "S2-A1 homogeneous control R0' vs R1' on u_mass",
+ "expected": "R0' active_area below 0.001 with 0 carried, and R1' with at least 1 carried and at least 10% defect reduction.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "29e3010f97ff991ba1ccaa85140fd5797b5f19cc",
+    "path": "conformance/acd/ACD1_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e3d61463e0e0c9287a99e5d106a49e06c3545af0",
+    "path": "conformance/acd/ACD1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

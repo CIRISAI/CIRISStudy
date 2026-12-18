@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.nodes_read1.s2.vs.p1_plant_g_sin_2_must_fail_n1",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.nodes_read1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d1c3bf5dc1ec57b1bb42d2f89c14d170dcbed844226cf4e4e18c2b2973dfa5cf"
+  },
+  "at": "conformance/omega/NODES_READ1_STAKE.md, in the words: N1's test run with it must fail, leaving more than one unrotated node. The\n  instrument lists them; the staked list is exactly the eight corners of the 36 nodes"
+ },
+ "clause": "P1 – plant g = sin^2 must fail N1",
+ "expected": "With g = sin^2 N1 fails, leaving exactly the eight corner nodes unrotated.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a5ab82fbbe4a6faba50941fae1407b8edc06b034",
+    "path": "conformance/omega/NODES_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9e60c8a79c1d7bf4c6326ee7678447ef3a6bcdc7",
+    "path": "conformance/omega/NODES_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "convicted"
+}

@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.cell1.s2.vs.section_3_convergence_rule",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.cell1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d09d9b54aa967861331d6d2925667dd1b31a05a92909c24e43b639552105debb"
+  },
+  "at": "conformance/unify/CELL1_STAKE.md, in the words: Successive doublings agree to relative 1e-3: `|k(2h) - k(h)| <= 1e-3 k(2h)` for each of `G` (32, 64, 128, 256 as needed with `Lcap` fixed at 96)"
+ },
+ "clause": "Section 3 convergence rule",
+ "expected": "Successive doublings agree to relative 1e-3.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dd5de891f2adbf3850d8cf7b8d497c9b6d04dc1e",
+    "path": "conformance/unify/CELL1_STAKE.md",
+    "at": "the rule's words, on record 2026-11-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4985ef5b78226b1359ca13ef66347225701431d8",
+    "path": "conformance/unify/CELL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-30"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met"
+}

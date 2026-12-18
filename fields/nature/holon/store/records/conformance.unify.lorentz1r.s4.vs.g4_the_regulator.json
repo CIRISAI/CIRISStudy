@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.lorentz1r.s4.vs.g4_the_regulator",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.lorentz1r.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "03ef9ac9fe55384b0b5d40abf357863bafa6215c948b8c7069cefc9b4b0b22d8"
+  },
+  "at": "conformance/unify/LORENTZ1R_STAKE.md, in the words: Every entry of the single frame and beat P changes by less than `2e-4` at `mu = 1e-8`."
+ },
+ "clause": "G4 the regulator",
+ "expected": "Every entry changes by less than 2e-4 at mu=1e-8.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "527badf01abe55c9101e64e30f3b0e052605b014",
+    "path": "conformance/unify/LORENTZ1R_STAKE.md",
+    "at": "the rule's words, on record 2026-12-03"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "991cdfbdfbf08597354ec7db76ac1165418c284a",
+    "path": "conformance/unify/LORENTZ1R_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-03"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passed"
+}

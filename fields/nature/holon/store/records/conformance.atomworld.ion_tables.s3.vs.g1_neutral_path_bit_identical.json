@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.ion_tables.s3.vs.g1_neutral_path_bit_identical",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.ion_tables.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "cbbf5ad5a4c29eee9f1b0acb457177f4246033de98890403bb4da9c76cea26b0"
+  },
+  "at": "conformance/atomworld/ION_TABLES_PREREG.md, in the words: reproduces that function's `R`, `E`, `F` and `d²E/dR²` columns with `assert_eq!(a.to_bits(), b.to_bits())` on EVERY knot, for H₂ (even electron count, singlet) and OH (odd count, doublet"
+ },
+ "clause": "G1 neutral path bit-identical",
+ "expected": "Every knot's columns are bit-identical for H2 and OH between the ion generator at charge 0 and the neutral generator.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cce77f67cb398339546414aabcc7ddb71ad068c2",
+    "path": "conformance/atomworld/ION_TABLES_PREREG.md",
+    "at": "the rule's words, on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cb7aa2c116841bf9a6fdca7420c9e5440d1fe2b2",
+    "path": "conformance/atomworld/ION_TABLES_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passed"
+}

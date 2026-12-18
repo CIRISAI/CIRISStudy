@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.order1.s8.vs.po_4_at_unit_amplitude_amendment_1",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.order1.s8"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "959b27e31a159fc10a538dc9b797b6f1b2d0f0993178106391e3c48548e1fded"
+  },
+  "at": "conformance/water_observatory/ORDER1_AMENDMENT_1.md, in the words: the planted slow field is added at UNIT amplitude relative to the carrier's own fluctuation — `1.0 ×` the standard deviation of each density mode it modulates"
+ },
+ "clause": "PO-4 at unit amplitude (Amendment 1)",
+ "expected": "With the plant at 1.0 × density sd, PO-4 fires with an increment of at least 0.05 and the other plants stand.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "28bc82d3025f89b87a8b5421b582539d14619c68",
+    "path": "conformance/water_observatory/ORDER1_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-09-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5e0793c4fe17d70c563a34e87287a851b76518df",
+    "path": "conformance/water_observatory/ORDER1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-26"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "all five plants passed"
+}

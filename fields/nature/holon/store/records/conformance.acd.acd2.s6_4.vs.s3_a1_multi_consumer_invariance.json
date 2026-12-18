@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.acd.acd2.s6_4.vs.s3_a1_multi_consumer_invariance",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.acd.acd2.s6_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8e60064a27c7ec124a7644137d40784603660c5f75cdf8b63e58f76a5b570f89"
+  },
+  "at": "conformance/acd/ACD2_AMENDMENT_1.md, in the words: On `d = 1`, mean pairwise Jaccard `>= 0.60` AND `['Bz_gsm', 'E_y']` are in the `4/4`\n  intersection"
+ },
+ "clause": "S3-A1 multi-consumer invariance",
+ "expected": "d=1 Jaccard at least 0.60 with Bz_gsm and E_y in the 4/4 core, and core of at least 2 on d=1+2.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "488f1f05d0c5c7f60d6b1918bfd6b22637474398",
+    "path": "conformance/acd/ACD2_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b36ade1be9bdd726372639838c7ecf9f99685627",
+    "path": "conformance/acd/ACD2_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "failed"
+}

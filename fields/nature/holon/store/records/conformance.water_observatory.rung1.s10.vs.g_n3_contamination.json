@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.rung1.s10.vs.g_n3_contamination",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.rung1.s10"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5f9b5be2b2fdbe7f000189014025118a57fa235f73efad0c1ae5d128e3d700c0"
+  },
+  "at": "conformance/water_observatory/RUNG1_PREREG.md, in the words: **contamination ≤ 0.20**, else the chart is **VOID (chart does not contain its variable)**."
+ },
+ "clause": "G-N3 contamination",
+ "expected": "Contamination must be at most 0.20 per trajectory, else the chart is void; zero denominator is void as empty chart.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a8c2c9ae5c648fc3e9b7dd047889754474fd8a74",
+    "path": "conformance/water_observatory/RUNG1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a32202cfe8ae1ddaf98f93818e69be8699a39b11",
+    "path": "conformance/water_observatory/RUNG1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "VOID (contaminated) on five, empty on two"
+}

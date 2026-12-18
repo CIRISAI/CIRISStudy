@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.colour1.s0_3.vs.k3_one_of_each_colour_holds",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.colour1.s0_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5a045e26d9b137d9e34bc9b95c6be2791f4f243170a4fa81f38a5d136141f4d8"
+  },
+  "at": "conformance/omega/COLOUR1_STAKE.md, in the words: `|z_1 + z_2 + z_3| < 0.15` of the largest `|z_c|`. At each of the\n  four phases the proton's charge `2 - sum_c F_1^c` is within `0.0001` of its undriven value, while\n  `2 - 3 F_1^c` for the colour with the largest `|z_c|` moves by more than `0.002` at some phase."
+ },
+ "clause": "K3 one of each colour holds",
+ "expected": "Sum of z is under 0.15 of largest |z_c|; proton charge within 0.0001 of undriven; one-colour set moves by more than 0.002.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "779565b2b749831ad0d658363613c60609be17d0",
+    "path": "conformance/omega/COLOUR1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b1fd7bef801d13ca022f16da01a65467c641d1d4",
+    "path": "conformance/omega/COLOUR1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

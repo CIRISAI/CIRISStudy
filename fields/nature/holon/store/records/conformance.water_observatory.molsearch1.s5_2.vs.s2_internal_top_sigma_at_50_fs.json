@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.molsearch1.s5_2.vs.s2_internal_top_sigma_at_50_fs",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.molsearch1.s5_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7f92b720a3da8da1bf7c12ed3e3e0f1d51c0614c5ca7c14f7a5d95ffbf74b1e6"
+  },
+  "at": "conformance/water_observatory/MOLSEARCH1_PREREG.md, in the words: the internal view's own top `σ` at 50 fs is under `0.5`"
+ },
+ "clause": "S2 internal top sigma at 50 fs",
+ "expected": "Internal view top sigma at 50 fs is under 0.5; kill at 0.8 or above.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7a24c607c799caa0b24087096a5320380db3adf1",
+    "path": "conformance/water_observatory/MOLSEARCH1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "50af3435d84585d6d38067308feeb22a52e71edb",
+    "path": "conformance/water_observatory/MOLSEARCH1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-22"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "killed"
+}

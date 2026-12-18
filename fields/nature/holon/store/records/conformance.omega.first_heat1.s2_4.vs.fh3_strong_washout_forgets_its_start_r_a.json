@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.first_heat1.s2_4.vs.fh3_strong_washout_forgets_its_start_r_a",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.first_heat1.s2_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "499caff5474e958cfdd6bdad7e76b4e16a4017a8aeadaca2c0cf6b08927eb5ba"
+  },
+  "at": "conformance/omega/FIRST_HEAT1_STAKE.md, in the words: It is the frame's net against its own efficiency, `|R_A/R_0 - 1| <= tol`, with `tol` as in FH2. Branches: HOLDS, or FAILS with the first failing column reported."
+ },
+ "clause": "FH3 strong washout forgets its start: |R_A/R_0 - 1| <= tol at K=55.2422 and 64.2",
+ "expected": "The ratio R_A/R_0 stays within tol of 1 at every column with z0 <= 5.5 at K=55.2422 and 64.2.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1714c7959ae7b8960097774fb59c6e6112d849df",
+    "path": "conformance/omega/FIRST_HEAT1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c3144f0edef8d79ff4ae7d9a9eddd6739ed800fc",
+    "path": "conformance/omega/FIRST_HEAT1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-06"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 4, and the statement does not say how many finished"
+ },
+ "state": "void",
+ "verdict": "NOT READ",
+ "why": "Every column fails G6 or the tolerance cap, so FH3 was NOT READ on all four rows."
+}

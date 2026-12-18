@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_xcheck2.s1_3.vs.xp_3_three_way_cross_check_amended_run",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_xcheck2.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "271865469849f7c97136d6051cc3896352ce2dea6d5a585d7bae7ea2c30c4e6b"
+  },
+  "at": "conformance/qasm/QVM_XCHECK2_AMENDMENT_1.md, in the words: `>= 25/30` closed, `>= 15/30` with `eps_P > 1e-5`, `0` violations of both"
+ },
+ "clause": "XP-3 three-way cross-check (amended run)",
+ "expected": "At least 25/30 closed, at least 15/30 pruned, and 0 violations.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "46a9ec9c053110d69f322a1ef48fd0bab47b0a45",
+    "path": "conformance/qasm/QVM_XCHECK2_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c9cf751f61b9e8eca1bc2107dd8359f58f724701",
+    "path": "conformance/qasm/QVM_XCHECK2_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 30,
+  "finished": 30
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "MET"
+}

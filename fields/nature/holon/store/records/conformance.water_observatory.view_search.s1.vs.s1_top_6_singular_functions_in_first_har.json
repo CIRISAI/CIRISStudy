@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.view_search.s1.vs.s1_top_6_singular_functions_in_first_har",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.view_search.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e27605affa3dca5f8bed3c9c29e18fc4ab87b63b2936ab4f640e72f1c8e60bd3"
+  },
+  "at": "conformance/water_observatory/VIEW_SEARCH_PREREG.md, in the words: At `τ = 100` fs, the dictionary's top-6 singular functions have weight `≥ 0.7` in the first-harmonic Fourier subspace (the squared norm of their projection, whitened). **Kill:** weight `< 0.5`"
+ },
+ "clause": "S1 — top-6 singular functions in first-harmonic Fourier subspace",
+ "expected": "Top-6 singular functions have weight at least 0.7 in the first-harmonic Fourier subspace; below 0.5 kills it.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f9f3f735b316c6cc2c42ec1c3c501e374318fa53",
+    "path": "conformance/water_observatory/VIEW_SEARCH_PREREG.md",
+    "at": "the rule's words, on record 2026-09-20"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dd4532830f7714d1237425e2abaf7bfc4f617cfc",
+    "path": "conformance/water_observatory/VIEW_SEARCH_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-20"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met",
+ "why": "Computed on pooled in-sample data of all seeds rather than held out; three carriers rather than seeds."
+}

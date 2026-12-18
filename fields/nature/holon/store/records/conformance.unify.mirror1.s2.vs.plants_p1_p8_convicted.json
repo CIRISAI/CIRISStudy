@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.mirror1.s2.vs.plants_p1_p8_convicted",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.mirror1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2362eaf2e4e23e1cf1f15f165843da589c0e640d6798a2124d01973f68e11566"
+  },
+  "at": "conformance/unify/MIRROR1_STAKE.md, in the words: A plant fails when its gate or line stays as it was with the fault planted; 0 of the 8 may be left so."
+ },
+ "clause": "Plants P1-P8 convicted",
+ "expected": "All 8 plants turn their gate or line; 0 left unturned.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7c3a978c3a914f24530b5097abcb0dfae4ad5725",
+    "path": "conformance/unify/MIRROR1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "69737f91c16510df367c3475aaba8d3ba7d2d379",
+    "path": "conformance/unify/MIRROR1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "8 of 8 convicted"
+}

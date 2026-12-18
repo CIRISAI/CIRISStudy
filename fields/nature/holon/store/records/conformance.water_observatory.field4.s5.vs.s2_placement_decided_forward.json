@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field4.s5.vs.s2_placement_decided_forward",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field4.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "170f191b79dcf198126653518498d2a100013073d3f9f6f58599c43a77e0ce0f"
+  },
+  "at": "conformance/water_observatory/FIELD4_PREREG.md, in the words: the H–O placement within `max(0.25·|ΔE_exact|, 5e-4)` hartree ⇒ the penetration term lives on the contact; the seam law transfers across orientation at this level."
+ },
+ "clause": "S2 — placement decided forward",
+ "expected": "H–O placement prediction within max(0.25|ΔE_exact|, 5e-4) hartree of the flipped exact solve.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "729c45e2a74bc2465fcd52926d2ee1e26d83716c",
+    "path": "conformance/water_observatory/FIELD4_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "322e74287b864c694e976debad22d033ce455354",
+    "path": "conformance/water_observatory/FIELD4_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "branch (c)"
+}

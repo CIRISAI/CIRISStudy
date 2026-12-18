@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.join_product1.s1_2.vs.line_b_robustness_across_eight_alternati",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.join_product1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "9104d33720f02b01c4b623fd22f5d032c8e6398ed75c6af117366a6e85e1158c"
+  },
+  "at": "conformance/unify/JOIN_PRODUCT1_STAKE.md, in the words: B-ROBUST | every alternative fires line P's branch | line P's outcome holds across the rulings"
+ },
+ "clause": "Line B: robustness across eight alternative rulings",
+ "expected": "Forecast: line B fires B-ROBUST, all eight alternatives firing P-LOW.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fef8e96c1dce23eecacb5f46cfe7af91667d1a9d",
+    "path": "conformance/unify/JOIN_PRODUCT1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-14"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9dec62d36acd99f69de15012da4594e3c3c0610d",
+    "path": "conformance/unify/JOIN_PRODUCT1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "B-ROBUST"
+}

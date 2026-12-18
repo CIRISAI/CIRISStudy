@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.carrier_v2.s0.vs.g2_v1_field_identity_on_banked_files",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.carrier_v2.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "0d0f4be8b866c081f6bbc3860b9b14d3c7de5948e7c6a9eb8515def3beee5d09"
+  },
+  "at": "conformance/atomworld/CARRIER_V2_PREREG.md, in the words: For every banked file, every value the v1 reader\n  produces equals the value the v2 reader produces"
+ },
+ "clause": "G2 — v1 field identity on banked files",
+ "expected": "Every field the v1 reader produces equals the v2 reader's, bit for bit.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7bd3df064cc8cd01824b04aa7881976dc6b28754",
+    "path": "conformance/atomworld/CARRIER_V2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c4245bf9af4c487c9b517eaafc83fca4ccb74d61",
+    "path": "conformance/atomworld/CARRIER_V2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 18,
+  "finished": 18
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

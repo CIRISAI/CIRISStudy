@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.seam.s1_2.vs.g2_one_fixed_point_from_two_starts_on_ev",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.seam.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a754b7ec5a3d1adaf1e963979616b09b9a0308b1a0a6518e5351828c2f43cf50"
+  },
+  "at": "conformance/water_observatory/SEAM_PREREG.md, in the words: the iteration from zero charges and from the isolated monomers' charges converge within 100 iterations to the same charges within `1e-8` per centre and the same `E_EE-PA` within `1e-10` hartree"
+ },
+ "clause": "G2 one fixed point from two starts on every node",
+ "expected": "Both starts converge to the same fixed point on all admitted nodes (8).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b58dc0e42eae398e44e43186a31176dba5995932",
+    "path": "conformance/water_observatory/SEAM_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6f9a154c9cfddb961bc5872dc047f82388d96658",
+    "path": "conformance/water_observatory/SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed"
+}

@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.gf1.s1_4.vs.s3_re_staked_m2_nl_slope",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.gf1.s1_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ab22e92389750c55d07a296caf85bc48886f56ca781f6c87f8b82580c99d43fe"
+  },
+  "at": "conformance/crystal/GF1_AMENDMENT_1.md, in the words: at each coupling `x`, the least-squares slope of `M₂^nl(N)` in `N` over the volumes read is under `0.01` per site. **Kill unchanged:** a slope `≥ 0.01` at any coupling"
+ },
+ "clause": "S3 re-staked — M2^nl slope",
+ "expected": "Slope of M₂^nl in N under 0.01 per site at each coupling.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0865f15c91c4e6f0a1c55bdee90c91316df557c8",
+    "path": "conformance/crystal/GF1_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-09-19"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2bb93ebaa4af1c48b277412f373a78faa935c0c6",
+    "path": "conformance/crystal/GF1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-19"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "verdict": "retired on vacuity",
+ "why": "M2^nl equals M2 on a parity-definite real vacuum, so no slope was tested and branch (b) was entered."
+}

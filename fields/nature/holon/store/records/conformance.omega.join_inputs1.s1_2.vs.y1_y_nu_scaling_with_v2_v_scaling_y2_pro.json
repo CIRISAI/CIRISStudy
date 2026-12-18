@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.join_inputs1.s1_2.vs.y1_y_nu_scaling_with_v2_v_scaling_y2_pro",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.join_inputs1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "cbe922eb2e628d5d0ddb46583f8139c35ee0942691f770a2c748e74088aed290"
+  },
+  "at": "conformance/omega/JOIN_INPUTS1_STAKE.md, in the words: `r(y_nu) / r(1) = y_nu^-4` within `1e-6` relative at `y_nu = 0.9, 1.1, 2^(1/4), 1.5`."
+ },
+ "clause": "Y1 y_nu scaling (with V2 v scaling, Y2 product)",
+ "expected": "r scales as y_nu^-4 within 1e-6 relative at the four couplings.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e98e1a7bbca49246eb313dffc03f5b2a3e9e7481",
+    "path": "conformance/omega/JOIN_INPUTS1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4e131a21157ce8fe7e209870eb9f157fd4cfe1b1",
+    "path": "conformance/omega/JOIN_INPUTS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 4, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "holds"
+}

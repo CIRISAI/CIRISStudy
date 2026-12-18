@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.response1.s8_2.vs.r2_density_mode_oscillating_branch_band",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.response1.s8_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "376678d19970010c7157234b017530a7730d43de3f4b76d4260dbbe6fb93c9eb"
+  },
+  "at": "conformance/water_observatory/RESPONSE1_PREREG.md, in the words: if it oscillates, its period gives `c_s`, staked inside `[1,000, 2,200] m s⁻¹`"
+ },
+ "clause": "R2 density mode, oscillating branch band for c_s",
+ "expected": "If the mode oscillates, c_s lies in 1,000 to 2,200 m/s.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7a24c607c799caa0b24087096a5320380db3adf1",
+    "path": "conformance/water_observatory/RESPONSE1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5590e81c45d69dda5c14b01e578a44c383513954",
+    "path": "conformance/water_observatory/RESPONSE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-23"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "above band"
+}

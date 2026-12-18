@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.replace1.objective1.s4.vs.pi_1_planted_unit_amplitude_field_surviv",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.replace1.objective1.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "eb5c1d3c8011e3436b82478b78cd71f5a5a3cb4e409e77af33de8b7b349a1dc9"
+  },
+  "at": "conformance/replace1/OBJECTIVE1_PREREG.md, in the words: the planted block SURVIVES at every `β ∈ {0.005, 0.01, 0.02, 0.05}` and is DROPPED when `β = 0.2`"
+ },
+ "clause": "PI-1 — planted unit-amplitude field survives and drops at 0.2",
+ "expected": "Planted block survives at β 0.005 to 0.05 and is dropped at β 0.2 (banked price +0.1041).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "743f1061a6509eec3f18b858d4a3ce5cd33f3115",
+    "path": "conformance/replace1/OBJECTIVE1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0ad028ba2990e56c5327502feff37efd388e8a3b",
+    "path": "conformance/replace1/OBJECTIVE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-26"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "PASS"
+}

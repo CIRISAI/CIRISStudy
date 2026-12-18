@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.grid1.s3_2.vs.s2_life_cycle_against_direct_five_in_dou",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.grid1.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "4c0aeef1d3a987d85d4028cc34f79afa839f2a68998c66b6d05eb96a134f3355"
+  },
+  "at": "conformance/scene/GRID1_PREREG.md, in the words: Met: the file's life-cycle figure is not lower in at least four of the five. *Kill:* lower in two or more."
+ },
+ "clause": "S2 life-cycle against direct, five in doubt",
+ "expected": "File's life-cycle figure not lower in at least four of five; kill if lower in two or more.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "10ca1c4e6e4fee01f7d1be8511b6d228f4c3f59c",
+    "path": "conformance/scene/GRID1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d71d610d514eeeffded3820ba9a9f17088975470",
+    "path": "conformance/scene/GRID1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 5,
+  "finished": 5
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "killed"
+}

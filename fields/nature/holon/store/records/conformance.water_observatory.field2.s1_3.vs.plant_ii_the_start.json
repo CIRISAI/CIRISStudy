@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field2.s1_3.vs.plant_ii_the_start",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field2.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7145ac3b701718736cf830dd537fbb407a97d3acd3fe26a36e217cf7ba957027"
+  },
+  "at": "conformance/water_observatory/FIELD2_PREREG.md, in the words: FIELD-1's parallel-dipole square in place of the tetramer's ring, field ON at 293 K: `f_ON ≤ 0.05`, reproducing FIELD-1's null on the same field."
+ },
+ "clause": "Plant (ii) — the start",
+ "expected": "Square start with field ON at 293 K gives f_ON ≤ 0.05, with carrier E_field(square) − E_field(ring) ≥ 1e-3 Ha.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d023351bccec404932652d308b34fe8c55fbbfa",
+    "path": "conformance/water_observatory/FIELD2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6dbaff8b0b924c2e23cc61ad45d083e860b5d6ef",
+    "path": "conformance/water_observatory/FIELD2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "verdict": "VOID",
+ "why": "The carrier failed: the E_field difference was 0 against a bar of 1e-3, so the inequality holds trivially."
+}

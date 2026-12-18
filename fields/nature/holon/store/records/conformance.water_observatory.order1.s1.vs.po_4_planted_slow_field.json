@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.order1.s1.vs.po_4_planted_slow_field",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.order1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d3fb81f012af1cb36c94dd4e08dcf8646169f035a5ef0f515a4c3a228de10ffa"
+  },
+  "at": "conformance/water_observatory/ORDER1_PREREG.md, in the words: the `(ρ, j^L)` increment `≥ 0.05` at one `τ`; the shifted null `≤ 0.01`"
+ },
+ "clause": "PO-4 — planted slow field",
+ "expected": "The planted field at 0.7 × sd passes O1's legs, loads R² ≥ 0.9, gives an increment of at least 0.05, and the shifted null is at most 0.01.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e53a803673253b650c9f22bbf160435c7631c577",
+    "path": "conformance/water_observatory/ORDER1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ad0ff9801ac9a25339f2af97ced14f202121482a",
+    "path": "conformance/water_observatory/ORDER1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-25"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "failed, branch (e)"
+}

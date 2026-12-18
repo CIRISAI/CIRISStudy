@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.nu_dose1.s3.vs.amendment_3_g_range_plant",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.nu_dose1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f05a288ee5646e333defa0ed10bed6c75a341eaa10c97751ff409754f82b8a9b"
+  },
+  "at": "conformance/unify/NU_DOSE1_AMEND3.md, in the words: the same series with the start vector scaled by `2^(-1/2)` (a fault in the fidelity, the quantity the gate reads): `F` scales by `1/4`, so `F(512)` falls to about `0.236`, under `0.5`."
+ },
+ "clause": "Amendment 3 G-RANGE plant",
+ "expected": "The plant gives F(512) about 0.236, under 0.5, and is convicted.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "62a5b5b21327ba273068113a0a8aca38599a8a72",
+    "path": "conformance/unify/NU_DOSE1_AMEND3.md",
+    "at": "the rule's words, on record 2026-12-14"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dd1ea3a6fe876697008ef9580e1ac4ba22c7d60d",
+    "path": "conformance/unify/NU_DOSE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "convicted"
+}

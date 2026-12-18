@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.join_rate1.s2.vs.line_h_branches_h_half_vs_h_full_vs_h_ot",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.join_rate1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "96ab26a1883332c51f708573ab0dd72ec11fb1e3ec030c4517da97d40886776f"
+  },
+  "at": "conformance/unify/JOIN_RATE1_STAKE.md, in the words: | H-HALF | `|F_half - 1/2| <= tol_H` |"
+ },
+ "clause": "Line H branches: H-HALF vs H-FULL vs H-OTHER for F_half",
+ "expected": "F_half equals 1/2 within tol_H = 2^-50; the forecast is H-HALF.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3a477001c5fb346aaae7e9b6843898941f8769e7",
+    "path": "conformance/unify/JOIN_RATE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "33bc71d73b9426ecaf4c3c1cdf0c28e95ea55391",
+    "path": "conformance/unify/JOIN_RATE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-13"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "H-HALF"
+}

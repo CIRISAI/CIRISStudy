@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.selector.selector6.s6.vs.e1_enrichment_over_base_rate_branches_a",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.selector.selector6.s6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b97d1306c34a3ca5ff3559042b94d6b948ee74e490512412ac72c8246d185018"
+  },
+  "at": "conformance/selector/SELECTOR6_PREREG.md, in the words: Branch (a): observed enrichment exceeds the null's 99th percentile. Branch (b): it does not, and the landscape's answer is \"the bootstrap criterion does not preferentially select SM-embeddable structure at these orders\""
+ },
+ "clause": "E1: enrichment over base rate, branches (a) and (b)",
+ "expected": "Either the RULE-B fraction among selected exceeds the null's 99th percentile (a) or it does not (b); no favoured branch.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fb899dc12b591f9a5fe770ce868025bacce67d92",
+    "path": "conformance/selector/SELECTOR6_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6efacd19ba6f4b1715c79e3e8664a41a7ac4b7ce",
+    "path": "conformance/selector/SELECTOR6_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "branch (b)"
+}

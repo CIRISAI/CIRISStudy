@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.period_speeds1.s3.vs.g2_central_difference_equals_closed_form",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.period_speeds1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "9e36b2403e78d716bcb6f96298d96d85b93c250bcb9932029c0b39b485f6e13b"
+  },
+  "at": "conformance/omega/PERIOD_SPEEDS1_STAKE.md, in the words: On the frame the central difference equals the closed form\n  `sin k_a cos k_b cos k_c / sin omega` to `1e-6` at every mode with `sin omega > 1e-3`."
+ },
+ "clause": "G2 central difference equals closed form",
+ "expected": "Central difference matches the closed form to within 1e-6.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6f49019daeab374c27fab0d694b36ab26281c3cb",
+    "path": "conformance/omega/PERIOD_SPEEDS1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-03"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "92859afad2ef20686ae93b82573ff698ca23880f",
+    "path": "conformance/omega/PERIOD_SPEEDS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-03"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met"
+}

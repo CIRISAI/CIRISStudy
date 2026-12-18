@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field.s1_2.vs.s1_hydrogen_bonds_appear",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3e0b917091674a9897014d2ce908896222d496f4b88f812f9418381e24ff8142"
+  },
+  "at": "conformance/water_observatory/FIELD_PREREG.md, in the words: (a)** ON ≥ 10 × OFF and ON ≥ 0.10 ⇒ the field is what rung 1 was missing, and G's H-bond network carrier gets it. **(b)** otherwise ⇒ reported with both fractions"
+ },
+ "clause": "S1 — hydrogen bonds appear",
+ "expected": "ON arm H-bond frame fraction at least 10 times OFF and at least 0.10 would count as branch (a); otherwise branch (b).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0b6cb42480ddf10c6d382f491f601c7ece5d1245",
+    "path": "conformance/water_observatory/FIELD_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15f19bfccc288d22c74e0f94af7977c1378d6e6d",
+    "path": "conformance/water_observatory/FIELD_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "branch (b)",
+ "why": "Both arms ran, but the run used an assignment rule later found to leave two of four waters uncharged."
+}

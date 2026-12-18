@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.nu_pass1.s2_3.vs.amended_g_band_every_overlap_with_the_ce",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.nu_pass1.s2_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2ea0d6a47dd1c7d81a4940416738a2d9f46ee5ef57a9d77140db2f0ed5cc625b"
+  },
+  "at": "conformance/unify/NU_PASS1_AMEND1.md, in the words: **G-BAND** reads: every `|<u_c|u_m>| >= 2^(-1/2)` (the choice unambiguous). Its plant: the vector at `j = +1` taken as the other eigenvector"
+ },
+ "clause": "Amended G-BAND: every overlap with the centre band at least 2^(-1/2)",
+ "expected": "Every overlap is at least 2^(-1/2); the plant falls below it and is convicted.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "26458159344e7f3fb7acdbb74abc4604501bc6dc",
+    "path": "conformance/unify/NU_PASS1_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-14"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "276e6b1ee6d62e761569f5a224527b9d0207391d",
+    "path": "conformance/unify/NU_PASS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "The run stopped at the red G-ONE-PASS gate before G-BAND was reached."
+}

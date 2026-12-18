@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.upstream.qasm2.s0_3.vs.m3_n_scaling_log_log_slope_over_n",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.upstream.qasm2.s0_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "27ecfd1685c053f6f353b9ce6cc7b127e39cddef5381da7420938ea6232f0ecc"
+  },
+  "at": "conformance/qasm/upstream/QASM2_PREREG.md, in the words: amplitude-query log-log slope over n = 12…32 at t = 6 ≤ 4 — with n = 28, 32 PAST the statevector cap"
+ },
+ "clause": "M3 n-scaling: log-log slope over n",
+ "expected": "Log-log slope over n = 12 to 32 at t = 6 is at most 4.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ce13867c41ea21211dd142e867511e4fcc428553",
+    "path": "conformance/qasm/upstream/QASM2_PREREG.md",
+    "at": "the rule's words, first on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ce13867c41ea21211dd142e867511e4fcc428553",
+    "path": "conformance/qasm/upstream/QASM2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "PASS"
+}

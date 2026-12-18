@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.third_join1_amend4.s4.vs.forecast_m_c_near_1_177_to_1_179_within",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.third_join1_amend4.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "226350b12f90caf7b57382e29c1e2037b2a279709955ab8c8b6cf7b54bc66795"
+  },
+  "at": "conformance/unify/THIRD_JOIN1_AMEND4.md, in the words: `m_c` near `1.177` to `1.179`, within `0.5 %` (the curve between amendment 2's neighbouring points, `1.17672` by their slope `-0.820`, and `m_0 = 1.17889` by amendment 2's power law), `e_m` near `2.6e-4`; `X_c` near `1.53`."
+ },
+ "clause": "Forecast: m_c near 1.177 to 1.179, within 0.5 %",
+ "expected": "m_c lands between 1.177 and 1.179 within 0.5 %, e_m near 2.6e-4, X_c near 1.53.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0b7a12bfb4eaf0e0c7e3b7c70b6071e2669695a9",
+    "path": "conformance/unify/THIRD_JOIN1_AMEND4.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "40e06dcf3c7b0801f81a1671c968ff3d531a72f4",
+    "path": "conformance/unify/THIRD_JOIN1_AMEND4_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-13"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.baryo.overshoot1.s3.vs.s1_the_peak_at_four_overshoot_points",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.baryo.overshoot1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "40218be23ac0a379d8896a9f46f061d619299e580e320739fcac150e7b814d98"
+  },
+  "at": "conformance/baryo/OVERSHOOT1_PREREG.md, in the words: Count of points with `|walk / instrument - 1| > 6.4 %` in `Tr_peak/Tr0`. MET 0; BETWEEN 1; KILL 2 or more."
+ },
+ "clause": "S1 the peak at four overshoot points",
+ "expected": "0 of 4 points outside the 6.4 % band (MET).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d8572ff1132daa944c50d597d9a6bf75901949b8",
+    "path": "conformance/baryo/OVERSHOOT1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-29"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c04c88862289f6b624bfc9b0d28fca01c1655aa5",
+    "path": "conformance/baryo/OVERSHOOT1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-29"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "MET"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.higgs2.s1_5.vs.j_s_survivors_meeting_all_requirements",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.higgs2.s1_5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "138cdc057ca167da42923906e87656c245e11340231b340073b198aeafbe0072"
+  },
+  "at": "conformance/unify/HIGGS2_STAKE.md, in the words: J-S | survivors meeting H-S's bar (neither OUT nor TACH), E8, A and B together | J-NONE `0`; J-SOME `>= 1` (each printed)"
+ },
+ "clause": "J-S: survivors meeting all requirements",
+ "expected": "Forecast J-NONE: no survivor meets Higgs, E8, A and B together.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b0793e72913e9ecf82e62a9ddf23283d4b0a036e",
+    "path": "conformance/unify/HIGGS2_STAKE.md",
+    "at": "the rule's words, on record 2026-12-14"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1dd5e97f7d47fd69f8c4b268478dd830bdbcf5a3",
+    "path": "conformance/unify/HIGGS2_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3851,
+  "finished": 3851
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "J-SOME"
+}

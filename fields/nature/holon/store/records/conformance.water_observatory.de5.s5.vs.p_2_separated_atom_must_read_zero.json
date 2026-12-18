@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.de5.s5.vs.p_2_separated_atom_must_read_zero",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.de5.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "1d56c95304e3af0ecf71966e86cab60a61026939ec8db6509f00adfbed621623"
+  },
+  "at": "conformance/water_observatory/DE5_PREREG.md, in the words: Expected: `|dE5| < 1.0e-8` Ha."
+ },
+ "clause": "P-2 - separated atom must read zero",
+ "expected": "With one atom at 40 bohr, |dE5| is below 1.0e-8 Ha.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2c8243d541a9e1a5c60cafb64095a1a735215b0d",
+    "path": "conformance/water_observatory/DE5_PREREG.md",
+    "at": "the rule's words, on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "bc3b06332d7782d9332edbc56d78faf944f7d2c9",
+    "path": "conformance/water_observatory/DE5_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "fired"
+}

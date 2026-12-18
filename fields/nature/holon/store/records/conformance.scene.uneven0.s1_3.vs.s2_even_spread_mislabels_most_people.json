@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.uneven0.s1_3.vs.s2_even_spread_mislabels_most_people",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.uneven0.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7d2bbf8d739fcfed3ac50cd50931e5e9bd48979a0fd168f52d8fc8536aa9d8a4"
+  },
+  "at": "conformance/scene/UNEVEN0_PREREG.md, in the words: the median share of a cell's people in tiles of the cell's own class is below `0.5`, and the median share in tiles of a HIGHER class is above `0.4`. *Kill:* the own-class share above `0.8`."
+ },
+ "clause": "S2: even spread mislabels most people",
+ "expected": "Suburban own-class people share median below 0.5 and higher-class share above 0.4; killed if own-class above 0.8.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b796a922a18d9ba5f3a5722f92369d69c066ccb8",
+    "path": "conformance/scene/UNEVEN0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "54c39e05ce41c4e238f8abc05c33bcd8aa823832",
+    "path": "conformance/scene/UNEVEN0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

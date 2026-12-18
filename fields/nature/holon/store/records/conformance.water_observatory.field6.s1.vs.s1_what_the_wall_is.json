@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field6.s1.vs.s1_what_the_wall_is",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field6.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "51a1230c917a4fdd737eca0d6cb2e15e26c538ba210c4e9aa5ef8b0f9fcfb297"
+  },
+  "at": "conformance/water_observatory/FIELD6_PREREG.md, in the words: **(a)** the fit lies within the derived tolerance at all six nodes ⇒ one exponential, transferred in full. **(b)** a prefix of at least three fits and the outer nodes miss ⇒ the wall from the prefix"
+ },
+ "clause": "S1 — what the wall is",
+ "expected": "Wall fit within the derived tolerance: all six nodes (a), a prefix of at least three (b), or under three is void (c).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f242e51b5484b7b715910d52d853772ed26fdbd0",
+    "path": "conformance/water_observatory/FIELD6_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d8cd8d9a25e8643e1caeff7b3dc9d9a2a018e70",
+    "path": "conformance/water_observatory/FIELD6_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "verdict": "branch (b)",
+ "why": "The plan names no favoured branch, so match to an expectation is not settled."
+}

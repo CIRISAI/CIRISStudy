@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.half1.s3.vs.gates_g_pin_g_bits_g_tau_g_err",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.half1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "07d85a4c86557570c539058f3484f69932dc737c7b69b855f5d25bfd79b81ac5"
+  },
+  "at": "conformance/unify/HALF1_STAKE.md, in the words: a red gate means no staked read is taken"
+ },
+ "clause": "Gates G-PIN, G-BITS, G-TAU, G-ERR",
+ "expected": "All four gates green before any staked read is taken.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8ef7044ba0388e20775a44d4a63911312947d33c",
+    "path": "conformance/unify/HALF1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c0f1957fcf6ffe4cd50a34b9d8ece6ec80511766",
+    "path": "conformance/unify/HALF1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-13"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "green"
+}

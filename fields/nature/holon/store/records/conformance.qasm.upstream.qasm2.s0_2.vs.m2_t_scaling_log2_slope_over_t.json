@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.upstream.qasm2.s0_2.vs.m2_t_scaling_log2_slope_over_t",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.upstream.qasm2.s0_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "27ecfd1685c053f6f353b9ce6cc7b127e39cddef5381da7420938ea6232f0ecc"
+  },
+  "at": "conformance/qasm/upstream/QASM2_PREREG.md, in the words: amplitude-query wall-time log2-slope over t = 5…12 at n = 10 ∈ [0.8, 1.2] per T-gate"
+ },
+ "clause": "M2 T-scaling: log2-slope over t",
+ "expected": "Wall-time log2-slope per T-gate falls within [0.8, 1.2].",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ce13867c41ea21211dd142e867511e4fcc428553",
+    "path": "conformance/qasm/upstream/QASM2_PREREG.md",
+    "at": "the rule's words, first on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ce13867c41ea21211dd142e867511e4fcc428553",
+    "path": "conformance/qasm/upstream/QASM2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "PASS"
+}

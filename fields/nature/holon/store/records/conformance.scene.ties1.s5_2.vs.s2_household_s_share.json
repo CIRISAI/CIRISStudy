@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.ties1.s5_2.vs.s2_household_s_share",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.ties1.s5_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f75411deb1bc5b1dad0283137045bd4ba54da743a98e82254a5e73445487cfcf"
+  },
+  "at": "conformance/scene/TIES1_PREREG.md, in the words: Met: the floor on the days scale is at least `0.15`. *Kill:* the ceiling at 30 a day is under `0.15`."
+ },
+ "clause": "S2 household's share",
+ "expected": "Household floor share of electronic contact on days scale at least 0.15; killed if the 30-a-day ceiling is under 0.15.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9e971f059b35db11f47b22bbd4ca9ca5b8a0e0bf",
+    "path": "conformance/scene/TIES1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8152a314f76a5dac71f2fcee24daeafd96be7bed",
+    "path": "conformance/scene/TIES1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

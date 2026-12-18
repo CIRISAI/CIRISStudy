@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.grid1a.s0_3.vs.r2_same_file_700_version_3_rows_equal_to",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.grid1a.s0_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a6e8202e6e65a7ab5bb435c7be792fab7738b4e648ee4c765af79493cc8ee026"
+  },
+  "at": "conformance/scene/GRID1A_AMENDMENT.md, in the words: met if all 700 are equal as parsed numbers (EXACT; the table stores the file's value unrounded). If any is not, the script no longer reads as GRID-1's did. Branch (m)."
+ },
+ "clause": "R2 same file: 700 version-3 rows equal to the file",
+ "expected": "All 700 version-3 dataset rows are exactly equal to the file's values when the digest is the recorded one.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1cdfdb84e9304bd6b6344dd875ab12413034ad98",
+    "path": "conformance/scene/GRID1A_AMENDMENT.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "539b0d27f30d19a5df2a02e20d35bd2e50a40d2a",
+    "path": "conformance/scene/GRID1A_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 700,
+  "finished": 700
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "met"
+}

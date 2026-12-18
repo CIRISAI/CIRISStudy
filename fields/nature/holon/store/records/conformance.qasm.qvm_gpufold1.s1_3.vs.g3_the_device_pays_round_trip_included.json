@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_gpufold1.s1_3.vs.g3_the_device_pays_round_trip_included",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_gpufold1.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "28efaa6f12958dbfb6417db0745eefd8de47ff224250b714c0b2eb5cd47a502a"
+  },
+  "at": "conformance/qasm/QVM_GPUFOLD1_PREREG.md, in the words: Stake: GPU round-trip wall ≤ `0.25×` the CPU `S = 8` wall at `N = 8,748`, on the min AND on the median. **Kill:** `> 0.75×` at `N = 8,748` on the median."
+ },
+ "clause": "G3 — the device pays, round trip included",
+ "expected": "GPU round-trip wall at N = 8,748 is at most 0.25x the CPU S = 8 wall on both min and median; above 0.75x on the median kills.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "78e8c57227a3931de6af1dcc5cf85c93fa04181d",
+    "path": "conformance/qasm/QVM_GPUFOLD1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "048b941384f1196a7403fab25cb5a3dc678a355c",
+    "path": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-23"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 25,
+  "finished": 25
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

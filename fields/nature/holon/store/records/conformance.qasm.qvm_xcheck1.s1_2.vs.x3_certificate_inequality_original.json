@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_xcheck1.s1_2.vs.x3_certificate_inequality_original",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_xcheck1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2cde9880eb459c635370f9a7b0ddd2df399a1a8ce38f05be04e298416e538b7d"
+  },
+  "at": "conformance/qasm/QVM_XCHECK1_PREREG.md, in the words: On `100%` (`0` violations) of closed `n > 20` overlaps, `|a_S - a_M| <= eps_S + eps_M + 1e-12`."
+ },
+ "clause": "X3 — certificate inequality (original)",
+ "expected": "0 violations on closed n>20 overlaps.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "305c4a650d6b3802bbb2ad58580bab8f132d7766",
+    "path": "conformance/qasm/QVM_XCHECK1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4094b3ab30c8d02c6f5c7fec9777f2508da96435",
+    "path": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 60,
+  "finished": 60
+ },
+ "state": "void",
+ "verdict": "VOID",
+ "why": "Gated on X1/X2, which failed; 0/60 violations seen but not read."
+}

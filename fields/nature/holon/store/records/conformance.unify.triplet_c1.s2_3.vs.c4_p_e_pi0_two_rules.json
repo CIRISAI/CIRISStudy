@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.triplet_c1.s2_3.vs.c4_p_e_pi0_two_rules",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.triplet_c1.s2_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7460858b77bd769368f8580666b4075539a66846dff22ba2b3d1a25ff6c9af48"
+  },
+  "at": "conformance/unify/TRIPLET_C1_STAKE.md, in the words: C4-sharp: under the sharp rule (one-level sum) the fraction with `tau < 2.4e34` is in `[0.5, 0.9]`. C4-zeta: under the zeta rule (full-tower sum) the fraction is in `[0.1, 0.5]`. HIT iff both."
+ },
+ "clause": "C4 p -> e+ pi0, two rules",
+ "expected": "Sharp-rule fraction below the bound in [0.5, 0.9] and zeta-rule fraction in [0.1, 0.5].",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6fc5dee9738b2a22eeda205a1dbc1efccdc3e372",
+    "path": "conformance/unify/TRIPLET_C1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b16675b6775685684e4188d964ad55690ea48e16",
+    "path": "conformance/unify/TRIPLET_C1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "HIT"
+}

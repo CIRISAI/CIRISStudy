@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.molsearch1.s4.vs.s3_rigid_view_fraction_of_bound_at_k_6",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.molsearch1.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3f9ba01ee4b530b872516574473722c7c30eeeda375dd04dbb1bd09b0793d330"
+  },
+  "at": "conformance/water_observatory/MOLSEARCH1_PREREG.md, in the words: S3: the rigid view's held-out fraction of the bound at `k = 6` is `≥ 0.8`. **Kill:** `< 0.6`."
+ },
+ "clause": "S3 rigid view fraction of bound at k=6",
+ "expected": "Rigid view's held-out fraction of the bound at k=6 is at least 0.8; kill below 0.6.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "60776f4728f44f1bc52cce1e116d9f4669ff8ebc",
+    "path": "conformance/water_observatory/MOLSEARCH1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-20"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dcce6fa23b696cb8ee94c7949e9b3fb0e6382db3",
+    "path": "conformance/water_observatory/MOLSEARCH1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "killed"
+}

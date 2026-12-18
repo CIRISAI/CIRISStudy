@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.frame_derive1.s1_3.vs.a5_reversed_read_widths_flip_net_sign",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.frame_derive1.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "31837a0ff6fdfda03dc0ef71114aa16efce3d8ff579b5bbd59ba102668038e73"
+  },
+  "at": "conformance/omega/FRAME_DERIVE1_STAKE.md, in the words: With the read widths reversed in order (`h_k -> h_{m-1-k}`, travel untouched), the net changes sign: its ratio to the unreversed net is negative."
+ },
+ "clause": "A5 reversed read widths flip net sign",
+ "expected": "Ratio of reversed net to unreversed net is negative.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "59867b41ddb488eab0eb4ca45f6c2f15b2e5f174",
+    "path": "conformance/omega/FRAME_DERIVE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "560cf1f5e9a212d363e6a4aaff07e1c04b128eb3",
+    "path": "conformance/omega/FRAME_DERIVE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

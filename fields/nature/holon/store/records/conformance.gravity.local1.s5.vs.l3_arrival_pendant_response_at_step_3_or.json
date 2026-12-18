@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.gravity.local1.s5.vs.l3_arrival_pendant_response_at_step_3_or",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.gravity.local1.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b6ffa19e3894585dc10ef9e100fa4c0c74d336c0561647104888f65a1b23dc2d"
+  },
+  "at": "conformance/gravity/LOCAL1_PREREG.md, in the words: `R(pendant, 3)` or `R(pendant, 4)` ≠ 0 → \"the signal arrives at the adjacency speed\"; both = 0 → recorded as NO-ARRIVAL"
+ },
+ "clause": "L3 — arrival: pendant response at step 3 or 4",
+ "expected": "Either the pendant response is nonzero at step 3 or 4 (arrival) or both are zero (NO-ARRIVAL, not a fire).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7a1f8130afa9801a6211256964a85af294fd7358",
+    "path": "conformance/gravity/LOCAL1_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fdcda0037f30c63a963f1e18d2d15e8ff909d1a8",
+    "path": "conformance/gravity/LOCAL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "NO-ARRIVAL"
+}

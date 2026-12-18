@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_acuity1.s1.vs.s1_dropping_removed_gates_changes_observ",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_acuity1.s1"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "55a52714e3104e4fd659b231150ae4d3980fe4d2",
+   "path": "conformance/qasm/QVM_ACUITY1_PREREG.md",
+   "at": "in the words: on every instance the located sector reproduces the observable exactly when the removed gates are dropped (referee: the exact statevector); the removed count is reported. **Kill:** one instance where dropping a \"removed\" gate changes the observable by more than `10⁻¹²`."
+  }
+ },
+ "clause": "S1 — dropping removed gates changes observable by at most 1e-12",
+ "expected": "No dropped removed gate changes the observable by more than 1e-12.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "55a52714e3104e4fd659b231150ae4d3980fe4d2",
+    "path": "conformance/qasm/QVM_ACUITY1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "89b99d139d8863c6bf502da09694f314b3c087fd",
+    "path": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-21"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "met"
+}

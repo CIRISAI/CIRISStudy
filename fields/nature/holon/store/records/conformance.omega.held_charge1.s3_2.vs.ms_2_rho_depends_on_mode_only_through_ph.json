@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.held_charge1.s3_2.vs.ms_2_rho_depends_on_mode_only_through_ph",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.held_charge1.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5d176c250299f63be30d6550d41a022cac73c116cd61576b10f91d3bc11f5353"
+  },
+  "at": "conformance/omega/HELD_CHARGE1_STAKE.md, in the words: For every two modes with equal `Phi_k` (exact equality in `Q(sqrt2)`) and the same `a`, `|rho_k - rho_k'| <= bar`. Branches: RHO-HOLDS; RHO-FAILS (pairs listed); RHO-NOPAIR"
+ },
+ "clause": "MS-2: rho depends on mode only through Phi",
+ "expected": "For all pairs of modes with equal Phi and the same axis, rho differs by at most the bar (RHO-HOLDS).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "99d41da958192838329468ab124ec0396bde380a",
+    "path": "conformance/omega/HELD_CHARGE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f5fc591d2a1af08842b7759f00fdaa9bcd66b19d",
+    "path": "conformance/omega/HELD_CHARGE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "RHO-FAILS"
+}

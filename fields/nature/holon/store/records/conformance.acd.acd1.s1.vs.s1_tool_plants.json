@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.acd.acd1.s1.vs.s1_tool_plants",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.acd.acd1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7b49f384e39fb9f97b89bf5a3897dc5768ae581b15e635b8ca87f49f717f77c8"
+  },
+  "at": "conformance/acd/ACD1_PREREG.md, in the words: `4/4` synthetic calibration plants (`P-CONSERVED`, `P-DISJOINT`, `P-AUTONOMOUS`, `P-BILINEAR`) pass in `test_factors_tool.py` before any PDE data is read."
+ },
+ "clause": "S1 tool plants",
+ "expected": "All 4 of 4 calibration plants pass.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b3817511269a8cea7bc1396e56b4e41734e0b234",
+    "path": "conformance/acd/ACD1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9454b5e3c922ddd6bcf4e14168c8147685002c86",
+    "path": "conformance/acd/ACD1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "4/4"
+}

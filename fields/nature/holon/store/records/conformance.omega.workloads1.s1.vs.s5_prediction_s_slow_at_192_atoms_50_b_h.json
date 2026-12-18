@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.workloads1.s1.vs.s5_prediction_s_slow_at_192_atoms_50_b_h",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.workloads1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e50a2bc37befa07ea17a198e92eb2d7a73718fad930ed6c466d7756574b57c20"
+  },
+  "at": "conformance/omega/WORKLOADS1_STAKE.md, in the words: At 192 atoms (3D liquid box, `O(N * z^2)` triples + `O(N^2)` far pairs vs `O(N * z)` short pairs), `s_slow > 50 %` (`B-HIGH`)."
+ },
+ "clause": "S5 prediction: s_slow at 192 atoms > 50% (B-HIGH)",
+ "expected": "s_slow at 192 atoms above 50%, B-HIGH.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fc2482585542ba86eeaa7e7bed7ad67dfa98a13",
+    "path": "conformance/omega/WORKLOADS1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7cd4cfc63d2be81e03bd3d8d3813a0c68f39503a",
+    "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 9, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "B-HIGH"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.rank.stabfid2.s1_4.vs.p_gpu_fault_planted_wrong_phase_sign",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.rank.stabfid2.s1_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7dcae1cd31e073b1bbfe09ed3752d34bd69382836e42cd332bbb33d032da6270"
+  },
+  "at": "conformance/rank/STABFID2_PREREG.md, in the words: the GPU-vs-CPU gate (`SF2-2`) must detect the discrepancy and refuse."
+ },
+ "clause": "P-GPU-FAULT planted wrong phase sign",
+ "expected": "The gate detects the planted phase-sign fault on n=5 K_5^(3) and refuses.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "04316aa32992a237301c6011748509cdf5d79434",
+    "path": "conformance/rank/STABFID2_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d5f8a8490fb70618d48aed06892d7ff0f7002896",
+    "path": "conformance/rank/STABFID2_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "convicted"
+}

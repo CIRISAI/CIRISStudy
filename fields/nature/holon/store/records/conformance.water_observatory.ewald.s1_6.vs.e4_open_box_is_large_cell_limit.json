@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.ewald.s1_6.vs.e4_open_box_is_large_cell_limit",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.ewald.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d5be505d5d28e1ff2d4c3e436599ad448a047f514d166335e1458cc406eb921e"
+  },
+  "at": "conformance/water_observatory/EWALD_PREREG.md, in the words: the exponent of the decrease between 40 and 80 bohr is `≤ −2.5` (the leading image term of a neutral dipolar pair is `L⁻³`); `E_ewald(80)` within `1e-6` hartree of `E_open`"
+ },
+ "clause": "E4 open box is large-cell limit",
+ "expected": "Deviation decreases with L, exponent at most -2.5, and E_ewald(80) within 1e-6 of open.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "80f58761a8b68233efd71b2f19b3b00b253858af",
+    "path": "conformance/water_observatory/EWALD_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15f19bfccc288d22c74e0f94af7977c1378d6e6d",
+    "path": "conformance/water_observatory/EWALD_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "missed"
+}

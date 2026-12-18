@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.links1.s1.vs.s1_u_1_cross_check_against_dense_referen",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.links1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8e701953996bd7ecf0b5d9c446fdb3bf9eed085248abfbe69ce31e0f203b086e"
+  },
+  "at": "conformance/unify/LINKS1_STAKE.md, in the words: the lowest three `Q = 0` eigenvalues of `W` agree with the dense spin-form reference to `≤ 1e−9` (absolute, in `W`). Also reported: `ΔW/(2√x)` at `L = 8`, `x = 4`, `μ = 0`. MET iff all nine agree; else MISS."
+ },
+ "clause": "S1 U(1) cross-check against dense reference",
+ "expected": "All nine eigenvalues agree with the dense reference to within 1e-9.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1e3c57e43ebae1fb21b9922029674e1a3128b520",
+    "path": "conformance/unify/LINKS1_STAKE.md",
+    "at": "the rule's words, on record 2026-11-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "eafea62492723fab8b946768b2a08b95a152c2f5",
+    "path": "conformance/unify/LINKS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "MET"
+}

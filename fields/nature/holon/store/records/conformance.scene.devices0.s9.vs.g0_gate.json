@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.devices0.s9.vs.g0_gate",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.devices0.s9"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "021288c8d95514a6db190169575c0f2febe8e7ed0c2c0db83decc59f89359cf0"
+  },
+  "at": "conformance/scene/DEVICES0_PREREG.md, in the words: the weighted household total within 1 % of the agency's stated total for the year; weighted persons per household between `2.3` and `2.8`"
+ },
+ "clause": "G0 gate",
+ "expected": "Gate passes with household totals within 1% and persons per household 2.3 to 2.8; otherwise nothing runs.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7783c24fa292ab29437cdeb607c72c97a9776482",
+    "path": "conformance/scene/DEVICES0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c6677a147076bdd8472e4b0761585e9f3d0961cc",
+    "path": "conformance/scene/DEVICES0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed"
+}

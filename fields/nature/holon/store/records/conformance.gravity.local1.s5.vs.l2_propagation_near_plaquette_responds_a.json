@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.gravity.local1.s5.vs.l2_propagation_near_plaquette_responds_a",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.gravity.local1.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b6ffa19e3894585dc10ef9e100fa4c0c74d336c0561647104888f65a1b23dc2d"
+  },
+  "at": "conformance/gravity/LOCAL1_PREREG.md, in the words: `R(P4, 1) ≠ 0` — the perturbation is not invisible; the near plaquette responds at once."
+ },
+ "clause": "L2 — propagation: near plaquette responds at step 1",
+ "expected": "The near plaquette P4 has a nonzero response at step 1.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7a1f8130afa9801a6211256964a85af294fd7358",
+    "path": "conformance/gravity/LOCAL1_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fdcda0037f30c63a963f1e18d2d15e8ff909d1a8",
+    "path": "conformance/gravity/LOCAL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "passed"
+}

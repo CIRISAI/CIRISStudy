@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.seam.s1.vs.s1_monotonicity_clause_kappa_non_increas",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.seam.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a754b7ec5a3d1adaf1e963979616b09b9a0308b1a0a6518e5351828c2f43cf50"
+  },
+  "at": "conformance/water_observatory/SEAM_PREREG.md, in the words: **Branch (a):** `κ ≤ 0.25` at EVERY posable far node AND `κ` non-increasing across the far sector's consecutive nodes"
+ },
+ "clause": "S1 monotonicity clause: kappa non-increasing across far nodes",
+ "expected": "kappa must be non-increasing across consecutive far nodes; a rise gives branch (b).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b58dc0e42eae398e44e43186a31176dba5995932",
+    "path": "conformance/water_observatory/SEAM_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6f9a154c9cfddb961bc5872dc047f82388d96658",
+    "path": "conformance/water_observatory/SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "fired, branch (b)"
+}

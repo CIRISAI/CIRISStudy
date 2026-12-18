@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field4.s1_6.vs.plant_ii_reaction_dropped_on_new_terms",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field4.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "170f191b79dcf198126653518498d2a100013073d3f9f6f58599c43a77e0ce0f"
+  },
+  "at": "conformance/water_observatory/FIELD4_PREREG.md, in the words: `F_j` not applied for the penetration and dispersion terms. G-D2's momentum gate must fail: the internal force sum exceeds `1e-6` of the largest force."
+ },
+ "clause": "Plant (ii) — reaction dropped on new terms",
+ "expected": "G-D2 momentum gate fails with force sum above 1e-6 of the largest force.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "729c45e2a74bc2465fcd52926d2ee1e26d83716c",
+    "path": "conformance/water_observatory/FIELD4_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "322e74287b864c694e976debad22d033ce455354",
+    "path": "conformance/water_observatory/FIELD4_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fires"
+}

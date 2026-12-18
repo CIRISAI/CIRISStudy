@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.one_read1.s6.vs.r1_read_moments_across_the_class",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.one_read1.s6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "55bf02927c8e5ae58ead24b79b1736eb031509c4e45bf5378f53758d5b0d612c"
+  },
+  "at": "conformance/omega/ONE_READ1_STAKE.md, in the words: At every floor-2 grid point, the walk's excess over the unit at each of the eight read moments equals its offset within `0.2 %`, and the unit `X = A((0,0)|(0,3))` is nonzero"
+ },
+ "clause": "R1 read moments across the class",
+ "expected": "At every floor-2 grid point the eight excesses are within 0.2% of the offsets and |X| > 1e-12.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+    "path": "conformance/omega/ONE_READ1_STAKE.md",
+    "at": "the rule's words, first on record 2026-12-07"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c365fa3711bd400f2bdbc641df1d142902933bbf",
+    "path": "conformance/omega/ONE_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 18,
+  "finished": 18
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "holds"
+}

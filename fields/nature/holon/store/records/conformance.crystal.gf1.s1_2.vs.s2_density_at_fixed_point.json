@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.gf1.s1_2.vs.s2_density_at_fixed_point",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.gf1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8be9b1596bc923eae298cbf0b93d03ab96635f5ac201cdb95febb20f02d3a4db"
+  },
+  "at": "conformance/crystal/GF1_PREREG.md, in the words: at `x = 0.25`, `M₂/N < 0.05`. **Kill:** `M₂/N ≥ 0.05` at `x = 0.25`"
+ },
+ "clause": "S2 — density at fixed point",
+ "expected": "M₂/N at x=0.25 is under 0.05.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "79fa075ca92db3d5cc9ead92995f438c22cdf100",
+    "path": "conformance/crystal/GF1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-19"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2bb93ebaa4af1c48b277412f373a78faa935c0c6",
+    "path": "conformance/crystal/GF1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-19"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "killed"
+}

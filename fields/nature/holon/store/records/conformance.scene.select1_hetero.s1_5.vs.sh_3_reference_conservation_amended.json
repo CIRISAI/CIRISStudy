@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.select1_hetero.s1_5.vs.sh_3_reference_conservation_amended",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.select1_hetero.s1_5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a0c2fb960c6faed38aa320e156109bbb7a729527ceb6279f3032741fc56ca680"
+  },
+  "at": "conformance/scene/SELECT1_HETERO_AMENDMENT_1.md, in the words: `rel_dE <= 1e-4` AND `mom <= 1e-10`."
+ },
+ "clause": "SH-3 reference conservation, amended",
+ "expected": "Relative energy drift at most 1e-4 and momentum at most 1e-10.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7d347aaec56241552ff1cdd7cdef46f515ff56f0",
+    "path": "conformance/scene/SELECT1_HETERO_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8e78a75c6b1309347ed84a2787421f44cb21f5d7",
+    "path": "conformance/scene/SELECT1_HETERO_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "verdict": "VOID",
+ "why": "Energy drift 1.071e-4 exceeded the 1e-4 bound, marking the instrument defective."
+}

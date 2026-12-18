@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.acd.acd1.s7_2.vs.s4_a1_blind_s_replication_on_fresh_seed",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.acd.acd1.s7_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "014d6b4d50db231d18ff0a3a10f770182c46c2794881e44c81c111c9ad88e1ac"
+  },
+  "at": "conformance/acd/ACD1_AMENDMENT_1.md, in the words: Zero-consumer blind top-1 `s*` belongs to `majority_core` (`>= 4/6` unseen consumers)."
+ },
+ "clause": "S4-A1 blind s* replication on fresh seed",
+ "expected": "Blind top-1 s* is carried by at least 4/6 unseen consumers on the fresh seed.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "29e3010f97ff991ba1ccaa85140fd5797b5f19cc",
+    "path": "conformance/acd/ACD1_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e3d61463e0e0c9287a99e5d106a49e06c3545af0",
+    "path": "conformance/acd/ACD1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

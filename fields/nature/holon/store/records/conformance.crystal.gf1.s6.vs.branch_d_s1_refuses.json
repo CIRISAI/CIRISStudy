@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.gf1.s6.vs.branch_d_s1_refuses",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.gf1.s6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8be9b1596bc923eae298cbf0b93d03ab96635f5ac201cdb95febb20f02d3a4db"
+  },
+  "at": "conformance/crystal/GF1_PREREG.md, in the words: **(d)** S1 refuses (density not converged by `N = 48`) → VOID, the volumes are extended once (to `N = 64, 96`)"
+ },
+ "clause": "Branch (d) — S1 refuses",
+ "expected": "If density is not converged by N=48, volumes are extended once.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "79fa075ca92db3d5cc9ead92995f438c22cdf100",
+    "path": "conformance/crystal/GF1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-19"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2bb93ebaa4af1c48b277412f373a78faa935c0c6",
+    "path": "conformance/crystal/GF1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-19"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "Bond dimension, not volume, caused the refusal, so branch (d) was not entered."
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.frame_sixteen1.s1.vs.s1_walk_offsets",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.frame_sixteen1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d72e85cbe4052d0b7343ec840a9592cdfc5a84820d3a46428aa5494a7cb5343d"
+  },
+  "at": "conformance/omega/FRAME_SIXTEEN1_STAKE.md, in the words: the excess of each of the eight sectors against the sector `(b, j) = (0, 3)`, over the unit `X` (the sector `(0, 0)` against `(0, 3)`), is `o`, each within `0.2 %`"
+ },
+ "clause": "S1 walk offsets",
+ "expected": "Eight excesses over the unit equal 0, 1/3, 2/3, 1, 1, 4/3, 5/3, 2 each within 0.2 %, and the two offset-1 sectors agree to 1e-9 of X.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fd85d34986b30d4fc230d87266d2acb4f31af15b",
+    "path": "conformance/omega/FRAME_SIXTEEN1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "40ac0c9f3033f02bf68401b69cc2605c25bc589a",
+    "path": "conformance/omega/FRAME_SIXTEEN1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.saturation2.s18.vs.g2_valence_saturation",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.saturation2.s18"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a4c2f8033c72c62ee5fb0c5f2cc48f789d21cd39c6eb9ea7e0918a555490c33d"
+  },
+  "at": "conformance/atomworld/SATURATION2_PREREG.md, in the words: the best E(H3O) binding of a third H to relaxed in-model water is shallower than water's own second O-H bond by a REPORTED factor, staked >= 5x"
+ },
+ "clause": "G2 — valence saturation",
+ "expected": "Third H binding is at least 5x shallower than water's second O-H bond.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "75f1a872b6d8a4166b8d83e00d23bb0287e21fde",
+    "path": "conformance/atomworld/SATURATION2_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "58a56ab0b848b90feeccebf6aa397df699f432b3",
+    "path": "conformance/atomworld/SATURATION2_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 40,
+  "finished": 40
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "fired at 1.76x against the 5x stake"
+}

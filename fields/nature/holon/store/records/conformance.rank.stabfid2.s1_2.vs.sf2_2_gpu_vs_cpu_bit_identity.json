@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.rank.stabfid2.s1_2.vs.sf2_2_gpu_vs_cpu_bit_identity",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.rank.stabfid2.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7dcae1cd31e073b1bbfe09ed3752d34bd69382836e42cd332bbb33d032da6270"
+  },
+  "at": "conformance/rank/STABFID2_PREREG.md, in the words: RTX 4090 CUDA kernel matches CPU `i128` reference `EXACT`ly (`0` discrepancies) on `n = 5` (`K_5^(3)`) and `n = 6` (`|CCZ⟩ ⊗ |CCZ⟩`)."
+ },
+ "clause": "SF2-2 GPU vs CPU bit-identity",
+ "expected": "GPU and CPU agree exactly with 0 discrepancies on n=5 K_5^(3) and n=6 CCZ⊗CCZ.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "04316aa32992a237301c6011748509cdf5d79434",
+    "path": "conformance/rank/STABFID2_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d5f8a8490fb70618d48aed06892d7ff0f7002896",
+    "path": "conformance/rank/STABFID2_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

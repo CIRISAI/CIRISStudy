@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "engine.q10_probe.s5.vs.9_4_0_discriminator",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "engine.q10_probe.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ca110fb317823752c404b8381a2c6e1690f9deca6aa3ec858bdfd9d010e143dc"
+  },
+  "at": "engine/Q10_PREREG.md, in the words: **The §0 discriminator** — different initial state, not through `pad_to_chi`."
+ },
+ "clause": "§9.4 — §0 discriminator",
+ "expected": "The discriminator, a different initial state not routed through pad_to_chi, run before freeze.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4588d07eb7750cf89e247fc35b256d53db0153b3",
+    "path": "engine/Q10_PREREG.md",
+    "at": "the rule's words, first on record 2026-08-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4588d07eb7750cf89e247fc35b256d53db0153b3",
+    "path": "engine/Q10_PROBE_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-26"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "It is built but not run; §0 was discharged by mechanism instead."
+}

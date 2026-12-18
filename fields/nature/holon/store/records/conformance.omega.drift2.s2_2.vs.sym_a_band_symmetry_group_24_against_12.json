@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.drift2.s2_2.vs.sym_a_band_symmetry_group_24_against_12",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.drift2.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a809f116cc582648c5a8c4d72a6b941c507a1df7f431c31fb02a467ffbefda31"
+  },
+  "at": "conformance/omega/DRIFT2_AMEND1.md, in the words: the count of the 48 signed permutations `g` with `max_k |cos omega(g k) - cos omega(k)| <= 1e-13` over the full mode set is `24`"
+ },
+ "clause": "SYM-A: band symmetry group 24 against 12",
+ "expected": "Exactly 24 of 48 signed permutations preserve the band: 12 rotations plus 12 mirrors.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9a9862364497a445a974ad28aeb20774527f15e3",
+    "path": "conformance/omega/DRIFT2_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3a978554ba910b78551e353442fe430a7c948525",
+    "path": "conformance/omega/DRIFT2_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "SYM-24"
+}

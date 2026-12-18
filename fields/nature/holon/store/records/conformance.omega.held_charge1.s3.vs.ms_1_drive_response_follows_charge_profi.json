@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.held_charge1.s3.vs.ms_1_drive_response_follows_charge_profi",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.held_charge1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5d176c250299f63be30d6550d41a022cac73c116cd61576b10f91d3bc11f5353"
+  },
+  "at": "conformance/omega/HELD_CHARGE1_STAKE.md, in the words: **MS-1 line (AB).** AB-LINKED: the profile test holds for every read `(k, a)`. AB-INDEPENDENT: otherwise; failing `(k, a, p)` listed; unread counts printed."
+ },
+ "clause": "MS-1: drive response follows charge profile (AB)",
+ "expected": "The profile test holds for every read (k, a) (AB-LINKED), with unread counts printed.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "99d41da958192838329468ab124ec0396bde380a",
+    "path": "conformance/omega/HELD_CHARGE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f5fc591d2a1af08842b7759f00fdaa9bcd66b19d",
+    "path": "conformance/omega/HELD_CHARGE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "AB-LINKED"
+}

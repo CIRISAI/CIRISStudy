@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.drift1_part1.s0.vs.p9_line_pkt_packet",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.drift1_part1.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6b2508674700fbf741c9743132c202016883d36c14346ecd021c789359cd2a45"
+  },
+  "at": "conformance/omega/DRIFT1_STAKE.md, in the words: P9 | Every packet run agrees with its prediction to `5e-7` cells."
+ },
+ "clause": "P9 / line PKT packet",
+ "expected": "Every packet run agrees with prediction to 5e-7 cells.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c6f60d37048cf0a8479b3a7fbbb0b5a99a193627",
+    "path": "conformance/omega/DRIFT1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fafcfe74394de1d8533832569da0a3a78a00aa91",
+    "path": "conformance/omega/DRIFT1_RESULTS_PART1.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "The packet arm was unread in this run; only mode and time-boundary arms were run."
+}

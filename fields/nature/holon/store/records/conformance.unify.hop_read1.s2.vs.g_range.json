@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.hop_read1.s2.vs.g_range",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.hop_read1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "84eab2f32d83f58f8516790a8f4cbed7b70baa2cc7577c6892a4d935a37f77c7"
+  },
+  "at": "conformance/unify/HOP_READ1_STAKE.md, in the words: Every staked series has `F(t) >= 0.25` over beats 1 to 171."
+ },
+ "clause": "G-RANGE",
+ "expected": "Every staked series keeps F(t) at or above 0.25 over beats 1 to 171.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "44a2e34932a7d27b902248d2c07f031fc5e2270e",
+    "path": "conformance/unify/HOP_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-15"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b144cd93aaa2b0fa4efcd9ecf98ecd8c0f100c1f",
+    "path": "conformance/unify/HOP_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-15"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "green"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.first_heat3_a2.s2.vs.plant_1_n_i_0_at_z0_must_not_reproduce_a",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.first_heat3_a2.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6be4f25bc65be47dff2cc85847d3946dfd5c9e4ea6f923b52c2c8a9ab1266fed"
+  },
+  "at": "conformance/omega/FIRST_HEAT3_AMEND1.md, in the words: its kernel `A` must not reproduce `A_th` (row 3 against the record's `A_th`, the true cell's platform value, fails)."
+ },
+ "clause": "Plant 1: N_i = 0 at Z0 must not reproduce A_th",
+ "expected": "The N_i=0 plant's A fails row 3 against the record's A_th.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dd5e02b45c93194befd751be04a7eb18aa70b570",
+    "path": "conformance/omega/FIRST_HEAT3_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "958eb3d84d324af187ea21a943c8332fbd1bca74",
+    "path": "conformance/omega/FIRST_HEAT3_A2_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-13"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "convicts"
+}

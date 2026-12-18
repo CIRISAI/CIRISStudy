@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.gf1.s4_4.vs.s3_non_local_magic_bounded",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.gf1.s4_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8be9b1596bc923eae298cbf0b93d03ab96635f5ac201cdb95febb20f02d3a4db"
+  },
+  "at": "conformance/crystal/GF1_PREREG.md, in the words: its least-squares slope in `N` is under `0.01` per site (an order below any plausible extensive density). **Kill:** a slope `≥ 0.01` per site at any coupling"
+ },
+ "clause": "S3 — non-local magic bounded",
+ "expected": "Slope of M₂^loc in N under 0.01 per site at each coupling.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "79fa075ca92db3d5cc9ead92995f438c22cdf100",
+    "path": "conformance/crystal/GF1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-19"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2bb93ebaa4af1c48b277412f373a78faa935c0c6",
+    "path": "conformance/crystal/GF1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-19"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "why": "M2^loc is identically M2 by Clifford invariance, so the stake is void."
+}

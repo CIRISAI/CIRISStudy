@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.dial1.s0_3.vs.d3_swinging_axis_drive",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.dial1.s0_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "15092452a392acebf3ca8be43709107874f8ac21acfa658eef546ebd72edad71"
+  },
+  "at": "conformance/omega/DIAL1_STAKE.md, in the words: The\n  amplitude `sqrt(a^2 + b^2)` exceeds `0.0007`, and the part the fit cannot hold (the alternating\n  component, `(dF_1(0) - dF_1(pi/2) + dF_1(pi) - dF_1(3 pi/2)) / 4`) is under 30 % of the amplitude."
+ },
+ "clause": "D3 swinging axis drive",
+ "expected": "Fit amplitude exceeds 0.0007 and the alternating component is under 30% of the amplitude.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "32ced29d257864682eeedbce56a7cdca753807b9",
+    "path": "conformance/omega/DIAL1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d0441d8d2ff73f4f138c769ebc7d266b666a061c",
+    "path": "conformance/omega/DIAL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "held"
+}

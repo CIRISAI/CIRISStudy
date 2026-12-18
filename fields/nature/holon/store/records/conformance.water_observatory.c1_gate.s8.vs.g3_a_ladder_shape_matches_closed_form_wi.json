@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.c1_gate.s8.vs.g3_a_ladder_shape_matches_closed_form_wi",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.c1_gate.s8"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3a3a89376f39b82da181de3062c1077d0ceb4ca0c6a8478687d08224c4e02208"
+  },
+  "at": "conformance/water_observatory/C1_GATE_PREREG.md, in the words: For each `P` in {2, 4, 8, 16, 32, 64}, the measured `E_cv(P) - E_cv(256)` must match the closed form's `E_P - E_256` to within `max(3 sigma, 12%)` of the prediction."
+ },
+ "clause": "G3(a) — ladder shape matches closed form within max(3 sigma, 12%)",
+ "expected": "Each ladder difference for P=2..64 matches the closed form within max(3 sigma, 12%).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "03241e00c1d01766411d3b219de48dfefd5f9fa6",
+    "path": "conformance/water_observatory/C1_GATE_PREREG.md",
+    "at": "the rule's words, first on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "03241e00c1d01766411d3b219de48dfefd5f9fa6",
+    "path": "conformance/water_observatory/C1_GATE_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "met"
+}

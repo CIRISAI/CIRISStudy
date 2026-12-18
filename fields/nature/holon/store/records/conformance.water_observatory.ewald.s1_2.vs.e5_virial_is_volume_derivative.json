@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.ewald.s1_2.vs.e5_virial_is_volume_derivative",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.ewald.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d5be505d5d28e1ff2d4c3e436599ad448a047f514d166335e1458cc406eb921e"
+  },
+  "at": "conformance/water_observatory/EWALD_PREREG.md, in the words: `W = 3V·dE/dV` at fixed scaled coordinates, `dE/dV` by central difference with the cell scaled by `1 ± 1e-5`, agreeing to `1e-6` relative."
+ },
+ "clause": "E5 virial is volume derivative",
+ "expected": "Virial equals 3V dE/dV to 1e-6 relative.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "80f58761a8b68233efd71b2f19b3b00b253858af",
+    "path": "conformance/water_observatory/EWALD_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15f19bfccc288d22c74e0f94af7977c1378d6e6d",
+    "path": "conformance/water_observatory/EWALD_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passes"
+}

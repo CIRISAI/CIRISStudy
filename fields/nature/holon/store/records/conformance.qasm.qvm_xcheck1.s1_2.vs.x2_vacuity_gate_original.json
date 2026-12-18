@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_xcheck1.s1_2.vs.x2_vacuity_gate_original",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_xcheck1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2cde9880eb459c635370f9a7b0ddd2df399a1a8ce38f05be04e298416e538b7d"
+  },
+  "at": "conformance/qasm/QVM_XCHECK1_PREREG.md, in the words: planted fault **P-SUM** (perturbed branch coefficient in Sum) is detected on `>= 19/20` (`>= 95%`) instances, AND planted fault **P-MPS** (under-charged SVD discarded weight in MPS) is detected on `>= 19/20` (`>= 95%`) instances."
+ },
+ "clause": "X2 — vacuity gate (original)",
+ "expected": "P-SUM and P-MPS each detected on at least 19/20.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "305c4a650d6b3802bbb2ad58580bab8f132d7766",
+    "path": "conformance/qasm/QVM_XCHECK1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4094b3ab30c8d02c6f5c7fec9777f2508da96435",
+    "path": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 20,
+  "finished": 20
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "KILLED"
+}

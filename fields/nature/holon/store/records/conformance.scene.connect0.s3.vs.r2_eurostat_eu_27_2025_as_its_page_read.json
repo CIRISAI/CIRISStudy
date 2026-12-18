@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.connect0.s3.vs.r2_eurostat_eu_27_2025_as_its_page_read",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.connect0.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ad1cf1a4019b3d8ec7998e905e2849c26a10b911062dbc0b11216fb83cb17888"
+  },
+  "at": "conformance/scene/CONNECT0_PREREG.md, in the words: EU-27 2025 under the fixed selection rounds to 94.7 at 1 decimal, it lies between the lowest and highest member value, and 27 members are present."
+ },
+ "clause": "R2 Eurostat EU-27 2025 as its page read",
+ "expected": "EU-27 2025 rounds to 94.7, lies between member extremes, and 27 members are present.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "da2cf7d37c3ff2d6e6aa9aae214d7d539fd5e406",
+    "path": "conformance/scene/CONNECT0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "390fe9b47743c361c327222479cba603f9e995e1",
+    "path": "conformance/scene/CONNECT0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "refused"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.mirror1.s2.vs.g_bits_referee_equals_lane_r",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.mirror1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2362eaf2e4e23e1cf1f15f165843da589c0e640d6798a2124d01973f68e11566"
+  },
+  "at": "conformance/unify/MIRROR1_STAKE.md, in the words: The referee in kernel mode answers 96 requests (the 6 starts on branch C at the turn `1/512`, strength `1/2`, on the first 16 mirror modes); 96 of 96 series equal lane R's bit for bit."
+ },
+ "clause": "G-BITS: referee equals lane R",
+ "expected": "96 of 96 series equal lane R's bit for bit.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7c3a978c3a914f24530b5097abcb0dfae4ad5725",
+    "path": "conformance/unify/MIRROR1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "69737f91c16510df367c3475aaba8d3ba7d2d379",
+    "path": "conformance/unify/MIRROR1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 96,
+  "finished": 96
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "green"
+}

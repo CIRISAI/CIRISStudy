@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington3.s1_2.vs.line_s1_branches_s1_dispersed_entangling",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington3.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "637616358b62b2f810f67400b909667c63b800e591127c37a5f884b6443c0f3a"
+  },
+  "at": "conformance/omega/BARRINGTON3_STAKE.md, in the words: S1-ENTANGLING | fails `S1-DISPERSED`, Arm E `U_rail(pi/4)` has `(G_1, G_2) = (0, 1)` EXACT (`C_max = 1`), and Arm S across `G_S1` has `C_max(g) > tol_Cmax`"
+ },
+ "clause": "Line S1 – branches S1-DISPERSED/ENTANGLING/PRODUCT",
+ "expected": "Zero dispersion, Arm E Makhlin (0,1) with C_max=1, and Arm S matching sin(2g), cos^2(2g), 1+2cos^2(2g) within 1e-12.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b890ec6907b3ba187e15d756d2ae7c07b1f4dcb2",
+    "path": "conformance/omega/BARRINGTON3_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "eb40d359f1ed657e47362565e8250d0a74060e90",
+    "path": "conformance/omega/BARRINGTON3_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "S1-ENTANGLING"
+}

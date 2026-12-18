@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.mesh.lg.s4.vs.g11_and_g12_census_and_isotropy_controls",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.mesh.lg.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f0190b292dcd758ca65426ba510d6b8636990178c648a8595008a8f09e0e6104"
+  },
+  "at": "conformance/mesh/LG_PREREG.md, in the words: The instrument's own enumerator returns 53 sectors with dimension histogram 44 / 7 / 2 on FHP-6"
+ },
+ "clause": "G11 and G12 — census and isotropy controls",
+ "expected": "Census gives 53 sectors split 44/7/2 and 72,047 for FCHC; FHP-6 isotropy residual is at most 1e-12 and HPP-4 at least 0.66.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b381b9ace1e8d82f206529cecd70e844c9c2a6b1",
+    "path": "conformance/mesh/LG_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "048a5c2d5db34a46df63075edf9de5a30c50a17d",
+    "path": "conformance/mesh/LG_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "passed"
+}

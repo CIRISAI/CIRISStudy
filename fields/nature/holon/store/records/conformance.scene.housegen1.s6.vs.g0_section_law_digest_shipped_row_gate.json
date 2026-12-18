@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.housegen1.s6.vs.g0_section_law_digest_shipped_row_gate",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.housegen1.s6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d830a56129483ded35c7712f857de12410a7651bbd6623c5eef7f0dc70ea1bcd"
+  },
+  "at": "conformance/scene/HOUSEGEN1_PREREG.md, in the words: The section law holds for 100,000 calls, `people` from `0 … 2,000`, each class; the output for 1,000 fixed calls has one digest on native and on wasm32; the shipped-row gate above holds."
+ },
+ "clause": "G0 section law, digest, shipped-row gate",
+ "expected": "Law holds over 100,000 calls, one digest across targets, shipped-row gate holds.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dac7fd727874fbd1f007fd071d0df976b51ddb09",
+    "path": "conformance/scene/HOUSEGEN1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "29a4438b3d8a82153118b91124f1e3b253290a10",
+    "path": "conformance/scene/HOUSEGEN1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 100000,
+  "finished": 100000
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

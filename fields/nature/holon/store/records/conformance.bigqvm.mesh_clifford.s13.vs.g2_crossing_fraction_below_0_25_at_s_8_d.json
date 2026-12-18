@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.bigqvm.mesh_clifford.s13.vs.g2_crossing_fraction_below_0_25_at_s_8_d",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.bigqvm.mesh_clifford.s13"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "137b454985cff41a8f4cc8465852b1a6b12b4d21ec7ce9b72c53888d05351ea8"
+  },
+  "at": "conformance/bigqvm/MESH_CLIFFORD_PREREG.md, in the words: The fraction of CX gates that cross a shard boundary at each `(d, S)` is printed and is `< 0.25` at `S = 8` for `d ≥ 141`."
+ },
+ "clause": "G2 — crossing fraction below 0.25 at S=8, d>=141",
+ "expected": "Crossing fraction of CX gates is below 0.25 at S=8 for d>=141.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "68a21d71fb8fa7551fcc509c68e14d3a67d5c207",
+    "path": "conformance/bigqvm/MESH_CLIFFORD_PREREG.md",
+    "at": "the rule's words, on record 2026-09-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e78373996409e2d5140b1701f1862042b4e1bad4",
+    "path": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-23"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

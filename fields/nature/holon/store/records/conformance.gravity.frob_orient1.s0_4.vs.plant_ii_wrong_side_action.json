@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.gravity.frob_orient1.s0_4.vs.plant_ii_wrong_side_action",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.gravity.frob_orient1.s0_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "948260c4b5f474d8de8491a826c7645a22eca91d480a1d288fbf0077799b6269"
+  },
+  "at": "conformance/gravity/FROB_ORIENT1_PREREG.md, in the words: a left-action-only \"gauge\" transform must break the Gauss check."
+ },
+ "clause": "plant (ii) wrong-side action",
+ "expected": "A left-action-only transform breaks the Gauss check.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "67f2b1ed065d76f0aa761f10e3454e094541bdf5",
+    "path": "conformance/gravity/FROB_ORIENT1_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "39e0a0e0a68db66ad847b99ea6cbe1657cbf72ef",
+    "path": "conformance/gravity/FROB_ORIENT1_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fired"
+}

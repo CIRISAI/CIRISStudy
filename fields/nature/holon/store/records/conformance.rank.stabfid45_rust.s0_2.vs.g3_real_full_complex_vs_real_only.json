@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.rank.stabfid45_rust.s0_2.vs.g3_real_full_complex_vs_real_only",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.rank.stabfid45_rust.s0_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "aeab92df6cbf973e433f9a076ce041f2e8e0bec0bebaa96d96af8b7b9ea87d1f"
+  },
+  "at": "conformance/rank/STABFID45_PREREG.md, in the words: **G3-real:** full-complex (with `c`) vs real-only, in Python, on `K_5^(3)`, `|CCZ>^{⊗2}` (`n = 6`), `|CCZ>` and `5` seeded random `±1` real targets at `n = 4`: maxima EXACTLY equal."
+ },
+ "clause": "G3-real full complex vs real-only",
+ "expected": "Full-complex and real-only maxima are exactly equal on all targets.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "309083129f34cd865958c57fad0ae91a298af709",
+    "path": "conformance/rank/STABFID45_PREREG.md",
+    "at": "the rule's words, on record 2026-11-29"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ba03fc2ba7c4632e1e91e8522e253afd67c07523",
+    "path": "conformance/rank/STABFID45_RUST_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-29"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "unclear",
+ "why": "Statement gives Rust G3-real values but does not say the full-complex versus real-only comparison was equal."
+}

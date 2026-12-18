@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.frame_join1.s1.vs.j1_joining_relation_band_on_r_n_pred_n_m",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.frame_join1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6"
+  },
+  "at": "conformance/omega/FRAME_JOIN1_STAKE.md, in the words: MET: `r` in `[1/2, 2]` (cell edges `0.5` and `2.0`). MISS-LOW: `r < 0.5`. MISS-HIGH: `r > 2`. NO-ROOT: no fixed point. Exactly one of the four."
+ },
+ "clause": "J1: joining relation band on r = N_pred/N_meas",
+ "expected": "r = N_pred/N_meas lies in [0.5, 2] at the primary inputs (tan beta 50, K = 2.864).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "98cae98db870b0bade1ac94b317140029ae88611",
+    "path": "conformance/omega/FRAME_JOIN1_STAKE.md",
+    "at": "the rule's words, on record 2026-11-29"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d37bc2cd9941f312dc22dfbfc9d4cadb0b2b09a8",
+    "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "MET"
+}

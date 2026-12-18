@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.schwinger4.s7_2.vs.g2_sign_reading_recorded_not_a_gate",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.schwinger4.s7_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2ea911ff70babfdb1c3e9a24a1ab463d4a56b4b557e2bc3d6ebf8df002e94e15"
+  },
+  "at": "conformance/crystal/SCHWINGER4_PREREG.md, in the words: flipping the second pair's orientation must flip the sign of `V(d)` at every `d ≥ 8` while leaving `κ_fit` inside `±0.05 · κ_pred` of the unflipped fit at x = 9"
+ },
+ "clause": "G2 — sign reading (recorded, not a gate)",
+ "expected": "Flipping the second pair flips the sign of V(d) at every d≥8 and κ_fit stays within ±0.05·κ_pred at x=9.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a0de3699fc784c21c862fcd43cbd36b083d8761e",
+    "path": "conformance/crystal/SCHWINGER4_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a56c46139a958a8a344753d185669bd0a7f45f4a",
+    "path": "conformance/crystal/SCHWINGER4_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

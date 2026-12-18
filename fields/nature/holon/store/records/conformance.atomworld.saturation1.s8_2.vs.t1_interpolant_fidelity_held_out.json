@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.saturation1.s8_2.vs.t1_interpolant_fidelity_held_out",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.saturation1.s8_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c39035937d07b69f2e66a239a69d118076f2c2ebb1d96585b19836a9ffe9836e"
+  },
+  "at": "conformance/atomworld/SATURATION1_PREREG.md, in the words: kill\n  if > 1e-3 Ha (that would corrupt wells at the percent level); the\n  measured value becomes the successor's stake."
+ },
+ "clause": "T1 — interpolant fidelity, held out",
+ "expected": "Max interpolation error over 256 held-out geometries stays at or below 1e-3 Ha, and is nonzero.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "482da680c2e63e56f18d926dd13eb215544e6c53",
+    "path": "conformance/atomworld/SATURATION1_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "70d7c27d8c176e72b770484e6c0b0891a382a8da",
+    "path": "conformance/atomworld/SATURATION1_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 256,
+  "finished": 256
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "holds"
+}

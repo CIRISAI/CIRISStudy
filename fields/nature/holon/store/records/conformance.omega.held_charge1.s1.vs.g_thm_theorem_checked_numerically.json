@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.held_charge1.s1.vs.g_thm_theorem_checked_numerically",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.held_charge1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5d176c250299f63be30d6550d41a022cac73c116cd61576b10f91d3bc11f5353"
+  },
+  "at": "conformance/omega/HELD_CHARGE1_STAKE.md, in the words: `F_k(p)` from `share_modes` (ladder 2) equals `cum_k(p)/Phi_k` to `bar` at every place `1..14` and in both views (read axis `chi_axis()` and the diagonal)"
+ },
+ "clause": "G-THM: theorem checked numerically",
+ "expected": "F_k(p) equals cum_k(p)/Phi_k to within bar = max(2e-6, 10 rem) at every place 1..14, in both views.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "99d41da958192838329468ab124ec0396bde380a",
+    "path": "conformance/omega/HELD_CHARGE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f5fc591d2a1af08842b7759f00fdaa9bcd66b19d",
+    "path": "conformance/omega/HELD_CHARGE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "confirmed"
+}

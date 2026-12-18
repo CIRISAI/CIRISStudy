@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field5.s1_8.vs.plant_i_penetration_sign_flipped",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field5.s1_8"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7979a8de4af7492034e34e51d7ded7c1e4a2839c0a4e6bf735aad709708b21d0"
+  },
+  "at": "conformance/water_observatory/FIELD5_PREREG.md, in the words: G-C1 must fail at 2.9 Å by `2·|p_HO(2.9 Å)|` to `1e-10`."
+ },
+ "clause": "Plant (i) — penetration sign flipped",
+ "expected": "G-C1 fails at 2.9 Å by 2|p_HO| to 1e-10.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1888798d1fd32e21e35ad06dac1c0be192455662",
+    "path": "conformance/water_observatory/FIELD5_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d8cd8d9a25e8643e1caeff7b3dc9d9a2a018e70",
+    "path": "conformance/water_observatory/FIELD5_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fires"
+}

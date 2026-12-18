@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.partner_read1.s2_2.vs.amendment_3_g_conv_restated",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.partner_read1.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ccb770422d8f42a658f15aa1aac3a27c3ffdab9452f3ed8ec004c34fd8718e98"
+  },
+  "at": "conformance/unify/PARTNER_READ1_AMEND3.md, in the words: G-CONV reads: the accepted boxes do not decrease with the tolerance and the finest exceeds the coarsest; no box is accepted at the depth cap at any tolerance; the last step of `Re` of the loop part is under `1e-6`."
+ },
+ "clause": "Amendment 3 G-CONV restated",
+ "expected": "Boxes non-decreasing, finest above coarsest, none at cap, last step under 1e-6.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "46a0296267782c08ca7dd628ac25f190b7a23d05",
+    "path": "conformance/unify/PARTNER_READ1_AMEND3.md",
+    "at": "the rule's words, on record 2026-12-14"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3a5691979a147d12f11f2463f6c0d4f5e751b5e3",
+    "path": "conformance/unify/PARTNER_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "green"
+}

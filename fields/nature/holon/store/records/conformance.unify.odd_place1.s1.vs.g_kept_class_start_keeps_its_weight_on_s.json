@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.odd_place1.s1.vs.g_kept_class_start_keeps_its_weight_on_s",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.odd_place1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "9236e3110bddb247a8c3ba4fda7897ee8108ef49c4007891195e5e5c8fc67083"
+  },
+  "at": "conformance/unify/ODD_PLACE1_STAKE.md, in the words: On arm O at `h = 2/512`, the class start `psi_0` keeps its weight on the start's sector 3 after 512 beats, `abs(ln(2 w)) <= z_W`, at 1,296 of 1,296 modes"
+ },
+ "clause": "G-KEPT: class start keeps its weight on sector 3 on arm O",
+ "expected": "psi_0 keeps weight 1/2 on sector 3 and wears sector 0 at 1,296 of 1,296 modes.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7f1408f81865d1a5778ecd07b707247e9f39aff0",
+    "path": "conformance/unify/ODD_PLACE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "64c2beae0e3de4af6f9cd136f070ebd929ab8027",
+    "path": "conformance/unify/ODD_PLACE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1296,
+  "finished": 1296
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

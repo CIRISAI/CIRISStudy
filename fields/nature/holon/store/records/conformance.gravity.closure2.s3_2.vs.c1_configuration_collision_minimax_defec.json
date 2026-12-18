@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.gravity.closure2.s3_2.vs.c1_configuration_collision_minimax_defec",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.gravity.closure2.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c2e61b5f3cca9092725c185e9951a1570b1e77e8c075281434ae7158576d95a7"
+  },
+  "at": "conformance/gravity/CLOSURE2_PREREG.md, in the words: Branch (a): a collision exists with v_conf(x_{i+1}) ≠ v_conf(x_{j+1}) → the minimax defect of v_conf is POSITIVE, exactly"
+ },
+ "clause": "C1 — configuration collision, minimax defect positive",
+ "expected": "A v_conf collision with differing successors exists among pairs i<j≤8, giving a positive minimax defect (branch b would be recorded, not a fire).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e6b662b8e834cc8121ca22357de12062f3fbccc7",
+    "path": "conformance/gravity/CLOSURE2_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5c0459f53fdf2b19dfdf810e4d1ff8137ee3b5db",
+    "path": "conformance/gravity/CLOSURE2_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "positive defect"
+}

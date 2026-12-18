@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field8.s1_2.vs.plant_ii_far_data_wall",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field8.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "26c10e2eb6e1419a543d32035125f40f7e867dd16766a8d38936b5d85882a301"
+  },
+  "at": "conformance/water_observatory/FIELD8_PREREG.md, in the words: FIELD-7's three-class wall (fit on the 24 far readings) must MISS the 18 close readings: on at least 9 of 18, `|wall − E_exch| > 0.05·E_exch`."
+ },
+ "clause": "Plant (ii) — far-data wall",
+ "expected": "The far-data wall misses at least 9 of the 18 close readings.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a2273189064c6872b98b3dad8b9d3326007c1ee1",
+    "path": "conformance/water_observatory/FIELD8_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f7cd1e83ac7917206dbdd25c44be538c8aecd026",
+    "path": "conformance/water_observatory/FIELD8_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 18,
+  "finished": 18
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fires"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.mesh.fluid0.s1_3.vs.g0_instrument_on_fhp_i_at_l_64",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.mesh.fluid0.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ad920f48cca65a0e146a7faeaac376946fd2d2cb65b382f705f20ec1a84dceb0"
+  },
+  "at": "conformance/mesh/FLUID0_PREREG.md, in the words: At `d = 0.2` both shear runs and both colour runs exit `Fitted` with `R² ≥ 0.99` on at least 20 points; `ν(k=1)` and `ν(k=2)` within 10 %"
+ },
+ "clause": "G0 — instrument on FHP-I at L=64",
+ "expected": "All FHP-I readings fit with R² ≥ 0.99 on at least 20 points, and the two wavevectors agree within 10 %.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c2b2819a3bc7cd47621745f8c022ded558df970a",
+    "path": "conformance/mesh/FLUID0_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "544ff20fa6dfcbd3393e2bd1ce1616d5ca585f72",
+    "path": "conformance/mesh/FLUID0_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-06"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 16,
+  "finished": 16
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "failed"
+}

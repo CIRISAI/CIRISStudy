@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.selector.selector6.s10_5.vs.h1_forward_test_on_held_out_set",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.selector.selector6.s10_5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b97d1306c34a3ca5ff3559042b94d6b948ee74e490512412ac72c8246d185018"
+  },
+  "at": "conformance/selector/SELECTOR6_PREREG.md, in the words: the branch verdict and the per-group predictions for the HELD-OUT set are\ncommitted BEFORE any held-out computation runs; the held-out run then\nscores them."
+ },
+ "clause": "H1 forward test on held-out set",
+ "expected": "Predictions committed before held-out run and then scored; agreement is support.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fb899dc12b591f9a5fe770ce868025bacce67d92",
+    "path": "conformance/selector/SELECTOR6_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15488ce30b44a2c094c31a3c8e5ae2c520c7aef6",
+    "path": "conformance/selector/SELECTOR6_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "H1 confirms the null"
+}

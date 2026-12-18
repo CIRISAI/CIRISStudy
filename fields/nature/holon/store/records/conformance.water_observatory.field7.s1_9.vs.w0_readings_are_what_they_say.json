@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field7.s1_9.vs.w0_readings_are_what_they_say",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field7.s1_9"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "db40c8b84a1a4dee631cf6ca7088a6ea297c1ec4713775640d9834cce8d4ca11"
+  },
+  "at": "conformance/water_observatory/FIELD7_PREREG.md, in the words: Every one of the 24: norm in `(0.8, 1]`, `194,481` nonzero determinants, `E_exch > 1e-6`; along each tilt `E_exch` non-increasing in `R_OO` (EXACT order)."
+ },
+ "clause": "W0 — readings are what they say",
+ "expected": "All 24 readings have norm in (0.8,1], 194,481 nonzero determinants, E_exch above 1e-6, and E_exch non-increasing in R_OO along each tilt.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4bbba026eed5a6633795778f3a4af014cf78baf9",
+    "path": "conformance/water_observatory/FIELD7_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d8cd8d9a25e8643e1caeff7b3dc9d9a2a018e70",
+    "path": "conformance/water_observatory/FIELD7_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 24,
+  "finished": 24
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "fails by letter",
+ "why": "The determinant-count leg failed: the undeformed state is nonzero on all 1,002,001, not 194,481; norm, floor and order passed."
+}

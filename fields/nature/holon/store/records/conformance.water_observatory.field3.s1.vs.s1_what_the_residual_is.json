@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field3.s1.vs.s1_what_the_residual_is",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field3.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "915cab13eca40a7237b8c8bb1e5b252484b8a3df8ccf0606c2eac8300ad4127c"
+  },
+  "at": "conformance/water_observatory/FIELD3_PREREG.md, in the words: **(c)** `r(2.5 Å) ≤ 0`, or fewer than three positive nodes ⇒ the point-charge field is not the seam's electrostatics at contact; no wall is harvested, the seam arms do not run"
+ },
+ "clause": "S1 what the residual is",
+ "expected": "Branch (c) if fewer than three nodes have positive residual.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "01a92f53a06bcf23204f369996c5665c80a07bde",
+    "path": "conformance/water_observatory/FIELD3_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15f19bfccc288d22c74e0f94af7977c1378d6e6d",
+    "path": "conformance/water_observatory/FIELD3_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "branch (c)"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.reasoning.reason_search0.s6_2.vs.s3_dma_sector_closed_above_null",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.reasoning.reason_search0.s6_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a87909a59da0b1efd795c736861fca1c4edb749fc5cd19157e1773dc26dfd2a5"
+  },
+  "at": "conformance/reasoning/REASON_SEARCH0_PREREG.md, in the words: Its held-out VAMP-2 at `k = 4` exceeds\n  the time-shuffled score by a factor `≥ 3`. **Kill:** under `1.5`"
+ },
+ "clause": "S3 — DMA sector closed above null",
+ "expected": "DMA VAMP-2 at k=4 at least 3 times the null; killed under 1.5.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "92b1aae330f7e92f7dee7183808e374a294aba4a",
+    "path": "conformance/reasoning/REASON_SEARCH0_PREREG.md",
+    "at": "the rule's words, on record 2026-09-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e07e96232332842ec8a79ba98b9e674906b1afda",
+    "path": "conformance/reasoning/REASON_SEARCH0_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-21"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "meets S3"
+}

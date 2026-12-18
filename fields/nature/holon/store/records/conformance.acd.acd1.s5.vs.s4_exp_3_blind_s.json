@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.acd.acd1.s5.vs.s4_exp_3_blind_s",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.acd.acd1.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7b49f384e39fb9f97b89bf5a3897dc5768ae581b15e635b8ca87f49f717f77c8"
+  },
+  "at": "conformance/acd/ACD1_PREREG.md, in the words: the top-1 candidate `s*` returned by `blind_rent_closure_rank(candidates, lag=1)` (with zero consumer input) belongs to `majority_core` (`Carried` by `>= 4/6` unseen consumers)."
+ },
+ "clause": "S4 Exp 3 blind s*",
+ "expected": "Blind top-1 s* is carried by at least 4/6 unseen consumers.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b3817511269a8cea7bc1396e56b4e41734e0b234",
+    "path": "conformance/acd/ACD1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9454b5e3c922ddd6bcf4e14168c8147685002c86",
+    "path": "conformance/acd/ACD1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

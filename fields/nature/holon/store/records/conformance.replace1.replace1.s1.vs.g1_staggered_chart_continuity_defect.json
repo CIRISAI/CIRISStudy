@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.replace1.replace1.s1.vs.g1_staggered_chart_continuity_defect",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.replace1.replace1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a9906d0cb5ac5eacf9f0f883fbc4949a2e75feff57791130287abf9f72d659dc"
+  },
+  "at": "conformance/replace1/REPLACE1_PREREG.md, in the words: The staggered chart's continuity defect on the three 200 m/s longitudinal arms, 36-cycle aligned average, `D ≤ 0.2` with `α ∈ [0.8, 1.25]` — reproducing R1″'s banked `0.180 ± 0.058` from the engine's own code path"
+ },
+ "clause": "G1 — staggered chart continuity defect",
+ "expected": "Engine reads D ≤ 0.2 with α in [0.8,1.25], reproducing banked 0.180 ± 0.058 to ±0.01.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "185520421b1bd5edbe2a4212db8b290ea97a0b01",
+    "path": "conformance/replace1/REPLACE1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "80e23a1224cf10827f01d7689791100859552374",
+    "path": "conformance/replace1/REPLACE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-26"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

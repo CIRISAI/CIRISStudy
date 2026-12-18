@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.mesh0.s3_2.vs.s2_mesh_of_two_phones",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.mesh0.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2c70a8dfe582d6bdc7eace7127d99d31e5e0908d8d760461e89f5b7e47f20699"
+  },
+  "at": "conformance/scene/MESH0_PREREG.md, in the words: Stake: at least `0.95` of messages are delivered within 12 hours under both joins and both phone rules. *Kill:* under `0.90` under any of the four."
+ },
+ "clause": "S2 mesh of two phones",
+ "expected": "At least 0.95 delivered within 12 hours under all four settings; kill under 0.90.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1e938802b3f0646c0a5053bd0946880b1405f404",
+    "path": "conformance/scene/MESH0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "60791cfa700aa7be41f6dcc215fd77a457eec845",
+    "path": "conformance/scene/MESH0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington3.s1_6.vs.s2_magic_branch_clifford_ceiling_vs_y_x",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington3.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "637616358b62b2f810f67400b909667c63b800e591127c37a5f884b6443c0f3a"
+  },
+  "at": "conformance/omega/BARRINGTON3_STAKE.md, in the words: `T_walk_nc^2 |0000>` has exact `S_4 = (3/4)^4 = 81/256` EXACT in `Cyc<8>` and stabilizer Rényi-2 entropy `M_2 = -log_2(81/256) = 4 log_2(4/3) = 1.660150`"
+ },
+ "clause": "S2 magic branch – Clifford ceiling vs y*x non-Clifford",
+ "expected": "T_walk stays Clifford with S_4=1; y*x breaks Clifford with S_4=81/256 and M_2=1.660150.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b890ec6907b3ba187e15d756d2ae7c07b1f4dcb2",
+    "path": "conformance/omega/BARRINGTON3_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "eb40d359f1ed657e47362565e8250d0a74060e90",
+    "path": "conformance/omega/BARRINGTON3_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "S2-CQCA-AND-MAGIC"
+}

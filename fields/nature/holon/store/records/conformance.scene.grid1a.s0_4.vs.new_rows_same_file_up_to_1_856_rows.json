@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.grid1a.s0_4.vs.new_rows_same_file_up_to_1_856_rows",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.grid1a.s0_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a6e8202e6e65a7ab5bb435c7be792fab7738b4e648ee4c765af79493cc8ee026"
+  },
+  "at": "conformance/scene/GRID1A_AMENDMENT.md, in the words: one row for each year from 2014 to the place's latest year with an intensity in the file now read, for which version 3 has no dataset row. At most 1,856 rows."
+ },
+ "clause": "New rows, same file: up to 1,856 rows",
+ "expected": "At most 1,856 new rows are added for untabled years from 2014.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1cdfdb84e9304bd6b6344dd875ab12413034ad98",
+    "path": "conformance/scene/GRID1A_AMENDMENT.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "539b0d27f30d19a5df2a02e20d35bd2e50a40d2a",
+    "path": "conformance/scene/GRID1A_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1856,
+  "finished": 1856
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

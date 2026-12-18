@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.connect0.s4.vs.s1_two_publishers_on_k1",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.connect0.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ad1cf1a4019b3d8ec7998e905e2849c26a10b911062dbc0b11216fb83cb17888"
+  },
+  "at": "conformance/scene/CONNECT0_PREREG.md, in the words: *Not run:* fewer than 10 countries in both for the latest common year."
+ },
+ "clause": "S1 two publishers on K1",
+ "expected": "Compare ITU and Eurostat K1 where at least 10 countries are shared; outcomes ordered not run, same source, met, kill.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "da2cf7d37c3ff2d6e6aa9aae214d7d539fd5e406",
+    "path": "conformance/scene/CONNECT0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "390fe9b47743c361c327222479cba603f9e995e1",
+    "path": "conformance/scene/CONNECT0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "ITU files were not obtained (HTTP 403)."
+}

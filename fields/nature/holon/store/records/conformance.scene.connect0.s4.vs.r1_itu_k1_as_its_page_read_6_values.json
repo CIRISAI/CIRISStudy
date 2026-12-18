@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.connect0.s4.vs.r1_itu_k1_as_its_page_read_6_values",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.connect0.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ad1cf1a4019b3d8ec7998e905e2849c26a10b911062dbc0b11216fb83cb17888"
+  },
+  "at": "conformance/scene/CONNECT0_PREREG.md, in the words: Each within `0.15` points for its year. Met: 5 or 6 match, Central African Rep., Mozambique and India among them"
+ },
+ "clause": "R1 ITU K1 as its page read, 6 values",
+ "expected": "At least 5 of 6 ITU K1 values match the page within 0.15 points, including the three non-ceiling ones.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "da2cf7d37c3ff2d6e6aa9aae214d7d539fd5e406",
+    "path": "conformance/scene/CONNECT0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "390fe9b47743c361c327222479cba603f9e995e1",
+    "path": "conformance/scene/CONNECT0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 6, and the statement does not say how many finished"
+ },
+ "state": "not_run",
+ "why": "ITU DataHub returned HTTP 403, so the ITU files were not obtained."
+}

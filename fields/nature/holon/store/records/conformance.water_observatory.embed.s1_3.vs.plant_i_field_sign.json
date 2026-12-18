@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.embed.s1_3.vs.plant_i_field_sign",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.embed.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2c200eb2860dcf61381d248910506370df8e96779d703bec0afad1a2601fec62"
+  },
+  "at": "conformance/water_observatory/EMBED_PREREG.md, in the words: The external-charge attraction enters with the wrong sign. G3 must fire: the finite-difference derivative then disagrees with `V(R)` by `2|V|`."
+ },
+ "clause": "Plant (i) — field sign",
+ "expected": "G3 fires with derivative off by 2|V|, with carrier |V| at least 1e-3.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b8e2f802bc5fd4f8114c84059acf8bfe7212fe45",
+    "path": "conformance/water_observatory/EMBED_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d061d9a5a9cac9761d89949e0edda8926b45c656",
+    "path": "conformance/water_observatory/EMBED_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fired"
+}

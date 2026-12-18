@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.embed.s1.vs.s3_far_field_decision_branch_a_b",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.embed.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2c200eb2860dcf61381d248910506370df8e96779d703bec0afad1a2601fec62"
+  },
+  "at": "conformance/water_observatory/EMBED_PREREG.md, in the words: **Branch (a):** `ρ ≤ 0.25` at EVERY far node of System 1 (4 nodes), and of System 2 if admitted (3 nodes), AND the absolute residual `|ΔE_exact − ΔE_emb|` is non-increasing across the far sector's consecutive nodes or below `1e-8` hartree"
+ },
+ "clause": "S3 — far field decision, branch (a)/(b)",
+ "expected": "Branch (a): rho at most 0.25 at all 4 far nodes of System 1 with non-increasing absolute residual.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b8e2f802bc5fd4f8114c84059acf8bfe7212fe45",
+    "path": "conformance/water_observatory/EMBED_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d061d9a5a9cac9761d89949e0edda8926b45c656",
+    "path": "conformance/water_observatory/EMBED_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "branch (a)",
+ "why": "System 2's 3 far nodes were not run because G0 refused it."
+}

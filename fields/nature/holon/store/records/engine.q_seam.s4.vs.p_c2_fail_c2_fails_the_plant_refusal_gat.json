@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "engine.q_seam.s4.vs.p_c2_fail_c2_fails_the_plant_refusal_gat",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "engine.q_seam.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6dd7d75424f550a50feeba95276e4e0c11f43d7199e9a88a9c2326e6359f8f58"
+  },
+  "at": "engine/Q_SEAM_PREREG.md, in the words: I predict **C2 fails the plant-refusal gate at large U**."
+ },
+ "clause": "P-C2-FAIL: C2 fails the plant-refusal gate",
+ "expected": "C2 certifies the plant at large U because the broken branch becomes stable again.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4588d07eb7750cf89e247fc35b256d53db0153b3",
+    "path": "engine/Q_SEAM_PREREG.md",
+    "at": "the rule's words, first on record 2026-08-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4588d07eb7750cf89e247fc35b256d53db0153b3",
+    "path": "engine/Q_SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-26"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "P-C2-FAIL wrong"
+}

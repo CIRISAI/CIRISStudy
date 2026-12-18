@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.saturation3.s26.vs.g2_gpu_adoption_condition",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.saturation3.s26"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "9d38fdab7d5fb53c0b8d80c39e31e14030e2f439e5790de5729e6c27318522c7"
+  },
+  "at": "conformance/atomworld/SATURATION3_PREREG.md, in the words: Adopted ONLY if it wins with a determinism gate stated (fixed reduction order, or CPU-vs-GPU agreement bounded and declared per node)"
+ },
+ "clause": "G2 GPU adoption condition",
+ "expected": "GPU adopted only if it beats CPU with a stated determinism gate.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "33f1575615dac43453ac92400866405ed737d115",
+    "path": "conformance/atomworld/SATURATION3_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e40ed8cec0941f4a4a9e06b0036827d6bf6fe2b5",
+    "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "MET, adoption deferred"
+}

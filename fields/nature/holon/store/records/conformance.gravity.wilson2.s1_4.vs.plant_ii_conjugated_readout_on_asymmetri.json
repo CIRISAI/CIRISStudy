@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.gravity.wilson2.s1_4.vs.plant_ii_conjugated_readout_on_asymmetri",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.gravity.wilson2.s1_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ed123964aebc6f323fa99cbefdb13bb043faf8f11a17261a9216bfc83136d47f"
+  },
+  "at": "conformance/gravity/WILSON2_PREREG.md, in the words: if no registry state within 4 steps has an asymmetric far triple, plant (ii) is UNPOSABLE and the campaign VOIDs"
+ },
+ "clause": "plant (ii) — conjugated readout on asymmetric carrier, else unposable VOIDs",
+ "expected": "Plant (ii) must be posable on an asymmetric far-triple carrier within 4 steps and flip the triple visibly; otherwise the campaign VOIDs.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f1281532e2e524b000c513a0ea35aa7e8db24926",
+    "path": "conformance/gravity/WILSON2_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cab121121e6f4d8fdac7275ab0c9fb8505aa4f7f",
+    "path": "conformance/gravity/WILSON2_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "verdict": "VOID",
+ "why": "The frozen instrument searched only the dressed carrier, which stays uniform, so plant (ii) was unposable."
+}

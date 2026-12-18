@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.embed2.s1_8.vs.plant_i_coulomb_sign",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.embed2.s1_8"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5d3d99b802f896970d91022bc625b3cd7a4a346be61765097535e37ce7c1cfba"
+  },
+  "at": "conformance/water_observatory/EMBED2_PREREG.md, in the words: `J[P_B]` enters with the wrong sign (A's electrons attracted by B's). G1 must fire: the derivative disagrees by `2 Σ P_A J[P_B]`."
+ },
+ "clause": "Plant (i) Coulomb sign",
+ "expected": "G1 fires with the wrong Coulomb sign, carrier at least 1e-3 Ha.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b88e90414357721342c8063cb6aafbfea8f175b2",
+    "path": "conformance/water_observatory/EMBED2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "bcef807f85889adf0124f39ed25bc407dca968ea",
+    "path": "conformance/water_observatory/EMBED2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fired"
+}

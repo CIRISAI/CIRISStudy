@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington3.s1_4.vs.line_s2_s2_cqca_and_magic_branch_t_walk",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington3.s1_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "637616358b62b2f810f67400b909667c63b800e591127c37a5f884b6443c0f3a"
+  },
+  "at": "conformance/omega/BARRINGTON3_STAKE.md, in the words: `T_walk == -T_CQCA` (`L = 4`) and `T_walk == +i T_CQCA` (`L = 6`) EXACT in `Cyc<8>`;"
+ },
+ "clause": "Line S2 – S2-CQCA-AND-MAGIC branch (T_walk_OK identity, stabilizers)",
+ "expected": "T_walk equals -T_CQCA on L=4 and +iT_CQCA on L=6 exactly, with all 6 cluster stabilizers at +1.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b890ec6907b3ba187e15d756d2ae7c07b1f4dcb2",
+    "path": "conformance/omega/BARRINGTON3_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "eb40d359f1ed657e47362565e8250d0a74060e90",
+    "path": "conformance/omega/BARRINGTON3_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.liquid1.s1_6.vs.r3_self_diffusion_within_a_factor_of_3_o",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.liquid1.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d74436c87e2e8c6fbccb78f39140a107426111ea2919ea437e6da7d2641c0e3f"
+  },
+  "at": "conformance/water_observatory/LIQUID1_PREREG.md, in the words: If the lens refuses (exponent outside its gate) R3 is VOID and says so. KILL band: within a factor of `3` of `2.3e-5` cm²/s."
+ },
+ "clause": "R3 — self-diffusion within a factor of 3 of 2.3e-5 cm²/s",
+ "expected": "Diffusion coefficient within a factor of 3 of 2.3e-5 cm²/s, or void if the lens refuses.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fbbd5925425f0b60126b9cb1625999c32124f31",
+    "path": "conformance/water_observatory/LIQUID1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d65f293c4e8707d5463dfdf09839a0de8a6b3a11",
+    "path": "conformance/water_observatory/LIQUID1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-06"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "void",
+ "verdict": "VOID",
+ "why": "The lens refused because the MSD exponent was 1.64, outside its gate, over a short 2.6 ps arm."
+}

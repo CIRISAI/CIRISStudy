@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.presencegen1.s2.vs.g0_gate_one_state_per_hour_sampled_minut",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.presencegen1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6f6925acc47b87c271b0b04af9ba10f250181e1b551820c3bf00dbf120ea4880"
+  },
+  "at": "conformance/scene/PRESENCEGEN1_PREREG.md, in the words: On FIT the sampled-minute shares match the minute shares of the same diaries within `0.01` in each state, travelling included; and the generated weekly mean awake share is within `0.01` of the diaries'. If not, nothing ships."
+ },
+ "clause": "G0 (gate): one state per hour, sampled-minute shares and weekly awake share",
+ "expected": "Sampled-minute shares and the generated awake share each within 0.01 of the diaries on FIT, otherwise nothing ships.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0de05da1385bb95e5d7285375e0d3290622d0176",
+    "path": "conformance/scene/PRESENCEGEN1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0def7ebe6c8171bdd706d199da5509df7efc732c",
+    "path": "conformance/scene/PRESENCEGEN1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "gate failed"
+}

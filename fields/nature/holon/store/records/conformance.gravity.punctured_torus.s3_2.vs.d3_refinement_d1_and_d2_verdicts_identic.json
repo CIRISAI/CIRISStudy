@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.gravity.punctured_torus.s3_2.vs.d3_refinement_d1_and_d2_verdicts_identic",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.gravity.punctured_torus.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "0d9c250313a3e67f411b0a857132bc5eb2ee4f760fd3cd7671a254967e1127cb"
+  },
+  "at": "conformance/gravity/PUNCTURED_TORUS_PREREG.md, in the words: D3 — REFINEMENT**: D1 and D2 verdicts IDENTICAL on the refined instance."
+ },
+ "clause": "D3 — refinement: D1 and D2 verdicts identical on refined instance",
+ "expected": "D1 and D2 verdicts are identical on the refined instance.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3ec5e74cdd2e4f850fbeab7f301be861149cf741",
+    "path": "conformance/gravity/PUNCTURED_TORUS_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "220ae1d01c566daba8910a30150901060c6b7b41",
+    "path": "conformance/gravity/PUNCTURED_TORUS_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "verdict": "void",
+ "why": "The refined step was non-bijective and broke the refined Gauss constraint, so the refined leg never ran valid dynamics."
+}

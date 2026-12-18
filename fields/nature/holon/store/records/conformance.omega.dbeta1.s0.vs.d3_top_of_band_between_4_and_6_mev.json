@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.dbeta1.s0.vs.d3_top_of_band_between_4_and_6_mev",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.dbeta1.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b7ae962d21b7ca7afde9906f235adcb0a9850b3577323a4e28aaf36d7a2cce34"
+  },
+  "at": "conformance/omega/DBETA1_STAKE.md, in the words: The top of the band, over `m1` from `1.63` to `2.81` meV (step `0.01`) and all sixteen 1 sigma corners of `Dm21, Dm31, sin^2 th12, sin^2 th13`, lies above `4` and below `6` meV at every input."
+ },
+ "clause": "D3: top of band between 4 and 6 meV",
+ "expected": "The top lies above 4 and below 6 meV at every input (hand range 4.80 to 5.87).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0dd3ce9615dede93c1eb4594bede935572bfcd88",
+    "path": "conformance/omega/DBETA1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b69d44d4a7decc9f84158d167235b03175011af8",
+    "path": "conformance/omega/DBETA1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "held"
+}

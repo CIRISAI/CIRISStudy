@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.relational_return_algebra1.s2_2.vs.branch_fail_superselection_pair_b",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.relational_return_algebra1.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "212da36230c6532bcd2bb54f9c2b52e5a29d6ebc32d55f113259afdb4eef0db6"
+  },
+  "at": "conformance/unify/RELATIONAL_RETURN_ALGEBRA1_STAKE.md, in the words: **FAIL-SUPERSELECTION** | $\\dim\\mathcal{A}' > 1$ or $D_u D_d \\le 10^{-10}$ or $\\|[H_u, H_d]\\|_F^2 \\le 10^{-6}$ | Minimal encounter channel fails at $L = 6$"
+ },
+ "clause": "Branch FAIL-SUPERSELECTION (PAIR_B)",
+ "expected": "The branch fires if dim A' > 1, D_uD_d <= 1e-10 or the commutator norm squared <= 1e-6.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4fc0987ade48cde21b1237739a91da0c64983b0c",
+    "path": "conformance/unify/RELATIONAL_RETURN_ALGEBRA1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-15"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f351efc31b36a33e1e8780c47608dc62291dfe78",
+    "path": "conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-15"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "FAIL-SUPERSELECTION"
+}

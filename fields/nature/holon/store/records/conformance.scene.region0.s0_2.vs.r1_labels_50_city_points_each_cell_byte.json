@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.region0.s0_2.vs.r1_labels_50_city_points_each_cell_byte",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.region0.s0_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a9c3738c4996903609d6477763208012f68e6e3313540abd8493d84f9ca0c817"
+  },
+  "at": "conformance/scene/REGION0_PREREG.md, in the words: The cell's byte equals the code written here. Met: at least 48 of 50. *Misread:* 44 or fewer; nothing is written. Between: written, each miss named."
+ },
+ "clause": "R1 (labels): 50 city points, each cell byte equals the code",
+ "expected": "At least 48 of 50 labelled cells carry the written code.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f07e7622e2816976dec5bf23cee2ae05a666e2ab",
+    "path": "conformance/scene/REGION0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8adf573ecf8abc254973de9f66c4f27cd13e1e5e",
+    "path": "conformance/scene/REGION0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 50,
+  "finished": 50
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "met"
+}

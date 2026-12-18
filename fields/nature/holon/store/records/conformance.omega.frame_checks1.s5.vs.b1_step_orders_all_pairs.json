@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.frame_checks1.s5.vs.b1_step_orders_all_pairs",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.frame_checks1.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f0e8d44672aa9659919abd75f016c17bf4cb1c2d71fcc01f70ce859fab4b5fdf"
+  },
+  "at": "conformance/omega/FRAME_CHECKS1_STAKE.md, in the words: Expected: (Sym, Sym) is 0 exactly; (ER, Sym) and (Sym, RE) are each half of (ER, RE) within 1 %; (RE, ER) is minus (ER, RE)."
+ },
+ "clause": "B1 step orders all pairs",
+ "expected": "(Sym,Sym) is 0, (ER,Sym) and (Sym,RE) are each half of (ER,RE) within 1%, and (RE,ER) is minus (ER,RE).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e14ed61beb36c835cbd53c9a8c29e6f9ee823d6c",
+    "path": "conformance/omega/FRAME_CHECKS1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "11919bea925599caabedcbc26a2b024f640bca9b",
+    "path": "conformance/omega/FRAME_CHECKS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 5,
+  "finished": 5
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "all four held"
+}

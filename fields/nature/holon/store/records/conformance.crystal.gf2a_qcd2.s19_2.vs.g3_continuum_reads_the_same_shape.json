@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.gf2a_qcd2.s19_2.vs.g3_continuum_reads_the_same_shape",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.gf2a_qcd2.s19_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8a079d7ba26cb839ed74d264bc75146648f1b7adf16cc29a4edd8acb824b9feb"
+  },
+  "at": "conformance/crystal/GF2A_QCD2_PREREG.md, in the words: `M_B(x=4, ∞)` and `M_B(x=9, ∞)` agree within 15% after the `1/√x` correction the Schwinger ladder used"
+ },
+ "clause": "G3 — continuum reads the same shape",
+ "expected": "M_B at x=4 and x=9 agree within 15% after the 1/√x correction.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4d7625345ecfedc0cdb18f52f6fd23dc5c48ddef",
+    "path": "conformance/crystal/GF2A_QCD2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b5801484cbfe8ba1d65193c9449c99dc6915556e",
+    "path": "conformance/crystal/GF2A_QCD2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-03"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "The volume ladder was not run to volume; G3 stays unread."
+}

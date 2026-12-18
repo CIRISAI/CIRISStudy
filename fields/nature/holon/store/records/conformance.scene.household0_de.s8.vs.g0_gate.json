@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.household0_de.s8.vs.g0_gate",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.household0_de.s8"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3fc2be21e3a72ff72b5edfb2573cdead783e896db20957aa841f546d387f969b"
+  },
+  "at": "conformance/scene/HOUSEHOLD0_DE_PREREG.md, in the words: persons per household lies between `1.8` and `2.3`; the residual mean of the 6+ band lies between `5.5` and `9`. If not, nothing runs."
+ },
+ "clause": "G0 gate",
+ "expected": "National gates hold: sums within 1%, totals within 0.5%, persons per household 1.8-2.3, 6+ residual 5.5-9.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "745fe7859e48dc78f6a7a0d7fbb41f491ad986e1",
+    "path": "conformance/scene/HOUSEHOLD0_DE_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cd5a31060cf7d58834a690637bc8032cbb7ea40f",
+    "path": "conformance/scene/HOUSEHOLD0_DE_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed"
+}

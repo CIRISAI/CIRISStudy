@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.moving_read1.s4.vs.line_b_branches_b_not_g_expected_for_pat",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.moving_read1.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a04274ef0512d0b61d44ca0599cbd1d0ab681f502b7d984a34ac36cb11f2d906"
+  },
+  "at": "conformance/omega/MOVING_READ1_STAKE.md, in the words: B-NOT-G | at some order the pattern dependence is above the distinct bar, and at no order is it a function of `g` alone | N stands. The form found is reported"
+ },
+ "clause": "Line B branches: B-NOT-G (expected) for pattern dependence not a function of g",
+ "expected": "B-NOT-G fires: pattern dependence above the distinct bar and not a function of g alone at any order.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "63c42ffcaf8633914349e539d16895455ce96bb9",
+    "path": "conformance/omega/MOVING_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "06285766c3a536c36e17a34899a9b25a0bc6b104",
+    "path": "conformance/omega/MOVING_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "B-NOT-G"
+}

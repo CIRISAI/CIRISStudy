@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.held_reads1.s3.vs.c3_tick_charges_b_j_parts",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.held_reads1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6d1738e86b1f1ed3750491d439d905b7a7a2e06b784d2100e8afe5762311fbb5"
+  },
+  "at": "conformance/omega/HELD_READS1_STAKE.md, in the words: **C3, the tick charges are `b - j/parts`.** Cells: `b = 0`, `parts in {2,4,5,6}` (FRAME-THIRDS had 2 and 3), and `b = 1`, `parts = 3` (FRAME-SIXTEEN): within `0.2 %` of the offset"
+ },
+ "clause": "C3 tick charges b - j/parts",
+ "expected": "Tick charges within 0.2% of the offset in the staked cells.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "31f9c6b2973a00d03d2a4352e2ff236683656942",
+    "path": "conformance/omega/HELD_READS1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-03"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8279c66e393ad86e5ef806316a9fb219f5368137",
+    "path": "conformance/omega/HELD_READS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

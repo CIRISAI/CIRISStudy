@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.seam.s4_2.vs.s1_monotonicity_on_posable_pairs_a_b",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.seam.s4_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "74a0b4fd56da3a8a640c017d8de627c79cf41ddd934d1f905d57fbde0417f0c3"
+  },
+  "at": "conformance/water_observatory/SEAM_AMENDMENT_1.md, in the words: **S1′(a):** the fraction clause holds at every far node (already read: it does)\n  AND `κ` is non-increasing across every consecutive pair of POSABLE far nodes."
+ },
+ "clause": "S1' monotonicity on posable pairs, (a)/(b)",
+ "expected": "Kappa non-increasing across every posable consecutive pair, else a rise is physics (branch b).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b8652bc736d9c50cda72ef15392cee1d2bdc9179",
+    "path": "conformance/water_observatory/SEAM_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6f9a154c9cfddb961bc5872dc047f82388d96658",
+    "path": "conformance/water_observatory/SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "branch (b)"
+}

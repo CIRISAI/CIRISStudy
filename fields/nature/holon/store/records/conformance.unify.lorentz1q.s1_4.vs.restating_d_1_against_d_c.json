@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.lorentz1q.s1_4.vs.restating_d_1_against_d_c",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.lorentz1q.s1_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "cbe3a7f23b264a41c7f8dfec9ef0a027c7f73a745411b4c4052fbcbe010029c4"
+  },
+  "at": "conformance/unify/LORENTZ1Q_STAKE.md, in the words: Where arm C reads a number, LORENTZ1's `D_1 = 0.0775832` is restated as `D_C` if `|D_C - D_1| > N`, and stands if not"
+ },
+ "clause": "Restating D_1 against D_C",
+ "expected": "D_1 stands if D_C differs from it by no more than N.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ba519bfa4571aacb268eef4cc76d5cbddb56291e",
+    "path": "conformance/unify/LORENTZ1Q_STAKE.md",
+    "at": "the rule's words, on record 2026-12-03"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d74952a97242af0fe99fc924b89a275b26db4889",
+    "path": "conformance/unify/LORENTZ1Q_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-03"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "D_1 stands"
+}

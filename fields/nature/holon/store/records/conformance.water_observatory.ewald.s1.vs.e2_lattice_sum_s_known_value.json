@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.ewald.s1.vs.e2_lattice_sum_s_known_value",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.ewald.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d5be505d5d28e1ff2d4c3e436599ad448a047f514d166335e1458cc406eb921e"
+  },
+  "at": "conformance/water_observatory/EWALD_PREREG.md, in the words: the energy per ion pair is `−M/a` with `M = 1.747564594633` (Madelung's constant, the defined limit of this lattice's Coulomb sum"
+ },
+ "clause": "E2 lattice sum's known value",
+ "expected": "Energy per ion pair equals -M/a to 1e-6.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "80f58761a8b68233efd71b2f19b3b00b253858af",
+    "path": "conformance/water_observatory/EWALD_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15f19bfccc288d22c74e0f94af7977c1378d6e6d",
+    "path": "conformance/water_observatory/EWALD_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "pass"
+}

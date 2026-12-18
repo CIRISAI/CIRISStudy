@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.liquid1.s1.vs.l0_box_legal_and_unit_count_128_on_every",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.liquid1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d74436c87e2e8c6fbccb78f39140a107426111ea2919ea437e6da7d2641c0e3f"
+  },
+  "at": "conformance/water_observatory/LIQUID1_PREREG.md, in the words: on EVERY pass of the arm `pbc_ok` holds and the unit count is `128` (EXACT), else the arm is VOID at that frame"
+ },
+ "clause": "L0 — box legal and unit count 128 on every pass",
+ "expected": "pbc_ok holds and the unit count is exactly 128 on every pass.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fbbd5925425f0b60126b9cb1625999c32124f31",
+    "path": "conformance/water_observatory/LIQUID1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d65f293c4e8707d5463dfdf09839a0de8a6b3a11",
+    "path": "conformance/water_observatory/LIQUID1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-06"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 102000,
+  "finished": 102000
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

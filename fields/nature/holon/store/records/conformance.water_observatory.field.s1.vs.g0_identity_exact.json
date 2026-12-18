@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field.s1.vs.g0_identity_exact",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3e0b917091674a9897014d2ce908896222d496f4b88f812f9418381e24ff8142"
+  },
+  "at": "conformance/water_observatory/FIELD_PREREG.md, in the words: checkpoint BYTES identical. And a pure-hydrogen scene with the field enabled: `e_field` is exactly `0.0` at every step"
+ },
+ "clause": "G0 — identity, EXACT",
+ "expected": "Checkpoint bytes identical and e_field exactly 0.0 on the pure-hydrogen scene.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0b6cb42480ddf10c6d382f491f601c7ece5d1245",
+    "path": "conformance/water_observatory/FIELD_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2c55a2359cfcea2c4443387a1d60c364f8cfb3bd",
+    "path": "conformance/water_observatory/FIELD_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 2, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed"
+}

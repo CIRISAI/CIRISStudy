@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field6.s4.vs.s2_bent_hydrogen_bond_predicted_forward",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field6.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "51a1230c917a4fdd737eca0d6cb2e15e26c538ba210c4e9aa5ef8b0f9fcfb297"
+  },
+  "at": "conformance/water_observatory/FIELD6_PREREG.md, in the words: **(a)** `|E_pred − ΔE_exact| ≤ max(0.25·|ΔE_exact|, 5e-4)`. **(b)** it misses and the wall's value there is within the same tolerance of `E_exch(tilted)`"
+ },
+ "clause": "S2 — bent hydrogen bond predicted forward",
+ "expected": "Prediction within max(25% of exact, 0.5 mHa) of the exact binding at 45° and 3.1 Å (a); otherwise (b) if the wall matches exchange, or (c) if both miss.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f242e51b5484b7b715910d52d853772ed26fdbd0",
+    "path": "conformance/water_observatory/FIELD6_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d8cd8d9a25e8643e1caeff7b3dc9d9a2a018e70",
+    "path": "conformance/water_observatory/FIELD6_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "branch (a) fails"
+}

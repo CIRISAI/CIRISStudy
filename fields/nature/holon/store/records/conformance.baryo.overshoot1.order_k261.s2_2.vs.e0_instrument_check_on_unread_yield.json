@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.baryo.overshoot1.order_k261.s2_2.vs.e0_instrument_check_on_unread_yield",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.baryo.overshoot1.order_k261.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "4dc9f4bb214e4c233b05e9392c6d6d56af9625813f1fa607f90d866b22547972"
+  },
+  "at": "conformance/baryo/overshoot1/ORDER_K261_STAKE.md, in the words: At `K = 261` the unread yield of the walk, `Tr0` from `walk(Sym, kappa = 0)` on `edges_geo(128)`, agrees with the quadrature `plateau(261).tr0` within `3e-3`"
+ },
+ "clause": "E0 instrument check on unread yield",
+ "expected": "Unread yield agrees with the quadrature within 3e-3 at K=261.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "98af4009182266b6650661ca5d262e15bb334d61",
+    "path": "conformance/baryo/overshoot1/ORDER_K261_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fbc54286c5494f86c97b2b7d46a880fec6580cbf",
+    "path": "conformance/baryo/overshoot1/ORDER_K261_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "B1"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.census.s16.vs.g2_trajectory_equality",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.census.s16"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "41395eab24058d1b1f066b2021ee87fa16c9ef92554d97ee162a8e6645d142fd"
+  },
+  "at": "conformance/water_observatory/CENSUS_PREREG.md, in the words: For each regenerated seed, the final-frame\n  molecule census equals the reference run's line for that seed: EXACT string\n  equality"
+ },
+ "clause": "G2 trajectory equality",
+ "expected": "Each regenerated seed's final-frame census equals the reference line exactly.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2f389e75898dc55b36de55490452e05070937a08",
+    "path": "conformance/water_observatory/CENSUS_PREREG.md",
+    "at": "the rule's words, on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0a6d363a36f3a8958ad17fd149e74b54702f6e16",
+    "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found"
+}

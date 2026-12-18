@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.c1_gate.s3_2.vs.g4_d2_zpe_within_0_40_and_ratio_below_ha",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.c1_gate.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3a3a89376f39b82da181de3062c1077d0ceb4ca0c6a8478687d08224c4e02208"
+  },
+  "at": "conformance/water_observatory/C1_GATE_PREREG.md, in the words: the measured ratio `ZPE(D2)/ZPE(H2)` must sit **below** the harmonic value `sqrt(mu_H2/mu_D2) = 0.70724` by more than the combined band"
+ },
+ "clause": "G4 — D2 ZPE within 0.40% and ratio below harmonic value",
+ "expected": "D2 ZPE within 0.40% of DVR and the D2/H2 ratio below the harmonic 0.70724 by more than the combined band.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "03241e00c1d01766411d3b219de48dfefd5f9fa6",
+    "path": "conformance/water_observatory/C1_GATE_PREREG.md",
+    "at": "the rule's words, first on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "03241e00c1d01766411d3b219de48dfefd5f9fa6",
+    "path": "conformance/water_observatory/C1_GATE_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "partial pass; clause 2 fired"
+}

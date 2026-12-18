@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.acd.acd1.s4.vs.s3_exp_2_multi_consumer_jaccard",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.acd.acd1.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7b49f384e39fb9f97b89bf5a3897dc5768ae581b15e635b8ca87f49f717f77c8"
+  },
+  "at": "conformance/acd/ACD1_PREREG.md, in the words: In `R1` across `u_1..u_6`, mean pairwise Jaccard `>= 0.50` AND `len(majority_core) >= 1` (`>= 4/6` consumers carry the same feature)."
+ },
+ "clause": "S3 Exp 2 multi-consumer Jaccard",
+ "expected": "Mean pairwise Jaccard >= 0.50 and a majority core of at least 1 feature.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b3817511269a8cea7bc1396e56b4e41734e0b234",
+    "path": "conformance/acd/ACD1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9454b5e3c922ddd6bcf4e14168c8147685002c86",
+    "path": "conformance/acd/ACD1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

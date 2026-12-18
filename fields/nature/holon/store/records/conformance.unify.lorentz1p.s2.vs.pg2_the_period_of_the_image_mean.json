@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.lorentz1p.s2.vs.pg2_the_period_of_the_image_mean",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.lorentz1p.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8df17f3c30975a8be3397bf6721eac038c10b45ab9963486a5be7ad2b86010d2"
+  },
+  "at": "conformance/unify/LORENTZ1P_STAKE.md, in the words: `g(l + 2 pi e_j) = g(l)` to\n`1e-12` on every axis; on axes 0 and 1 `f(l + 2 pi e_j) - f(l)` exceeds `1e-3` at one or more points;"
+ },
+ "clause": "PG2 the period of the image mean",
+ "expected": "g is periodic to 1e-12 on every axis, and f differs by over 1e-3 on axes 0 and 1.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "87d7cb94409611d4b3c6986aa6c6e66ffcaaf454",
+    "path": "conformance/unify/LORENTZ1P_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "85e20317ac66a0d691f5293667d3fa20bfb6d094",
+    "path": "conformance/unify/LORENTZ1P_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 20, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed"
+}

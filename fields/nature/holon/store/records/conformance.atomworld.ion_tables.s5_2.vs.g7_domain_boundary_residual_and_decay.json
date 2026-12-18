@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.ion_tables.s5_2.vs.g7_domain_boundary_residual_and_decay",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.ion_tables.s5_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "cbbf5ad5a4c29eee9f1b0acb457177f4246033de98890403bb4da9c76cea26b0"
+  },
+  "at": "conformance/atomworld/ION_TABLES_PREREG.md, in the words: `|E(q_max) − E_asym|` REPORTED as\n  the interaction this table's domain truncation discards; kill if `> 1e-3` Ha. Decay leg:\n  the residual at `q_max` is at most a quarter of the residual at the knot nearest 6 bohr"
+ },
+ "clause": "G7 domain-boundary residual and decay",
+ "expected": "Boundary residual is at most 1e-3 Ha and at most a quarter of the residual near 6 bohr.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cce77f67cb398339546414aabcc7ddb71ad068c2",
+    "path": "conformance/atomworld/ION_TABLES_PREREG.md",
+    "at": "the rule's words, on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cb7aa2c116841bf9a6fdca7420c9e5440d1fe2b2",
+    "path": "conformance/atomworld/ION_TABLES_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

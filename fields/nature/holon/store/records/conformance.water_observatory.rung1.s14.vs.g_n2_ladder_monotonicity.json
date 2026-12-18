@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.rung1.s14.vs.g_n2_ladder_monotonicity",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.rung1.s14"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5f9b5be2b2fdbe7f000189014025118a57fa235f73efad0c1ae5d128e3d700c0"
+  },
+  "at": "conformance/water_observatory/RUNG1_PREREG.md, in the words: collisions(C1H) ≤ collisions(C1) ≤ collisions(C2) and collisions(C4) ≤ collisions(C5) on every trajectory, with no tolerance. A violation convicts the instrument, not the physics."
+ },
+ "clause": "G-N2 ladder monotonicity",
+ "expected": "Collision counts must be monotone along both ladders exactly, with no tolerance.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a8c2c9ae5c648fc3e9b7dd047889754474fd8a74",
+    "path": "conformance/water_observatory/RUNG1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a32202cfe8ae1ddaf98f93818e69be8699a39b11",
+    "path": "conformance/water_observatory/RUNG1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed exactly"
+}

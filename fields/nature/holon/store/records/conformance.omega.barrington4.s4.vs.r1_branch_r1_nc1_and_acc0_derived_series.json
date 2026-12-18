@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington4.s4.vs.r1_branch_r1_nc1_and_acc0_derived_series",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington4.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "75bdfcedcfcfa334fbd8d5d48d46550cb5e913d46acacc1df9b66c95a17fb0ad"
+  },
+  "at": "conformance/omega/BARRINGTON4_STAKE.md, in the words: full 4-grid derived series `8 -> 2 -> 1` (`Q_8`, `ACC^0[2]`), axis-only 8-grid `<a, y, u4>` derived series `48 -> 24 -> 8 -> 2 -> 1` (`2O`, `ACC^0[6]`)"
+ },
+ "clause": "R1 branch R1-NC1-AND-ACC0: derived series and non-solvable grids",
+ "expected": "Q_8 series 8,2,1; 2O series 48,24,8,2,1; full 8-grid and 32-grid traces with e=1 and nonzero commutator.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2b3c24d3b763c16db10986f6e31286c313327d01",
+    "path": "conformance/omega/BARRINGTON4_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5547b145ea3bbb42ef54d52c32d1279d739d046",
+    "path": "conformance/omega/BARRINGTON4_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

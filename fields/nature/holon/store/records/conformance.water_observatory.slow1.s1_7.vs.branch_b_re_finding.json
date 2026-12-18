@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.slow1.s1_7.vs.branch_b_re_finding",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.slow1.s1_7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d80468bec4b0586d4e44604b204ec41d5621fac89d0a684bd9d3f6ee90cf6159"
+  },
+  "at": "conformance/water_observatory/SLOW1_PREREG.md, in the words: **(b) RE-FINDING** — S1 and S2 MET, S3 `≥ 0.8` on one candidate"
+ },
+ "clause": "Branch (b) re-finding",
+ "expected": "Branch (b) needs S1 and S2 met and S3 at 0.8 or more on one candidate.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6597ac6cbfaa18ca02dd4de16bc683f3f486e618",
+    "path": "conformance/water_observatory/SLOW1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "033d352f51c7e2e6cff88d793591e3bff6d89702",
+    "path": "conformance/water_observatory/SLOW1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-25"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "branch (b) by S3 only",
+ "why": "S1 and S2 were only between their stakes and kills, so the letter of branch (b) was not met."
+}

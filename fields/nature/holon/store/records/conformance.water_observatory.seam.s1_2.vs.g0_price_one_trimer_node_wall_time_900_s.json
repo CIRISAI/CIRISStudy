@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.seam.s1_2.vs.g0_price_one_trimer_node_wall_time_900_s",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.seam.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a754b7ec5a3d1adaf1e963979616b09b9a0308b1a0a6518e5351828c2f43cf50"
+  },
+  "at": "conformance/water_observatory/SEAM_PREREG.md, in the words: The eight nodes are admitted only if that wall time is `≤ 900` s; else the grid is cut to the far sector plus `3.0` Å (four nodes) if `≤ 1800` s"
+ },
+ "clause": "G0 price: one trimer node wall time <= 900 s",
+ "expected": "Trimer node at 8.0 A solves in at most 900 wall seconds so all eight nodes are admitted.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b58dc0e42eae398e44e43186a31176dba5995932",
+    "path": "conformance/water_observatory/SEAM_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6f9a154c9cfddb961bc5872dc047f82388d96658",
+    "path": "conformance/water_observatory/SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed"
+}

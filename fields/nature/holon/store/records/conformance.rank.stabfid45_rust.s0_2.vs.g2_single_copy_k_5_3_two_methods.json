@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.rank.stabfid45_rust.s0_2.vs.g2_single_copy_k_5_3_two_methods",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.rank.stabfid45_rust.s0_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "aeab92df6cbf973e433f9a076ce041f2e8e0bec0bebaa96d96af8b7b9ea87d1f"
+  },
+  "at": "conformance/rank/STABFID45_PREREG.md, in the words: Both must return the same exact `F_1`. Stated as an outcome, not a bar: `F_1 ∈ {1/2, 25/64, other}`. *Kill:* (A) and (B) disagree."
+ },
+ "clause": "G2 single copy K_5^(3), two methods",
+ "expected": "Methods A and B both enumerate 2,423,520 states and agree on F_1, which is 1/2, 25/64 or other.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "309083129f34cd865958c57fad0ae91a298af709",
+    "path": "conformance/rank/STABFID45_PREREG.md",
+    "at": "the rule's words, on record 2026-11-29"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ba03fc2ba7c4632e1e91e8522e253afd67c07523",
+    "path": "conformance/rank/STABFID45_RUST_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-29"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 1
+ },
+ "state": "unfinished",
+ "why": "Only method A was run in Rust (F=1/2); method B was not run, so agreement of the two methods is not settled."
+}

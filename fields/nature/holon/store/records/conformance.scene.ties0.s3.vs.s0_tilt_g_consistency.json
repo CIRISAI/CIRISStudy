@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.ties0.s3.vs.s0_tilt_g_consistency",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.ties0.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "57a33c9688a3b645684c59ee746ec5bebeede8ac8906375eccb03ab0d923ce10"
+  },
+  "at": "conformance/scene/TIES0_PREREG.md, in the words: If the two disagree by more than their spreads the one-parameter form is said to fail."
+ },
+ "clause": "S0 tilt g consistency",
+ "expected": "The two fitted g values should agree within their spreads, else the one-parameter form fails.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "88dd5c0589e56b4a05eb8609d2417f0c2cf7ac70",
+    "path": "conformance/scene/TIES0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8477c00a7d1f4d92f086a44ade4d1c8889109932",
+    "path": "conformance/scene/TIES0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "one-parameter form fails"
+}

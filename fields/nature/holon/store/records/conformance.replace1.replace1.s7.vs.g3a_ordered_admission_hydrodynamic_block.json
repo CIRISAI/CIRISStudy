@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.replace1.replace1.s7.vs.g3a_ordered_admission_hydrodynamic_block",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.replace1.replace1.s7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b6e3becb9246e87f0004e00e58ac9d90c216eabcb646cc312ea3eae7b25420b0"
+  },
+  "at": "conformance/replace1/REPLACE1_AMENDMENT_1.md, in the words: the surviving set contains the hydrodynamic block or the count block but not neither, and removing the survivor is REFUSED at a price `≥ 0.04`; the structural block `(q, s2)` is removed at a price `≤ 0.01`."
+ },
+ "clause": "G3a — ordered admission, hydrodynamic block survives",
+ "expected": "Survivor is hydrodynamic or count block, removal refused at price ≥0.04; (q,s2) removed at ≤0.01.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a99b690bf644b8a90d794a1f2e8b1ea367090936",
+    "path": "conformance/replace1/REPLACE1_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-09-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "05bc7fa21096d92d90ad9d03ef45f75e3640d0ad",
+    "path": "conformance/replace1/REPLACE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-26"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found"
+}

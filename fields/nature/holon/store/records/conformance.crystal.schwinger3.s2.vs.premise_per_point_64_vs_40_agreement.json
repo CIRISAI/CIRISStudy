@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.schwinger3.s2.vs.premise_per_point_64_vs_40_agreement",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.schwinger3.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d3c26bc9985ba5c9a38624c954f1879523ba4a3548f2c277f1b98842f88304bd"
+  },
+  "at": "conformance/crystal/SCHWINGER3_PREREG.md, in the words: |M(χ=64) − M(χ=40)| ≤ 1e-3, else that point VOIDs."
+ },
+ "clause": "χ-premise, per point: χ=64 vs χ=40 agreement",
+ "expected": "At every point the difference between χ=64 and χ=40 is at most 1e-3, otherwise that point is void.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "343776e12f8e60edd08ded5d57a33a22061caa3a",
+    "path": "conformance/crystal/SCHWINGER3_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "909d153711f7626b87fee938f8c62f39034b7a09",
+    "path": "conformance/crystal/SCHWINGER3_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-31"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 18,
+  "finished": 18
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passed"
+}

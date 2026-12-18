@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field7.s1_2.vs.plant_ii_wall_on_the_oxygens_only",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field7.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "db40c8b84a1a4dee631cf6ca7088a6ea297c1ec4713775640d9834cce8d4ca11"
+  },
+  "at": "conformance/water_observatory/FIELD7_PREREG.md, in the words: The O–O-only model fit to the same 24 readings must\n  FAIL S1's tolerance on at least 6 of 24 geometries."
+ },
+ "clause": "Plant (ii) — wall on the oxygens only",
+ "expected": "The O–O-only wall fails the tolerance on at least 6 of 24 geometries.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4bbba026eed5a6633795778f3a4af014cf78baf9",
+    "path": "conformance/water_observatory/FIELD7_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d8cd8d9a25e8643e1caeff7b3dc9d9a2a018e70",
+    "path": "conformance/water_observatory/FIELD7_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 24,
+  "finished": 24
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "plant fires"
+}

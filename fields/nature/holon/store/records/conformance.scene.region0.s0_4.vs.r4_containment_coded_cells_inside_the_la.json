@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.region0.s0_4.vs.r4_containment_coded_cells_inside_the_la",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.region0.s0_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a9c3738c4996903609d6477763208012f68e6e3313540abd8493d84f9ca0c817"
+  },
+  "at": "conformance/scene/REGION0_PREREG.md, in the words: Each coded cell lies in latitude 18.5 to 71.75 and in longitude −180 to −66.75 or 172 to 180. Otherwise misread."
+ },
+ "clause": "R4 (containment): coded cells inside the latitude/longitude box",
+ "expected": "Every coded cell lies inside the stated box.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f07e7622e2816976dec5bf23cee2ae05a666e2ab",
+    "path": "conformance/scene/REGION0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8adf573ecf8abc254973de9f66c4f27cd13e1e5e",
+    "path": "conformance/scene/REGION0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "met"
+}

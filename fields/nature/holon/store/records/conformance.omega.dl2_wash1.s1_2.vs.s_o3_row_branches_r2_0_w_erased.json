@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.dl2_wash1.s1_2.vs.s_o3_row_branches_r2_0_w_erased",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.dl2_wash1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "09ab91a875d80bfca9de506a61943c4b4483bb4eadcdb1d8c61eb8393ef1d37b"
+  },
+  "at": "conformance/omega/DL2_WASH1_STAKE.md, in the words: W-ERASED | otherwise (`R2 <= 0`) | the terms erase the excess or turn its sign"
+ },
+ "clause": "S-O3 row branches (R2<=0 W-ERASED)",
+ "expected": "S-O3 rows fall in W-REDUCED or W-ERASED, forecast below the band.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7768d4d9bce5a71fef03c531d2689d6ede0264da",
+    "path": "conformance/omega/DL2_WASH1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "69106e035a833001dbf6de946ea9a7371bafdd22",
+    "path": "conformance/omega/DL2_WASH1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "W-ERASED"
+}

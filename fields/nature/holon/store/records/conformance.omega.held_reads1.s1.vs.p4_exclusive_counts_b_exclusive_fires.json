@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.held_reads1.s1.vs.p4_exclusive_counts_b_exclusive_fires",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.held_reads1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6d1738e86b1f1ed3750491d439d905b7a7a2e06b784d2100e8afe5762311fbb5"
+  },
+  "at": "conformance/omega/HELD_READS1_STAKE.md, in the words: **P4.** Exclusive counts `E(u) = 8, 2, 2` at the second, third and fourth places of each frame (`2,3,4`; `7,8,9`; `12,13,14`) and `0` elsewhere: B-exclusive fires."
+ },
+ "clause": "P4 exclusive counts, B-exclusive fires",
+ "expected": "E = 8, 2, 2 at places 2,3,4 of each frame, 0 elsewhere; B-exclusive fires.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "31f9c6b2973a00d03d2a4352e2ff236683656942",
+    "path": "conformance/omega/HELD_READS1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-03"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fa45399e5dff6e81a18b87bd0e18e62439bf53c6",
+    "path": "conformance/omega/HELD_READS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-03"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "MET"
+}

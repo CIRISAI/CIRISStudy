@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.dial1.s0_2.vs.d1_even_drive",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.dial1.s0_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "15092452a392acebf3ca8be43709107874f8ac21acfa658eef546ebd72edad71"
+  },
+  "at": "conformance/omega/DIAL1_STAKE.md, in the words: **D1, the even drive.** For `phi = 0` and `pi/2`: `|dF_1|` and `|dF_2|` below `0.0007` (0.2 % of a third,\n  R2's bar)."
+ },
+ "clause": "D1 even drive",
+ "expected": "Even drive shifts of F_1 and F_2 stay below 0.0007 for phi 0 and pi/2.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "32ced29d257864682eeedbce56a7cdca753807b9",
+    "path": "conformance/omega/DIAL1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d0441d8d2ff73f4f138c769ebc7d266b666a061c",
+    "path": "conformance/omega/DIAL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "held"
+}

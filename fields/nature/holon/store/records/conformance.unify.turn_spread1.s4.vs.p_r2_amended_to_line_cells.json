@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.turn_spread1.s4.vs.p_r2_amended_to_line_cells",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.turn_spread1.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "28cd570f2da735f5092115bf146f7a50cf1775f25321a6b99075561e23321a1f"
+  },
+  "at": "conformance/unify/TURN_SPREAD1_AMEND2.md, in the words: `r` is `0.3` at the 243 line cells, in the middle band at all three strengths. It fails when the line fires other than BETWEEN."
+ },
+ "clause": "P-R2 amended to line cells",
+ "expected": "Line fires BETWEEN under the plant.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fc994910fa59cc1c1447cfb7763f190d2babcda3",
+    "path": "conformance/unify/TURN_SPREAD1_AMEND2.md",
+    "at": "the rule's words, on record 2026-12-14"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "26bd05e18dc6f1c19aa191fb9f5b73b007d0c845",
+    "path": "conformance/unify/TURN_SPREAD1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 243, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "BETWEEN"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.mesh.fluid1.s1_6.vs.g0_the_rule_is_the_map",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.mesh.fluid1.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e8a0c11fe5fd213b79fb713b9d952d262c7a87c9afb9a4b7049658e068be2ae8"
+  },
+  "at": "conformance/mesh/FLUID1_PREREG.md, in the words: `A(0°) = 1`; `A(60°) > 1` and `A(120°) > 1` (the map's rise), EXACT as inequalities on read values"
+ },
+ "clause": "G0 — the rule is the map",
+ "expected": "Table read with A(0°)=1, A(60°)>1, A(120°)>1, and linear-bond retention within 5% of 0.5526.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a91ccab6a6ca5a423e71c26b4724ba8c890bf301",
+    "path": "conformance/mesh/FLUID1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d7c627ecc2c3556ff25bc57972d309312669f876",
+    "path": "conformance/mesh/FLUID1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-06"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "PASS"
+}

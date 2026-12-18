@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.cryo_ho.s10_2.vs.g3_mbe3_corrects_mbe2",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.cryo_ho.s10_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ee4fd864ccb8f6a29cd694b4c2939a522e1ebdac03791738ceba00720554832c"
+  },
+  "at": "conformance/atomworld/CRYO_HO_PREREG.md, in the words: `|E_int_MBE3 − E_int| < |E_int_MBE2 − E_int|`\n  at the MBE2 worst point."
+ },
+ "clause": "G3 — MBE3 corrects MBE2",
+ "expected": "MBE3 residual is smaller than MBE2 residual at the MBE2 worst point.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fc7b6a062abe65237148c10c0a08e7f93510f858",
+    "path": "conformance/atomworld/CRYO_HO_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f471f6c71b934e5eae8214f718bd4dcb98ca1917",
+    "path": "conformance/atomworld/CRYO_HO_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "verdict": "VOID",
+ "why": "Guarding plant P2 did not fire (1.2x against a 10x bar), so the gate is void."
+}

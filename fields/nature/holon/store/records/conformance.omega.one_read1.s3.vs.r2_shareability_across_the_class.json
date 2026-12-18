@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.one_read1.s3.vs.r2_shareability_across_the_class",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.one_read1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "55bf02927c8e5ae58ead24b79b1736eb031509c4e45bf5378f53758d5b0d612c"
+  },
+  "at": "conformance/omega/ONE_READ1_STAKE.md, in the words: CLASS-BROKEN fires on R2 only if (i) a mode classed shareable fails G6 (e)'s identity `F_k(p) = cum_k(p)/Phi_k` at `10 rem`, or (ii) a mode is not shareable with `|D_k(15)|` at or above `1 %` of the mean `|D|`"
+ },
+ "clause": "R2 shareability across the class",
+ "expected": "Neither (i) nor (ii) fires at any (chi, s) point.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+    "path": "conformance/omega/ONE_READ1_STAKE.md",
+    "at": "the rule's words, first on record 2026-12-07"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c365fa3711bd400f2bdbc641df1d142902933bbf",
+    "path": "conformance/omega/ONE_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 18,
+  "finished": 18
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "neither fires"
+}

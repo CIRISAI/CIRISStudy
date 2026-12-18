@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.third_join1_amend.s4.vs.m_a_located_at_four_cells_forecast",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.third_join1_amend.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3781bf01bfbffc4ba2812b5a5a482932194f77f205432ba3798c99379c2c8d7f"
+  },
+  "at": "conformance/unify/THIRD_JOIN1_AMEND2.md, in the words: `m_1 = 1.3403`, `e_m` near `3e-4`; `m` near `1.417` at `0.9559`, `1.215` at `1.08333` and `1.032` at\n`1.23667`, each within `3 %`"
+ },
+ "clause": "m_a located at four cells (forecast)",
+ "expected": "m_1 near 1.3403 at a=1, the other three within 3% of 1.417, 1.215, 1.032, and the closing cell falling as m^-0.81.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f068887543ccbd5172132a5d3ea3242262c6a1bc",
+    "path": "conformance/unify/THIRD_JOIN1_AMEND2.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "47860e8fd88498c34a6cc825cbc6f4d7b64c948d",
+    "path": "conformance/unify/THIRD_JOIN1_AMEND_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-13"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

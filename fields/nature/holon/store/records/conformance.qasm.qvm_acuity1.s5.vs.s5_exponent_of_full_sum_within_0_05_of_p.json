@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_acuity1.s5.vs.s5_exponent_of_full_sum_within_0_05_of_p",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_acuity1.s5"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "55a52714e3104e4fd659b231150ae4d3980fe4d2",
+   "path": "conformance/qasm/QVM_ACUITY1_PREREG.md",
+   "at": "in the words: the published scaling `2^{0.396 t}` is the curve the full sum is checked against (measured exponent within `0.05` of it over `t = 8 … 28`)"
+  }
+ },
+ "clause": "S5 — exponent of full sum within 0.05 of published 2^{0.396 t}",
+ "expected": "Measured exponent lies within 0.05 of 0.396 over t=8..28.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "55a52714e3104e4fd659b231150ae4d3980fe4d2",
+    "path": "conformance/qasm/QVM_ACUITY1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "89b99d139d8863c6bf502da09694f314b3c087fd",
+    "path": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-21"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "unclear",
+ "why": "Branch-count exponent 0.3962 is within the band but the wall exponent 0.46 is outside it; the plan does not say which one is meant."
+}

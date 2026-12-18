@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.saturation3.s13.vs.g1_shard_invariance_by_split_mutation_pa",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.saturation3.s13"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "9d38fdab7d5fb53c0b8d80c39e31e14030e2f439e5790de5729e6c27318522c7"
+  },
+  "at": "conformance/atomworld/SATURATION3_PREREG.md, in the words: ReverseRegionOrder must NOT move the assembled table (measured: it does not), WorkerLocalWarmStart MUST move it"
+ },
+ "clause": "G1 shard invariance by split mutation pair (A2)",
+ "expected": "ReverseRegionOrder leaves the table unchanged and WorkerLocalWarmStart changes it.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "33f1575615dac43453ac92400866405ed737d115",
+    "path": "conformance/atomworld/SATURATION3_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e40ed8cec0941f4a4a9e06b0036827d6bf6fe2b5",
+    "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

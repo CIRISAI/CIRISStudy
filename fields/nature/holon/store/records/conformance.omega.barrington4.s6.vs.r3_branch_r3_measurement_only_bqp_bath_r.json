@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington4.s6.vs.r3_branch_r3_measurement_only_bqp_bath_r",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington4.s6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "75bdfcedcfcfa334fbd8d5d48d46550cb5e913d46acacc1df9b66c95a17fb0ad"
+  },
+  "at": "conformance/omega/BARRINGTON4_STAKE.md, in the words: `Z`-basis bath readout is state-independent (`<= tol_short`), `Y`-basis matches `E_{+-i} = (I -+ sin(2 g)(n . s_A))/2` (`<= tol_short`), Aaronson PP gadget under joint `(|0^n>, flag=1)`"
+ },
+ "clause": "R3 branch R3-MEASUREMENT-ONLY-BQP: bath readouts and Aaronson gadget",
+ "expected": "Z-readout state-independent, Y-readout matches POVM, P_post 0 vs 0.5, P_Born(YES)=2^-(2n-2) at n=4,6,8.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2b3c24d3b763c16db10986f6e31286c313327d01",
+    "path": "conformance/omega/BARRINGTON4_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5547b145ea3bbb42ef54d52c32d1279d739d046",
+    "path": "conformance/omega/BARRINGTON4_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

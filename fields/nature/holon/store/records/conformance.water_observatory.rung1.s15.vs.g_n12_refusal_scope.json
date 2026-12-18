@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.rung1.s15.vs.g_n12_refusal_scope",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.rung1.s15"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5f9b5be2b2fdbe7f000189014025118a57fa235f73efad0c1ae5d128e3d700c0"
+  },
+  "at": "conformance/water_observatory/RUNG1_PREREG.md, in the words: A trajectory whose scene holds no oxygen, or fewer than\n  2 oxygens, is REFUSED by name — not passed and not failed"
+ },
+ "clause": "G-N12 refusal scope",
+ "expected": "Hydrogen-arm trajectories are refused by name, not passed or failed.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a8c2c9ae5c648fc3e9b7dd047889754474fd8a74",
+    "path": "conformance/water_observatory/RUNG1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a32202cfe8ae1ddaf98f93818e69be8699a39b11",
+    "path": "conformance/water_observatory/RUNG1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "REFUSED"
+}

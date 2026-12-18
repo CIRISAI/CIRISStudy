@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington1.s2_2.vs.plant_x_as_quarter_turn_must_fail_p1_and",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington1.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "fc1c1d1df91c4474fc32536c1434a7798e3fe1a2a7ba9c770fca8d725533e965"
+  },
+  "at": "conformance/omega/BARRINGTON1_STAKE.md, in the words: `x` replaced by `U` at `m = (0, 0, 4)`, the quarter-turn. P1 must fail (the commutator is then `-1`), and the depth-1 program built from the planted `x` must fail P2"
+ },
+ "clause": "Plant: x as quarter-turn must fail P1 and P2",
+ "expected": "With the quarter-turn x, P1 fails and the depth-1 program fails P2.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "59f0b2ced735ea313f85d85bcbaa53f9aa23a804",
+    "path": "conformance/omega/BARRINGTON1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "92f12f2775b666dcbe18c90f4bbfa578efd1b048",
+    "path": "conformance/omega/BARRINGTON1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

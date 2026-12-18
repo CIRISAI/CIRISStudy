@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.frame_join1.s3.vs.p_v_relation_with_v_246_gev_must_land_ou",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.frame_join1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6"
+  },
+  "at": "conformance/omega/FRAME_JOIN1_STAKE.md, in the words: It must land outside `[1/2, 2]`: it does for every `r < 1.9976`, and for `r >= 1.9976` the plant does not discriminate and is reported as a failed plant."
+ },
+ "clause": "P-v: relation with v = 246 GeV must land outside the band",
+ "expected": "r/3.995 falls outside [0.5, 2].",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "98cae98db870b0bade1ac94b317140029ae88611",
+    "path": "conformance/omega/FRAME_JOIN1_STAKE.md",
+    "at": "the rule's words, on record 2026-11-29"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d37bc2cd9941f312dc22dfbfc9d4cadb0b2b09a8",
+    "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fired"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.drift1_part1.s2_10.vs.tb3_reflected_velocity_is_minus_the_tran",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.drift1_part1.s2_10"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "9d6a1e5a30d3506d17c2fad44eeef24825bdab651a6a857bb5dbbd326b83163d"
+  },
+  "at": "conformance/omega/DRIFT1_AMEND1.md, in the words: TB3: the reflected part's velocity is minus the transmitted part's to `1e-9` in each component. Branches: TB-RETRACES; TB-TURNS"
+ },
+ "clause": "TB3 reflected velocity is minus the transmitted",
+ "expected": "Reflected velocity equals minus the transmitted velocity to 1e-9 per component.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "737eeee62dffea9f66866f5deeaf149107e92b54",
+    "path": "conformance/omega/DRIFT1_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fafcfe74394de1d8533832569da0a3a78a00aa91",
+    "path": "conformance/omega/DRIFT1_RESULTS_PART1.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "TB-RETRACES"
+}

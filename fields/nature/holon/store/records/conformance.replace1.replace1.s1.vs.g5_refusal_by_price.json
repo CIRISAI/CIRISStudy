@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.replace1.replace1.s1.vs.g5_refusal_by_price",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.replace1.replace1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a9906d0cb5ac5eacf9f0f883fbc4949a2e75feff57791130287abf9f72d659dc"
+  },
+  "at": "conformance/replace1/REPLACE1_PREREG.md, in the words: With the budget set BELOW a carried block's increment (e.g. `β = 0` on the hydrodynamic block), the tier REFUSES by name to drop it and reports the price"
+ },
+ "clause": "G5 — refusal by price",
+ "expected": "Tier refuses to drop a block whose increment exceeds budget and reports the price.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "185520421b1bd5edbe2a4212db8b290ea97a0b01",
+    "path": "conformance/replace1/REPLACE1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "80e23a1224cf10827f01d7689791100859552374",
+    "path": "conformance/replace1/REPLACE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-26"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

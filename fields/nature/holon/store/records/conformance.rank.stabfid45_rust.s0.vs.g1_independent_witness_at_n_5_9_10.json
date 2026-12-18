@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.rank.stabfid45_rust.s0.vs.g1_independent_witness_at_n_5_9_10",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.rank.stabfid45_rust.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "aeab92df6cbf973e433f9a076ce041f2e8e0bec0bebaa96d96af8b7b9ea87d1f"
+  },
+  "at": "conformance/rank/STABFID45_PREREG.md, in the words: Each witness (from the programs' argmax, or from G2's brute force at `n = 5`) is expanded into an explicit `2^n`-vector over `Z[i]` and certified"
+ },
+ "clause": "G1 independent witness at n=5,9,10",
+ "expected": "Every witness certified as a stabilizer state with exact overlap equal to the program's claimed value.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "309083129f34cd865958c57fad0ae91a298af709",
+    "path": "conformance/rank/STABFID45_PREREG.md",
+    "at": "the rule's words, on record 2026-11-29"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ba03fc2ba7c4632e1e91e8522e253afd67c07523",
+    "path": "conformance/rank/STABFID45_RUST_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-29"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 7
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "certified"
+}

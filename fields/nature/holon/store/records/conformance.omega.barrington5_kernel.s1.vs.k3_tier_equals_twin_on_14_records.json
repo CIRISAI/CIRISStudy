@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington5_kernel.s1.vs.k3_tier_equals_twin_on_14_records",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington5_kernel.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "4adb54173a4dae119ea9599e9d2b2fbc7ec0820001a05d9c47f296be60752726"
+  },
+  "at": "conformance/omega/BARRINGTON5_AMEND1.md, in the words: K equals T in kernel mode on all 14 records, bit for bit (EXACT: `0` differing digests)."
+ },
+ "clause": "K3 tier equals twin on 14 records",
+ "expected": "0 differing digests across 14 records.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1219d529995550cc6033152468130a3a2be1aa03",
+    "path": "conformance/omega/BARRINGTON5_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5113435a1504fb41dbb327009644b6615c7fedb2",
+    "path": "conformance/omega/BARRINGTON5_KERNEL_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 14,
+  "finished": 14
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "EXACT"
+}

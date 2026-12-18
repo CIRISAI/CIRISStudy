@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.offset1.s1.vs.p4_sign_of_offset_is_a_mirror",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.offset1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "4ff427d3a6c13582a77f5ce6502b8d1e8943659832d2df1e5d54dd81ac1ff9f9"
+  },
+  "at": "conformance/omega/OFFSET1_STAKE.md, in the words: For `d` in `{1/8, 1/4}`, at every mode, `tr U_{-d}(k1, k2, k3) = tr U_d(-k1, k2, k3)` exactly."
+ },
+ "clause": "P4 sign of offset is a mirror",
+ "expected": "The trace identity holds exactly at every mode for the two d.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9093b91bed73082540b2540f0ae5f7700ffa7341",
+    "path": "conformance/omega/OFFSET1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "be948dc909e36dd1947cd7d326c248b9792c20de",
+    "path": "conformance/omega/OFFSET1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "held"
+}

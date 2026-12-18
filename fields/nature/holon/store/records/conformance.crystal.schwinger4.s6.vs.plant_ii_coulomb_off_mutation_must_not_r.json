@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.schwinger4.s6.vs.plant_ii_coulomb_off_mutation_must_not_r",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.schwinger4.s6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2ea911ff70babfdb1c3e9a24a1ab463d4a56b4b557e2bc3d6ebf8df002e94e15"
+  },
+  "at": "conformance/crystal/SCHWINGER4_PREREG.md, in the words: G1 must NOT return branch (a): either `R² < 0.99` or `κ_fit` outside the\nband."
+ },
+ "clause": "Plant (ii) coulomb-off mutation must not return branch (a)",
+ "expected": "Under the coulomb-off mutation at x=4, G1 does not read branch (a), and |V(2)| exceeds 1e-3.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a0de3699fc784c21c862fcd43cbd36b083d8761e",
+    "path": "conformance/crystal/SCHWINGER4_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a56c46139a958a8a344753d185669bd0a7f45f4a",
+    "path": "conformance/crystal/SCHWINGER4_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 28,
+  "finished": 28
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "branch (b)"
+}

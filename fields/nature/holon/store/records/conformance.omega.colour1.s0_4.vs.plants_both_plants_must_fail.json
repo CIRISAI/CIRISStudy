@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.colour1.s0_4.vs.plants_both_plants_must_fail",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.colour1.s0_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5a045e26d9b137d9e34bc9b95c6be2791f4f243170a4fa81f38a5d136141f4d8"
+  },
+  "at": "conformance/omega/COLOUR1_STAKE.md, in the words: (i) Colours made by turning the READ's place and not the beat (colour `c` read at\n  `5 c` in beat `ABC`): K1 must fail. (ii) The drive turned with the beat (colour `c` driven on the\n  axis that the turn carries axis 1 to): the three colours are then one, and K2 must fail."
+ },
+ "clause": "Plants: both plants must fail",
+ "expected": "Plant (i) fails K1 and plant (ii) fails K2.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "779565b2b749831ad0d658363613c60609be17d0",
+    "path": "conformance/omega/COLOUR1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b1fd7bef801d13ca022f16da01a65467c641d1d4",
+    "path": "conformance/omega/COLOUR1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "failed as required"
+}

@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.acd.acd1.s3_2.vs.s2_exp_1_a_vs_c_on_u_mass",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.acd.acd1.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7b49f384e39fb9f97b89bf5a3897dc5768ae581b15e635b8ca87f49f717f77c8"
+  },
+  "at": "conformance/acd/ACD1_PREREG.md, in the words: In `R1`, `>= 1` structural candidate (at `d = 1` or `d = 2`) is `Carried` on `u_mass` with `frac_defect_reduced >= 0.10`, while `0` structural candidates are `Carried` on `u_mass` in control `R0`."
+ },
+ "clause": "S2 Exp 1 A″ vs C on u_mass",
+ "expected": "At least 1 candidate carried in R1 with defect reduction >= 0.10 and 0 carried in R0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b3817511269a8cea7bc1396e56b4e41734e0b234",
+    "path": "conformance/acd/ACD1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9454b5e3c922ddd6bcf4e14168c8147685002c86",
+    "path": "conformance/acd/ACD1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "FAILED",
+ "why": "The R0 control formed patterns and leaked a carried candidate, var_v."
+}

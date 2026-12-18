@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.rank.qvm_rank1.s1_2.vs.g2_controls_at_m_4_and_m_6_recovered_wit",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.rank.qvm_rank1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a98ee741b6d139e8c87196691e0e97bb1a9e3ba908ee0257d16a5244c6be3b04"
+  },
+  "at": "conformance/rank/QVM_RANK1_PREREG.md, in the words: The same pipeline, told nothing, recovers a rank-4 witness of `|H⟩^{⊗4}` and a rank-6 witness of `|H⟩^{⊗6}` (any member of their symmetry classes), each accepted by the referee."
+ },
+ "clause": "G2 — controls at m=4 and m=6 recovered within an hour",
+ "expected": "Both controls recovered within an hour and accepted by the referee.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ed4085dceb4e8f6a38d5175b9a129d315f79125d",
+    "path": "conformance/rank/QVM_RANK1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-24"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "58924a90e1e7eca718859577639f5ac631df68e2",
+    "path": "conformance/rank/QVM_RANK1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-24"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met",
+ "why": "Met only via the V-split, not the named annealer, which failed at m=6; cumulative about 29 min."
+}

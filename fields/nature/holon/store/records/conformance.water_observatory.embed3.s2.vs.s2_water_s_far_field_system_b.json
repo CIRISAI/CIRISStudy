@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.embed3.s2.vs.s2_water_s_far_field_system_b",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.embed3.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6814a957071d538fa0cd34d83f97c50b9e2e3877f9007ae96a6fc6d183cf783b"
+  },
+  "at": "conformance/water_observatory/EMBED3_PREREG.md, in the words: `ρ_q ≤ 0.25` at 5.0, 6.0 and 8.0 Å with the absolute residual non-increasing across consecutive far nodes or below `1e-8` Ha"
+ },
+ "clause": "S2 — water's far field (System B)",
+ "expected": "ρ_q ≤ 0.25 at 5, 6, 8 Å with residual non-increasing or below 1e-8 Ha, so branch (a).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "52763180773d19bee2b6c49ac338ae06e61b8a1a",
+    "path": "conformance/water_observatory/EMBED3_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1f0055901834e247fb252cf0e136a5e9726288b5",
+    "path": "conformance/water_observatory/EMBED3_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "branch (a)"
+}

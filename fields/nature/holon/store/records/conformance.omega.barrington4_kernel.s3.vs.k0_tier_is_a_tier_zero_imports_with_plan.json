@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington4_kernel.s3.vs.k0_tier_is_a_tier_zero_imports_with_plan",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington4_kernel.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "aa83edd08d7c1322ee296a102843fe8b19535ddb20ac83ab7d2d40082d8121a9"
+  },
+  "at": "conformance/omega/BARRINGTON4_AMEND1.md, in the words: `b4.wasm` validates in the regime above and imports nothing (`0` imports, EXACT)."
+ },
+ "clause": "K0 tier is a tier (zero imports) with plant P-K0",
+ "expected": "b4.wasm validates and has 0 imports; the plant with one import must turn K0 red.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f9500a7b83c4329abde37fcc74a9aad9944af745",
+    "path": "conformance/omega/BARRINGTON4_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b22effa8a9c32fc131acdf2824cd05689cf03406",
+    "path": "conformance/omega/BARRINGTON4_KERNEL_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "GREEN"
+}

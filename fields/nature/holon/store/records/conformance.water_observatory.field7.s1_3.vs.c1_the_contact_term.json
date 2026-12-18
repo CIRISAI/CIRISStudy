@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field7.s1_3.vs.c1_the_contact_term",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field7.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "db40c8b84a1a4dee631cf6ca7088a6ea297c1ec4713775640d9834cce8d4ca11"
+  },
+  "at": "conformance/water_observatory/FIELD7_PREREG.md, in the words: per point\n  `|remainder − fit| ≤ max(0.25·|ΔE_exact|, 5e-4)` on at least seven of nine, the misses\n  named."
+ },
+ "clause": "C1 — the contact term",
+ "expected": "The contact term fits at least seven of nine exact points within tolerance.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4bbba026eed5a6633795778f3a4af014cf78baf9",
+    "path": "conformance/water_observatory/FIELD7_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d8cd8d9a25e8643e1caeff7b3dc9d9a2a018e70",
+    "path": "conformance/water_observatory/FIELD7_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 9,
+  "finished": 9
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "8 of 9"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field9.s1.vs.s1_wall_where_the_dynamics_go",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field9.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3e150b9a0bbe33e4dda6d15242495a057d2404bcb820aae3fd97cb578a159bf7"
+  },
+  "at": "conformance/water_observatory/FIELD9_PREREG.md, in the words: **(a)** all 48 within the derived tolerance. **(b)** at least 38 (80 %) within, misses named. **(c)** fewer ⇒ VOID: the arms do not run."
+ },
+ "clause": "S1 — wall where the dynamics go",
+ "expected": "At least 38 of 48 readings within the derived tolerance (all 48 for branch a).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "29e525bd03ab356bff794993511867ba8ef3d46e",
+    "path": "conformance/water_observatory/FIELD9_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3fa29af5e08d512d7f9568faed88d8fc65b55cfe",
+    "path": "conformance/water_observatory/FIELD9_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 48,
+  "finished": 48
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "branch (b)"
+}

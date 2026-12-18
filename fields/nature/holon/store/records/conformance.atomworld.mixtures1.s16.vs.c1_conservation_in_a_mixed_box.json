@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.mixtures1.s16.vs.c1_conservation_in_a_mixed_box",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.mixtures1.s16"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "536b721db48c5a2062cbef9605daf25d89e055575da06f5532d18c3f8f0fdd40"
+  },
+  "at": "conformance/atomworld/MIXTURES1_PREREG.md, in the words: energy drift <= the derived bound with the curvature envelope taken over ALL active tables and per-species masses in every mode; momentum gate unchanged."
+ },
+ "clause": "C1 — conservation in a mixed box",
+ "expected": "Energy drift stays within the derived bound and the momentum gate holds in a mixed box.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1f2e3e078a613b9b28339b9c9ffb812ae6b7690b",
+    "path": "conformance/atomworld/MIXTURES1_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "090508b7576cf8ee833fc9fd6554933ba3f28328",
+    "path": "conformance/atomworld/MIXTURES1_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

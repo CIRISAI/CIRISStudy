@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.carrier_v2.s15.vs.f2_route_cells_taken_at_n_402_with_3_cel",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.carrier_v2.s15"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "0d0f4be8b866c081f6bbc3860b9b14d3c7de5948e7c6a9eb8515def3beee5d09"
+  },
+  "at": "conformance/atomworld/CARRIER_V2_PREREG.md, in the words: `Route::Cells` is reported as TAKEN at N = 402, with ≥ 3 cells on every axis."
+ },
+ "clause": "F2 — Route::Cells taken at N=402 with ≥3 cells per axis",
+ "expected": "At N=402 the Cells route is taken with at least 3 cells on every axis.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7bd3df064cc8cd01824b04aa7881976dc6b28754",
+    "path": "conformance/atomworld/CARRIER_V2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "39dbe79baf4921cf25ef65c03feff2a269b08661",
+    "path": "conformance/atomworld/CARRIER_V2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "failed",
+ "why": "Route was Complete with 1x1x1 cells at N=402."
+}

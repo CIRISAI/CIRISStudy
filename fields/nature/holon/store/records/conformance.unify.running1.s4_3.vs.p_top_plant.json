@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.running1.s4_3.vs.p_top_plant",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.running1.s4_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2e090fe4e63427861da36a97643613ccdc643c10e71d95f0c1f795dbb3b39752"
+  },
+  "at": "conformance/unify/RUNNING1_STAKE.md, in the words: `1/alpha_3` must fall, by an amount in `[0.02, 0.07]`."
+ },
+ "clause": "P-top plant",
+ "expected": "Halving the top term lowers 1/alpha_3 at 1.35e16 by 0.02 to 0.07.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "da12675643f8fb4a87291162817d3273a0a83841",
+    "path": "conformance/unify/RUNNING1_STAKE.md",
+    "at": "the rule's words, on record 2026-11-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a66d37c0adcf3a6bd081cf9f0806ba8b821e573d",
+    "path": "conformance/unify/RUNNING1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "held"
+}

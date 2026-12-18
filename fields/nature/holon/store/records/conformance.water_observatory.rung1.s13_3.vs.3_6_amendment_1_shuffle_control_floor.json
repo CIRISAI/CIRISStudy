@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.rung1.s13_3.vs.3_6_amendment_1_shuffle_control_floor",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.rung1.s13_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5f9b5be2b2fdbe7f000189014025118a57fa235f73efad0c1ae5d128e3d700c0"
+  },
+  "at": "conformance/water_observatory/RUNG1_PREREG.md, in the words: The bar is `max(p_null_p95, 0.05)`, and the verdict is VOID (no separation) iff\n> `p_data > bar`."
+ },
+ "clause": "§3.6/AMENDMENT-1 shuffle control floor",
+ "expected": "Void for no separation iff the data pool rate exceeds max(null 95th percentile, 0.05).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a8c2c9ae5c648fc3e9b7dd047889754474fd8a74",
+    "path": "conformance/water_observatory/RUNG1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a32202cfe8ae1ddaf98f93818e69be8699a39b11",
+    "path": "conformance/water_observatory/RUNG1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "The floor was never reached because no structure reached the window."
+}

@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.drift2.s1_2.vs.g_m0_frozen_region_over_ticks",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.drift2.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a809f116cc582648c5a8c4d72a6b941c507a1df7f431c31fb02a467ffbefda31"
+  },
+  "at": "conformance/omega/DRIFT2_AMEND1.md, in the words: `||U_0^t psi - psi||` for `t = 1, 4, 16, 64, 1024`."
+ },
+ "clause": "G-M0: frozen region over ticks",
+ "expected": "Frozen core stays within bars at t up to 1024.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9a9862364497a445a974ad28aeb20774527f15e3",
+    "path": "conformance/omega/DRIFT2_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3a978554ba910b78551e353442fe430a7c948525",
+    "path": "conformance/omega/DRIFT2_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 5, and the statement does not say how many finished"
+ },
+ "state": "unfinished",
+ "why": "Did not finish in 9 hours."
+}

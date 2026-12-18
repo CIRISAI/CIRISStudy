@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.saturation1.s8.vs.r1_50_digit_trimer_referee",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.saturation1.s8"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c39035937d07b69f2e66a239a69d118076f2c2ebb1d96585b19836a9ffe9836e"
+  },
+  "at": "conformance/atomworld/SATURATION1_PREREG.md, in the words: the engine's f64 H3 FCI energies match an independent Python/mpmath referee at ≤ 1e-10 Ha on a staked set of ≥ 64 geometries spanning the domain"
+ },
+ "clause": "R1 — 50-digit trimer referee",
+ "expected": "Engine H3 energies match the referee to at most 1e-10 Ha on at least 64 geometries.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "482da680c2e63e56f18d926dd13eb215544e6c53",
+    "path": "conformance/atomworld/SATURATION1_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "55b6c65e2bebb1dacdf2d7b9e0f43ac342b5b031",
+    "path": "conformance/atomworld/SATURATION1_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 64,
+  "finished": 68
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "holds"
+}

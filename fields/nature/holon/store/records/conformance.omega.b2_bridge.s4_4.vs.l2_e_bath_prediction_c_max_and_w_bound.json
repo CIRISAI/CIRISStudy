@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.b2_bridge.s4_4.vs.l2_e_bath_prediction_c_max_and_w_bound",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.b2_bridge.s4_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "86eb6851a3c98277834fae9202865351a87fb1aeae6f7c6420edb8fccb1e2174"
+  },
+  "at": "conformance/omega/B2_BRIDGE_STAKE.md, in the words: Under Extension E-BATH at the derived couplings `g_S1R(T)`: `C_max(K(g_S1R(T))) = sin(2 g_S1R(T)) > tol_Cmax = 1e-6` for all four `T`"
+ },
+ "clause": "L2 E-BATH prediction: C_max and W bound",
+ "expected": "C_max above 1e-6 and W error at most g/2 for all four T.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "33794853800a4a753a5e786120109852b3a2d193",
+    "path": "conformance/omega/B2_BRIDGE_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c82466adfa8dec6cedb03f54f51d7eec2de88e66",
+    "path": "conformance/omega/B2_BRIDGE_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

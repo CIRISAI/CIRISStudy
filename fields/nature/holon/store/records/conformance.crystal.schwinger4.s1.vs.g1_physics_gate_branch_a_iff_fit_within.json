@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.schwinger4.s1.vs.g1_physics_gate_branch_a_iff_fit_within",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.schwinger4.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2ea911ff70babfdb1c3e9a24a1ab463d4a56b4b557e2bc3d6ebf8df002e94e15"
+  },
+  "at": "conformance/crystal/SCHWINGER4_PREREG.md, in the words: with `R² ≥ 0.99`, **branch (a)** iff `κ_fit ∈ [0.8, 1.2] · κ_pred`; **branch (b)** iff `κ_fit < 0.8 · κ_pred`; **branch (c)** iff `κ_fit > 1.2 · κ_pred`"
+ },
+ "clause": "G1 — physics gate, branch (a) iff κ_fit within [0.8,1.2]·κ_pred, R²≥0.99",
+ "expected": "Branch (a) on both columns: κ_fit within 0.8 to 1.2 of κ_pred with R² at least 0.99.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a0de3699fc784c21c862fcd43cbd36b083d8761e",
+    "path": "conformance/crystal/SCHWINGER4_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a56c46139a958a8a344753d185669bd0a7f45f4a",
+    "path": "conformance/crystal/SCHWINGER4_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "branch (a)"
+}

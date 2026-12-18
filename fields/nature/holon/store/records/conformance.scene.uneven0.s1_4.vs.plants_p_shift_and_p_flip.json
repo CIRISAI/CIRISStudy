@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.uneven0.s1_4.vs.plants_p_shift_and_p_flip",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.uneven0.s1_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7d2bbf8d739fcfed3ac50cd50931e5e9bd48979a0fd168f52d8fc8536aa9d8a4"
+  },
+  "at": "conformance/scene/UNEVEN0_PREREG.md, in the words: **P-SHIFT.** G0 run with every pixel assigned one column east: part 2 must fail."
+ },
+ "clause": "Plants P-SHIFT and P-FLIP",
+ "expected": "P-SHIFT fails G0 part 2; P-FLIP keeps part 1 and fails part 2.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b796a922a18d9ba5f3a5722f92369d69c066ccb8",
+    "path": "conformance/scene/UNEVEN0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "54c39e05ce41c4e238f8abc05c33bcd8aa823832",
+    "path": "conformance/scene/UNEVEN0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "fired with frozen values"
+}

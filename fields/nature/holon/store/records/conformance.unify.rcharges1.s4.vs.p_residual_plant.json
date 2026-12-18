@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.rcharges1.s4.vs.p_residual_plant",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.rcharges1.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d8588686580b0ceca58722364c17f8e51cd28aab78cf6a7929b43cc618f80469"
+  },
+  "at": "conformance/unify/RCHARGES1_STAKE.md, in the words: At the texture `(9, 2, 7, 1, 3)` the full group forbids the proton operator (`4q = 8 != 2 mod 9`) and the surviving `Z_3^R` allows it (`8 = 2 mod 3`)."
+ },
+ "clause": "P-residual plant",
+ "expected": "At (9,2,7,1,3) the full group forbids the proton operator but the surviving Z_3^R allows it.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0fb96e730b751626512f35ef3373ff4ecc46f228",
+    "path": "conformance/unify/RCHARGES1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1aaea5198826e7c53cb409ebe670105c89409015",
+    "path": "conformance/unify/RCHARGES1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "pass"
+}

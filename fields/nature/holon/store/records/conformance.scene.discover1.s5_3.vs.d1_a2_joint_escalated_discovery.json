@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.discover1.s5_3.vs.d1_a2_joint_escalated_discovery",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.discover1.s5_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f7aa6075e5d6b0f6a0daa32ce13acc9415f1e6e5a10b3997a95a9e2b5d462be0"
+  },
+  "at": "conformance/scene/DISCOVER1_AMENDMENT_2.md, in the words: Top-3 carried `d = 2` pairs `(p, q)` (contributing up to `6` constituent modes) achieve recall `>= 3/5` (`>= 60%`) on the true supercritical top-5 breakdown modes AND strictly beat `d = 1` (`recall_d2 > recall_d1`)."
+ },
+ "clause": "D1-A2 - joint-escalated discovery",
+ "expected": "d=2 recall at least 3/5 and strictly above d=1 recall.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5acdf5d177ffa87095bb859f1721b51246b013b3",
+    "path": "conformance/scene/DISCOVER1_AMENDMENT_2.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1179e7472ae42def2bba6882fe4608343cda470e",
+    "path": "conformance/scene/DISCOVER1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "KILLED"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.dial2.s2_2.vs.e2_constant_drive_linear_when_weak",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.dial2.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "088fd3d8ea2ef6121332a2c269e0a0afe12b1fae446c70ceefcf84a6b49f6552"
+  },
+  "at": "conformance/omega/DIAL2_STAKE.md, in the words: the largest `|ds_i|` at `eps = 0.01`\n  is between 1.6 and 2.4 times its value at `eps = 0.005`, with the same sign"
+ },
+ "clause": "E2 constant drive linear when weak",
+ "expected": "Ratio of largest shift at eps 0.01 to that at 0.005 is between 1.6 and 2.4 with the same sign.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4f5bea48eb440255d7ad12b2d67c3a260e9bf25c",
+    "path": "conformance/omega/DIAL2_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b1fd7bef801d13ca022f16da01a65467c641d1d4",
+    "path": "conformance/omega/DIAL2_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "E2 holds"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.first_heat1_amend1.s1.vs.amended_not_read_rule_for_b3_rows_u_0_99",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.first_heat1_amend1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "0d420bae1d025fe91fcb4d9203decbfdc215367c012820cfcfbe9d8366c03ef9"
+  },
+  "at": "conformance/omega/FIRST_HEAT1_AMEND1.md, in the words: **If `U < 0.9977`, the row is read as B3**, and the failing cells are still listed. If `U >= 0.9977`, the row stays NOT READ."
+ },
+ "clause": "Amended NOT READ rule for B3 rows (U < 0.9977)",
+ "expected": "A row whose provisional branch is B3 is read as B3 if the bound U is below 0.9977, otherwise it stays NOT READ.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0c94daba988020df13fe46356ee245dff5a9f1bf",
+    "path": "conformance/omega/FIRST_HEAT1_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ac85480316cd747be0b70bcf453b7cc5cf9b6dcc",
+    "path": "conformance/omega/FIRST_HEAT1_AMEND1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-06"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "B3"
+}

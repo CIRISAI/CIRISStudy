@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.rcharges1.s4.vs.p_count_plant",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.rcharges1.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d8588686580b0ceca58722364c17f8e51cd28aab78cf6a7929b43cc618f80469"
+  },
+  "at": "conformance/unify/RCHARGES1_STAKE.md, in the words: at `(6, 1, 0)` it is `(3, 1)` and A5 fails (`2 != 0 mod 3`)."
+ },
+ "clause": "P-count plant",
+ "expected": "At (6,1,0), (A_3,A_2) is (3,1) and A5 fails.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0fb96e730b751626512f35ef3373ff4ecc46f228",
+    "path": "conformance/unify/RCHARGES1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1aaea5198826e7c53cb409ebe670105c89409015",
+    "path": "conformance/unify/RCHARGES1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "pass"
+}

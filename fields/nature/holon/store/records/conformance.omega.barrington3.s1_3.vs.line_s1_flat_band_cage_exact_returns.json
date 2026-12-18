@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington3.s1_3.vs.line_s1_flat_band_cage_exact_returns",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington3.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "637616358b62b2f810f67400b909667c63b800e591127c37a5f884b6443c0f3a"
+  },
+  "at": "conformance/omega/BARRINGTON3_STAKE.md, in the words: at `t = 1`, `F_cage |8, 0> = (1/2)(|9, 0> - i |9, 1> - |7, 0> - i |7, 1>)`, giving exact weights `(0.5, 0, 0.5)` at `x = (7, 8, 9)` (`0` at `x = 8`); at `t = 2`, `-|x = 8, s = 0>` EXACT"
+ },
+ "clause": "Line S1 – flat-band cage exact returns",
+ "expected": "Weights (0.5,0,0.5) at t=1, -|8,0> at t=2, +|8,0> at t=4, all exact.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b890ec6907b3ba187e15d756d2ae7c07b1f4dcb2",
+    "path": "conformance/omega/BARRINGTON3_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "eb40d359f1ed657e47362565e8250d0a74060e90",
+    "path": "conformance/omega/BARRINGTON3_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 3, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

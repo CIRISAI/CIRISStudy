@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.drive_program1.s1_6.vs.l3_drive_against_the_kick_a_b_c",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.drive_program1.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3b6fdd841364e2aaaa901888ea7277b8af15bb8cee773086648ed7fa4fad2708"
+  },
+  "at": "conformance/omega/DRIVE_PROGRAM1_STAKE.md, in the words: each of the 15 frames is reached by the drive with D3's setting, the mode unchanged: 172,800 driven frames, each equal to `frames_exact::frame` at the X2 mode. EXACT."
+ },
+ "clause": "L3 drive against the kick (a),(b),(c)",
+ "expected": "The drive gives the kick's 15 frames exactly from all 11,520 U8 starts (172,800 frames), by mode from no other start, and all 32,768 frames from (1,1,1).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "344bd2e963e86b49debeff3b0a9f265d1c12027a",
+    "path": "conformance/omega/DRIVE_PROGRAM1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "04125facc54449e4c353cbbcb7f32f4d2bcd47d3",
+    "path": "conformance/omega/DRIVE_PROGRAM1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 172800,
+  "finished": 172800
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "L3-SAME"
+}

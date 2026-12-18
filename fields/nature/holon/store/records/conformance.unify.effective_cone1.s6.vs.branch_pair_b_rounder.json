@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.effective_cone1.s6.vs.branch_pair_b_rounder",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.effective_cone1.s6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "741eabc504b3104dbb30d6e6a8c7a7a8f54e562fc8aa548ce99b2d028153b227"
+  },
+  "at": "conformance/unify/EFFECTIVE_CONE1_STAKE.md, in the words: Both `PAIR_A` and `PAIR_B` pass `G-EC1` ($< 10^{-8}$ axis anisotropy), and `PAIR_B`'s diagonal-to-axis discrepancy $|\\kappa_n - \\kappa_x|/|\\kappa_x|$ is strictly smaller than `PAIR_A`'s at $L = 6$"
+ },
+ "clause": "Branch PAIR-B-ROUNDER",
+ "expected": "PAIR_B has strictly smaller diagonal deviation than PAIR_A.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3b31f2202b7418cd0d721e827e0fbd9634fb242f",
+    "path": "conformance/unify/EFFECTIVE_CONE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-15"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "731422af7fb4e414701465e7eeee778346838009",
+    "path": "conformance/unify/EFFECTIVE_CONE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-15"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "PAIR-B-ROUNDER",
+ "why": "Fires only under Amendment 2; the original configuration was NOT-READ."
+}

@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.gf2a_qcd2.s19_2.vs.g2_two_baryon_interaction_short_ranged",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.gf2a_qcd2.s19_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8a079d7ba26cb839ed74d264bc75146648f1b7adf16cc29a4edd8acb824b9feb"
+  },
+  "at": "conformance/crystal/GF2A_QCD2_PREREG.md, in the words: `|U_BB(x, N)|` DECREASES with N over the DMRG ladder and its ratio between successive N is at most 0.75."
+ },
+ "clause": "G2 — two-baryon interaction short-ranged",
+ "expected": "|U_BB| falls with N with successive ratios at most 0.75.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4d7625345ecfedc0cdb18f52f6fd23dc5c48ddef",
+    "path": "conformance/crystal/GF2A_QCD2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b5801484cbfe8ba1d65193c9449c99dc6915556e",
+    "path": "conformance/crystal/GF2A_QCD2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-03"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "The volume ladder was not run to volume; G2 stays unread."
+}

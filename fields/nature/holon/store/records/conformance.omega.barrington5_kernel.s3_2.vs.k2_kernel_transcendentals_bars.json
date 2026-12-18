@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington5_kernel.s3_2.vs.k2_kernel_transcendentals_bars",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington5_kernel.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "4adb54173a4dae119ea9599e9d2b2fbc7ec0820001a05d9c47f296be60752726"
+  },
+  "at": "conformance/omega/BARRINGTON5_AMEND1.md, in the words: within `4e-16` absolute (L1's own trig bar, `SPEC_L1.md` section 9, LG2(a), on `|x| <= 20`). `exp`, `acos` and `log2` at every argument: within `4 ulp`"
+ },
+ "clause": "K2 kernel transcendentals bars",
+ "expected": "sin/cos within 4e-16, others within 4 ulp; census periods differ on 0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1219d529995550cc6033152468130a3a2be1aa03",
+    "path": "conformance/omega/BARRINGTON5_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5113435a1504fb41dbb327009644b6615c7fedb2",
+    "path": "conformance/omega/BARRINGTON5_KERNEL_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "GREEN"
+}

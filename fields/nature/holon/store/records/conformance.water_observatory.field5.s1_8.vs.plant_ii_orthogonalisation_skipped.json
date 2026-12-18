@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field5.s1_8.vs.plant_ii_orthogonalisation_skipped",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field5.s1_8"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7979a8de4af7492034e34e51d7ded7c1e4a2839c0a4e6bf735aad709708b21d0"
+  },
+  "at": "conformance/water_observatory/FIELD5_PREREG.md, in the words: G-H0's full CI must miss the record by `≥ 1e-2` hartree."
+ },
+ "clause": "Plant (ii) — orthogonalisation skipped",
+ "expected": "G-H0 full CI misses the record by at least 1e-2 hartree.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1888798d1fd32e21e35ad06dac1c0be192455662",
+    "path": "conformance/water_observatory/FIELD5_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d8cd8d9a25e8643e1caeff7b3dc9d9a2a018e70",
+    "path": "conformance/water_observatory/FIELD5_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fires"
+}

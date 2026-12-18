@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.view_search.s1_2.vs.s3_fourier_view_near_optimal_cell_view_b",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.view_search.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e27605affa3dca5f8bed3c9c29e18fc4ab87b63b2936ab4f640e72f1c8e60bd3"
+  },
+  "at": "conformance/water_observatory/VIEW_SEARCH_PREREG.md, in the words: the 24-mode Fourier view's fraction `≥ 0.8` of the bound at `k = 24`; the `2×2×2` cell view's fraction is BELOW the Fourier view's at equal `k` (its top 24 against the bound's top 24)."
+ },
+ "clause": "S3 — Fourier view near-optimal, cell view below it at equal k",
+ "expected": "Fourier 24-mode fraction at least 0.8 of the bound and the cell view's fraction below it at equal k = 24.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f9f3f735b316c6cc2c42ec1c3c501e374318fa53",
+    "path": "conformance/water_observatory/VIEW_SEARCH_PREREG.md",
+    "at": "the rule's words, on record 2026-09-20"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dd4532830f7714d1237425e2abaf7bfc4f617cfc",
+    "path": "conformance/water_observatory/VIEW_SEARCH_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-20"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "verdict": "met",
+ "why": "The cell view was compared at its own k = 31, not at the equal k = 24 the plan asked for, so the report's 'met' is not settled by the plan's terms."
+}

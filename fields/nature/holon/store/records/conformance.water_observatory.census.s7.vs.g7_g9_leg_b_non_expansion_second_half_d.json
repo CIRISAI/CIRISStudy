@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.census.s7.vs.g7_g9_leg_b_non_expansion_second_half_d",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.census.s7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "41395eab24058d1b1f066b2021ee87fa16c9ef92554d97ee162a8e6645d142fd"
+  },
+  "at": "conformance/water_observatory/CENSUS_PREREG.md, in the words: `D` measured on the window's second half must\n  not exceed 1.05 × `D` on its first half"
+ },
+ "clause": "G7/G9 Leg B non-expansion: second-half D at most 1.05x first half",
+ "expected": "Second-half defect must not exceed 1.05 times first-half defect.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2f389e75898dc55b36de55490452e05070937a08",
+    "path": "conformance/water_observatory/CENSUS_PREREG.md",
+    "at": "the rule's words, on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e6f72e472b9184c2ca0ddfb3c37f09ca5679bcf0",
+    "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "breached"
+}

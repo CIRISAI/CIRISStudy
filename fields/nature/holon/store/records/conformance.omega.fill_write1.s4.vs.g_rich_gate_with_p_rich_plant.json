@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.fill_write1.s4.vs.g_rich_gate_with_p_rich_plant",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.fill_write1.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "10ad29a0de95c65a7a4b8e5021f1a72eda70dd59cfeb447824d53481c5e58e81"
+  },
+  "at": "conformance/omega/FILL_WRITE1_STAKE.md, in the words: G-RICH | the deciding cells (W9, A2) | order in `[0.98, 1.05]` and `e <= 0.01` (`G6_ORDER`, `G6_RICH`); a deciding cell with `tol_R > 0.02` is NOT READ"
+ },
+ "clause": "G-RICH gate with P-RICH plant",
+ "expected": "Order in [0.98,1.05], e<=0.01, tol_R<=0.02, and the P-RICH plant is convicted.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ef0d5dbf9dd565182de2897875a540acc59427fb",
+    "path": "conformance/omega/FILL_WRITE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-14"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "58558a3684ddabcc454590a0dae368785b3729b8",
+    "path": "conformance/omega/FILL_WRITE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "unclear",
+ "verdict": "green"
+}

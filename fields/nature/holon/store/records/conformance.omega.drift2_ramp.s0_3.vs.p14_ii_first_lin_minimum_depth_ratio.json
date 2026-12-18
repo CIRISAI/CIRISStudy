@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.drift2_ramp.s0_3.vs.p14_ii_first_lin_minimum_depth_ratio",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.drift2_ramp.s0_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b0a0137db5eacb5e85b59f4dd375578c3e8b4d757dfa593cadca45e3f900dd0d"
+  },
+  "at": "conformance/omega/DRIFT2_STAKE.md, in the words: (ii) at the first LIN minimum the walk is deeper than the textbook at every strength, `rho_min(walk)/rho_min(text)` in `[2, 5.5]` at `|eps| = 0.1, 0.4, 0.6`"
+ },
+ "clause": "P14 (ii) first LIN minimum depth ratio",
+ "expected": "Walk over textbook depth ratio at the first LIN minimum lies in [2, 5.5] at |eps| = 0.1, 0.4, 0.6.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "422e75755adc7bd68d5e40644191a1c746b7efbc",
+    "path": "conformance/omega/DRIFT2_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c78e26095dfaaa3ddea687ef26661fc3ecb10276",
+    "path": "conformance/omega/DRIFT2_RESULTS_RAMP.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed"
+}

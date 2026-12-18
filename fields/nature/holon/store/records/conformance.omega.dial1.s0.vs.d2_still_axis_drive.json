@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.dial1.s0.vs.d2_still_axis_drive",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.dial1.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "15092452a392acebf3ca8be43709107874f8ac21acfa658eef546ebd72edad71"
+  },
+  "at": "conformance/omega/DIAL1_STAKE.md, in the words: At `eps = 0.06` the larger of `|dF_1|`, `|dF_2|` exceeds `0.0007` and is\n  more than four times the largest shift of D1. That same shift at `eps = 0.06` is between 1.6 and\n  2.4 times its value at `eps = 0.03`."
+ },
+ "clause": "D2 still axis drive",
+ "expected": "At eps 0.06 the larger shift exceeds 0.0007 and 4 times D1's largest, and is 1.6 to 2.4 times the eps 0.03 value.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "32ced29d257864682eeedbce56a7cdca753807b9",
+    "path": "conformance/omega/DIAL1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d0441d8d2ff73f4f138c769ebc7d266b666a061c",
+    "path": "conformance/omega/DIAL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "fails"
+}

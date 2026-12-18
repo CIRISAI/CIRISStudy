@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.drift2.s2_3.vs.sym_c_two_readings_of_c_split",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.drift2.s2_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a809f116cc582648c5a8c4d72a6b941c507a1df7f431c31fb02a467ffbefda31"
+  },
+  "at": "conformance/omega/DRIFT2_AMEND1.md, in the words: Branches: **C-SPLIT** (all three hold); **C-ONE** (`C_s` equals `C_adj` to the bar"
+ },
+ "clause": "SYM-C: two readings of C split",
+ "expected": "C_s and C_adj split: distance above 1e-13, D_spec24 at most 1e-13, and max|C_s(U)-U(-k)| at least 2 max|Delta_3|.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9a9862364497a445a974ad28aeb20774527f15e3",
+    "path": "conformance/omega/DRIFT2_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3a978554ba910b78551e353442fe430a7c948525",
+    "path": "conformance/omega/DRIFT2_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "C-SPLIT"
+}

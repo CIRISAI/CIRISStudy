@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_acuity2.s3.vs.s3_the_certificate_never_lies",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_acuity2.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "03008b560a47231c1e504431be5c321f2e3f2cef2b2bd3bc5a43d6473269508a"
+  },
+  "at": "conformance/qasm/QVM_ACUITY2_PREREG.md, in the words: On every instance, `|value − referee| ≤ certificate ≤ ε` for the selected view"
+ },
+ "clause": "S3 — the certificate never lies",
+ "expected": "Zero violations across all instances; one violation is a kill.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4e91d8eaae878f02bbf6d804df8dabbb08b3ae0c",
+    "path": "conformance/qasm/QVM_ACUITY2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f08381c95eda78edb7e5d91921ba3b25175ee36c",
+    "path": "conformance/qasm/QVM_ACUITY2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-23"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 80,
+  "finished": 80
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "met"
+}

@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.longrange.s21.vs.g2_curve_identity",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.longrange.s21"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7889b461c2a1c0bb772569b99b57a316516a846eaf0dcb13f5f74a710f826bf6"
+  },
+  "at": "conformance/water_observatory/LONGRANGE_PREREG.md, in the words: Every regenerated curve reproduces its arm log's printed `R_e` to 1e-4 bohr, `D_e` to 1e-6 Ha, and worst residual to within a factor of 2."
+ },
+ "clause": "G2 curve identity",
+ "expected": "Regenerated curves match R_e to 1e-4 bohr, D_e to 1e-6 Ha, and residual within a factor of 2.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6e46d012085b343e81a8e839dd9f1a7c97f3b084",
+    "path": "conformance/water_observatory/LONGRANGE_PREREG.md",
+    "at": "the rule's words, on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "50d51d553d53b6ff977867a8f45c20f126ecfbcb",
+    "path": "conformance/water_observatory/LONGRANGE_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "pass"
+}

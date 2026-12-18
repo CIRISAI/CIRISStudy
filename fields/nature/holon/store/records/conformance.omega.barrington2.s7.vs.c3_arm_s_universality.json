@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington2.s7.vs.c3_arm_s_universality",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington2.s7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e28eaa27109403a299a552c69c11f47a4dbc20fb510c01d07e804243366ffa2a"
+  },
+  "at": "conformance/omega/BARRINGTON2_STAKE.md, in the words: `K(-g) = a_A K(g) a_A^-1` holds to `<= tol_short` for all `g in G_all`"
+ },
+ "clause": "C3 Arm S universality",
+ "expected": "C3-S-UNIVERSAL: inverse relation holds within 1e-12 across G_all.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ac950742ad84a25337764916c8b29d6e503e94d4",
+    "path": "conformance/omega/BARRINGTON2_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c8f7505dfb1012ae7c4603dd3ab6a900bbe4fa21",
+    "path": "conformance/omega/BARRINGTON2_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "C3-S-UNIVERSAL"
+}

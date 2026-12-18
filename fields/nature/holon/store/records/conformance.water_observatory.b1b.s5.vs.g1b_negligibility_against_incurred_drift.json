@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.b1b.s5.vs.g1b_negligibility_against_incurred_drift",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.b1b.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "bf9f2f4dae692314b0d388db0673e7ad23fc26b7827c78d9455449b38c720e08"
+  },
+  "at": "conformance/water_observatory/B1B_PREREG.md, in the words: For every admitted seed and every scored frame, `|E_switch(c*)| < 0.10 · D_s`. Printed the same way. A class passes only if G1a AND G1b pass."
+ },
+ "clause": "G1b - negligibility against incurred drift",
+ "expected": "Max |E_switch(c*)| stays below 0.10 times the incurred drift D_s on every seed.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "156928880892fddde443a54566d1153833f4e9ad",
+    "path": "conformance/water_observatory/B1B_PREREG.md",
+    "at": "the rule's words, on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "06d67e173e9f3d483f9c84c99515773c8915bbe9",
+    "path": "conformance/water_observatory/B1B_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "fails on 3 of 8 seeds"
+}

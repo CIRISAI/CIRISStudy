@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.held_reads1b.s2.vs.q1_every_place_set_lies_inside_one_frame",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.held_reads1b.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "61f42289fc3115ddb132e80d5b2d4efb684e19fa5fff1754b9f683fac31696bf"
+  },
+  "at": "conformance/omega/HELD_READS1B_STAKE.md, in the words: Every place set lies inside one frame (places 1 to 4, 6 to 9 or 11 to 14). No pattern is free in two frames."
+ },
+ "clause": "Q1: every place set lies inside one frame",
+ "expected": "No pattern is free in two frames; all place sets lie inside one frame.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3e86c839ff77e33fe7654b8998b186631ed09cba",
+    "path": "conformance/omega/HELD_READS1B_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "479363ec277f7ce9577c700082d0c3b9547698f8",
+    "path": "conformance/omega/HELD_READS1B_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "failed"
+}
