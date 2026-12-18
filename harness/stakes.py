@@ -325,8 +325,9 @@ def record(h, e, c, recs, taken):
          "runs": {"planned": planned, "finished": finished} if planned >= 1 and finished >= 1 else
                  {"missing": "the plan gives no number of runs" if planned < 1 else "the plan calls for %d, and the statement does not say how many finished" % planned},
          "state": c["state"]}
-    if c["state"] == "scored":
+    if c["state"] == "scored" and c.get("favoured") != "no":     # a rule that favoured no answer has no match: its verdict gives the one that came
         r["match"] = c["match"] or "unclear"
+    if c["state"] == "scored":
         if c["effect"]:
             r["effect"] = c["effect"]
     for k in ("verdict", "why"):

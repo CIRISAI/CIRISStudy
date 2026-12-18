@@ -170,7 +170,9 @@ def statement(r, recs):
 def comparison(r, recs):
     bad = set()
     scored = r["state"] == "scored"
-    if scored != ("match" in r) or not scored and "effect" in r:
+    if not scored and ("match" in r or "effect" in r):
+        bad.add("match_does_not_fit_state")
+    if scored and "match" not in r and not ("verdict" in r and "why" in r):     # a rule that favoured no answer gives the one that came
         bad.add("match_does_not_fit_state")
     if not scored and "why" not in r:
         bad.add("gap_without_reason")

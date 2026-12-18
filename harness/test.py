@@ -1231,6 +1231,55 @@ with tempfile.TemporaryDirectory() as t:                 # what a plan said befo
         say(new and all(x["type"] == "link" and x["relation"] == "qualifies" and e["id"] + ".s2" in (x["from"]["record"], x["to"]["record"]) for x in new) and "relation: supports to qualifies" in out
             and seen[-1][4].count("==== ") == 2 and all(study.check(Store(f2 / "store").dir)[x["id"]][0] == "holds" for x in new),
             "a refused link comes back in the relation the two reports bear out, both reports in front of the reader")
+        import settle                                     # the third look: what the second left refused, read again under the rules
+        def reader3(log, row, step, model, system, user, shape=None):
+            if phase != "settle":
+                return reader2(log, row, step, model, system, user, shape)
+            call = uuid.uuid4().hex
+            log.add(event="start", call=call, row=row, step=step)
+            log.add(event="end", call=call, row=row, step=step, cost=0.01)
+            seen.append((phase, step, model[0], system, user))
+            blocks = dict(re.findall(r"^(t\d+a?)\.(.*?)(?=^t\d+a?\.|\Z)", user.split("<ties>")[-1], re.M | re.S))
+            if step == "settle":
+                out = []
+                for l, b in blocks.items():
+                    rule_, judged = (re.search(r"rule: (\w+)", b) or [0, ""])[1], (re.search(r"Judged: scored, (\w+)", b) or [0, ""])[1]
+                    a = {"label": l, "do": "stand", "why": "the report says so", "quote": words.get(rule_, words["G2"]), **{f: "" for f in settle.FIELDS["stakes"]}, "owed": "no", "amend": "no"}
+                    if rule_ == "G4" or judged != truth.get(rule_):
+                        a.update(do="withdraw", quote="")
+                    elif rule_ == "G3":
+                        a.update(amend="yes", amended_rule="the bench stays within two degrees through the read", amended_quote=words["G3"], amended_by="reader", amended_match="met")
+                    out.append(a)
+                return {"answers": out}
+            first = "Reading 1 of three" in user
+            return {"wrong": [{"label": l, "why": "not over the bar" if "missed" in b else "the bench moved"} for l, b in blocks.items()
+                              if (re.search(r"Judged: scored, missed", b) and "rule: G1" in b) or (step == "check" and first and "rule: G3" in b and not l.endswith("a"))]}
+        flow.ask, phase, kind = reader3, "settle", "stakes"
+        look = t / "runs" / "s2" / "again"
+        n = len(seen)
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            settle.price(t / "runs" / "s2", look)
+        say(len(seen) == n and "stakes: 2 ties read again, in 1 calls to the senior reader, with 2 planted" in o.getvalue(), "the price of a third look is worked out without a call")
+        out = go(settle.run, argparse.Namespace(name="s2", cap=1.0), t / "runs" / "s2", look)
+        got = {x["raw"]["clause"]: x for x in json.loads((look / "settle" / "settle.json").read_text()) if not x["plant"]}
+        mine = [x for x in seen[n:]]
+        say(got["G3"]["outcome"] == "kept" and got["G3"]["votes"] == {"check": [True, False, False], "outside": [False, False]} and got["G4"]["outcome"] == "withdrawn",
+            "a tie refused in one reading of three stands; a third reading is made only where two split, and the other maker reads what the check let stand")
+        third = [u for p_, st, m, sy, u in mine if "Reading 3 of three" in u]
+        say(len(third) == 1 and third[0].count("rule: G1") == 0 and all("<report>" in u and "1. \"match\" says" in sy for p_, st, m, sy, u in mine),
+            "the third reading holds only the tie the two split on, and every reader has the rules and the report")
+        new = {json.loads(p_.read_text())["clause"]: json.loads(p_.read_text()) for p_ in (look / "settle" / "kept").glob("*.json")}
+        am = new.get("G3, as amended", {})
+        held = study.check(Store(f2 / "store").dir)
+        say(sorted(new) == ["G3", "G3, as amended"] and am.get("sealed") == "after" and "missing" in am.get("stake", {}) and am.get("match") == "met" and "only a run made under the amended rule" in am.get("why", "")
+            and new["G3"]["expected"] != am["expected"] and all(held[x["id"]][0] != "fails" for x in new.values()),
+            "a rule shown wrong after its result keeps the comparison to the rule as sealed, and gains one to the rule as amended: sealed after, tentative, owing a run")
+        say("planted bad: 1. The senior reader let 0 stand, mended 0, moved 0, withdrew 1. Shown to the check as standing: 1, refused in two readings: 1. Shown to the other maker as standing: 1, refused in two readings: 1." in out
+            and "planted good: 1. The senior reader let 1 stand, mended 0, moved 0, withdrew 0. Shown to the check as standing: 1, refused in two readings: 0." in out and "owing a run: 1" in out,
+            "planted ties are counted for each reader")
+        n = len(seen)
+        go(settle.run, argparse.Namespace(name="s2", cap=1.0), t / "runs" / "s2", look)
+        say(len(seen) == n, "read again a second time, nothing is asked twice")
     finally:
         Path.home, flow.HOME, stakes.FLIP, flow.ask = home, flow_home, flip, real
         if "again" in sys.modules and "plant" in dir():

@@ -73,7 +73,8 @@ def main(argv=None):
                      "reports": len(reports), "reports read": len(read), "statements": sum(made[e] for e in read),
                      "ties": len(uses[q]), **{"as " + r: sum(u["role"] == r for u in uses[q]) for r in ROLES},
                      "rules scored": len(scored), **{m: sum(r.get("match") == m for r in scored) for m in ("met", "missed", "unclear")},
-                     "sealed before": sum(r["sealed"] == "before" for r in scored)})
+                     "none favoured": sum("match" not in r for r in scored),
+                     "sealed before": sum(r["sealed"] == "before" for r in scored), "sealed after": sum(r["sealed"] == "after" for r in scored)})
     with (folder / "ledger.tsv").open("w", encoding="utf-8", newline="") as h:
         w = csv.DictWriter(h, list(rows[0]) if rows else ["question"], delimiter="\t", lineterminator="\n")
         w.writeheader()
@@ -87,13 +88,15 @@ def main(argv=None):
                len(rows), len(every), sum(made[e] > 0 for e in every), sum(made[e] for e in every),
                sum(r["ties"] for r in rows) if looked["ties"] else "not looked for yet", sum(r["rules scored"] for r in rows) if looked["rules"] else "not looked for yet"), "",
            "Reached by the group's own links, and so on every question's path: %d documents." % len({x["document"] for x in shared}), "",
-           "| Question | Needs first | Experiments on its path | Run with a plan | Planned, not run | Reports read | Statements | Tied to it | Rules met, missed, unclear | Sealed before |",
+           "A rule sealed after its result was read is counted apart: it keeps a finding under a rule set afterwards, and only a run made under that rule can test it.", "",
+           "| Question | Needs first | Experiments on its path | Run with a plan | Planned, not run | Reports read | Statements | Tied to it | Rules met, missed, unclear | Sealed before, after |",
            "|---|---|---:|---:|---:|---:|---:|---|---|---:|"]
     for r in rows:
         out.append("| %s: %s | %s | %d | %d | %d | %d of %d | %d | %s | %s | %s |" % (
             r["question"], r["words"].rstrip(".")[:90], r["needs"] or "nothing", r["experiments"], r["run, with a plan"], r["planned, not run"], r["reports read"], r["reports"], r["statements"],
             ", ".join("%d %s" % (r["as " + x], x) for x in ROLES if r["as " + x]) or "none" if looked["ties"] else "not looked for",
-            "%d, %d, %d" % (r["met"], r["missed"], r["unclear"]) if looked["rules"] else "not looked for", cell(r, "sealed before", looked["rules"])))
+            ("%d, %d, %d" % (r["met"], r["missed"], r["unclear"]) + (", and %d with none favoured" % r["none favoured"] if r["none favoured"] else "")) if looked["rules"] else "not looked for",
+            "%d, %d" % (r["sealed before"], r["sealed after"]) if looked["rules"] else "not looked for"))
     (folder / "ledger.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("%d questions; %d with an experiment on the path, %d with a report read, %d with a statement tied to them" % (
         len(rows), sum(r["experiments"] > 0 for r in rows), sum(r["reports read"] > 0 for r in rows), sum(r["ties"] > 0 for r in rows)))

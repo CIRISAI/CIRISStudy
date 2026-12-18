@@ -92,13 +92,39 @@ One comparison for each rule in a stake. If the rule changes, that's a second co
 | `sealed`, `sealed_by` | `before`, `after` or `unknown`, and the evidence | RAT-073, ONT-164 |
 | `runs` | how many were `planned`, and how many `finished` | OCC-112 |
 | `state` | `scored`, `void`, `not_run` or `unfinished` | ONT-142, RAT-086 |
-| `match` | `met`, `missed` or `unclear`. Only for a scored one | ONT-012 |
-| `effect` | `found`, `none` or `unclear`. "None" can be exactly what was predicted | ONT-021 |
-| `verdict` | the source's own word | ONT-142 |
+| `match` | `met`, `missed` or `unclear`. Only for a scored one, and left out where the rule favoured no answer | ONT-012 |
+| `effect` | `found`, `none` or `unclear`. "None" can be exactly what was predicted. Left out for a rule about the instrument or the record | ONT-021 |
+| `verdict` | the source's own word. Needed where the rule favoured no answer | ONT-142 |
 | `why` | the reason, for anything missing or void | ONT-142 |
 
 `chance` gives the surprise: the fewer the chances, the bigger the surprise. It's worked out, never written down. A chance
 of 1 in 2 is 1 bit, and 1 in 100 is 6.64 bits. The stake says how big a surprise calls for more runs.
+
+## Judging a comparison
+
+Set on 2026-12-18, after readers who had the report in front of them disagreed over these points 433 times.
+
+- **`match` and `effect` answer two questions.** `match` says whether the result is what the rule expected. `effect` says
+  whether the thing the rule is about was seen at all, whatever its size or sign. A difference measured outside the band a
+  rule staked is a miss with the effect found.
+- **`effect` is for a rule about what the experiment studies.** It is left out for a rule about the instrument or the
+  record: a gate that has to pass, an error or tolerance bound, a planted fault that a check has to catch, a count that has
+  to come out equal. There `match` says all there is. A rule that says an effect will be absent is about the effect: met,
+  with none found.
+- **A rule that names its possible outcomes and favours none is not a prediction.** It is scored with no `match`. `verdict`
+  gives the outcome that came, in the source's words, and `why` says that none was favoured. A `chance` the stake gave that
+  outcome still gives the surprise.
+- **A comparison is made to a statement that reports the rule's whole result.** Where one statement gives only part, the
+  comparison is made to another statement of the same report that gives it all. If none does, no comparison is made, and the
+  result is owed to the harvest.
+- **`expected` holds what the plan said.** A reader may put right how the plan's words were taken down. It never drops a
+  part of the rule that the result missed.
+- **A rule found wrong after its result keeps both comparisons.** The source, or a reader going by the source's words, may
+  show that a rule was wrong: a bar set badly, a branch that could not be reached, an instrument that could not answer. The
+  comparison to the rule as sealed stays as it is. A second is made to the rule as amended, with a `clause` and a `stake` of
+  its own, sealed `after`, and a `why` that says who amended it and on what grounds. It keeps the finding under the amended
+  rule. It is tentative: only a run made under the amended rule, sealed before that run, can test it. A comparison sealed
+  `after` is counted apart from those sealed before.
 
 ## Link and Use
 
