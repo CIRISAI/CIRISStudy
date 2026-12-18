@@ -85,8 +85,8 @@ A card is kept beside a document, under its digest. Nothing is written into a so
 Counted by code on 2026-12-17, at CIRISHolon `fd430a56` and CIRISOntology `16273e2`:
 
 - Holon has 1,672 documents, 26 MB. Ontology has 496, 6.7 MB. The kernel's 21 listed documents are 0.49 MB.
-- 26 of the 121 tasks name something exact to search for, and 10 of the 35 that milestone M4 needs. The rest are plain prose, so
-  exact names alone don't find the path.
+- Between 10 and 14 of the 121 tasks name a key or a link of their own, and 5 of the 35 that milestone M4 needs. One row of five
+  tasks can't be split by code. The rest are plain prose, so exact names alone don't find the path.
 - A document rarely links to another: 39 of Holon's do, and 7 of Ontology's. Named keys such as `HAND-8` tie Holon's documents
   together (1,382 carry one). Only 155 of Ontology's carry one.
 
