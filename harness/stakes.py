@@ -12,7 +12,7 @@ Sonnet reads the plans of one experiment as they stand now, with the statements 
 what each expected, the plan's own words for it, and the statement that reports its result. A fresh Sonnet says which
 comparisons do not hold, and a model from another maker does the same with what is left. A comparison all three let stand
 becomes a record. One that a reader refused is listed in doubt.tsv for a person. A rule no statement reports on is listed in
-unreported.tsv: nothing can be written for it, because a comparison has to name what was found.
+unreported.tsv, at most twenty for an experiment: nothing can be written for it, because a comparison has to name what was found.
 
 Three things are code's and never a model's:
 
@@ -52,6 +52,8 @@ STATES, MATCHES, EFFECTS = ["scored", "void", "not_run", "unfinished"], ["met", 
 RULES = """You compare what was planned with what was found. You are given the plans of one experiment, which say beforehand what would count as which result, and the statements harvested from its report. Each statement was checked against the report.
 
 List the rules in the plans. A rule says beforehand what result would count: a gate, a bar, a prediction, a condition under which a claim fails, a list of the possible answers. Leave out how the work is to be done, and what is only described. Where an amendment changes a rule, give the rule as the first plan has it and again as amended: they are two rules. Where a plan lists several answers to one question, that is one rule: "expected" names the answer the plan held most likely, or all of them if it favours none.
+
+Give first every rule that a statement reports on. Then the rules that no statement reports on: at most twenty, the ones the plan leans on most.
 
 For each rule:
 - "plan": the label of the plan it is in.
