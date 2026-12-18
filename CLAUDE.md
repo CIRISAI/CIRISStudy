@@ -54,18 +54,22 @@ Decisions already made, so that they aren't reopened by accident:
   of answer, and a harvest's steps differ in those. Counted over ten harvests, it would have saved at most 2%.
 - A request in a batch is the request a direct call makes, and a test compares the two.
 
-## Next: resolution and search
+## Resolution and search
 
-Set by the research lead on 2026-12-17. Not built yet.
+Set by the research lead on 2026-12-17. Built, and first used on CIRISHolon, by 2026-12-18. [`design/M4.md`](design/M4.md) is the
+account of that first use: what was read, what it cost, what was found and what is still open.
 
-The harvests so far read a whole source closely. The next ones are led by questions, and the work moves from harvest to build on
-purpose: a question's harvest is the first step of building its answer. The first questions are the open tasks in CIRISHolon's
-`GANTT.md`: 121 tasks, each with the tasks it needs first, and five publication milestones, M1 to M5.
+The first harvests read a whole source closely. The next ones are led by questions, and the work moves from harvest to build on
+purpose: a question's harvest is the first step of building its answer. The first questions are the tasks in CIRISHolon's
+`GANTT.md`: 112 research tasks in five publication milestones, M1 to M5, and 9 publication checks beside them, 121 in all. Each
+names the tasks it needs first. M4, "Common cone", needs 35 of them.
 
 1. **A coarse pass over everything**, by code: what each file is, when it was written, what it names and what it links to.
-2. **The path to each question**: the existing materials that lead to it, work already done on it included.
-3. **A close reading of those materials only**: the harvest's steps 3 to 8.
-4. **Go forward** on the question, standing on what was harvested.
+   `harness/survey.py`.
+2. **The path to each question**: the existing materials that lead to it, work already done on it included. `harness/path.py`.
+3. **A close reading of those materials only**: the harvest's steps 3 to 8. `harness/batch.py`.
+4. **Go forward** on the question, standing on what was harvested. `harness/ledger.py` counts what is on record for each
+   question. It never says a question is answered.
 
 *Resolution* is how closely a file is read: listed, described on a card, cut into sections, harvested into statements, run again.
 *Search* decides where it is turned up. Exact names and links come first. Ranked search comes after, and is tested against the
@@ -82,9 +86,29 @@ Three things hold:
 
 A card is kept beside a document, under its digest. Nothing is written into a source.
 
+Where it stands on 2026-12-18, at CIRISHolon `fd430a56`:
+
+- All 289 reports outside CIRISHolon's archive have been read, the 117 on the path to M4 first. The store under
+  `fields/nature/holon/` holds 3,833 statements from 286 of them. Three statements are disputed and wait for the research lead.
+  It cost $242.38.
+- The other three kinds of record have tools and no records yet. `harness/uses.py` ties a statement to a question,
+  `harness/stakes.py` compares a rule of a plan with what was found, and `harness/links.py` ties statements of different
+  experiments. Each has three readers and planted mistakes, and is tested with stand-ins for the readers. None has been run on
+  real statements, so none has a measured price.
+- `harness/bank.py` says whether an experiment can be taken in the day it ends: seven things, looked for by code. None of
+  CIRISHolon's 289 runs has all seven, and none has more than three. The form the seven take in CIRISHolon is open.
+- Whether a stake was on record before its result is read from every pushed branch, never from the listed branch alone.
+  CIRISHolon freezes a stake on a branch, and lands the stake and its result on main in one commit. A branch that is deleted
+  takes that order with it.
+- Search has not been tested against the whole. With everything read, the test is: for each task, how much of what bears on it
+  the path would have missed. It needs the ties to tasks first.
+- The path is thin. 30 of M4's 35 tasks name nothing exact, and search by shared words on a line of four words is poor. That
+  is why everything was read.
+
 Counted by code on 2026-12-17, at CIRISHolon `fd430a56` and CIRISOntology `16273e2`:
 
-- Holon has 1,672 documents, 26 MB. Ontology has 496, 6.7 MB. The kernel's 21 listed documents are 0.49 MB.
+- Holon has 1,672 documents, 26 MB. Ontology has 496, 6.7 MB. The kernel's 21 listed documents are 0.49 MB. `survey.py` makes
+  1,526 cards for Holon's documents outside its archive. The working script before it counted 1,525.
 - Between 10 and 14 of the 121 tasks name a key or a link of their own, and 5 of the 35 that milestone M4 needs. One row of five
   tasks can't be split by code. The rest are plain prose, so exact names alone don't find the path.
 - A document rarely links to another: 39 of Holon's do, and 7 of Ontology's. Named keys such as `HAND-8` tie Holon's documents
@@ -95,9 +119,11 @@ Counted by code on 2026-12-17, at CIRISHolon `fd430a56` and CIRISOntology `16273
   results by shared words (TF-IDF). Two small embedding models on the GPU gave 147 (`bge-m3`) and 126 (`nomic-embed-text`), and
   `bge-m3` found 5 that shared words missed. A plan and its result share wording, so this test favours shared words.
 
-The scripts that counted these are not in the repository yet.
+`harness/survey.py` and `harness/path.py` now make the counts of CIRISHolon's documents, keys, links and tasks. The Ontology
+counts and the search test were made by working scripts that are not in the repository.
 
-Open, for the research lead: whether a writer may be told which question sent it to a document. Proposed: no.
+Open, for the research lead: the form of the seven things in CIRISHolon, and whether a writer may be told which question sent
+it to a document. Proposed for the second: no.
 
 ## Where things are
 
@@ -109,7 +135,11 @@ Open, for the research lead: whether a writer may be told which question sent it
 | `format/` | `ciris/study/0`: the spec, the schema, the checker, examples, tests |
 | `harness/flow.py` | the LangGraph workflow: price, write, check, challenge, stop for a dispute |
 | `harness/batch.py` | runs `flow.py` with Claude's calls sent as batches, at half the price. The way to run a harvest |
-| `harness/gather.py`, `harness/trace.py` | list the experiments of a repository that keeps a plan and a result for each (`source.json` says where to look), and look for a report's numbers in the files kept with it. Code only |
+| `harness/gather.py`, `harness/trace.py` | list the experiments of a repository that keeps a plan and a result for each (`source.json` says where to look), and look for a report's numbers in the files kept with it. Where a repository keeps whole runs apart from its reports, `kept` in `source.json` says where. Code only |
+| `harness/survey.py`, `harness/path.py` | the coarse pass and the path: a card for each document, and the documents that lead to each question of a repository's plan. Code only |
+| `harness/ledger.py` | for each question: the experiments on its path, the reports read, and the statements, ties and rules on record. Code only |
+| `harness/bank.py` | says whether an experiment can be banked the day it ends: seven things, looked for by code, and which of them it lacks |
+| `harness/uses.py`, `harness/stakes.py`, `harness/links.py` | write `use`, `comparison` and `link` records from harvested statements. Three readers each, with planted mistakes. Direct calls, paid |
 | `harness/compare.py` | gives another challenger the statements an earlier run's challenger judged |
 | `harness/wf.py`, `.claude/agents/study-reader.md`, `.claude/skills/harvest-workflow/` | Claude's calls answered by workflow agents in a Claude Code session. Set aside: see the decisions above |
 | `harness/conclude.py` | draws a study's answer from its statements, with the evidence under each point |
@@ -122,7 +152,8 @@ Open, for the research lead: whether a writer may be told which question sent it
 
 `harness/flow.py` does harvest steps 4 and 7: it starts from a field's experiments, and writes what is kept to the
 store. Every statement quotes its report, and code checks the quote. Steps 5 and 6 aren't built: they need the harvested
-statements first.
+statements first. A run leaves the store as it was. `flow.py decide NAME` keeps what the checks agree on and writes it to the
+store, and a part with a disputed statement waits whole for a person.
 
 ## Running
 
@@ -133,9 +164,13 @@ harness/.venv/bin/python harness/test.py
 python3 -I fields/secrecy/lock/collect.py
 python3 fields/secrecy/lock/load.py
 python3 harness/timeline.py fields/secrecy/lock
+python3 harness/survey.py fields/nature/holon
+python3 harness/path.py fields/nature/holon M4
+python3 harness/ledger.py fields/nature/holon M4
+harness/.venv/bin/python harness/bank.py fields/nature/holon
 ```
 
-None of these needs the network or costs money. To make the environment: `uv venv --python 3.12 harness/.venv`, then
+None of these needs the network or costs money. The last four work from the local copy of CIRISHolon and what was listed from it. To make the environment: `uv venv --python 3.12 harness/.venv`, then
 `uv pip install --python harness/.venv/bin/python --require-hashes --only-binary :all: -r harness/requirements.txt`.
 
 - Anything that builds or runs for long goes through the machine's scheduler: `grace-sched run --peak GB -- COMMAND`. Put no
@@ -145,6 +180,11 @@ None of these needs the network or costs money. To make the environment: `uv ven
 - A harvest is run with `harness/.venv/bin/python harness/batch.py run NAME --store STORE --cap DOLLARS`, through the scheduler.
   Anthropic says most batches end within the hour and every batch within a day, so a harvest can take hours. The first small
   batches here took about two minutes each. Stopped, it carries on when run again. `batch.py usage NAME` says what each batch held and cost. `flow.py run` makes every call directly, at twice the price.
+- After a harvest, `harness/.venv/bin/python harness/flow.py decide NAME` puts what the checks agree on in the store. It makes no
+  call. Until then the store is empty of that run.
+- `uses.py`, `stakes.py` and `links.py` spend money, by direct calls. Each has `price FOLDER`, which makes no call, and
+  `run NAME FOLDER --cap DOLLARS`. An answer is kept under its prompt, so a run that is stopped asks nothing twice. They need
+  `harness/.venv/bin/python`, and so does `bank.py`.
 - `flow.py run` and `batch.py run` spend money. `flow.py price` gives the cost of a direct run without a call. State it first, and set `--cap`. Claude writes and checks, called at Anthropic
   with the key kept for Study (`STUDY_ANTHROPIC_KEY` or `~/.study_ant_key`). The challenger and the third go through
   OpenRouter (`OPENROUTER_API_KEY` or `~/.openrouter_key`). Never print a key, copy it or write it to a file.
