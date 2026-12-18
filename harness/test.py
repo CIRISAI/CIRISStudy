@@ -933,6 +933,14 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements to t
             "the ledger counts, for each question, the experiments on its path, the reports read, the statements, and the ties kept")
         say("never that a question is answered" in (f / "ledger.md").read_text() and "Rules compared with results: not looked for yet" in (f / "ledger.md").read_text()
             and "| 2 test |" in (f / "ledger.md").read_text(), "and it tells nothing found apart from nothing looked for yet")
+        import brief
+        (f / "waiting.tsv").write_text("source\ttie\tfirst_made_as\tsecond_objection\nx.alpha1\tT1 | x.alpha1.s2\t{\"role\": \"test\"}\tit is about the bench, not the drift\n")
+        go(brief.main, [str(f), "M1", "--waiting", str(f / "waiting.tsv")])
+        b, d = (f / "brief" / "M1" / "T1.md").read_text(), json.loads((f / "brief" / "M1.json").read_text())
+        say(sorted(p.name for p in (f / "brief" / "M1").glob("*.md")) == ["T1.md", "T2.md", "index.md"] and "Needed by: T2" in b and "The drift was 0.2537 per step on the bench." in b
+            and "Tied because: it reads the thing asked for" in b and "it is about the bench, not the drift" in b and "### x.alpha1" in b and "never that the question is answered" in b
+            and d["questions"]["T1"]["experiments"] == ["x.alpha1"] and d["experiments"]["x.alpha1"]["statements"] == ["x.alpha1.s1", "x.alpha1.s2"] and d["questions"]["T2"]["needs"] == ["T1"],
+            "the brief gives each question what it needs and what needs it, the statements tied to it with their words, what still waits, and every experiment on its path")
     finally:
         flow.ask = real
 
