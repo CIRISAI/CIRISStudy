@@ -18,9 +18,12 @@ Sonnet reads a question with the statements tried against it and names the ones 
 Sonnet reads the ties and says which do not hold. A model from another maker does the same with what is left. A tie all three let
 stand becomes a `use` in the store. A tie that one of them refused is listed in doubt.tsv for a person, and no record is written.
 
-A reader is shown a statement's words and never its name, so a tie cannot be made from the name of an experiment. A planted
-statement is never written as a `use`, whoever let it stand: it is counted, and the count is what says how far the ties are to
-be trusted. A `use` says a statement bears on a question. It never says the statement is true, and never that a question is answered.
+A reader is shown a statement as it stands: what it says, what it is about and when it holds. The record's id is not shown, so
+a planted statement cannot be told by its name. Each of the two later readers is shown every planted statement as a tie, with a
+stock reason, whatever the reader before it said. A planted statement is never written as a `use`: it is counted. It is plainly
+about something else, so the count is a floor. It says the readers were awake, and not that the ties they kept are right.
+
+A `use` says a statement bears on a question. It never says the statement is true, and never that a question is answered.
 
 Every `use` written here is pending, and stays so until a signed method exists for it to come under: the format asks for one.
 """
@@ -36,6 +39,7 @@ JUDGE, CHECK, OUTSIDE = flow.WRITER, flow.CHECKER, flow.ASTRA
 ROLES = ["premise", "test", "limit", "lesson", "background"]
 MOST, WORDS, PLANTS, LOT = 60, 12, 3, 40        # most statements tried for a question; of them by shared words; planted; statements in one call
 AUTHOR = "CIRISStudy harness"
+STOCK = {"role": "background", "why": "It is about the same object as the question."}       # the reason given for a planted tie
 
 SORT = """You sort findings under the questions of a research plan. You are given one question, in the plan's own words, and a list of statements found earlier. Each statement was written from a finished report and checked against it. For each statement decide whether it bears on the question, and how:
 
@@ -171,22 +175,29 @@ def run(a, d, folder):
                 o = ask(q, "sort", JUDGE, SORT, text, TIES)
                 silent += o is None
                 ties = collections.OrderedDict((t["label"], t) for t in (o or {}).get("ties", []) if t.get("label") in lab and t.get("role") in ROLES)
-                why = {}
+                fake = {l for l, i in lab.items() if i in planted}
+                why, ran, caught = {}, [], collections.defaultdict(list)
                 for step, model in (("check", CHECK), ("outside", OUTSIDE)):
-                    left = collections.OrderedDict((l, t) for l, t in ties.items() if l not in why)
+                    left = collections.OrderedDict((l, t) for l, t in ties.items() if l not in why and l not in fake)
                     if not left:
                         break
-                    o2 = ask(q, step, model, DOUBT, "<question>\n%s\n</question>\n\n<ties>\n%s\n</ties>" % (task, shown(lab, left, recs, planted)), WRONG)
+                    put = collections.OrderedDict((l, left.get(l) or ties.get(l) or STOCK) for l in lab if l in left or l in fake)
+                    o2 = ask(q, step, model, DOUBT, "<question>\n%s\n</question>\n\n<ties>\n%s\n</ties>" % (task, shown(lab, put, recs, planted)), WRONG)
                     if o2 is None:                      # a reader that gave no answer has let nothing stand
                         why.update({l: (step, "no answer") for l in left})
-                    for w in (o2 or {}).get("wrong", []):
+                        continue
+                    ran.append(step)
+                    for w in o2.get("wrong", []):
                         if w.get("label") in left:
                             why[w["label"]] = (step, w.get("why", ""))
+                        elif w.get("label") in fake:
+                            caught[w["label"]].append(step)
                 how = {i: (h, r) for i, h, r in tried}
                 for l, i in lab.items():
                     t = ties.get(l)
                     out.append({"question": q, "statement": i, "tried": how[i][0], "rank": how[i][1], "tied": bool(t), "role": t["role"] if t else "", "why": t["why"] if t else "",
-                                "refused_by": why[l][0] if l in why else "", "refusal": why[l][1] if l in why else "", "planted": i in planted})
+                                "refused_by": why[l][0] if l in why else "", "refusal": why[l][1] if l in why else "", "planted": i in planted,
+                                **({"shown_to": ran, "caught_by": caught[l]} if i in planted else {})})
     finally:
         (d / "ties.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     if silent:
@@ -218,9 +229,10 @@ def status(d):
     print("  by how the statement came to be tried: %s" % (", ".join("%s %d of %d" % (k, sum(x["tried"] == k for x in kept), sum(x["tried"] == k for x in real)) for k in sorted({x["tried"] for x in real})) or "none"))
     print("ties refused, for a person to look at: %d (by the check %d, by the other maker %d)" % (
         sum(bool(x["tied"] and x["refused_by"]) for x in real), sum(x["refused_by"] == "check" for x in real), sum(x["refused_by"] == "outside" for x in real)))
-    t = [x for x in fake if x["tied"]]
-    print("planted: %d. Tied by the first reader: %d. Of those, refused by the check %d, by the other maker %d, let stand by all three: %d" % (
-        len(fake), len(t), sum(x["refused_by"] == "check" for x in t), sum(x["refused_by"] == "outside" for x in t), sum(not x["refused_by"] for x in t)))
+    print("planted: %d. Tied by the first reader: %d" % (len(fake), sum(x["tied"] for x in fake)))
+    for step, who in (("check", "the check"), ("outside", "the other maker")):
+        n = [x for x in fake if step in x.get("shown_to", [])]
+        print("  shown to %s as ties: %d, refused: %d" % (who, len(n), sum(step in x["caught_by"] for x in n)))
     starts, ends = {x["call"] for x in log if x.get("event") == "start"}, {x["call"] for x in log if x.get("event") == "end"}
     print("spent $%.3f; calls that never came back: %d" % (sum(x.get("cost", 0) for x in log), len(starts - ends)))
     return 0

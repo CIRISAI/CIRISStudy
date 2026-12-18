@@ -849,15 +849,16 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements to t
             "the uses are in the store, well formed, and pending only for want of a signed method")
         doubt = (t / "runs" / "u" / "doubt.tsv").read_text().splitlines()[1:]
         say(len(doubt) == 1 and doubt[0].split("\t")[:2] == ["T2", "y.moons.s2"] and doubt[0].split("\t")[4] == "check", "a tie that a reader refused is listed for a person, and no record is written")
-        say("Tied by the first reader: 6" in out and "by the other maker 6, let stand by all three: 0" in out, "planted statements are counted: who tied them, and who refused them")
+        say("Tied by the first reader: 6" in out and "shown to the check as ties: 6, refused: 0" in out and "shown to the other maker as ties: 6, refused: 6" in out,
+            "every planted statement is shown to each later reader as a tie, and who refused it is counted")
         say(not any("alpha1" in u or "moons.s" in u or "z.agent" in u for _, _, _, u in shown_to) and {m for _, s, m, _ in shown_to if s == "outside"} == {flow.ASTRA[0]},
-            "a reader is shown a statement's words and never its name, and the last reader is from another maker")
+            "a reader is never shown a record's id, and the last reader is from another maker")
         n = len(shown_to)
         go(uses.run, a, t / "runs" / "u", f)
         say(len(shown_to) == n, "run again, nothing is asked twice")
         sleepy = "nothing at all"
         out = go(uses.run, argparse.Namespace(name="v", folder=str(f), group="M1", foreign=str(far), seed=7, cap=1.0), t / "runs" / "v", f)
-        say("let stand by all three: 6" in out and not [p for p in (t / "runs" / "v" / "kept").glob("*.json") if "planted" in p.name or "agent" in p.name],
+        say("shown to the other maker as ties: 6, refused: 0" in out and not [p for p in (t / "runs" / "v" / "kept").glob("*.json") if "planted" in p.name or "agent" in p.name],
             "when every reader lets a planted statement stand it is counted as missed, and still not written")
     finally:
         flow.ask = real
