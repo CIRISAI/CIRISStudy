@@ -882,6 +882,18 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements to t
         out = go(uses.run, argparse.Namespace(name="v", folder=str(f), group="M1", foreign=str(far), seed=7, cap=1.0), t / "runs" / "v", f)
         say("shown to the other maker as ties: 6, refused: 0" in out and not [p for p in (t / "runs" / "v" / "kept").glob("*.json") if "planted" in p.name or "agent" in p.name],
             "when every reader lets a planted statement stand it is counted as missed, and still not written")
+        import shutil
+        two = f.parent / "small-two"                       # a folder with a hyphen in its name, as fields/nature/coherence-ratchet has
+        shutil.copytree(f, two)
+        for p in (two / "store" / "records").glob("small.use.*.json"):
+            p.unlink()
+        Store(two / "store").make()
+        (t / "runs" / "w" / "kept").mkdir(parents=True); (t / "runs" / "w" / "kept" / "old.json").write_text("{}")
+        sleepy = ""
+        go(uses.run, argparse.Namespace(name="w", folder=str(two), group="M1", foreign=str(far), seed=7, cap=1.0), t / "runs" / "w", two)
+        say(sorted(p.stem for p in (t / "runs" / "w" / "kept").glob("*.json")) == ["small_two.use.t1.x.alpha1.s1", "small_two.use.t1.x.alpha1.s2", "small_two.use.t2.y.moons.s1"]
+            and "small_two.use.t1.x.alpha1.s1" in Store(two / "store").records,
+            "a use from a folder with a hyphen in its name has an id the format takes, and what an earlier run kept is not left beside it")
         go(ledger.main, [str(f), "M1"])
         led = {x.split("\t")[0]: dict(zip((f / "ledger.tsv").read_text().splitlines()[0].split("\t"), x.split("\t"))) for x in (f / "ledger.tsv").read_text().splitlines()[1:]}
         say(list(led) == ["T1", "T2"] and [led["T1"][k] for k in ("experiments", "run, with a plan", "reports", "reports read", "statements", "ties", "as test")] == ["1", "1", "1", "1", "2", "2", "2"]

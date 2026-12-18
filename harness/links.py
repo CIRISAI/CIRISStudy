@@ -164,6 +164,8 @@ def run(a, d, folder):
         print("stopped: %s. Nothing is written to the store. Run it again and it carries on from here" % stop)
         return 1
     (d / "kept").mkdir(exist_ok=True)
+    for f in (d / "kept").glob("*.json"):          # what an earlier run of this name kept is made again, not left beside the new
+        f.unlink()
     for f in (d / "kept").glob("*.json"):
         f.unlink()
     for x in out:

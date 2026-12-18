@@ -258,8 +258,10 @@ def run(a, d, folder):
         return 1
     if silent:
         print("%d calls to the first reader gave no answer: run it again and they are made again" % silent)
-    name = folder.name
+    name = flow.slug(folder.name)                 # a folder may have a hyphen in its name, and an id may not
     (d / "kept").mkdir(exist_ok=True)
+    for f in (d / "kept").glob("*.json"):          # what an earlier run of this name kept is made again, not left beside the new
+        f.unlink()
     for x in out:
         if x["tied"] and not x["refused_by"] and not x["planted"]:
             i = "%s.use.%s.%s" % (name, x["question"].lower(), x["statement"])
