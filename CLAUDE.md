@@ -90,6 +90,13 @@ Counted by code on 2026-12-17, at CIRISHolon `fd430a56` and CIRISOntology `16273
 - A document rarely links to another: 39 of Holon's do, and 7 of Ontology's. Named keys such as `HAND-8` tie Holon's documents
   together (1,382 carry one). Only 155 of Ontology's carry one.
 
+- Search by shared words did better than search by meaning, in the one test made. Over headings and the first 1,200 characters
+  of Holon's 1,525 documents outside the archive, with names taken out, a result's own plan came in the first 5 for 192 of 216
+  results by shared words (TF-IDF). Two small embedding models on the GPU gave 147 (`bge-m3`) and 126 (`nomic-embed-text`), and
+  `bge-m3` found 5 that shared words missed. A plan and its result share wording, so this test favours shared words.
+
+The scripts that counted these are not in the repository yet.
+
 Open, for the research lead: whether a writer may be told which question sent it to a document. Proposed: no.
 
 ## Where things are
