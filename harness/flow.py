@@ -210,7 +210,12 @@ def openrouter(model, system, user, shape):
         with urllib.request.urlopen(q, timeout=300) as r:
             a = json.loads(r.read())
     except urllib.error.HTTPError as e:
-        raise Refused(e.code, seconds(e.headers.get("Retry-After"))) from None
+        try:                                                # the reason it gives, when it gives one: a 402 can mean several things
+            x = json.loads(e.read()).get("error") or {}
+            why = str(x.get("message") or "")[:200]
+        except (OSError, ValueError, AttributeError):
+            why = ""
+        raise Refused(e.code, seconds(e.headers.get("Retry-After")), why) from None
     if a.get("error") and not a.get("choices"):             # it can say no inside an answer that looks fine
         x = a["error"]
         raise Refused(x.get("code") if isinstance(x.get("code"), int) else 502, None, str(x.get("message"))[:200])
@@ -246,11 +251,14 @@ def ask(log, row, step, model, system, user, shape=None):
                 return o if isinstance(o, dict) else None
             except Refused as e:
                 log.add(event="end", call=call, row=row, step=step, why="HTTP %d" % e.code, cost=0.0)
-                if e.code in (401, 402, 403) or "credit balance" in e.why:
+                # a provider that sets money aside for every call in flight can refuse for that alone, with money still there.
+                # That is too many at once, and fewer are sent. Any other refusal over money or the key stops the run
+                crowded = e.code == 402 and "in-flight" in e.why
+                if (e.code in (401, 402, 403) and not crowded) or "credit balance" in e.why:
                     raise Stop("%s said no: HTTP %d %s" % (call_it.__name__, e.code, e.why)) from None
-                if e.code not in (408, 429, 500, 502, 503, 504, 529):
+                if e.code not in (402, 408, 429, 500, 502, 503, 504, 529):
                     return None
-                tight = e.code in (429, 503, 529)
+                tight = e.code in (402, 429, 503, 529)
                 pause = min(600, e.wait + random.uniform(0, 2)) if e.wait is not None else min(60, 4 * 2 ** n) * random.uniform(0.7, 1.3)     # not all at once
             except (OSError, ValueError) as e:
                 log.add(event="end", call=call, row=row, step=step, why=type(e).__name__, cost=0.0)

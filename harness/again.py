@@ -304,9 +304,12 @@ def to_read(k, g, lab, put):
         x = lab[l]
         if x["plant"]:
             return "%s\n    A later reader objected: %s\n    The answer, which let it stand: %s\n    It points to these words of the source: \"%s\"" % (k.line(l, x["raw"], x["first"], x["why"]), x["refusal"], STOOD, g["quote"])
-        was = ", ".join("%s was %s" % (f, x["first"][f] or "empty") for f in x["first"] if x["first"][f] != x["now"][f])
+        # both sides of a mend are named, each with its side. "match was missed" alone was read as the new judging by some
+        # readers of the first run, who then refused a tie for a contradiction that was not there
+        side = lambda t: ", ".join("%s %s" % (f, t[f] or "empty") for f in x["first"] if x["first"][f] != x["now"][f])
+        how = "mended it (before the mend: %s; after the mend, as given above: %s)" % (side(x["first"]), side(x["now"])) if x["do"] == "mend" else "let it stand"
         return "%s\n    A later reader objected: %s\n    The answer, which %s: %s\n    It points to these words of the source: \"%s\"" % (
-            k.line(l, x["raw"], x["now"], x["reason"]), x["refusal"], "mended it (%s)" % was if x["do"] == "mend" else "let it stand", x["answer"], x["quote"])
+            k.line(l, x["raw"], x["now"], x["reason"]), x["refusal"], how, x["answer"], x["quote"])
     return "%s\n\n<ties>\n%s\n</ties>" % (g["source"], "\n".join(one(l) for l in put))
 
 

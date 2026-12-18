@@ -278,6 +278,14 @@ with tempfile.TemporaryDirectory() as t:
     except flow.Stop:
         ok = True
     say(ok and abs(log.held) < 1e-9 and flow.gate("claude-x").now == 0, "so does an empty account, and nothing stays set aside")
+    at = provider(flow.Refused(402, None, "This request would exceed your available credits given your current in-flight requests."))
+    ok = ask1() == {"ok": 1} and len(at) == 2 and flow.gate("claude-x").limit < flow.AT_ONCE
+    provider(flow.Refused(402, None, "Insufficient credits"))
+    try:
+        ask1(); stopped = False
+    except flow.Stop:
+        stopped = True
+    say(ok and stopped, "refused only for the money held by calls in flight, it sends fewer and asks again. Refused for money alone, it stops")
     flow.random.uniform, flow.claude = jit, real_claude
 h = {"anthropic-ratelimit-input-tokens-limit": "1000", "anthropic-ratelimit-input-tokens-remaining": "20",
      "anthropic-ratelimit-input-tokens-reset": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 9))}
@@ -1200,6 +1208,8 @@ with tempfile.TemporaryDirectory() as t:                 # what a plan said befo
         say([x[1:3] for x in mine] == [("mend", flow.SENIOR[0]), ("check", flow.CHECKER[0]), ("outside", flow.ASTRA[0])] and all("<report>" in u and "Meanwhile the loaf rose in the oven" in u and "<plans>" in u for *_, u in mine)
             and "Return one JSON object in exactly this form" in mine[2][3] and not any(e["id"] + ".s" in u or "z.agent" in u for *_, u in mine),
             "every reader of a second look has the report in front of it, the senior reader first and the reader from another maker last")
+        say(all("mended it (before the mend: match met, effect empty; after the mend, as given above: match missed, effect found)" in x[4] and "match was" not in x[4] for x in mine[1:]),
+            "a mended tie is shown with what it was and what it now is, each named, so the old judging is not taken for the new")
         say("match: met to missed 1" in out and "1 ties that do not hold were given back as refused. The senior reader let 0 stand" in out and "shown to the other maker as ties that stood: 1, refused: 1" in out
             and "shown to the check as ties that stood: 1, refused: 0" in out, "a kept comparison turned round is planted for each reader, and who let it stand is counted")
         n = len(seen)
