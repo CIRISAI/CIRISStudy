@@ -102,6 +102,13 @@ def shown(lot, ties, recs, planted):
         l, one(lot[l][0], recs, planted), one(lot[l][1], recs, planted), "A %s B" % t["relation"] if t["way"] == "a_to_b" else "B %s A" % t["relation"], t["because"]) for l, t in ties.items())
 
 
+def record(x):
+    """The link as the format writes it, the way the reader said it runs."""
+    frm, to = (x["a"], x["b"]) if x["way"] == "a_to_b" else (x["b"], x["a"])
+    i = ("%s.%s.%s" % (frm, x["relation"], hashlib.sha256(to.encode()).hexdigest()[:10]))[-128:].lstrip("._")
+    return {"spec": "ciris/study/0", "type": "link", "id": i, "author": AUTHOR, "from": {"record": frm}, "relation": x["relation"], "to": {"record": to}, "because": x["because"]}
+
+
 def price(folder, foreign, seed):
     real, planted, lots, recs = pairs(folder, foreign, seed)
     tok = lambda x: len(x) / 3.6 * 1.25
@@ -166,14 +173,10 @@ def run(a, d, folder):
     (d / "kept").mkdir(exist_ok=True)
     for f in (d / "kept").glob("*.json"):          # what an earlier run of this name kept is made again, not left beside the new
         f.unlink()
-    for f in (d / "kept").glob("*.json"):
-        f.unlink()
     for x in out:
         if x["tied"] and not x["refused_by"] and not x["planted"]:
-            frm, to = (x["a"], x["b"]) if x["way"] == "a_to_b" else (x["b"], x["a"])
-            i = ("%s.%s.%s" % (frm, x["relation"], hashlib.sha256(to.encode()).hexdigest()[:10]))[-128:].lstrip("._")
-            rec = {"spec": "ciris/study/0", "type": "link", "id": i, "author": AUTHOR, "from": {"record": frm}, "relation": x["relation"], "to": {"record": to}, "because": x["because"]}
-            (d / "kept" / (i + ".json")).write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            rec = record(x)
+            (d / "kept" / (rec["id"] + ".json")).write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     with (d / "doubt.tsv").open("w", encoding="utf-8", newline="") as h:
         w = csv.writer(h, delimiter="\t", lineterminator="\n")
         w.writerow(["a", "b", "relation", "way", "because", "refused_by", "refusal"])

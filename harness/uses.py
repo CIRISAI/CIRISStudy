@@ -189,6 +189,14 @@ def shown(labels, ties, recs, planted):
     return "\n".join("%s. %s\n    Tied as %s, because: %s" % (l, (planted.get(labels[l]) or recs[labels[l]])["says"], t["role"], t["why"]) for l, t in ties.items())
 
 
+def record(folder, kept, x):
+    """The use as the format writes it. A folder may have a hyphen in its name, and an id may not."""
+    return {"spec": "ciris/study/0", "type": "use", "id": "%s.use.%s.%s" % (flow.slug(folder.name), x["question"].lower(), x["statement"]), "author": AUTHOR,
+            "statement": {"record": x["statement"]},
+            "task": "%s %s %s: %s" % (kept["repo"].split("/")[-1], kept.get("file") or "its plan", x["question"], kept["questions"][x["question"]]["words"]),
+            "method": {"missing": "no signed method exists yet"}, "role": x["role"], "why": x["why"]}
+
+
 def price(folder, group, foreign, seed):
     T, qs, planted, recs, kept = tries(folder, group, foreign, seed)
     tok = lambda x: len(x) / 3.6 * 1.25
@@ -218,7 +226,7 @@ def run(a, d, folder):
     folder = Path(p["folder"])
     T, qs, planted, recs, kept = tries(folder, p["group"], p["foreign"], p["seed"])
     log = flow.Log(d, a.cap)
-    ask, where = asker(d, log), kept.get("file") or "its plan"
+    ask = asker(d, log)
 
     def one(q):
         task, rows, silent = task_of(kept, q), [], 0
@@ -258,17 +266,13 @@ def run(a, d, folder):
         return 1
     if silent:
         print("%d calls to the first reader gave no answer: run it again and they are made again" % silent)
-    name = flow.slug(folder.name)                 # a folder may have a hyphen in its name, and an id may not
     (d / "kept").mkdir(exist_ok=True)
     for f in (d / "kept").glob("*.json"):          # what an earlier run of this name kept is made again, not left beside the new
         f.unlink()
     for x in out:
         if x["tied"] and not x["refused_by"] and not x["planted"]:
-            i = "%s.use.%s.%s" % (name, x["question"].lower(), x["statement"])
-            rec = {"spec": "ciris/study/0", "type": "use", "id": i, "author": AUTHOR, "statement": {"record": x["statement"]},
-                   "task": "%s %s %s: %s" % (kept["repo"].split("/")[-1], where, x["question"], qs[x["question"]]["words"]),
-                   "method": {"missing": "no signed method exists yet"}, "role": x["role"], "why": x["why"]}
-            (d / "kept" / (i + ".json")).write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            rec = record(folder, kept, x)
+            (d / "kept" / (rec["id"] + ".json")).write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     with (d / "doubt.tsv").open("w", encoding="utf-8", newline="") as h:
         w = csv.writer(h, delimiter="\t", lineterminator="\n")
         w.writerow(["question", "statement", "role", "why", "refused_by", "refusal"])

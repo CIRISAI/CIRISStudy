@@ -1090,7 +1090,116 @@ with tempfile.TemporaryDirectory() as t:                 # what a plan said befo
             "an experiment with all seven things can be banked: sealed on its branch, its task named, its rules, its answer, its numbers and their file's digest, its commit and command, its times")
         say(no == 1 and "%s: lacks sealed, serves, rules, answer, numbers, rerun, times" % e["id"] in o and "x/ALPHA1_AMEND1.md" in table[e["id"]][10] and "no mark of: answers" in table[e["id"]][12],
             "one that lacks any is refused, and each thing it lacks is named")
+        import again, shutil                              # the second look: what a later reader refused goes back to the report
+        f2 = f.parent / "bench2"
+        shutil.copytree(f, f2)
+        for p in (f2 / "store" / "records").glob("*.vs.*.json"):
+            p.unlink()
+        for i, says, quote in ((e2["id"] + ".s1", "The mean drift was 0.2537 per step.", "The mean drift was 0.2537 per step"), (e2["id"] + ".s2", "PASS was called on the mean drift.", "PASS. The mean drift")):
+            (f2 / "store" / "records" / (i + ".json")).write_text(json.dumps({**one_s(i, says, quote), "when": "Bench, %s. One run." % e2["id"]}))
+        Store(f2 / "store").make()
+        (f2 / "questions.json").write_text(json.dumps({"repo": "CIRISAI/Bench", "commit": head, "file": "PLAN.md", "groups": {"M1": {"adds": ["T1"], "words": ""}},
+                                                       "questions": {"T1": {"words": "the drift per step on the bench at double load", "needs": []}}}))
+        (f2 / "path.tsv").write_text("question\tgroup\thow\trank\tdocument\texperiment\tstate\n")
+        (f2 / "cards.jsonl").write_text(json.dumps({"repo": "CIRISAI/Bench"}) + "\n")
+        words = {"G1": "On the bench the drift was 0.2537 per step", "G2": "At double load the drift was 0.61 per step", "G3": "The bench stayed within one degree through the read"}
+        truth, seen, phase = {"G1": "met", "G2": "missed", "G3": "met", "G4": "met"}, [], "first"
+
+        def reader2(log, row, step, model, system, user, shape=None):
+            call = uuid.uuid4().hex
+            log.add(event="start", call=call, row=row, step=step)
+            log.add(event="end", call=call, row=row, step=step, cost=0.01)
+            seen.append((phase, step, model[0], system, user))
+            if phase == "first":
+                if step == "rules":
+                    P = {m.group(2): m.group(1) for m in re.finditer(r"^==== (p\d+): (\S+),", user, re.M)}
+                    L = {says: l for l, says in re.findall(r"^(s\d+)\. (.*)$", user, re.M)}
+                    if "x/ALPHA1_STAKE.md" not in P:
+                        return {"rules": []}
+                    p1, p2 = P["x/ALPHA1_STAKE.md"], P["x/ALPHA1_AMEND1.md"]
+                    return {"rules": [rule(p1, "G1", "the drift is at most 0.30 per step on the bench", L[S["s1"][0]], "met"), rule(p2, "G2", "the drift at double load is at most 0.50 per step", L[S["s2"][0]], "met"),
+                                      rule(p1, "G3", "the bench stays within one degree through the read", L[S["s3"][0]], "met"), rule(p1, "G4", "G1 is given a chance of 0.7 to be met", L[S["s1"][0]], "met"),
+                                      rule(p1, "G8", "the drift is at most 0.30 per step on the bench", L[S["s4"][0]], "met")]}
+                if step == "sort" and "<question>" in user:
+                    return {"ties": [{"label": l, "role": "test", "why": "it reads the drift"} for l, says in re.findall(r"^(s\d+)\. (.*)$", user, re.M) if "agent" not in says]}
+                if step == "sort":
+                    return {"ties": [{"label": l, "relation": "supports", "way": "a_to_b", "because": "the same drift"} for l, x, y in re.findall(r"^(p\d+)\.\n    A: (.*)\n       When: .*\n    B: (.*)\n", user, re.M)
+                                     if "drift" in x and "drift" in y]}
+                blocks = dict(re.findall(r"^([cs]\d+|p\d+)\.(.*?)(?=^(?:[cs]\d+|p\d+)\.|\Z)", user.split("<comparisons>")[-1].split("<ties>")[-1], re.M | re.S))
+                if step == "check":
+                    return {"wrong": [{"label": l, "why": "it is over the bar" if "double load" in b else "about a loaf" if "loaf" in b else "a chance is not a rule"} for l, b in blocks.items()
+                                      if "double load" in b or "loaf" in b or "rule: G4" in b]}
+                return {"wrong": [{"label": l, "why": "not this rule's result"} for l, b in blocks.items() if step == "outside" and ("rule: G3" in b or "agent" in b)]}
+            blocks = dict(re.findall(r"^(t\d+)\.(.*?)(?=^t\d+\.|\Z)", re.split(r"<refused>|<ties>", user)[-1], re.M | re.S))
+            if step == "mend":
+                out = []
+                for l, b in blocks.items():
+                    rule_, judged = (re.search(r"rule: (\w+)", b) or [0, ""])[1], (re.search(r"Judged: scored, (\w+)", b) or [0, ""])[1]
+                    a = {"label": l, "do": "stand", "why": "the report says so", "quote": words.get(rule_, words["G2"]), **{k: "" for k in again.FIELDS[kind]}}
+                    if "loaf" in b or "agent" in b:
+                        a.update(do="withdraw", why="it is about a loaf", quote="")
+                    elif rule_ == "G4":
+                        a.update(quote="words that are nowhere in the source at all")
+                    elif kind == "stakes" and judged != truth[rule_]:
+                        a.update(do="mend", state="scored", match=truth[rule_], effect="found", why="0.61 is over the bar of 0.50")
+                    elif kind == "uses" and "double load" in b and "Tied as test" in b:
+                        a.update(do="mend", role="limit", why="it bounds the drift at double load")
+                    elif kind == "links" and "double load" in b and "A supports B" in b:
+                        a.update(do="mend", relation="qualifies", way="b_to_a", why="one holds at single load and the other at double")
+                    out.append(a)
+                return {"answers": out}
+            return {"wrong": [{"label": l, "why": "still not this rule's result"} for l, b in blocks.items()
+                              if step == "outside" and ("rule: G3" in b or "agent" in b or (m := re.search(r"rule: (\w+).*Judged: scored, (\w+)", b, re.S)) and truth[m[1]] != m[2])]}
+        flow.ask, plant = reader2, again.PLANT
+        ns = lambda name, **k: argparse.Namespace(name=name, folder=str(f2), foreign=str(far), seed=3, cap=1.0, **k)
+        go(stakes.run, ns("s2", only=None), t / "runs" / "s2", f2)
+        go(uses.run, ns("u2", group="M1"), t / "runs" / "u2", f2)
+        go(links.run, ns("l2"), t / "runs" / "l2", f2)
+        first = len(seen)
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            for name in ("s2", "u2", "l2"):
+                again.price(t / "runs" / name, None)
+        say(len(seen) == first and o.getvalue().count("no more than $") == 3 and "stakes: 4 refused ties would be looked at again, in 1 calls" in o.getvalue(), "the price of a second look is worked out without a call")
+        phase, kind, again.PLANT = "again", "stakes", ("bad",)
+        out = go(again.run, argparse.Namespace(name="s2", only=None, cap=1.0), t / "runs" / "s2")
+        w = t / "runs" / "s2" / "again"
+        new = [json.loads(p.read_text()) for p in (w / "kept").glob("*.json")]
+        say(len(new) == 1 and new[0]["clause"] == "G2" and new[0]["match"] == "missed" and new[0]["effect"] == "found" and new[0]["why"] == "0.61 is over the bar of 0.50" and new[0]["id"] in Store(f2 / "store").records,
+            "a refused comparison that the report bears out, once its judging is put right, becomes a record")
+        rows = {x["raw"]["clause"]: x for x in json.loads((w / "again.json").read_text()) if not x["plant"]}
+        say({k: v["outcome"] for k, v in rows.items()} == {"G2": "kept", "G3": "disputed", "G4": "unsettled", "G8": "withdrawn"} and rows["G4"]["again"] == "the words it points to are not in the source",
+            "one the senior reader agrees does not hold is withdrawn, and an answer whose words are not in the source settles nothing")
+        dis = [l.split("\t") for l in (w / "disputed.tsv").read_text().splitlines()[1:]]
+        say(len(dis) == 1 and "G3" in dis[0][1] and dis[0][4:6] == ["outside", "not this rule's result"] and dis[0][10:] == ["outside", "still not this rule's result"] and "disputed, for a person: 1" in out,
+            "one that a later reader refuses again waits for a person, with both objections and the answer between them")
+        mine = [x for x in seen if x[0] == "again"]
+        say([x[1:3] for x in mine] == [("mend", flow.SENIOR[0]), ("check", flow.CHECKER[0]), ("outside", flow.ASTRA[0])] and all("<report>" in u and "Meanwhile the loaf rose in the oven" in u and "<plans>" in u for *_, u in mine)
+            and "Return one JSON object in exactly this form" in mine[2][3] and not any(e["id"] + ".s" in u or "z.agent" in u for *_, u in mine),
+            "every reader of a second look has the report in front of it, the senior reader first and the reader from another maker last")
+        say("match: met to missed 1" in out and "1 ties that do not hold were given back as refused. The senior reader let 0 stand" in out and "shown to the other maker as ties that stood: 1, refused: 1" in out
+            and "shown to the check as ties that stood: 1, refused: 0" in out, "a kept comparison turned round is planted for each reader, and who let it stand is counted")
+        n = len(seen)
+        go(again.run, argparse.Namespace(name="s2", only=None, cap=1.0), t / "runs" / "s2")
+        say(len(seen) == n, "looked at again a second time, nothing is asked twice")
+        again.PLANT = ("good",)
+        out = go(again.run, argparse.Namespace(name="s2", only=["met"], cap=1.0), t / "runs" / "s2")
+        say((t / "runs" / "s2" / "again-met" / "again.json").exists() and "1 ties that three readers had let stand were given back as refused. The senior reader withdrew 0" in out and "4 refused ties looked at again" in out,
+            "a look at one sort is kept apart, and a tie that three readers had let stand is planted to see that it is not withdrawn")
+        kind = "uses"
+        out = go(again.run, argparse.Namespace(name="u2", only=None, cap=1.0), t / "runs" / "u2")
+        new = [json.loads(p.read_text()) for p in (t / "runs" / "u2" / "again" / "kept").glob("*.json")]
+        say(new and all(x["type"] == "use" and x["role"] == "limit" and x["why"] == "it bounds the drift at double load" and x["statement"]["record"] == e["id"] + ".s2" for x in new) and "role: test to limit" in out
+            and all(x["id"] in Store(f2 / "store").records for x in new) and "<questions>" in seen[-1][4] and "<report>" in seen[-1][4],
+            "a refused tie to a question comes back in the role the report bears out")
+        kind = "links"
+        out = go(again.run, argparse.Namespace(name="l2", only=None, cap=1.0), t / "runs" / "l2")
+        new = [json.loads(p.read_text()) for p in (t / "runs" / "l2" / "again" / "kept").glob("*.json")]
+        say(new and all(x["type"] == "link" and x["relation"] == "qualifies" and e["id"] + ".s2" in (x["from"]["record"], x["to"]["record"]) for x in new) and "relation: supports to qualifies" in out
+            and seen[-1][4].count("==== ") == 2 and all(study.check(Store(f2 / "store").dir)[x["id"]][0] == "holds" for x in new),
+            "a refused link comes back in the relation the two reports bear out, both reports in front of the reader")
     finally:
         Path.home, flow.HOME, stakes.FLIP, flow.ask = home, flow_home, flip, real
+        if "again" in sys.modules and "plant" in dir():
+            again.PLANT = plant
 print("\n%s" % ("everything passed" if not bad else "%d WRONG" % bad))
 sys.exit(1 if bad else 0)
