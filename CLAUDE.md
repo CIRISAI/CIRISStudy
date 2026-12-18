@@ -91,17 +91,23 @@ Where it stands on 2026-12-18, at CIRISHolon `fd430a56`:
 - All 289 reports outside CIRISHolon's archive have been read, the 117 on the path to M4 first. The store under
   `fields/nature/holon/` holds 3,833 statements from 286 of them. Three statements are disputed and wait for the research lead.
   It cost $242.38.
-- The other three kinds of record have tools and no records yet. `harness/uses.py` ties a statement to a question,
-  `harness/stakes.py` compares a rule of a plan with what was found, and `harness/links.py` ties statements of different
-  experiments. Each has three readers and planted mistakes, and is tested with stand-ins for the readers. None has been run on
-  real statements, so none has a measured price.
+- The other three kinds of record were written from those statements on 2026-12-18, for $78.42. `harness/uses.py` ties a
+  statement to a question: 186 uses for 32 of M4's 35 tasks. `harness/stakes.py` compares a rule of a plan with what was found:
+  875 comparisons, 686 met and 116 missed of 821 scored, and none with a chance. `harness/links.py` ties statements of different
+  experiments: 787 links. Each has three readers and planted mistakes. The later readers refused about half of what the first
+  tied, and nobody has read the refusals: they are in `doubt.tsv` in each run's folder.
+- The papers and linked notes on the path are listed apart, in `fields/nature/holon-documents/`: 20 documents, 125 statements,
+  112 uses. $6.33.
+- A reader from another maker is held to no shape of answer. Its prompt has to say the form in words, and an answer in another
+  form counts as none. The first run of `uses.py` lost every refusal that reader made, and the planted ties showed it.
 - `harness/bank.py` says whether an experiment can be taken in the day it ends: seven things, looked for by code. None of
   CIRISHolon's 289 runs has all seven, and none has more than three. The form the seven take in CIRISHolon is open.
 - Whether a stake was on record before its result is read from every pushed branch, never from the listed branch alone.
   CIRISHolon freezes a stake on a branch, and lands the stake and its result on main in one commit. A branch that is deleted
   takes that order with it.
-- Search has not been tested against the whole. With everything read, the test is: for each task, how much of what bears on it
-  the path would have missed. It needs the ties to tasks first.
+- Search was tested once, by the ties. A third of the ties kept, 62 of 186, are to statements the path did not reach, and at
+  most 12 such statements were tried for each task, so 62 is a floor. A statement found by its own words was kept more often
+  than one reached through a document found by its words.
 - The path is thin. 30 of M4's 35 tasks name nothing exact, and search by shared words on a line of four words is poor. That
   is why everything was read.
 
