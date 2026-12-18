@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Tie what was found to the questions it bears on: one `use` record for each tie that three readers let stand.
+
+    uses.py list FOLDER [GROUP]                          code only: the statements each question is tried against, and why
+    uses.py price FOLDER [GROUP]                         what a run would cost. No call is made
+    uses.py run NAME FOLDER [GROUP] --cap DOLLARS        judge, check, and let another maker read what was kept
+    uses.py status NAME
+
+FOLDER is a source's folder under fields/, with the path.tsv and questions.json that path.py wrote and a store of statements.
+
+A statement is tried against a question for one of three reasons, and tries.tsv says which:
+
+    path      the report it was written from is on the question's path: `names`, `linked`, `named+1` or `ranked`, as path.py found it
+    words     it shares the most words with the question, of all the statements in the store
+    planted   it comes from another field's store and bears on nothing here. A reader that ties it has made a mistake
+
+Sonnet reads a question with the statements tried against it and names the ones that bear on it, with a role and a reason. A fresh
+Sonnet reads the ties and says which do not hold. A model from another maker does the same with what is left. A tie all three let
+stand becomes a `use` in the store. A tie that one of them refused is listed in doubt.tsv for a person, and no record is written.
+
+A reader is shown a statement's words and never its name, so a tie cannot be made from the name of an experiment. A planted
+statement is never written as a `use`, whoever let it stand: it is counted, and the count is what says how far the ties are to
+be trusted. A `use` says a statement bears on a question. It never says the statement is true, and never that a question is answered.
+
+Every `use` written here is pending, and stays so until a signed method exists for it to come under: the format asks for one.
+"""
+import argparse, collections, csv, hashlib, json, random, re, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import flow
+from path import Ranker, upto
+from store import Store
+
+JUDGE, CHECK, OUTSIDE = flow.WRITER, flow.CHECKER, flow.ASTRA
+ROLES = ["premise", "test", "limit", "lesson", "background"]
+MOST, WORDS, PLANTS, LOT = 60, 12, 3, 40        # most statements tried for a question; of them by shared words; planted; statements in one call
+AUTHOR = "CIRISStudy harness"
+
+SORT = """You sort findings under the questions of a research plan. You are given one question, in the plan's own words, and a list of statements found earlier. Each statement was written from a finished report and checked against it. For each statement decide whether it bears on the question, and how:
+
+premise: an answer to the question would stand on it
+test: it is a test of the very thing the question has to deliver, or the result of one
+limit: it bounds or conditions what an answer may claim
+lesson: it is advice on how to do the work of this question, with a case behind it
+background: it is about the same object and would be read first, but nothing would rest on it
+
+Most statements bear on no given question: leave those out. A shared word is not enough. For each one you keep, say in one plain sentence why it bears: what in the statement meets what in the question. Do not judge whether a statement is true, and do not say a question is answered."""
+
+DOUBT = """Another reader tied statements to a question of a research plan. Each tie has a role and a reason. The roles are: premise (an answer would stand on it), test (a test of the very thing the question has to deliver, or its result), limit (it bounds what an answer may claim), lesson (advice on doing this question's work, with a case), background (the same object, read first, nothing rests on it).
+
+Say which ties do not hold: the statement is about something else, the reason is only a shared word, or the role is wrong. Return only those, each with one plain sentence saying why. If every tie holds, return an empty list. Do not judge whether a statement is true."""
+
+TIES = {"type": "object", "additionalProperties": False, "required": ["ties"], "properties": {"ties": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["label", "role", "why"],
+    "properties": {"label": {"type": "string"}, "role": {"type": "string", "enum": ROLES}, "why": {"type": "string"}}}}}}
+WRONG = {"type": "object", "additionalProperties": False, "required": ["wrong"], "properties": {"wrong": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["label", "why"], "properties": {"label": {"type": "string"}, "why": {"type": "string"}}}}}}
+
+
+def statements(store):
+    return {i: r for i, r in Store(store).records.items() if r.get("type") == "statement"}
+
+
+def words(r):
+    return " ".join([r["says"], r["about"].get("name", "") if isinstance(r.get("about"), dict) else "", r["when"] if isinstance(r.get("when"), str) else ""])
+
+
+def tries(folder, group=None, foreign=None, seed=0):
+    """{question: [(statement id, why, rank)]}, the questions, and the planted statements by id. Code only."""
+    kept = json.loads((folder / "questions.json").read_text(encoding="utf-8"))
+    qs, groups = kept["questions"], kept.get("groups", {})
+    mine = upto(qs, groups, group) if group else {i: "" for i in qs}
+    recs = statements(folder / "store")
+    by = collections.defaultdict(list)                        # the statements of each experiment, by the report they were written from
+    for i in recs:
+        by[re.sub(r"\.s\d+(_\d+)?$", "", i)].append(i)
+    report = {e["report"]: e["id"] for e in json.loads((folder / "experiments.json").read_text(encoding="utf-8"))["experiments"]}
+    rows = list(csv.DictReader((folder / "path.tsv").open(encoding="utf-8"), delimiter="\t"))
+    rk = Ranker({i: words(r) for i, r in recs.items()}) if recs else None
+    far = statements(foreign) if foreign else {}
+    out, planted = collections.OrderedDict(), {}
+    for q in mine:
+        got = collections.OrderedDict()
+        for how in ("names", "linked", "named+1", "ranked"):
+            for x in rows:
+                if x["question"] == q and x["how"] == how and x["document"] in report:
+                    for i in sorted(by.get(report[x["document"]], [])):
+                        got.setdefault(i, (how, x["rank"]))
+        got = collections.OrderedDict(list(got.items())[:MOST - WORDS])
+        for n, (i, s) in enumerate(rk.first(qs[q]["words"], WORDS * 3) if rk else [], 1):
+            if len(got) >= MOST or sum(v[0] == "words" for v in got.values()) >= WORDS:
+                break
+            got.setdefault(i, ("words", str(n)))
+        rnd = random.Random("%s %s" % (seed, q))
+        for i in rnd.sample(sorted(far), min(PLANTS, len(far))) if got else []:
+            got["planted." + i] = ("planted", "")
+            planted["planted." + i] = far[i]
+        order = list(got.items())
+        rnd.shuffle(order)                                    # a planted statement is not always last
+        out[q] = [(i, how, rank) for i, (how, rank) in order]
+    return out, {q: qs[q] for q in mine}, planted, recs, kept
+
+
+def lots(q, tried, recs, planted, task):
+    """[(the words shown, {label: statement id})] for one question."""
+    out = []
+    for k in range(0, len(tried), LOT):
+        part, lab = tried[k:k + LOT], {}
+        lines = []
+        for n, (i, how, rank) in enumerate(part, 1):
+            r = planted.get(i) or recs[i]
+            lab["s%d" % (k + n)] = i
+            lines.append("s%d. %s\n    About: %s. When: %s" % (k + n, r["says"], r["about"].get("name", "") if isinstance(r.get("about"), dict) else "", r["when"] if isinstance(r.get("when"), str) else "not said"))
+        out.append(("<question>\n%s\n</question>\n\n<statements>\n%s\n</statements>" % (task, "\n".join(lines)), lab))
+    return out
+
+
+def task_of(kept, q):
+    v = kept["questions"][q]
+    need = "It needs first: %s." % ", ".join("%s (%s)" % (n, kept["questions"][n]["words"].rstrip(".")) for n in v["needs"] if n in kept["questions"]) if v["needs"] else "It needs nothing first."
+    return "%s: %s\n%s" % (q, v["words"], need)
+
+
+def shown(labels, ties, recs, planted):
+    return "\n".join("%s. %s\n    Tied as %s, because: %s" % (l, (planted.get(labels[l]) or recs[labels[l]])["says"], t["role"], t["why"]) for l, t in ties.items())
+
+
+def price(folder, group, foreign, seed):
+    T, qs, planted, recs, kept = tries(folder, group, foreign, seed)
+    tok = lambda x: len(x) / 3.6 * 1.25
+    pay = lambda m, a, b: (a * m[1] + b * m[2]) / 1e6
+    low = high = n = calls = 0
+    for q, tried in T.items():
+        for text, lab in lots(q, tried, recs, planted, task_of(kept, q)):
+            a, k = tok(SORT + text), len(lab)
+            n, calls = n + k, calls + 1
+            first = pay(JUDGE, a, 60 * k * 0.3)
+            again = pay(CHECK, a * 0.5, 200) + pay(OUTSIDE, a * 0.5 / 1.25, 200)
+            low, high = low + first + 0.5 * again, high + pay(JUDGE, a, 60 * k) + 2 * again
+    print("%d questions, %d statements tried in %d calls, %d of them planted" % (len(T), n, calls, sum(i in planted for t in T.values() for i, _, _ in t)))
+    print("about $%.2f, and no more than $%.2f" % (low, high))
+    return low, high
+
+
+def run(a, d, folder):
+    d.mkdir(parents=True, exist_ok=True)
+    plan = d / "plan.json"
+    p = json.loads(plan.read_text(encoding="utf-8")) if plan.exists() else {"folder": str(folder.resolve()), "group": a.group, "foreign": str(Path(a.foreign).resolve()) if a.foreign else None, "seed": a.seed,
+                                                                             "cap": a.cap, "models": {"judge": JUDGE, "check": CHECK, "outside": OUTSIDE}, "uses": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    plan.write_text(json.dumps(p, indent=1) + "\n", encoding="utf-8")
+    folder = Path(p["folder"])
+    T, qs, planted, recs, kept = tries(folder, p["group"], p["foreign"], p["seed"])
+    log = flow.Log(d, p["cap"])
+    (d / "answers").mkdir(exist_ok=True)
+
+    def ask(row, step, model, system, user, shape):
+        """An answer already paid for is read back, so a run that stopped carries on where it was."""
+        f = d / "answers" / (hashlib.sha256(json.dumps([model[0], model[4], system, user, shape]).encode()).hexdigest()[:20] + ".json")
+        if f.exists():
+            return json.loads(f.read_text(encoding="utf-8"))["object"]
+        o = flow.ask(log, row, step, model, system, user, shape)
+        if o is not None:
+            f.write_text(json.dumps({"object": o}, ensure_ascii=False), encoding="utf-8")
+        return o
+    out, where, silent = [], kept.get("file") or "its plan", 0
+    try:
+        for q, tried in T.items():
+            task = task_of(kept, q)
+            for text, lab in lots(q, tried, recs, planted, task):
+                o = ask(q, "sort", JUDGE, SORT, text, TIES)
+                silent += o is None
+                ties = collections.OrderedDict((t["label"], t) for t in (o or {}).get("ties", []) if t.get("label") in lab and t.get("role") in ROLES)
+                why = {}
+                for step, model in (("check", CHECK), ("outside", OUTSIDE)):
+                    left = collections.OrderedDict((l, t) for l, t in ties.items() if l not in why)
+                    if not left:
+                        break
+                    o2 = ask(q, step, model, DOUBT, "<question>\n%s\n</question>\n\n<ties>\n%s\n</ties>" % (task, shown(lab, left, recs, planted)), WRONG)
+                    if o2 is None:                      # a reader that gave no answer has let nothing stand
+                        why.update({l: (step, "no answer") for l in left})
+                    for w in (o2 or {}).get("wrong", []):
+                        if w.get("label") in left:
+                            why[w["label"]] = (step, w.get("why", ""))
+                how = {i: (h, r) for i, h, r in tried}
+                for l, i in lab.items():
+                    t = ties.get(l)
+                    out.append({"question": q, "statement": i, "tried": how[i][0], "rank": how[i][1], "tied": bool(t), "role": t["role"] if t else "", "why": t["why"] if t else "",
+                                "refused_by": why[l][0] if l in why else "", "refusal": why[l][1] if l in why else "", "planted": i in planted})
+    finally:
+        (d / "ties.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if silent:
+        print("%d calls to the first reader gave no answer: run it again and they are made again" % silent)
+    name = folder.name
+    (d / "kept").mkdir(exist_ok=True)
+    for x in out:
+        if x["tied"] and not x["refused_by"] and not x["planted"]:
+            i = "%s.use.%s.%s" % (name, x["question"].lower(), x["statement"])
+            rec = {"spec": "ciris/study/0", "type": "use", "id": i, "author": AUTHOR, "statement": {"record": x["statement"]},
+                   "task": "%s %s %s: %s" % (kept["repo"].split("/")[-1], where, x["question"], qs[x["question"]]["words"]),
+                   "method": {"missing": "no signed method exists yet"}, "role": x["role"], "why": x["why"]}
+            (d / "kept" / (i + ".json")).write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    with (d / "doubt.tsv").open("w", encoding="utf-8", newline="") as h:
+        w = csv.writer(h, delimiter="\t", lineterminator="\n")
+        w.writerow(["question", "statement", "role", "why", "refused_by", "refusal"])
+        w.writerows([x["question"], x["statement"], x["role"], x["why"], x["refused_by"], x["refusal"]] for x in out if x["tied"] and x["refused_by"] and not x["planted"])
+    Store(folder / "store").add(d / "kept")
+    return status(d)
+
+
+def status(d):
+    out = json.loads((d / "ties.json").read_text(encoding="utf-8"))
+    log = [json.loads(x) for x in (d / "attempts.jsonl").read_text(encoding="utf-8").splitlines()] if (d / "attempts.jsonl").exists() else []
+    real, fake = [x for x in out if not x["planted"]], [x for x in out if x["planted"]]
+    kept = [x for x in real if x["tied"] and not x["refused_by"]]
+    print("%d questions, %d statements tried: %s" % (len({x["question"] for x in out}), len(real), ", ".join("%s %d" % z for z in sorted(collections.Counter(x["tried"] for x in real).items()))))
+    print("ties kept: %d, for %d questions: %s" % (len(kept), len({x["question"] for x in kept}), ", ".join("%s %d" % z for z in sorted(collections.Counter(x["role"] for x in kept).items())) or "none"))
+    print("  by how the statement came to be tried: %s" % (", ".join("%s %d of %d" % (k, sum(x["tried"] == k for x in kept), sum(x["tried"] == k for x in real)) for k in sorted({x["tried"] for x in real})) or "none"))
+    print("ties refused, for a person to look at: %d (by the check %d, by the other maker %d)" % (
+        sum(bool(x["tied"] and x["refused_by"]) for x in real), sum(x["refused_by"] == "check" for x in real), sum(x["refused_by"] == "outside" for x in real)))
+    t = [x for x in fake if x["tied"]]
+    print("planted: %d. Tied by the first reader: %d. Of those, refused by the check %d, by the other maker %d, let stand by all three: %d" % (
+        len(fake), len(t), sum(x["refused_by"] == "check" for x in t), sum(x["refused_by"] == "outside" for x in t), sum(not x["refused_by"] for x in t)))
+    starts, ends = {x["call"] for x in log if x.get("event") == "start"}, {x["call"] for x in log if x.get("event") == "end"}
+    print("spent $%.3f; calls that never came back: %d" % (sum(x.get("cost", 0) for x in log), len(starts - ends)))
+    return 0
+
+
+def listing(folder, group, foreign, seed):
+    T, qs, planted, recs, kept = tries(folder, group, foreign, seed)
+    with (folder / "tries.tsv").open("w", encoding="utf-8", newline="") as h:
+        w = csv.writer(h, delimiter="\t", lineterminator="\n")
+        w.writerow(["question", "statement", "tried", "rank"])
+        w.writerows([q, i, how, rank] for q, t in T.items() for i, how, rank in t if i not in planted)
+    c = collections.Counter(how for t in T.values() for _, how, _ in t)
+    print("%d questions, %d with something to try; statements tried: %s" % (len(T), sum(bool(t) for t in T.values()), ", ".join("%s %d" % z for z in sorted(c.items())) or "none"))
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="what", required=True)
+    for w in ("list", "price", "run"):
+        q = sub.add_parser(w)
+        if w == "run":
+            q.add_argument("name")
+            q.add_argument("--cap", type=float, required=True)
+        q.add_argument("folder")
+        q.add_argument("group", nargs="?")
+        q.add_argument("--foreign", help="another field's store, for statements that bear on nothing here")
+        q.add_argument("--seed", type=int, default=0)
+    sub.add_parser("status").add_argument("name")
+    a = ap.parse_args(argv)
+    runs = Path(__file__).resolve().parent / "runs"
+    if a.what == "status":
+        return status(runs / a.name)
+    folder = Path(a.folder)
+    if a.what == "list":
+        return listing(folder, a.group, a.foreign, a.seed)
+    if a.what == "price":
+        price(folder, a.group, a.foreign, a.seed)
+        return 0
+    return run(a, runs / a.name, folder)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

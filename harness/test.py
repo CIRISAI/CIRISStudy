@@ -803,5 +803,63 @@ with tempfile.TemporaryDirectory() as t:
     say(not none.sent and piles(t / "c") == piles(t / "a") and sorted(at_once.calls) == sorted(one_go.calls), "with few calls waiting they are made directly, and the answers are the same")
     use = go(batch.usage, argparse.Namespace(name="r"), t / "b")
     say("if direct" in use and use.count("answered") == len(b.sent) and "made directly" in use, "what each batch held and cost can be listed")
+
+import uses
+from store import Store, study
+with tempfile.TemporaryDirectory() as t:                 # tying statements to the questions they bear on
+    t = Path(t)
+    f, far = t / "fields" / "nature" / "small", t / "fields" / "conduct" / "other" / "store"
+    (f / "store" / "records").mkdir(parents=True); (far / "records").mkdir(parents=True)
+    one_s = lambda i, says, name: {"spec": "ciris/study/0", "type": "statement", "id": i, "author": "CIRISStudy harness", "held": "reported", "kind": "fact", "says": says,
+                                   "about": {"what": "world", "name": name}, "when": "one run", "strength": "measured", "grounds": [{"role": "source", "ref": {"place": {"repo": "CIRISAI/Small", "commit": COMMIT, "path": "R.md"}}}]}
+    for i, says, name in (("x.alpha1.s1", "The drift was 0.2537 per step on the bench.", "ALPHA-1"), ("x.alpha1.s2", "The bench held its temperature through the read.", "ALPHA-1"),
+                          ("y.moons.s1", "The inner moons are locked by tides, and the locking was measured twice.", "the inner moons"),
+                          ("y.moons.s2", "The inner moons were watched from a hut with an oven, and tidal locking held.", "the inner moons"), ("y.bread.s1", "The loaf rose.", "bread")):
+        (f / "store" / "records" / (i + ".json")).write_text(json.dumps(one_s(i, says, name)))
+    for n in range(4):
+        (far / "records" / ("z.agent.s%d.json" % n)).write_text(json.dumps(one_s("z.agent.s%d" % n, "An agent refused request number %d." % n, "an agent")))
+    (f / "questions.json").write_text(json.dumps({"repo": "CIRISAI/Small", "commit": COMMIT, "file": "PLAN.md", "groups": {"M1": {"adds": ["T1", "T2"], "words": ""}, "M2": {"adds": ["T3"], "words": ""}},
+        "questions": {"T1": {"words": "ALPHA-1 drift on the bench", "needs": []}, "T2": {"words": "measure tidal locking of the inner moons", "needs": ["T1"]}, "T3": {"words": "Something later", "needs": []}}}))
+    (f / "experiments.json").write_text(json.dumps({"experiments": [{"id": "x.alpha1", "report": "x/ALPHA1_RESULTS.md"}, {"id": "y.moons", "report": "y/MOONS_RESULTS.md"}]}))
+    (f / "path.tsv").write_text("question\tgroup\thow\trank\tdocument\texperiment\tstate\nT1\tM1\tnames\t\tx/ALPHA1_RESULTS.md\tx/ALPHA1\trun, with a plan\n")
+    T, qs, planted, recs, kept = uses.tries(f, "M1", far, 7)
+    say(list(T) == ["T1", "T2"] and {i: h for i, h, _ in T["T1"] if h != "planted"} == {"x.alpha1.s1": "names", "x.alpha1.s2": "names"}
+        and {i: h for i, h, _ in T["T2"] if h != "planted"} == {"y.moons.s1": "words", "y.moons.s2": "words"} and sum(h == "planted" for i, h, _ in T["T1"]) == 3
+        and "y.bread.s1" not in [i for x in T.values() for i, _, _ in x], "a question is tried against the statements on its path and those that share its words, with three planted from another field")
+    shown_to = []
+
+    def reader(log, row, step, model, system, user, shape=None):
+        call = uuid.uuid4().hex
+        log.add(event="start", call=call, row=row, step=step)
+        shown_to.append((row, step, model[0], user))
+        labels = {m.group(1): m.group(2) for m in re.finditer(r"^(s\d+)\. (.*)$", user, re.M)}
+        log.add(event="end", call=call, row=row, step=step, cost=0.01)
+        if step == "sort":
+            return {"ties": [{"label": l, "role": "test", "why": "it reads the thing asked for"} for l in labels]}
+        word = {"check": "oven", "outside": sleepy or "agent"}[step]
+        return {"wrong": [{"label": l, "why": "about something else"} for l, says in labels.items() if word in says]}
+    real, flow.ask, sleepy = flow.ask, reader, ""
+    try:
+        a = argparse.Namespace(name="u", folder=str(f), group="M1", foreign=str(far), seed=7, cap=1.0)
+        out = go(uses.run, a, t / "runs" / "u", f)
+        ids = sorted(p.stem for p in (t / "runs" / "u" / "kept").glob("*.json"))
+        say(ids == ["small.use.t1.x.alpha1.s1", "small.use.t1.x.alpha1.s2", "small.use.t2.y.moons.s1"], "a tie that three readers let stand becomes a use, and a planted one never does")
+        st = Store(f / "store")
+        say(all(st.records[i]["type"] == "use" and st.records[i]["task"].startswith("Small PLAN.md T") for i in ids) and all(study.check(st.dir)[i] == ("pending", ["no_method_yet"]) for i in ids),
+            "the uses are in the store, well formed, and pending only for want of a signed method")
+        doubt = (t / "runs" / "u" / "doubt.tsv").read_text().splitlines()[1:]
+        say(len(doubt) == 1 and doubt[0].split("\t")[:2] == ["T2", "y.moons.s2"] and doubt[0].split("\t")[4] == "check", "a tie that a reader refused is listed for a person, and no record is written")
+        say("Tied by the first reader: 6" in out and "by the other maker 6, let stand by all three: 0" in out, "planted statements are counted: who tied them, and who refused them")
+        say(not any("alpha1" in u or "moons.s" in u or "z.agent" in u for _, _, _, u in shown_to) and {m for _, s, m, _ in shown_to if s == "outside"} == {flow.ASTRA[0]},
+            "a reader is shown a statement's words and never its name, and the last reader is from another maker")
+        n = len(shown_to)
+        go(uses.run, a, t / "runs" / "u", f)
+        say(len(shown_to) == n, "run again, nothing is asked twice")
+        sleepy = "nothing at all"
+        out = go(uses.run, argparse.Namespace(name="v", folder=str(f), group="M1", foreign=str(far), seed=7, cap=1.0), t / "runs" / "v", f)
+        say("let stand by all three: 6" in out and not [p for p in (t / "runs" / "v" / "kept").glob("*.json") if "planted" in p.name or "agent" in p.name],
+            "when every reader lets a planted statement stand it is counted as missed, and still not written")
+    finally:
+        flow.ask = real
 print("\n%s" % ("everything passed" if not bad else "%d WRONG" % bad))
 sys.exit(1 if bad else 0)
