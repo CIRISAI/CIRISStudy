@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.spec_hand5_electron_review.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-13T20:01:32-06:00",
+  "harvested": "2026-12-18",
+  "says": "For F4 the pinned commit is f6db69109d74ef72676d3366c9d16ff2b43f63fb. The answer says L2 calls only l1_*, $atan and $a_exp outside itself. Four named files are identical on both branches, and the fork parses so no name collides.",
+  "about": {
+    "what": "instrument",
+    "name": "L2 code (c0_beat2.wat, c1_table_l2.wat)"
+  },
+  "when": "CIRISHolon, engine.kernel.spec_hand5_electron_review, on record 2026-12-13. Checked at the answer, against the branch commit f6db69109d74ef72676d3366c9d16ff2b43f63fb. The sha256 values are given only as truncated prefixes.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "63249e09fef303af9efd3eee2ee83b43cd142fcd508fe70f5f90329e8d1cc1f6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/SPEC_HAND5_ELECTRON_REVIEW.md",
+          "at": "line 70"
+        }
+      },
+      "how": "the report says: Checked here: L2 calls only `l1_*`, `$atan`, `$a_exp` outside itself; `b0_loop1.wat`, `30_coarse.wat`, `97_atom4.wat`, `98_table4.wat` are identical on both branches"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.spec_hand5_electron_review S1",
+    "label": "section"
+  }
+}

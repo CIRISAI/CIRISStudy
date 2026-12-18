@@ -1,0 +1,102 @@
+{
+ "repo": "CIRISAI/CIRISHolon",
+ "branch": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "chosen": "The documents that harness/path.py reached by exact names and links for the questions up to M4 (fields/nature/holon/path.tsv, every way but ranked) and that harness/survey.py does not call a plan, an amendment or a report. PRIOR_ART.md is reached the same way and is left out: it was priced apart.",
+ "report": [
+  "^conformance/unify/ASTRA_SCREEN1_RESULTS_2026\\-12\\-15\\.md$",
+  "^conformance/unify/END_TO_END\\.md$",
+  "^conformance/unify/HAND5_NOTE\\.md$",
+  "^conformance/unify/PARTNER_READ1_TREE_NOTE\\.md$",
+  "^conformance/unify/PARTNER_SPEED1_DERIVATIONS\\.md$",
+  "^conformance/unify/RCA_CAUSAL_CHECK\\.md$",
+  "^conformance/unify/RCA_COLLECTIVE1_CHECK\\.md$",
+  "^conformance/unify/RCA_GAUGE_CONE1_NODE_CHECK\\.md$",
+  "^conformance/unify/RCA_GAUGE_CONE1_OBSTRUCTION\\.md$",
+  "^conformance/unify/RCA_KERNEL_BRIDGES\\.md$",
+  "^conformance/unify/RCA_PAIR_RETURN1_CHECK\\.md$",
+  "^engine/kernel/SPEC_HAND5_ELECTRON_REVIEW\\.md$",
+  "^engine/kernel/SPEC_HAND8_MASS_AMEND2_NOTE\\.md$",
+  "^papers/I\\.md$",
+  "^papers/II\\.md$",
+  "^papers/III\\.md$",
+  "^papers/IV\\.md$",
+  "^papers/README\\.md$",
+  "^papers/V\\.md$",
+  "^papers/VI\\.md$"
+ ],
+ "plan": [
+  "^\\b$never"
+ ],
+ "take": [
+  "."
+ ],
+ "trace": true,
+ "documents": [
+  "\\.md$"
+ ],
+ "leave": [
+  "^archive/"
+ ],
+ "keys": "\\b[A-Z][A-Z]+(?:-[A-Z0-9]+)*-\\d+[a-z]?\\b",
+ "roles": [
+  [
+   "report",
+   "_RESULTS?(_[A-Z0-9]+)?$"
+  ],
+  [
+   "plan",
+   "_(STAKE|PREREG|PLAN|PROTOCOL)(_V\\d+)?$"
+  ],
+  [
+   "draft",
+   "_(STAKE|PREREG|PLAN)_DRAFT\\w*$|_SPEC_DRAFT$"
+  ],
+  [
+   "amendment",
+   "_AMEND(MENT)?_?\\d*[a-z]?$"
+  ],
+  [
+   "check",
+   "_(NODE_)?CHECK$"
+  ],
+  [
+   "review",
+   "_REVIEW(_?\\d+)?$"
+  ],
+  [
+   "note",
+   "_(NOTES?|DERIVATIONS?|STATUS|RULINGS(_DRAFT)?|OBSTRUCTION|PARTIAL)$"
+  ],
+  [
+   "plan",
+   "^(?=SPEC_)"
+  ]
+ ],
+ "questions": {
+  "file": "GANTT.md",
+  "ids": [
+   "Tasks",
+   "Task"
+  ],
+  "needs": "Requires",
+  "words": "Deliverable",
+  "id": "[A-G]\\d+",
+  "aliases": {
+   "Common read": [
+    "A8",
+    "A13",
+    "A14"
+   ]
+  },
+  "standing": [
+   "Per result"
+  ],
+  "groups": {
+   "ids": "Milestone",
+   "adds": "Tasks added at this milestone",
+   "words": "Evidence required",
+   "id": "M\\d"
+  },
+  "ranked": 10
+ }
+}

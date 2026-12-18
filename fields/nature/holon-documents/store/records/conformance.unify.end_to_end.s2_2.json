@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.end_to_end.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-15T00:46:42-06:00",
+  "harvested": "2026-12-18",
+  "says": "A tier-j beat is 3^(j+1) frames, and the bit is whole at every scale 0..m at frame 3^(m+1) and no earlier. A bit written into the first frame's holder is whole at every scale the holder spans at frame 9 and no earlier, the same for every tilt tier, so each tilt tier gets the shift 1/(1152 pi).",
+  "about": {
+    "what": "model",
+    "name": "tier ladder and tilt_write_frame"
+  },
+  "when": "CIRISHolon, conformance.unify.end_to_end, on record 2026-12-15. The tilt part needs hd : d = 2*2, carried as Ruled.holder_span.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2b6afbea6e224b2a19fd8406f1c0f2c3e73d40d4eb34cf495d232229fa8db365"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/END_TO_END.md",
+          "at": "line 101"
+        }
+      },
+      "how": "the report says: a bit written into the first frame's holder is whole at every scale the holder spans at frame `tierBeat 1 = 9` and at no earlier frame"
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.end_to_end S2",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.end_to_end.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-15T00:46:42-06:00",
+  "harvested": "2026-12-18",
+  "says": "EndToEnd.lean (125 theorems) and EndToEndGroup.lean check with zero errors, no sorry and no axiom. The three end theorems depend on propext, Classical.choice and Quot.sound only. link_gauge_group depends on propext and Quot.sound only.",
+  "about": {
+    "what": "instrument",
+    "name": "EndToEnd.lean checks"
+  },
+  "when": "CIRISHolon, conformance.unify.end_to_end, on record 2026-12-15. Recounted on lean/end-to-end-2 with seven files chained in; GaugeGroup's check takes about 470 s at peak 4.8 GB.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2b6afbea6e224b2a19fd8406f1c0f2c3e73d40d4eb34cf495d232229fa8db365"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/END_TO_END.md",
+          "at": "line 5"
+        }
+      },
+      "how": "the report says: `end_to_end_forced`, `end_to_end_ruled` and `end_to_end` depend on `propext`, `Classical.choice` and `Quot.sound` only."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.end_to_end S0",
+    "label": "section"
+  }
+}

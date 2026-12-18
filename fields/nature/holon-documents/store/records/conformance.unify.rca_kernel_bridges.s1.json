@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.rca_kernel_bridges.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-15T17:18:00-06:00",
+  "harvested": "2026-12-18",
+  "says": "In the C1 kernel file, fd_beat shifts amplitudes and enc_layer applies the same linear rotation at every site. The rs_* trajectory contacts do not enter that loop, so the dilute singlet results belong to a different operator.",
+  "about": {
+    "what": "instrument",
+    "name": "20_encounter_simd.wat (fd_beat, enc_layer)"
+  },
+  "when": "CIRISHolon, conformance.unify.rca_kernel_bridges, on record 2026-12-15. Reading of engine/kernel/src_relational_simd/20_encounter_simd.wat; no other condition is given.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2c847177d82e644e6b44f171488f445ab344b2eea5e6b84404a6443f2043fdd7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/RCA_KERNEL_BRIDGES.md",
+          "at": "line 21"
+        }
+      },
+      "how": "the report says: `fd_beat`\nshifts amplitudes and `enc_layer` makes the same linear rotation at every\nsite. Adding a second wave leaves the first wave's evolution unchanged by\nsuperposition."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.rca_kernel_bridges S1",
+    "label": "section"
+  }
+}

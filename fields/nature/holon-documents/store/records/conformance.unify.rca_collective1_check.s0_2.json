@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.rca_collective1_check.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-12-15T17:11:02-06:00",
+  "harvested": "2026-12-18",
+  "says": "The report sets a release rule for the later size scan. A response is released only if every component's truncation bound is at most 1e-6. Otherwise it is marked NOT-READ. The report gives no result for this rule.",
+  "about": {
+    "what": "method",
+    "name": "release gate"
+  },
+  "when": "CIRISHolon, conformance.unify.rca_collective1_check, on record 2026-12-15. The scan is to come only after controls. The report does not say the controls must pass. It covers L=6,12,18,24 at N/L³=1/72, one beat, causal thinning, with separate population and excitation tails.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6d424736af60ff52d894577f79f41405f87e47d244b06c58ba89a0dbc1897d30"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/RCA_COLLECTIVE1_CHECK.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: Release a response only if every component's truncation bound is ≤1e-6; otherwise NOT-READ."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.rca_collective1_check S0",
+    "label": "section"
+  }
+}

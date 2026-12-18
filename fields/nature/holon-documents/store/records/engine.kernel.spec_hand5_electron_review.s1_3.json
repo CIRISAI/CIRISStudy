@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.spec_hand5_electron_review.s1_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-13T20:01:32-06:00",
+  "harvested": "2026-12-18",
+  "says": "For B2 the answer says the fragment already has the review's second fix: $e_cpart and $e_chole are $b2_cpart and $b2_chole with the constants 3.0 and -3.0 in place of the call to $b2_N. Nothing else that h5e_sigma or h5e_point calls reads L2's header: $b2_expi, $b2_inv, $b2_asin, $b2_atan2 and $b2_st5 are pure, and $L2_PI is a constant.",
+  "about": {
+    "what": "instrument",
+    "name": "h5e_sigma and h5e_point"
+  },
+  "when": "CIRISHolon, engine.kernel.spec_hand5_electron_review, on record 2026-12-13. Read from the code of the fragment; no run is reported. The constants give the same bits only where N = 3.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "63249e09fef303af9efd3eee2ee83b43cd142fcd508fe70f5f90329e8d1cc1f6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/SPEC_HAND5_ELECTRON_REVIEW.md",
+          "at": "line 66"
+        }
+      },
+      "how": "the report says: Adopted in its second form, which the fragment already has: `$e_cpart`, `$e_chole` are `$b2_cpart`, `$b2_chole` with `(f64.const 3.0)` and `(f64.const -3.0)` in place of `(call $b2_N)`"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.spec_hand5_electron_review S1",
+    "label": "section"
+  }
+}
