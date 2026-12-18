@@ -329,7 +329,7 @@ def run(a, d, look):
             ans = by.get(l)
             x.update(do2="", now2=dict(x["now"]), reason2=x["reason"], answer2="", quote2="", moved=None, owed="", amended=None, votes={}, said={}, outcome="open", mistake="")
             if not ans or ans.get("do") not in ("stand", "mend", "move", "withdraw"):
-                x.update(outcome="unsettled", said={"senior": "the senior reader gave no answer"})
+                x.update(outcome="unsettled", said={"senior": ["the senior reader gave no answer"]})
                 continue
             x.update(do2=ans["do"], answer2=str(ans.get("why", "")).strip(), quote2=str(ans.get("quote", "")).strip())
             if x["do2"] == "withdraw":
@@ -337,12 +337,12 @@ def run(a, d, look):
                 continue
             new, raw, why = judged(k, {**x, "do": x["do2"]}, ans, g["names"])
             if why:
-                x.update(outcome="unsettled", said={"senior": why}, mistake="moved to another field" if "another field" in why else "")
+                x.update(outcome="unsettled", said={"senior": [why]}, mistake="moved to another field" if "another field" in why else "")
                 continue
             x.update(now2=new, reason2=x["answer2"] if x["do2"] != "stand" else x["reason"], moved=raw if raw != x["raw"] else None)
             q = flow.plain(x["quote2"])[0].strip()
             if len(q) < 20 or q not in g["hay"]:
-                x.update(outcome="unsettled", said={"senior": "the words it points to are not in the source"})
+                x.update(outcome="unsettled", said={"senior": ["the words it points to are not in the source"]})
                 continue
             if k.kind == "stakes" and ans.get("amend") == "yes":
                 aq = flow.plain(str(ans.get("amended_quote", "")))[0].strip()
@@ -453,7 +453,7 @@ def write(k, d, look, w, out):
         rs = [r] + ([amended_record(k, r, x)] if x.get("amended") and x["amended"]["outcome"] == "kept" else [])
         bad = [b for t in rs for b in ((sorted(study.comparison(t, {})) if t["type"] == "comparison" else []) if study.fits(t, study.SCHEMA) else ["not in the format's shape"])]
         if bad:
-            x.update(outcome="unsettled", said={"write": "not well formed: " + ", ".join(bad)})
+            x.update(outcome="unsettled", said={"write": ["not well formed: " + ", ".join(bad)]})
             continue
         x["new"] = [t["id"] for t in rs]
         for t in rs:
@@ -507,7 +507,7 @@ def status(d, look):
         n(real, outcome="disputed"), sum(x["outcome"] == "disputed" and "check" in x.get("refused", []) for x in real),
         sum(x["outcome"] == "disputed" and "check" not in x.get("refused", []) for x in real)))
     print("  not settled: %d (%s)" % (n(real, outcome="unsettled"), ", ".join("%s %d" % z for z in collections.Counter(
-        "; ".join(r for rs in x["said"].values() for r in rs)[:60] for x in real if x["outcome"] == "unsettled").most_common()) or "none"))
+        "; ".join(r for rs in x["said"].values() for r in ([rs] if isinstance(rs, str) else rs))[:60] for x in real if x["outcome"] == "unsettled").most_common()) or "none"))
     am = [x["amended"] for x in real if x.get("amended")]
     if am:
         print("  a rule found wrong after its result: %d (by the source %d, by the senior reader %d). Kept beside the rule as sealed, owing a run: %d. Disputed: %d" % (
