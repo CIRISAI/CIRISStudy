@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field9.s1_2.vs.c1_the_contact_terms",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field9.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3e150b9a0bbe33e4dda6d15242495a057d2404bcb820aae3fd97cb578a159bf7"
+  },
+  "at": "conformance/water_observatory/FIELD9_PREREG.md, in the words: On the twelve: within tolerance on at least 10, the misses named; the line at 2.7, 2.9 and 3.1 Å (where the bond lives) all within"
+ },
+ "clause": "C1 — the contact terms",
+ "expected": "At least 10 of 12 exact geometries within tolerance, including the line at 2.7, 2.9 and 3.1 Å.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "29e525bd03ab356bff794993511867ba8ef3d46e",
+    "path": "conformance/water_observatory/FIELD9_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3fa29af5e08d512d7f9568faed88d8fc65b55cfe",
+    "path": "conformance/water_observatory/FIELD9_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 12,
+  "finished": 12
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "fails",
+ "why": "C1 looks for fits within tolerance, and the report finds them on 5 of 12 geometries, so the effect was seen but fell short of the stake: missed with effect found."
+}

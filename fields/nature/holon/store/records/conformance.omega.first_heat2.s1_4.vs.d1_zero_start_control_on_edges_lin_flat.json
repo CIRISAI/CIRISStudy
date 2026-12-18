@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.first_heat2.s1_4.vs.d1_zero_start_control_on_edges_lin_flat",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.first_heat2.s1_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a184ff81dfeb2047b79508fb9cdc5bb28f29373f1004f1c45f95e1e981f0ab82"
+  },
+  "at": "conformance/omega/FIRST_HEAT2_STAKE.md, in the words: **FLAT** if `|coef_lin| <= e(A_tau) |A_tau|` at the same cell and start, where `coef_lin` is the Richardson coefficient of `n_L x net` and `e` is G6's measured Richardson error on `edges_tau`; otherwise **NOT FLAT**"
+ },
+ "clause": "D1 zero-start control on edges_lin: FLAT or NOT FLAT",
+ "expected": "edges_lin gives no first-order excess, so each cell and start is FLAT, with the rung ladder n_L = 32, 64, 128.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "47f1db13a64ebccf7273086c93aea2cd5eca20f4",
+    "path": "conformance/omega/FIRST_HEAT2_STAKE.md",
+    "at": "the rule's words, on record 2026-12-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c46fe0b1d36a9e9fd8948fa55faf50a803c22145",
+    "path": "conformance/omega/FIRST_HEAT2_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-06"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 3, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "FLAT"
+}

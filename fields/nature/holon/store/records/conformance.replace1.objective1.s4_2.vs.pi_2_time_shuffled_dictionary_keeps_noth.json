@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.replace1.objective1.s4_2.vs.pi_2_time_shuffled_dictionary_keeps_noth",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.replace1.objective1.s4_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "eb5c1d3c8011e3436b82478b78cd71f5a5a3cb4e409e77af33de8b7b349a1dc9"
+  },
+  "at": "conformance/replace1/OBJECTIVE1_PREREG.md, in the words: ordered admission keeps NOTHING at any `β` in the sweep, at every lag (every step price `≤ 0.005`)"
+ },
+ "clause": "PI-2 — time-shuffled dictionary keeps nothing",
+ "expected": "Nothing is kept at any β and lag, with every step price ≤ 0.005.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "743f1061a6509eec3f18b858d4a3ce5cd33f3115",
+    "path": "conformance/replace1/OBJECTIVE1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0ad028ba2990e56c5327502feff37efd388e8a3b",
+    "path": "conformance/replace1/OBJECTIVE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-26"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 16,
+  "finished": 16
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "PASS"
+}

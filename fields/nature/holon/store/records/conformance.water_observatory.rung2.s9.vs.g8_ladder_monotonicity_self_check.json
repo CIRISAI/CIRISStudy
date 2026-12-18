@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.rung2.s9.vs.g8_ladder_monotonicity_self_check",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.rung2.s9"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "24448d3191ad2eec7f7d65c2c86576416f49023f0d617e4274ad399b31c7d723"
+  },
+  "at": "conformance/water_observatory/RUNG2_PREREG.md, in the words: Collision counts must be non-increasing from v1 to v2 to v3 on every (arm, grid)."
+ },
+ "clause": "G8 — ladder monotonicity self-check",
+ "expected": "Collision counts non-increasing up the ladder; a violation convicts the code.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "aee5317b98e47128068f1d5bdb4885fc8fee5632",
+    "path": "conformance/water_observatory/RUNG2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ad2b6c603f0e05053d9808e033406f2fc33e776b",
+    "path": "conformance/water_observatory/RUNG2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "weak form true 300/300"
+}

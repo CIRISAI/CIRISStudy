@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.acd.acd2.s4.vs.s4_blind_s_zero_consumer",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.acd.acd2.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "16b84607d2fece388bad88add21b47aff5b630c386e5f9ef77fed1225b6f1609"
+  },
+  "at": "conformance/acd/ACD2_PREREG.md, in the words: Top-1 `s*` is carried by `>= 3/4` unseen Earth consumers (`s* in majority_core`)."
+ },
+ "clause": "S4 blind s* zero-consumer",
+ "expected": "Blind top-1 candidate carried by at least 3/4 Earth consumers.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9bc20102f888ca045131b943b5d5bb29e3ff6f9e",
+    "path": "conformance/acd/ACD2_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "64cf1f18c7f6e321bd1088b6e7100a0a3a12c25b",
+    "path": "conformance/acd/ACD2_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "killed"
+}

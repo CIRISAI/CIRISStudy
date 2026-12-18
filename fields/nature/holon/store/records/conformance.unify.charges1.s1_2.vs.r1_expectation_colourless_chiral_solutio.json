@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.charges1.s1_2.vs.r1_expectation_colourless_chiral_solutio",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.charges1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "dc849d2979ece1ef8889e42eedb2631ba39485f67e5085459012b39523b3bb75"
+  },
+  "at": "conformance/unify/CHARGES1_STAKE.md, in the words: I expect colourless sets (singlets only, or singlets and doublets) to give chiral solutions with fewer than 15 states, since the pure U(1) cubic-plus-linear problem has chiral solutions with five singlets."
+ },
+ "clause": "R1 expectation: colourless chiral solutions below 15 states",
+ "expected": "Colourless sets give chiral solutions with fewer than 15 states.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d842483804e9016c073b3590ba024a3fea2e4260",
+    "path": "conformance/unify/CHARGES1_STAKE.md",
+    "at": "the rule's words, on record 2026-11-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8ee9c0f1642d37ac99ef32d3e65e019f7480aef7",
+    "path": "conformance/unify/CHARGES1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-30"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "missed",
+ "why": "The R1 expectation was that colourless chiral solutions exist below 15 states, and the report finds colourless singlet solutions from 6 states, so the rule is met; the five-singlet figure is reasoning and the R2 miss belongs to S1."
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.one_read1.s5.vs.amendment_3_untouched_class_kernel_bar",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.one_read1.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "cd91c83194f181d94acb89b5307e7a5d018df2707bb3d65eaedd58d8fc18cd94"
+  },
+  "at": "conformance/omega/ONE_READ1_AMEND3.md, in the words: `|Gamma| <= z_R`, `z_R = 5 n eps / h = 1.3642e-11`"
+ },
+ "clause": "Amendment 3 untouched-class kernel bar",
+ "expected": "Untouched-class rates on the kernel at most z_R = 1.3642e-11.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e82d8d6b84dfa10ea961042c1e0202166d57f684",
+    "path": "conformance/omega/ONE_READ1_AMEND3.md",
+    "at": "the rule's words, first on record 2026-12-07"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c365fa3711bd400f2bdbc641df1d142902933bbf",
+    "path": "conformance/omega/ONE_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passes",
+ "why": "The rule bars a rate that is an exact zero, and 4.58e-13 under z_R means no untouched-class rate was seen."
+}

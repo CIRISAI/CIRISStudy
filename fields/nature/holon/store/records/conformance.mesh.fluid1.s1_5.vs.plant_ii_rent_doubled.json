@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.mesh.fluid1.s1_5.vs.plant_ii_rent_doubled",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.mesh.fluid1.s1_5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e8a0c11fe5fd213b79fb713b9d952d262c7a87c9afb9a4b7049658e068be2ae8"
+  },
+  "at": "conformance/mesh/FLUID1_PREREG.md, in the words: `E₀/kT_lat` doubled: the linear-bond retention must move by more than 20 %."
+ },
+ "clause": "Plant (ii) — rent doubled",
+ "expected": "Doubling the rent moves the linear-bond retention by more than 20%.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a91ccab6a6ca5a423e71c26b4724ba8c890bf301",
+    "path": "conformance/mesh/FLUID1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d7c627ecc2c3556ff25bc57972d309312669f876",
+    "path": "conformance/mesh/FLUID1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-06"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "FAILS",
+ "why": "The retention did move, by 8.6 %, so an effect was found, but it fell short of the 20 % stake, so the rule was still missed."
+}

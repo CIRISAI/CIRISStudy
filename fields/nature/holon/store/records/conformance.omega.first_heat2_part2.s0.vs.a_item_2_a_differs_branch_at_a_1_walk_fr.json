@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.first_heat2_part2.s0.vs.a_item_2_a_differs_branch_at_a_1_walk_fr",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.first_heat2_part2.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a184ff81dfeb2047b79508fb9cdc5bb28f29373f1004f1c45f95e1e981f0ab82"
+  },
+  "at": "conformance/omega/FIRST_HEAT2_STAKE.md, in the words: Bar: `|A(z_s)/A(Z0) - 1| <= e(A(z_s)) + e(A(Z0))`, the measured Richardson errors."
+ },
+ "clause": "A item 2 / A-DIFFERS branch at a=1: walk from first frame vs record Z0",
+ "expected": "The walk from the first-frame start agrees with the Z0 start within the measured Richardson errors, else A-DIFFERS.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "47f1db13a64ebccf7273086c93aea2cd5eca20f4",
+    "path": "conformance/omega/FIRST_HEAT2_STAKE.md",
+    "at": "the rule's words, on record 2026-12-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8717065d5bc2d448867de240e9e4bd3281e75be3",
+    "path": "conformance/omega/FIRST_HEAT2_RESULTS_PART2.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "A-BLOCKED",
+ "why": "The agreement within the bar means no difference was seen, so the rule is met with no effect found."
+}

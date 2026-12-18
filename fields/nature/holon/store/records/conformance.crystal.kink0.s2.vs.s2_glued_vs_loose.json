@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.kink0.s2.vs.s2_glued_vs_loose",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.kink0.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "98ab3141e1cfd4b5467141d01c89ef76459a046520d51bed0c3c4f4a42432708"
+  },
+  "at": "conformance/crystal/KINK0_PREREG.md, in the words: At `α = 0` the `−1` charge's distance from the right end differs by less than `0.05` sites between `N = 12` and `N = 18`; at `α = ½` it grows by at least `1.5` sites."
+ },
+ "clause": "S2 glued vs loose",
+ "expected": "Distance changes under 0.05 at α=0 and grows at least 1.5 sites at α=½.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5786412711cda5ddf3e93b51854213d9ca030054",
+    "path": "conformance/crystal/KINK0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "552d7473a4c9c30145a267d25592ca95502db8be",
+    "path": "conformance/crystal/KINK0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

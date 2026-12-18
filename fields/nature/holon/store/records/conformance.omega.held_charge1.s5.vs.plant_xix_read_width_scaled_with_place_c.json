@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.held_charge1.s5.vs.plant_xix_read_width_scaled_with_place_c",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.held_charge1.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5d176c250299f63be30d6550d41a022cac73c116cd61576b10f91d3bc11f5353"
+  },
+  "at": "conformance/omega/HELD_CHARGE1_STAKE.md, in the words: read width scaled by `1 + 0.1 p/15` with the place | G-THM | place enters beyond `beta`; the identity fails"
+ },
+ "clause": "Plant (xix): read width scaled with place convicted by G-THM",
+ "expected": "Plant xix turns G-THM red.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "99d41da958192838329468ab124ec0396bde380a",
+    "path": "conformance/omega/HELD_CHARGE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f5fc591d2a1af08842b7759f00fdaa9bcd66b19d",
+    "path": "conformance/omega/HELD_CHARGE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "not convicted at first, convicted after G-THM fix",
+ "why": "The report says the plant is now convicted after the G-THM fix, with no gate result moved, so the rule's expectation is met in the reported run."
+}

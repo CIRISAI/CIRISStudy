@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.drive_program1.s1_7.vs.g7_front_attainment_and_dilation",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.drive_program1.s1_7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3b6fdd841364e2aaaa901888ea7277b8af15bb8cee773086648ed7fa4fad2708"
+  },
+  "at": "conformance/omega/DRIVE_PROGRAM1_STAKE.md, in the words: `G(y) = 0` for every `|y| > 2 M T` half-cells; `G(+-2 M T) != 0`; `G(y) = 0` for every `y` not a multiple of `2 M`; and `G_M(M y) = G_1(y)`"
+ },
+ "clause": "G7 front, attainment and dilation",
+ "expected": "The front is attained at 2MT half-cells, nothing lies beyond, and the walk is dilated, in 32 fields.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "344bd2e963e86b49debeff3b0a9f265d1c12027a",
+    "path": "conformance/omega/DRIVE_PROGRAM1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "04125facc54449e4c353cbbcb7f32f4d2bcd47d3",
+    "path": "conformance/omega/DRIVE_PROGRAM1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 32,
+  "finished": 32
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

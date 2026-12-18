@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.offset1.s1_3.vs.plant_sign_turned_formula_and_exchanged",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.offset1.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "4ff427d3a6c13582a77f5ce6502b8d1e8943659832d2df1e5d54dd81ac1ff9f9"
+  },
+  "at": "conformance/omega/OFFSET1_STAKE.md, in the words: Under each, P1's comparison must fail at every mode where `s1 s3 sin(k2 / 2)` is not zero, and the count of failing modes must equal the count of such modes."
+ },
+ "clause": "Plant: sign-turned formula and exchanged builder",
+ "expected": "Both plants fail at exactly the modes where the handed term is nonzero.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9093b91bed73082540b2540f0ae5f7700ffa7341",
+    "path": "conformance/omega/OFFSET1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "be948dc909e36dd1947cd7d326c248b9792c20de",
+    "path": "conformance/omega/OFFSET1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "caught"
+}

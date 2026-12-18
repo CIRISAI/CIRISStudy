@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.moving_read1.s3.vs.line_a1_branch_a1_one_one_class_read_two",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.moving_read1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a04274ef0512d0b61d44ca0599cbd1d0ab681f502b7d984a34ac36cb11f2d906"
+  },
+  "at": "conformance/omega/MOVING_READ1_STAKE.md, in the words: **A1-ONE** | AS1 holds in full and AS2 holds: one class read, two free and identical"
+ },
+ "clause": "Line A1 branch A1-ONE: one class read, two free and identical (AS1, AS2)",
+ "expected": "A1-ONE fires: AS1 holds in full and AS2 holds, class rates (Gamma,0,0).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "63c42ffcaf8633914349e539d16895455ce96bb9",
+    "path": "conformance/omega/MOVING_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "06285766c3a536c36e17a34899a9b25a0bc6b104",
+    "path": "conformance/omega/MOVING_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "verdict": "A1-ONE",
+ "why": "AS1 held at the one printed point, but AS2, which the rule requires, was not built, so the rule's full condition is unsettled."
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.cross_rate1.s2.vs.g_one_o_1_o_2_e_2_one_rate_at_more_than",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.cross_rate1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "af0fe958a231db3121cb3d461fd1b5033bd0a9dd5e2d88a92e5894aad5f64b75"
+  },
+  "at": "conformance/unify/CROSS_RATE1_STAKE.md, in the words: G-ONE: `o_1`, `o_2` and `e_2` one rate at more than half of the modes, at every cell."
+ },
+ "clause": "G-ONE: o_1, o_2, e_2 one rate at more than half the modes at every cell",
+ "expected": "At every one of the 45 cells, each of o_1, o_2 and e_2 is one rate at more than half of the modes.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "514b3efccb8535bc3d5d98232a43146f618c6d12",
+    "path": "conformance/unify/CROSS_RATE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0aa8cb13559b3f31a53f764f92f9df163d71cb74",
+    "path": "conformance/unify/CROSS_RATE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-15"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 45,
+  "finished": 45
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "red"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.saturation3.s2.vs.g0_determinant_counts",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.saturation3.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e39be89a9d6b62d1adc04dd7113fa9d0017a0230132c96bcdc27f068cf5459f8"
+  },
+  "at": "conformance/atomworld/SATURATION3_PREREG.md, in the words: determinant count equals the committed arithmetic above EXACTLY, and measured f64 solve time falls in the predicted cost class"
+ },
+ "clause": "G0 determinant counts",
+ "expected": "Determinant counts equal the committed 605, 3,249, 9,477, 9,075 and 207,025 exactly.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7bc8d50da17dcb94fc8f0e284c1c073ac25a126a",
+    "path": "conformance/atomworld/SATURATION3_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5d19cac0dd4231bca6e0026b3b10129a1dae81f",
+    "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 5,
+  "finished": 5
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "The statement reports only the determinant-count half, which matched exactly, so the expectation should be limited to the counts."
+}

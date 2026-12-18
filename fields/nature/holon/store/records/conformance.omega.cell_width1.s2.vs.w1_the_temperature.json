@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.cell_width1.s2.vs.w1_the_temperature",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.cell_width1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "fab162e90aec1ed8fd5c3f257252f87b68ca4b6a2d3375980d5990c25a04847d"
+  },
+  "at": "conformance/omega/CELL_WIDTH1_STAKE.md, in the words: `T* <= 4.8e15` GeV at all three measured widths: the bound is met / met at some: stated which / above at all three: the gap is stated as a factor at each width"
+ },
+ "clause": "W1, the temperature",
+ "expected": "T* at, below or above 4.8e15 GeV at the three measured widths, with the gap stated as a factor; no branch favoured.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8de036a71460dc9578a769e7c780d5661265cdc9",
+    "path": "conformance/omega/CELL_WIDTH1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cb83db01f47262f9d6aa08406a49c715ccbdee93",
+    "path": "conformance/omega/CELL_WIDTH1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "above at all three",
+ "why": "W1 lists three branches without favouring one, and the report takes the 'above at all three' branch and states each factor, so the rule is met with the bound not reached."
+}

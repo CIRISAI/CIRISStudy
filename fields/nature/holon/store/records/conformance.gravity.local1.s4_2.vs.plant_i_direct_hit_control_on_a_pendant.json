@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.gravity.local1.s4_2.vs.plant_i_direct_hit_control_on_a_pendant",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.gravity.local1.s4_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b6ffa19e3894585dc10ef9e100fa4c0c74d336c0561647104888f65a1b23dc2d"
+  },
+  "at": "conformance/gravity/LOCAL1_PREREG.md, in the words: perturb a PENDANT edge instead of e*; then `R(pendant, 1) ≠ 0` must hold"
+ },
+ "clause": "plant (i) — direct-hit control on a pendant edge",
+ "expected": "Perturbing a pendant edge directly gives a nonzero pendant response at step 1.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7a1f8130afa9801a6211256964a85af294fd7358",
+    "path": "conformance/gravity/LOCAL1_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e6b662b8e834cc8121ca22357de12062f3fbccc7",
+    "path": "conformance/gravity/LOCAL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "missed",
+ "why": "In the 1D run the direct-hit response was zero at steps 1–2, so the staked window was unobservable."
+}

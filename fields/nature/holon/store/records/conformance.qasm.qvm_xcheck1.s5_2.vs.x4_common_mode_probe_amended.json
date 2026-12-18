@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_xcheck1.s5_2.vs.x4_common_mode_probe_amended",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_xcheck1.s5_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6c4d1377131f33a925a17da3811b8dad3f5a44f6e0063b1e7a25cf5a5a89d853"
+  },
+  "at": "conformance/qasm/QVM_XCHECK1_AMENDMENT_1.md, in the words: Runs all `20` instances and records both cross-check detection rate and dense-referee detection rate (threshold `0`)."
+ },
+ "clause": "X4 — common-mode probe (amended)",
+ "expected": "All 20 instances run and both rates recorded.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0d654fe1c166cada71b37703b87bfe2a0d1ecac4",
+    "path": "conformance/qasm/QVM_XCHECK1_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4094b3ab30c8d02c6f5c7fec9777f2508da96435",
+    "path": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 20,
+  "finished": 20
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "MET",
+ "why": "The rule is met on completion with both rates recorded, but the referee did detect the fault on 3/20, so the effect was found rather than none."
+}

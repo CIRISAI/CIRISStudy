@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.omega_circuits1.s0.vs.g2_engine_agreement_with_packedtableau",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.omega_circuits1.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "168f77e4fb1b79acc30c4b0df915088f9bf49bcab1192a35d959a6a22b7eb39a"
+  },
+  "at": "conformance/omega/OMEGA_CIRCUITS1_PREREG.md, in the words: the engine's own `PackedTableau` (`tableau.rs`, via `measure_peek` per qubit) reports the determinate/indeterminate pattern and every determinate value exactly as `(c₀, A, V)` predict"
+ },
+ "clause": "G2 — engine agreement with PackedTableau",
+ "expected": "The engine tableau agrees with (c₀, A, V) on every staked Clifford circuit and every basis input.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "06134e0561efc2099dd72afd26efb0e2e150acd8",
+    "path": "conformance/omega/OMEGA_CIRCUITS1_PREREG.md",
+    "at": "the rule's words, first on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "06134e0561efc2099dd72afd26efb0e2e150acd8",
+    "path": "conformance/omega/OMEGA_CIRCUITS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passed",
+ "why": "G2's pass reports this rule's result, but the plan limits it to staked Clifford circuits, so the expected sentence must say so."
+}

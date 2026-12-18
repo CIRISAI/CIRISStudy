@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.rank.stab_align_2.s1.vs.s_a_every_n_7_cubic_orbit_run_reads_alig",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.rank.stab_align_2.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "16df6349752300070993a73355aef586cf9cb72f757cdd9fd1393b9f8a22b361"
+  },
+  "at": "conformance/rank/STAB_ALIGN_AMENDMENT_2.md, in the words: Every n = 7 cubic orbit that is run reads ALIGNED (every rank `rho_r^2 <= 1`). A VIOLATED orbit would be a counterexample to the campaign's expectation"
+ },
+ "clause": "S-A: every n = 7 cubic orbit run reads ALIGNED",
+ "expected": "Every n = 7 orbit that is run reads ALIGNED, with rho_r^2 <= 1 at every rank.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cffc776f157152b251c2de7f83e1daef734393e7",
+    "path": "conformance/rank/STAB_ALIGN_AMENDMENT_2.md",
+    "at": "the rule's words, on record 2026-11-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "59e4d1d2df51b0f4088952c9f0142b7f4ff895eb",
+    "path": "conformance/rank/STAB_ALIGN_RESULTS_2.md",
+    "at": "the result's words, first on record 2026-11-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 11,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "ALIGNED",
+ "why": "Only 2 of the 11 non-zero orbits were finished; the 20-shard coverage rule stopped the run."
+}

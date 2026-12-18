@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.liquid1.s1_4.vs.r2_hydrogen_bonds_per_molecule_band_3_0",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.liquid1.s1_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d74436c87e2e8c6fbccb78f39140a107426111ea2919ea437e6da7d2641c0e3f"
+  },
+  "at": "conformance/water_observatory/LIQUID1_PREREG.md, in the words: The mean over counted frames of the periodic hydrogen-bond count divided by 128. KILL band `[3.0, 4.0]`. **(a)** in band; **(b)** under; **(c)** over (a fused or over-structured liquid)."
+ },
+ "clause": "R2 — hydrogen bonds per molecule, band [3.0, 4.0]",
+ "expected": "Mean hydrogen bonds per molecule fall in the band [3.0, 4.0].",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fbbd5925425f0b60126b9cb1625999c32124f31",
+    "path": "conformance/water_observatory/LIQUID1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d65f293c4e8707d5463dfdf09839a0de8a6b3a11",
+    "path": "conformance/water_observatory/LIQUID1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-06"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "branch (b)",
+ "why": "The lens counts each bond once, so the band is in a different convention; the report read the verdict by the letter."
+}

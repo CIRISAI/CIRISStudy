@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field5.s1.vs.s1_what_the_wall_is",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field5.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7979a8de4af7492034e34e51d7ded7c1e4a2839c0a4e6bf735aad709708b21d0"
+  },
+  "at": "conformance/water_observatory/FIELD5_PREREG.md, in the words: **(c)** under three ⇒ VOID: no wall, the arms do not run, the shape of `E_exch` read for FIELD-6."
+ },
+ "clause": "S1 — what the wall is",
+ "expected": "Wall fit within 0.10·|ΔE_exact| over all six nodes (a), or a prefix of at least three (b); under three is void (c).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1888798d1fd32e21e35ad06dac1c0be192455662",
+    "path": "conformance/water_observatory/FIELD5_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d8cd8d9a25e8643e1caeff7b3dc9d9a2a018e70",
+    "path": "conformance/water_observatory/FIELD5_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "void",
+ "verdict": "branch (c)",
+ "why": "Branch (c) is defined by the plan as VOID with no wall and no arms, so the outcome is void rather than a scored miss."
+}

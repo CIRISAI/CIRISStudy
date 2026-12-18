@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.carrier_v2.s6.vs.g5_dims_measured_on_the_18_banked_trajec",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.carrier_v2.s6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "0d0f4be8b866c081f6bbc3860b9b14d3c7de5948e7c6a9eb8515def3beee5d09"
+  },
+  "at": "conformance/atomworld/CARRIER_V2_PREREG.md, in the words: the v2 reader must report `span[z]` **exactly 0.0** on the seventeen\n  planar ones and **> 10.0 bohr** on `de4_on`, and must report `measured_dims = 2` and\n  `3` respectively"
+ },
+ "clause": "G5 — dims measured on the 18 banked trajectories",
+ "expected": "span[z] exactly 0.0 on 17 planar files and above 10.0 bohr on de4_on, with measured dims 2 and 3.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7bd3df064cc8cd01824b04aa7881976dc6b28754",
+    "path": "conformance/atomworld/CARRIER_V2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c4245bf9af4c487c9b517eaafc83fca4ccb74d61",
+    "path": "conformance/atomworld/CARRIER_V2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 18,
+  "finished": 18
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

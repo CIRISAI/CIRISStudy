@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.cryo_ho.s17.vs.g6_sector_plumbing_two_sided",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.cryo_ho.s17"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ee4fd864ccb8f6a29cd694b4c2939a522e1ebdac03791738ceba00720554832c"
+  },
+  "at": "conformance/atomworld/CRYO_HO_PREREG.md, in the words: `E(S_z=2) > E(S_z=0)` by more than\n  1.0e-4 Ha (twenty times the inherited 4.809e-6 residual); and IF G5 returns a triplet,\n  `|E(S_z=1) − E(S_z=0)| < 1.0e-6 Ha`"
+ },
+ "clause": "G6 — sector plumbing two-sided",
+ "expected": "Quintet is above S_z=0 by more than 1.0e-4 Ha and S_z=1 matches S_z=0 within 1.0e-6 Ha.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fc7b6a062abe65237148c10c0a08e7f93510f858",
+    "path": "conformance/atomworld/CRYO_HO_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f471f6c71b934e5eae8214f718bd4dcb98ca1917",
+    "path": "conformance/atomworld/CRYO_HO_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "pass",
+ "why": "G6 looks for a quintet gap and M_s degeneracy, and both were seen past their bars, so the effect is found."
+}

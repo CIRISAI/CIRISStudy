@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.ties1.s5_4.vs.s4_places_that_reach_farther",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.ties1.s5_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f75411deb1bc5b1dad0283137045bd4ba54da743a98e82254a5e73445487cfcf"
+  },
+  "at": "conformance/scene/TIES1_PREREG.md, in the words: the slope of the share of ties beyond 50 miles (outside the house) on that density is positive by more than its gap. *Kill:* negative by more than its gap."
+ },
+ "clause": "S4 places that reach farther",
+ "expected": "Share of ties beyond 50 miles rises with density by more than its gap; killed if it falls by more than the gap.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9e971f059b35db11f47b22bbd4ca9ca5b8a0e0bf",
+    "path": "conformance/scene/TIES1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8152a314f76a5dac71f2fcee24daeafd96be7bed",
+    "path": "conformance/scene/TIES1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "none",
+ "verdict": "not replicated",
+ "why": "The fall in the share lies inside the gap, so under the plan's gap rule the stake is neither met nor killed, and no rise with density was seen."
+}

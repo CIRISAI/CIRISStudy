@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.saturation3.s9.vs.g1_primary_bit_identical_across_shard_co",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.saturation3.s9"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "9d38fdab7d5fb53c0b8d80c39e31e14030e2f439e5790de5729e6c27318522c7"
+  },
+  "at": "conformance/atomworld/SATURATION3_PREREG.md, in the words: the assembled table is BIT-IDENTICAL across shard counts (1, 4, N) per the mesh discipline, and a deliberately corrupted shard is CONVICTED by the merge digest"
+ },
+ "clause": "G1 primary: bit-identical across shard counts, corrupted shard convicted",
+ "expected": "Table bit-identical at 1, 4, N workers and a corrupted shard convicted by the digest.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "33f1575615dac43453ac92400866405ed737d115",
+    "path": "conformance/atomworld/SATURATION3_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e40ed8cec0941f4a4a9e06b0036827d6bf6fe2b5",
+    "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 32,
+  "finished": 32
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "G1 holds"
+}

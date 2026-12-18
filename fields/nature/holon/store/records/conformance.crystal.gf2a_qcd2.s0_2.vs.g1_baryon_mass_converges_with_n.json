@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.gf2a_qcd2.s0_2.vs.g1_baryon_mass_converges_with_n",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.gf2a_qcd2.s0_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8a079d7ba26cb839ed74d264bc75146648f1b7adf16cc29a4edd8acb824b9feb"
+  },
+  "at": "conformance/crystal/GF2A_QCD2_PREREG.md, in the words: `M_B(x, N)` CONVERGES with `N` — for each x, `|M_B(N₄) − M_B(N₃)| < 0.5 · |M_B(N₃) − M_B(N₂)|` over the three largest DMRG N, and the extrapolated `M_B(x, ∞)` is finite and positive"
+ },
+ "clause": "G1 — baryon mass converges with N",
+ "expected": "Each successive M_B difference over the three largest DMRG N is less than half the previous one, and the 1/N extrapolation is finite and positive.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4d7625345ecfedc0cdb18f52f6fd23dc5c48ddef",
+    "path": "conformance/crystal/GF2A_QCD2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f9f59d62e47b96a35a5eba2264cceb456dd1fcd5",
+    "path": "conformance/crystal/GF2A_QCD2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "why": "The judging as not_run is right, but the expectation should state the plan's strict ratio below 0.5 rather than a loose 'at least a factor of 0.5' shrink."
+}

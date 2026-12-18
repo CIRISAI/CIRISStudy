@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.nodes_read1.s0.vs.n1_g_vanishes_only_at_origin_node_min_g",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.nodes_read1.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d1c3bf5dc1ec57b1bb42d2f89c14d170dcbed844226cf4e4e18c2b2973dfa5cf"
+  },
+  "at": "conformance/omega/NODES_READ1_STAKE.md, in the words: `G` vanishes at the origin node (`G < 1e-12`) and at no other node; the origin has speeds `(1,1,1)` within `1e-6`. The smallest `G` among the other 35 is `3.5` within `1e-6`, at exactly six nodes"
+ },
+ "clause": "N1 – G vanishes only at origin node; min G 3.5 at six nodes",
+ "expected": "G is zero only at the origin node, and the smallest G among the other 35 is 3.5 at exactly six nodes, with counts 6, 3, 3, 8, 1 at the higher values.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a5ab82fbbe4a6faba50941fae1407b8edc06b034",
+    "path": "conformance/omega/NODES_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9e60c8a79c1d7bf4c6326ee7678447ef3a6bcdc7",
+    "path": "conformance/omega/NODES_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "B5"
+}

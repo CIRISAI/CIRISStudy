@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_acuity2.s2.vs.s2_the_price_is_honest",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_acuity2.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "03008b560a47231c1e504431be5c321f2e3f2cef2b2bd3bc5a43d6473269508a"
+  },
+  "at": "conformance/qasm/QVM_ACUITY2_PREREG.md, in the words: the selected view's measured wall is within `2 ×` of the best wall among the four views run by hand"
+ },
+ "clause": "S2 — the price is honest",
+ "expected": "Selected view's wall within 2x of the best by-hand wall on every instance; kill if over 4x on more than 5 of 20 in a family.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4e91d8eaae878f02bbf6d804df8dabbb08b3ae0c",
+    "path": "conformance/qasm/QVM_ACUITY2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f08381c95eda78edb7e5d91921ba3b25175ee36c",
+    "path": "conformance/qasm/QVM_ACUITY2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-23"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 80,
+  "finished": 80
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "missed on T and D, killed nowhere",
+ "why": "S2 looks for slowdowns of the selected view against the best by-hand wall, and these were seen on T (2.2x) and D (5.3x and 62x), so the effect is found even though no kill was reached."
+}

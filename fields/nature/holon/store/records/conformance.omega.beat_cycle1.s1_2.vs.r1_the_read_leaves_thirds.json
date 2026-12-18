@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.beat_cycle1.s1_2.vs.r1_the_read_leaves_thirds",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.beat_cycle1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d735bf3f3fc8386e9ac893aeed0d4ed5e0ec660a3f60d95ed1e64e54e3259563"
+  },
+  "at": "conformance/omega/BEAT_CYCLE1_STAKE.md, in the words: a read placed at P's two\n  frame boundaries leaves `1/3` and `2/3` of a read after the whole beat, within 1 %."
+ },
+ "clause": "R1 the read leaves thirds",
+ "expected": "The read leaves 1/3 and 2/3 after the whole beat, within 1 % at Phi 2.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "31dd5f6fb36937b922a82dd5824d7450e3cb020a",
+    "path": "conformance/omega/BEAT_CYCLE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c35797ea43613b3cae9770ef812881fd94b74333",
+    "path": "conformance/omega/BEAT_CYCLE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 3, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "why": "The statement does not say which T gave each row, so the number of runs finished is not given."
+}

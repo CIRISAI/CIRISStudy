@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington4.s1.vs.k_gate_gates_c0_c5_green_and_plants_p_c0",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington4.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "75bdfcedcfcfa334fbd8d5d48d46550cb5e913d46acacc1df9b66c95a17fb0ad"
+  },
+  "at": "conformance/omega/BARRINGTON4_STAKE.md, in the words: Any gate C0–C5 RED or any plant P-C0–P-C5 not CONVICTED -> `NOT READ`."
+ },
+ "clause": "K-GATE: gates C0-C5 green and plants P-C0 to P-C5 convicted",
+ "expected": "All six gates C0-C5 green and all plants convicted before lines are read.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2b3c24d3b763c16db10986f6e31286c313327d01",
+    "path": "conformance/omega/BARRINGTON4_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5547b145ea3bbb42ef54d52c32d1279d739d046",
+    "path": "conformance/omega/BARRINGTON4_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "GREEN"
+}

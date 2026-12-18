@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.mixtures1.s1.vs.p1_emergent_hetero_chemistry_hcl_modal",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.mixtures1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "536b721db48c5a2062cbef9605daf25d89e055575da06f5532d18c3f8f0fdd40"
+  },
+  "at": "conformance/atomworld/MIXTURES1_PREREG.md, in the words: on an 8 H + 8 Cl gas ends with HCl as the modal molecule (branch a), the H-only and Cl-only controls reproducing their own banked behaviours. Branch (b) reported and investigated. VOID if a control fails."
+ },
+ "clause": "P1 — emergent hetero-chemistry, HCl modal",
+ "expected": "HCl is the modal molecule of the 8 H + 8 Cl gas, with both controls reproducing their own banked behaviours.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1f2e3e078a613b9b28339b9c9ffb812ae6b7690b",
+    "path": "conformance/atomworld/MIXTURES1_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "755657fea5481eb8d2e0cbca4166de9f513a3364",
+    "path": "conformance/atomworld/MIXTURES1_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "branch (b)",
+ "why": "The six-of-eight threshold comes from the report's frozen protocol, not the plan, but HCl was modal in 0 of 8 seeds, so it is missed either way."
+}

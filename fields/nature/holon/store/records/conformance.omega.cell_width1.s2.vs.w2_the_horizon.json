@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.cell_width1.s2.vs.w2_the_horizon",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.cell_width1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "fab162e90aec1ed8fd5c3f257252f87b68ca4b6a2d3375980d5990c25a04847d"
+  },
+  "at": "conformance/omega/CELL_WIDTH1_STAKE.md, in the words: `r` inside `[1/2, 2]` at all three measured widths: MET / at some / at none: MISS-LOW or MISS-HIGH with the value"
+ },
+ "clause": "W2, the horizon",
+ "expected": "r inside [1/2, 2] at all, some or none of the three measured widths, with the value stated on a miss; no branch favoured.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8de036a71460dc9578a769e7c780d5661265cdc9",
+    "path": "conformance/omega/CELL_WIDTH1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cb83db01f47262f9d6aa08406a49c715ccbdee93",
+    "path": "conformance/omega/CELL_WIDTH1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "MISS-LOW",
+ "why": "W2 is a branching outcome rule, and the report gives the 'at none' branch with MISS-LOW and the values as the rule asks, so it is met with no effect found."
+}

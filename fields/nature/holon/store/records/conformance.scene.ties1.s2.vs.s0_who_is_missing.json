@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.ties1.s2.vs.s0_who_is_missing",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.ties1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f75411deb1bc5b1dad0283137045bd4ba54da743a98e82254a5e73445487cfcf"
+  },
+  "at": "conformance/scene/TIES1_PREREG.md, in the words: The share of respondents married or living with a partner who named a same-house partner; named same-house adults over (adults in the household less one); named same-house children over children in the household. Reported."
+ },
+ "clause": "S0 who is missing",
+ "expected": "The three coverage shares of named household members are reported.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9e971f059b35db11f47b22bbd4ca9ca5b8a0e0bf",
+    "path": "conformance/scene/TIES1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8152a314f76a5dac71f2fcee24daeafd96be7bed",
+    "path": "conformance/scene/TIES1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "why": "In the plan the floor and ceiling belong to the household contact rows, not to the coverage shares, and the report does give all three shares, so this reporting rule is met."
+}

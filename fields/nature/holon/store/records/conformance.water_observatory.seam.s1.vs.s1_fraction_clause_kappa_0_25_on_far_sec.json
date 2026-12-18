@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.seam.s1.vs.s1_fraction_clause_kappa_0_25_on_far_sec",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.seam.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a754b7ec5a3d1adaf1e963979616b09b9a0308b1a0a6518e5351828c2f43cf50"
+  },
+  "at": "conformance/water_observatory/SEAM_PREREG.md, in the words: On the far sector, `|r_emb| ≤ 0.25 · |ΔE_3^bare|` at every node — the embedding carries at least three quarters of the three-body term"
+ },
+ "clause": "S1 fraction clause: kappa<=0.25 on far sector",
+ "expected": "kappa = |r_emb|/|dE3 bare| is at most 0.25 at every posable far node (3 nodes).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b58dc0e42eae398e44e43186a31176dba5995932",
+    "path": "conformance/water_observatory/SEAM_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6f9a154c9cfddb961bc5872dc047f82388d96658",
+    "path": "conformance/water_observatory/SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "holds"
+}

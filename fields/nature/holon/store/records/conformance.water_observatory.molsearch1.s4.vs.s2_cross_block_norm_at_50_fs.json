@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.molsearch1.s4.vs.s2_cross_block_norm_at_50_fs",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.molsearch1.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "299959347dec920649ebbc3d549153e241fff1868d845d51cdd94c63df720e1b"
+  },
+  "at": "conformance/water_observatory/MOLSEARCH1_AMENDMENT_1.md, in the words: the cross-block Frobenius norm of the whitened Koopman `‖K_RI‖ / ‖K‖ < 0.1` at `τ = 50` fs"
+ },
+ "clause": "S2′ cross-block norm at 50 fs",
+ "expected": "Cross-block ratio is under 0.1 at 50 fs; kill at 0.3 or above.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6149173632b41dd640fff88bd07ed96d0711beef",
+    "path": "conformance/water_observatory/MOLSEARCH1_AMENDMENT_1.md",
+    "at": "the rule's words, on record 2026-09-20"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dcce6fa23b696cb8ee94c7949e9b3fb0e6382db3",
+    "path": "conformance/water_observatory/MOLSEARCH1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "between"
+}

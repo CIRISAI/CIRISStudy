@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.response1.s11.vs.r1_closure_under_drive_arm_l",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.response1.s11"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "376678d19970010c7157234b017530a7730d43de3f4b76d4260dbbe6fb93c9eb"
+  },
+  "at": "conformance/water_observatory/RESPONSE1_PREREG.md, in the words: **Stake:** `D_cont(spatial) ≤ 0.2` AND `D_cont(blind) − D_cont(spatial) ≥ 0.05`. **Kill:** either fails."
+ },
+ "clause": "R1 closure under drive (arm L)",
+ "expected": "D_cont(spatial) at or below 0.2 and separation from blind at least 0.05.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7a24c607c799caa0b24087096a5320380db3adf1",
+    "path": "conformance/water_observatory/RESPONSE1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "27708743aafa7f90ff25b47ce4f2faf17f2a5d54",
+    "path": "conformance/water_observatory/RESPONSE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-23"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "KILL as staked, branch (b)",
+ "why": "The stake looks for a closing chart that separates from the blind; the separation of +0.301 shows the drive's response was seen, though the closure bar was missed."
+}

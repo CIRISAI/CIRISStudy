@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.links1.s2.vs.s2_singlets_exactly",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.links1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8e701953996bd7ecf0b5d9c446fdb3bf9eed085248abfbe69ce31e0f203b086e"
+  },
+  "at": "conformance/unify/LINKS1_STAKE.md, in the words: the lowest 4 eigenstates of `W + λ C_tot` (`λ = 10, 20`) have `⟨C_tot⟩ ≤ 1e−9` and their eigenvalues are the same at `λ = 10` and `20` to `≤ 1e−8`"
+ },
+ "clause": "S2 singlets exactly",
+ "expected": "Every cell has Casimir ≤1e-9, eigenvalues equal across penalties to 1e-8, commutator norm ≤1e-9.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1e3c57e43ebae1fb21b9922029674e1a3128b520",
+    "path": "conformance/unify/LINKS1_STAKE.md",
+    "at": "the rule's words, on record 2026-11-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "eafea62492723fab8b946768b2a08b95a152c2f5",
+    "path": "conformance/unify/LINKS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 20,
+  "finished": 20
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "MET"
+}

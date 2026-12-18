@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.household0.s5.vs.s3_classes_differ",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.household0.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "bdd48626c0d4676c28cca6e3ff8c3efc3198f5a42116736c0e6f154c5c8466bf"
+  },
+  "at": "conformance/scene/HOUSEHOLD0_PREREG.md, in the words: The largest difference between any two resolved classes under the tract key is at least `0.12` in persons per household, or at least `0.03` in the one-person share. *Kill:* both under half those."
+ },
+ "clause": "S3 classes differ",
+ "expected": "Largest class difference at least 0.12 in persons per household or at least 0.03 in one-person share; killed if both under half.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3297bff1e1f4ccb084837d7e5e4eae6ff0634f2a",
+    "path": "conformance/scene/HOUSEHOLD0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5b7979a110ef1806c3546f261fc9321d810ba9a4",
+    "path": "conformance/scene/HOUSEHOLD0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met on composition only"
+}

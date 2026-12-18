@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_xcheck2.s1.vs.xp_3_three_way_cross_check_n_21_30",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_xcheck2.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e1241b84262beedf5738663167ed8285af40c583faa537a417ed3701de815cb7"
+  },
+  "at": "conformance/qasm/QVM_XCHECK2_PREREG.md, in the words: all three views close within `15 s` on `>= 25/30`, nontrivial Pauli pruning (`eps_P > 1e-5`) occurs on `>= 15/30`, AND `0` violations of BOTH"
+ },
+ "clause": "XP-3 three-way cross-check n=21..30",
+ "expected": "At least 25/30 closed, at least 15/30 pruned, and 0 violations.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7478f074fc3fd970b1284a481c2d1d8330aa3e67",
+    "path": "conformance/qasm/QVM_XCHECK2_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c9cf751f61b9e8eca1bc2107dd8359f58f724701",
+    "path": "conformance/qasm/QVM_XCHECK2_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 30,
+  "finished": 30
+ },
+ "state": "void",
+ "verdict": "VOID",
+ "why": "The plan's kill column makes fewer than 15/30 pruned a VOID outcome, and the report marks the original XP-3 VOID with 6/30 pruned, so the state is void rather than a scored miss."
+}

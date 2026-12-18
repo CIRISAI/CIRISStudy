@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.higgs2.s1_3.vs.b_r_split_root_against_b_s_mu_mu",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.higgs2.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "138cdc057ca167da42923906e87656c245e11340231b340073b198aeafbe0072"
+  },
+  "at": "conformance/unify/HIGGS2_STAKE.md, in the words: B-R | the split root against B | B-PASS; B-FAIL"
+ },
+ "clause": "B-R: split root against B_s -> mu mu",
+ "expected": "Forecast B-FAIL: the split root fails the B_s -> mu mu test, |z| > 2 against at least one measurement.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b0793e72913e9ecf82e62a9ddf23283d4b0a036e",
+    "path": "conformance/unify/HIGGS2_STAKE.md",
+    "at": "the rule's words, on record 2026-12-14"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1dd5e97f7d47fd69f8c4b268478dd830bdbcf5a3",
+    "path": "conformance/unify/HIGGS2_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "B-FAIL",
+ "why": "The judging is right (B-FAIL forecast and read), but the expected sentence garbles the pass condition, since passing needs |z| <= 2 against both measurements."
+}

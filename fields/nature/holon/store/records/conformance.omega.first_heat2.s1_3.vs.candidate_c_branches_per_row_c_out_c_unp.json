@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.first_heat2.s1_3.vs.candidate_c_branches_per_row_c_out_c_unp",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.first_heat2.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a184ff81dfeb2047b79508fb9cdc5bb28f29373f1004f1c45f95e1e981f0ab82"
+  },
+  "at": "conformance/omega/FIRST_HEAT2_STAKE.md, in the words: As read: **C-OUT at `a = 1`** (both `K`); **C-NOT-READ** at `K = 55.24` and `64.2`. At `a = 3.53` the expected branch is **C-UNPRICED**"
+ },
+ "clause": "Candidate C branches per row (C-OUT, C-UNPRICED, C-NOT-READ)",
+ "expected": "C-OUT at a = 1, C-UNPRICED at a = 3.53, and C-NOT-READ at K = 55.24 and 64.2.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "47f1db13a64ebccf7273086c93aea2cd5eca20f4",
+    "path": "conformance/omega/FIRST_HEAT2_STAKE.md",
+    "at": "the rule's words, on record 2026-12-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c46fe0b1d36a9e9fd8948fa55faf50a803c22145",
+    "path": "conformance/omega/FIRST_HEAT2_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-06"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "unclear",
+ "verdict": "C-OUT / C-UNPRICED / NOT READ",
+ "why": "The branches match as expected, but C-UNPRICED and NOT READ leave whether a source supplies the heavy states unsettled, so the effect is unclear rather than none."
+}

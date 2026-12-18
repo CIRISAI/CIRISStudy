@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.cryo_ho.s20.vs.g7_cold_oxygen_one_aggregate",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.cryo_ho.s20"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ee4fd864ccb8f6a29cd694b4c2939a522e1ebdac03791738ceba00720554832c"
+  },
+  "at": "conformance/atomworld/CRYO_HO_PREREG.md, in the words: largest component ≥ 10 of 12 in ≥ 2 of 3 seeds at every rung, fence\n  exactly 220 every seed, zero free O."
+ },
+ "clause": "G7 — cold oxygen one aggregate",
+ "expected": "At every rung largest component is at least 10 of 12 in at least 2 of 3 seeds, fence 220, zero free O.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fc7b6a062abe65237148c10c0a08e7f93510f858",
+    "path": "conformance/atomworld/CRYO_HO_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9b190cf67f0854f3dc20eb33536913ed2a4a5002",
+    "path": "conformance/atomworld/CRYO_HO_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 15,
+  "finished": 15
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "holds",
+ "why": "G7 looks for one aggregate and a 12-atom aggregate was seen in all 15 runs, so the effect is found."
+}

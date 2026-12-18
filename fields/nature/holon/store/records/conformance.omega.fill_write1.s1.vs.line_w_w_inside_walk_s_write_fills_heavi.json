@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.fill_write1.s1.vs.line_w_w_inside_walk_s_write_fills_heavi",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.fill_write1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "10ad29a0de95c65a7a4b8e5021f1a72eda70dd59cfeb447824d53481c5e58e81"
+  },
+  "at": "conformance/omega/FILL_WRITE1_STAKE.md, in the words: \"Inside\" is FIRST-FILL-1's bar, `|R_W - 1| + tol_R <= 0.01` (the record's `G6_RICH`), an edge fixed before that read."
+ },
+ "clause": "Line W (W-INSIDE): walk's write fills heaviest state within bar",
+ "expected": "The walk's R_W lies within 0.01 of 1 including tol_R, so W-INSIDE fires.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ef0d5dbf9dd565182de2897875a540acc59427fb",
+    "path": "conformance/omega/FILL_WRITE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-14"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "58558a3684ddabcc454590a0dae368785b3729b8",
+    "path": "conformance/omega/FILL_WRITE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "W-INSIDE"
+}

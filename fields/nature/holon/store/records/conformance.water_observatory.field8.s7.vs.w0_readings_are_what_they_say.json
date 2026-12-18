@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field8.s7.vs.w0_readings_are_what_they_say",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field8.s7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "26c10e2eb6e1419a543d32035125f40f7e867dd16766a8d38936b5d85882a301"
+  },
+  "at": "conformance/water_observatory/FIELD8_PREREG.md, in the words: Every one of the 66: overlap in `(0.8, 1]`, `E_exch > 1e-6`, and along each (family, tilt) `E_exch` non-increasing in `R_OO`"
+ },
+ "clause": "W0 — readings are what they say",
+ "expected": "All 66 readings have overlap in (0.8, 1], E_exch > 1e-6, and E_exch non-increasing in R_OO along each (family, tilt).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a2273189064c6872b98b3dad8b9d3326007c1ee1",
+    "path": "conformance/water_observatory/FIELD8_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f7cd1e83ac7917206dbdd25c44be538c8aecd026",
+    "path": "conformance/water_observatory/FIELD8_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 66,
+  "finished": 66
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "fails by letter",
+ "why": "The judging holds, but the expected sentence should carry the plan's floor of E_exch > 1e-6 rather than merely positive."
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.select1_hetero.s1_2.vs.sh_2_carried_classification_accuracy_ori",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.select1_hetero.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "06f8aa6391174cfe5f841a2902555db8d1a5bdaabee395dda38308d00d9b88f1"
+  },
+  "at": "conformance/scene/SELECT1_HETERO_PREREG.md, in the words: `SELECT-1` marks `>= 10/12` (`>= 83%`) of the distant strong-coupled holons `CARRIED` and rejects `>= 10/12` (`>= 83%`) of the near weak spectators."
+ },
+ "clause": "SH-2 carried classification accuracy, original",
+ "expected": "At least 10/12 distant strong carried and at least 10/12 near weak rejected.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "25c1ac33208cef7b9b49443f17f7419fa2e507ad",
+    "path": "conformance/scene/SELECT1_HETERO_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8e78a75c6b1309347ed84a2787421f44cb21f5d7",
+    "path": "conformance/scene/SELECT1_HETERO_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "KILLED"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.qasm.qvm_gpufold1.s1_2.vs.g2_device_class_is_part_of_the_artifact",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.qasm.qvm_gpufold1.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "28efaa6f12958dbfb6417db0745eefd8de47ff224250b714c0b2eb5cd47a502a"
+  },
+  "at": "conformance/qasm/QVM_GPUFOLD1_PREREG.md, in the words: A CPU-mesh run of the same plan carries `Cpu`, and asking it to stand as a `Gpu` artifact (`require_class(Gpu)`) is REFUSED; a table that mixes classes is refused. EXACT."
+ },
+ "clause": "G2 — device class is part of the artifact",
+ "expected": "CPU results are refused as Gpu artifacts, mixed tables are refused, and no silent fallback occurs; one admission or fallback kills it.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "78e8c57227a3931de6af1dcc5cf85c93fa04181d",
+    "path": "conformance/qasm/QVM_GPUFOLD1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "048b941384f1196a7403fab25cb5a3dc678a355c",
+    "path": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-23"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met",
+ "why": "The refusals G2 looks for (CPU refused as gpu, mixed table refused, bad ordinal erroring) were all observed, so the effect is found."
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.presencegen2.s2_2.vs.s6_asleep_against_awake_joint",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.presencegen2.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5c65bf222e7e3bd2ad8890ac7783708ff4aed29b3aacaa234ce2b40eac01a334"
+  },
+  "at": "conformance/scene/PRESENCEGEN2_PREREG.md, in the words: Met: G4 within `0.03` on (1) and (3) and within one hour on each quartile of (2). *Kill:* G3 is within on all three."
+ },
+ "clause": "S6 asleep against awake joint",
+ "expected": "G4 within 0.03 on readings 1 and 3 and within one hour on each quartile of hours asleep; killed if G3 is within on all three.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ab8c0a5cd57643443e301f38752237283989420a",
+    "path": "conformance/scene/PRESENCEGEN2_PREREG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f07a5ee61d7e9fcae4b80c4467ad0eed16d65ae2",
+    "path": "conformance/scene/PRESENCEGEN2_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

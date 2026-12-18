@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.discover1.s5.vs.d2_a2_escalation_trigger_plants",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.discover1.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f7aa6075e5d6b0f6a0daa32ce13acc9415f1e6e5a10b3997a95a9e2b5d462be0"
+  },
+  "at": "conformance/scene/DISCOVER1_AMENDMENT_2.md, in the words: `d = 1` returns `0` carried modes on the stationary pilot (triggering escalation), `P-OSC` rejects `>= 9/10`, and `P-TRIAD` accepts `10/10`."
+ },
+ "clause": "D2-A2 - escalation trigger & plants",
+ "expected": "d=1 returns 0 carried modes, P-OSC rejects at least 9/10, P-TRIAD accepts 10/10.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5acdf5d177ffa87095bb859f1721b51246b013b3",
+    "path": "conformance/scene/DISCOVER1_AMENDMENT_2.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1179e7472ae42def2bba6882fe4608343cda470e",
+    "path": "conformance/scene/DISCOVER1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 20,
+  "finished": 20
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "unclear",
+ "why": "The report gives both plant results but never states how many modes d = 1 carried on the Amendment 2 pilot, so the three-part rule is not settled."
+}

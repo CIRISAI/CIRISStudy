@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington4_kernel.s5.vs.rk_tier_same_other_branch_diff_branch_pe",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington4_kernel.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "aa83edd08d7c1322ee296a102843fe8b19535ddb20ac83ab7d2d40082d8121a9"
+  },
+  "at": "conformance/omega/BARRINGTON4_AMEND1.md, in the words: Exactly one of these fires per line,\ntested top to bottom:"
+ },
+ "clause": "Rk-TIER-SAME/OTHER-BRANCH/DIFF branch per line R1 to R6",
+ "expected": "Exactly one branch fires per line; TIER-SAME if the digest equals T's and the branch equals the recorded one.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f9500a7b83c4329abde37fcc74a9aad9944af745",
+    "path": "conformance/omega/BARRINGTON4_AMEND1.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b22effa8a9c32fc131acdf2824cd05689cf03406",
+    "path": "conformance/omega/BARRINGTON4_KERNEL_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "TIER-SAME"
+}

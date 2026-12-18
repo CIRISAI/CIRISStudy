@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.presence0.s1_3.vs.r1c_awake_time_at_home_or_workplace",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.presence0.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e28242e9a9ae5d7d3b8fd7f35b3a2fca3540cc5da5b8de045b17ca91552d22fb"
+  },
+  "at": "conformance/scene/PRESENCE0_PREREG.md, in the words: The share of awake time at home or at a workplace or school (an upper bracket for \"on Wi-Fi\"), and the at-home part alone (a lower one), against `0.65`."
+ },
+ "clause": "R1c: awake time at home or workplace",
+ "expected": "Bracket of awake time at places read against 0.65.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "184de9822c06e67bd0f45a1c5af407b8089c4f11",
+    "path": "conformance/scene/PRESENCE0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "274a5df92da727af90685d7131b4b7c8f4aa9d2e",
+    "path": "conformance/scene/PRESENCE0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "verdict": "reading",
+ "why": "The report places 0.65 inside the bracket but gives no verdict on this reading, so met is not settled."
+}

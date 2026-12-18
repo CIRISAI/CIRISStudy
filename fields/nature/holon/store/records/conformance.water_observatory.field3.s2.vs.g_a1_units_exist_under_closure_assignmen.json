@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field3.s2.vs.g_a1_units_exist_under_closure_assignmen",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field3.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "915cab13eca40a7237b8c8bb1e5b252484b8a3df8ccf0606c2eac8300ad4127c"
+  },
+  "at": "conformance/water_observatory/FIELD3_PREREG.md, in the words: The new assignment on FIELD-2's dimer, ring and square starts yields `2`, `4`, `4` units (FIELD-2's rule: 0, 0, 4), and the field's binding at the start on the dimer and the ring is NEGATIVE with magnitude `≥ 1e-4` hartree."
+ },
+ "clause": "G-A1 units exist under closure assignment",
+ "expected": "Units 2, 4, 4 and negative binding of at least 1e-4 hartree on dimer and ring.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "01a92f53a06bcf23204f369996c5665c80a07bde",
+    "path": "conformance/water_observatory/FIELD3_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15f19bfccc288d22c74e0f94af7977c1378d6e6d",
+    "path": "conformance/water_observatory/FIELD3_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.rank.stabfid3.s1.vs.s2_kernel_calibration_n_7_exact_and_p_gp",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.rank.stabfid3.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "1717ed0e8cdc3dcc9390452eaab78cee141935766501e03925265498adad693b"
+  },
+  "at": "conformance/rank/STABFID3_PREREG.md, in the words: (a) `n = 7` `|CCZ⟩ ⊗ |K_4^(3)⟩` returns exact `81/256`, AND (b) `P-GPU-FAULT` on `|CCZ⟩ ⊗ |CCZ⟩` (`n = 6`) returns a value `!= 81/256` (convicted)."
+ },
+ "clause": "S2: kernel calibration, n=7 exact and P-GPU-FAULT at n=6",
+ "expected": "n=7 gives exactly 81/256 and P-GPU-FAULT at n=6 gives a value other than 81/256.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fc874b017d1a92fb7772caa7dc99a013caa243c",
+    "path": "conformance/rank/STABFID3_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b9ed9dc5518f069e2a29e4f70940f82b0434ae5b",
+    "path": "conformance/rank/STABFID3_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "MET"
+}

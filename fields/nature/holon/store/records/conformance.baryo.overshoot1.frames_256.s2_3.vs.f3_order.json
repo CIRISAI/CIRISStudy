@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.baryo.overshoot1.frames_256.s2_3.vs.f3_order",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.baryo.overshoot1.frames_256.s2_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a7c9a1e5a3d7e79fd7b324a266371daa5d40ffa06e96ac46475d4d6bec4ad38f"
+  },
+  "at": "conformance/baryo/overshoot1/FRAMES_256_STAKE.md, in the words: the order `q` (slope of `-ln|D|` on `ln n_M`, last three rungs `64, 128, 256`) is closer to 1 than the record's `q` at `32, 64, 128`."
+ },
+ "clause": "F3 order",
+ "expected": "At every included cell the order q at 64,128,256 is closer to 1 than the record's q at 32,64,128.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "46c9ec3fa316d407a47164952bde8165e3b29cf4",
+    "path": "conformance/baryo/overshoot1/FRAMES_256_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fbc54286c5494f86c97b2b7d46a880fec6580cbf",
+    "path": "conformance/baryo/overshoot1/FRAMES_256_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "holds"
+}

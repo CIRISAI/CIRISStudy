@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field4.s1_6.vs.plant_i_penetration_sign_flip",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field4.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "170f191b79dcf198126653518498d2a100013073d3f9f6f58599c43a77e0ce0f"
+  },
+  "at": "conformance/water_observatory/FIELD4_PREREG.md, in the words: `P → −P`. G-C1 must fail at the 2.9 Å node by `2·|p_HO(2.9 Å)|` to `1e-10`. Carrier: `|p_HO(2.9 Å)| ≥ 1e-4` hartree"
+ },
+ "clause": "Plant (i) — penetration sign flip",
+ "expected": "Flipping P makes G-C1 fail at 2.9 Å by 2|p_HO| to 1e-10, with carrier at least 1e-4 hartree.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "729c45e2a74bc2465fcd52926d2ee1e26d83716c",
+    "path": "conformance/water_observatory/FIELD4_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "322e74287b864c694e976debad22d033ce455354",
+    "path": "conformance/water_observatory/FIELD4_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fires"
+}

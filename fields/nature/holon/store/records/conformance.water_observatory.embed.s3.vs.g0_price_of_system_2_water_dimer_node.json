@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.embed.s3.vs.g0_price_of_system_2_water_dimer_node",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.embed.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2c200eb2860dcf61381d248910506370df8e96779d703bec0afad1a2601fec62"
+  },
+  "at": "conformance/water_observatory/EMBED_PREREG.md, in the words: The five water nodes are admitted only if that time is `≤ 30` processor-minutes; else System 2 is dropped from this campaign and the results document says so."
+ },
+ "clause": "G0 — price of System 2 water dimer node",
+ "expected": "The one priced water node must cost at most 30 processor-minutes for the water nodes to be admitted.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b8e2f802bc5fd4f8114c84059acf8bfe7212fe45",
+    "path": "conformance/water_observatory/EMBED_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "361921bade610db9321437f7af3f55fe2ea3c9f7",
+    "path": "conformance/water_observatory/EMBED_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "refused"
+}

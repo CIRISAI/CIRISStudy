@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.freeze1.s1.vs.s1_nucleation_precondition_300_k_f_ice_m",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.freeze1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "cb6f4f5d5b10ccfa388be93eaa7545e29f8cade6f5e688e977978cefb76af545"
+  },
+  "at": "conformance/water_observatory/FREEZE1_PREREG.md, in the words: In `R_liq (300 K)`, `mean(f_ice) < 0.20`; in `R_freeze (205 K)`, `max(f_ice) - min(f_ice) >= 0.15`"
+ },
+ "clause": "S1 nucleation precondition (300 K f_ice mean and 205 K f_ice rise)",
+ "expected": "Mean f_ice at 300 K below 0.20 and f_ice range at 205 K of at least 0.15.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "69ae29fdbd113046f3c2d1c398a230c659652c2f",
+    "path": "conformance/water_observatory/FREEZE1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b33b9285682bb609f53cf7b70e78565bf685359b",
+    "path": "conformance/water_observatory/FREEZE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "FAILED",
+ "why": "The 300 K part failed (mean f_ice 0.434 vs <0.20); the 205 K part passed (+0.375 vs >=0.15)."
+}

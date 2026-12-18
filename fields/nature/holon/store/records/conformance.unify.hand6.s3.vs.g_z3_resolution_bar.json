@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.hand6.s3.vs.g_z3_resolution_bar",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.hand6.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3565fcaf062d0229f789e4a5b9e4c4b23af643fe002b7f619eadcce4d5014e79"
+  },
+  "at": "conformance/unify/HAND6_STAKE.md, in the words: `N_gamma = 3 max_{(j, a)} max (|D0(N) - D0(N')|, |D0(N) - D0(N'')|, |D0(ball) - D0(ball at\n3/4 orders)|, |D0(h) - D0(h/2)|) / 2 <= b / 3`"
+ },
+ "clause": "G-Z3 resolution bar",
+ "expected": "N_gamma at most b/3 = 6.7e-6, forecast 2.7e-8 at N=288.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5a26dd609e4452e82ead44a3de9ad7c8b1c58319",
+    "path": "conformance/unify/HAND6_STAKE.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3fb4499754f9f73ef3e5ae23b000a0d2c6f6be90",
+    "path": "conformance/unify/HAND6_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "green"
+}

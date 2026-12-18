@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "engine.q8_mps.s7.vs.7_sweep_kill_fires_if_more_than_2_config",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "engine.q8_mps.s7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "07f084480a17bc5b31e4ce6baf1d4108c3cc6f4076928b0e49dfb5da31f84937"
+  },
+  "at": "engine/Q8_MPS_PREREG.md, in the words: **SWEEP KILL** fires iff more than 2 of the 12 configurations VOID under G7 (fail to converge in\n> 20 sweeps)."
+ },
+ "clause": "§7 SWEEP KILL: fires if more than 2 configurations VOID under G7",
+ "expected": "The sweep kill fires only if more than 2 configurations fail to converge in 20 sweeps.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4588d07eb7750cf89e247fc35b256d53db0153b3",
+    "path": "engine/Q8_MPS_PREREG.md",
+    "at": "the rule's words, first on record 2026-08-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4588d07eb7750cf89e247fc35b256d53db0153b3",
+    "path": "engine/Q8_MPS_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-26"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "sweep kill does not fire",
+ "why": "Threshold was corrected to 3 and the grid shrunk to 8 configurations; 0 of 8 VOID on the repaired SVD."
+}

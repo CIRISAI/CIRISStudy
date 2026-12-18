@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field2.s1_2.vs.s1_retention_branches_a_b_c_per_system_a",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field2.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7145ac3b701718736cf830dd537fbb407a97d3acd3fe26a36e217cf7ba957027"
+  },
+  "at": "conformance/water_observatory/FIELD2_PREREG.md, in the words: (a) at 293 K `f_ON ≥ 0.5` and `f_ON ≥ 10 · f_OFF` ⇒ fixed charges hold the hydrogen bond;"
+ },
+ "clause": "S1 — retention branches (a),(b),(c) per system and temperature",
+ "expected": "One of three branches: (a) f_ON ≥ 0.5 and ≥ 10×f_OFF at 293 K; (b) fails at 293 K but holds at 150 K; (c) fails at both.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d023351bccec404932652d308b34fe8c55fbbfa",
+    "path": "conformance/water_observatory/FIELD2_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6dbaff8b0b924c2e23cc61ad45d083e860b5d6ef",
+    "path": "conformance/water_observatory/FIELD2_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 20000
+ },
+ "state": "void",
+ "verdict": "branch (c) by the letter, VOID in substance",
+ "why": "The report marks S1 VOID in substance because the field never acted on a bonded configuration, so void is right but an effect should not be set on a void state."
+}

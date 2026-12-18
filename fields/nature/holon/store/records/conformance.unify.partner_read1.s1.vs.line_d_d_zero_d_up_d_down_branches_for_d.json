@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.partner_read1.s1.vs.line_d_d_zero_d_up_d_down_branches_for_d",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.partner_read1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "08fd2c843a838b82b77f1e9fb31ca02cf218c97af92cdb4c350c48e0c5e641fe"
+  },
+  "at": "conformance/unify/PARTNER_READ1_STAKE.md, in the words: D-ZERO | `abs(delta(1)) <= b` | the read gives the partner no mass at one loop; with `partner_degenerate`, none at tree level or one loop"
+ },
+ "clause": "Line D: D-ZERO, D-UP, D-DOWN branches for delta(1)",
+ "expected": "Exactly one branch holds: D-ZERO if abs(delta(1)) <= b, D-UP if above b, D-DOWN if below -b; the forecast D-UP is not the rule.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c1b25b6a22d9ec362bd514375639876f0a0f61bf",
+    "path": "conformance/unify/PARTNER_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-14"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3a5691979a147d12f11f2463f6c0d4f5e751b5e3",
+    "path": "conformance/unify/PARTNER_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "D-ZERO",
+ "why": "The rule is that exactly one branch is read off, and delta(1) = 0 falls cleanly in D-ZERO, so the rule is met and no mass is found; the forecast is a separate expectation."
+}

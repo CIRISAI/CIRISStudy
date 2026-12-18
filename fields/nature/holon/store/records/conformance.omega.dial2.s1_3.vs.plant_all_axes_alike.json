@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.dial2.s1_3.vs.plant_all_axes_alike",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.dial2.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "088fd3d8ea2ef6121332a2c269e0a0afe12b1fae446c70ceefcf84a6b49f6552"
+  },
+  "at": "conformance/omega/DIAL2_STAKE.md, in the words: E4's test on a drive that is on all three axes alike: `|z_i| < 0.0002` for every frame."
+ },
+ "clause": "Plant: all axes alike",
+ "expected": "Every frame's |z_i| is under 0.0002 for a drive alike on all three axes.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4f5bea48eb440255d7ad12b2d67c3a260e9bf25c",
+    "path": "conformance/omega/DIAL2_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b1fd7bef801d13ca022f16da01a65467c641d1d4",
+    "path": "conformance/omega/DIAL2_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "holds"
+}

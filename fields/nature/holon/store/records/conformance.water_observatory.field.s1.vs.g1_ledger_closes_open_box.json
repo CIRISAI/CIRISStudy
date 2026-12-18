@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field.s1.vs.g1_ledger_closes_open_box",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5bf05fccda7efbb7178dafb02dde3bf84b21a40ac1249ba38c7a68140235e0ee"
+  },
+  "at": "conformance/water_observatory/FIELD_AMENDMENT_2.md, in the words: The four-water scene of the freeze under `Boundary::Open`, 2,000 steps after the field is enabled: `drift() ≤ drift_bound()` at every grain boundary AND `work_columns_ok()`"
+ },
+ "clause": "G1′ — ledger closes, open box",
+ "expected": "Drift stays within the bound and work columns are consistent over 2,000 steps in the open box.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15415c29b98cd4c6ed8153d0221af04cb75836d2",
+    "path": "conformance/water_observatory/FIELD_AMENDMENT_2.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2c55a2359cfcea2c4443387a1d60c364f8cfb3bd",
+    "path": "conformance/water_observatory/FIELD_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 1, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed"
+}

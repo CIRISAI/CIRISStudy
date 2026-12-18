@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.held_charge1.s2_3.vs.c_line_multi_place_patterns_c_one_c_fram",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.held_charge1.s2_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5d176c250299f63be30d6550d41a022cac73c116cd61576b10f91d3bc11f5353"
+  },
+  "at": "conformance/omega/HELD_CHARGE1_STAKE.md, in the words: **C-MEAN.** No pattern is ONE or FRAME: each pattern's charge is its weighted mean `C_k(S) = sum_i w_i x_k(p_i)` (COR-3), and `N1` is the plain sum, both printed."
+ },
+ "clause": "C line: multi-place patterns (C-ONE, C-FRAME, C-MEAN, C-UNLISTED)",
+ "expected": "The plan lists four outcomes without favouring one; C-MEAN holds if no pattern is ONE or FRAME and each charge is its weighted mean.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "99d41da958192838329468ab124ec0396bde380a",
+    "path": "conformance/omega/HELD_CHARGE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f5fc591d2a1af08842b7759f00fdaa9bcd66b19d",
+    "path": "conformance/omega/HELD_CHARGE1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 72,
+  "finished": 72
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "C-MEAN"
+}

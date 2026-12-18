@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.embed3.s1_6.vs.g1_one_fixed_point_of_four_densities",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.embed3.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6814a957071d538fa0cd34d83f97c50b9e2e3877f9007ae96a6fc6d183cf783b"
+  },
+  "at": "conformance/water_observatory/EMBED3_PREREG.md, in the words: the four-fragment iteration converges within 100 sweeps to the same densities (`≤ 1e-8` per element) and the same `ρPA_ABC[ρ_D]` (`≤ 1e-10`). 4 nodes."
+ },
+ "clause": "G1 — one fixed point of four densities",
+ "expected": "Both starts converge within 100 sweeps to the same densities (≤1e-8) and the same ρPA_ABC[ρ_D] (≤1e-10) on 4 nodes.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "52763180773d19bee2b6c49ac338ae06e61b8a1a",
+    "path": "conformance/water_observatory/EMBED3_PREREG.md",
+    "at": "the rule's words, on record 2026-09-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "306c5e48e059b97326690133b66c80fa388fad31",
+    "path": "conformance/water_observatory/EMBED3_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed",
+ "why": "The judging holds since bit-identical densities give an identical ρPA, but the expected sentence should include the ρPA agreement the rule requires."
+}

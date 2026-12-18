@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.rung1.s2_2.vs.g_n8_g_n9_leg_a_n_held_window",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.rung1.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5f9b5be2b2fdbe7f000189014025118a57fa235f73efad0c1ae5d128e3d700c0"
+  },
+  "at": "conformance/water_observatory/RUNG1_PREREG.md, in the words: A structure is CERTIFIED-STRICT iff `v_C ≡ 1` over ≥ 1 window of `W = 834` fs of simulated time."
+ },
+ "clause": "G-N8/G-N9 Leg A-N held window",
+ "expected": "A network structure held for a full 834 fs window would be certified; budgeted version allows 98% occupancy and breach runs ≤ 8.4 fs.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a8c2c9ae5c648fc3e9b7dd047889754474fd8a74",
+    "path": "conformance/water_observatory/RUNG1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a32202cfe8ae1ddaf98f93818e69be8699a39b11",
+    "path": "conformance/water_observatory/RUNG1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "TRANSIENT"
+}

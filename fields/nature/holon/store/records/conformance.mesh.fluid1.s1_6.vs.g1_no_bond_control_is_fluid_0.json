@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.mesh.fluid1.s1_6.vs.g1_no_bond_control_is_fluid_0",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.mesh.fluid1.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e8a0c11fe5fd213b79fb713b9d952d262c7a87c9afb9a4b7049658e068be2ae8"
+  },
+  "at": "conformance/mesh/FLUID1_PREREG.md, in the words: With bonds forbidden, `ν`, `D` and `Sc` within 5 % of FLUID-0's FHP-I lines (both chiralities), the readouts `Fitted`."
+ },
+ "clause": "G1 — no-bond control is FLUID-0",
+ "expected": "No-bond ν, D, Sc within 5% of FLUID-0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a91ccab6a6ca5a423e71c26b4724ba8c890bf301",
+    "path": "conformance/mesh/FLUID1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d7c627ecc2c3556ff25bc57972d309312669f876",
+    "path": "conformance/mesh/FLUID1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-06"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "PASS",
+ "why": "The control was meant to show no difference from FLUID-0 and the readouts were bit-identical, so the rule was met with no effect found."
+}

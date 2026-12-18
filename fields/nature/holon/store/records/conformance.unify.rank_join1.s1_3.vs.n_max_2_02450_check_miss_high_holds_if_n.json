@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.rank_join1.s1_3.vs.n_max_2_02450_check_miss_high_holds_if_n",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.rank_join1.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "26c3d0093879374c8ce8d4bbfd1b03365cdedf3645632eeace58f864c12583c1"
+  },
+  "at": "conformance/unify/RANK_JOIN1_STAKE.md, in the words: if n_max < 1.24587e5, MISS-HIGH holds at that point without the root."
+ },
+ "clause": "n_max(2.02450) check: MISS-HIGH holds if n_max below 1.24587e5",
+ "expected": "n_max(2.02450) is below 1.24587e5, so MISS-HIGH holds at that point.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1d7329fc118fc72221a6060a64c74eafe7519a29",
+    "path": "conformance/unify/RANK_JOIN1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-07"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "95270a45df02ab4d9738c4b944fe1e0714fa78c1",
+    "path": "conformance/unify/RANK_JOIN1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

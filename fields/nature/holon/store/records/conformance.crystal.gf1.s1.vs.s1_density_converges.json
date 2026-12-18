@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.gf1.s1.vs.s1_density_converges",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.gf1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8be9b1596bc923eae298cbf0b93d03ab96635f5ac201cdb95febb20f02d3a4db"
+  },
+  "at": "conformance/crystal/GF1_PREREG.md, in the words: At each `x`, `M₂/N` converges: the successive differences `M₂(N) − M₂(N−Δ)` over `Δ` are constant to `10 %` from `N = 16` up."
+ },
+ "clause": "S1 — density converges",
+ "expected": "M₂/N converges with spread under 10% from N=16 up at each coupling.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "79fa075ca92db3d5cc9ead92995f438c22cdf100",
+    "path": "conformance/crystal/GF1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-19"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2bb93ebaa4af1c48b277412f373a78faa935c0c6",
+    "path": "conformance/crystal/GF1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-19"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "unfinished",
+ "verdict": "met",
+ "why": "The rule asks for convergence at each coupling, and x=16 could not be read from N=16 up, so the rule was only partly read and a plain met overstates it."
+}

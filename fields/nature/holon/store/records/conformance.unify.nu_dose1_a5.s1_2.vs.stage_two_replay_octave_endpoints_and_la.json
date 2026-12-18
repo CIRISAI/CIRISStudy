@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.nu_dose1_a5.s1_2.vs.stage_two_replay_octave_endpoints_and_la",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.nu_dose1_a5.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d120b184f46926471a463061632455325b527ecb1e1bcf6a5c9f1da26c8190c9"
+  },
+  "at": "conformance/unify/NU_DOSE1_AMEND5.md, in the words: `j = 0` and `j = 8` are stage one's `h_(k*-1)` and `h_(k*)` bit for bit, and their `Delta_3` must equal stage one's bit for bit (a replay; a difference stops). Stage two reruns the ladder first and compares it bit for bit with stage one"
+ },
+ "clause": "Stage two replay: octave endpoints and ladder equal bit for bit",
+ "expected": "Stage two's ladder and octave endpoints equal stage one bit for bit.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "82aaf7233e84aa40d6e15fad2aa671f9f6d2359d",
+    "path": "conformance/unify/NU_DOSE1_AMEND5.md",
+    "at": "the rule's words, on record 2026-12-15"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c6ce2c33b795251e2b9fb18c8a81dc424caba452",
+    "path": "conformance/unify/NU_DOSE1_RESULTS_A5.md",
+    "at": "the result's words, first on record 2026-12-15"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

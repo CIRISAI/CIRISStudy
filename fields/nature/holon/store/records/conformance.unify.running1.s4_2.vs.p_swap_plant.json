@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.running1.s4_2.vs.p_swap_plant",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.running1.s4_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2e090fe4e63427861da36a97643613ccdc643c10e71d95f0c1f795dbb3b39752"
+  },
+  "at": "conformance/unify/RUNNING1_STAKE.md, in the words: so `alpha_1 = alpha_2` is not reached and the run must report NO-MEET, which is outside the range."
+ },
+ "clause": "P-swap plant",
+ "expected": "With b_1 and b_2 exchanged, no crossing, NO-MEET reported.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "da12675643f8fb4a87291162817d3273a0a83841",
+    "path": "conformance/unify/RUNNING1_STAKE.md",
+    "at": "the rule's words, on record 2026-11-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a66d37c0adcf3a6bd081cf9f0806ba8b821e573d",
+    "path": "conformance/unify/RUNNING1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "held",
+ "why": "The plant looks for a crossing and expects none; the report finds no crossing and NO-MEET, so the effect looked for was not seen."
+}

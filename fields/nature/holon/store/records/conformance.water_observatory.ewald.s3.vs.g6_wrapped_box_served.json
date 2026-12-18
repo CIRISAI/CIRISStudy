@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.ewald.s3.vs.g6_wrapped_box_served",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.ewald.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d5be505d5d28e1ff2d4c3e436599ad448a047f514d166335e1458cc406eb921e"
+  },
+  "at": "conformance/water_observatory/EWALD_PREREG.md, in the words: FIELD-1's four-water scene under `Boundary::Periodic`: `set_field(true, ·)` returns `Ok`, `e_field` is nonzero, and over 2,000 steps the receipt columns sum to `w_ext`, the honest drift peak is under a tenth of the enabling transition"
+ },
+ "clause": "G6 wrapped box served",
+ "expected": "On the four-water scene the field is served, e_field nonzero, ledger closes, drift peak under a tenth of the enabling transition over 2,000 steps.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "80f58761a8b68233efd71b2f19b3b00b253858af",
+    "path": "conformance/water_observatory/EWALD_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15f19bfccc288d22c74e0f94af7977c1378d6e6d",
+    "path": "conformance/water_observatory/EWALD_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "unclear",
+ "verdict": "fails by letter",
+ "why": "The gate fails on the planned scene, but the field-off drift already breaks the gate, so the report does not settle whether the field had an effect; none is not supported."
+}

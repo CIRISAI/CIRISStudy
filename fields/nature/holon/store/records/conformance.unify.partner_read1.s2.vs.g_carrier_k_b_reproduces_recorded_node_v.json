@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.partner_read1.s2.vs.g_carrier_k_b_reproduces_recorded_node_v",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.partner_read1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "08fd2c843a838b82b77f1e9fb31ca02cf218c97af92cdb4c350c48e0c5e641fe"
+  },
+  "at": "conformance/unify/PARTNER_READ1_STAKE.md, in the words: the carrier's `K_b` on the internal line reproduces `COMPOUND_KEEP_CHECK.txt`'s smallest node half-gap at `lambda = 0.9457`, `0.7346`, and at `lambda = 1`, `0.7589`, within `1e-4`"
+ },
+ "clause": "G-CARRIER: K_b reproduces recorded node values",
+ "expected": "K_b matches 0.7346 at lambda 0.9457 and 0.7589 at lambda 1 within 1e-4.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c1b25b6a22d9ec362bd514375639876f0a0f61bf",
+    "path": "conformance/unify/PARTNER_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-14"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3a5691979a147d12f11f2463f6c0d4f5e751b5e3",
+    "path": "conformance/unify/PARTNER_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-14"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "green"
+}

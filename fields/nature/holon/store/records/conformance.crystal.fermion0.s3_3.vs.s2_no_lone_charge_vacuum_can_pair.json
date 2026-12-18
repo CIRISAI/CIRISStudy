@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.fermion0.s3_3.vs.s2_no_lone_charge_vacuum_can_pair",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.fermion0.s3_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d99dd3e93b8e5d624ce2c701122a715ba768fba20af2f9f7f15aad947fefab55"
+  },
+  "at": "conformance/crystal/FERMION0_PREREG.md, in the words: the number of `e` is even and the number of `m` is even every time, and at least 1,800 of them create at least 1 pair."
+ },
+ "clause": "S2 no lone charge; vacuum can pair",
+ "expected": "Even e and m counts on all 2,000 states, and at least 1,800 create a pair.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7d8734bd6083b0fc55ba94dc2cb4cef9877a5e4b",
+    "path": "conformance/crystal/FERMION0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c32a26db42018ed7bf0ae53c95d8f970e91558b1",
+    "path": "conformance/crystal/FERMION0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2000,
+  "finished": 2000
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

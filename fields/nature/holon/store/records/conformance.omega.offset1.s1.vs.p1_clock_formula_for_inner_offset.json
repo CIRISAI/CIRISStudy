@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.offset1.s1.vs.p1_clock_formula_for_inner_offset",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.offset1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "4ff427d3a6c13582a77f5ce6502b8d1e8943659832d2df1e5d54dd81ac1ff9f9"
+  },
+  "at": "conformance/omega/OFFSET1_STAKE.md, in the words: For `d` in `{1/8, 1/4, 3/8, 1/2, -1/4}`, at every mode, `(1/2) tr U_d = c1 c2 c3 - s1 s3 sin(2 d k2)` exactly."
+ },
+ "clause": "P1 clock formula for inner offset",
+ "expected": "The trace formula holds exactly at every mode for the five staked d.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9093b91bed73082540b2540f0ae5f7700ffa7341",
+    "path": "conformance/omega/OFFSET1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "be948dc909e36dd1947cd7d326c248b9792c20de",
+    "path": "conformance/omega/OFFSET1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-04"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 5,
+  "finished": 5
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "held"
+}

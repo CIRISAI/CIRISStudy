@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.ties0.s5.vs.s2_exponent_grain_difference",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.ties0.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "57a33c9688a3b645684c59ee746ec5bebeede8ac8906375eccb03ab0d923ce10"
+  },
+  "at": "conformance/scene/TIES0_PREREG.md, in the words: Met: the observed difference is within `0.15` of that. *Kill:* more than `0.3` from it."
+ },
+ "clause": "S2 exponent grain difference",
+ "expected": "Observed NUTS3-NUTS2 exponent difference within 0.15 of the unit-size artefact; killed if more than 0.3 away.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "88dd5c0589e56b4a05eb8609d2417f0c2cf7ac70",
+    "path": "conformance/scene/TIES0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8477c00a7d1f4d92f086a44ade4d1c8889109932",
+    "path": "conformance/scene/TIES0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "met narrowly",
+ "why": "The rule looks for grain moving the exponent beyond geometry, and an excess of 0.13 within the 0.15 allowed means no such effect beyond tolerance was seen."
+}

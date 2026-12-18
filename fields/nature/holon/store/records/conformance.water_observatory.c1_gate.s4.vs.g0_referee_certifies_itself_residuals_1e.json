@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.c1_gate.s4.vs.g0_referee_certifies_itself_residuals_1e",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.c1_gate.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3a3a89376f39b82da181de3062c1077d0ceb4ca0c6a8478687d08224c4e02208"
+  },
+  "at": "conformance/water_observatory/C1_GATE_PREREG.md, in the words: The DVR reference must return `Ok` for H₂ and D₂ on both surfaces with all four residuals `<= 1e-9 Ha`, and must reproduce the two closed-form plants of §5 to `<= 1e-12 Ha` on all 6 levels."
+ },
+ "clause": "G0 — referee certifies itself (residuals ≤1e-9 Ha, plants ≤1e-12)",
+ "expected": "DVR referee returns Ok with all four residuals at or below 1e-9 Ha and reproduces the plants to 1e-12 Ha.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "03241e00c1d01766411d3b219de48dfefd5f9fa6",
+    "path": "conformance/water_observatory/C1_GATE_PREREG.md",
+    "at": "the rule's words, first on record 2026-09-01"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "03241e00c1d01766411d3b219de48dfefd5f9fa6",
+    "path": "conformance/water_observatory/C1_GATE_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.presence0.s4_2.vs.s4_household_size_beyond_who_is_in_it",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.presence0.s4_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e28242e9a9ae5d7d3b8fd7f35b3a2fca3540cc5da5b8de045b17ca91552d22fb"
+  },
+  "at": "conformance/scene/PRESENCE0_PREREG.md, in the words: the at-home share from 9 to 17 on Monday to Thursday still differs between one-person households and households of three or more by at least `0.03`. *Kill:* by under `0.01`."
+ },
+ "clause": "S4: household size beyond who is in it",
+ "expected": "Standardised difference at least 0.03; killed if under 0.01.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "184de9822c06e67bd0f45a1c5af407b8089c4f11",
+    "path": "conformance/scene/PRESENCE0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "274a5df92da727af90685d7131b4b7c8f4aa9d2e",
+    "path": "conformance/scene/PRESENCE0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "unclear",
+ "verdict": "neither met nor killed",
+ "why": "Standardised difference 0.015 with gap 0.031 falls between the bar and the kill."
+}

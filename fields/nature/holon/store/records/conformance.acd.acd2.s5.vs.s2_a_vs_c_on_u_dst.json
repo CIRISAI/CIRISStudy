@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.acd.acd2.s5.vs.s2_a_vs_c_on_u_dst",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.acd.acd2.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "16b84607d2fece388bad88add21b47aff5b630c386e5f9ef77fed1225b6f1609"
+  },
+  "at": "conformance/acd/ACD2_PREREG.md, in the words: `>= 1` topological candidate is `Carried` on `Dst(t+1)` with held-out defect reduction `>= 0.05` (`>= 5%`)."
+ },
+ "clause": "S2 A″ vs C on u_Dst",
+ "expected": "At least one topological candidate carried on Dst with at least 5% defect reduction.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9bc20102f888ca045131b943b5d5bb29e3ff6f9e",
+    "path": "conformance/acd/ACD2_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "64cf1f18c7f6e321bd1088b6e7100a0a3a12c25b",
+    "path": "conformance/acd/ACD2_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "C refuted"
+}

@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.crystal.schwinger3.s2_2.vs.n_premise_per_column_n_convergence_at_64",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.crystal.schwinger3.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d3c26bc9985ba5c9a38624c954f1879523ba4a3548f2c277f1b98842f88304bd"
+  },
+  "at": "conformance/crystal/SCHWINGER3_PREREG.md, in the words: |M(N₃) − M(N₂)| < 0.01 at χ=64, else that column VOIDs."
+ },
+ "clause": "N-premise, per column: N convergence at χ=64",
+ "expected": "In each column the difference between the largest and middle N is below 0.01, otherwise that column is void.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "343776e12f8e60edd08ded5d57a33a22061caa3a",
+    "path": "conformance/crystal/SCHWINGER3_PREREG.md",
+    "at": "the rule's words, on record 2026-08-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ce13867c41ea21211dd142e867511e4fcc428553",
+    "path": "conformance/crystal/SCHWINGER3_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-01"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "zero VOIDs",
+ "why": "The report does not state the outcome separately; it is inferred from zero VOIDs."
+}

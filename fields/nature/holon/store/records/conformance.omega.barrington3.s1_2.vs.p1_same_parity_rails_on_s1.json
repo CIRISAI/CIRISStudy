@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.barrington3.s1_2.vs.p1_same_parity_rails_on_s1",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.barrington3.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "637616358b62b2f810f67400b909667c63b800e591127c37a5f884b6443c0f3a"
+  },
+  "at": "conformance/omega/BARRINGTON3_STAKE.md, in the words: ALL FOUR `(w_A, w_B)` pairs collide once -> `U_rail = -i I_4`, `(G_1, G_2) = (1, 3)` EXACT, `C_max = 0`. Must fire `S1-PRODUCT`."
+ },
+ "clause": "P1 – same-parity rails on S1",
+ "expected": "Zero dispersion, (G_1,G_2)=(1,3), C_max=0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b890ec6907b3ba187e15d756d2ae7c07b1f4dcb2",
+    "path": "conformance/omega/BARRINGTON3_STAKE.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "eb40d359f1ed657e47362565e8250d0a74060e90",
+    "path": "conformance/omega/BARRINGTON3_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "why": "The plant expected no entanglement (C_max=0) and none was seen, so the rule is met with no effect found."
+}

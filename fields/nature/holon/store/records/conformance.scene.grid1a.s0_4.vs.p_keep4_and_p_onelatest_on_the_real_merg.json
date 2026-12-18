@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.grid1a.s0_4.vs.p_keep4_and_p_onelatest_on_the_real_merg",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.grid1a.s0_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a6e8202e6e65a7ab5bb435c7be792fab7738b4e648ee4c765af79493cc8ee026"
+  },
+  "at": "conformance/scene/GRID1A_AMENDMENT.md, in the words: After the merge each place has exactly 1 row with `latest_for_place: true`, and it is the version-3 one. Run on the real merge too."
+ },
+ "clause": "P-KEEP4 and P-ONELATEST on the real merge",
+ "expected": "After the merge each place has exactly one row with latest_for_place true, the version-3 one, on the real merge.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1cdfdb84e9304bd6b6344dd875ab12413034ad98",
+    "path": "conformance/scene/GRID1A_AMENDMENT.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "539b0d27f30d19a5df2a02e20d35bd2e50a40d2a",
+    "path": "conformance/scene/GRID1A_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "why": "The quoted words are P-ONELATEST alone and the report does state each place still has its one latest row, so the expectation should be narrowed to that rule."
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.masses1.s2_2.vs.s2_m_b_m_b_from_same_run",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.masses1.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "fd3c5ac5814d0818b614a500a1b329c4babe119c943520778b6cd1c594867ac0"
+  },
+  "at": "conformance/unify/MASSES1_STAKE.md, in the words: S2 `m_b(m_b)` from the same run. PDG 4.183 +- 0.004 (secondary source, see below). Verdict rule above. Note stated now: RUNNING1 already shows `y_b / y_tau = 1.13`"
+ },
+ "clause": "S2 m_b(m_b) from same run",
+ "expected": "HIT if the band overlaps PDG 4.183 +- 0.004; otherwise MISS, with the Delta_req and THRESHOLD-ALLOWED line.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8cff358dd9391a6596baffc819200073b8bac584",
+    "path": "conformance/unify/MASSES1_STAKE.md",
+    "at": "the rule's words, on record 2026-11-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "04934ca5c20dbe0b6a07c702e2a111ed037ae340",
+    "path": "conformance/unify/MASSES1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-30"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "MISS",
+ "why": "S2's rule is band overlap with the PDG value, and the band lies above the PDG interval, so the rule is missed; the ten-percent note is a forecast, not the rule."
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.kernel_read1.s1.vs.plant_i_read_damping_all_of_r_alike",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.kernel_read1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "4b21063bdb0fa00a84d95bd826eea750510a121868426d7740e379b3ba5af358"
+  },
+  "at": "conformance/omega/KERNEL_READ1_STAKE.md, in the words: A read that damps all of `r` alike commutes with every step: every `D(j)` is below `1e-12`."
+ },
+ "clause": "Plant (i): read damping all of r alike",
+ "expected": "Every D(j) is below 1e-12 with a uniform damping read.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0ab4fec0e7d72db5ce757e534aa2f1931f4c8dbd",
+    "path": "conformance/omega/KERNEL_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-02"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "539ce76e2264f62ea11fe3af607b8f2b92dccde5",
+    "path": "conformance/omega/KERNEL_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-02"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passed"
+}

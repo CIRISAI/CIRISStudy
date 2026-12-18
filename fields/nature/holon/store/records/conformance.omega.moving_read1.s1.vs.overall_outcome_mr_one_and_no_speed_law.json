@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.moving_read1.s1.vs.overall_outcome_mr_one_and_no_speed_law",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.moving_read1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a04274ef0512d0b61d44ca0599cbd1d0ab681f502b7d984a34ac36cb11f2d906"
+  },
+  "at": "conformance/omega/MOVING_READ1_STAKE.md, in the words: **Expected: MR-ONE-AND-NO-SPEED-LAW**, with A2-NONE and line C at C-FRAME."
+ },
+ "clause": "Overall outcome: MR-ONE-AND-NO-SPEED-LAW expected",
+ "expected": "MR-ONE-AND-NO-SPEED-LAW with A2-NONE and C-FRAME.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "63c42ffcaf8633914349e539d16895455ce96bb9",
+    "path": "conformance/omega/MOVING_READ1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-06"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "06285766c3a536c36e17a34899a9b25a0bc6b104",
+    "path": "conformance/omega/MOVING_READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "verdict": "MR-ONE-AND-NO-SPEED-LAW",
+ "why": "The outcome MR-ONE-AND-NO-SPEED-LAW and C-FRAME match, but A2 was not read, so the expected A2-NONE is not settled and the match is unclear."
+}

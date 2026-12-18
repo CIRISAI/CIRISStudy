@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.slow3.s0_4.vs.g3_f_fixed_s_increment_at_least_spib_fix",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.slow3.s0_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "51378f3b8f341dc0489a913431daca744b855fd306401c2de22e34da8a4fb6b2"
+  },
+  "at": "conformance/water_observatory/SLOW3_PREREG.md, in the words: F-fixed's increment is **≥ SPIB-fixed's**. If\n  SPIB-fixed fails any plant, it is not read, G3 is printed as \"SPIB-fixed not read\""
+ },
+ "clause": "G3 - F-fixed's increment at least SPIB-fixed's",
+ "expected": "F-fixed's increment is at least SPIB-fixed's; if SPIB-fixed fails a plant it is not read and branch (a) cannot be declared.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "46e6cff0059b6bf9355d74b1a81d2949efa53869",
+    "path": "conformance/water_observatory/SLOW3_PREREG.md",
+    "at": "the rule's words, on record 2026-09-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "101f2a7c99634cc4d7d5381a6ae5fc7bafc933bb",
+    "path": "conformance/water_observatory/SLOW3_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-27"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "not_run",
+ "verdict": "by the letter >=",
+ "why": "SPIB-fixed failed PS-3 by collapse, so it was not read."
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.discover1.s1_3.vs.d2_p_osc_circular_shift_null_plant",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.discover1.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "8da4802d07ff7c6528027784da2f01e0c6f2581c4f4e62d2f7dc3e85a9469f7e"
+  },
+  "at": "conformance/scene/DISCOVER1_PREREG.md, in the words: On `10` planted decoupled deterministic oscillating modes (frequency matched to the flow, zero coupling into `e_t`), the circular-shift null (`3 × max_null`, `20` shifts) rejects `>= 9/10` (`>= 90%`)."
+ },
+ "clause": "D2 - P-OSC circular-shift null plant",
+ "expected": "At least 9 of 10 planted oscillators rejected.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dc740c65f082d0a88af74045882f42210bd5c182",
+    "path": "conformance/scene/DISCOVER1_PREREG.md",
+    "at": "the rule's words, on record 2026-11-28"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2fb09a44006c17e27f2c5ccd19a154d23ad0aa9e",
+    "path": "conformance/scene/DISCOVER1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-28"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 10,
+  "finished": 10
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "MET"
+}

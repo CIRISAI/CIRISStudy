@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.order1.s2_2.vs.o2_carried",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.order1.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d3fb81f012af1cb36c94dd4e08dcf8646169f035a5ef0f515a4c3a228de10ffa"
+  },
+  "at": "conformance/water_observatory/ORDER1_PREREG.md, in the words: At one `τ ∈ {1, 5}` ps, the `(ρ, j^L)` increment from adding `Q_k` is `≥ 0.05` in `R²` on EVERY 293 K seed, and the 400 K increment at that `τ` is below the 293 K mean"
+ },
+ "clause": "O2 — carried",
+ "expected": "Adding Q_k raises R² by at least 0.05 on every 293 K seed at one τ; the kill is a 293 K mean increment below 0.02 at both τ.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e53a803673253b650c9f22bbf160435c7631c577",
+    "path": "conformance/water_observatory/ORDER1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ad0ff9801ac9a25339f2af97ced14f202121482a",
+    "path": "conformance/water_observatory/ORDER1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-25"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "kill level"
+}

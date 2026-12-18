@@ -2,44 +2,44 @@
 
 Written by `harness/ledger.py` from `CIRISAI/CIRISHolon` at `fd430a564803`. Code only. It says what there is, and never that a question is answered.
 
-35 questions. 113 reports of the experiments on their paths, 112 of them read, 1504 statements. Ties to questions: 186. Rules compared with results: 482.
+35 questions. 113 reports of the experiments on their paths, 112 of them read, 1504 statements. Ties to questions: 222. Rules compared with results: 638.
 
 Reached by the group's own links, and so on every question's path: 109 documents.
 
 | Question | Needs first | Experiments on its path | Run with a plan | Planned, not run | Reports read | Statements | Tied to it | Rules met, missed, unclear | Sealed before |
 |---|---|---:|---:|---:|---:|---:|---|---|---:|
-| F8: Prove implementation equivalence | nothing | 4 | 2 | 1 | 3 of 3 | 39 | 6 test, 1 limit | 8, 0, 0 | 8 |
-| F9: certify numerical and limit errors with replay | nothing | 8 | 5 | 1 | 9 of 9 | 93 | 9 test, 8 limit, 1 lesson | 17, 3, 4 | 24 |
-| F10: audit each [master-chain hypothesis](conformance/unify/END_TO_END.md) against its derivati | nothing | 20 | 11 | 8 | 18 of 18 | 179 | 1 premise, 3 test, 2 limit | 49, 5, 0 | 54 |
-| A9: Derive multiple occupancy and collisions | nothing | 5 | 4 | 1 | 5 of 5 | 67 | 1 premise, 2 test, 2 background | 8, 1, 2 | 10 |
+| F8: Prove implementation equivalence | nothing | 4 | 2 | 1 | 3 of 3 | 39 | 6 test, 2 limit | 10, 0, 0 | 10 |
+| F9: certify numerical and limit errors with replay | nothing | 8 | 5 | 1 | 9 of 9 | 93 | 12 test, 9 limit, 1 lesson | 23, 3, 4 | 30 |
+| F10: audit each [master-chain hypothesis](conformance/unify/END_TO_END.md) against its derivati | nothing | 20 | 11 | 8 | 18 of 18 | 179 | 1 premise, 3 test, 2 limit, 1 background | 66, 5, 0 | 71 |
+| A9: Derive multiple occupancy and collisions | nothing | 5 | 4 | 1 | 5 of 5 | 67 | 1 premise, 2 test, 2 background | 13, 2, 2 | 16 |
 | A10: construct word, copy, charge and interaction sectors | nothing | 6 | 3 | 1 | 3 of 4 | 41 | 3 premise, 2 limit, 2 background | 11, 1, 0 | 12 |
-| A11: Select a stationary reference state | A9 A10 | 3 | 3 | 0 | 3 of 3 | 30 | 2 lesson | 7, 6, 0 | 13 |
-| A12: prove the retained observables represent physical measurements | A9 A10 | 4 | 3 | 0 | 3 of 3 | 64 | 2 premise, 5 test, 3 limit, 2 background | 12, 4, 0 | 10 |
-| A14: Prove the common microscopic rule induces the sector operators | A9 A10 A11 A12 | 3 | 3 | 0 | 3 of 3 | 37 | 2 premise, 2 test, 2 limit | 10, 1, 0 | 11 |
+| A11: Select a stationary reference state | A9 A10 | 3 | 3 | 0 | 3 of 3 | 30 | 2 lesson | 9, 7, 1 | 17 |
+| A12: prove the retained observables represent physical measurements | A9 A10 | 4 | 3 | 0 | 3 of 3 | 64 | 2 premise, 5 test, 3 limit, 2 background | 17, 5, 0 | 14 |
+| A14: Prove the common microscopic rule induces the sector operators | A9 A10 A11 A12 | 3 | 3 | 0 | 3 of 3 | 37 | 2 premise, 2 test, 2 limit | 13, 2, 0 | 15 |
 | A1: Factor spin rotations | nothing | 5 | 1 | 1 | 2 of 2 | 24 | none | 4, 1, 0 | 5 |
 | A2: stream occupation tiles | nothing | 7 | 1 | 3 | 4 of 4 | 41 | 2 background | 3, 0, 0 | 3 |
-| A3: reuse contact factors | nothing | 4 | 4 | 0 | 4 of 4 | 35 | 1 premise, 1 test, 1 limit | 11, 4, 0 | 14 |
-| A4: Contract deeper opposite-pair returns including re-scattering | A1 A2 A3 | 6 | 2 | 1 | 9 of 9 | 100 | 1 test, 3 limit, 1 lesson | 15, 3, 0 | 18 |
-| A5: bound the omitted graph without storing it | nothing | 7 | 6 | 0 | 7 of 7 | 138 | none | 14, 4, 0 | 18 |
-| A6: Certify the tagged response and both derivatives within `1e-6` across the four boxes | A4 A5 | 7 | 2 | 0 | 7 of 7 | 85 | 3 premise, 9 test, 2 limit, 1 lesson, 3 background | 2, 4, 0 | 6 |
-| A7: Derive separate controlled reductions for charged insertion and transverse links | A4 A5 A12 | 6 | 2 | 2 | 3 of 3 | 57 | 3 limit, 2 background | 8, 1, 0 | 9 |
-| A8: Replay exact references, planted faults and independent kernel checks | A6 A7 | 7 | 6 | 0 | 7 of 7 | 91 | 1 limit, 4 lesson | 20, 1, 0 | 21 |
-| A13: Control volume, momentum, long-time and continuum limits and their order | A11 A12 | 8 | 7 | 1 | 10 of 10 | 146 | 1 test, 5 limit | 29, 2, 1 | 32 |
-| B5: Identify the massive charged pole, spin, statistics and residue | A8 A13 A14 B6 B17 | 5 | 3 | 1 | 3 of 3 | 37 | 4 premise, 4 limit | 13, 3, 0 | 16 |
-| B6: Resolve the shifted node and winding obstruction | A9 A10 | 2 | 2 | 0 | 2 of 2 | 21 | 4 premise, 1 test, 2 limit, 1 lesson | 4, 3, 0 | 7 |
-| B17: normalize generators and charges | A9 A10 | 8 | 6 | 1 | 7 of 7 | 92 | 3 premise, 1 test, 1 limit | 28, 3, 0 | 27 |
-| B1: HAND-8 compounded carrier | nothing | 15 | 1 | 12 | 3 of 3 | 24 | none | 6, 1, 0 | 7 |
-| B2: HAND-9 kept reader | nothing | 12 | 2 | 9 | 3 of 3 | 27 | 3 test, 1 lesson | 7, 2, 1 | 10 |
-| B3: PARTNER-SPEED-1 line D | nothing | 12 | 2 | 9 | 3 of 3 | 27 | 2 test, 3 limit | 5, 1, 0 | 6 |
-| B4: Derive how the walk selects and holds the one-price strength | B1 B2 B3 F3 | 4 | 3 | 0 | 8 of 8 | 63 | 4 premise, 3 limit | 11, 1, 0 | 12 |
-| F3: derive the local speed-turning contact | nothing | 4 | 1 | 0 | 3 of 3 | 28 | 1 limit, 1 background | 3, 0, 0 | 3 |
-| B7: derive gauge constraints and dynamics | A9 A10 | 8 | 4 | 3 | 5 of 5 | 57 | 1 premise, 4 test, 9 limit, 1 background | 9, 1, 0 | 10 |
-| B8: Track an independent gapless transverse pole and damping | A8 A13 A14 B7 B17 | 7 | 6 | 0 | 7 of 7 | 81 | 1 limit, 1 background | 17, 3, 0 | 20 |
-| B9: extract temporal and spatial coefficients | A8 A13 A14 B6 B17 B5 | 5 | 4 | 0 | 4 of 4 | 61 | 1 test | 18, 2, 0 | 20 |
-| B10: extract electric and magnetic stiffnesses | A8 A13 A14 B7 B17 | 6 | 4 | 0 | 4 of 4 | 41 | 1 premise, 1 test, 3 limit | 5, 1, 0 | 6 |
-| B11: verify Ward identities including contact terms | A8 A13 A14 B7 B17 | 4 | 3 | 0 | 4 of 4 | 61 | 4 test | 7, 3, 0 | 10 |
-| B12: Test axes, diagonals and reflections | B5 B8 | 8 | 5 | 1 | 6 of 6 | 68 | 2 premise, 1 test, 1 limit | 12, 2, 0 | 14 |
-| B13: Evaluate `Zx ZE − ZB Zt` across volumes | B4 B9 B10 B11 B12 B15 | 6 | 6 | 0 | 6 of 6 | 74 | 2 limit, 1 background | 13, 5, 0 | 18 |
+| A3: reuse contact factors | nothing | 4 | 4 | 0 | 4 of 4 | 35 | 1 premise, 1 test, 1 limit | 12, 6, 0 | 17 |
+| A4: Contract deeper opposite-pair returns including re-scattering | A1 A2 A3 | 6 | 2 | 1 | 9 of 9 | 100 | 1 test, 3 limit, 2 lesson, 3 background | 19, 4, 0 | 23 |
+| A5: bound the omitted graph without storing it | nothing | 7 | 6 | 0 | 7 of 7 | 138 | none | 18, 5, 0 | 23 |
+| A6: Certify the tagged response and both derivatives within `1e-6` across the four boxes | A4 A5 | 7 | 2 | 0 | 7 of 7 | 85 | 3 premise, 9 test, 3 limit, 1 lesson, 3 background | 4, 4, 0 | 8 |
+| A7: Derive separate controlled reductions for charged insertion and transverse links | A4 A5 A12 | 6 | 2 | 2 | 3 of 3 | 57 | 3 limit, 1 lesson, 5 background | 10, 1, 0 | 11 |
+| A8: Replay exact references, planted faults and independent kernel checks | A6 A7 | 7 | 6 | 0 | 7 of 7 | 91 | 2 test, 2 limit, 6 lesson | 28, 1, 0 | 29 |
+| A13: Control volume, momentum, long-time and continuum limits and their order | A11 A12 | 8 | 7 | 1 | 10 of 10 | 146 | 1 test, 6 limit | 40, 3, 1 | 44 |
+| B5: Identify the massive charged pole, spin, statistics and residue | A8 A13 A14 B6 B17 | 5 | 3 | 1 | 3 of 3 | 37 | 4 premise, 4 limit, 2 background | 14, 3, 0 | 17 |
+| B6: Resolve the shifted node and winding obstruction | A9 A10 | 2 | 2 | 0 | 2 of 2 | 21 | 4 premise, 1 test, 2 limit, 1 lesson, 2 background | 5, 3, 0 | 8 |
+| B17: normalize generators and charges | A9 A10 | 8 | 6 | 1 | 7 of 7 | 92 | 3 premise, 1 test, 1 limit, 1 background | 31, 3, 0 | 30 |
+| B1: HAND-8 compounded carrier | nothing | 15 | 1 | 12 | 3 of 3 | 24 | none | 8, 1, 0 | 9 |
+| B2: HAND-9 kept reader | nothing | 12 | 2 | 9 | 3 of 3 | 27 | 4 test, 1 lesson | 9, 2, 1 | 12 |
+| B3: PARTNER-SPEED-1 line D | nothing | 12 | 2 | 9 | 3 of 3 | 27 | 2 test, 3 limit | 10, 1, 0 | 11 |
+| B4: Derive how the walk selects and holds the one-price strength | B1 B2 B3 F3 | 4 | 3 | 0 | 8 of 8 | 63 | 4 premise, 3 limit, 3 background | 19, 1, 0 | 20 |
+| F3: derive the local speed-turning contact | nothing | 4 | 1 | 0 | 3 of 3 | 28 | 1 limit, 1 background | 5, 0, 0 | 5 |
+| B7: derive gauge constraints and dynamics | A9 A10 | 8 | 4 | 3 | 5 of 5 | 57 | 1 premise, 4 test, 10 limit, 2 background | 15, 2, 0 | 17 |
+| B8: Track an independent gapless transverse pole and damping | A8 A13 A14 B7 B17 | 7 | 6 | 0 | 7 of 7 | 81 | 1 limit, 1 background | 25, 3, 0 | 28 |
+| B9: extract temporal and spatial coefficients | A8 A13 A14 B6 B17 B5 | 5 | 4 | 0 | 4 of 4 | 61 | 1 test, 1 background | 21, 3, 0 | 24 |
+| B10: extract electric and magnetic stiffnesses | A8 A13 A14 B7 B17 | 6 | 4 | 0 | 4 of 4 | 41 | 1 premise, 1 test, 3 limit | 9, 2, 0 | 11 |
+| B11: verify Ward identities including contact terms | A8 A13 A14 B7 B17 | 4 | 3 | 0 | 4 of 4 | 61 | 4 test | 10, 5, 0 | 15 |
+| B12: Test axes, diagonals and reflections | B5 B8 | 8 | 5 | 1 | 6 of 6 | 68 | 2 premise, 1 test, 1 limit, 1 lesson, 2 background | 22, 2, 0 | 24 |
+| B13: Evaluate `Zx ZE − ZB Zt` across volumes | B4 B9 B10 B11 B12 B15 | 6 | 6 | 0 | 6 of 6 | 74 | 2 limit, 1 background | 19, 6, 0 | 25 |
 | B15: relate the physical cone to the microscopic signal bound in common units | B5 B8 | 5 | 1 | 3 | 1 of 1 | 12 | 3 limit | 4, 1, 0 | 5 |
-| B14: establish equality for all relevant species in the limit | B4 B9 B10 B11 B12 B15 B13 | 5 | 3 | 2 | 3 of 3 | 112 | 1 limit | 9, 1, 1 | 11 |
+| B14: establish equality for all relevant species in the limit | B4 B9 B10 B11 B12 B15 B13 | 5 | 3 | 2 | 3 of 3 | 112 | 1 limit | 12, 2, 1 | 15 |
 | B16: discharge [the cone theorem](lean/CIRISHolon/ContactEndToEnd.lean) | B4 B9 B10 B11 B12 B15 B14 | 0 | 0 | 0 | 0 of 0 | 0 | 1 premise, 1 limit | 0, 0, 0 | 0 |

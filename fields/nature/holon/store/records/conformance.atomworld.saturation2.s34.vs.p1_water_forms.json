@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.atomworld.saturation2.s34.vs.p1_water_forms",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.atomworld.saturation2.s34"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a4c2f8033c72c62ee5fb0c5f2cc48f789d21cd39c6eb9ea7e0918a555490c33d"
+  },
+  "at": "conformance/atomworld/SATURATION2_PREREG.md, in the words: ends branch (a): H2O is the modal O-containing molecule, zero free O. Branch (b) reported and investigated; VOID if a control fails."
+ },
+ "clause": "P1 — water forms",
+ "expected": "H2O is the modal O-containing molecule with zero free O across 8 seeds.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "75f1a872b6d8a4166b8d83e00d23bb0287e21fde",
+    "path": "conformance/atomworld/SATURATION2_PREREG.md",
+    "at": "the rule's words, on record 2026-08-30"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f09f6adfb3e3b60d264d5f0c9e214795620b463d",
+    "path": "conformance/atomworld/SATURATION2_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-30"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "branch (b)"
+}

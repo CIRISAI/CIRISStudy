@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.slow1.s1.vs.s1_closure",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.slow1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "d80468bec4b0586d4e44604b204ec41d5621fac89d0a684bd9d3f6ee90cf6159"
+  },
+  "at": "conformance/water_observatory/SLOW1_PREREG.md, in the words: At some lag `≥ 1` ps the STRUCT block's own top `σ₁ ≥ 0.5`, AND at that lag the cross-block `‖K_{STRUCT,MOM}‖/‖K‖ < 0.2`"
+ },
+ "clause": "S1 closure",
+ "expected": "STRUCT top σ₁ at least 0.5 at some lag of 1 ps or more on every 293 K seed, with the cross-block with MOM under 0.2; kill if σ₁ is under 0.2 at every lag.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6597ac6cbfaa18ca02dd4de16bc683f3f486e618",
+    "path": "conformance/water_observatory/SLOW1_PREREG.md",
+    "at": "the rule's words, on record 2026-09-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "033d352f51c7e2e6cff88d793591e3bff6d89702",
+    "path": "conformance/water_observatory/SLOW1_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-25"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "between",
+ "why": "The rule is met only if σ₁ ≥ 0.5 on every 293 K seed, and the report gives 0.301–0.349, so the bar is missed whatever the cross-block reads; the sector still closes above the kill, so the effect is found."
+}

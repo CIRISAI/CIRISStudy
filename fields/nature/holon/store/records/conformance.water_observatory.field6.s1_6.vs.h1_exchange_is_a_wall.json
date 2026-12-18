@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field6.s1_6.vs.h1_exchange_is_a_wall",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field6.s1_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "51a1230c917a4fdd737eca0d6cb2e15e26c538ba210c4e9aa5ef8b0f9fcfb297"
+  },
+  "at": "conformance/water_observatory/FIELD6_PREREG.md, in the words: `E_exch(R) > 1e-6` at all six nodes, non-increasing outward, and `E_exch(2.9 Å) < 0.5 · E_exch^{orth}(2.9 Å)`"
+ },
+ "clause": "H1 — exchange is a wall",
+ "expected": "Exchange above 1e-6 hartree and non-increasing at all six nodes, with undeformed at 2.9 Å under 0.5 of the orthogonalised value.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f242e51b5484b7b715910d52d853772ed26fdbd0",
+    "path": "conformance/water_observatory/FIELD6_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8d8cd8d9a25e8643e1caeff7b3dc9d9a2a018e70",
+    "path": "conformance/water_observatory/FIELD6_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passes",
+ "why": "The plan requires E_exch > 1e-6 at every node, and the report's smallest value of 0.39 mHa meets that, so the result stays met while the expected sentence needs the threshold restored."
+}

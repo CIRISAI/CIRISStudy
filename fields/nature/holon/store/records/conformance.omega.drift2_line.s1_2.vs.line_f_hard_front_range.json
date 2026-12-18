@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.drift2_line.s1_2.vs.line_f_hard_front_range",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.drift2_line.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b0a0137db5eacb5e85b59f4dd375578c3e8b4d757dfa593cadca45e3f900dd0d"
+  },
+  "at": "conformance/omega/DRIFT2_STAKE.md, in the words: for K_R, the whole-hop families WH-A, WH-B, D_m, the O family, the undriven walk and every cut, the hard front after `N = 63` equals `N R_a` (A1) exactly"
+ },
+ "clause": "Line F hard front range",
+ "expected": "Hard front equals N R_a exactly for K_R, whole-hop families, O family.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "422e75755adc7bd68d5e40644191a1c746b7efbc",
+    "path": "conformance/omega/DRIFT2_STAKE.md",
+    "at": "the rule's words, on record 2026-12-04"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "76cca8f8999bee73b9722317591e674847a14329",
+    "path": "conformance/omega/DRIFT2_RESULTS_LINE.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "verdict": "B0",
+ "why": "The report puts line F at B0, under which nothing is read, so the comparison is void, not a scored miss."
+}

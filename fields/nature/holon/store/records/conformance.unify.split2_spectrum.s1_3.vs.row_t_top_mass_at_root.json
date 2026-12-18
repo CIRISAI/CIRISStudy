@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.split2_spectrum.s1_3.vs.row_t_top_mass_at_root",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.split2_spectrum.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3a0b7a25d353479c41ecf14a0fbff782c09ae513e118a2c9586df7d1ca07875f"
+  },
+  "at": "conformance/unify/SPLIT2_SPECTRUM_STAKE.md, in the words: T-MISS (`161.1` against `172.57`, `-6.6 %`)"
+ },
+ "clause": "Row T: top mass at root",
+ "expected": "Top mass misses its bar, near 161.1 against 172.57.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "51b49c9c24237bac5f12bbd4b54627d40377cfbb",
+    "path": "conformance/unify/SPLIT2_SPECTRUM_STAKE.md",
+    "at": "the rule's words, on record 2026-12-15"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "99f391be4d725551170d85f358a58279066c59cb",
+    "path": "conformance/unify/SPLIT2_SPECTRUM_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-15"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "T-MISS",
+ "why": "The forecast named T-MISS at 161.1 (-6.6 %), but the root's top is 178.95 (+3.7 %), a miss on the other side, so the forecast as written was not borne out."
+}

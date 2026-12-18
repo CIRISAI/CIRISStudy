@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field9.s1_3.vs.g_b0_bounded",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field9.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3e150b9a0bbe33e4dda6d15242495a057d2404bcb820aae3fd97cb578a159bf7"
+  },
+  "at": "conformance/water_observatory/FIELD9_PREREG.md, in the words: `bounded(q_H, r_min, kT)` on the harvested law with `r_min` the shortest cross-unit distance of each class among the 48 fit readings (the O–O at 2.5 Å, the H–O and H–H contacts the geometries make there): returns none. Else the fall is named and the arms are VOID before they run."
+ },
+ "clause": "G-B0 — bounded",
+ "expected": "The boundedness gate returns none (no fall below the fit floor by more than kT); otherwise the arms are VOID.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "29e525bd03ab356bff794993511867ba8ef3d46e",
+    "path": "conformance/water_observatory/FIELD9_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3fa29af5e08d512d7f9568faed88d8fc65b55cfe",
+    "path": "conformance/water_observatory/FIELD9_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "refused"
+}

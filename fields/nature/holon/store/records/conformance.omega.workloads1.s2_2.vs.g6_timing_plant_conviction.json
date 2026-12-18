@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.workloads1.s2_2.vs.g6_timing_plant_conviction",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.workloads1.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e50a2bc37befa07ea17a198e92eb2d7a73718fad930ed6c466d7756574b57c20"
+  },
+  "at": "conformance/omega/WORKLOADS1_STAKE.md, in the words: every planted delay in section 5 (`P1`, `P3`, `P4`, `P5`) shifts its target sector time or cycles by at least `50 %` of the planted delay size while leaving the unplanted control sector invariant within `10 %`."
+ },
+ "clause": "G6 timing-plant conviction",
+ "expected": "All four plants shift target by the bar and leave control sector within 10%.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fc2482585542ba86eeaa7e7bed7ad67dfa98a13",
+    "path": "conformance/omega/WORKLOADS1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-09"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7cd4cfc63d2be81e03bd3d8d3813a0c68f39503a",
+    "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "PARTIAL"
+}

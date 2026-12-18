@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.omega.first_fill1.s5_2.vs.g_fast_the_g_2_16_row_must_give_r_fill_n",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.omega.first_fill1.s5_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5a604e5a3e2f5d5a6dbd5c1fd916d16f0edbe7ad5f08398416b14122bf037a17"
+  },
+  "at": "conformance/omega/FIRST_FILL1_STAKE.md, in the words: `|R_fill - 1| <= tol_R + b_F`"
+ },
+ "clause": "G-FAST: the G = 2^16 row must give R_fill near 1",
+ "expected": "At G = 2^16, |R_fill - 1| must be within tol_R + b_F.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "51fd11b5f22a9581e5516866dd5c62d45e9c8ebe",
+    "path": "conformance/omega/FIRST_FILL1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-13"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "24dd19136fd8e77e69f184b32312fd847b1974ec",
+    "path": "conformance/omega/FIRST_FILL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-13"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "green"
+}

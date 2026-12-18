@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.unify.break_rank_one1_d7.s4.vs.d7_prediction_at_n_512_check_a_h_equals",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.unify.break_rank_one1_d7.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3b8c0151c5f7e2c9a670ed16bc863c10844fd85f091d4668600be52188f0d414"
+  },
+  "at": "conformance/unify/BREAK_RANK_ONE1_STAKE.md, in the words: D7a's schedule equals AS1's for `b < 512`; its `a(h)` must be AS1's `1.194707e-1`"
+ },
+ "clause": "D7 prediction at N = 512 (check): a(h) equals AS1's value",
+ "expected": "D7a at N = 512 gives a(h) = 1.194707e-1, AS1's value.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "13ffec5b6a1e092d7ba1b21172a7a558263d7598",
+    "path": "conformance/unify/BREAK_RANK_ONE1_STAKE.md",
+    "at": "the rule's words, on record 2026-12-07"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0f80817ab4392b1d86c0450e86392b3172aab55b",
+    "path": "conformance/unify/BREAK_RANK_ONE1_RESULTS_D7.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "met"
+}

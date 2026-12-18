@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.scene.household0.s2.vs.s1_twin_output_verdicts_per_consumer",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.scene.household0.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "bdd48626c0d4676c28cca6e3ff8c3efc3198f5a42116736c0e6f154c5c8466bf"
+  },
+  "at": "conformance/scene/HOUSEHOLD0_PREREG.md, in the words: Expected: certified on the first nationally; refused on the second in each resolved class. Kill of the expectation: composition certified in 2 or more resolved classes under the tract key."
+ },
+ "clause": "S1 twin output verdicts per consumer",
+ "expected": "Households per leaf certified nationally and composition refused in each resolved class; killed if composition is certified in 2 or more resolved classes.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3297bff1e1f4ccb084837d7e5e4eae6ff0634f2a",
+    "path": "conformance/scene/HOUSEHOLD0_PREREG.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5b7979a110ef1806c3546f261fc9321d810ba9a4",
+    "path": "conformance/scene/HOUSEHOLD0_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "S1's expectation stands",
+ "why": "S1 expected a composition refusal, and the report shows that mismatch, 0.182 against 0.286, so the effect sought was found and the expectation met."
+}

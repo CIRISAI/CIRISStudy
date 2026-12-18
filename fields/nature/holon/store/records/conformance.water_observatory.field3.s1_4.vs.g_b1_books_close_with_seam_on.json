@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "conformance.water_observatory.field3.s1_4.vs.g_b1_books_close_with_seam_on",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "conformance.water_observatory.field3.s1_4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "915cab13eca40a7237b8c8bb1e5b252484b8a3df8ccf0606c2eac8300ad4127c"
+  },
+  "at": "conformance/water_observatory/FIELD3_PREREG.md, in the words: receipt columns (`hand`, `thermostat`, `barostat`, `acuity`, `field`, `seam`) sum to `w_ext`, and the honest drift peak is under a tenth of the largest posted transition"
+ },
+ "clause": "G-B1 books close with seam on",
+ "expected": "Receipt columns sum to w_ext with drift under a tenth of the largest transition on dimer and ring.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "01a92f53a06bcf23204f369996c5665c80a07bde",
+    "path": "conformance/water_observatory/FIELD3_PREREG.md",
+    "at": "the rule's words, on record 2026-09-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "15f19bfccc288d22c74e0f94af7977c1378d6e6d",
+    "path": "conformance/water_observatory/FIELD3_RESULTS.md",
+    "at": "the result's words, first on record 2026-09-05"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "passed",
+ "why": "Run with declared test coefficients, not a harvested wall."
+}
