@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.cryo_ho.s5_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T08:18:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "list_cutoff is the max of the three-body cutoff, four-body cutoff, far r_s and pair_switch r_cut, and leaves out the pair table's support (10.240 bohr). On a scene with no three-body surface, no far sector and no declared truncation window it is zero, and pbc_ok passed half-edges of 8.00, 4.50 and 1.90 bohr. So the engine-side pressure column is not usable.",
+  "about": {
+    "what": "instrument",
+    "name": "Sim::pbc_ok"
+  },
+  "when": "CIRISHolon, conformance.atomworld.cryo_ho, on record 2026-09-02. ARM 3 H-H scene with no three-body surface, no far sector, no declared truncation window; three tested boxes.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a4d1399c9da7689f8b3a15741d1d14552a400628ec880264d1161d61655cd556"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/CRYO_HO_RESULTS.md",
+          "at": "line 557"
+        }
+      },
+      "how": "the report says: `max(three_body_cutoff, four_body_cutoff, far.r_s, pair_switch.r_cut)` — **the pair table's own support is not among them**"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.cryo_ho S5",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.scene.grid1a.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-12T17:13:52-06:00",
+  "harvested": "2026-12-17",
+  "says": "Branch (a) fired and version 4 of the table is written. 8 of 8 plants passed, and GRID-1's own 11 plants were among them.",
+  "about": {
+    "what": "instrument",
+    "name": "grid1a.py extractor and merge"
+  },
+  "when": "CIRISHolon, conformance.scene.grid1a, on record 2026-11-12. The plants are synthetic files in the real layout, run through the extractor and merge that write the table. By the frozen plan, branch (a) fires only when no earlier branch does. Branch (e) is excluded: every plant passes, the fetch returns the file, the licence page still reads CC BY 4.0, the extractor and merge run without error, 700 rows are compared in R2, and P-KEEP4 and P-ONELATEST pass on the real merge. Branch (m) is excluded because R2 is met on the same file.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3c361fa5c5528939aceacb23a55fd9af7fb20e06a121c9e26817020635ef6ab1"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/scene/GRID1A_RESULTS.md",
+          "at": "line 6"
+        }
+      },
+      "how": "the report says: **Branch (a): version 4 is written.** 8 of 8 plants pass, GRID-1's own 11 among them."
+    }
+  ],
+  "native": {
+    "id": "conformance.scene.grid1a S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid3.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T20:22:10-06:00",
+  "harvested": "2026-12-17",
+  "says": "The report says the second kernel's 257.89 s n = 8 run is comfortably inside the frozen 1,200 s cap. The plan was frozen before stabfid3_cuda.cu was written and names that kernel. The report does not say whether a run with the later kernel counts toward the S3 verdict.",
+  "about": {
+    "what": "method",
+    "name": "wall-time cap applied to the second kernel"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid3, on record 2026-11-28. Second kernel stabfid3_fast_cuda.cu on one laptop RTX 4090. This run is reported after the first kernel's run took 1,202.48 s.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fdf21bb670400c87e9fdba06e1c48640b0717a8864c24eabf5a5c074efec16f8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID3_RESULTS.md",
+          "at": "line 40"
+        }
+      },
+      "how": "the report says: comfortably inside the frozen `1,200 s` cap."
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid3 S3",
+    "label": "section"
+  }
+}

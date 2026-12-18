@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.field9.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-05T17:15:08-05:00",
+  "harvested": "2026-12-17",
+  "says": "Records of FIELD-6 to FIELD-9 had a '+' sign on positive numbers, which is not JSON. The values are unchanged, the '+' tokens were removed from every affected file, and the writer in field9_harvest.rs was corrected. The gate loaders read by string and were never affected.",
+  "about": {
+    "what": "record",
+    "name": "JSON records"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.field9, on record 2026-09-05. Files in field6/ to field9/; FIELD_RESULTS.md CORRECTIONS 3.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c1012be67a07318a917714765d34e7514f65a3abc3976b12d913e4dc7e2da868"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/FIELD9_RESULTS.md",
+          "at": "line 107"
+        }
+      },
+      "how": "the report says: the writer in `field9_harvest.rs` corrected. The gate loaders read by string and were\n  never affected."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.field9 S5",
+    "label": "section"
+  }
+}

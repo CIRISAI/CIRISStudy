@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_gpufold1.s1_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-23T16:24:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "G3 was met in four runs. At N = 8,748 the GPU warm round-trip wall was 0.0068-0.0247 of the S = 8 mesh on the median and 0.0075-0.0278 on the min. The stake was ≤ 0.25x on both min and median; the kill was > 0.75x on the median. The least contended runs gave 0.022-0.025 median.",
+  "about": {
+    "what": "instrument",
+    "name": "GPU warm fold vs S=8 mesh"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_gpufold1, on record 2026-09-23. Warm path, batch resident; n = 24, epsilon = 0 (k = N), 25 repetitions, RTX 4090 Laptop GPU, CPU arm on taskset cores 21-27, loadavg 9-28.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0035d7753f8eb1f5ff3462dfa91fe7c5d8a2c5e9eb6921ed80a843a5c651690a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+          "at": "line 19"
+        }
+      },
+      "how": "the report says: median **0.0068–0.0247**, min **0.0075–0.0278** at N = 8,748"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_gpufold1 S1",
+    "label": "section"
+  }
+}

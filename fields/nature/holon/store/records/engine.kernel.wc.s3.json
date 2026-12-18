@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.wc.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-07T19:35:23-06:00",
+  "harvested": "2026-12-17",
+  "says": "The contract's section 1 gives the read axis third component as 0.5 and says the source binds where the two differ. The source held_reads::chi_axis() has cos(PI/3) = 0x3FE0000000000001. The tier carries the source's bits, as WCG2 bit equality with Held requires.",
+  "about": {
+    "what": "record",
+    "name": "SPEC_WC.md section 1 read axis"
+  },
+  "when": "CIRISHolon, engine.kernel.wc, on record 2026-12-07. Contract SPEC_WC.md section 1, which says the source binds where it and the contract differ.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3754aa0a21ea5099d3e86fe8de90068f944465588bfaaf15899d162c07cfab61"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/WC_RESULTS.md",
+          "at": "line 46"
+        }
+      },
+      "how": "the report says: The source, `held_reads::chi_axis()`, has third component `cos(PI/3) = 0x3FE0000000000001`, not `0.5`."
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.wc S3",
+    "label": "section"
+  }
+}

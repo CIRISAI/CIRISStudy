@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.ewald.s1_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-05T11:05:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "E4 passes on the monotone decrease and the exponent -3.061 (bar at most -2.5). It fails the absolute leg: |dE| at 80 bohr is 4.9e-6 against the planned 1e-6.",
+  "about": {
+    "what": "instrument",
+    "name": "E4 large-cell limit gate"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.ewald, on record 2026-09-05. FIELD-2 dimer, R_OO = 5.5 bohr, cubic cells L = 20, 40, 80.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f2e90c4ff05eb0b45c835002272a25f4d07f1b5e2cde129bb823021ec0e646ee"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/EWALD_RESULTS.md",
+          "at": "line 28"
+        }
+      },
+      "how": "the report says: `|ΔE(80)| = 4.9e-6` against the staked `1e-6` — FAIL."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.ewald S1",
+    "label": "section"
+  }
+}

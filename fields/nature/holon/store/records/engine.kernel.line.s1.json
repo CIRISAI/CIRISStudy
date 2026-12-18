@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.line.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-14T09:15:00-06:00",
+  "harvested": "2026-12-17",
+  "says": "On an empty mirror (each read after ln_clear), the kernel's read matches Read.lean's law over 360 reads. The worst error is 2.2e-15, which is the count error. The along and across worst errors are 1.17e-15 and 1.03e-15. The bar is 2e-12 for all three.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel_line.wasm"
+  },
+  "when": "CIRISHolon, engine.kernel.line, on record 2026-12-14. 360 reads on an empty mirror: t 0 to 9, 3 copies, 3 axes, u in 0.125, 0.37, 1.0 and 1.7, each after ln_clear.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d81adfda8b6d2cb1e0976e89d6ebffe6421810a57cd439474d2ba5d3a22f450f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/LINE_RESULTS.md",
+          "at": "line 32"
+        }
+      },
+      "how": "the report says: The kernel carries `Read.lean`'s law on an empty mirror: along the line kept, across it multiplied by the read's keep, and the count kept. The worst error over 360 reads is `2.2e-15`."
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.line S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington4_kernel.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-09T09:03:46-06:00",
+  "harvested": "2026-12-17",
+  "says": "Gates K0 to K3 are all GREEN, and each plant P-K0 to P-K3b is CONVICTED. Over 143 arguments, K2's worst sin/cos error is 1.11e-16 (bar 4e-16) and its worst atan/acos error is 1 ulp (bar 4 ulp). The planted 8-ulp cosine shift gives 8.88e-16, which is over the bar.",
+  "about": {
+    "what": "instrument",
+    "name": "gates K0 to K3"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington4_kernel, on record 2026-12-09. K0 and K3 concern the tier. K1 compares the twin in platform mode with the referee, and K2 checks the twin's kernel-mode transcendentals (pinb4.rs). The 143 arguments are 70 sin, 70 cos, 1 atan and 2 acos. No sin/cos argument has |x| > 20.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "60bb7e905e0a2b8b48d8e4d1a8aff1f4670c4c4460dce7cfd1a0c9a3a5090f77"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON4_KERNEL_RESULTS.md",
+          "at": "line 37"
+        }
+      },
+      "how": "the report says: 143 arguments (70 sin, 70 cos, 1 atan, 2 acos); worst sin/cos `1.11e-16` (bar `4e-16`); worst atan/acos `1 ulp` (bar `4 ulp`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington4_kernel S3",
+    "label": "section"
+  }
+}

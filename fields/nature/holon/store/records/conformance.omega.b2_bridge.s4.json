@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.b2_bridge.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T20:30:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "At beat t=0 for T = 16, 128, 512 and 4096, kernel.wasm S1R gave measured couplings 0.29712252, 0.10783326, 0.05407382 and 0.01913430 rad. These match arctan(sqrt(h/2)) to at most 9.158e-14 (bar 1e-11). The channel error over 4,096 modes per T was at most 9.960e-15.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel.wasm S1R read coupling"
+  },
+  "when": "CIRISHolon, conformance.omega.b2_bridge, on record 2026-12-08. Unmodified kernel.wasm S1R, beat t=0, T in {16,128,512,4096}, 4,096 modes per T, with g_S1R derived from e = (1-h/2)/(1+h/2).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b19a331c905c9649c40640f7ee6f62e1462d4f470663ce2f9a03b4ea9089045d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/B2_BRIDGE_RESULTS.md",
+          "at": "line 56"
+        }
+      },
+      "how": "the report says: | `16` | `0.82857143` | `0.29712252` | `0.29712252` | `8.771e-15` | `9.960e-15` | `3` | `0.559883` | `0.105920` | `0.148561` |"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.b2_bridge S4",
+    "label": "section"
+  }
+}

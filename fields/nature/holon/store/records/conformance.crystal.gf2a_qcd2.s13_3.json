@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.crystal.gf2a_qcd2.s13_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-04T10:58:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "Whole sweeps on the device backend matched the host sweep to the bit in energy and Lanczos count, with zero refusals. At χ=256 the operation took 0.589 ms on the device against 2.81 ms on the host (4.8×).",
+  "about": {
+    "what": "instrument",
+    "name": "CUDA stage kernels mps_blocks.cu"
+  },
+  "when": "CIRISHolon, conformance.crystal.gf2a_qcd2, on record 2026-09-04. N=8, χ=256. The report says launches and two 1 MB copies are most of the device time at N=8.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8466a01c9ed407cb09c4541bb92a0a0550d056a484f6bb9d2e3c1e503e04a96b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/crystal/GF2A_QCD2_RESULTS.md",
+          "at": "line 347"
+        }
+      },
+      "how": "the report says: whole sweeps on the device backend identical to the host sweep TO THE BIT (energy and Lanczos count), zero refusals"
+    }
+  ],
+  "native": {
+    "id": "conformance.crystal.gf2a_qcd2 S13",
+    "label": "section"
+  }
+}

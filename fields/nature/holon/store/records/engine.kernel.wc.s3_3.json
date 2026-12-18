@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.wc.s3_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-07T19:35:23-06:00",
+  "harvested": "2026-12-17",
+  "says": "Where the contract leaves choices open, wc_params recomputes TRIG for every state, as wc_reads does, so the order of the calls does not matter. Unused TRIG segment slots are zero. wc_save and wc_load copy FLAV only, so RENT keeps the last beat's.",
+  "about": {
+    "what": "method",
+    "name": "build decisions left open by the contract"
+  },
+  "when": "CIRISHolon, engine.kernel.wc, on record 2026-12-07. No other condition is given.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3754aa0a21ea5099d3e86fe8de90068f944465588bfaaf15899d162c07cfab61"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/WC_RESULTS.md",
+          "at": "line 51"
+        }
+      },
+      "how": "the report says: `wc_params` recomputes TRIG for every state, as `wc_reads` does, so the order of the calls does not matter;"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.wc S3",
+    "label": "section"
+  }
+}

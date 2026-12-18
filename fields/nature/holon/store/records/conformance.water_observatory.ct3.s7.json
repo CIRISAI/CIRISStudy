@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.ct3.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-07T12:38:13-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the 128-water screen box the served table gave a drift peak of 6.585e-3 Ha at the tables' step, against 4.720e-6 with channel 6 off on the same box. The drift is non-monotone in the step. There were 3,803 handovers in 2,000 frames, mean absolute jump 9.03e-6 and worst single jump 2.01e-3. The running extremum of the signed jump sum, 6.361e-3, is 96.6% of the drift peak. The remaining 3.4% is not claimed, and two suspects are untested.",
+  "about": {
+    "what": "instrument",
+    "name": "per-dimer argmin serving rule"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.ct3, on record 2026-09-07. LIQUID-2 labelled screen, 128 waters, 2,000 frames, every file dry: true. The report calls the cause confirmed as the handover.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1a034f826cab44d6f318258749da3af524edda44db3c83b222d484c360b1cb72"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CT3_RESULTS.md",
+          "at": "line 186"
+        }
+      },
+      "how": "the report says: the running extremum of the SIGNED jump sum `6.361e-3` against the measured drift peak `6.585e-3` — 96.6 % of the drift"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.ct3 S7",
+    "label": "section"
+  }
+}

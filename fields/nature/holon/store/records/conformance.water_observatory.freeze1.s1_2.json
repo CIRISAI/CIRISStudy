@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.freeze1.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T20:22:13-06:00",
+  "harvested": "2026-12-17",
+  "says": "Stake S2 was MET: at 300 K the maximum dE_pot defect reduction by a network candidate was +2.07%, under the 3% bar, and dE_kin reduction was 0.00%. The same 300 K run had failed the S1 bar, with mean(f_ice) = 0.434 against < 0.20, which the report puts down to the q_i > 0.75 cutoff being too loose for mW liquid.",
+  "about": {
+    "what": "model",
+    "name": "mW water 300 K liquid, network carriage on dE_pot and dE_kin"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.freeze1, on record 2026-11-28. Simulated 1,000-holon mW water at 300 K, L = 31.05 Å, dt = 5 fs, 0.25 ps lag, RTX 4090 float64; held-out defect reduction by the factors_tool.py estimator.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5ba9de1a3f582a11d022d8e6c4b54bf6ea94285174d260d6a4c69b2b5b5c5938"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/FREEZE1_RESULTS.md",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: `dE_pot` max red = **`+2.07%`** (`< 3%`); `dE_kin` = **`0.00%`** (`[]`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.freeze1 S1",
+    "label": "section"
+  }
+}

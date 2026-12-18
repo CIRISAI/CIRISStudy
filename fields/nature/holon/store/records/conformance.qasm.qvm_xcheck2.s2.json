@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_xcheck2.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T16:02:41-06:00",
+  "harvested": "2026-12-17",
+  "says": "The report states that pauli_prop handles up to n = 64 qubits using two u64 bitmasks per Pauli string. Runs in the report reach only n = 48.",
+  "about": {
+    "what": "instrument",
+    "name": "holon::pauli_prop"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_xcheck2, on record 2026-11-28. Largest run is n = 48. The n = 64 limit is a design property; no run at n = 64 is reported.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b6e1b1e1c7b0f80e6cab69196f6e29528aa70d359b92a68fff68bcbbc911ad4c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_XCHECK2_RESULTS.md",
+          "at": "line 24"
+        }
+      },
+      "how": "the report says: `holon::pauli_prop` handles up to `n = 64` qubits in two `u64` bitmasks per Pauli string"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_xcheck2 S2",
+    "label": "section"
+  }
+}

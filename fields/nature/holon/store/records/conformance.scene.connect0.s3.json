@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.scene.connect0.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-12T17:30:19-06:00",
+  "harvested": "2026-12-17",
+  "says": "The Eurostat country table was refused. The file gives EU-27 2025 as 94.76, which rounds to 94.8, and the frozen rule needed 94.7. Other checks passed: 27 of 27 members present, and the EU value lies between the member lowest and highest (87.91, 99.28).",
+  "about": {
+    "what": "instrument",
+    "name": "Eurostat R2 check"
+  },
+  "when": "CIRISHolon, conformance.scene.connect0, on record 2026-11-12. Eurostat isoc_ci_in_h, fixed selection, EU-27 2025, rule frozen in the plan.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e58c2ce98c4825b18ee7ef251fbfc7102486c39ff73adea69d8fc4a3c776ef21"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/scene/CONNECT0_RESULTS.md",
+          "at": "line 35"
+        }
+      },
+      "how": "the report says: The file gives EU-27 2025 as 94.76. The frozen rule was \"rounds to 94.7 at 1 decimal\".\n  94.76 rounds to 94.8."
+    }
+  ],
+  "native": {
+    "id": "conformance.scene.connect0 S3",
+    "label": "section"
+  }
+}

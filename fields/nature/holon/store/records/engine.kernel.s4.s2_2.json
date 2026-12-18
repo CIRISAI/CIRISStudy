@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.s4.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-01T23:56:16-06:00",
+  "harvested": "2026-12-17",
+  "says": "Gates A1 to A8 all pass. The kernel's exp_k differs from the host's exp at 3 of 4,100 arguments, by 1 ulp at most. A6 saw 3 refused inits, 64 refusals, 4 transitions and 4 ledger rows. A8 shows no imports and memory 486 486.",
+  "about": {
+    "what": "instrument",
+    "name": "S4 gates A1-A8"
+  },
+  "when": "CIRISHolon, engine.kernel.s4, on record 2026-12-01. Gate runs on the same binary, which also passes S0 9/9, S1 9/9, S2 8/8 and S3 7/7. A1 compares acuity4(0), acuity4(1) and fence4 against the referee's pins.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7b61631f60ee7796e0a191415cae442de6d82f87f3a9ceed5bd25ba84946d4e6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/S4_RESULTS.md",
+          "at": "line 17"
+        }
+      },
+      "how": "the report says: `exp_k` differs from the host's `exp` at 3 of 4,100 arguments, 1 ulp at most"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.s4 S2",
+    "label": "section"
+  }
+}

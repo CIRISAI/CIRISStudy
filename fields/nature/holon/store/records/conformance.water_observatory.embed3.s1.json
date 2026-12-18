@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.embed3.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-04T23:56:09-05:00",
+  "harvested": "2026-12-17",
+  "says": "Gate G2 passed at the record's resolution but failed the plan's 1e-12 bar. With D removed, r_3 = -1.462678e-08 against EMBED-2's -1.467178e-08, a difference of 4.5e-11. The report attributes this to the printed precision of EMBED-2's record.",
+  "about": {
+    "what": "record",
+    "name": "EMBED-2 r_3 value"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.embed3, on record 2026-09-04. HF chain at 5.0 Å with D removed; the in-process re-derivation compared with EMBED-2's printed value.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4e0ad60589bd3366869a34f8c2e5cda7e7b45def8b1689e3b6721e87f87765fd"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/EMBED3_RESULTS.md",
+          "at": "line 14"
+        }
+      },
+      "how": "the report says: `|Δ| = 4.5e-11`, above the `1e-12` staked and exactly the printed-precision floor of the record EMBED-2 had read its trimer from"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.embed3 S1",
+    "label": "section"
+  }
+}

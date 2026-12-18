@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.lorentz3c_reversed.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-03T21:32:07-06:00",
+  "harvested": "2026-12-17",
+  "says": "At level 3 the reversed beat run with the links as used gives band prices 0.0205132498, 0.0205132435, 0.0205132451 on axes 0, 1, 2. They equal the forward beat's values with axes 1 and 2 exchanged, to 1.3e-9, inside the 8.8e-5 bar, so S13 is met.",
+  "about": {
+    "what": "instrument",
+    "name": "lorentz3c_formula, reversed beat"
+  },
+  "when": "CIRISHolon, conformance.unify.lorentz3c_reversed, on record 2026-12-03. One loop, level 3, route R (lorentz3c_formula run <level> rev), reversed beat with links as used. Forward level 3 values: 0.0205132497, 0.0205132448, 0.0205132440. The plan, written before the report, records that pointwise check CG7b failed for these links: the reversed integrand is the forward one's exact image only with links mirrored (residual 1.67 as used, 1.7e-15 mirrored).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "010e6e9160bbffb926f3d57a2e82c09874768e40f7e701e23918c2ad91eea3aa"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/LORENTZ3C_REVERSED_RESULTS.md",
+          "at": "line 16"
+        }
+      },
+      "how": "the report says: S13 (the reversed beat's price equals the forward beat's within `2 e_R = 8.8e-5`): MET.** At level 3 the three values are the forward beat's with axes 1 and 2 exchanged, to `1.3e-9`."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.lorentz3c_reversed S0",
+    "label": "section"
+  }
+}

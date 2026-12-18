@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q10_probe.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "All 20 refusals in the sweep sit at χ ≤ 16, and none sit at χ ≥ 32. So the refusal did not fire at every configuration that gave a reading.",
+  "about": {
+    "what": "instrument",
+    "name": "engine refusal"
+  },
+  "when": "CIRISHolon, engine.q10_probe, on record 2026-08-26. Among the 49 usable readings and 20 refusals of the 84 planned configs; the 7 timeouts and 8 never-attempted configs give no reading. Sweep covers N=8, 10 and 12 at χ from small to 256.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "098f5dd20c6d8582c0051aa2fee864b8e4cf45a8a5e3955c5e37ad73e30d81ee"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q10_PROBE_RESULTS.md",
+          "at": "line 56"
+        }
+      },
+      "how": "the report says: All 20 refusals sit at **χ ≤ 16; none at χ ≥ 32.** The refusal discriminates rather than firing everywhere"
+    }
+  ],
+  "native": {
+    "id": "engine.q10_probe S4",
+    "label": "section"
+  }
+}

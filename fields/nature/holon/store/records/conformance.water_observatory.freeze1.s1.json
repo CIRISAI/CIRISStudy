@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.freeze1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T20:22:13-06:00",
+  "harvested": "2026-12-17",
+  "says": "The nucleation precondition test S1 FAILED on its 300 K part. Mean(f_ice) at 300 K was 0.434 against a bar of < 0.20, which the report puts down to the q_i > 0.75 cutoff being too loose for mW liquid. At 205 K, f_ice rose from 0.455 to 0.830, a span of +0.375 against a bar of >= 0.15, so nucleation was confirmed.",
+  "about": {
+    "what": "method",
+    "name": "S1 nucleation precondition test"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.freeze1, on record 2026-11-28. 1,000 mW water holons, L = 31.05 Å, dt = 5 fs, 1,200 snapshots 0.25 ps apart, RTX 4090 float64; 300 K liquid vs 205 K freezing; ice-like holons counted with q_i > 0.75.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5ba9de1a3f582a11d022d8e6c4b54bf6ea94285174d260d6a4c69b2b5b5c5938"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/FREEZE1_RESULTS.md",
+          "at": "line 11"
+        }
+      },
+      "how": "the report says: `300 K`: `q_tet = 0.698→0.707`, `mean(f_ice) = 0.434` (`q_i > 0.75` threshold too loose for mW liquid)"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.freeze1 S1",
+    "label": "section"
+  }
+}

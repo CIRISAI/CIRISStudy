@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.crystal.schwinger2.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-08-28T10:54:04-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report attributes the x=9 failure to a grid under-specified for large x, not to noise or physics: x=9 needs N about 60 and the grid gives 64, which the report calls marginal. x=16 needs N about 80 against 64 and the report says it was doomed at freeze time.",
+  "about": {
+    "what": "method",
+    "name": "finite-volume requirement N >~ 20*sqrt(x)"
+  },
+  "when": "CIRISHolon, conformance.crystal.schwinger2, on record 2026-08-28. Argued from the standard N >~ 20*sqrt(x) with fixed grid N in {32,48,64}; the cause is tested separately by the forward prediction in S5/S6.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8af9ee3f1cd7c281b2c55e12710cc8804714a8e6d0f2ccd3ccbb0c2df6c003e5"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/crystal/SCHWINGER2_RESULTS.md",
+          "at": "line 36"
+        }
+      },
+      "how": "the report says: So the x=9 failure is neither noise nor physics: the grid was\nunder-specified in a way our own sweep had already flagged"
+    }
+  ],
+  "native": {
+    "id": "conformance.crystal.schwinger2 S2",
+    "label": "section"
+  }
+}

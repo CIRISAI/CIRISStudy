@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation2.s15",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T23:51:30-05:00",
+  "harvested": "2026-12-17",
+  "says": "The truncation systematic is 3.5487e-6 Ha on the shell max(O-H) = 15, with margin 2.8x under the 1e-5 kill, so T2 holds.",
+  "about": {
+    "what": "instrument",
+    "name": "(O,H,H) table truncation at R_HI = 15"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation2, on record 2026-09-02. Two-stage search (a coarse grid, then refinement around its argmax), reaching down to c = 0.002. The worst point is at x = 12.3606.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5309ffac2a3996b31b0d06f982580d4edfbd617245b285a8fb43f1492280dc4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION2_RESULTS.md",
+          "at": "line 380"
+        }
+      },
+      "how": "the report says: truncation systematic 3.5487e-6 Ha on the shell max(O-H) = 15\n    at (x, c) = (12.3606, 0.00200);  kill 1e-5, margin 2.8x"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation2 S15",
+    "label": "section"
+  }
+}

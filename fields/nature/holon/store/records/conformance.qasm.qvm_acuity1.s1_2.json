@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_acuity1.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-26T12:43:41-05:00",
+  "harvested": "2026-12-17",
+  "says": "The correction says the kept-gate clause holds on 25 of 27 instances, not 27 of 27, when the best kept T per instance is tried among the first four kept T at n = 20. It holds on 27 of 27 when every kept T is tried. Gate by gate, 150 of 248 kept T-gates move the amplitude by more than 1e-3.",
+  "about": {
+    "what": "record",
+    "name": "S1 row, kept-gate clause"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_acuity1, on record 2026-09-26. Amplitude observable. The first-four limit applies at n = 20, the test's budget. The two misses are n 20, t 12, seed 2 (8.4e-4) and n 20, t 16, seed 3 (2.7e-18). Correction dated 2026-09-26.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1b68015686965784f9794429e535a4016c8cc1c5978bb04fede838da18b2bee8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: Re-read under that same method it holds on **25 of 27** instances"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_acuity1 S1",
+    "label": "section"
+  }
+}

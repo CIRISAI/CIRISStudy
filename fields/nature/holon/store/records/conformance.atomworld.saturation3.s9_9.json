@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s9_9",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "On the G2 kernel for (O,O,O) at 207,025 determinants, the GPU ran at 65.7 sigma/s whole-kernel (68.2 warm). The best CPU number was 17.2 to 20.8 sigma/s, a 3.2x speedup. The ratio is a loaded-box figure with unmeasured spread, and the report says the direction of bias is not established.",
+  "about": {
+    "what": "instrument",
+    "name": "GPU sigma kernel"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. RTX 4090 Laptop against 32-thread CPU, loadavg 18 to 32 on the CPU runs.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 490"
+        }
+      },
+      "how": "the report says: The 3.2× is a loaded-box figure with unmeasured spread on both arms."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S9",
+    "label": "section"
+  }
+}

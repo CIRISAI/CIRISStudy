@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.workloads1.s1_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-09T14:03:58-06:00",
+  "harvested": "2026-12-17",
+  "says": "On GPU at n=512 with B=256 lines, the extra slab step of the driven walk at f=1.00 costs c_sep 1.069-1.075 and c_fused 1.388-1.404 of a plain tick (B4-DEARER). At partial slabs c_sep is 0.652-0.658 (f=0.25) and 0.802-0.808 (f=0.50). The driven walk gives a different answer by design (mTickEquiv).",
+  "about": {
+    "what": "instrument",
+    "name": "driven walk m-tick slab GPU"
+  },
+  "when": "CIRISHolon, conformance.omega.workloads1, on record 2026-12-09. GPU n=512, B=256, 200 ticks, m=2..4, under the 0x24 software cap. GPU n=4096 was cut off by the 180 s timeout and marked unrun.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4e864e0982a590fd7be04fb35880188c628553a929c128d651c5cbe292b74945"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+          "at": "line 80"
+        }
+      },
+      "how": "the report says: `f = 1.00` gives `c_sep = 1.069, 1.073, 1.075` and `c_fused = 1.388–1.404` (**`B4-DEARER`**)"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.workloads1 S1",
+    "label": "section"
+  }
+}

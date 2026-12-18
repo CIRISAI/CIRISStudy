@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q8_mps.s3_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "The correctness kill did not fire on the recorded run. The five non-monotone readings sit on VOID configurations, and under the standing ruling a VOID configuration is not a gate datum. No configuration was converged and non-monotone.",
+  "about": {
+    "what": "method",
+    "name": "correctness kill"
+  },
+  "when": "CIRISHolon, engine.q8_mps, on record 2026-08-26. Recorded re-run on the pre-repair SVD. It depends on the standing ruling Posed.adjudicate_void_iff, that VOID is the question never posed.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a9fdad69a82a20e35e44185e326bcebf7ae0b378456b068bdfd20b77fdf3f1cf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q8_MPS_RESULTS.md",
+          "at": "line 73"
+        }
+      },
+      "how": "the report says: a G7-VOID configuration is not\n   a gate datum (`Posed.adjudicate_void_iff`: VOID is the question never posed), so\n   **the correctness kill does NOT fire.**"
+    }
+  ],
+  "native": {
+    "id": "engine.q8_mps S3",
+    "label": "section"
+  }
+}

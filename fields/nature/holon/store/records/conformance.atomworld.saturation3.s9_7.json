@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s9_7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "A random-start plant on (H,H,Cl) converged cleanly onto an eigenvector 7.472 Ha too high. Its residual was 5.984e-11 against 5.240e-11 for the cold solve, with the same exit reason, 'subspace stagnated'. Residual and exit reason could not see the wrong solve.",
+  "about": {
+    "what": "instrument",
+    "name": "residual and exit reason"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. (H,H,Cl) at one geometry, all-electron STO-3G.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 359"
+        }
+      },
+      "how": "the report says: It converged CLEANLY onto the wrong eigenvector. A residual is small for any eigenvector, so no residual threshold can separate these, and the exit reasons are identical."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S9",
+    "label": "section"
+  }
+}

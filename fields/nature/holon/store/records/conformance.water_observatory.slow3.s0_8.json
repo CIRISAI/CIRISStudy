@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.slow3.s0_8",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-27T17:31:24-05:00",
+  "harvested": "2026-12-17",
+  "says": "The rebuilt binary's seed-0 walk is byte-identical to SLOW-1's on every data row. The header row count differs by construction (21 against 2,501). The provenance script printed DIFFER because it compares the header line.",
+  "about": {
+    "what": "record",
+    "name": "rebuilt binary provenance check"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.slow3, on record 2026-09-27. Seed 0, 20-readout re-run of SLOW-1's seed 0 with the rebuilt binary.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "728f25449cf1cca6e86f94932667a966fa22d5d7164d85813a48e4395bc355c7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/SLOW3_RESULTS.md",
+          "at": "line 7"
+        }
+      },
+      "how": "the report says: the rebuilt binary's seed-0 walk is byte-identical to SLOW-1's on every data row"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.slow3 S0",
+    "label": "section"
+  }
+}

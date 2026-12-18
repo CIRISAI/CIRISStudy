@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation1.s21",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-28T19:57:55-05:00",
+  "harvested": "2026-12-17",
+  "says": "With MBE3, the branch (a) criterion (modal component size 2 and largest ≤ 4) held in 8 of 8 seeds. By the bonded-component histogram, five seeds ended as eight 2-atom components and three as six 2-atom components plus one 4-atom component. Every seed had zero free atoms.",
+  "about": {
+    "what": "model",
+    "name": "D1 MBE3 quench cluster sizes"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation1, on record 2026-08-28. Frozen D1 protocol, the same for both arms: 16 atoms in a 2D slice, 40×24 bohr box with soft walls, Berendsen thermostat at 300 K, 20,000×64 substeps, 8 staked seeds. Read at the final grain boundary from connected components of the bonded-pair graph.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0b95f72e803228e42acab18c57657b749a3ce3cf55639ff8ed19fed031bee1f6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION1_RESULTS.md",
+          "at": "line 356"
+        }
+      },
+      "how": "the report says: **BRANCH (a) criterion (`modal == 2` AND `largest ≤ 4`): 8 / 8.** Five seeds end as **eight H₂ molecules and nothing else**; three end as six H₂ and one four-atom cluster."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation1 S21",
+    "label": "section"
+  }
+}

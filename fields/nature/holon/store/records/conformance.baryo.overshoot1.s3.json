@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.baryo.overshoot1.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-29T15:10:46-06:00",
+  "harvested": "2026-12-17",
+  "says": "S1, S2, S3, S5 and S6 were MET on the instrument file: 0 misses at S1 and S2, 0 wrong calls of 9 at S3, smaller plant miss count 6 at S5, and d6 = 0.70 points against a bar of 7.88 at S6. S3's MET rests on the 1 % call threshold, which the instrument's 0.95 % overshoot at K = 8.2 misses by 0.05 points. S7 was MET at 0 of 9 as a paper check on the walk alone.",
+  "about": {
+    "what": "method",
+    "name": "OVERSHOOT-1 stakes"
+  },
+  "when": "CIRISHolon, conformance.baryo.overshoot1, on record 2026-11-29. Run 1, scored by the frozen score.py. S7 uses no instrument data. At (6.4, 0.34) and (8.2, 0.27) the walk is monotone and the instrument overshoots by 0.60 % and 0.95 %.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3c5c14b4e24d592654f17668439664398e6bd9f44806410d6ef971bd117f55ca"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/baryo/OVERSHOOT1_RESULTS.md",
+          "at": "line 49"
+        }
+      },
+      "how": "the report says: S3 the call, nine points | 0 wrong (threshold 1 %; see the next section) | same | **MET**"
+    }
+  ],
+  "native": {
+    "id": "conformance.baryo.overshoot1 S3",
+    "label": "section"
+  }
+}

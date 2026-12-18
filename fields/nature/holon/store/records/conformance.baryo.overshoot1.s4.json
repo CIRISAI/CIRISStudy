@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.baryo.overshoot1.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-29T15:10:46-06:00",
+  "harvested": "2026-12-17",
+  "says": "At (6.4, 0.34) and (8.2, 0.27) the instrument overshoots by 0.60 % and 0.95 % while the walk is monotone. The calls count as right only because the threshold is 1 %.",
+  "about": {
+    "what": "method",
+    "name": "S3 call threshold"
+  },
+  "when": "CIRISHolon, conformance.baryo.overshoot1, on record 2026-11-29. Frozen call threshold 1 %.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3c5c14b4e24d592654f17668439664398e6bd9f44806410d6ef971bd117f55ca"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/baryo/OVERSHOOT1_RESULTS.md",
+          "at": "line 63"
+        }
+      },
+      "how": "the report says: At 0.95 % the call survives by 0.05 points; at a threshold of 0.9 % or lower, two of nine calls would be wrong and S3 would be KILL"
+    }
+  ],
+  "native": {
+    "id": "conformance.baryo.overshoot1 S4",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_xcheck2.s2_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T16:02:41-06:00",
+  "harvested": "2026-12-17",
+  "says": "Under Amendment 1, on 30/30 circuits at n = 21..30, PauliProp had 0 violations against both sum_run and mps_run: |a_P - a_S| <= eps_P + eps_S + 1e-12 and the same for MPS. The harness does not check Sum and MPS against each other.",
+  "about": {
+    "what": "instrument",
+    "name": "pauli_prop, sum_run, mps_run"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_xcheck2, on record 2026-11-28. 24 circuits ran pauli_prop with max_terms = 1, trunc_tol = 0.15, 6 exact; chi in {2,3,4}; seed 0x5843_4832_0002.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b6e1b1e1c7b0f80e6cab69196f6e29528aa70d359b92a68fff68bcbbc911ad4c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_XCHECK2_RESULTS.md",
+          "at": "line 17"
+        }
+      },
+      "how": "the report says: **`0/30` violations** against BOTH `sum_run` and `mps_run`"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_xcheck2 S2",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_gpufold1.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-23T16:24:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "On all 16 instances parity_uniform came back true (exponent_uniform false), so G1 was met only where struct equality is guaranteed. Mixed-parity sources are not covered; an earlier test saw struct equality fail on 11 of 18 probes with values equal.",
+  "about": {
+    "what": "instrument",
+    "name": "parity regime of G1"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_gpufold1, on record 2026-09-23. Magic5 sources on the G1 grid; the determinism.rs result is cited, not run here.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0035d7753f8eb1f5ff3462dfa91fe7c5d8a2c5e9eb6921ed80a843a5c651690a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+          "at": "line 89"
+        }
+      },
+      "how": "the report says: struct equality failing on 11 of 18 probes with values equal"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_gpufold1 S3",
+    "label": "section"
+  }
+}

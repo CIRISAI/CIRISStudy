@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q_seam.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "C2 refuses the plant, so P-C2-FAIL was wrong. The cause is the Goldstone zero mode pinning the raw lowest eigenvalue to 0, not detected instability. null_modes goes 0 to 1 at the transition, and the projected eigenvalue recovers to 0.90, 0.65, 0.15 at N=4 for U=2, 4, 16.",
+  "about": {
+    "what": "instrument",
+    "name": "C2 stability criterion"
+  },
+  "when": "CIRISHolon, engine.q_seam, on record 2026-08-26. N=4 for the projected values; criterion read as staked on raw lowest eigenvalue.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c67f16b7d6c412e33207001fd76fb2954d4b3438923e2f5f74123478ea6cd08c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q_SEAM_RESULTS.md",
+          "at": "line 101"
+        }
+      },
+      "how": "the report says: `null_modes` goes 0 → 1 exactly at the symmetry-breaking transition"
+    }
+  ],
+  "native": {
+    "id": "engine.q_seam S4",
+    "label": "section"
+  }
+}

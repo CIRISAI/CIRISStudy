@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.wc.s1_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-07T19:35:23-06:00",
+  "harvested": "2026-12-17",
+  "says": "WCG8 speed was reported, not gated. The kernel took 42 to 49 µs a beat and the lane took 76.7 µs a beat, which includes the per-beat download for the host sums.",
+  "about": {
+    "what": "instrument",
+    "name": "WCG8 speed"
+  },
+  "when": "CIRISHolon, engine.kernel.wc, on record 2026-12-07. Kernel: HALF16, mask {0}, one thread.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3754aa0a21ea5099d3e86fe8de90068f944465588bfaaf15899d162c07cfab61"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/WC_RESULTS.md",
+          "at": "line 25"
+        }
+      },
+      "how": "the report says: kernel `42` to `49` µs a beat (HALF16, mask `{0}`, one thread); lane `76.7` µs a beat"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.wc S1",
+    "label": "section"
+  }
+}

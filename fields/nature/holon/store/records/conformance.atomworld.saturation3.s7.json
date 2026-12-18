@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "fci::solve sends spaces past 50,000 determinants to the MPS path, whose MPO builder reaches six orbitals and then hangs. (O,O,O), 207,025 determinants over fifteen orbitals, is the one staked combo past that threshold, so G0 called solve_determinant explicitly.",
+  "about": {
+    "what": "instrument",
+    "name": "fci::solve"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. fci::solve routing for the five staked combos.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 155"
+        }
+      },
+      "how": "the report says: whose MPO builder reaches six orbitals and then HANGS rather than erroring"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S7",
+    "label": "section"
+  }
+}

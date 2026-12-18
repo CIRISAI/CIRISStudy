@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s18",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "A random-start solve converged to an eigenvector 7.472 Ha too high with residual 5.984e-11 and exit 'subspace stagnated', the same as the correct solves. Residual and exit reason cannot detect it. 16 of 60 (H,H,Cl) geometries (27%) showed this failure at 7.3-8.1 Ha.",
+  "about": {
+    "what": "instrument",
+    "name": "Davidson residual and exit reason"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. (H,H,Cl), random start; sweep of 60 geometries; no occurrence on (O,O,O) at the geometry tested",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 359"
+        }
+      },
+      "how": "the report says: It converged CLEANLY onto the wrong eigenvector. A residual is small for any eigenvector"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S18",
+    "label": "section"
+  }
+}

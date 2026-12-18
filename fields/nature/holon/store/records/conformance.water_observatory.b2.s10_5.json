@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.b2.s10_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T02:39:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "G9 passes bit-identically at f = 0.90 and 1.10, and P1 still fires at 7.332040e-7 Ha. The f = 0.90 failure came from two stacked defects: the instrument swallowed a refusal, and the far sector rebuilt its lattice at a stale shell count. Both are fixed at 4d25135. The periodic arm's box was resized to 45.5556 bohr so that it stays legal on both sides of the move.",
+  "about": {
+    "what": "instrument",
+    "name": "stale-cache gate G9"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.b2, on record 2026-09-02. Periodic arm box 2.05 R_s / 0.90 = 45.5556 bohr. The original 41.0 bohr box scaled by 0.90 fell below the 2 R_s = 40 floor and was refused. The post-door re-run gives the same values.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a3a92eec2cd73cc97522130ce87e71dad51555e442c68c64cd7f69a2acb6fd3f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/B2_RESULTS.md",
+          "at": "line 300"
+        }
+      },
+      "how": "the report says: the periodic arm's box is sized at `2.05 R_s / 0.90` = 45.5556 bohr so it stays legal on both sides of the move."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.b2 S10",
+    "label": "section"
+  }
+}

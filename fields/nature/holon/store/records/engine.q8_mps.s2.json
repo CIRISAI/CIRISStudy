@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q8_mps.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "The 2026-08-24 full_grid_gates run was found to predate every defect fix. Source files were modified and the binary rebuilt after its start, and /proc/1498515/exe pointed to the original binary marked (deleted). That run was discarded.",
+  "about": {
+    "what": "record",
+    "name": "discarded full_grid_gates run"
+  },
+  "when": "CIRISHolon, engine.q8_mps, on record 2026-08-26. Run launched 2026-08-24 07:31:23; source files modified 10:36:38–10:44:55, binary rebuilt 10:45:08.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a9fdad69a82a20e35e44185e326bcebf7ae0b378456b068bdfd20b77fdf3f1cf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q8_MPS_RESULTS.md",
+          "at": "line 36"
+        }
+      },
+      "how": "the report says: `/proc/1498515/exe` resolved to the ORIGINAL binary file marked `(deleted)` — the kernel keeps a running process bound to the inode it exec'd"
+    }
+  ],
+  "native": {
+    "id": "engine.q8_mps S2",
+    "label": "section"
+  }
+}

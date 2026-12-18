@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.acd.acd2.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T18:50:43-06:00",
+  "harvested": "2026-12-17",
+  "says": "For 2023, the largest defect reduction by any single carried candidate was 24.91% for u_Dst, 10.88% for u_PCN, 4.65% for u_ap and 3.05% for u_Kp. Held-out R² with all carried features went from 0.9546 to 0.9660 (Dst), 0.8548 to 0.8604 (Kp), 0.8324 to 0.8398 (ap) and 0.6631 to 0.7065 (PCN). The d=1 carried sets for Dst, Kp and ap were identical (Bz_gsm, sigma_B, E_y). PCN's set was Bz_gsm, sigma_V, E_y.",
+  "about": {
+    "what": "world",
+    "name": "Earth magnetometer consumers vs solar-wind candidates (2023)"
+  },
+  "when": "CIRISHolon, conformance.acd.acd2, on record 2026-11-28. 2023 OMNI-2 hourly data, 60/40 chronological split, circular-shift null, each consumer at t+1 conditioned on own lag plus bulk solar wind. The percentages are the table's 'Max defect red' column.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "23b6714fecdb9707b61965da561f464268e1bba77874a71ede8b43a3b79b56ca"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/acd/ACD2_RESULTS.md",
+          "at": "line 24"
+        }
+      },
+      "how": "the report says: `u_PCN` (polar cap north) | `0.6631 → 0.7065` | **`+10.88%`** | `Bz_gsm, sigma_V, E_y`"
+    }
+  ],
+  "native": {
+    "id": "conformance.acd.acd2 S3",
+    "label": "section"
+  }
+}

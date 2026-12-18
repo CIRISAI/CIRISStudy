@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.b2_bridge.s4_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T20:30:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "kernel.wasm refused r1_init(2, 15, 0), which returned 0.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel.wasm S1R r1_init"
+  },
+  "when": "CIRISHolon, conformance.omega.b2_bridge, on record 2026-12-08. Unmodified kernel.wasm S1R.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b19a331c905c9649c40640f7ee6f62e1462d4f470663ce2f9a03b4ea9089045d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/B2_BRIDGE_RESULTS.md",
+          "at": "line 17"
+        }
+      },
+      "how": "the report says: `r1_init(2, 15, 0) == 0` verified refused"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.b2_bridge S4",
+    "label": "section"
+  }
+}

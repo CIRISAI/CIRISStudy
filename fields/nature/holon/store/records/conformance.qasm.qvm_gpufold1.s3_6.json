@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_gpufold1.s3_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-23T16:24:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "The every-k CPU side of G1 was the mesh over the source's cached per-branch amplitudes, not over the source. The mesh folds the same values in the same order either way. The 144 epsilon rows were folded over the source itself and agree. The harness states this exactly where the prereg said 'over the same prefix'.",
+  "about": {
+    "what": "method",
+    "name": "G1 CPU side"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_gpufold1, on record 2026-09-23. G1 grid; the cache avoids N^2/2 affine amplitudes at t = 28.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0035d7753f8eb1f5ff3462dfa91fe7c5d8a2c5e9eb6921ed80a843a5c651690a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+          "at": "line 93"
+        }
+      },
+      "how": "the report says: the 144 ε rows are folded over the source itself and agree"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_gpufold1 S3",
+    "label": "section"
+  }
+}

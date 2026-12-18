@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.b2_bridge.s4_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-12-08T20:30:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "Over S1R's admitted domain, the largest single-beat coupling is g_S1R(16,0) = 0.297123 rad, below pi/4. This gives a single-beat gap Delta_g = 0.488276 rad (h_max = 3/16 vs h_pi4 = 2.0).",
+  "about": {
+    "what": "model",
+    "name": "S1R single-beat gap"
+  },
+  "when": "CIRISHolon, conformance.omega.b2_bridge, on record 2026-12-08. Derived from g = arctan(sqrt(h/2)) over T in {16..4096}. The couplings were measured only at T in {16,128,512,4096}, beat t = 0.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b19a331c905c9649c40640f7ee6f62e1462d4f470663ce2f9a03b4ea9089045d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/B2_BRIDGE_RESULTS.md",
+          "at": "line 17"
+        }
+      },
+      "how": "the report says: the maximum single-beat coupling is `g_max = g_S1R(16, 0) = 0.297123 rad < pi/4`, naming the exact single-beat gap **`Delta_g = 0.488276 rad`**"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.b2_bridge S4",
+    "label": "section"
+  }
+}

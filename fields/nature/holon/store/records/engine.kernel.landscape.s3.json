@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.landscape.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-13T22:03:39-06:00",
+  "harvested": "2026-12-17",
+  "says": "The first run had G-LS1 red, with 130 of 443 calls differing. G-LS-B and G-LS2 to G-LS6 were green. The cause was that the spec named bk_trig::atan2_k and $h1_atan2 as one routine. They differ by one ulp when k > 60 and x < 0. Amendment 2 keeps the referee's quadrant behaviour.",
+  "about": {
+    "what": "record",
+    "name": "SPEC_LANDSCAPE section 2"
+  },
+  "when": "CIRISHolon, engine.kernel.landscape, on record 2026-12-13. First run of the kernel gates, before amendment 2.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d457873c329168f03f475570e7e14af6d0f985974fa636f15901f62b6e8bb3eb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/LANDSCAPE_RESULTS.md",
+          "at": "line 58"
+        }
+      },
+      "how": "the report says: When `k > 60` and `x < 0` they differ by one unit in the last place"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.landscape S3",
+    "label": "section"
+  }
+}

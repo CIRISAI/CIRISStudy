@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q8_mps.s7_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "Case (d), converged but non-monotone, did not occur in either run of the grid. On the repaired run, N=10 U=16 returns rel_err 2.15e-12 and discarded_max 3.6e-21.",
+  "about": {
+    "what": "instrument",
+    "name": "case (d) check"
+  },
+  "when": "CIRISHolon, engine.q8_mps, on record 2026-08-26. Two runs of the 8-configuration grid. The rel_err is measured against the cached exact reference. The plan (A3.2) says cached N=10 and U=16 entries are never re-validated under the forced-live check.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a9fdad69a82a20e35e44185e326bcebf7ae0b378456b068bdfd20b77fdf3f1cf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q8_MPS_RESULTS.md",
+          "at": "line 230"
+        }
+      },
+      "how": "the report says: now returns `rel_err = 2.15e-12` and `discarded_max = 3.6e-21`."
+    }
+  ],
+  "native": {
+    "id": "engine.q8_mps S7",
+    "label": "section"
+  }
+}

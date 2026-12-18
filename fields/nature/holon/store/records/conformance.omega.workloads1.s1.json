@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.workloads1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-09T14:03:58-06:00",
+  "harvested": "2026-12-17",
+  "says": "In the 192-atom 3D water box, the slow-force share of a force evaluation is 99.59%. The three-body part alone is 99.11%. The branch is B-HIGH.",
+  "about": {
+    "what": "instrument",
+    "name": "water192_3d force split"
+  },
+  "when": "CIRISHolon, conformance.omega.workloads1, on record 2026-12-09. CPU timing breakdown of compute_forces_timed at 192 atoms (64 H2O, 3D periodic box), medians over captures. The force vector matched compute_forces with 0 diffs.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4e864e0982a590fd7be04fb35880188c628553a929c128d651c5cbe292b74945"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+          "at": "line 21"
+        }
+      },
+      "how": "the report says: `accumulate_three_body` (`99.11 %`), `far` (`0.33 %`), `nb` (`0.15 %`) vs short `pair` (`0.41 %`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.workloads1 S1",
+    "label": "section"
+  }
+}

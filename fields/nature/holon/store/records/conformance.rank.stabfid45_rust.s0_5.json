@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid45_rust.s0_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-29T15:09:21-06:00",
+  "harvested": "2026-12-17",
+  "says": "The engine unit tests pass: 10 pass in the lib stabfid run. The ignored release tests also pass, at n = 5 (2,423,520 states, F = 1/2) and at n = 6 (81/256).",
+  "about": {
+    "what": "instrument",
+    "name": "holon stabfid unit tests"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid45_rust, on record 2026-11-29. cargo test -p holon --lib stabfid, and the --release -- --ignored run.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d0bb5e12258e9360b5c16b8426f155b6545125b59b312313953b24a45b7993ab"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID45_RUST_RESULTS.md",
+          "at": "line 18"
+        }
+      },
+      "how": "the report says: `cargo test -p holon --lib stabfid`: `10` pass; `--release -- --ignored`: `n = 5` `2,423,520` states `F = 1/2`\nand `n = 6` `81/256` pass"
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid45_rust S0",
+    "label": "section"
+  }
+}

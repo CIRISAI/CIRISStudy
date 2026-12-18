@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.b2.s10_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T02:39:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "Sim::scale_box re-checked no legality condition after shrinking the box, and pbc_ok was consulted only by set_pair_cutoff. A door built at 44ac404 now refuses such factors; the far sector's 2R_s floor stays a per-pass check. In the post-door re-run no probe hit the door.",
+  "about": {
+    "what": "instrument",
+    "name": "Sim::scale_box legality check"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.b2, on record 2026-09-02. The arm's list_cutoff is 20.0 against a scaled half-edge of 20.5, a 2.5% margin. The two floors coincide only because no pair truncation is declared.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a3a92eec2cd73cc97522130ce87e71dad51555e442c68c64cd7f69a2acb6fd3f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/B2_RESULTS.md",
+          "at": "line 315"
+        }
+      },
+      "how": "the report says: the pair sector's `pbc_ok` condition is the door's, and the far sector's own `min_edge ≥ 2 R_s` is not"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.b2 S10",
+    "label": "section"
+  }
+}

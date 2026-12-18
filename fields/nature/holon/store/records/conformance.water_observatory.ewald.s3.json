@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.ewald.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-05T11:05:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "G6 fails by letter on the planned scene. The engine's set_boundary refuses the 17×17×10 four-water cell (BreaksPeriodicImages); FIELD-1's own test reached that scene only by assigning the boundary field directly. On that scene the run drifts 1.64e-2 hartree in 2,000 steps with the field off and 6.33e-2 with it on. The report says the cause is the tables' minimum image switching partners inside their support, not the field.",
+  "about": {
+    "what": "instrument",
+    "name": "G6 staked scene"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.ewald, on record 2026-09-05. 2,000 steps; FIELD-1's four waters in a 17×17×10 cell against a 20-bohr table reach; the scene is reached by assigning the boundary field directly, bypassing set_boundary.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f2e90c4ff05eb0b45c835002272a25f4d07f1b5e2cde129bb823021ec0e646ee"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/EWALD_RESULTS.md",
+          "at": "line 71"
+        }
+      },
+      "how": "the report says: which FIELD-1's own test only reached by assigning the\nboundary field directly"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.ewald S3",
+    "label": "section"
+  }
+}

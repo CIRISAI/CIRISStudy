@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation2.s40",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T23:51:30-05:00",
+  "harvested": "2026-12-17",
+  "says": "waterquench.rs calls generate_pair_table directly and only warns. It bypasses PairCache::get, which asserts convergence and would have refused the curve. A capped solve can also stop under the derived residual bar of 1e-9: knots 48 (r = 4.5673) and 70 (r = 8.5269) exit IterationCap at 2.36e-10 and 2.32e-10.",
+  "about": {
+    "what": "instrument",
+    "name": "waterquench pair-table path"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation2, on record 2026-09-02. Production 96-knot O-O curve. The residual ladder at r = 4.224364 bohr is not monotone.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5309ffac2a3996b31b0d06f982580d4edfbd617245b285a8fb43f1492280dc4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION2_RESULTS.md",
+          "at": "line 840"
+        }
+      },
+      "how": "the report says: exits `IterationCap` at 2.36e-10 and knot 70 (r = 8.5269) at 2.32e-10 — both a quarter of the derived bar of 1e-9"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation2 S40",
+    "label": "section"
+  }
+}

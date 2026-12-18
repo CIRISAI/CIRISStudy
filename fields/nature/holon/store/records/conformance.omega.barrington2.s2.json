@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington2.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T15:32:18-06:00",
+  "harvested": "2026-12-17",
+  "says": "All eight gates G0 to G7 pass GREEN. For example, the WASM kernel matches the Rust referee on 19/19 digests with 0 differing bits, and there are 0 i64 overflows.",
+  "about": {
+    "what": "instrument",
+    "name": "gates G0-G7"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington2, on record 2026-12-08. Tier B2 WASM kernel against the Rust referee; run 2026-12-08.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8c1d29c42ab746e507ed00b8b1fab339a0768f60953eeab0c888acd85f83b3f6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON2_RESULTS.md",
+          "at": "line 23"
+        }
+      },
+      "how": "the report says: `19/19` FNV-1a 64 digests identical (`0` differing bits)"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington2 S2",
+    "label": "section"
+  }
+}

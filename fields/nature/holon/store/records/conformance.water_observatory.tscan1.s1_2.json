@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.tscan1.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-20T23:16:51-05:00",
+  "harvested": "2026-12-17",
+  "says": "The plan's S2 test was met. D rose 18× between the 293 K and 500 K targets, and the persistence ratio r at 500 K was 0.26, against bars of more than 5× and below 0.5.",
+  "about": {
+    "what": "model",
+    "name": "thermal dependence of the carrier's arrest (S2)"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.tscan1, on record 2026-09-20. Rigid operator, 128 waters, two seeds per temperature, 5 ps runs. Targets were 293 and 500 K, and the temperatures read were 312–317 K and 514–526 K.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8e20affb6c4f0bc031358e78db46375a120e536213100ef4ad2869bdc350a270"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/TSCAN1_RESULTS.md",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: `D(500)/D(293) > 5` and `r(500) < 0.5` | `18×`; `r = 0.26` | **MET**"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.tscan1 S1",
+    "label": "section"
+  }
+}

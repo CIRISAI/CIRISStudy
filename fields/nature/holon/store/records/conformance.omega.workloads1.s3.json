@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.workloads1.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-09T14:03:58-06:00",
+  "harvested": "2026-12-17",
+  "says": "For launch batching, fold round-trip share is 34.38% (B=256), 41.79% (8K), 18.77% (65K) and 12.70% (262K). For vec dot it falls from 33.49% (N=1K) to 4.53% (N=1M). For vec axpy synced it falls from 57.40% to 32.39%, and async is 9.19% to 2.84%.",
+  "about": {
+    "what": "instrument",
+    "name": "holon-gpu launch batching"
+  },
+  "when": "CIRISHolon, conformance.omega.workloads1, on record 2026-12-09. holon-gpu on the laptop GPU, medians of R=9 captures, under the 0x24 software cap.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4e864e0982a590fd7be04fb35880188c628553a929c128d651c5cbe292b74945"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+          "at": "line 76"
+        }
+      },
+      "how": "the report says: synced `57.40 %` (`1K`) -> `32.39 %` (`1M`) (**`B-HIGH`**); async `9.19 %` (`1K`) -> `2.84 %` (`1M`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.workloads1 S3",
+    "label": "section"
+  }
+}

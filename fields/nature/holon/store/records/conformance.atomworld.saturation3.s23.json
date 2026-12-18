@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s23",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "The same table generated in debug and in release has an identical digest (e763ba08…) on the H3 smoke grid. No profile dependence was found.",
+  "about": {
+    "what": "instrument",
+    "name": "holon-tables generator"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. H3 smoke grid only, two build profiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 499"
+        }
+      },
+      "how": "the report says: the same table generated in DEBUG and in RELEASE has the\n**identical digest** (`e763ba08…` on the H3 smoke grid, both profiles)"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S23",
+    "label": "section"
+  }
+}

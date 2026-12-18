@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.bigqvm.mesh_clifford.s12_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-09-23T15:21:24-05:00",
+  "harvested": "2026-12-17",
+  "says": "The determinism scan is not worth re-aiming. It is 0.10-0.14 s, 2-3% of wall, and parallelising it could win at most about 0.12 s of 4.5 s, so --scan-parallel was not built.",
+  "about": {
+    "what": "method",
+    "name": "determinism-scan parallelisation"
+  },
+  "when": "CIRISHolon, conformance.bigqvm.mesh_clifford, on record 2026-09-23. Argued from the d = 141 profile, S = 8.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3f3bdfbaf4aeb1af66311eb1a3683c0e5f4239a8b2696ce706b1f565fc5b3f13"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+          "at": "line 350"
+        }
+      },
+      "how": "the report says: Scanning all of a round's ancilla columns across shards at once could win at most ~0.12 s of 4.5 s, so `--scan-parallel` was NOT built."
+    }
+  ],
+  "native": {
+    "id": "conformance.bigqvm.mesh_clifford S12",
+    "label": "section"
+  }
+}

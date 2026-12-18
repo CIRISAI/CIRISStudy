@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.acuity_b.s3_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T10:53:10-05:00",
+  "harvested": "2026-12-17",
+  "says": "With acuity None, node E's raw-bits dump matches the committed golden except the checkpoint's own length and digest, which changed by design (format v4 adds an acuity column). The full holon-render suite of 23 binaries is green.",
+  "about": {
+    "what": "instrument",
+    "name": "None path identity"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.acuity_b, on record 2026-09-02. Dump from examples/node_e_dump.rs, 42 lines.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e7c6dcad830a88bec4da0b4d569ae022556add836e7560d48a74477d6a40dd95"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/ACUITY_B_RESULTS.md",
+          "at": "line 67"
+        }
+      },
+      "how": "the report says: node E's raw-bits dump (`examples/node_e_dump.rs`, 42 lines) is identical to the committed golden except the checkpoint's own length and digest"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.acuity_b S3",
+    "label": "section"
+  }
+}

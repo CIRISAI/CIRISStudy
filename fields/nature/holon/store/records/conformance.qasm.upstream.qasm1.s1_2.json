@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.upstream.qasm1.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:35:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "In Q3, 2 of 100 circuits had no T/Tdg and routed Tableau, found post hoc. Conformance read 0.0 on both tiers. The generator did not enforce T presence, so the stake of 100 magic circuits with T/Tdg present was not met as written.",
+  "about": {
+    "what": "instrument",
+    "name": "Q3 stratum generator"
+  },
+  "when": "CIRISHolon, conformance.qasm.upstream.qasm1, on record 2026-09-01. Q3 random magic-stratum draw, 100 circuits. The plan's stake says T/Tdg present.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f52c1e962ae6a6867c7b8d9301facfd5fb594edc6ed8b8dc9d3f5ca46796b04e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/upstream/QASM1_RESULTS.md",
+          "at": "line 21"
+        }
+      },
+      "how": "the report says: 2/100 circuits (measured post hoc) happened to contain\n  no T/Tdg and routed Tableau"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.upstream.qasm1 S1",
+    "label": "section"
+  }
+}

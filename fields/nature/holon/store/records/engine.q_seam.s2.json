@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q_seam.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "C4 = C1 and C3 passes all four joint-gate clauses (FP 0, coverage 0.667, U=0 certified, plant refused). C1, C2 and C3 each fail (FP 20, 10, 19), and M1 and M2 fail as required. The best fixed cutoff M3 (U/t ≤ 0.25), chosen post hoc to be optimal, also passes with FP 0 and coverage 1.000, so the report calls C4 correct but uninformative.",
+  "about": {
+    "what": "method",
+    "name": "certificate C4 vs mutants"
+  },
+  "when": "CIRISHolon, engine.q_seam, on record 2026-08-26. 70 configurations, 15 chart-honest; 1D open Hubbard chain at half filling, N=2 to 10; tolerance vector chosen, not derived; M3 cutoff fitted after seeing the data.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c67f16b7d6c412e33207001fd76fb2954d4b3438923e2f5f74123478ea6cd08c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q_SEAM_RESULTS.md",
+          "at": "line 8"
+        }
+      },
+      "how": "the report says: M3, the best post-hoc fixed cutoff `U/t ≤ 0.25`, achieves FP = 0 with coverage 1.000 against C4's 0.667."
+    }
+  ],
+  "native": {
+    "id": "engine.q_seam S2",
+    "label": "section"
+  }
+}

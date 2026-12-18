@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "The variational guard E <= min_i H_ii gave zero false positives on 5 of 5 correct solves. Those solves sat 0.017 to 0.073 Ha below the bound.",
+  "about": {
+    "what": "instrument",
+    "name": "Solution::variational_margin"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. Five G0 combos, all-electron STO-3G full CI, via examples/s3_variational_guard.rs.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 124"
+        }
+      },
+      "how": "the report says: Zero false positives**, 5 of 5 (`examples/s3_variational_guard.rs`). Correct solves sit 0.017 to 0.073 Ha BELOW the bound"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S5",
+    "label": "section"
+  }
+}

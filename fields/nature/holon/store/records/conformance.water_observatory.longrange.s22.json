@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.longrange.s22",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:38:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "The git log shows the freeze commit 6e46d01 landed one commit before the instrument 48dc51f, and the auditor admitted the prereg before that commit. Gate 9c over the whole tree saw 38 preregs and refused 0.",
+  "about": {
+    "what": "record",
+    "name": "freeze-before-instrument commit ordering"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.longrange, on record 2026-09-01. Branch lane/longrange-audit.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a0ca97a088b70055953f4d1b7cb2bfa2c1faa118cb686a9e88f64e3ebaa286cf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/LONGRANGE_RESULTS.md",
+          "at": "line 429"
+        }
+      },
+      "how": "the report says: **38 preregs seen, 0 refused.**"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.longrange S22",
+    "label": "section"
+  }
+}

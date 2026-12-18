@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid2.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T18:50:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "The report says all three stakes (SF2-1 exact cardinalities, SF2-2 GPU vs CPU bit-identity, SF2-3 exhaustive audit) were met. Cardinalities came out as |STAB_6| = 315,057,600 and |STAB_7| = 81,284,860,800.",
+  "about": {
+    "what": "instrument",
+    "name": "stabfid2_cuda.cu cardinality count"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid2, on record 2026-11-28. RTX 4090 Laptop GPU, CUDA exact integer kernel, n = 6 and n = 7; stake bars are set in the preregistration.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "eea3da4e400fcb53a18eb6067bead9de0996330e831c34372533ab5ac77d1753"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID2_RESULTS.md",
+          "at": "line 14"
+        }
+      },
+      "how": "the report says: `EXACT`: `|STAB_6| = 315,057,600`, `|STAB_7| = 81,284,860,800`."
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid2 S1",
+    "label": "section"
+  }
+}

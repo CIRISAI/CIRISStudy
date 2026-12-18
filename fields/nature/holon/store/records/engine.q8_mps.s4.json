@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q8_mps.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "The two-site Jacobi SVD judged column orthogonality on an absolute Gram cross-term instead of relative to column norm, and treated a non-shrinking sweep as converged. A regression test showed a canonical-form defect of 1.8e-5. After the repair it passes at about 9e-15.",
+  "about": {
+    "what": "instrument",
+    "name": "two-site Jacobi SVD"
+  },
+  "when": "CIRISHolon, engine.q8_mps, on record 2026-08-26. Strong-coupling sweep regression test; the grid ran at CHI_MAX=256.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a9fdad69a82a20e35e44185e326bcebf7ae0b378456b068bdfd20b77fdf3f1cf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q8_MPS_RESULTS.md",
+          "at": "line 121"
+        }
+      },
+      "how": "the report says: left block basis lost canonical form: defect=1.7995051073022862e-5"
+    }
+  ],
+  "native": {
+    "id": "engine.q8_mps S4",
+    "label": "section"
+  }
+}

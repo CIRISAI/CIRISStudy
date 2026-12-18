@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.workloads1.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-09T14:03:58-06:00",
+  "harvested": "2026-12-17",
+  "says": "The report grades G6 PARTIAL. P1 and P5 convicted. P3 missed its 2.5x bar (1.67x delta). P4 convicted on round trip (+641.65 us >= 250 us) but t_kern shifted 11.95x against a 10% bar. The frozen G6 rule, unchanged by Amendment 1, says G6 fails if any plant misses.",
+  "about": {
+    "what": "method",
+    "name": "timing plants"
+  },
+  "when": "CIRISHolon, conformance.omega.workloads1, on record 2026-12-09. Timing plants P1, P3, P4, P5 on the laptop GPU and CPU.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4e864e0982a590fd7be04fb35880188c628553a929c128d651c5cbe292b74945"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+          "at": "line 53"
+        }
+      },
+      "how": "the report says: **G6 (timing-plant conviction): PARTIAL (P1, P5 PASS; P3, P4 shifted target sector strongly with disclosed hardware interaction).**"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.workloads1 S2",
+    "label": "section"
+  }
+}

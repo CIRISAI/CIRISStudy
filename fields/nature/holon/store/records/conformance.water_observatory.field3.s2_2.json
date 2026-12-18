@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.field3.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-05T11:05:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "On FIELD-1's four-water scene the two assignment rules disagree at the first frame and agree from the third (2 of 125 frames differ). FIELD-1's rule bonded H7 to O9 across molecules at 5.686 bohr. The trajectories diverge, so e_field is not bit-identical and G-A2 fails by its letter. The freeze's count of 4 for the square under FIELD-2's rule was wrong; it measured 1.",
+  "about": {
+    "what": "instrument",
+    "name": "G-A2 identity"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.field3, on record 2026-09-05. FIELD-1's four-water walled scene, 2,000 steps.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2017d9a2453845b8504f3b00149f46901d7d4175e3ed1a08732308d7611e143b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/FIELD3_RESULTS.md",
+          "at": "line 69"
+        }
+      },
+      "how": "the report says: they agree again from the third frame (2 of 125 frames differ), but the\ntrajectories have diverged."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.field3 S2",
+    "label": "section"
+  }
+}

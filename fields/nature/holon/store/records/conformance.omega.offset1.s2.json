@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.offset1.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-04T22:36:18-06:00",
+  "harvested": "2026-12-17",
+  "says": "The largest speed along any one direction was 1 at each of d = 0, 0.05, 0.2 and 0.5. The report states it holds at any offset, but only these four offsets were read.",
+  "about": {
+    "what": "model",
+    "name": "top speed along one direction"
+  },
+  "when": "CIRISHolon, conformance.omega.offset1, on record 2026-12-04. f64 central difference of step 1e-6 on the 32-grid modes with sin w > 1e-3, at d = 0, 0.05, 0.2, 0.5.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a32b80ded9f6a671e28432e903f91f3a14fe619f4694d23bac28465e137b1783"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/OFFSET1_RESULTS.md",
+          "at": "line 45"
+        }
+      },
+      "how": "the report says: Along each direction nothing passes one cell per frame, at\n  any offset."
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.offset1 S2",
+    "label": "section"
+  }
+}

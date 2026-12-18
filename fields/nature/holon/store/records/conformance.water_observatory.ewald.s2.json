@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.ewald.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-05T11:05:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "E1's 0.7x leg fails because r_c is pinned at L/2, so alpha·r_c falls from 4.29 to 3.00. Real-space truncation is then about 2e-5 of the pair term, far above eps=1e-8. The deviation matches the neglected tail to five digits. The leg passes from 0.85x upward (1.1e-9 / 6.4e-9), and the two converged splits agree to 1e-11.",
+  "about": {
+    "what": "method",
+    "name": "E1 split range"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.ewald, on record 2026-09-05. Four-water scene, 20-bohr cell, eps=1e-8.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f2e90c4ff05eb0b45c835002272a25f4d07f1b5e2cde129bb823021ec0e646ee"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/EWALD_RESULTS.md",
+          "at": "line 41"
+        }
+      },
+      "how": "the report says: Measured: the\ndeviation IS the neglected tail (five digits), the leg passes from 0.85× upward\n(`1.1e-9 / 6.4e-9`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.ewald S2",
+    "label": "section"
+  }
+}

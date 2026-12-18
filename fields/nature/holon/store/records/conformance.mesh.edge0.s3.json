@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.mesh.edge0.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-07T10:39:49-05:00",
+  "harvested": "2026-12-17",
+  "says": "A post-hoc probe found that a slab built at the two phase densities lost its contrast within 100 steps (6.10 to 1.19). A droplet's contrast went from 6.45 to 0.45, so its inside became sparser than its outside.",
+  "about": {
+    "what": "instrument",
+    "name": "slab and droplet scenes"
+  },
+  "when": "CIRISHolon, conformance.mesh.edge0, on record 2026-09-07. Diagnostic probe, not a branch reading; measured through the 3,000-step warm-up.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bad4ffe5bc6a7f74b338addc709050415e9c420d7a1bd33e367e10d581073f70"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/mesh/EDGE0_RESULTS.md",
+          "at": "line 85"
+        }
+      },
+      "how": "the report says: The scenes are BUILT correctly — the unit test that says so passes, and `t = 0` shows a contrast of six — and they evaporate inside 100 steps"
+    }
+  ],
+  "native": {
+    "id": "conformance.mesh.edge0 S3",
+    "label": "section"
+  }
+}

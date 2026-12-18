@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington5.s5_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-09T07:40:06-06:00",
+  "harvested": "2026-12-17",
+  "says": "The exact 1D Chebyshev trace of F_0^T matches the Kahan-summed 32,768-mode trace for T in {1,2,3,4,6,8,12,16}. The largest difference is 1.637e-11, against a bar of 1e-8. At T = 2 the trace is -49152.",
+  "about": {
+    "what": "instrument",
+    "name": "Chebyshev trace factorization"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington5, on record 2026-12-09. Single-particle traces on the 32^3 lattice, for the eight listed values of T only.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "574f43db3f16d8b798baa5d4ea2272911ce143cfc7618feabc276ff5bebdc374"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON5_RESULTS.md",
+          "at": "line 57"
+        }
+      },
+      "how": "the report says: Exact 1D Chebyshev factorization vs Kahan `32,768`-mode `Tr(F_0^T)` sum"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington5 S5",
+    "label": "section"
+  }
+}

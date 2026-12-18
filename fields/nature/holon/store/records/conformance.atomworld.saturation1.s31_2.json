@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation1.s31_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-28T19:57:55-05:00",
+  "harvested": "2026-12-17",
+  "says": "Building the three-body table (7,293 full-CI solves) took 1.57 s native when quiet and 5.2 s native at load average 65. In wasm it took 7.43 s at load average 65, about 1.4 times native. The artifact grew from 69,764 to 252,128 bytes, 35.8 KB gzipped.",
+  "about": {
+    "what": "instrument",
+    "name": "three-body table build cost"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation1, on record 2026-08-28. This machine; quiet and load average 65 as stated.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0b95f72e803228e42acab18c57657b749a3ce3cf55639ff8ed19fed031bee1f6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION1_RESULTS.md",
+          "at": "line 574"
+        }
+      },
+      "how": "the report says: 7.43 s at load average 65 — about 1.4× native"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation1 S31",
+    "label": "section"
+  }
+}

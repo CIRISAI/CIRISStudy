@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.rca_n_walker.s1_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-15T16:59:29-06:00",
+  "harvested": "2026-12-17",
+  "says": "Speedup with four workers over one was 3.42x for N=3, L=3 full, 3.57x for N=5, L=2 full, and 3.39x for N=3, L=6 even. Times at four workers were 12.05, 150.91 and 12.32 ms.",
+  "about": {
+    "what": "instrument",
+    "name": "worker pool timing"
+  },
+  "when": "CIRISHolon, conformance.unify.rca_n_walker, on record 2026-12-15. Original c54f3b28 replay, not the current cluster extension; Node 20.20.2, wasm-tools 1.263.0. Wall time per beat including barriers, median of five forward/inverse pairs after warmup, excluding pool and table setup.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d006bdcc403d75ce55133d3722ba608538a7a6a5a69e37fd067d04333b881269"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/RCA_N_WALKER_RESULTS.md",
+          "at": "line 26"
+        }
+      },
+      "how": "the report says: Wall time per beat including barriers, median of five forward/inverse pairs after warmup, excluding pool and table setup."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.rca_n_walker S1",
+    "label": "section"
+  }
+}

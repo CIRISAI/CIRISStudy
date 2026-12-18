@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.landscape.s1_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-13T22:03:39-06:00",
+  "harvested": "2026-12-17",
+  "says": "In 140 row reads (35 rows x lam 0, 0.25, 0.5, 1), none was outside B_node. The worst |NODEG - dist(lam M, pi Z)| was 2.28e-15, and the largest bound was 1.93e-14.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel node gap NODEG"
+  },
+  "when": "CIRISHolon, engine.kernel.landscape, on record 2026-12-13. Each row read at its own point, at lam 0, 0.25, 0.5 and 1 only (gate G-LS2); 35 rows are read.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d457873c329168f03f475570e7e14af6d0f985974fa636f15901f62b6e8bb3eb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/LANDSCAPE_RESULTS.md",
+          "at": "line 31"
+        }
+      },
+      "how": "the report says: 140 row reads (35 rows x `lam` 0, 0.25, 0.5, 1), 0 outside `B_node`: worst `|NODEG - dist(lam M, pi Z)|` `2.28e-15`"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.landscape S1",
+    "label": "section"
+  }
+}

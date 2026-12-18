@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.ewald.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-09-05T11:05:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report argues that the planned E1 range was wrong by the plan's own accuracy arithmetic. It says the plan is not amended, and the reading is entered in the results instead.",
+  "about": {
+    "what": "method",
+    "name": "freeze E1 range"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.ewald, on record 2026-09-05. r_c is pinned at L/2 by the plan's own formula. At 0.7x, alpha·r_c drops to 3.00 and the truncation error, erfc(3.0) ≈ 2e-5, is three orders above eps = 1e-8.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f2e90c4ff05eb0b45c835002272a25f4d07f1b5e2cde129bb823021ec0e646ee"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/EWALD_RESULTS.md",
+          "at": "line 44"
+        }
+      },
+      "how": "the report says: The freeze's range was wrong\nby its own arithmetic and is not amended after the fact; the reading is entered here."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.ewald S2",
+    "label": "section"
+  }
+}

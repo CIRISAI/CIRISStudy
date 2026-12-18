@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_xcheck2.s1_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T16:02:41-06:00",
+  "harvested": "2026-12-17",
+  "says": "XP-4 was MET on both seeds. Under Amendment 1, 15/15 circuits at n = 36, 40, 48 closed in milliseconds with eps_P <= 0.1. The bar was >= 12/15 within 5 s and eps_P <= 0.1.",
+  "about": {
+    "what": "instrument",
+    "name": "holon::pauli_prop"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_xcheck2, on record 2026-11-28. 5 brickwork circuits each at n = 36, 40, 48; seed 0x5843_4832_0002. The harness runs trunc_tol = 1e-4, max_terms = 256, and selects circuits by t_eff 4..10; it does not check the plan's t_total >= 12.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b6e1b1e1c7b0f80e6cab69196f6e29528aa70d359b92a68fff68bcbbc911ad4c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_XCHECK2_RESULTS.md",
+          "at": "line 18"
+        }
+      },
+      "how": "the report says: **`15/15` (100%)** closed in milliseconds with `eps_P <= 0.1`"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_xcheck2 S1",
+    "label": "section"
+  }
+}

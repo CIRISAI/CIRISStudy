@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.freeze1.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T20:22:13-06:00",
+  "harvested": "2026-12-17",
+  "says": "In the simulated mW water, going from 300 K to 205 K changed dE_pot reduction from +2.07% to +8.30% and dE_kin from 0.00% to +4.18%. dP_vir went from +3.65% to +4.59%. msd_step went from +1.08% to 0.00% (no terms carried, labelled arrested).",
+  "about": {
+    "what": "model",
+    "name": "mW water regime comparison of consumers"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.freeze1, on record 2026-11-28. Simulated 1,000 mW holons, 0.25 ps lag; the 300 K run took 92.76 s GPU and the 205 K run 75.05 s GPU.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5ba9de1a3f582a11d022d8e6c4b54bf6ea94285174d260d6a4c69b2b5b5c5938"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/FREEZE1_RESULTS.md",
+          "at": "line 23"
+        }
+      },
+      "how": "the report says: | `msd_step` (mobility) | `+1.08%` (`q_tet`) | `0.00%` (`[]`, arrested) | Dynamical arrest |"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.freeze1 S2",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid45_rust.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-29T15:09:21-06:00",
+  "harvested": "2026-12-17",
+  "says": "On the gates ported to Rust, the Rust verifier agreed with Python run 1 with no disagreement. All 7 G1 witnesses were certified, with overlaps 1/2, 729/4096, 81/512, 9/64, 625/4096, 25/128 and 1/4, and every claim was equal.",
+  "about": {
+    "what": "instrument",
+    "name": "stabfid.rs"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid45_rust, on record 2026-11-29. Rust verifier at commit 3e4ac59, run with driver stabfid45_rust_verify.sh. The script and the two probe files were uncommitted at that moment and were committed unchanged in the next commit. G2 method B was not ported, so G2 is method A only. The comparison is with Python run 1 (383cb31).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d0bb5e12258e9360b5c16b8426f155b6545125b59b312313953b24a45b7993ab"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID45_RUST_RESULTS.md",
+          "at": "line 19"
+        }
+      },
+      "how": "the report says: No disagreement between the two verifiers on any gate; branches B9-2 and B10-3 stand, now with the Rust as verifier of record."
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid45_rust S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s19",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "The GPU sigma kernel ran 65.7 sigma/s (about 68.2 warm) against 17.2-20.8 for 32-thread CPU, a 3.2x speedup on a loaded box with unmeasured spread. It differs bitwise from sigma_direct in 188,363 of 207,025 entries. Adoption condition met, adoption deferred.",
+  "about": {
+    "what": "instrument",
+    "name": "GPU sigma kernel"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. (O,O,O) 207,025 determinants, RTX 4090 Laptop; CPU loadavg 18 and 32; no quiet-box run",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 549"
+        }
+      },
+      "how": "the report says: The prereg's adoption condition — \"it wins, with a determinism gate stated\" — is **MET**: 3.2× with a fixed reduction order"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S19",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.copies.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-13T19:15:24-06:00",
+  "harvested": "2026-12-17",
+  "says": "G-C7 is red against three S1P instances: kernel median 9,968 against 5,261 microseconds a frame, 1.89 times their time. It is green against the referee at 17,290, which the tier beats 1.73 times.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel_copies.wasm"
+  },
+  "when": "CIRISHolon, engine.kernel.copies, on record 2026-12-13. Median over the scene's nine frames. Load average 8 to 23; absolute times moved by up to 2 times between runs. Across every run in one harness, the kernel's time over S1P's stayed between 1.9 and 2.2.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "882dfed93116912567fb570b514570296beeb4f818d9d15b78351287ab6c6e17"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/COPIES_RESULTS.md",
+          "at": "line 16"
+        }
+      },
+      "how": "the report says: G-C7 is red against three S1P instances, 9,968 against 5,261 microseconds a frame. It is green against the referee: the tier beats it 1.73 times"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.copies S1",
+    "label": "section"
+  }
+}

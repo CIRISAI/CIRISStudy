@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.elements3.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T18:01:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "The masks were already u64 with MAX_ORB 64 when this lane verified them. A commit swept up this lane's own edits, so there is one widening and not two. 18 atoms and 40 pair points reproduced the pre-change baseline bit for bit. The 32-bit plant gives 1024 determinants against 1296 at 36 orbitals, with energy 1.12e-2 Ha adrift, and is bit-identical at 18 orbitals.",
+  "about": {
+    "what": "instrument",
+    "name": "determinant mask widening"
+  },
+  "when": "CIRISHolon, conformance.atomworld.elements3, on record 2026-09-01. bit-identity held under the pre-4884704 arithmetic regime; plant run at one electron per spin",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c73d316e1bea980f70703fee8754f2251f1427aa52f637c55c41c9eb45e6441a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/ELEMENTS3_RESULTS.md",
+          "at": "line 68"
+        }
+      },
+      "how": "the report says: At 36 orbitals a 32-bit mask gives 1024\n  determinants against 1296 and an energy 1.12e-2 Ha adrift; at 18 orbitals the two widths\n  are bit-identical."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.elements3 S3",
+    "label": "section"
+  }
+}

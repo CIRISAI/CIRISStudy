@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.elements3.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T18:01:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "After commit 4884704 reordered the sigma kernel's accumulation, 35 of 58 baseline rows moved and 23 did not, by 3 to 28 ULP in energy. The bit-identity comparison was retired and the control file stays byte-frozen under a hash pin. The worst ULP entry, 753,664 on F/F, is a near-zero quantity and is not a physical error size.",
+  "about": {
+    "what": "instrument",
+    "name": "w1 bit-identity gate"
+  },
+  "when": "CIRISHolon, conformance.atomworld.elements3, on record 2026-09-01. comparison of the current engine against the pre-widening baseline, after 4884704",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c73d316e1bea980f70703fee8754f2251f1427aa52f637c55c41c9eb45e6441a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/ELEMENTS3_RESULTS.md",
+          "at": "line 94"
+        }
+      },
+      "how": "the report says: **35 of 58 rows moved, 23 unchanged**, energies between 3\n  and 28 ULP"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.elements3 S4",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation2.s24",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T23:51:30-05:00",
+  "harvested": "2026-12-17",
+  "says": "The first mixed conservation scene had two oxygens and passed with exactly zero drift, because the bank held no O-O curve and it never integrated a substep. run now refuses scenes whose atoms did not move. The mixed scene is now one O plus five H, and the (O,O,H) fence is gated statically on a single force evaluation instead of in dynamics.",
+  "about": {
+    "what": "instrument",
+    "name": "conservation gate C1 scene"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation2, on record 2026-09-02. Concerns the C1 scene setup. The O-O curve is not a fixture because O2 is 2025 determinants a point, measured at 0.21/0.40/5.11 s at 2.2/3.0/5.0 bohr in release.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5309ffac2a3996b31b0d06f982580d4edfbd617245b285a8fb43f1492280dc4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION2_RESULTS.md",
+          "at": "line 528"
+        }
+      },
+      "how": "the report says: the (O, O, H) fence is gated statically\ninstead, on a single force evaluation, where it costs nothing."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation2 S24",
+    "label": "section"
+  }
+}

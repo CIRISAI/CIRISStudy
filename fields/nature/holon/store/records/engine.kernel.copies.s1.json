@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.copies.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-13T19:15:24-06:00",
+  "harvested": "2026-12-17",
+  "says": "The hand-written kernel matched the Rust referee in every bit on 506 calls of the 48 pinned scripts, 0 differing, in the fields G-C1 compares: result, header, BLOCKS, LOG, OUT, STYLE, PAINT, the mark records, the digests and cp_out at 47 slots. SCRATCH is not compared and differs. G-C0 to G-C6 are green.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel_copies.wasm"
+  },
+  "when": "CIRISHolon, engine.kernel.copies, on record 2026-12-13. 48 pinned scripts, 506 calls; the report says SCRATCH bytes differ from the referee's and no gate compares it.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "882dfed93116912567fb570b514570296beeb4f818d9d15b78351287ab6c6e17"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/COPIES_RESULTS.md",
+          "at": "line 14"
+        }
+      },
+      "how": "the report says: The hand-written module reproduces the Rust referee in every bit on every call of the 48 pinned scripts."
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.copies S1",
+    "label": "section"
+  }
+}

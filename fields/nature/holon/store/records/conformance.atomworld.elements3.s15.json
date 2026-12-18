@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.elements3.s15",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T18:01:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "Asking 1e-10 instead of 1e-11 relabelled stagnated solves as converged. Four of five atoms (Li, Be, As, K) had bit-identical residual and iterations. Ge differed: it exited one iteration earlier at 9.17e-11 instead of 8.85e-11.",
+  "about": {
+    "what": "instrument",
+    "name": "solve_determinant tolerance request"
+  },
+  "when": "CIRISHolon, conformance.atomworld.elements3, on record 2026-09-01. Five atoms Li, Be, As, K, Ge; same code and machine.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c73d316e1bea980f70703fee8754f2251f1427aa52f637c55c41c9eb45e6441a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/ELEMENTS3_RESULTS.md",
+          "at": "line 512"
+        }
+      },
+      "how": "the report says: **Four of the five are bit-identical in residual and iteration count and differ only in the\nlabel.**"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.elements3 S15",
+    "label": "section"
+  }
+}

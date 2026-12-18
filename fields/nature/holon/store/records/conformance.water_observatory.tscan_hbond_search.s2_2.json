@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.tscan_hbond_search.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-22T18:04:15-05:00",
+  "harvested": "2026-12-17",
+  "says": "S3 was killed on both short walks. The bond counts' increment to predicting the momentum change over 50 fs is 0.000 at 299 K (velocity alone 0.399) and -0.001 at 396 K (velocity alone 0.351). On a synthetic ensemble with a planted bond-to-force coupling the increment reads +0.395. The lag-0 plant PH-2 missed its bar (5e-2 against 1e-2), and the report says the read stands with that caveat.",
+  "about": {
+    "what": "world",
+    "name": "bond counts and momentum change"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.tscan_hbond_search, on record 2026-09-22. Two all-atom walks, 128 waters, 527 rows at 1 fs, 50 fs horizon. Plant PH-2 (lag 0) read 5e-2 against a 1e-2 bar, which the report calls a ridge artefact against the bond counts' small variance.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d814c1e4d381979bf787b4fd9c26b84d95d7aae9369e6e0c7e20ab0f2f112734"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
+          "at": "line 42"
+        }
+      },
+      "how": "the report says: on a synthetic ensemble with a planted bond→force coupling the increment reads `+0.395`, so the instrument sees such a coupling when it exists"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.tscan_hbond_search S2",
+    "label": "section"
+  }
+}

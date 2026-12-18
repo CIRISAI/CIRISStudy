@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.tscan1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-20T23:16:51-05:00",
+  "harvested": "2026-12-17",
+  "says": "At the rigid-mode temperatures of 312 and 317 K (target 293 K), D was 5.4 and 7.7 × 10⁻¹⁰ m²/s, with the MSD linear to 0.98. The plan's S1 bar (D(293) < 0.3 × 10⁻⁹ m²/s, kill at ≥ 1.0 × 10⁻⁹) was neither met nor killed.",
+  "about": {
+    "what": "model",
+    "name": "rigid-operator carrier self-diffusion near the 293 K target"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.tscan1, on record 2026-09-20. Rigid operator, 128 waters, two seeds, 5 ps production runs. D is quoted at the temperature read (312 and 317 K), not at the 293 K target. The report gives the MSD linearity as 0.98 without saying which seed it covers.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8e20affb6c4f0bc031358e78db46375a120e536213100ef4ad2869bdc350a270"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/TSCAN1_RESULTS.md",
+          "at": "line 11"
+        }
+      },
+      "how": "the report says: **`5.4, 7.7 × 10⁻¹⁰`** (rigid modes at 312, 317 K), MSD linear to `0.98` | **neither met nor killed**: the carrier diffuses, at a quarter of water's rate"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.tscan1 S1",
+    "label": "section"
+  }
+}

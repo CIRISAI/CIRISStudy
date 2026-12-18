@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation2.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T23:51:30-05:00",
+  "harvested": "2026-12-17",
+  "says": "On the derivative dF/du, c beats u at 25, 49 and 97 nodes (worst 5.9e-2 vs 1.2e-1, 5.0e-2 vs 7.7e-2, 3.1e-2 vs 3.5e-2). On the value, c wins at 25 nodes (2.5e-3 vs 3.9e-3) but u is slightly better at 49 (1.27e-3 vs 1.28e-3) and 97 (2.3e-4 vs 2.9e-4). The grid was put in c, with derivatives converted at max(c, C_LO = 0.05) and a linear-in-u extension inside.",
+  "about": {
+    "what": "method",
+    "name": "third coordinate choice"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation2, on record 2026-09-02. One-dimensional test at five staked (x,y) against exact node values and exact dE3/du, at 25, 49 and 97 nodes.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5309ffac2a3996b31b0d06f982580d4edfbd617245b285a8fb43f1492280dc4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION2_RESULTS.md",
+          "at": "line 165"
+        }
+      },
+      "how": "the report says: | 97 | 2.3e−4 | 2.9e−4 | 3.5e−2 | **3.1e−2** |"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation2 S5",
+    "label": "section"
+  }
+}

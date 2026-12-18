@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.offset1.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-04T22:36:18-06:00",
+  "harvested": "2026-12-17",
+  "says": "P5, the leading unevenness read in f64 at t = 0.01, gave 0.097055, 0.396919 and 0.996149 against 2d = 0.1, 0.4, 1.0 at d = 0.05, 0.2, 0.5. Each reading lies below 2d by about 0.0029, 0.0031 and 0.0039, the first-order correction the stake derived. At d = 0 the reading is -0.002937.",
+  "about": {
+    "what": "model",
+    "name": "small-k unevenness of the offset frame"
+  },
+  "when": "CIRISHolon, conformance.omega.offset1, on record 2026-12-04. f64 reading (w - t) t / (k1 k2 k3) at k = t(0.6, 0.48, 0.64), t = 0.01. The stake's bar is within 0.01 of 2d for d > 0, and a reading of size below 0.01 at d = 0.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a32b80ded9f6a671e28432e903f91f3a14fe619f4694d23bac28465e137b1783"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/OFFSET1_RESULTS.md",
+          "at": "line 27"
+        }
+      },
+      "how": "the report says: `0.097055`, `0.396919`, `0.996149` against `0.1`, `0.4`, `1.0`; `-0.002937` at `d = 0`"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.offset1 S1",
+    "label": "section"
+  }
+}

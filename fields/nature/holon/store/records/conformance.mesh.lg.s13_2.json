@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.mesh.lg.s13_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T09:07:04-05:00",
+  "harvested": "2026-12-17",
+  "says": "Two places where the driver did not run what the freeze staked were found by reading the freeze against the code, not by a gate failing. G13 was read at the end of the 20,000-step run instead of at step 100. The wall was 48 cells in one configuration and L/4 in the other, instead of 32. Both were corrected and the campaign was re-run from scratch on f933c51. The report says neither departure changed a verdict.",
+  "about": {
+    "what": "method",
+    "name": "driver departures from the freeze"
+  },
+  "when": "CIRISHolon, conformance.mesh.lg, on record 2026-09-02. The f933c51 re-run was itself killed after a wall-label defect was found. The banked results come from the third launch, with the instrument committed at c61ddbd. The two killed runs are not banked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "24d380484fa00b17136ced25e4403cc6bba9bb0b32cfc6a122611af4847a6f86"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/mesh/LG_RESULTS.md",
+          "at": "line 310"
+        }
+      },
+      "how": "the report says: Both were corrected and the campaign was **re-run from scratch** on the corrected instrument (`f933c51`); the killed run's partial output is not banked."
+    }
+  ],
+  "native": {
+    "id": "conformance.mesh.lg S13",
+    "label": "section"
+  }
+}

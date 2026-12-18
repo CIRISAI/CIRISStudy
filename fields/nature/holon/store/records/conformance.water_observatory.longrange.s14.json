@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.longrange.s14",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:38:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "For CLASS-H at c*, the report says the table's exponential understates a power law by about 5.6e5 (r^-6) to 2.4e6 (r^-3). The harshest tail at its maximum, 5.042154e-8 Ha, is 7.4e-5 of the tightest allowance, 6.810e-4 Ha.",
+  "about": {
+    "what": "instrument",
+    "name": "CLASS-H table-edge fence sizing"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.longrange, on record 2026-09-01. CLASS-H, all 160,000 frames at c*=15.0 bohr. The H-H table r_max is 10.24 bohr, so the tail is extrapolated. The pow6 and pow3 tails are parameter-free comparison tails matched to the table's last value, not claims about the physics.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a0ca97a088b70055953f4d1b7cb2bfa2c1faa118cb686a9e88f64e3ebaa286cf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/LONGRANGE_RESULTS.md",
+          "at": "line 246"
+        }
+      },
+      "how": "the report says: the harshest tail at its maximum, 5.042154e-8 Ha against the tightest allowance 6.810e-4 Ha, is **7.4e-5**, still four orders inside."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.longrange S14",
+    "label": "section"
+  }
+}

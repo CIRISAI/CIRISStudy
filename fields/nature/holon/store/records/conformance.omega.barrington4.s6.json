@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington4.s6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T20:55:55-06:00",
+  "harvested": "2026-12-17",
+  "says": "Z-basis bath readout was state-independent (max error 1.110e-16), and Y-basis readout matched the POVM (2.220e-16). Under joint postselection on (|0^n>, flag = 1), P_post was 0 for NO (s=N/2) and 0.5 for YES (s=N/2+1) at n=4, 6, 8. The YES Born probability was 1/64, 1/1024 and 1/16384, equal to 2^-(2n-2) to within 1.388e-17. The NO Born probability was 1/128, 1/2048 and 1/32768.",
+  "about": {
+    "what": "instrument",
+    "name": "read readout and postselection gadget"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington4, on record 2026-12-08. n in {4,6,8}. The readouts used g in {g_S1R(16,0), pi/4} and 4 probe states.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "15a7cbd3a1803193c2353422dbf5e15dc13fcfea693a35db037dc4d140647191"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON4_RESULTS.md",
+          "at": "line 59"
+        }
+      },
+      "how": "the report says: Physical Born probability decays by exact factor `1/16` per `+2` qubits (`Theta(4^n)` trials)"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington4 S6",
+    "label": "section"
+  }
+}

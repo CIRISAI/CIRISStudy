@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_xcheck2.s1_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T16:02:41-06:00",
+  "harvested": "2026-12-17",
+  "says": "XP-2 (vacuity gate) was MET on both seeds. The planted fault that sets the L1 pruning charge to zero was detected on 20/20 circuits under Amendment 1, against a bar of >= 19/20. The original freeze also gave 20/20.",
+  "about": {
+    "what": "instrument",
+    "name": "holon::pauli_prop"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_xcheck2, on record 2026-11-28. n <= 16 carriers chosen so that pauli_prop prunes with eps_P > 1e-4 and true error |a_P - a_M| > 1e-6; detection against exact MPS; seeds 0x5843_4832_0001 and 0x5843_4832_0002.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b6e1b1e1c7b0f80e6cab69196f6e29528aa70d359b92a68fff68bcbbc911ad4c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_XCHECK2_RESULTS.md",
+          "at": "line 16"
+        }
+      },
+      "how": "the report says: **`20/20` (100%)** detection of under-charged `L1` pruning fault"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_xcheck2 S1",
+    "label": "section"
+  }
+}

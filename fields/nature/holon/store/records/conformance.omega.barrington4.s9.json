@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington4.s9",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T20:55:55-06:00",
+  "harvested": "2026-12-17",
+  "says": "On Walk3 at T=4, the amplitude the report labels ||psi(32,32,32)||_2 was exactly 0 for d=5 and 6 cells (outside the cone) and for d=1 and 3 (odd parity). It was 7/32 at d=2 and 9/128 at the front d=4.",
+  "about": {
+    "what": "instrument",
+    "name": "Walk3 light-cone run"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington4, on record 2026-12-08. Walk3::new(), cycle=false, T=4 frames, norm_err 0, reach 8 half-cells. The referee code does one run with the default source and reads the cells at (32,32,32-2d) for d=1..6, along z. Its comment says that by translation invariance this equals a source at (32,32,32+2d) read at (32,32,32).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "15a7cbd3a1803193c2353422dbf5e15dc13fcfea693a35db037dc4d140647191"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON4_RESULTS.md",
+          "at": "line 80"
+        }
+      },
+      "how": "the report says: | `4` | `8` | Exact light-cone front (`d = T = 4`) | `7.031250000000e-2` | `9 / 128` |"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington4 S9",
+    "label": "section"
+  }
+}

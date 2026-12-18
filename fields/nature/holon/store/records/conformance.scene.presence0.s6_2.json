@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.scene.presence0.s6_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-11T22:12:14-06:00",
+  "harvested": "2026-12-17",
+  "says": "The survey's replicate-weight errors are 0.95 of the bootstrap's at the median, 0.88 to 1.04 from the 10th to the 90th percentile. So the report says the bootstrap is not understating, and no inflation was applied.",
+  "about": {
+    "what": "method",
+    "name": "bootstrap error check"
+  },
+  "when": "CIRISHolon, conformance.scene.presence0, on record 2026-11-11. All-persons table; the code compares only cells with a share above 0.02 and a bootstrap error that is not near zero.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0683f63977a536b35b0c93901ae80ed35ed6647bd754a679ddd025e28921b093"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/scene/PRESENCE0_RESULTS.md",
+          "at": "line 84"
+        }
+      },
+      "how": "the report says: The survey's replicate weights give errors `0.95` of the bootstrap's at the median"
+    }
+  ],
+  "native": {
+    "id": "conformance.scene.presence0 S6",
+    "label": "section"
+  }
+}

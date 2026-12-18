@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation1.s12",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-28T19:57:55-05:00",
+  "harvested": "2026-12-17",
+  "says": "On 256 held-out pseudo-random geometries the interpolated dE3 differs from direct FCI by at most 4.6005e-5 Ha (rms 7.0390e-6). That is 21.7 times inside the 1e-3 Ha kill. No error was exactly zero.",
+  "about": {
+    "what": "instrument",
+    "name": "tensor-product Catmull-Rom interpolant of dE3"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation1, on record 2026-08-28. 256 geometries drawn inside the domain with the staked seed, none on grid nodes.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0b95f72e803228e42acab18c57657b749a3ce3cf55639ff8ed19fed031bee1f6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION1_RESULTS.md",
+          "at": "line 187"
+        }
+      },
+      "how": "the report says: max `|interpolant − direct FCI|` | **4.6005e-5 Ha**"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation1 S12",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.slow2.s1_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-25T10:29:45-05:00",
+  "harvested": "2026-12-17",
+  "says": "On the real walks SPIB (E) collapsed to 2 states on every training seed, after 4–5 refinements and 25–30 epochs.",
+  "about": {
+    "what": "instrument",
+    "name": "SPIB collapse on real walks"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.slow2, on record 2026-09-25. Real TRAIN training runs, 3 training seeds, frozen SPIB settings with the patched convergence schedule.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d2917102e182063671e7de3a0a73edb39e0126fc523b868f78709d409f6ab227"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/SLOW2_RESULTS.md",
+          "at": "line 22"
+        }
+      },
+      "how": "the report says: PS-3 **0.254 FAIL** (collapsed to 2 states on every seed)"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.slow2 S1",
+    "label": "section"
+  }
+}

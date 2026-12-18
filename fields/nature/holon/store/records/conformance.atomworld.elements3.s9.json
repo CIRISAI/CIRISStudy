@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.elements3.s9",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T18:01:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the model, the multiplicity derived from ⟨S²⟩ on the final vector matches the periodic table for all nine heavy atoms: Ge 3, As 4, Se 3, Br 2, Kr 1, Sb 4, Te 3, I 2, Xe 1. The solver works in the minimal S_z sector, and no term symbol is supplied. The report says the 51-54 values come from tests/elements3_atoms.rs, which recomputes them.",
+  "about": {
+    "what": "model",
+    "name": "heavy atom ground-state multiplicities"
+  },
+  "when": "CIRISHolon, conformance.atomworld.elements3, on record 2026-09-01. STO-3G basis, full CI in the minimal S_z sector. The multi-determinant solves stop by subspace stagnation, not at the target. Sb and Te stagnate at a residual of 1.07e-10, above the 1e-10 bar, and are refused rows.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c73d316e1bea980f70703fee8754f2251f1427aa52f637c55c41c9eb45e6441a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/ELEMENTS3_RESULTS.md",
+          "at": "line 241"
+        }
+      },
+      "how": "the report says: Nothing here is told a term symbol; the declared inputs are Z, the masses\nand the basis."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.elements3 S9",
+    "label": "section"
+  }
+}

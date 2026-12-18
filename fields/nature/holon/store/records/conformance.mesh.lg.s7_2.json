@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.mesh.lg.s7_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T09:07:04-05:00",
+  "harvested": "2026-12-17",
+  "says": "At b = 16 the defect grows with the number of steps: 0.2438, 0.4014, 0.6660, 0.9861 and 1.0000 at k = 1, 2, 4, 8, 16. It saturates when the light cone has crossed the block.",
+  "about": {
+    "what": "world",
+    "name": "light-cone growth of closure defect at b = 16"
+  },
+  "when": "CIRISHolon, conformance.mesh.lg, on record 2026-09-02. b = 16, L = 64. The k = 1 value 0.2438 matches the as-configured population (0.243806), not the exhaustive one (0.2343750000); the report does not name the population for this series.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "24d380484fa00b17136ced25e4403cc6bba9bb0b32cfc6a122611af4847a6f86"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/mesh/LG_RESULTS.md",
+          "at": "line 162"
+        }
+      },
+      "how": "the report says: at `b = 16`, advancing `k = 1, 2, 4, 8, 16` steps gives 0.2438, 0.4014,"
+    }
+  ],
+  "native": {
+    "id": "conformance.mesh.lg S7",
+    "label": "section"
+  }
+}

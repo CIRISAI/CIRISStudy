@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.baryo.overshoot1.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-11-29T15:10:46-06:00",
+  "harvested": "2026-12-17",
+  "says": "The report states that at a call threshold of 0.9 % or lower, two of nine calls would be wrong and S3 would be KILL (branch walk_killed_S3). Its own figures do not bear this out at 0.9 %: the instrument's overshoots at the two points are 0.60 % and 0.95 %, and only the 0.95 % one is above 0.9 %. On those figures one call would be wrong at 0.9 %, and two only at a threshold of 0.60 % or lower.",
+  "about": {
+    "what": "method",
+    "name": "S3 call threshold"
+  },
+  "when": "CIRISHolon, conformance.baryo.overshoot1, on record 2026-11-29. Run 1, nine fresh primary points in the two-flavour toy. The frozen threshold is 1 %, at which S3 is MET with 0 wrong calls. The walk is monotone at (6.4, 0.34) and (8.2, 0.27). The report does not say S3 was rescored at any other threshold. S3's bars are MET 0, BETWEEN 1, KILL 2 or more.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3c5c14b4e24d592654f17668439664398e6bd9f44806410d6ef971bd117f55ca"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/baryo/OVERSHOOT1_RESULTS.md",
+          "at": "line 63"
+        }
+      },
+      "how": "the report says: At 0.95 % the call survives by 0.05 points; at a threshold of 0.9 % or lower, two of nine calls would be wrong and S3 would be KILL"
+    }
+  ],
+  "native": {
+    "id": "conformance.baryo.overshoot1 S3",
+    "label": "section"
+  }
+}

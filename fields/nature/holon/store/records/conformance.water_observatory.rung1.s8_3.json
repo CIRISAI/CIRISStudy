@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.rung1.s8_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:21:38-05:00",
+  "harvested": "2026-12-17",
+  "says": "On the trajectories with zero inter-molecular H-bonds, chart C4 is byte-identical to the molecular chart C6. The report says there are six such trajectories. But its own count of frames with an inter-molecular H-bond, 0, 0, 0, 13, 0, 18, 6, 7, 1, 0 over the ten trajectories, has only five zeros, and it names five trajectories where C4 and C6 differ. So the count is five or six; the report does not settle which.",
+  "about": {
+    "what": "world",
+    "name": "C4 versus C6 on trajectories without inter-molecular H-bonds"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.rung1, on record 2026-09-02. Ten admitted trajectories of 20,000 frames each (8 fenced, de4_off, de4_on). The per-trajectory counts are frames out of 20,000 carrying at least one inter-molecular H-bond.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "16a54d8757d66a04e4e05bdeafb80845da2e576f73966217156da8cab86fea3b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/RUNG1_RESULTS.md",
+          "at": "line 185"
+        }
+      },
+      "how": "the report says: On the six trajectories with zero inter-molecular H-bonds, the \"network of molecules\" chart is byte-identical to the molecular chart"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.rung1 S8",
+    "label": "section"
+  }
+}

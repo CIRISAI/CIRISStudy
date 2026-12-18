@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.landscape.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-13T22:03:39-06:00",
+  "harvested": "2026-12-17",
+  "says": "At lambda = 1, ls_h0 is exactly 0 and 3,600 of 3,600 grid cells have H > 0 (the origin's cell is 0.314487). The grid minimum hmin is 0.149168 at (14, 46), against a bar of 0.1.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel_landscape.wasm gap at lambda = 1"
+  },
+  "when": "CIRISHolon, engine.kernel.landscape, on record 2026-12-13. Kernel run at lambda = 1 on the 3,600-cell grid (gate G-LS4).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d457873c329168f03f475570e7e14af6d0f985974fa636f15901f62b6e8bb3eb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/LANDSCAPE_RESULTS.md",
+          "at": "line 33"
+        }
+      },
+      "how": "the report says: `ls_h0 = 0` exactly; 3,600 of 3,600 cells with `H > 0` (the origin's cell `0.314487`); `hmin = 0.149168` at `(14, 46)` (bar `0.1`)"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.landscape S1",
+    "label": "section"
+  }
+}

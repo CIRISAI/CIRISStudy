@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.cell1.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-30T21:05:15-06:00",
+  "harvested": "2026-12-17",
+  "says": "P1, P2, P4 and P5 pass and P3 fails. For P4, k changes by +257.6% against the staked bar of at least 1%. At a generic point, a0 differs from the cosine product by more than 1e-3. P5: the naive cut entropy is invariant under qy <-> qz and the sign flips to 1e-9.",
+  "about": {
+    "what": "instrument",
+    "name": "cell.rs plants P1 to P5"
+  },
+  "when": "CIRISHolon, conformance.unify.cell1, on record 2026-11-30. P1 at L = 32, 64, 128 (naive chain at L = 16, 32, 64). P2 at L = 4 and 9. P4 at G = 128. No fold was used in any run.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6bd90166f685ce4529f52ae34f73dfe7f8dd0effa0f4fe00b4ceafa883b721da"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/CELL1_RESULTS.md",
+          "at": "line 52"
+        }
+      },
+      "how": "the report says: P4** wrong sign: k changes by +257.6% (stake: at least 1%); `a0` differs from the cosine product by more than 1e-3 at a generic point (passes)."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.cell1 S3",
+    "label": "section"
+  }
+}

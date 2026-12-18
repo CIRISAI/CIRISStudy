@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid3.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T20:22:10-06:00",
+  "harvested": "2026-12-17",
+  "says": "The first kernel's n = 8 exhaustion over all 41.78T stabilizer states gave exact F_stab = 81/256 for |K_4^(3)>⊗|K_4^(3)>, with max_sq = 20736 at k = 8. The report labels this branch (b), exact certification, but in the same verdict notes the wall time was 2.48 s over the 1200 s cap; the frozen bar was F >= 81/256 and wall <= 1200 s, and the plan lists runtime > 1200 s as a kill.",
+  "about": {
+    "what": "world",
+    "name": "stabilizer fidelity of |K_4^(3)>⊗|K_4^(3)>"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid3, on record 2026-11-28. First kernel (stabfid3_cuda.cu), n = 8 exhaustion on one RTX 4090 laptop GPU, integer arithmetic only. Frozen bar: F >= 81/256 and wall <= 1200 s.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fdf21bb670400c87e9fdba06e1c48640b0717a8864c24eabf5a5c074efec16f8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID3_RESULTS.md",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: **BRANCH (b) EXACT CERTIFICATION (`81/256`); wall `2.48 s` over `1200 s` cap**"
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid3 S1",
+    "label": "section"
+  }
+}

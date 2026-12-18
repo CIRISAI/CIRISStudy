@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.baryo.overshoot1.order_k261.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-02T15:37:18-06:00",
+  "harvested": "2026-12-17",
+  "says": "The walk's c_max is 0.37523 (p=0.5) and 0.37526 (p=0.3) at K=261, and 0.38123 and 0.38140 at K=400. The closed form gives 0.37500 and 0.38084. Past K=125 the p=0.5 walk sits 0.0002 to 0.0004 above the closed form (0.00022 at K=261, 0.00039 at K=400); at p=0.3 the gap reaches 0.00056 at K=400.",
+  "about": {
+    "what": "instrument",
+    "name": "order coefficient walk (order_k261.rs)"
+  },
+  "when": "CIRISHolon, conformance.baryo.overshoot1.order_k261, on record 2026-12-02. Walk at K=261 and K=400, p=0.5 and p=0.3, 8000-point grid. K=261 failed the draft's unread-yield check (5.45e-3 against 3e-3) and was read on the reviewer's bars. The walk's unread yield is 5.9e-3 above the quadrature's at K=400, cause unresolved.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d40d100712f963979065d963f2c0ea81b06c23fcf2ad4da1fa00effa63cd0ccc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/baryo/overshoot1/ORDER_K261_RESULTS.md",
+          "at": "line 18"
+        }
+      },
+      "how": "the report says: Past `K = 125` the walk sits a little above the closed form, by `0.0002` to `0.0004`."
+    }
+  ],
+  "native": {
+    "id": "conformance.baryo.overshoot1.order_k261 S1",
+    "label": "section"
+  }
+}

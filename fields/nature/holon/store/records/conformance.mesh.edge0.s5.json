@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.mesh.edge0.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-07T10:39:49-05:00",
+  "harvested": "2026-12-17",
+  "says": "blocked_no_vacancy and blocked_claimed are zero in every rule-2b total because those prongs belong to rule 2. The cluster rule's own prongs are component_move_refused (6,345) and component_wait_refused (1,069). The read phase needed one repair: a null lifetime, where no seed of that arm died, is now read as NaN with the survival count beside it, for those two fields and no others.",
+  "about": {
+    "what": "instrument",
+    "name": "edge carrier bookkeeping"
+  },
+  "when": "CIRISHolon, conformance.mesh.edge0, on record 2026-09-07. Rule 2b totals from the gate's 5,000 step-checks; read phase.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bad4ffe5bc6a7f74b338addc709050415e9c420d7a1bd33e367e10d581073f70"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/mesh/EDGE0_RESULTS.md",
+          "at": "line 145"
+        }
+      },
+      "how": "the report says: It is an ABSENCE by design and is now read as `NaN` with the survival count beside it, for those two fields and no others."
+    }
+  ],
+  "native": {
+    "id": "conformance.mesh.edge0 S5",
+    "label": "section"
+  }
+}

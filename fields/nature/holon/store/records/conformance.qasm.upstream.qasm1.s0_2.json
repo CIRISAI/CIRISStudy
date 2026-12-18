@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.upstream.qasm1.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:35:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "Tableau wall-time log-log slope was 2.15 over n = 16 to 256 (band ≤ 4). Statevector log2-slope was 1.101 s/qubit (band ≥ 0.5), which the report reads as cost doubling per qubit.",
+  "about": {
+    "what": "instrument",
+    "name": "holon-qasm tableau and statevector tiers"
+  },
+  "when": "CIRISHolon, conformance.qasm.upstream.qasm1, on record 2026-09-01. Tableau timed over n = 16…256, at depth 20n per the plan, on the single deterministic shot timing path (the report corrected an earlier distribution-mode timing). The report does not state the statevector qubit range; the plan gives n = 16…24.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f52c1e962ae6a6867c7b8d9301facfd5fb594edc6ed8b8dc9d3f5ca46796b04e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/upstream/QASM1_RESULTS.md",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: statevector log2-slope **1.101 s/qubit** (band ≥ 0.5) — cost doubles per qubit"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.upstream.qasm1 S0",
+    "label": "section"
+  }
+}

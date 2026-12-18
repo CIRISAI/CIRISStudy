@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.gravity.local1.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-28T08:56:45-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the 1D run L1, L2, B3 and G0 passed, and plant (i) missed at its staked step. The L1 zeros were read at steps where the observable is blind, so that L1 pass was uninformative and did not show the cone holding.",
+  "about": {
+    "what": "instrument",
+    "name": "LOCAL-1 1D run gates"
+  },
+  "when": "CIRISHolon, conformance.gravity.local1, on record 2026-08-28. 1D run of LOCAL-1, weak coupler, auto-promotion to arbitrary-precision integers, steps up to 4. L1 was staked at steps 1–2.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "08589763a8eeaf99676d893882f17e011a5379d9be42542b7ed2e7e2f7ed605b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/gravity/LOCAL1_RESULTS.md",
+          "at": "line 98"
+        }
+      },
+      "how": "the report says: The observable is blind at exactly the steps L1 staked, so\n1D's cone zeros were uninformative"
+    }
+  ],
+  "native": {
+    "id": "conformance.gravity.local1 S4",
+    "label": "section"
+  }
+}

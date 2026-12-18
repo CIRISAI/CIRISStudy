@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.cryo_ho.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T08:18:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "The ARM 3 virial section read pbc_ok on an empty Sim and got list_cutoff 0.000, so it reported a pass at every density. Loading the table did not change the reading.",
+  "about": {
+    "what": "instrument",
+    "name": "Sim::pbc_ok"
+  },
+  "when": "CIRISHolon, conformance.atomworld.cryo_ho, on record 2026-09-02. Zero-velocity 2D scene, H-H pair table, no three-body surface.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a4d1399c9da7689f8b3a15741d1d14552a400628ec880264d1161d61655cd556"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/CRYO_HO_RESULTS.md",
+          "at": "line 82"
+        }
+      },
+      "how": "the report says: `list_cutoff = 0.000 → pbc_ok = true` at every density. That is a pass reported for a box containing no forces."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.cryo_ho S5",
+    "label": "section"
+  }
+}

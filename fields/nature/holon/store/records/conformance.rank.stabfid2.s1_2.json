@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid2.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T18:50:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "The GPU and CPU gave the same exact fraction on both gate checks: 1/2 at n = 5 (K_5^(3)) and 81/256 at n = 6 (CCZ⊗CCZ).",
+  "about": {
+    "what": "instrument",
+    "name": "CUDA kernel vs CPU reference bit-identity"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid2, on record 2026-11-28. Two checks only: n = 5 K_5^(3) and n = 6 |CCZ⟩⊗|CCZ⟩, RTX 4090 CUDA kernel against the CPU reference.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "eea3da4e400fcb53a18eb6067bead9de0996330e831c34372533ab5ac77d1753"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID2_RESULTS.md",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: `n = 5` (`K_5^(3)`): GPU `1/2` == CPU `1/2`; `n = 6` (`\\|CCZ⟩ ⊗ \\|CCZ⟩`): GPU `81/256`"
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid2 S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.acuity_b.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T10:53:10-05:00",
+  "harvested": "2026-12-17",
+  "says": "On the staked 64-atom hydrogen lattice at 10 bohr spacing, G1 momentum residual was 2.242e-13 (bound 9.432e-10) and G2 drift was 1.792e-4 (bound 2.882e-3). Observed atoms deviated 0.0176 bohr rms (budget 0.5). The row defect difference was 0.041 of D_e (budget 0.10).",
+  "about": {
+    "what": "instrument",
+    "name": "framed acuity step, gates G1-G3"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.acuity_b, on record 2026-09-02. 64-atom periodic H lattice, 10 bohr spacing, seeded thermal velocities, 2,048 steps in 32 grain frames, 20-bohr cube frame, rest coarse. The G2 closure is exact only on pair-only scenes, because three- and four-body transition energy is not posted; this scene is pair-only. The plan gave 2000 steps and a 12-bohr half-width cube; the report states 2,048 steps and a 20-bohr cube.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e7c6dcad830a88bec4da0b4d569ae022556add836e7560d48a74477d6a40dd95"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/ACUITY_B_RESULTS.md",
+          "at": "line 22"
+        }
+      },
+      "how": "the report says: G3 observed atoms' rms deviation from the full dynamics | **0.0176 bohr** | 0.5 bohr"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.acuity_b S1",
+    "label": "section"
+  }
+}

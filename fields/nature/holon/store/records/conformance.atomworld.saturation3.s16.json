@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s16",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "The same random start vector traps an (H,H,Cl) solve 7.47 Ha above the ground state at one geometry but converges to within 3.3e-12 Ha at another on the same grid. Planting one node samples the trap, so the gate plants every node. It asserts the guard fires wherever the sector is non-empty. A plant on an empty sector VOIDs instead of passing; on (O,O,O) the sector was empty at the geometry tested.",
+  "about": {
+    "what": "instrument",
+    "name": "warm-start plant"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. (H,H,Cl) grid, random start vector; the empty (O,O,O) sector is from the separate probe on one geometry",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 301"
+        }
+      },
+      "how": "the report says: a plant on an empty sector VOIDs rather than passes, and the gate says so instead of going green"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S16",
+    "label": "section"
+  }
+}

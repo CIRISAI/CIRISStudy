@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_acuity1.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-26T12:43:41-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report says the certificate |value − referee| ≤ R_k ≤ ε was never violated on the 450 sweep rows and 18 test instances, against two independent referees. The worst R_k / error ratio was 29.",
+  "about": {
+    "what": "instrument",
+    "name": "holon::acuity"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_acuity1, on record 2026-09-26. Referees: the full exact sum and a dense statevector sharing no code. The build notes count the 450 runs with the marginal arm (90 marginal instances) included, and say S3's certificate as written covers the amplitude. The report does not say how many of the 450 rows are amplitude rows with a certificate.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1b68015686965784f9794429e535a4016c8cc1c5978bb04fede838da18b2bee8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+          "at": "line 16"
+        }
+      },
+      "how": "the report says: on all 450 sweep rows and the 18 test instances against two independent referees (the full exact sum; a dense statevector sharing no code) — never violated; worst `R_k / error` 29"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_acuity1 S2",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q_seam.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "Under the frozen G-E4b (≤1e-14) the gate fires at N=6 only, with worst raw dense-vs-Lanczos disagreement 1.155e-13 (N=2: 1.221e-15, N=4: 4.885e-15). That would VOID 14 of 70 configurations. N=8 and N=10 carry no dense cross-check, so the frozen gate says nothing about them.",
+  "about": {
+    "what": "instrument",
+    "name": "G-E4b frozen gate"
+  },
+  "when": "CIRISHolon, engine.q_seam, on record 2026-08-26. Frozen reading compared with the amended reading, computed per A3/R2 over all 14 U values; N=8 and N=10 have no dense cross-check.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c67f16b7d6c412e33207001fd76fb2954d4b3438923e2f5f74123478ea6cd08c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q_SEAM_RESULTS.md",
+          "at": "line 153"
+        }
+      },
+      "how": "the report says: the gate fires at **N = 6 and only N = 6** — worst raw disagreement\n1.221e-15 at N = 2 and 4.885e-15 at N = 4, against 1.155e-13 at N = 6; N = 8 and N = 10 carry no\ndense cross-check at all."
+    }
+  ],
+  "native": {
+    "id": "engine.q_seam S7",
+    "label": "section"
+  }
+}

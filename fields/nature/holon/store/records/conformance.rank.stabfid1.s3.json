@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid1.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-11-28T18:50:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "The report extrapolates the n=5 rate to about 1.8 s for all 315,057,600 stabilizer states at n=6 on CPU. It assumes the same per-state cost at n=6. The report gives no n=6 run.",
+  "about": {
+    "what": "instrument",
+    "name": "stabfid1 kernel scaling to n=6"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid1, on record 2026-11-28. Extrapolated from n=5 timing (14 ms for 2,423,520 states on 8 cores, ~1.7×10^8 states/s). The report does not say whether the per-state cost grows with n.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5249d603b2775b271c3d9d2972efb6cee06adbe95b1873d81853af2133ecad0b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID1_RESULTS.md",
+          "at": "line 40"
+        }
+      },
+      "how": "the report says: all `315,057,600` stabilizer states at `n = 6` run in ~`1.8 seconds` on CPU"
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid1 S3",
+    "label": "section"
+  }
+}

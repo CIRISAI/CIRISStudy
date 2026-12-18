@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q7_seam.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "The scorecard confirms P-D1 (plant refused, FP = 78), P-D2 (plant certified, FP = 90), P-D1b (FP = 281, equal to certify-everywhere) and P-D3 (FP = 0, plant refused, coverage 0.598). It refutes P-D3/P-D2-SPATIAL (passing clause 5; 0 discriminating under both readings) and P-VOID-a (0 VOID configurations). G7-FIT failed at 0 of 84 against a bar of at least 8. G7-E7 passed at 5.8e-14 (bar 1e-12), G7-E9 at 7.1e-13 (bar 1e-11) and G-E5b at 1.1e-12 (bar 1e-11).",
+  "about": {
+    "what": "record",
+    "name": "prediction scorecard"
+  },
+  "when": "CIRISHolon, engine.q7_seam, on record 2026-08-26. Staked predictions from the prereg and A1(Q7), checked on the 84-configuration run. The table confirms only the parts it lists, not the prereg's further claims about where false positives fall.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5d6dbaa0f2bf73694227a92ce17b55e3786193739593cc44ce3f6bfbc98ade2b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q7_SEAM_RESULTS.md",
+          "at": "line 26"
+        }
+      },
+      "how": "the report says: | **P-D1** — refuses the plant, fails `FP = 0` | A1(Q7)/P1 | **CONFIRMED** (plant refused; FP = 78) |"
+    }
+  ],
+  "native": {
+    "id": "engine.q7_seam S1",
+    "label": "section"
+  }
+}

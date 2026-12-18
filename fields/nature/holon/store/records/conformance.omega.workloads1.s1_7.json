@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.workloads1.s1_7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-09T14:03:58-06:00",
+  "harvested": "2026-12-17",
+  "says": "On CPU the extra-step cost at f=1.00 is 0.200-0.275 at n=512 (B4-CHEAPER) but 1.257-1.647 at n=4096 (B4-DEARER). The regime flips with size.",
+  "about": {
+    "what": "instrument",
+    "name": "driven walk m-tick slab CPU"
+  },
+  "when": "CIRISHolon, conformance.omega.workloads1, on record 2026-12-09. CPU, 1 E-core, m=2..4. The driven walk is a different answer by design.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4e864e0982a590fd7be04fb35880188c628553a929c128d651c5cbe292b74945"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+          "at": "line 79"
+        }
+      },
+      "how": "the report says: At `n = 4096` (128 KB > 32 KB E-core L1D), `f = 0.25` gives `0.613, 0.420, 0.345`; `f = 1.00` gives `1.257, 1.436, 1.647`"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.workloads1 S1",
+    "label": "section"
+  }
+}

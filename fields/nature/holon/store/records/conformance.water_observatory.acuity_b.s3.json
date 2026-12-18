@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.acuity_b.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T10:53:10-05:00",
+  "harvested": "2026-12-17",
+  "says": "All 4 gate tests in tests/acuity.rs pass (G0, G1, G2, G4), and each plant fired. P-1: a frame that leaves some atoms coarse changed the checkpoint bytes. P-2: dropping the coarse-side reaction opened the momentum gate. P-3: an unposted transition opened the drift gate. P-4: losing the skipped count broke the pair partition.",
+  "about": {
+    "what": "instrument",
+    "name": "acuity gates and plants"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.acuity_b, on record 2026-09-02. Gate lattice of 64 hydrogen atoms at 3 bohr spacing, not the 10 bohr reading scene. The report says that at 10 bohr the transition energies sit under the drift bound and P-3 would stay silent. The plan had named dropping the fine-side reaction for P-2 and counting a skipped pair as fine for P-4.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e7c6dcad830a88bec4da0b4d569ae022556add836e7560d48a74477d6a40dd95"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/ACUITY_B_RESULTS.md",
+          "at": "line 57"
+        }
+      },
+      "how": "the report says: `tests/acuity.rs`, 4/4: **G0** the framed step with every atom fine is byte-identical"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.acuity_b S3",
+    "label": "section"
+  }
+}

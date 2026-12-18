@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation2.s37",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T23:51:30-05:00",
+  "harvested": "2026-12-17",
+  "says": "On the O-O pair curve, 21 of 96 knots exit IterationCap (cap 1200) and none exit Stagnated, so the earlier 'stagnation' wording was wrong. Failures run from 4.1173 to 8.5269 bohr, interleaved with converged knots. No knot at r <= R_e = 2.4309 bohr is non-converged. Of the 21, 9 do not converge even at 20000 iterations.",
+  "about": {
+    "what": "instrument",
+    "name": "O-O pair curve solve"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation2, on record 2026-09-02. Production 96-knot O-O grid over [1.5261, 20.0] bohr, solved twice; instruments pinned at 179db95 and re-taken against main with identical results.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5309ffac2a3996b31b0d06f982580d4edfbd617245b285a8fb43f1492280dc4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION2_RESULTS.md",
+          "at": "line 749"
+        }
+      },
+      "how": "the report says: Of the 96 knots, 21 exit `IterationCap` and **zero** exit `Stagnated`."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation2 S37",
+    "label": "section"
+  }
+}

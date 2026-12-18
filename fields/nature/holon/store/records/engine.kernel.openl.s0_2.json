@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.openl.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-14T23:30:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "In the OL-OPEN gate, the first orbit's member against the read left the open line with Tr rho = 0 after 64 frames, within a bar of 1e-20. On a ring the report gives |Tr - 1| = 0. The report does not say how many frames the ring figure covers.",
+  "about": {
+    "what": "instrument",
+    "name": "OL-OPEN gate"
+  },
+  "when": "CIRISHolon, engine.kernel.openl, on record 2026-12-14. OL-OPEN gate, for the first orbit's member against the read. The 64 frames and the 1e-20 bar are given for the open-line run only.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b20e7be00c02f6ab3159fe4e9ff605033f246e800c05b737a17054bce67246e6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/OPENL_RESULTS.md",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: the first orbit's member against the read leaves the open line whole: `Tr rho = 0` after 64 frames (bar `1e-20`); on a ring `|Tr - 1| = 0`"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.openl S0",
+    "label": "section"
+  }
+}

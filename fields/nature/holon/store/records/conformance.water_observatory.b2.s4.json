@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.b2.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T02:39:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "The instrument reproduces B1b's eight max|E_switch(c*)| values and frame indices exactly. At the worst frame (seed …5424, frame 10144) the discard is 1.150526e-5 Ha in channel S and about 1.2e-14 Ha in channel T, so S/T = 986,516,935. That is branch (a), S-dominant.",
+  "about": {
+    "what": "record",
+    "name": "B1b discard channel split (G1)"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.b2, on record 2026-09-02. 160,000 frames over 8 admitted seeds, c* = 15.0, 0 refusals. The ratio is at the frame that decides the verdict.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a3a92eec2cd73cc97522130ce87e71dad51555e442c68c64cd7f69a2acb6fd3f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/B2_RESULTS.md",
+          "at": "line 87"
+        }
+      },
+      "how": "the report says: All eight `max|E_switch(c*)|` values and their\nframe indices match `B1B_RESULTS.md` §2 exactly"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.b2 S4",
+    "label": "section"
+  }
+}

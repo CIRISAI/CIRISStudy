@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.embed3.s1_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-09-04T23:56:09-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report concludes the first 8 Å solve was slowed by CPU starvation, not a solver stall, because the lead was running FIELD-1's gate tests, an S1 arm and a compile on the same 32 cores at the time.",
+  "about": {
+    "what": "instrument",
+    "name": "cause of the 8 Å slowdown"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.embed3, on record 2026-09-04. Based on 19 s versus 4.5 s per Davidson iteration on contended versus uncontended nodes. The 8 and 12 Å nodes were later relaunched uncontended.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4e0ad60589bd3366869a34f8c2e5cda7e7b45def8b1689e3b6721e87f87765fd"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/EMBED3_RESULTS.md",
+          "at": "line 41"
+        }
+      },
+      "how": "the report says: The solver did not stall; it was starved."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.embed3 S1",
+    "label": "section"
+  }
+}

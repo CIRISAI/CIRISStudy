@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid1.s1_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T18:50:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "SF-2 was met: across the 13 CCZ-hypergraph states tested at n = 3, 4, 5, the exact F_stab never fell below the lower bound 2^{-τ(H)} (0 of 13 violations). 10 of the 13 were strictly above it, and n5_2edge_ov1, n5_3edge_star and n5_3edge_path equalled it at 1/2.",
+  "about": {
+    "what": "instrument",
+    "name": "exact F_stab values against the 2^{-τ(H)} lower bound"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid1, on record 2026-11-28. The 13 hypergraphs listed in the report's table, each searched over 100% of STAB_n with the exact i128 kernel. The report does not say that these 13 cover every non-isomorphic 3-uniform hypergraph on n = 3, 4, 5, as the plan called for.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5249d603b2775b271c3d9d2972efb6cee06adbe95b1873d81853af2133ecad0b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID1_RESULTS.md",
+          "at": "line 16"
+        }
+      },
+      "how": "the report says: `0/13` violations of proven lower bound `F_stab >= 2^{-τ(H)}`; **`10/13`** strictly exceed `2^{-τ(H)}`"
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid1 S1",
+    "label": "section"
+  }
+}

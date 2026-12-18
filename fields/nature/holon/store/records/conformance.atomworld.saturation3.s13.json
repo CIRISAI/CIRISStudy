@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s13",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "The mutation set was split into a pair. ReverseRegionOrder was required not to move the table and did not. WorkerLocalWarmStart was required to move it and did, at 1 vs 4 workers. Only the pair is evidence, since a reorder over an exact carrier cannot fail on a correct implementation. CorruptNode was convicted, and WrongWarmStartAll VOIDed 12 of 12 trapped nodes.",
+  "about": {
+    "what": "instrument",
+    "name": "holon-tables mutation set"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. (H,H,Cl) 32-node gate in holon-tables tests/g1_gate.rs, real FCI solves",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 243"
+        }
+      },
+      "how": "the report says: a reorder over an exact carrier gives the IDENTICAL result, so \"reorder the work and assert the answer moved\" cannot fail against a correct implementation"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S13",
+    "label": "section"
+  }
+}

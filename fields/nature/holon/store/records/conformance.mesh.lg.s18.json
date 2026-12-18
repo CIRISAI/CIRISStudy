@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.mesh.lg.s18",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T09:07:04-05:00",
+  "harvested": "2026-12-17",
+  "says": "FHP-I on the hex torus has exactly three linear invariants (mass and the two momentum components) and zero spurious ones, at every size tested.",
+  "about": {
+    "what": "world",
+    "name": "FHP-I linear invariants"
+  },
+  "when": "CIRISHolon, conformance.mesh.lg, on record 2026-09-02. Sizes L=4,6,8,10,12,16 only; FHP-I without rest particles on a periodic hex torus; linear invariants only; solver gauged on streaming alone and HPP-4.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "24d380484fa00b17136ced25e4403cc6bba9bb0b32cfc6a122611af4847a6f86"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/mesh/LG_RESULTS.md",
+          "at": "line 423"
+        }
+      },
+      "how": "the report says: at every size tested: `L` = 4, 6, 8, 10, 12, 16. Zero spurious."
+    }
+  ],
+  "native": {
+    "id": "conformance.mesh.lg S18",
+    "label": "section"
+  }
+}

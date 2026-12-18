@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.cryo_ho.s20",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T08:18:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "Oxygen quench: one 12-atom aggregate (largest 12, zero free O) at every rung, 300 K to 3 K, in 15 of 15 runs. The three-body fence count was exactly 220 = C(12,3) at every force evaluation.",
+  "about": {
+    "what": "world",
+    "name": "model oxygen 12-atom quench"
+  },
+  "when": "CIRISHolon, conformance.atomworld.cryo_ho, on record 2026-09-02. Pair-only (MBE2) 12-oxygen scene, 3 seeds, T ladder 300/100/30/10/3 K, STO-3G, classical nuclei, 2D scene; 0 of 15 rung-seeds void.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a4d1399c9da7689f8b3a15741d1d14552a400628ec880264d1161d61655cd556"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/CRYO_HO_RESULTS.md",
+          "at": "line 383"
+        }
+      },
+      "how": "the report says: The fence is **exactly `C(12,3) = 220` at every force evaluation of every run**: every triple in the box refused for want of an `(O,O,O)` surface."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.cryo_ho S20",
+    "label": "section"
+  }
+}

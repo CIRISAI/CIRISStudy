@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "Every one of the five solves exits 'subspace stagnated', with residuals 8.1e-11 to 9.8e-11; the gate's first version had wrongly labelled them converged. (O,O,H) and (Cl,Cl,Cl) have nearly equal n_det and 8.6x different |E|, yet their residual ratio is 1.21, which points to a scale-free hardcoded 1e-10 direction threshold in davidson_eigh.",
+  "about": {
+    "what": "instrument",
+    "name": "davidson_eigh"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. Five staked combos; the solver's own target is 1e-11. The threshold was not changed.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 63"
+        }
+      },
+      "how": "the report says: Nearly equal `n_det`, 8.6× different `|E|`. An `eps·|E|·√n_det` noise floor predicts the residuals differ by 8.6×; a scale-free threshold predicts they are equal. **Measured ratio 1.21.**"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S3",
+    "label": "section"
+  }
+}

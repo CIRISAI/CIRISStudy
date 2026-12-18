@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.workloads1.s1_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-09T14:03:58-06:00",
+  "harvested": "2026-12-17",
+  "says": "The single-GPU halo refresh is a small share of wall time: 0.49% at n=64 and 0.14% at n=256. This is B-LOW, so no spec amendment was drafted. The result is bit-identical to S=1.",
+  "about": {
+    "what": "instrument",
+    "name": "Box lane halo refresh"
+  },
+  "when": "CIRISHolon, conformance.omega.workloads1, on record 2026-12-09. Single GPU only, S=4 slabs. The report says to re-evaluate only on multi-GPU PCIe/NVLink.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4e864e0982a590fd7be04fb35880188c628553a929c128d651c5cbe292b74945"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+          "at": "line 32"
+        }
+      },
+      "how": "the report says: `0.49 %` of wall / `8.8 %` ex-ckpt (`n=64`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.workloads1 S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s22_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "A re-run reproduced the GPU-vs-sigma_direct correctness figures identically: 4.547474e-13 absolute, 3.033e-15 relative, 188,363 of 207,025 entries differing bitwise, five repeats bit-identical. The banked 65.7 understates the kernel by 3.7% because of a cold-clock ramp; the warm rate is 68.2.",
+  "about": {
+    "what": "instrument",
+    "name": "sigma.cu timing"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. Re-run on 2026-09-01; kernel timing at 200 reps, spread 1.010x.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 476"
+        }
+      },
+      "how": "the report says: So the banked 65.7 understates the kernel by 3.7%; the honest warm rate is 68.2."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S22",
+    "label": "section"
+  }
+}

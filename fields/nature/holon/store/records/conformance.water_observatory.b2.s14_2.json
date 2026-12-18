@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.b2.s14_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T02:39:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "Sim::scale_box shrank the box and re-checked no legality condition, and pbc_ok was consulted only by set_pair_cutoff. A door added at 44ac404 refuses factors that put the list cutoff past half the shortest scaled edge. It checks the pair sector's pbc_ok condition only; the far sector's min_edge ≥ 2R_s stays a per-pass check. A re-run against the live door reproduced G9, P1 and G10, with this arm's box clearing the door by 2.5%.",
+  "about": {
+    "what": "instrument",
+    "name": "Sim::scale_box legality check"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.b2, on record 2026-09-02. Periodic arm with list_cutoff 20.0 against a scaled half-edge of 20.5. The two floors coincide here only because no pair truncation is declared, so list_cutoff == R_s.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a3a92eec2cd73cc97522130ce87e71dad51555e442c68c64cd7f69a2acb6fd3f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/B2_RESULTS.md",
+          "at": "line 315"
+        }
+      },
+      "how": "the report says: the pair sector's `pbc_ok` condition is the door's, and the far sector's own `min_edge ≥ 2 R_s` is not, so it stays a per-pass check"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.b2 S14",
+    "label": "section"
+  }
+}

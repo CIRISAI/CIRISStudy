@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.mass_period1.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-02T14:00:46-06:00",
+  "harvested": "2026-12-17",
+  "says": "For the frame, the number of modes with a state a read leaves alone differs by axis at period 4: 8 for axis 1, 128 for axis 2 and 2,048 for axis 3. At periods 8, 16 and 32 it is 16, 32 and 64 on every axis. The diagonal read has none. No mode of period 3 or 6 has a read-stable state under any of the four reads.",
+  "about": {
+    "what": "instrument",
+    "name": "read-stable state counts"
+  },
+  "when": "CIRISHolon, conformance.omega.mass_period1, on record 2026-12-02. Frame on the kernel's lattice, 32,768 modes, run 2026-12-02; four reads: the three axes and the diagonal. In the instrument's code these counts cover only modes with v != 0; modes with v = 0 are counted apart, and the report does not give their read-stable counts. Beat P gives 16, 144 and 128 at period 4 on the three axes, twice the frame's counts at 8, 16 and 32, and none on the diagonal.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cce1985d1c9ea8969430577f5e22ad1a58f671ced7e650b2f7d96df2190b1193"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/MASS_PERIOD1_RESULTS.md",
+          "at": "line 40"
+        }
+      },
+      "how": "the report says: No mode of period 3 or 6 has a read-stable state under any of the four reads."
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.mass_period1 S3",
+    "label": "section"
+  }
+}

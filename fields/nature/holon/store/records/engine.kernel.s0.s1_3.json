@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.s0.s1_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-01T19:39:25-06:00",
+  "harvested": "2026-12-17",
+  "says": "In the K8 cost test the hand-written kernel is 5,188 bytes and takes 7.2 µs per frame. The compiled referee is 100,976 bytes and takes 8.5 µs per frame. Both give the same digest (979ecea16f0ccd9d) after 300 frames. The report calls the hand-written one 19 times smaller and 15 % faster.",
+  "about": {
+    "what": "instrument",
+    "name": "hand-written vs compiled kernel cost (K8)"
+  },
+  "when": "CIRISHolon, engine.kernel.s0, on record 2026-12-01. Node on this box, 300 frames at a = 0.9, best of 40. Compiled side: holon-kernel-cmp, the referee built by rustc --release for wasm32, sections stripped, no wasm-opt on this box. It is the referee as written, with heap-allocated buffers and no size tuning.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ba4b978eaa5dab2b488ea9acacb0a2ef1b3798ebba41735ff564bf68ab279d9c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/S0_RESULTS.md",
+          "at": "line 26"
+        }
+      },
+      "how": "the report says: hand-written: 5,188 bytes, 7.2 µs per frame. Compiled (`holon-kernel-cmp`, the referee built by `rustc --release` for wasm32, sections stripped; no `wasm-opt` on this box): 100,976 bytes, 8.5 µs per frame."
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.s0 S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_xcheck2.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T16:02:41-06:00",
+  "harvested": "2026-12-17",
+  "says": "On the original freeze, XP-1 (0/20 violations, bar >= 10/20 pruned) was VOID because only 2/20 circuits pruned, and XP-3 (bar >= 15/30 pruned) was VOID because only 6/30 pruned. Both had 0 violations.",
+  "about": {
+    "what": "instrument",
+    "name": "holon::pauli_prop"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_xcheck2, on record 2026-11-28. Original freeze, seed 0x5843_4832_0001; XP-1 at n <= 16 against the dense referee with max_terms = 4, XP-3 at n = 21..30.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b6e1b1e1c7b0f80e6cab69196f6e29528aa70d359b92a68fff68bcbbc911ad4c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_XCHECK2_RESULTS.md",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: **VOID** (`0/20` viol, `2/20` pruned — stayed exact at `max_terms = 4`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_xcheck2 S1",
+    "label": "section"
+  }
+}

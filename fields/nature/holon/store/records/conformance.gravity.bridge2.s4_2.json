@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.gravity.bridge2.s4_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-08-30T17:40:23-05:00",
+  "harvested": "2026-12-17",
+  "says": "No time-homogeneous memoryless map F can produce this sequence, because it would need F(v₁)=v₂ and F(v₃)=v₄ while v₁ = v₃ and v₂ ≠ v₄. The argument is machine-checked in Lean as collision_refutes_memoryless.",
+  "about": {
+    "what": "model",
+    "name": "collision_refutes_memoryless"
+  },
+  "when": "CIRISHolon, conformance.gravity.bridge2, on record 2026-08-30. Refutes memoryless closure of the declared coarse view only; uses nothing about geometry.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b91402ef72d5fb1f7cfdb5a48488bf33899cc05b2b0c7d2123855868620745ea"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/gravity/BRIDGE2_RESULTS.md",
+          "at": "line 60"
+        }
+      },
+      "how": "the report says: a function cannot send one input to two outputs. `collision_refutes_memoryless` is that argument and uses nothing about geometry"
+    }
+  ],
+  "native": {
+    "id": "conformance.gravity.bridge2 S4",
+    "label": "section"
+  }
+}

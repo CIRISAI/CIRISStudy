@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.mesh.lg.s17",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T09:07:04-05:00",
+  "harvested": "2026-12-17",
+  "says": "The invariant solver gave the known answers on two control systems: 24, 36, 48 invariants (6L) for streaming alone at L=4,6,8, and 9, 13, 17, 25 (2L+1) for HPP-4 at L=4,6,8,12.",
+  "about": {
+    "what": "instrument",
+    "name": "ref_invariants.py gauge"
+  },
+  "when": "CIRISHolon, conformance.mesh.lg, on record 2026-09-02. Linear invariants of T=S∘C on a periodic hex torus (streaming) and HPP-4.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "24d380484fa00b17136ced25e4403cc6bba9bb0b32cfc6a122611af4847a6f86"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/mesh/LG_RESULTS.md",
+          "at": "line 417"
+        }
+      },
+      "how": "the report says: the solver finds **exactly** them — `2L−2` spurious quantities beyond\nmass and the two momenta."
+    }
+  ],
+  "native": {
+    "id": "conformance.mesh.lg S17",
+    "label": "section"
+  }
+}

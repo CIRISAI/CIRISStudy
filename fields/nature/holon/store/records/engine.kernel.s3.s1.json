@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.s3.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-01T22:37:47-06:00",
+  "harvested": "2026-12-17",
+  "says": "The kernel assembles a nucleus by (Z, A) from a ten-row table of measured values (hydrogen-1 to neon-20), posts its binding energy to the ledger, and draws it as one holon whose flags carry the DECLARED bit. Binding energies come from the table's own masses: 28.2957 MeV for helium-4, 92.1617 MeV for carbon-12, and 127.6193 MeV for oxygen.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel nucleus rung (S3)"
+  },
+  "when": "CIRISHolon, engine.kernel.s3, on record 2026-12-01. Ten rows from holon-chem's NUCLEI table, hydrogen-1 to neon-20; the first assembly passed every gate. Code checking the report's folder found none of these numbers in the files it looked in.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bfa3174b590c16391f762942e6f448b4d2a42a5d796e0a74e07ee507613ed8d0"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/S3_RESULTS.md",
+          "at": "line 7"
+        }
+      },
+      "how": "the report says: The binding energies come out of the table's own masses: helium-4 `28.2957` MeV, carbon-12 `92.1617` MeV, oxygen-16 `127.6193` MeV"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.s3 S1",
+    "label": "section"
+  }
+}

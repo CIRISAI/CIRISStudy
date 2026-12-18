@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.landscape.s1_8",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-13T22:03:39-06:00",
+  "harvested": "2026-12-17",
+  "says": "The carried routines matched with 0 differing. The walk was checked at 216,036 points, ls_sincos at 362,725,116 arguments, and ls_atan2 at 362,724,444 pairs.",
+  "about": {
+    "what": "instrument",
+    "name": "carried routines"
+  },
+  "when": "CIRISHolon, engine.kernel.landscape, on record 2026-12-13. Compared against HAND-1's walk, loop1::sincos and bk_trig::atan2_k.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d457873c329168f03f475570e7e14af6d0f985974fa636f15901f62b6e8bb3eb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/LANDSCAPE_RESULTS.md",
+          "at": "line 36"
+        }
+      },
+      "how": "the report says: `ls_sincos` at 362,725,116 arguments, 0 differing from `loop1::sincos`"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.landscape S1",
+    "label": "section"
+  }
+}

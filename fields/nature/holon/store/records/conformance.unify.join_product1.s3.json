@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.join_product1.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-14T23:08:41-06:00",
+  "harvested": "2026-12-17",
+  "says": "The first gate run had G-CAS red because the instrument wrote C2_SM(L) as 3/4 instead of 9/10. It was fixed in c4c09d99 with no gate, bar or plant changed and no read taken. After the fix all seven gates are green and every plant convicts.",
+  "about": {
+    "what": "instrument",
+    "name": "gates and plants"
+  },
+  "when": "CIRISHolon, conformance.unify.join_product1, on record 2026-12-14. Gates and plants run before the read.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "325f3e2ad1b6659bade76c6e77d9f9a47267fc33d6cdfb3c36dff01ea66c8c63"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/JOIN_PRODUCT1_RESULTS.md",
+          "at": "line 52"
+        }
+      },
+      "how": "the report says: First gate run (`GATES_run1.txt`): G-CAS RED. The instrument wrote `C2_SM(L)` as `3*20 + 3*5` over `100 = 3/4`; it is\n`9/10`."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.join_product1 S3",
+    "label": "section"
+  }
+}

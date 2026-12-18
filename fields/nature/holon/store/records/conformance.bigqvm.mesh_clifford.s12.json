@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.bigqvm.mesh_clifford.s12",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-23T15:21:24-05:00",
+  "harvested": "2026-12-17",
+  "says": "At d = 141, S = 8, the column-to-row transpose took 2.58 s of 4.52 s (57%) and did not speed up with shards (0.97× from S=1). Cutting it by row blocks (--transpose-parallel) took it to 0.65 s. Median wall went from 4.52 to 2.74 s, 0.46× the S=1 cut path and 0.51× unsharded. Record hashes were unchanged. This is a first look, not a G3 reading.",
+  "about": {
+    "what": "instrument",
+    "name": "sharded Clifford engine, transpose re-aim"
+  },
+  "when": "CIRISHolon, conformance.bigqvm.mesh_clifford, on record 2026-09-23. Median of only 3 repetitions on seven E-cores (taskset 21-27) with loadavg 13-23. Run-to-run walls spread about ±20%. Not a quiet window, not a G3 reading.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3f3bdfbaf4aeb1af66311eb1a3683c0e5f4239a8b2696ce706b1f565fc5b3f13"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+          "at": "line 358"
+        }
+      },
+      "how": "the report says: d = 141, S = 8 wall 4.52 → 2.74 s median (min 4.49 → 2.70)**, which is **0.46×** the S = 1 cut path (5.90 s)"
+    }
+  ],
+  "native": {
+    "id": "conformance.bigqvm.mesh_clifford S12",
+    "label": "section"
+  }
+}

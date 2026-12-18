@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.workloads1.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-09T14:03:58-06:00",
+  "harvested": "2026-12-17",
+  "says": "For the XG6 split of 8,192 records, the pure host round trip is 0.03% (B-LOW). Splitting into L=2, 4, 16 launches costs 49.08%, 74.55%, 93.60% (B-HIGH). The async L=1 baseline failed the stability bar (rel IQR 0.5234); the report cites synced L=1 at 19.938 ms as confirming the 19.728 ms median.",
+  "about": {
+    "what": "instrument",
+    "name": "XG6 launch split"
+  },
+  "when": "CIRISHolon, conformance.omega.workloads1, on record 2026-12-09. GPU, 8,192 records, L=1,2,4,16, outputs bit-identical (match=1). L=2,4,16 had rel IQR <= 0.0013.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4e864e0982a590fd7be04fb35880188c628553a929c128d651c5cbe292b74945"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+          "at": "line 49"
+        }
+      },
+      "how": "the report says: `rel IQR = 0.5234` on `async L=1`, while `synced L=1` had `rel IQR = 0.0083`"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.workloads1 S3",
+    "label": "section"
+  }
+}

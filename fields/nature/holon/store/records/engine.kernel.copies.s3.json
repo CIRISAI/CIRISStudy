@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.copies.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-13T19:15:24-06:00",
+  "harvested": "2026-12-17",
+  "says": "The kernel steps only the sites a frame can change, uses two buffers by turns, reuses results for alike copies, and shares one line between lanes on a shared axis. G-C1 shows every compared byte stays as the contract defines it. SCRATCH is not compared and differs from the referee's.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel_copies.wasm stepping"
+  },
+  "when": "CIRISHolon, engine.kernel.copies, on record 2026-12-13. Checked by G-C1 against a referee that steps every site; when the extent plus two reaches 16, every site is stepped.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "882dfed93116912567fb570b514570296beeb4f818d9d15b78351287ab6c6e17"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/COPIES_RESULTS.md",
+          "at": "line 50"
+        }
+      },
+      "how": "the report says: Each of these leaves every byte the gates compare as the contract defines it, and G-C1 shows it against a referee that steps every site"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.copies S3",
+    "label": "section"
+  }
+}

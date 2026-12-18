@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.b2.s11",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T02:39:31-05:00",
+  "harvested": "2026-12-17",
+  "says": "G8 fired: worst relative error 1.0000e0 against the staked 1e-7 over 100 configurations. The worst component's numeric reference was exactly 0 because the finite difference underflowed. After filtering to resolvable components (187 of 2096 remain on the full arm), the worst error is 1.1870e-7, still 19% over the bar. On the H–H arm the filtered value is 3.0392e-8, inside the bar.",
+  "about": {
+    "what": "instrument",
+    "name": "G8 gradient check"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.b2, on record 2026-09-02. Far term alone, full curve set, 100 configurations. The instrument code builds them by perturbing a constructed scene, not from admitted frames as the freeze staked. The filter keeps components whose disagreement exceeds 4·eps·|E_far|/2h.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a3a92eec2cd73cc97522130ce87e71dad51555e442c68c64cd7f69a2acb6fd3f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/B2_RESULTS.md",
+          "at": "line 250"
+        }
+      },
+      "how": "the report says: Over the 187 that remain, the worst relative error is 1.1870e-7 — still OVER the staked 1e-7, by 19%."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.b2 S11",
+    "label": "section"
+  }
+}

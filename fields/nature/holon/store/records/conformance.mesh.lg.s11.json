@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.mesh.lg.s11",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T09:07:04-05:00",
+  "harvested": "2026-12-17",
+  "says": "Beyond the staked powers of two, the one-step defect law W(b) = 1 − max(0,b−2)²/b² for b < L, with W(L) = 0, was reproduced exactly at all 31 charts of one sweep and all 28 charts of another, covering every divisor. Odd blocks, non-power-of-two blocks and non-power-of-two lattice sides agree to better than 1e-12, e.g. W(3)=8/9, W(5)=0.64.",
+  "about": {
+    "what": "instrument",
+    "name": "defect law sweeps over divisors"
+  },
+  "when": "CIRISHolon, conformance.mesh.lg, on record 2026-09-02. Sweep attributed to ref_defect_allmodels.py at L = 12, 24, 30, 36; tests/defect_law_divisors.rs at L = 12, 18, 24, 30. One step (k = 1). Obtained after the freeze and reported as an extension; nothing in §2 depends on it.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "24d380484fa00b17136ced25e4403cc6bba9bb0b32cfc6a122611af4847a6f86"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/mesh/LG_RESULTS.md",
+          "at": "line 238"
+        }
+      },
+      "how": "the report says: odd blocks, non-power-of-two blocks, and lattice sides that are not powers of\ntwo, all reproduced to better than `1e-12`."
+    }
+  ],
+  "native": {
+    "id": "conformance.mesh.lg S11",
+    "label": "section"
+  }
+}

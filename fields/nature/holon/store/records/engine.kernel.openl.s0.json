@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.openl.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-14T23:30:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "All five gates (OL-FORK, OL-BIT, OL-WALK, OL-OPEN, OL-REFUSE) passed, and each planted fault was caught. On OL-WALK, 192 starts run for one frame on a ring of 32 half-cells showed a largest entry deviation of 5.0e-17 from lane R's B_m, against a bar of 8 n eps = 1.1e-13.",
+  "about": {
+    "what": "instrument",
+    "name": "lanel.wasm gates"
+  },
+  "when": "CIRISHolon, engine.kernel.openl, on record 2026-12-14. Module lanel.wasm (sha256 df62b7af...), gates run on the processor through the scheduler, checked against the holon-kernel-ref referee. OL-WALK used 3 blocks, 32 momenta, 2 spins, one frame on a ring of 32 half-cells.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b20e7be00c02f6ab3159fe4e9ff605033f246e800c05b737a17054bce67246e6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/OPENL_RESULTS.md",
+          "at": "line 14"
+        }
+      },
+      "how": "the report says: 192 starts (3 blocks, 32 momenta, 2 spins), one frame on a ring of 32 half-cells against lane R's `B_m`: largest entry deviation `5.0e-17`, bar `8 n eps = 1.1e-13`"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.openl S0",
+    "label": "section"
+  }
+}

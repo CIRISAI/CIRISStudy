@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.rung1.s16",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:21:38-05:00",
+  "harvested": "2026-12-17",
+  "says": "Two defects were found in the campaign's own instrument and prereg. First, §3.6's q did not match the census quotation it sits under; P-7 exposed this before any data and AMENDMENT-1 repaired it. Second, the runner's G-ID lookup was keyed by seed alone, so two dE4 trajectories were wrongly reported MISMATCH; it is now keyed by (arm, seed).",
+  "about": {
+    "what": "instrument",
+    "name": "rung1 runner and prereg §3.6"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.rung1, on record 2026-09-02. Found during this rung-1 campaign.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "16a54d8757d66a04e4e05bdeafb80845da2e576f73966217156da8cab86fea3b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/RUNG1_RESULTS.md",
+          "at": "line 337"
+        }
+      },
+      "how": "the report says: The runner's G-ID lookup was keyed by SEED alone**, and the three mixed arms all reuse `0x…5422`"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.rung1 S16",
+    "label": "section"
+  }
+}

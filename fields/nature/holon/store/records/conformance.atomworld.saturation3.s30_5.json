@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s30_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "On planted analytic functions the interpolator gives 10.13× (exp-cos) and 10.92× (c-bump) per angle-axis doubling from 13 to 25. From 25 to 49 it gives 9.32× (c-bump) and 6.68× (exp-cos, floored by the radial axis). So the interpolator delivers 9.3 to 10.9× per doubling of the angle axis, not 16×. The 16× expectation was asserted and was wrong. The shortfall to explain is 5.05× against about 9.3×, not against 16×.",
+  "about": {
+    "what": "instrument",
+    "name": "Catmull-Rom interpolator"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. s2_build --gauge: two planted analytic functions on the same fine grid, interpolated with the same eval on the same subgrids at the same 384-point held-out draw. Costs no electronic-structure solves.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 591"
+        }
+      },
+      "how": "the report says: **So the interpolator delivers 9.3–10.9× per doubling of the angle axis, not 16×.**"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S30",
+    "label": "section"
+  }
+}

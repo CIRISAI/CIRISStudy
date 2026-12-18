@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.elements3.s14_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T18:01:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "In that table, Li, Be, K, Ge, As, Sb, Te, Sn and Zn exit by subspace stagnation after 8 to 379 iterations. F is the only multi-determinant atom to reach the 1e-11 target, at 5.68e-14 after 3 iterations. Single-determinant species return zero without entering the loop.",
+  "about": {
+    "what": "instrument",
+    "name": "Davidson solver exits"
+  },
+  "when": "CIRISHolon, conformance.atomworld.elements3, on record 2026-09-01. Asked tol 1e-11. The report does not say whether the table covers every atom.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c73d316e1bea980f70703fee8754f2251f1427aa52f637c55c41c9eb45e6441a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/ELEMENTS3_RESULTS.md",
+          "at": "line 408"
+        }
+      },
+      "how": "the report says: exactly one atom\nwith more than one determinant reaches that target — **fluorine**, 5.68e-14 on five determinants"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.elements3 S14",
+    "label": "section"
+  }
+}

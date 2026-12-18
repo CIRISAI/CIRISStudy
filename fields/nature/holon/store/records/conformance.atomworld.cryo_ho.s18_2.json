@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.cryo_ho.s18_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T08:18:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "At R = 8.0 bohr the O2 solve exited IterationCap with residual 9.3e-8, against about 8e-11 at every other sampled point. The S_z = 1 energy sat 1.5e-9 Ha below S_z = 0, which the report reads as degeneracy, not an ordering.",
+  "about": {
+    "what": "instrument",
+    "name": "O-O solve at 8 bohr"
+  },
+  "when": "CIRISHolon, conformance.atomworld.cryo_ho, on record 2026-09-02. 8 sampled geometries of the O–O curve; only the R = 8.0 bohr row did not converge; STO-3G",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a4d1399c9da7689f8b3a15741d1d14552a400628ec880264d1161d61655cd556"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/CRYO_HO_RESULTS.md",
+          "at": "line 339"
+        }
+      },
+      "how": "the report says: `E(S_z=1)` sitting 1.5e-9 Ha *below* `E(S_z=0)`, which is degeneracy, not an ordering"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.cryo_ho S18",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.field3.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-05T11:05:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "Adversarial review found engine errors that were applied. The wall's virial sign was flipped. The field's virial had the same error since FIELD-1, read only by pressure(). The seam and an acuity frame would double-post. The assignment seed was wrong. Transition counting was conditional.",
+  "about": {
+    "what": "method",
+    "name": "adversarial review"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.field3, on record 2026-09-05. Review ran before the gates were read.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2017d9a2453845b8504f3b00149f46901d7d4175e3ed1a08732308d7611e143b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/FIELD3_RESULTS.md",
+          "at": "line 148"
+        }
+      },
+      "how": "the report says: the wall's virial posted `+r·F` where the engine's convention is `Σ r·dU/dr` (sign flipped)"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.field3 S7",
+    "label": "section"
+  }
+}

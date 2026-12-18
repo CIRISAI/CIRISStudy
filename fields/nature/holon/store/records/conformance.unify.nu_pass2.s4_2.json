@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.nu_pass2.s4_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-14T23:30:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "The read was made twice; the host's 22 lines and twenty digests were byte-equal. The driver first compared the log files whole, which differ in the scheduler's job lines; amendment 1 made it compare the host's lines only, and the comparison was made again without rerunning the reads.",
+  "about": {
+    "what": "method",
+    "name": "read-twice comparison"
+  },
+  "when": "CIRISHolon, conformance.unify.nu_pass2, on record 2026-12-14. Comparison made again after amendment 1.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8cf0ba0812cb1432ca471930add1b8e4b006531490e36ab9e687522267e52479"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/NU_PASS2_RESULTS.md",
+          "at": "line 81"
+        }
+      },
+      "how": "the report says: the driver first compared the log files whole and they differ in the scheduler's own job lines; the comparison of the host's lines was made again after the amendment"
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.nu_pass2 S4",
+    "label": "section"
+  }
+}

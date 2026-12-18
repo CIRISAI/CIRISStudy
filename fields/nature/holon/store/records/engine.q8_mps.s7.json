@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q8_mps.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "On the repaired SVD, all 8 configurations converged (5 to 8 of 20 sweeps) and 0 of 8 were VOID against a firing threshold of 3, so the sweep kill does not fire. The 5 formerly VOID configurations inverted to (c); the 3 already at (c) were unchanged. Worst relative energy error is 2.3e-12 against a band of 1e-8. Exit code was 0, against 101 before.",
+  "about": {
+    "what": "instrument",
+    "name": "full_grid_gates repaired re-run"
+  },
+  "when": "CIRISHolon, engine.q8_mps, on record 2026-08-26. full_grid_gates on the repaired SVD (4bcf0d2), 8872.21 s wall, N in {8,10}, chi=256. The report grades G3-primary unexercised in both clauses in this run. Energy errors are against the exact reference, which is cached; the report's A3.2 says cached readings carry the caveat that the forced-live check only covers N=8 U=0.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a9fdad69a82a20e35e44185e326bcebf7ae0b378456b068bdfd20b77fdf3f1cf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q8_MPS_RESULTS.md",
+          "at": "line 210"
+        }
+      },
+      "how": "the report says: SWEEP KILL: 0 of 8 configurations VOID under G7"
+    }
+  ],
+  "native": {
+    "id": "engine.q8_mps S7",
+    "label": "section"
+  }
+}

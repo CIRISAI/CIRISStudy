@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.mesh.fluid1.s1_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-06T19:17:45-05:00",
+  "harvested": "2026-12-17",
+  "says": "All four instrument gates PASS. The amplitude table is read from CT-1/CT-2 records, and the retention is reproduced at 0.5525 against 0.5526. With bonds forbidden, the five readouts ν(k1), ν(k2), D(k1), D(k2) and Sc are bit-identical to FLUID-0 in both chiralities. The ledger is integer-exact over 8,000 step-checks. Detailed balance holds to 1.8e-4 at 0° and 1.2e-3 at 120°.",
+  "about": {
+    "what": "instrument",
+    "name": "orientation.rs gates G0-G3"
+  },
+  "when": "CIRISHolon, conformance.mesh.fluid1, on record 2026-09-06. G2 uses 16 runs × 500 steps at L=256. G3 uses 10^5 steps with streaming off. The 0° scene carries two live links; the second is reported, never subtracted. The first build's measurement was corrected, not the target.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e8eaeb5da49d0e9d47e18cd6743e481705766fdfa63415c956707f25706b34d1"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/mesh/FLUID1_RESULTS.md",
+          "at": "line 29"
+        }
+      },
+      "how": "the report says: With bonds forbidden the carrier IS FLUID-0 (G1). Not within 5 %: bit-identical on all five readouts in both chiralities"
+    }
+  ],
+  "native": {
+    "id": "conformance.mesh.fluid1 S1",
+    "label": "section"
+  }
+}

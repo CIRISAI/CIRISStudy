@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.wc.s1_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-07T19:35:23-06:00",
+  "harvested": "2026-12-17",
+  "says": "WCG6 passed: no import, no memory.grow, and (memory 509 509) before and after. Earlier tier gates stayed in their recorded states, with S1P at 6 of 7 and Q5 red as recorded. Earlier pins are byte-identical when regenerated. WCG7 passed: the lane pin file equals pinswc.json byte for byte, 376,577 bytes.",
+  "about": {
+    "what": "instrument",
+    "name": "WCG6 regime and WCG7 lane gates"
+  },
+  "when": "CIRISHolon, engine.kernel.wc, on record 2026-12-07. On the joined kernel.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3754aa0a21ea5099d3e86fe8de90068f944465588bfaaf15899d162c07cfab61"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/WC_RESULTS.md",
+          "at": "line 24"
+        }
+      },
+      "how": "the report says: the lane's pin file equals `pinswc.json` byte for byte (376,577 bytes)"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.wc S1",
+    "label": "section"
+  }
+}

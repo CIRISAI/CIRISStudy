@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_acuity1.s4_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-26T12:43:41-05:00",
+  "harvested": "2026-12-17",
+  "says": "At n=20 the mean executed fraction k/N is 0.00-0.21 at ε=1e-1 and 0.92-0.98 at ε=1e-3. The k=0 rows are the answer 0 already meeting the absolute ε, since the amplitude is about 1e-3 at n=20. At n≥16 the ε=1e-1 fraction therefore says little about the budget.",
+  "about": {
+    "what": "instrument",
+    "name": "holon::acuity"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_acuity1, on record 2026-09-26. Mean over seeds, absolute ε ladder. Truncation is taken under the tighter per-branch bound |coeff·γ|; under the a-priori bound the fraction is 1.000 everywhere.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1b68015686965784f9794429e535a4016c8cc1c5978bb04fede838da18b2bee8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+          "at": "line 40"
+        }
+      },
+      "how": "the report says: A row with `k = 0` is the machine working: `|⟨y|C|0⟩| ~ 2^{−n/2}` is `10⁻³` at `n = 20`"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_acuity1 S4",
+    "label": "section"
+  }
+}

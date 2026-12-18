@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid3.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T20:22:10-06:00",
+  "harvested": "2026-12-17",
+  "says": "The amended S1-A1 count test was met: enumeration and the closed formula both gave 41,780,418,451,200 stabilizer states at n = 8, with 0 discrepancy. S2a was met (81/256 at n = 7, in 1.069 s). S2b was met (P-GPU-FAULT at n = 6 gave 225/512, not 81/256).",
+  "about": {
+    "what": "instrument",
+    "name": "stabfid3_cuda.cu calibration gates"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid3, on record 2026-11-28. n = 8 count, n = 7 regression on |CCZ>⊗|K_4^(3)>, and n = 6 fault check on |CCZ>⊗|CCZ>, on one RTX 4090 laptop GPU, integer arithmetic only. The bar for S1 was amended before n = 8 ran.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fdf21bb670400c87e9fdba06e1c48640b0717a8864c24eabf5a5c074efec16f8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID3_RESULTS.md",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: `enum = formula = 41,780,418,451,200` (`132,612×` `|S_6|`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid3 S1",
+    "label": "section"
+  }
+}

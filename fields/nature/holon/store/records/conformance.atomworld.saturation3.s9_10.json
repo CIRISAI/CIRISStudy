@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s9_10",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "The GPU sigma matches sigma_direct to 3.033e-15 relative (4.547e-13 absolute), but 188,363 of 207,025 entries (91.0%) differ bitwise.",
+  "about": {
+    "what": "instrument",
+    "name": "GPU sigma kernel"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. (O,O,O) problem, RTX 4090 Laptop; reproduced identically on re-run.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 538"
+        }
+      },
+      "how": "the report says: entries differing **BITWISE** | **188,363 of 207,025 (91.0%)**"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S9",
+    "label": "section"
+  }
+}

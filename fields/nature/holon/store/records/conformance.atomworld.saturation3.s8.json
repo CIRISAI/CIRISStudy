@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s8",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "homonuclear_radius is declared only for Z <= 10 and silently returns hydrogen's 0.694 bohr for chlorine, so it was not used for the staked geometry.",
+  "about": {
+    "what": "instrument",
+    "name": "homonuclear_radius"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. Staked geometry rule: 0.75 x each pair's located R_e.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 171"
+        }
+      },
+      "how": "the report says: It is declared only for Z ≤ 10 and silently returns HYDROGEN's 0.694 bohr for chlorine"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S8",
+    "label": "section"
+  }
+}

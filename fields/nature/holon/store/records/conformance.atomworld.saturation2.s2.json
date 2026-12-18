@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation2.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T23:51:30-05:00",
+  "harvested": "2026-12-17",
+  "says": "The (O,H,H) table's sort kink is exactly zero (0.000e0 Ha/bohr). This is by construction: the H-H side never enters the sort and eval sorts the two O-H sides, so H<->H symmetry is carried by the sort and not by the storage. The zero says nothing about interpolation error.",
+  "about": {
+    "what": "instrument",
+    "name": "(O,H,H) table sort kink"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation2, on record 2026-09-02. Shipped 65 x 65 x 49 table, composed potential. Bit-identity of value and gradient across H<->H was shown on one staked asymmetric geometry (O-H sides 1.6 and 2.9 bohr).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5309ffac2a3996b31b0d06f982580d4edfbd617245b285a8fb43f1492280dc4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION2_RESULTS.md",
+          "at": "line 238"
+        }
+      },
+      "how": "the report says: here the H-H side never enters the sort and the table is exactly symmetric in the only pair that does, so the composed potential has no kink at all."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation2 S2",
+    "label": "section"
+  }
+}

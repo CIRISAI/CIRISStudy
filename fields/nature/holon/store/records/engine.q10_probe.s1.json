@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q10_probe.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "Of 84 planned configurations, 49 gave usable readings, 20 were refused by the engine, 7 timed out at 900 s, and 8 were never attempted because of the 3 h outer cap. The 8 never attempted are the whole N=12 U=16 column plus N=12 U=4 at χ=256, and the 7 timeouts are N=10/12 at χ=256. So the sweep does not reach the operating point that §1's scope targets.",
+  "about": {
+    "what": "method",
+    "name": "probe sweep coverage"
+  },
+  "when": "CIRISHolon, engine.q10_probe, on record 2026-08-26. Probe sweep run detached with a 900 s per-config timeout and a 3 h outer cap (rc=124); log output/q10/probe12.log.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "098f5dd20c6d8582c0051aa2fee864b8e4cf45a8a5e3955c5e37ad73e30d81ee"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q10_PROBE_RESULTS.md",
+          "at": "line 21"
+        }
+      },
+      "how": "the report says: The 8 never attempted are systematic, not random**: the entire N=12 U=16 column plus N=12 U=4 χ=256 — the most expensive corner."
+    }
+  ],
+  "native": {
+    "id": "engine.q10_probe S1",
+    "label": "section"
+  }
+}

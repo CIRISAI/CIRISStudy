@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.cryo_ho.s28",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T08:18:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "Sim::pbc_ok returned true at half-edges of 8.00, 4.50 and 1.90 bohr, though the H–H table reaches 10.240 bohr. By the code, list_cutoff is zero here because the pair table's support is not counted. For that reason ARM 3's engine-side pressure column is not usable.",
+  "about": {
+    "what": "instrument",
+    "name": "Sim::pbc_ok guard"
+  },
+  "when": "CIRISHolon, conformance.atomworld.cryo_ho, on record 2026-09-02. H–H pair scene with no three-body, far or truncation sector; periodic boxes at a=8.00, 4.50 and 1.90.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a4d1399c9da7689f8b3a15741d1d14552a400628ec880264d1161d61655cd556"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/CRYO_HO_RESULTS.md",
+          "at": "line 567"
+        }
+      },
+      "how": "the report says: it is\nwhy ARM 3's engine-side pressure column is not usable and why `P₂D` is the primary\nreading."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.cryo_ho S28",
+    "label": "section"
+  }
+}

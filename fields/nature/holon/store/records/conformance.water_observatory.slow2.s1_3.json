@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.slow2.s1_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-25T10:29:45-05:00",
+  "harvested": "2026-12-17",
+  "says": "The integration kill fired: F (λ = 10) scored 0.684 on PS-3, below the 0.9 bar. E (SPIB) scored 0.254 on PS-3 and also failed. Both are marked NOT READ, so C3 is not readable.",
+  "about": {
+    "what": "instrument",
+    "name": "F integrated arm and SPIB PS-3 plants"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.slow2, on record 2026-09-25. PS-3 plant on SLOW-1's synthetic walk, training seed 0, frozen settings; F at λ = 10. The prereg notes give these scores from the dry run, and the real run repeated the plants with the same seeds.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d2917102e182063671e7de3a0a73edb39e0126fc523b868f78709d409f6ab227"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/SLOW2_RESULTS.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: F fails **PS-3** (0.684 < 0.9)"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.slow2 S1",
+    "label": "section"
+  }
+}

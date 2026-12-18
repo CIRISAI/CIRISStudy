@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.landscape.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-13T22:03:39-06:00",
+  "harvested": "2026-12-17",
+  "says": "The hand-written kernel matched the referee bit for bit on all 443 calls of the 24 pinned scripts, with 0 differing. This is the G-LS1 gate, marked GREEN.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel_landscape.wasm"
+  },
+  "when": "CIRISHolon, engine.kernel.landscape, on record 2026-12-13. Run on the 24 pinned scripts, after every call, on the rerun after amendment 2.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d457873c329168f03f475570e7e14af6d0f985974fa636f15901f62b6e8bb3eb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/LANDSCAPE_RESULTS.md",
+          "at": "line 30"
+        }
+      },
+      "how": "the report says: 443 calls of 24 scripts, 0 differing"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.landscape S1",
+    "label": "section"
+  }
+}

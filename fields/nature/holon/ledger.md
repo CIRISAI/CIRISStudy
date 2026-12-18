@@ -2,7 +2,7 @@
 
 Written by `harness/ledger.py` from `CIRISAI/CIRISHolon` at `fd430a564803`. Code only. It says what there is, and never that a question is answered.
 
-35 questions. 113 reports of the experiments on their paths, 103 of them read, 1417 statements. Ties to questions: not looked for yet. Rules compared with results: not looked for yet.
+35 questions. 113 reports of the experiments on their paths, 112 of them read, 1504 statements. Ties to questions: not looked for yet. Rules compared with results: not looked for yet.
 
 Reached by the group's own links, and so on every question's path: 109 documents.
 
@@ -18,10 +18,10 @@ Reached by the group's own links, and so on every question's path: 109 documents
 | A14: Prove the common microscopic rule induces the sector operators | A9 A10 A11 A12 | 3 | 3 | 0 | 3 of 3 | 37 | not looked for | not looked for | not looked for |
 | A1: Factor spin rotations | nothing | 5 | 1 | 1 | 2 of 2 | 24 | not looked for | not looked for | not looked for |
 | A2: stream occupation tiles | nothing | 7 | 1 | 3 | 4 of 4 | 41 | not looked for | not looked for | not looked for |
-| A3: reuse contact factors | nothing | 4 | 4 | 0 | 1 of 4 | 9 | not looked for | not looked for | not looked for |
+| A3: reuse contact factors | nothing | 4 | 4 | 0 | 4 of 4 | 35 | not looked for | not looked for | not looked for |
 | A4: Contract deeper opposite-pair returns including re-scattering | A1 A2 A3 | 6 | 2 | 1 | 9 of 9 | 100 | not looked for | not looked for | not looked for |
 | A5: bound the omitted graph without storing it | nothing | 7 | 6 | 0 | 7 of 7 | 138 | not looked for | not looked for | not looked for |
-| A6: Certify the tagged response and both derivatives within `1e-6` across the four boxes | A4 A5 | 7 | 2 | 0 | 6 of 7 | 77 | not looked for | not looked for | not looked for |
+| A6: Certify the tagged response and both derivatives within `1e-6` across the four boxes | A4 A5 | 7 | 2 | 0 | 7 of 7 | 85 | not looked for | not looked for | not looked for |
 | A7: Derive separate controlled reductions for charged insertion and transverse links | A4 A5 A12 | 6 | 2 | 2 | 3 of 3 | 57 | not looked for | not looked for | not looked for |
 | A8: Replay exact references, planted faults and independent kernel checks | A6 A7 | 7 | 6 | 0 | 7 of 7 | 91 | not looked for | not looked for | not looked for |
 | A13: Control volume, momentum, long-time and continuum limits and their order | A11 A12 | 8 | 7 | 1 | 10 of 10 | 146 | not looked for | not looked for | not looked for |
@@ -32,13 +32,13 @@ Reached by the group's own links, and so on every question's path: 109 documents
 | B2: HAND-9 kept reader | nothing | 12 | 2 | 9 | 3 of 3 | 27 | not looked for | not looked for | not looked for |
 | B3: PARTNER-SPEED-1 line D | nothing | 12 | 2 | 9 | 3 of 3 | 27 | not looked for | not looked for | not looked for |
 | B4: Derive how the walk selects and holds the one-price strength | B1 B2 B3 F3 | 4 | 3 | 0 | 8 of 8 | 63 | not looked for | not looked for | not looked for |
-| F3: derive the local speed-turning contact | nothing | 4 | 1 | 0 | 2 of 3 | 19 | not looked for | not looked for | not looked for |
-| B7: derive gauge constraints and dynamics | A9 A10 | 8 | 4 | 3 | 3 of 5 | 36 | not looked for | not looked for | not looked for |
+| F3: derive the local speed-turning contact | nothing | 4 | 1 | 0 | 3 of 3 | 28 | not looked for | not looked for | not looked for |
+| B7: derive gauge constraints and dynamics | A9 A10 | 8 | 4 | 3 | 5 of 5 | 57 | not looked for | not looked for | not looked for |
 | B8: Track an independent gapless transverse pole and damping | A8 A13 A14 B7 B17 | 7 | 6 | 0 | 7 of 7 | 81 | not looked for | not looked for | not looked for |
 | B9: extract temporal and spatial coefficients | A8 A13 A14 B6 B17 B5 | 5 | 4 | 0 | 4 of 4 | 61 | not looked for | not looked for | not looked for |
 | B10: extract electric and magnetic stiffnesses | A8 A13 A14 B7 B17 | 6 | 4 | 0 | 4 of 4 | 41 | not looked for | not looked for | not looked for |
-| B11: verify Ward identities including contact terms | A8 A13 A14 B7 B17 | 4 | 3 | 0 | 3 of 4 | 48 | not looked for | not looked for | not looked for |
-| B12: Test axes, diagonals and reflections | B5 B8 | 8 | 5 | 1 | 5 of 6 | 58 | not looked for | not looked for | not looked for |
+| B11: verify Ward identities including contact terms | A8 A13 A14 B7 B17 | 4 | 3 | 0 | 4 of 4 | 61 | not looked for | not looked for | not looked for |
+| B12: Test axes, diagonals and reflections | B5 B8 | 8 | 5 | 1 | 6 of 6 | 68 | not looked for | not looked for | not looked for |
 | B13: Evaluate `Zx ZE − ZB Zt` across volumes | B4 B9 B10 B11 B12 B15 | 6 | 6 | 0 | 6 of 6 | 74 | not looked for | not looked for | not looked for |
 | B15: relate the physical cone to the microscopic signal bound in common units | B5 B8 | 5 | 1 | 3 | 1 of 1 | 12 | not looked for | not looked for | not looked for |
 | B14: establish equality for all relevant species in the limit | B4 B9 B10 B11 B12 B15 B13 | 5 | 3 | 2 | 3 of 3 | 112 | not looked for | not looked for | not looked for |

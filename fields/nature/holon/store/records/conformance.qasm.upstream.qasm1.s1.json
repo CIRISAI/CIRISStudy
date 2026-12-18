@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.upstream.qasm1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:35:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "Q1's generator crashed before any reading because it drew ccx at n = 2. An arity guard was added before any Q1 circuit was adjudicated. The report says Q2 and Q3 ran under the frozen code and stand.",
+  "about": {
+    "what": "method",
+    "name": "Q1 circuit generator"
+  },
+  "when": "CIRISHolon, conformance.qasm.upstream.qasm1, on record 2026-09-01. Before Q1 adjudication. The report does not say whether the Q4 arms ran under the frozen code.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f52c1e962ae6a6867c7b8d9301facfd5fb594edc6ed8b8dc9d3f5ca46796b04e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/upstream/QASM1_RESULTS.md",
+          "at": "line 18"
+        }
+      },
+      "how": "the report says: Q1's generator crashed pre-reading (ccx drawn at n = 2); an arity guard was added before any Q1 circuit was adjudicated."
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.upstream.qasm1 S1",
+    "label": "section"
+  }
+}

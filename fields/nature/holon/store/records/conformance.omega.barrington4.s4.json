@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington4.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T20:55:55-06:00",
+  "harvested": "2026-12-17",
+  "says": "Exact BFS in Cyc<32> gave Q_8 (order 8, derived series 8,2,1) on the full 4-grid and 2O (order 48, series 48,24,8,2,1) on the axis-only 8-grid. For the full 8-grid, tr(U(4,4,4)) has e = 1 and the cap-60 BFS returned None. For the 32-grid, w = y x y^-1 x has tr(w).e = 1 and [w, c w c^-1] != I_2.",
+  "about": {
+    "what": "instrument",
+    "name": "1-thing frame groups"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington4, on record 2026-12-08. Exact Cyc<32> arithmetic.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "15a7cbd3a1803193c2353422dbf5e15dc13fcfea693a35db037dc4d140647191"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON4_RESULTS.md",
+          "at": "line 41"
+        }
+      },
+      "how": "the report says: `w = y x y^-1 x` has `tr(w).e = 1` with `[w, c w c^-1] != I_2` -> dense non-solvable `SU(2)`"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington4 S4",
+    "label": "section"
+  }
+}

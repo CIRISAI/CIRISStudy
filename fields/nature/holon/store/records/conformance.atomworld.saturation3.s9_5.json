@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s9_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "In the pairwise probe, warm starting saved 6.9% of Davidson iterations on (O,O,O) (579 to 539, undiluted). The per-step counts were 117→96, 113→111, 97→96, 121→96 and 131→140. The last step was a slowdown. This is not directly comparable to the generator rows.",
+  "about": {
+    "what": "method",
+    "name": "warm start, pairwise probe"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. (O,O,O), 207,025 determinants, five geometry pairs, s3_warm_probe; iterations, not wall-clock.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 326"
+        }
+      },
+      "how": "the report says: per step: 117→96, 113→111, 97→96, 121→96, 131→**140** — the last one is a *slowdown*, at the largest step."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S9",
+    "label": "section"
+  }
+}

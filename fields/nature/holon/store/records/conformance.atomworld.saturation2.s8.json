@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation2.s8",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T23:51:30-05:00",
+  "harvested": "2026-12-17",
+  "says": "The (O,H,H) table is generated natively and committed as a text artifact of raw IEEE-754 bit patterns, not built at page load. A test recomputes a staked subset of nodes and requires bit-identity.",
+  "about": {
+    "what": "method",
+    "name": "table filling and fence"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation2, on record 2026-09-02. One (O,H,H) point is 441 determinants and about 50 ms.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5309ffac2a3996b31b0d06f982580d4edfbd617245b285a8fb43f1492280dc4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION2_RESULTS.md",
+          "at": "line 218"
+        }
+      },
+      "how": "the report says: `tests/water.rs` recomputes a staked subset of the committed nodes through the crate's own solver, today, and requires **bit-identity**"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation2 S8",
+    "label": "section"
+  }
+}

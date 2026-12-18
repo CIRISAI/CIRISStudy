@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.seam.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-04T13:38:08-05:00",
+  "harvested": "2026-12-17",
+  "says": "G0 passed on one node: 665,856 determinants solved in 264.8 wall-seconds on 32 threads, under the 900 staked, so all eight nodes were admitted. G1 passed. G2 passed on 8 of 8 nodes and G3 passed exactly (bit-identical) on 8 of 8 nodes.",
+  "about": {
+    "what": "instrument",
+    "name": "G0-G3 gates"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.seam, on record 2026-09-04. G0 is one node (R_FF 8.0 A per the plan), 32 threads, one device class, 7177 processor-seconds. G2 and G3 cover all eight nodes, 2.6 to 8.0 A, solved on the host.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "dffad958b181de417a59ba98c1f84a64e7a22f3c3bcc1d748857124e103f5203"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/SEAM_RESULTS.md",
+          "at": "line 24"
+        }
+      },
+      "how": "the report says: 665,856 determinants, `E = -295.8101104595` Ha, residual `8.5e-11`, 143 Davidson iterations, **264.8 wall-seconds** on 32 threads (7177 processor-seconds), under the 900 staked"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.seam S1",
+    "label": "section"
+  }
+}

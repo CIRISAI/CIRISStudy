@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.longrange.s20_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:38:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "engine/ci-gates.sh builds and tests crates but never builds holon-render's examples, so neither the instrument nor waterquench_traj.rs is compiled by CI.",
+  "about": {
+    "what": "instrument",
+    "name": "CI build coverage of examples"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.longrange, on record 2026-09-01. A reading of ci-gates.sh; the report gives no date.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a0ca97a088b70055953f4d1b7cb2bfa2c1faa118cb686a9e88f64e3ebaa286cf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/LONGRANGE_RESULTS.md",
+          "at": "line 385"
+        }
+      },
+      "how": "the report says: `engine/ci-gates.sh` builds and tests\ncrates but never builds `holon-render`'s examples"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.longrange S20",
+    "label": "section"
+  }
+}

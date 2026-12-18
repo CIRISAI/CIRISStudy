@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.saturation3.s3_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-09-01T16:24:28-05:00",
+  "harvested": "2026-12-17",
+  "says": "The hardcoded 1e-10 direction threshold in davidson_eigh is deliberately left unchanged. The report argues that moving it would shift the last bits of every energy. SATURATION-2's committed table is gated on bit-identity, so the change would cost a 105,105-node regeneration.",
+  "about": {
+    "what": "method",
+    "name": "davidson_eigh threshold left unchanged"
+  },
+  "when": "CIRISHolon, conformance.atomworld.saturation3, on record 2026-09-01. Argued. No run with a changed threshold is reported.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7789b0ebcc91a70582931814c87a2d7e2713a559ec39e85da609368cf08e3779"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/SATURATION3_RESULTS.md",
+          "at": "line 70"
+        }
+      },
+      "how": "the report says: Moving the threshold would shift every energy's last bits, and SATURATION-2's committed table is gated on bit-identity, so the fix would cost a 105,105-node regeneration to buy a word."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.saturation3 S3",
+    "label": "section"
+  }
+}

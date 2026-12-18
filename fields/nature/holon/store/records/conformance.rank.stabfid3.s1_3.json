@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid3.s1_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T20:22:10-06:00",
+  "harvested": "2026-12-17",
+  "says": "The first kernel's n = 8 run took 1,202.48 s (3.475 × 10¹⁰ states/s). That is 2.48 s over the frozen 1200 s wall cap. The plan lists runtime > 1200 s as a kill. The report still labels the outcome branch (b).",
+  "about": {
+    "what": "instrument",
+    "name": "stabfid3_cuda.cu n = 8 run"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid3, on record 2026-11-28. First kernel (stabfid3_cuda.cu), n = 8 exhaustion of 41.78T states on one RTX 4090 laptop GPU; the frozen wall bar was <= 1200 s.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fdf21bb670400c87e9fdba06e1c48640b0717a8864c24eabf5a5c074efec16f8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID3_RESULTS.md",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: wall = **`1,202.48 s`** (`3.475 × 10¹⁰` states/s)"
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid3 S1",
+    "label": "section"
+  }
+}

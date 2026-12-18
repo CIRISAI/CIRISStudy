@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid2.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-11-28T18:50:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "The report projects about 8 minutes per 8-qubit Clifford magic state on this GPU, since |STAB_8| is 514 times larger than at n = 7. This is scaled from n = 7 and no n = 8 run is reported.",
+  "about": {
+    "what": "method",
+    "name": "n = 8 projection"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid2, on record 2026-11-28. Assumes n = 7 throughput carries over to n = 8 on the same single GPU.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "eea3da4e400fcb53a18eb6067bead9de0996330e831c34372533ab5ac77d1753"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID2_RESULTS.md",
+          "at": "line 34"
+        }
+      },
+      "how": "the report says: `514×` larger than `n = 7` → **`~8 minutes` per 8-qubit Clifford magic state** on this single RTX 4090 GPU"
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid2 S3",
+    "label": "section"
+  }
+}

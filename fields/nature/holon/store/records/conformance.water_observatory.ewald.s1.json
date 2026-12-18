@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.ewald.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-05T11:05:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "E2 and E3 pass. The Madelung energy per ion pair is -1.747564590826 against -1.747564594633 (miss 3.8e-9, bar 1e-6). The worst relative force error against central differences is 2.23e-9 (bar 1e-7), and the forces sum to 2.3e-16 against a largest force of 1.69e-3 (ratio 1.4e-13, bar 1e-12).",
+  "about": {
+    "what": "instrument",
+    "name": "ewald.rs lattice sum"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.ewald, on record 2026-09-05. Ewald module at eps=1e-8. E2: rocksalt cell, 12 real pairs, 15,624 wave-vectors. E3: the E1 four-water scene in a 20-bohr cell, central differences at h = 1e-4 bohr, and the relative bar applies per component where |F| > 1e-10 (the plan's restriction; the report does not restate it).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f2e90c4ff05eb0b45c835002272a25f4d07f1b5e2cde129bb823021ec0e646ee"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/EWALD_RESULTS.md",
+          "at": "line 27"
+        }
+      },
+      "how": "the report says: worst relative `2.23e-9` (stake 1e-7), force sum `2.3e-16` against max `1.69e-3` (ratio `1.4e-13`, stake 1e-12)"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.ewald S1",
+    "label": "section"
+  }
+}

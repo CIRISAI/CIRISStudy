@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.workloads1.s1_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-09T14:03:58-06:00",
+  "harvested": "2026-12-17",
+  "says": "In the standalone Box lane harness, the per-frame checkpoint takes 94.46% of wall time at n=64 and 87.15% at n=256. The branch is B-HIGH.",
+  "about": {
+    "what": "instrument",
+    "name": "Box lane per-frame checkpoint"
+  },
+  "when": "CIRISHolon, conformance.omega.workloads1, on record 2026-12-09. Single GPU (RTX 4090 laptop), S=4 slabs, standalone workloads_box_halo harness, under the disclosed 0x24 software cap.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4e864e0982a590fd7be04fb35880188c628553a929c128d651c5cbe292b74945"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/WORKLOADS1_RESULTS.md",
+          "at": "line 66"
+        }
+      },
+      "how": "the report says: `ckpt = 2.6848 ms` (`94.46 %`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.workloads1 S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington2.s1_7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T15:32:18-06:00",
+  "harvested": "2026-12-17",
+  "says": "A static input-independent gate tape (93 instructions at depth 2, 381 at depth 3) evaluates NAND_2 on 16/16 inputs and NAND_3 on 256/256 inputs with 0 error in exact arithmetic. In the f64 sweep, depth 2 meets the bar (8g)^2 on 16/16 inputs for g in {0.01, 0.02, 0.05}. Depth 3 is only reported beside it, with no bar.",
+  "about": {
+    "what": "instrument",
+    "name": "static-tape NAND tree"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington2, on record 2026-12-08. Arm E in exact Z[zeta^4][1/2]. Arm S over G_C4 = {0.01, 0.02, 0.05}, graded at depth 2 only. Carrier has spatial coordinates dropped. The gate clock and pairwise routing are owed to BARRINGTON-3.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8c1d29c42ab746e507ed00b8b1fab339a0768f60953eeab0c888acd85f83b3f6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON2_RESULTS.md",
+          "at": "line 17"
+        }
+      },
+      "how": "the report says: evaluates `NAND_2` on `16/16` inputs and `NAND_3` on `256/256` inputs with `0` error in exact `Z[zeta^4][1/2]` (Arm E)"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington2 S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.s1r.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-02T14:03:35-06:00",
+  "harvested": "2026-12-17",
+  "says": "Gate R1 passed: the kernel's read scheduled by a word matched the referee bit for bit. All 6 of 6 gates were green.",
+  "about": {
+    "what": "instrument",
+    "name": "S1R kernel read (a0_read1r.wat)"
+  },
+  "when": "CIRISHolon, engine.kernel.s1r, on record 2026-12-02. Run 2026-12-02 on the joined kernel, against the referee read1r.rs and pins1r.json. The report does not say which words R1 used.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6722997062ce89e1611ab088fb7f1872086558c2844f50454124f73271144803"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/S1R_RESULTS.md",
+          "at": "line 8"
+        }
+      },
+      "how": "the report says: The kernel carries a read scheduled by a word, bit for bit with the referee"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.s1r S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington4_kernel.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-09T09:03:46-06:00",
+  "harvested": "2026-12-17",
+  "says": "Across the 19 records, kernel mode moves only two f64 fields from platform mode. R2 stinespring_max_err goes from 9.141618e-17 to 8.441529e-17 (-7.0e-18). R5 z3_order_3_err goes from 1.554312e-15 to 1.460270e-15 (-9.4e-17).",
+  "about": {
+    "what": "instrument",
+    "name": "kernel vs platform f64 fields"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington4_kernel, on record 2026-12-09. Kernel mode against platform mode on the 19 records; the K2 list has 143 kernel transcendental arguments, none of sin/cos with |x| > 20.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "60bb7e905e0a2b8b48d8e4d1a8aff1f4670c4c4460dce7cfd1a0c9a3a5090f77"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON4_KERNEL_RESULTS.md",
+          "at": "line 110"
+        }
+      },
+      "how": "the report says: Two `f64` fields of the 19 records move, and nothing else:"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington4_kernel S7",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.rung1.s11",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:21:38-05:00",
+  "harvested": "2026-12-17",
+  "says": "The de4_on onset is roundoff-scale: first nonzero vz at frame 4221 (atom 3, −1.9e-21), first off-plane position at frame 4234 (1.0e-12), though the summary table gives frame 4230. It reaches 8e-6 bohr at frame 6000, 8.28 bohr at frame 10000 with 12 of 12 atoms off plane, and 10.44 bohr at frame 19999. de4_on.log shows dE4 solves at 0 at frame 4000 and 139 at frame 6000.",
+  "about": {
+    "what": "instrument",
+    "name": "de4_on out-of-plane growth"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.rung1, on record 2026-09-02. de4_on seed 0x…5422, 20,000 frames. Comparison arms checked: 8 fenced, de4_off and hydrogen 0x…5421, all bit-exact in the plane.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "16a54d8757d66a04e4e05bdeafb80845da2e576f73966217156da8cab86fea3b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/RUNG1_RESULTS.md",
+          "at": "line 254"
+        }
+      },
+      "how": "the report says: first nonzero `vz` | frame **4221**, atom 3, `vz = −1.9e-21`"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.rung1 S11",
+    "label": "section"
+  }
+}

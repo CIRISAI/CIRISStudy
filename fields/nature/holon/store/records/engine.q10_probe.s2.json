@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q10_probe.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "The fence value varied from 2.119e-23 to 7.332e-03 across the 49 usable readings, a span of 3.46e20. It was UP (≥ 1e-3) in 6 of 49, at (8,0,16), (8,1,16), (8,4,16), (8,16,8), (10,1,16) and (10,16,8), and DOWN elsewhere. The VOID condition of §9.1 and K2 do not fire.",
+  "about": {
+    "what": "instrument",
+    "name": "spectrum-floor fence"
+  },
+  "when": "CIRISHolon, engine.q10_probe, on record 2026-08-26. 49 usable readings of the 84-config sweep, N=8 and N=10 for the UP cases; N=12 is largely missing.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "098f5dd20c6d8582c0051aa2fee864b8e4cf45a8a5e3955c5e37ad73e30d81ee"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q10_PROBE_RESULTS.md",
+          "at": "line 35"
+        }
+      },
+      "how": "the report says: The staked threshold is crossed, in both directions, on both N=8 and N=10"
+    }
+  ],
+  "native": {
+    "id": "engine.q10_probe S2",
+    "label": "section"
+  }
+}

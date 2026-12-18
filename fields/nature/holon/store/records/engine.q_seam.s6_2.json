@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.q_seam.s6_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T22:44:52-05:00",
+  "harvested": "2026-12-17",
+  "says": "Fixing the stopping rule left the results unchanged to every printed digit, so the bug was not the cause of the gate firing.",
+  "about": {
+    "what": "instrument",
+    "name": "dense.rs fix"
+  },
+  "when": "CIRISHolon, engine.q_seam, on record 2026-08-26. After the fix: Frobenius-norm convergence plus a stagnation break.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c67f16b7d6c412e33207001fd76fb2954d4b3438923e2f5f74123478ea6cd08c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/Q_SEAM_RESULTS.md",
+          "at": "line 142"
+        }
+      },
+      "how": "the report says: the solver was already stagnating at its arithmetic floor."
+    }
+  ],
+  "native": {
+    "id": "engine.q_seam S6",
+    "label": "section"
+  }
+}

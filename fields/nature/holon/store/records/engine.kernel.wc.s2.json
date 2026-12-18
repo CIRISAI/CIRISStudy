@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.wc.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-07T19:35:23-06:00",
+  "harvested": "2026-12-17",
+  "says": "All ten planted faults, WP1 to WP10, were caught by the gates named for them. Some turned other gates red too: WP1 also turned WCG3 red, and WP4, named for WCG4, also turned WCG1 red.",
+  "about": {
+    "what": "instrument",
+    "name": "WC gates against plants WP1 to WP10"
+  },
+  "when": "CIRISHolon, engine.kernel.wc, on record 2026-12-07. Plants run through plantswc.mjs, plantswc_ref and plantswc_gpu.sh against the WC gates.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3754aa0a21ea5099d3e86fe8de90068f944465588bfaaf15899d162c07cfab61"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/WC_RESULTS.md",
+          "at": "line 34"
+        }
+      },
+      "how": "the report says: caught (WCG1 red too)"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.wc S2",
+    "label": "section"
+  }
+}

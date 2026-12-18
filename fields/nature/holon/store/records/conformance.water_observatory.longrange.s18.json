@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.longrange.s18",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:38:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "On a copy with one flipped byte and a byte-exact copy under an unlisted name, the manifest gate refused both with distinct reasons and admitted the pristine sibling. The gate is path-keyed, not digest-keyed.",
+  "about": {
+    "what": "instrument",
+    "name": "G3 manifest refusal"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.longrange, on record 2026-09-01. Plant P1 on hydrogen trajectory copies: byte at offset 6,000,000 flipped, 0x31 to 0x30. 1 of 3 parked files admitted, 2 refused.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a0ca97a088b70055953f4d1b7cb2bfa2c1faa118cb686a9e88f64e3ebaa286cf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/LONGRANGE_RESULTS.md",
+          "at": "line 322"
+        }
+      },
+      "how": "the report says: The gate **discriminates** rather than blanket-refusing: the pristine sibling in the same directory is admitted in the same pass."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.longrange S18",
+    "label": "section"
+  }
+}

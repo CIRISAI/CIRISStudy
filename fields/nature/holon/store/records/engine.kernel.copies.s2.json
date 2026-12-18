@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.copies.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-12-13T19:15:24-06:00",
+  "harvested": "2026-12-17",
+  "says": "The report puts G-C7's red down to the mirror work S1P lacks (five lane-lines a site against three in the last beat) and to the 256-byte site against S1P's 32, so the box spills out of the processor's cache where S1P's stays in it.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel_copies.wasm"
+  },
+  "when": "CIRISHolon, engine.kernel.copies, on record 2026-12-13. Scene's last beat, where two copies carry mirrors.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "882dfed93116912567fb570b514570296beeb4f818d9d15b78351287ab6c6e17"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/COPIES_RESULTS.md",
+          "at": "line 43"
+        }
+      },
+      "how": "the report says: A site of this tier is 256 bytes (four reals, four vectors, two lanes) against S1P's 32, so the box spills out of the processor's cache"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.copies S2",
+    "label": "section"
+  }
+}

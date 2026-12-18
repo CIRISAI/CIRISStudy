@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.s3.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-01T22:37:47-06:00",
+  "harvested": "2026-12-17",
+  "says": "Three gate scripts now check memory at 483 pages (was 482), since S3 adds one page. The pin files pins3.sha256 and pins2.sha256 were rewritten because kernel.wasm bytes changed when S3 was joined.",
+  "about": {
+    "what": "record",
+    "name": "gate scripts and pin files"
+  },
+  "when": "CIRISHolon, engine.kernel.s3, on record 2026-12-01. After the run.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bfa3174b590c16391f762942e6f448b4d2a42a5d796e0a74e07ee507613ed8d0"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/S3_RESULTS.md",
+          "at": "line 28"
+        }
+      },
+      "how": "the report says: `gate.mjs`, `gate3.mjs` and `gate2.mjs` check the memory at 483 pages (was 482): S3 adds one page."
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.s3 S3",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.mesh.lg.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T09:07:04-05:00",
+  "harvested": "2026-12-17",
+  "says": "The measured k = 1 witness rate equals W(b) exactly at all 7 charts, 81,920 probes per chart: 1, 1, 0.75, 0.4375, 0.234375, 0.12109375, and 0 at b = 64, which is vacuous by conservation.",
+  "about": {
+    "what": "world",
+    "name": "closure defect curve W(b)"
+  },
+  "when": "CIRISHolon, conformance.mesh.lg, on record 2026-09-02. L = 64, exhaustive fiber-move probes over every cell and every movable state, k = 1.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "24d380484fa00b17136ced25e4403cc6bba9bb0b32cfc6a122611af4847a6f86"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/mesh/LG_RESULTS.md",
+          "at": "line 168"
+        }
+      },
+      "how": "the report says: the measured `k = 1` defect **is** `1 − max(0,b−2)²/b²` at all 7 charts, **exactly**"
+    }
+  ],
+  "native": {
+    "id": "conformance.mesh.lg S7",
+    "label": "section"
+  }
+}

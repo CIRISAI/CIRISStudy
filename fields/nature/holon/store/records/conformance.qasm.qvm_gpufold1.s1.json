@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_gpufold1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-23T16:24:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "G1 was met: across 17,296 prefix comparisons (11,519 with a nonzero fold) the GPU fold gave the same struct as the S = 8 mesh, with 0 mismatches. The every-prefix CPU side was the mesh over the source's cached per-branch amplitudes. The 144 budgeted epsilon rows were folded over the source itself and were equal in every field, R_k bit for bit.",
+  "about": {
+    "what": "instrument",
+    "name": "GPU budgeted prefix fold"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_gpufold1, on record 2026-09-23. n in {12,16,20,24} x t in {16,20,24,28}, 16 instances, 9 epsilon rungs; parity_uniform was true on all 16 instances. The every-prefix CPU side used cached amplitudes.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0035d7753f8eb1f5ff3462dfa91fe7c5d8a2c5e9eb6921ed80a843a5c651690a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+          "at": "line 91"
+        }
+      },
+      "how": "the report says: G1's every-`k` CPU side is the mesh over the source's CACHED per-branch amplitudes, not over the source"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_gpufold1 S1",
+    "label": "section"
+  }
+}

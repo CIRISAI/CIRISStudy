@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.upstream.qasm1.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:35:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "Q1 (200 classical circuits, all routed Classical) and Q2 (200 Clifford circuits, all routed Tableau) read max error 0.0 against qiskit statevector probabilities. Q3 (100 magic-stratum circuits) also read max error 0.0, but 2 of the 100 had no T/Tdg and routed Tableau.",
+  "about": {
+    "what": "instrument",
+    "name": "holon-qasm tier implementations (Classical, Tableau, statevector)"
+  },
+  "when": "CIRISHolon, conformance.qasm.upstream.qasm1, on record 2026-09-01. Fresh random circuits generated at adjudication. The report gives no size limits; the plan bounds Q1 at n ≤ 10, depth ≤ 60, Q2 at n ≤ 8, depth ≤ 60, and Q3 at n ≤ 8 with no depth limit stated.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f52c1e962ae6a6867c7b8d9301facfd5fb594edc6ed8b8dc9d3f5ca46796b04e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/upstream/QASM1_RESULTS.md",
+          "at": "line 9"
+        }
+      },
+      "how": "the report says: max err **0.0** over 200 fresh Clifford circuits, all routed Tableau"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.upstream.qasm1 S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.freeze1.s1_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T20:22:13-06:00",
+  "harvested": "2026-12-17",
+  "says": "Stake S3 was MET: at 205 K the maximum dE_pot defect reduction was +8.30%, over the 5% bar and 4.0× the 300 K value of +2.07%. dE_kin rose from 0.00% at 300 K to +4.18% at 205 K.",
+  "about": {
+    "what": "model",
+    "name": "mW water 205 K freezing, network carriage on dE_pot and dE_kin"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.freeze1, on record 2026-11-28. Simulated 1,000-holon mW water, 205 K freezing vs 300 K liquid, 0.25 ps lag, factors_tool.py estimator, RTX 4090 float64.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5ba9de1a3f582a11d022d8e6c4b54bf6ea94285174d260d6a4c69b2b5b5c5938"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/FREEZE1_RESULTS.md",
+          "at": "line 13"
+        }
+      },
+      "how": "the report says: `dE_pot` max red = **`+8.30%`** (**`4.0×`** over `300 K`!)"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.freeze1 S1",
+    "label": "section"
+  }
+}

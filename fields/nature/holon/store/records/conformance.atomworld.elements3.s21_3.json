@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.elements3.s21_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-09-01T18:01:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report argues the anomaly is a property of the model and not a solver failure, because the FCI energy lies below the best single determinant, a variational upper bound: gallium by 3.794e-2 Ha, zinc by 4.149e-2 Ha. Zinc's solve misses the bar, so it only corroborates.",
+  "about": {
+    "what": "model",
+    "name": "Ga and Zn high-spin ground states"
+  },
+  "when": "CIRISHolon, conformance.atomworld.elements3, on record 2026-09-01. Discriminator is the smallest diagonal element of H in the same orbital basis. Ga residual 7.04e-11 passes the 1e-10 bar; Zn 2.72e-10 does not. Ge and Ca controls also lie below their bounds.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c73d316e1bea980f70703fee8754f2251f1427aa52f637c55c41c9eb45e6441a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/ELEMENTS3_RESULTS.md",
+          "at": "line 811"
+        }
+      },
+      "how": "the report says: above it means the solver missed, below means the answer is real."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.elements3 S21",
+    "label": "section"
+  }
+}

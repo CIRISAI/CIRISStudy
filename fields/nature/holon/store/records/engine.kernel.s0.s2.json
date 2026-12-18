@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.s0.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-12-01T19:39:25-06:00",
+  "harvested": "2026-12-17",
+  "says": "Branch (a) is taken: the kernel is the engine and S1 builds on it. A second compiled reading with wasm-opt and a no_std build is worth taking when S1 adds routines heavy enough for instruction selection to matter.",
+  "about": {
+    "what": "method",
+    "name": "branch decision (a)"
+  },
+  "when": "CIRISHolon, engine.kernel.s0, on record 2026-12-01. Rests on K1 to K7 and X1 to X3 being green, and on K8 showing the hand-written kernel no slower than the untuned compiled referee.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ba4b978eaa5dab2b488ea9acacb0a2ef1b3798ebba41735ff564bf68ab279d9c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/S0_RESULTS.md",
+          "at": "line 32"
+        }
+      },
+      "how": "the report says: a second compiled reading with `wasm-opt` and a `no_std` build is worth taking when S1 adds routines heavy enough for instruction selection to matter"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.s0 S2",
+    "label": "section"
+  }
+}

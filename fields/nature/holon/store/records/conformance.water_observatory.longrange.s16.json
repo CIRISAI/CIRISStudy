@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.longrange.s16",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:38:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "For CLASS-H, G1 to G8 pass (0/8 seeds fail G1). Its PRICE row passes only because no floor was staked. For CLASS-MIX-FENCED, G2 to G8 pass, with G2 passing because the worst-residual shift of 1.78x is inside the 2x band. Its G1 reads 0/8 failures but is marked not scored, and its PRICE gate fired (1021.5 s vs 1200 s), so the class is VOID.",
+  "about": {
+    "what": "instrument",
+    "name": "longrange_audit gates G1-G8 and price gate"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.longrange, on record 2026-09-01. 160,000 frames per class.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a0ca97a088b70055953f4d1b7cb2bfa2c1faa118cb686a9e88f64e3ebaa286cf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/LONGRANGE_RESULTS.md",
+          "at": "line 288"
+        }
+      },
+      "how": "the report says: PRICE** | PASS (no floor staked, §7.3a) | **VOID — FIRED (1021.5 s vs 1200 s floor)**"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.longrange S16",
+    "label": "section"
+  }
+}

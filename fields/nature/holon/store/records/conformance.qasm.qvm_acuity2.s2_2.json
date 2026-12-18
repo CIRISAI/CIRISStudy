@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_acuity2.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-09-23T17:02:36-05:00",
+  "harvested": "2026-12-17",
+  "says": "The likely cause of the two D misses is the one-sided Jacobi SVD's spectrum-dependent sweep count, which the MPS price does not model. The report says the cause is not isolated.",
+  "about": {
+    "what": "model",
+    "name": "MPS price"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_acuity2, on record 2026-09-23. Two of four D instances closed at χ = 16 cost 5× and 62× the dense wall against a price within 1.4×.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f3d54bdcbc0a7b72405255c1232fdb89b806323684eceeae100e16883c90e893"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_ACUITY2_RESULTS.md",
+          "at": "line 49"
+        }
+      },
+      "how": "the report says: The cause is not isolated. The likely one is the one-sided Jacobi SVD, whose sweep count depends on the spectrum"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_acuity2 S2",
+    "label": "section"
+  }
+}
