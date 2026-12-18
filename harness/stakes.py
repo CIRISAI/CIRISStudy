@@ -94,11 +94,6 @@ WRONG = {"type": "object", "additionalProperties": False, "required": ["wrong"],
     "type": "object", "additionalProperties": False, "required": ["label", "why"], "properties": {"label": S, "why": S}}}}}
 
 
-def rows(p):
-    with p.open(encoding="utf-8", newline="") as h:
-        return list(csv.DictReader(h, delimiter="\t"))
-
-
 class History:
     """A source's plans and reports as gather.py listed them, and when their words first came on record, on any pushed branch."""
 
@@ -108,33 +103,29 @@ class History:
         src = json.loads((folder / "source.json").read_text(encoding="utf-8")) if (folder / "source.json").exists() else {}
         remote = src.get("branch", "").rsplit("/", 1)[0] if "/" in src.get("branch", "") else ""
         self.refs = "--remotes=" + remote if remote else "--branches"         # what was pushed; a repository with no remote has its own branches
-        self.versions = collections.defaultdict(list)                         # the versions on the branch that was listed
-        for r in rows(folder / "changes.tsv"):
-            if r["what"] != "removed":
-                self.versions[r["path"]].append(r)
-        self.held = {v["sha256"] for vs in self.versions.values() for v in vs}
-        self.texts, self.blobs, self.cache = {}, {}, {}
+        self.head = self.listing["commit"]                                    # the commit that was listed, and so the one that is read
+        files = folder / "store" / "files.jsonl"
+        self.held = {json.loads(x)["digest"].split(":")[1] for x in files.read_text(encoding="utf-8").splitlines()} if files.exists() else set()
+        self.blobs, self.cache = {}, {}
 
     def git(self, *a, check=True):
         return subprocess.run(["git", "-C", str(self.dir), *a], capture_output=True, check=check).stdout
 
-    def text(self, v):
-        """One listed version, as written and with marks and spacing evened out. It has to be the bytes that were listed."""
-        if v["sha256"] not in self.texts:
-            b = self.git("show", "--end-of-options", "%s:%s" % (v["commit"], v["path"]))
-            if hashlib.sha256(b).hexdigest() != v["sha256"]:
-                raise ValueError("%s at %s is not the version that was listed" % (v["path"], v["commit"][:12]))
-            self.texts[v["sha256"]] = (b.decode("utf-8", "replace"), flow.plain(b.decode("utf-8", "replace"))[0])
-        return self.texts[v["sha256"]]
+    def now(self, path, sha256):
+        """A file as it was listed, as written. It has to be the bytes that were listed: the copy kept can differ."""
+        x = self.at(self.head, path)
+        if not x or x[0] != sha256:
+            raise ValueError("%s at %s is not the version that was listed" % (path, self.head[:12]))
+        return x[2]
 
     def at(self, commit, path):
-        """The file at a commit: its digest and its evened-out text. None if it is not there."""
+        """The file at a commit: its digest, its text with marks and spacing evened out, and its text as written. None if it is not there."""
         k = ("at", commit, path)
         if k not in self.cache:
             blob = self.git("rev-parse", "--verify", "-q", "%s:%s" % (commit, path), check=False).decode().strip()
             if blob and blob not in self.blobs:
                 b = self.git("cat-file", "blob", blob)
-                self.blobs[blob] = (hashlib.sha256(b).hexdigest(), flow.plain(b.decode("utf-8", "replace"))[0])
+                self.blobs[blob] = (hashlib.sha256(b).hexdigest(), flow.plain(b.decode("utf-8", "replace"))[0], b.decode("utf-8", "replace"))
             self.cache[k] = self.blobs[blob] if blob else None
         return self.cache[k]
 
@@ -218,10 +209,7 @@ def work(folder, only=None, foreign=None, seed=0):
             continue
         plans, room, cut = collections.OrderedDict(), CUT, 0
         for n, p in enumerate(e["expected"], 1):
-            v = h.versions[p["plan"]][-1]
-            if v["sha256"] != p["sha256"]:
-                raise ValueError("%s is not the version %s was listed with" % (p["plan"], i))
-            t = h.text(v)[0]
+            t = h.now(p["plan"], p["sha256"])
             cut += len(t) > room
             plans["p%d" % n] = (p["plan"], t[:room] + ("\n==== cut here: %d of %d characters are shown" % (room, len(t)) if len(t) > room else ""))
             room = max(0, room - len(t))
@@ -320,8 +308,8 @@ def record(h, e, c, recs, taken):
     """The comparison as the format writes it, with how it was sealed."""
     st = recs[c["statement"]]
     sealed, by, under = h.seal(c["path"], c["quote"], e["report"], said(st))
-    now = h.versions[c["path"]][-1]
-    was = h.at(under, c["path"])[0] if under else now["sha256"]         # the version that stood before the result, or the one read now
+    now = h.at(h.head, c["path"])
+    was = h.at(under, c["path"])[0] if under else now[0]                # the version that stood before the result, or the one read now
     where = "%s, in the words: %s" % (c["path"], c["quote"])
     i = "%s.vs.%s" % (c["statement"], flow.slug(c["clause"])[:40].strip("_") or hashlib.sha256(c["quote"].encode()).hexdigest()[:8])
     i = i[:120].rstrip("._")
@@ -330,7 +318,7 @@ def record(h, e, c, recs, taken):
     planned, finished = c["planned"], c["finished"]
     r = {"spec": "ciris/study/0", "type": "comparison", "id": i, "author": AUTHOR, "statement": {"record": c["statement"]},
          "stake": {"file": {"alg": "sha-256", "value": was}, "at": where} if was in h.held else {"place": {"repo": h.repo, "commit": under, "path": c["path"], "at": "in the words: " + c["quote"]}},
-         "clause": c["clause"], "expected": c["expected"], "chance": chance(c, h.text(h.versions[c["path"]][-1])[0]), "sealed": sealed,
+         "clause": c["clause"], "expected": c["expected"], "chance": chance(c, now[2]), "sealed": sealed,
          **({"sealed_by": by} if by else {}),
          "runs": {"planned": planned, "finished": finished} if planned >= 1 and finished >= 1 else
                  {"missing": "the plan gives no number of runs" if planned < 1 else "the plan calls for %d, and the statement does not say how many finished" % planned},

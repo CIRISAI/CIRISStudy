@@ -78,10 +78,10 @@ class Bank:
     def check(self, e):
         """{thing: (yes or no, what was found or what is lacking)} for one experiment."""
         h, out = self.h, collections.OrderedDict()
-        report = h.text(h.versions[e["report"]][-1])[0]
+        report = h.now(e["report"], e["report_sha256"])
         first = h.first(e["report"])
         plans = e["expected"] if isinstance(e["expected"], list) else []
-        text = "\n".join(h.text(h.versions[p["plan"]][-1])[0] for p in plans)
+        text = "\n".join(h.now(p["plan"], p["sha256"]) for p in plans)
         if not plans:
             out["sealed"] = (False, "no plan was found for it")
         else:
