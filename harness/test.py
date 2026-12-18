@@ -530,8 +530,8 @@ with tempfile.TemporaryDirectory() as t:
     say(1 < rounds < 60 and piles(t / "a") == piles(t / "b") and "disputed" in piles(t / "b").values() and planted(direct) == planted((t / "b" / "last.out").read_text()) != [],
         "answered by workflow agents, round by round, the steps end where they end when every call is paid for")
     say(sorted(one_go.calls) == sorted(by_rounds.calls), "and each call is made once, the same calls as before")
-    say({r["call"] for r in mine if r["event"] == "start"} == {r["call"] for r in mine if r["event"] == "end"} and json.loads((t / "b" / "plan.json").read_text())["by"]["claude"].endswith("with no tools"),
-        "every such call has a line before and a line after, and the plan says how Claude was called")
+    say({r["call"] for r in mine if r["event"] == "start"} == {r["call"] for r in mine if r["event"] == "end"} and (by := json.loads((t / "b" / "plan.json").read_text())["by"])["claude"].endswith("with no tools") and by["claude_code"],
+        "every such call has a line before and a line after, and the plan says how Claude was called, and by which Claude Code")
 
 with tempfile.TemporaryDirectory() as t:
     t = Path(t)

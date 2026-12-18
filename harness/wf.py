@@ -30,7 +30,7 @@ Four things differ from a paid call, and the plan of a run says so:
 
 The agent is defined in .claude/agents/study-reader.md. A session only knows the agents that were there when it started.
 """
-import argparse, collections, contextlib, hashlib, io, json, os, re, sys, threading, time
+import argparse, collections, contextlib, hashlib, io, json, os, re, subprocess, sys, threading, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -52,6 +52,14 @@ BY = {"claude": "a workflow agent in Claude Code, %s, with no tools" % AGENT, "o
                   "no limit on how much an agent writes", "a call costs no money, and is counted in tokens"]}
 
 paid, LOCK = flow.ask, threading.RLock()
+
+
+def version():
+    """Which Claude Code this is. What an agent is given, and what a journal holds, are its doing and can change with it."""
+    try:
+        return subprocess.run(["claude", "--version"], capture_output=True, text=True, timeout=20).stdout.strip() or "not known"
+    except (OSError, subprocess.SubprocessError):
+        return "not known"
 
 
 def read(p):
@@ -289,7 +297,7 @@ def next_(a, root=None, d=None):
     if not (d / "plan.json").exists():
         if not a.store:
             raise SystemExit("a new run needs --store")
-        p = flow.planned(a) | {"by": BY}
+        p = flow.planned(a) | {"by": BY | {"claude_code": version()}}
         if a.again:
             p["from"] = a.again
         (d / "plan.json").write_text(json.dumps(p, indent=1) + "\n", encoding="utf-8")
