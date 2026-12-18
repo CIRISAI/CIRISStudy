@@ -94,10 +94,16 @@ Where it stands on 2026-12-18, at CIRISHolon `fd430a56`:
 - The other three kinds of record were written from those statements on 2026-12-18, for $78.42. `harness/uses.py` ties a
   statement to a question: 186 uses for 32 of M4's 35 tasks. `harness/stakes.py` compares a rule of a plan with what was found:
   875 comparisons, 686 met and 116 missed of 821 scored, and none with a chance. `harness/links.py` ties statements of different
-  experiments: 787 links. Each has three readers and planted mistakes. The later readers refused about half of what the first
-  tied, and nobody has read the refusals: they are in `doubt.tsv` in each run's folder.
+  experiments: 787 links. Each has three readers and planted mistakes.
+- Those three stopped at a refusal. A later reader refused about half of what the first tied, without being shown a report, and
+  nothing more was done with it: 3,407 ties. The refusals leaned: 59% of the comparisons the first reader called missed and 42%
+  of those it called met, and 166 of the 167 pairs it called a contradiction. So the counts kept lean toward met, and toward
+  agreement. `harness/again.py` takes a refusal back to the report. It is built and priced, and has not been run.
 - The papers and linked notes on the path are listed apart, in `fields/nature/holon-documents/`: 20 documents, 125 statements,
   112 uses. $6.33.
+- CIRISHolon is on the page as a fourth mission, with ten studies that follow its folders. Their questions are drafts. No answer
+  has been drawn for them: `conclude.py` prices the ten at about $17. Four parts gave no result in the harvest, and two reports
+  have no statement, so two of the ten studies show a report still to be read.
 - A reader from another maker is held to no shape of answer. Its prompt has to say the form in words, and an answer in another
   form counts as none. The first run of `uses.py` lost every refusal that reader made, and the planted ties showed it.
 - `harness/bank.py` says whether an experiment can be taken in the day it ends: seven things, looked for by code. None of
@@ -146,6 +152,7 @@ it to a document. Proposed for the second: no.
 | `harness/ledger.py` | for each question: the experiments on its path, the reports read, and the statements, ties and rules on record. Code only |
 | `harness/bank.py` | says whether an experiment can be banked the day it ends: seven things, looked for by code, and which of them it lacks |
 | `harness/uses.py`, `harness/stakes.py`, `harness/links.py` | write `use`, `comparison` and `link` records from harvested statements. Three readers each, with planted mistakes. Direct calls, paid |
+| `harness/again.py` | the second look at what a later reader of those three refused. A senior reader answers the objection from the report, the two later readers read again with the report, and what is refused twice waits for a person. Direct calls, paid |
 | `harness/compare.py` | gives another challenger the statements an earlier run's challenger judged |
 | `harness/wf.py`, `.claude/agents/study-reader.md`, `.claude/skills/harvest-workflow/` | Claude's calls answered by workflow agents in a Claude Code session. Set aside: see the decisions above |
 | `harness/conclude.py` | draws a study's answer from its statements, with the evidence under each point |
@@ -190,7 +197,8 @@ None of these needs the network or costs money. The last four work from the loca
   call. Until then the store is empty of that run.
 - `uses.py`, `stakes.py` and `links.py` spend money, by direct calls. Each has `price FOLDER`, which makes no call, and
   `run NAME FOLDER --cap DOLLARS`. An answer is kept under its prompt, so a run that is stopped asks nothing twice. They need
-  `harness/.venv/bin/python`, and so does `bank.py`.
+  `harness/.venv/bin/python`, and so does `bank.py`. `again.py price NAME` and `again.py run NAME --cap DOLLARS` look again at
+  what a run of one of the three refused, and are paid the same way.
 - `flow.py run` and `batch.py run` spend money. `flow.py price` gives the cost of a direct run without a call. State it first, and set `--cap`. Claude writes and checks, called at Anthropic
   with the key kept for Study (`STUDY_ANTHROPIC_KEY` or `~/.study_ant_key`). The challenger and the third go through
   OpenRouter (`OPENROUTER_API_KEY` or `~/.openrouter_key`). Never print a key, copy it or write it to a file.
