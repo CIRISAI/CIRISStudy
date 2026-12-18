@@ -1,0 +1,465 @@
+{
+ "answers": [],
+ "asked": "STABFID-3 Results — Exact Zero-Float `n = 8` Stabilizer Fidelity on RTX 4090",
+ "commit": "f105cbeadbb90fb14ff18d6d95af45bdf3c17fa0",
+ "date": "2026-11-28T20:22:10-06:00",
+ "expected": [
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T18:50:38-06:00",
+   "last_changed": "2026-11-28T18:50:38-06:00",
+   "plan": "conformance/rank/STABFID3_PREREG.md",
+   "sha256": "1717ed0e8cdc3dcc9390452eaab78cee141935766501e03925265498adad693b"
+  },
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T18:50:38-06:00",
+   "last_changed": "2026-11-28T18:50:38-06:00",
+   "plan": "conformance/rank/STABFID3_AMENDMENT_1.md",
+   "sha256": "7186b068e7e7ccd675ccc34bd4947c4419b7f29bf6b9d74ad64cb5780f803145"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/rank/STABFID3_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "8",
+   "report": "conformance/rank/STABFID3_RESULTS.md",
+   "words": "1. Stake Verdict Summary"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "17",
+   "report": "conformance/rank/STABFID3_RESULTS.md",
+   "words": "2. Per-Dimension Breakdown (`|K_4^(3)⟩ ⊗ |K_4^(3)⟩`, `n = 8`)"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "32",
+   "report": "conformance/rank/STABFID3_RESULTS.md",
+   "words": "3. Warp-Shuffle + Hoisted `q_mask` Optimization (`stabfid3_fast_cuda.cu`)"
+  }
+ ],
+ "first_on_record": "2026-11-28T18:50:38-06:00",
+ "id": "conformance.rank.stabfid3",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/rank/STABFID3_RESULTS.md",
+ "report_sha256": "0ce2e4a981c7d7d54ae087a2476e7f07d3ed93273c6adebfb4db5f3efffb5c3b",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/rank/stabfid45_run.py",
+  "conformance/rank/stabfid45_rust_verify.sh"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "4090",
+    "at": "line 3",
+    "chance": 0.0604,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 1,
+    "number": "4090",
+    "places": 46,
+    "reach": "beside",
+    "shares": [
+     "stabfid"
+    ]
+   },
+   {
+    "as": "41780418451200",
+    "at": "line 71",
+    "chance": 0.0,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 5,
+    "number": "41780418451200",
+    "places": 8,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "12",
+    "at": "provenance.date",
+    "chance": 0.1567,
+    "files": 15,
+    "how": "same",
+    "in": "conformance/rank/bevins/upstream_qubit_T-m10-upper-15.json",
+    "line": 6,
+    "number": "12.0",
+    "places": 76,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1200",
+    "at": "line 8394",
+    "chance": 0.0604,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/shot/classes5.txt",
+    "line": 15,
+    "number": "1200",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "20736",
+    "at": "line 175",
+    "chance": 0.0172,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 15,
+    "number": "20736",
+    "places": 9,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1024",
+    "at": "line 1",
+    "chance": 0.0604,
+    "files": 7,
+    "how": "same",
+    "in": "conformance/rank/stab_align_n7_ledger.tsv",
+    "line": 26,
+    "number": "1024",
+    "places": 31,
+    "reach": "beside",
+    "shares": [
+     "stab"
+    ]
+   },
+   {
+    "as": "43180",
+    "at": "line 462",
+    "chance": 0.0172,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 27,
+    "number": "43180",
+    "places": 8,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "90555023360",
+    "at": "line 462",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 27,
+    "number": "90555023360",
+    "places": 6,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4096",
+    "at": "line 363",
+    "chance": 0.0604,
+    "files": 7,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 27,
+    "number": "4096",
+    "places": 46,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "136902082560",
+    "at": "line 177",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 28,
+    "number": "136902082560",
+    "places": 8,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "9216",
+    "at": "line 1",
+    "chance": 0.0604,
+    "files": 5,
+    "how": "same",
+    "in": "conformance/rank/stab_align_n7_ledger.tsv",
+    "line": 28,
+    "number": "9216",
+    "places": 13,
+    "reach": "beside",
+    "shares": [
+     "stab"
+    ]
+   },
+   {
+    "as": "68719476736",
+    "at": "line 175",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 29,
+    "number": "68719476736",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.5625",
+    "at": "line 22",
+    "chance": 0.1378,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/rank/stab_align_referee_cpp.txt",
+    "line": 39,
+    "number": "0.562",
+    "places": 13,
+    "reach": "beside",
+    "shares": [
+     "stab"
+    ]
+   },
+   {
+    "as": "1026",
+    "at": "line 7176",
+    "chance": 0.0604,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/shot/classes5.txt",
+    "line": 42,
+    "number": "1026",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "42866709330931200",
+    "at": "line 72",
+    "chance": 0.0,
+    "files": 5,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 42,
+    "number": "42866709330931200",
+    "places": 18,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 46,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 4,
+    "number": "41861703316480"
+   },
+   {
+    "line": 12,
+    "number": "132612"
+   },
+   {
+    "line": 13,
+    "number": "1.069"
+   },
+   {
+    "line": 15,
+    "number": "41.78"
+   },
+   {
+    "line": 15,
+    "number": "1202.48"
+   },
+   {
+    "line": 15,
+    "number": "3.475"
+   },
+   {
+    "line": 15,
+    "number": "2.48"
+   },
+   {
+    "line": 22,
+    "number": "32640"
+   },
+   {
+    "line": 22,
+    "number": "65280"
+   },
+   {
+    "line": 22,
+    "number": "130560"
+   },
+   {
+    "line": 23,
+    "number": "690880"
+   },
+   {
+    "line": 23,
+    "number": "5527040"
+   },
+   {
+    "line": 23,
+    "number": "22108160"
+   },
+   {
+    "line": 24,
+    "number": "3108960"
+   },
+   {
+    "line": 24,
+    "number": "198973440"
+   },
+   {
+    "line": 24,
+    "number": "1591787520"
+   },
+   {
+    "line": 25,
+    "number": "3212592"
+   },
+   {
+    "line": 25,
+    "number": "3289694208"
+   },
+   {
+    "line": 25,
+    "number": "52635107328"
+   },
+   {
+    "line": 25,
+    "number": "0.186"
+   },
+   {
+    "line": 26,
+    "number": "777240"
+   },
+   {
+    "line": 26,
+    "number": "25468600320"
+   },
+   {
+    "line": 26,
+    "number": "814995210240"
+   },
+   {
+    "line": 26,
+    "number": "3.554"
+   },
+   {
+    "line": 27,
+    "number": "5795521495040"
+   },
+   {
+    "line": 27,
+    "number": "36.892"
+   },
+   {
+    "line": 28,
+    "number": "17523466567680"
+   },
+   {
+    "line": 28,
+    "number": "356.653"
+   },
+   {
+    "line": 29,
+    "number": "17592186044416"
+   },
+   {
+    "line": 29,
+    "number": "804.684"
+   },
+   {
+    "line": 36,
+    "number": "257.89"
+   },
+   {
+    "line": 36,
+    "number": "4.66"
+   },
+   {
+    "line": 37,
+    "number": "7.05"
+   },
+   {
+    "line": 37,
+    "number": "804.68"
+   },
+   {
+    "line": 37,
+    "number": "114.20"
+   },
+   {
+    "line": 37,
+    "number": "3.37"
+   },
+   {
+    "line": 37,
+    "number": "356.65"
+   },
+   {
+    "line": 37,
+    "number": "105.82"
+   },
+   {
+    "line": 38,
+    "number": "1.620"
+   },
+   {
+    "line": 39,
+    "number": "1.90"
+   },
+   {
+    "line": 42,
+    "number": "42.87"
+   },
+   {
+    "line": 43,
+    "number": "1.62"
+   },
+   {
+    "line": 43,
+    "number": "14.3"
+   },
+   {
+    "line": 44,
+    "number": "3.06"
+   }
+  ],
+  "not_text": 18,
+  "numbers": 59,
+  "too_big": 0,
+  "too_short": 100
+ },
+ "verdict": ""
+}

@@ -1,0 +1,762 @@
+{
+ "answers": [],
+ "asked": "SELECTOR-5 — Landscape Sweep across all finite groups |G| <= 128",
+ "commit": "3b97c299cbda804166f1557944664e8c3d42064e",
+ "date": "2026-08-30T11:22:46-05:00",
+ "expected": {
+  "missing": "no plan was found for it"
+ },
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "7",
+   "report": "conformance/selector/SELECTOR5_RESULTS.md",
+   "words": "1. Executive Summary"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "11",
+   "report": "conformance/selector/SELECTOR5_RESULTS.md",
+   "words": "Key Findings:"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "36",
+   "report": "conformance/selector/SELECTOR5_RESULTS.md",
+   "words": "2. Gate-by-Gate Discrimination Metrics"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "50",
+   "report": "conformance/selector/SELECTOR5_RESULTS.md",
+   "words": "3. Scale-Indexed Monotonic Thinning"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "64",
+   "report": "conformance/selector/SELECTOR5_RESULTS.md",
+   "words": "4. Passing Fraction by Group Family"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "84",
+   "report": "conformance/selector/SELECTOR5_RESULTS.md",
+   "words": "5. Complete Inventory of Surviving Worlds (45 Groups)"
+  },
+  {
+   "kind": "section",
+   "label": "S7",
+   "line": "136",
+   "report": "conformance/selector/SELECTOR5_RESULTS.md",
+   "words": "6. Reproduction and Conformance Verification"
+  }
+ ],
+ "first_on_record": "2026-08-30T11:22:46-05:00",
+ "id": "conformance.selector.selector5",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/selector/SELECTOR5_RESULTS.md",
+ "report_sha256": "a5e85b8529b797533fd093a015e203431664bf374689e97563b26273dd47b258",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/selector/landscape_sweep.py",
+  "conformance/selector/test_landscape_sweep.py",
+  "conformance/selector/primary.py",
+  "conformance/selector/census.py",
+  "conformance/selector/heldout.py",
+  "conformance/selector/plants.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "0.7",
+    "at": "line 13",
+    "chance": 0.0016,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/selector/heldout.log",
+    "line": 40,
+    "number": "0.7000",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "100",
+    "at": "line 7",
+    "chance": 0.0214,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/selector/primary.log",
+    "line": 56,
+    "number": "100.0%",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1",
+    "at": "[0].order",
+    "chance": 0.0029,
+    "files": 8,
+    "how": "same",
+    "in": "conformance/selector/primary.json",
+    "line": 57,
+    "number": "1.000",
+    "places": 12102,
+    "reach": "beside",
+    "shares": [
+     "order"
+    ]
+   },
+   {
+    "as": "0.7",
+    "at": "line 13",
+    "chance": 0.0156,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/selector/heldout.log",
+    "line": 60,
+    "number": "0.700",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.6",
+    "at": "line 23",
+    "chance": 0.0016,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/selector/census.log",
+    "line": 74,
+    "number": "0.6000",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1",
+    "at": "counts.1",
+    "chance": 0.0003,
+    "files": 8,
+    "how": "same",
+    "in": "conformance/selector/census.json",
+    "line": 77,
+    "number": "1.0000",
+    "places": 12102,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.5",
+    "at": "line 18",
+    "chance": 0.0016,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/selector/census.log",
+    "line": 88,
+    "number": "0.5000",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.2",
+    "at": "line 10",
+    "chance": 0.0016,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/selector/heldout.log",
+    "line": 98,
+    "number": "0.2000",
+    "places": 7,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.1",
+    "at": "line 13",
+    "chance": 0.0016,
+    "files": 5,
+    "how": "same",
+    "in": "conformance/selector/census.log",
+    "line": 116,
+    "number": "0.1000",
+    "places": 22,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.8",
+    "at": "line 19",
+    "chance": 0.0016,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/selector/size_cost.log",
+    "line": 124,
+    "number": "0.8000",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 9,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 26,
+    "number": "10.47%"
+   },
+   {
+    "line": 27,
+    "number": "97.8%"
+   },
+   {
+    "line": 28,
+    "number": "0.3793"
+   },
+   {
+    "line": 40,
+    "number": "0.3953"
+   },
+   {
+    "line": 40,
+    "number": "0.6364"
+   },
+   {
+    "line": 40,
+    "number": "0.4877"
+   },
+   {
+    "line": 41,
+    "number": "0.9977"
+   },
+   {
+    "line": 41,
+    "number": "0.4336"
+   },
+   {
+    "line": 41,
+    "number": "0.9947"
+   },
+   {
+    "line": 41,
+    "number": "0.6039"
+   },
+   {
+    "line": 42,
+    "number": "0.6442"
+   },
+   {
+    "line": 42,
+    "number": "0.5704"
+   },
+   {
+    "line": 42,
+    "number": "0.8449"
+   },
+   {
+    "line": 42,
+    "number": "0.6810"
+   },
+   {
+    "line": 43,
+    "number": "0.1791"
+   },
+   {
+    "line": 43,
+    "number": "0.8182"
+   },
+   {
+    "line": 43,
+    "number": "0.3369"
+   },
+   {
+    "line": 43,
+    "number": "0.4773"
+   },
+   {
+    "line": 45,
+    "number": "0.3465"
+   },
+   {
+    "line": 45,
+    "number": "0.6107"
+   },
+   {
+    "line": 45,
+    "number": "0.4866"
+   },
+   {
+    "line": 45,
+    "number": "0.5417"
+   },
+   {
+    "line": 46,
+    "number": "0.1047"
+   },
+   {
+    "line": 46,
+    "number": "0.9778"
+   },
+   {
+    "line": 46,
+    "number": "0.2353"
+   },
+   {
+    "line": 56,
+    "number": "0.365"
+   },
+   {
+    "line": 56,
+    "number": "0.981"
+   },
+   {
+    "line": 56,
+    "number": "0.538"
+   },
+   {
+    "line": 56,
+    "number": "0.231"
+   },
+   {
+    "line": 56,
+    "number": "0.0385"
+   },
+   {
+    "line": 57,
+    "number": "0.603"
+   },
+   {
+    "line": 57,
+    "number": "0.638"
+   },
+   {
+    "line": 57,
+    "number": "0.224"
+   },
+   {
+    "line": 57,
+    "number": "0.1724"
+   },
+   {
+    "line": 58,
+    "number": "0.775"
+   },
+   {
+    "line": 58,
+    "number": "0.620"
+   },
+   {
+    "line": 58,
+    "number": "0.194"
+   },
+   {
+    "line": 58,
+    "number": "0.1318"
+   },
+   {
+    "line": 59,
+    "number": "0.770"
+   },
+   {
+    "line": 59,
+    "number": "0.691"
+   },
+   {
+    "line": 59,
+    "number": "0.141"
+   },
+   {
+    "line": 59,
+    "number": "0.0838"
+   },
+   {
+    "line": 59,
+    "number": "93.8%"
+   },
+   {
+    "line": 60,
+    "number": "0.998"
+   },
+   {
+    "line": 60,
+    "number": "0.644"
+   },
+   {
+    "line": 60,
+    "number": "0.179"
+   },
+   {
+    "line": 71,
+    "number": "0.3333"
+   },
+   {
+    "line": 72,
+    "number": "0.4839"
+   },
+   {
+    "line": 80,
+    "number": "0.1509"
+   },
+   {
+    "line": 88,
+    "number": "0.6667"
+   },
+   {
+    "line": 88,
+    "number": "1.1887"
+   },
+   {
+    "line": 89,
+    "number": "1.9591"
+   },
+   {
+    "line": 90,
+    "number": "1.8610"
+   },
+   {
+    "line": 90,
+    "number": "0.2500"
+   },
+   {
+    "line": 91,
+    "number": "0.7083"
+   },
+   {
+    "line": 91,
+    "number": "1.9387"
+   },
+   {
+    "line": 91,
+    "number": "0.5714"
+   },
+   {
+    "line": 92,
+    "number": "1.7662"
+   },
+   {
+    "line": 93,
+    "number": "1.8648"
+   },
+   {
+    "line": 94,
+    "number": "0.3750"
+   },
+   {
+    "line": 94,
+    "number": "2.2171"
+   },
+   {
+    "line": 95,
+    "number": "1.9796"
+   },
+   {
+    "line": 96,
+    "number": "2.2662"
+   },
+   {
+    "line": 97,
+    "number": "0.5926"
+   },
+   {
+    "line": 97,
+    "number": "0.2285"
+   },
+   {
+    "line": 97,
+    "number": "0.9091"
+   },
+   {
+    "line": 98,
+    "number": "0.6429"
+   },
+   {
+    "line": 98,
+    "number": "1.7958"
+   },
+   {
+    "line": 99,
+    "number": "2.1122"
+   },
+   {
+    "line": 99,
+    "number": "0.1667"
+   },
+   {
+    "line": 100,
+    "number": "0.6818"
+   },
+   {
+    "line": 100,
+    "number": "1.7197"
+   },
+   {
+    "line": 100,
+    "number": "0.1429"
+   },
+   {
+    "line": 101,
+    "number": "1.5716"
+   },
+   {
+    "line": 102,
+    "number": "1.7309"
+   },
+   {
+    "line": 103,
+    "number": "0.8333"
+   },
+   {
+    "line": 103,
+    "number": "1.2563"
+   },
+   {
+    "line": 103,
+    "number": "0.7500"
+   },
+   {
+    "line": 104,
+    "number": "2.3634"
+   },
+   {
+    "line": 105,
+    "number": "1.7972"
+   },
+   {
+    "line": 106,
+    "number": "0.5625"
+   },
+   {
+    "line": 106,
+    "number": "2.5102"
+   },
+   {
+    "line": 107,
+    "number": "2.3421"
+   },
+   {
+    "line": 108,
+    "number": "2.3422"
+   },
+   {
+    "line": 109,
+    "number": "2.1659"
+   },
+   {
+    "line": 110,
+    "number": "1.8168"
+   },
+   {
+    "line": 111,
+    "number": "2.0399"
+   },
+   {
+    "line": 112,
+    "number": "1.9324"
+   },
+   {
+    "line": 113,
+    "number": "2.5922"
+   },
+   {
+    "line": 114,
+    "number": "0.6923"
+   },
+   {
+    "line": 114,
+    "number": "1.6956"
+   },
+   {
+    "line": 114,
+    "number": "0.1250"
+   },
+   {
+    "line": 115,
+    "number": "2.3201"
+   },
+   {
+    "line": 115,
+    "number": "0.1111"
+   },
+   {
+    "line": 116,
+    "number": "0.7059"
+   },
+   {
+    "line": 116,
+    "number": "1.6614"
+   },
+   {
+    "line": 117,
+    "number": "0.7105"
+   },
+   {
+    "line": 117,
+    "number": "1.6487"
+   },
+   {
+    "line": 117,
+    "number": "0.0909"
+   },
+   {
+    "line": 118,
+    "number": "0.7143"
+   },
+   {
+    "line": 118,
+    "number": "2.2550"
+   },
+   {
+    "line": 118,
+    "number": "0.0833"
+   },
+   {
+    "line": 119,
+    "number": "0.7174"
+   },
+   {
+    "line": 119,
+    "number": "1.6290"
+   },
+   {
+    "line": 119,
+    "number": "0.0769"
+   },
+   {
+    "line": 120,
+    "number": "0.7200"
+   },
+   {
+    "line": 120,
+    "number": "1.9332"
+   },
+   {
+    "line": 120,
+    "number": "0.0714"
+   },
+   {
+    "line": 121,
+    "number": "0.8148"
+   },
+   {
+    "line": 121,
+    "number": "1.0091"
+   },
+   {
+    "line": 121,
+    "number": "0.9000"
+   },
+   {
+    "line": 122,
+    "number": "0.7222"
+   },
+   {
+    "line": 122,
+    "number": "2.1632"
+   },
+   {
+    "line": 122,
+    "number": "0.0667"
+   },
+   {
+    "line": 123,
+    "number": "0.7241"
+   },
+   {
+    "line": 123,
+    "number": "1.6082"
+   },
+   {
+    "line": 123,
+    "number": "0.0625"
+   },
+   {
+    "line": 124,
+    "number": "2.7542"
+   },
+   {
+    "line": 125,
+    "number": "2.4881"
+   },
+   {
+    "line": 126,
+    "number": "2.1355"
+   },
+   {
+    "line": 127,
+    "number": "2.5867"
+   },
+   {
+    "line": 127,
+    "number": "0.8667"
+   },
+   {
+    "line": 128,
+    "number": "3.2134"
+   },
+   {
+    "line": 129,
+    "number": "2.6606"
+   },
+   {
+    "line": 129,
+    "number": "0.9143"
+   },
+   {
+    "line": 130,
+    "number": "0.7917"
+   },
+   {
+    "line": 130,
+    "number": "2.4719"
+   },
+   {
+    "line": 131,
+    "number": "0.7258"
+   },
+   {
+    "line": 131,
+    "number": "1.6028"
+   },
+   {
+    "line": 131,
+    "number": "0.0588"
+   },
+   {
+    "line": 132,
+    "number": "0.7680"
+   },
+   {
+    "line": 132,
+    "number": "0.0672"
+   },
+   {
+    "line": 132,
+    "number": "0.9655"
+   }
+  ],
+  "not_text": 3,
+  "numbers": 143,
+  "too_big": 0,
+  "too_short": 355
+ },
+ "verdict": ""
+}

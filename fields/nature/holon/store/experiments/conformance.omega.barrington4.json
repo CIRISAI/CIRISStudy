@@ -1,0 +1,523 @@
+{
+ "answers": [],
+ "asked": "BARRINGTON-4 results: exact complexity placement of the walk across six resource regimes",
+ "commit": "e5547b145ea3bbb42ef54d52c32d1279d739d046",
+ "date": "2026-12-08T20:55:55-06:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-12-08T20:42:52-06:00",
+   "last_changed": "2026-12-08T20:50:55-06:00",
+   "plan": "conformance/omega/BARRINGTON4_STAKE.md",
+   "sha256": "75bdfcedcfcfa334fbd8d5d48d46550cb5e913d46acacc1df9b66c95a17fb0ad"
+  },
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-12-09T08:27:23-06:00",
+   "last_changed": "2026-12-09T08:27:23-06:00",
+   "plan": "conformance/omega/BARRINGTON4_AMEND1.md",
+   "sha256": "aa83edd08d7c1322ee296a102843fe8b19535ddb20ac83ab7d2d40082d8121a9"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/omega/BARRINGTON4_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "6",
+   "report": "conformance/omega/BARRINGTON4_RESULTS.md",
+   "words": "Headline finding"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "21",
+   "report": "conformance/omega/BARRINGTON4_RESULTS.md",
+   "words": "Phase 1: Gates (C0–C5) and Planted Faults (P-C0–P-C5)"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "38",
+   "report": "conformance/omega/BARRINGTON4_RESULTS.md",
+   "words": "Line R1 — External 1-thing frames -> `R1-NC1-AND-ACC0`"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "43",
+   "report": "conformance/omega/BARRINGTON4_RESULTS.md",
+   "words": "Line R2 — Walk + read as only nonunitary step -> `R2-BQP-EXACT`"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "48",
+   "report": "conformance/omega/BARRINGTON4_RESULTS.md",
+   "words": "Line R3 — Read outcomes vs postselection -> `R3-MEASUREMENT-ONLY-BQP`"
+  },
+  {
+   "kind": "section",
+   "label": "S7",
+   "line": "61",
+   "report": "conformance/omega/BARRINGTON4_RESULTS.md",
+   "words": "Line R4 — The 2,048 cuts and coarsest cut -> `R4-BQP-CONSTANT-CUTS`"
+  },
+  {
+   "kind": "section",
+   "label": "S8",
+   "line": "67",
+   "report": "conformance/omega/BARRINGTON4_RESULTS.md",
+   "words": "Line R5 — Rank-one read and exact thirds -> `R5-RANK1-TC0-THIRDS-ENCODED-BQP`"
+  },
+  {
+   "kind": "section",
+   "label": "S9",
+   "line": "72",
+   "report": "conformance/omega/BARRINGTON4_RESULTS.md",
+   "words": "Line R6 — Speed-limit light cone vs `NC` and `AC` -> `R6-LIGHTCONE-POLY-BOUND`"
+  },
+  {
+   "kind": "section",
+   "label": "S10",
+   "line": "88",
+   "report": "conformance/omega/BARRINGTON4_RESULTS.md",
+   "words": "Complete Complexity Placement Table"
+  }
+ ],
+ "first_on_record": "2026-12-08T20:55:55-06:00",
+ "id": "conformance.omega.barrington4",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/omega/BARRINGTON4_RESULTS.md",
+ "report_sha256": "041eb510cc34d96fb7e538851188448cbc491ccbd53a9bb3908011f3723c2e27",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "engine/crates/holon-closure/examples/barrington4.rs",
+  "engine/crates/holon-closure/src/barrington4_ref.rs"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1.110e-16",
+    "at": "line 9",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 8,
+    "number": "1.110e-16",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "2.220e-16",
+    "at": "line 9",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 8,
+    "number": "2.220e-16",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1024",
+    "at": "line 425",
+    "chance": 0.4307,
+    "files": 22,
+    "how": "same",
+    "in": "conformance/omega/array_drive1/a8/step3.log",
+    "line": 8,
+    "number": "1024",
+    "places": 182,
+    "reach": "beside",
+    "shares": [
+     "step"
+    ]
+   },
+   {
+    "as": "16384",
+    "at": "line 7",
+    "chance": 0.063,
+    "files": 15,
+    "how": "same",
+    "in": "conformance/omega/drift2/bench_read_amend5.txt",
+    "line": 8,
+    "number": "16384",
+    "places": 16,
+    "reach": "beside",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "1.388e-17",
+    "at": "line 36",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 8,
+    "number": "1.388e-17",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.125000",
+    "at": "line 8",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 28,
+    "number": "0.125000",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.257143",
+    "at": "line 10",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 29,
+    "number": "0.257143",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.984615",
+    "at": "line 11",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 29,
+    "number": "0.984615",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "6.661e-16",
+    "at": "line 12",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 30,
+    "number": "6.661e-16",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "4.441e-16",
+    "at": "line 12",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 30,
+    "number": "4.441e-16",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.630986",
+    "at": "line 13",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 30,
+    "number": "1.630986",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "3.331e-16",
+    "at": "line 29",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 44,
+    "number": "3.331e-16",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "2.775558e-17",
+    "at": "line 29",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 44,
+    "number": "2.776e-17",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "9.142e-17",
+    "at": "line 30",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 45,
+    "number": "9.142e-17",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "7.81250000e-3",
+    "at": "line 36",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 55,
+    "number": "7.81250000e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.5",
+    "at": "line 8",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 55,
+    "number": "0.500000000000",
+    "places": 6,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.56250000e-2",
+    "at": "line 36",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 55,
+    "number": "1.56250000e-2",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "4.88281250e-4",
+    "at": "line 37",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 56,
+    "number": "4.88281250e-4",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "9.76562500e-4",
+    "at": "line 37",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 56,
+    "number": "9.76562500e-4",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "3.253e-18",
+    "at": "line 37",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 56,
+    "number": "3.253e-18",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "3.05175781e-5",
+    "at": "line 38",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 57,
+    "number": "3.05175781e-5",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "32768",
+    "at": "line 9",
+    "chance": 0.063,
+    "files": 15,
+    "how": "same",
+    "in": "conformance/omega/B2_BRIDGE_RUN.txt",
+    "line": 57,
+    "number": "32768",
+    "places": 26,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "6.10351562e-5",
+    "at": "line 38",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 57,
+    "number": "6.10351562e-5",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "8.538e-19",
+    "at": "line 38",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 57,
+    "number": "8.538e-19",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "6.474e-16",
+    "at": "line 41",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 63,
+    "number": "6.474e-16",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "5.551e-16",
+    "at": "line 42",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 63,
+    "number": "5.551e-16",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "3.511e-16",
+    "at": "line 43",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 64,
+    "number": "3.511e-16",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.554e-15",
+    "at": "line 47",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 69,
+    "number": "1.554e-15",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "barrington"
+    ]
+   },
+   {
+    "as": "2.187500000000e-1",
+    "at": "line 54",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 78,
+    "number": "2.187500000000e-1",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "7.031250000000e-2",
+    "at": "line 56",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/omega/BARRINGTON4_RUN.txt",
+    "line": 80,
+    "number": "7.031250000000e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 372,
+   "named": 1
+  },
+  "not_found": [],
+  "not_text": 46,
+  "numbers": 30,
+  "too_big": 0,
+  "too_short": 368
+ },
+ "verdict": ""
+}

@@ -1,0 +1,588 @@
+{
+ "answers": [],
+ "asked": "QVM-XCHECK-1 — Results (GitHub Issue #7)",
+ "commit": "64c629a0c64c1616376a6a040fa0f639724ac498",
+ "date": "2026-11-28T15:22:27-06:00",
+ "expected": [
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T15:22:27-06:00",
+   "last_changed": "2026-11-28T15:22:27-06:00",
+   "plan": "conformance/qasm/QVM_XCHECK1_PREREG.md",
+   "sha256": "2cde9880eb459c635370f9a7b0ddd2df399a1a8ce38f05be04e298416e538b7d"
+  },
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T15:22:27-06:00",
+   "last_changed": "2026-11-28T15:22:27-06:00",
+   "plan": "conformance/qasm/QVM_XCHECK1_AMENDMENT_1.md",
+   "sha256": "6c4d1377131f33a925a17da3811b8dad3f5a44f6e0063b1e7a25cf5a5a89d853"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "11",
+   "report": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+   "words": "1. Scorecard (ACUITY-2 rules)"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "22",
+   "report": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+   "words": "2. Why the Original Freeze Failed (Honest Read of Seed `0x5843_484B_0001`)"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "35",
+   "report": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+   "words": "3.1 Main Sweep (`n = 21..30`, no dense referee)"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "57",
+   "report": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+   "words": "3.2 Vacuity Gate (`X2`, `n <= 20`) & Common-Mode Probe (`X4`, `n <= 20`)"
+  }
+ ],
+ "first_on_record": "2026-11-28T15:22:27-06:00",
+ "id": "conformance.qasm.qvm_xcheck1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+ "report_sha256": "df9ce2ec3ebf1d005995a793aa079729cb02ed3cb05315e490fec1687ba72ab5",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "engine/crates/holon/src/bin/qvm_xcheck1.rs"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "-3.478233829110E-15",
+    "at": "line 68, margin_raw",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 17,
+    "number": "3.48e-15",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "margin",
+     "raw"
+    ]
+   },
+   {
+    "as": "1.332267629550E-15",
+    "at": "line 54, diff",
+    "chance": 0.2167,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 27,
+    "number": "1.33e-15",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "diff"
+    ]
+   },
+   {
+    "as": "0.7362368229584",
+    "at": "line 33, eps_m_honest",
+    "chance": 0.0933,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 28,
+    "number": "0.736",
+    "places": 10,
+    "reach": "named",
+    "shares": [
+     "eps"
+    ]
+   },
+   {
+    "as": "1.221245327088E-15",
+    "at": "line 21, diff",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_v1_raw.jsonl",
+    "line": 28,
+    "number": "1.22e-15",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "diff"
+    ]
+   },
+   {
+    "as": "0.4375000000000",
+    "at": "line 61, diff",
+    "chance": 0.0098,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 39,
+    "number": "4.375e-01",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "raw"
+    ]
+   },
+   {
+    "as": "2.269416090156",
+    "at": "line 70, eps_m",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 39,
+    "number": "2.269e+00",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "eps",
+     "raw"
+    ]
+   },
+   {
+    "as": "-3.478233829110E-15",
+    "at": "line 68, margin_raw",
+    "chance": 0.0268,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 39,
+    "number": "3.478e-15",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "margin",
+     "raw"
+    ]
+   },
+   {
+    "as": "2.664802462240",
+    "at": "line 78, eps_m",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 40,
+    "number": "2.665e+00",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "eps",
+     "raw"
+    ]
+   },
+   {
+    "as": "4.957332237300E-16",
+    "at": "line 79, margin_raw",
+    "chance": 0.008,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 40,
+    "number": "4.957e-16",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "margin",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.8056793916561",
+    "at": "line 85, diff",
+    "chance": 0.0098,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 41,
+    "number": "8.057e-01",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "raw"
+    ]
+   },
+   {
+    "as": "2.679909291103",
+    "at": "line 86, eps_m",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 41,
+    "number": "2.680e+00",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "eps",
+     "raw"
+    ]
+   },
+   {
+    "as": "3.002906969481E-15",
+    "at": "line 88, margin_raw",
+    "chance": 0.0268,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 41,
+    "number": "3.003e-15",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "margin",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.4456305480028",
+    "at": "line 97, diff",
+    "chance": 0.0098,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 42,
+    "number": "4.456e-01",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "raw"
+    ]
+   },
+   {
+    "as": "2.663031399259",
+    "at": "line 98, eps_m",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 42,
+    "number": "2.663e+00",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "eps",
+     "raw"
+    ]
+   },
+   {
+    "as": "2.728033232155E-15",
+    "at": "line 93, margin_raw",
+    "chance": 0.0268,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 42,
+    "number": "2.728e-15",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "margin",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.4921875000000",
+    "at": "line 105, diff",
+    "chance": 0.0098,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 43,
+    "number": "4.922e-01",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "raw"
+    ]
+   },
+   {
+    "as": "3.071976662215",
+    "at": "line 102, eps_m",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 43,
+    "number": "3.072e+00",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "eps",
+     "raw"
+    ]
+   },
+   {
+    "as": "2.156218562191E-15",
+    "at": "line 108, margin_raw",
+    "chance": 0.0268,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 43,
+    "number": "2.156e-15",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "margin",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.2866116523517",
+    "at": "line 114, diff",
+    "chance": 0.0098,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 44,
+    "number": "2.866e-01",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "raw"
+    ]
+   },
+   {
+    "as": "3.053748049540",
+    "at": "line 115, eps_m",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 44,
+    "number": "3.054e+00",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "eps",
+     "raw"
+    ]
+   },
+   {
+    "as": "3.761536278362E-15",
+    "at": "line 116, margin_raw",
+    "chance": 0.0268,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 44,
+    "number": "3.762e-15",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "margin",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.08708879089219",
+    "at": "line 115, diff",
+    "chance": 0.0092,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 51,
+    "number": "8.709e-02",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0397733613880449158",
+    "at": "line 302, run.value.re",
+    "chance": 0.4367,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 51,
+    "number": "0.0398",
+    "places": 8,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.009152913087920",
+    "at": "line 80, diff",
+    "chance": 0.017,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 52,
+    "number": "9.153e-03",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.012360209228019902",
+    "at": "runs[132].value.im",
+    "chance": 0.4367,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 52,
+    "number": "0.0124",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "7.660538869914E-15",
+    "at": "line 68, diff",
+    "chance": 0.0268,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 54,
+    "number": "7.661e-15",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "raw"
+    ]
+   },
+   {
+    "as": "4.182305040803E-15",
+    "at": "line 68, eps_m",
+    "chance": 0.0268,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 54,
+    "number": "4.182e-15",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "eps",
+     "raw"
+    ]
+   },
+   {
+    "as": "9.965217661709E-13",
+    "at": "line 68, margin",
+    "chance": 0.0022,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 54,
+    "number": "9.965e-13",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "margin",
+     "raw"
+    ]
+   },
+   {
+    "as": "0.09375000000000",
+    "at": "line 12, diff",
+    "chance": 0.0092,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 59,
+    "number": "0.09375",
+    "places": 12,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.500000000000",
+    "at": "line 5, diff",
+    "chance": 0.0111,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 59,
+    "number": "1.500",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.01256820786912",
+    "at": "line 40, diff",
+    "chance": 0.0092,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 60,
+    "number": "0.01257",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.7500000000000",
+    "at": "line 2, a_s",
+    "chance": 0.0933,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 60,
+    "number": "0.750",
+    "places": 9,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "3.996802888651E-15",
+    "at": "line 41, diff",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 62,
+    "number": "4.00e-15",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 13,
+   "named": 2
+  },
+  "not_found": [
+   {
+    "line": 50,
+    "number": "0.3321"
+   }
+  ],
+  "not_text": 1,
+  "numbers": 34,
+  "too_big": 0,
+  "too_short": 183
+ },
+ "verdict": ""
+}

@@ -1,0 +1,149 @@
+{
+ "answers": [],
+ "asked": "SLOW-3 — READ: branch (c) on fresh data, as written down before the read. The fixed integration WORKS (it passes every plant, where SLOW-2's failed) and carries +0.0125 beyond velocity and tetrahedral order — the same as the plain VAMPnet, under the +0.02 bar and under a linear regression on the raw shell inputs",
+ "commit": "101f2a7c99634cc4d7d5381a6ae5fc7bafc933bb",
+ "date": "2026-09-27T17:31:24-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-09-25T10:56:53-05:00",
+   "last_changed": "2026-09-25T11:55:22-05:00",
+   "plan": "conformance/water_observatory/SLOW3_PREREG.md",
+   "sha256": "51378f3b8f341dc0489a913431daca744b855fd306401c2de22e34da8a4fb6b2"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/water_observatory/SLOW3_RESULTS.md",
+   "words": "the opening of the report"
+  }
+ ],
+ "first_on_record": "2026-09-27T17:31:24-05:00",
+ "id": "conformance.water_observatory.slow3",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/water_observatory/SLOW3_RESULTS.md",
+ "report_sha256": "7444a18c6074692e3badca1b9f9dfb1a80871b3e2513cf4f9b4992740ae57f23",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/water_observatory/slow3_train.py",
+  "conformance/water_observatory/slow3_read.sh",
+  "conformance/water_observatory/slow3_provenance.sh"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "0.0125",
+    "at": "line 41",
+    "chance": 0.0778,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/slow3/slow3_read.txt",
+    "line": 1,
+    "number": "0.0125",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "read",
+     "slow"
+    ]
+   },
+   {
+    "as": "2501",
+    "at": "line 1",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/slow3/provenance.txt",
+    "line": 9,
+    "number": "2501",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "provenance"
+    ]
+   },
+   {
+    "as": "0.0111",
+    "at": "line 25",
+    "chance": 0.0778,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/slow3/slow3_read.txt",
+    "line": 14,
+    "number": "0.0111",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.0118",
+    "at": "line 22",
+    "chance": 0.0778,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/slow3/slow3_read.txt",
+    "line": 15,
+    "number": "0.0118",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.0182",
+    "at": "line 43",
+    "chance": 0.0778,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/slow3/slow3_read.txt",
+    "line": 17,
+    "number": "0.0182",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.0132",
+    "at": "line 24",
+    "chance": 0.0778,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/slow3/slow3_read.txt",
+    "line": 17,
+    "number": "0.0132",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 687,
+   "named": 2
+  },
+  "not_found": [],
+  "not_text": 127,
+  "numbers": 6,
+  "too_big": 0,
+  "too_short": 36
+ },
+ "verdict": ""
+}

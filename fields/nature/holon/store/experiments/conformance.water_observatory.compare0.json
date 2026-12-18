@@ -1,0 +1,2427 @@
+{
+ "answers": [],
+ "asked": "COMPARE-0 — results (phase 1: the dimer set)",
+ "commit": "afb402344a08fcff61aba1c2931bd75b3344832c",
+ "date": "2026-09-08T18:21:05-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-09-08T07:57:54-05:00",
+   "last_changed": "2026-09-08T08:32:04-05:00",
+   "plan": "conformance/water_observatory/COMPARE0_PREREG.md",
+   "sha256": "67bea58c558d0c2836f2ee2f207ef046a31834fe53e820472bc1f9601339a1ae"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "10",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "The verdict, first"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "29",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "1. The gates"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "52",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "2. The score, by family"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "96",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "3. Where the served law's error lives"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "115",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "4. The interpolant's error, apart"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "139",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "5. The Hamiltonian's error, apart"
+  },
+  {
+   "kind": "section",
+   "label": "S7",
+   "line": "175",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "6. Forces"
+  },
+  {
+   "kind": "section",
+   "label": "S8",
+   "line": "216",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "7. The cost of one reading"
+  },
+  {
+   "kind": "section",
+   "label": "S9",
+   "line": "233",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "8. Which branch fired"
+  },
+  {
+   "kind": "section",
+   "label": "S10",
+   "line": "261",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "9. Bookkeeping, declared"
+  },
+  {
+   "kind": "section",
+   "label": "S11",
+   "line": "314",
+   "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+   "words": "Correction (2026-09-08, third external review): two readings of this record were too strong"
+  }
+ ],
+ "first_on_record": "2026-09-08T08:32:26-05:00",
+ "id": "conformance.water_observatory.compare0",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/water_observatory/COMPARE0_RESULTS.md",
+ "report_sha256": "3ab9b0328e2e32e766bcc6cf0ce5c0b4e1c9a352a901dece6e11dc45e4123ecd",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/water_observatory/compare0/score.py",
+  "engine/crates/holon-render/examples/compare0_harvest.rs",
+  "conformance/water_observatory/compare0/references.py",
+  "conformance/water_observatory/compare0/mbpol_openmm.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1.360000e0",
+    "at": "line 493",
+    "chance": 0.8822,
+    "files": 8,
+    "how": "same",
+    "in": "conformance/water_observatory/b1b_fenced.log",
+    "line": 16,
+    "number": "1.36",
+    "places": 21,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.0070586748457688395",
+    "at": "by_family.ALL.mbpol_error_vs_exact.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 21,
+    "number": "7.059e-3",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "rms"
+    ]
+   },
+   {
+    "as": "0.0015991208203347928",
+    "at": "by_family.BOUND.mbpol_error_vs_exact.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 21,
+    "number": "1.599e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bound",
+     "rms"
+    ]
+   },
+   {
+    "as": "0.002096256814609373",
+    "at": "by_family.ALL.served_error.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 23,
+    "number": "2.096e-3",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.000673996412543617",
+    "at": "by_family.BOUND.served_error.rms",
+    "chance": 0.1497,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 23,
+    "number": "6.740e-4",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "9.992007221626E-16",
+    "at": "engine_gates.g_t0.worst",
+    "chance": 0.006,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 33,
+    "number": "9.992e-16",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "gate",
+     "worst"
+    ]
+   },
+   {
+    "as": "9.020562075079E-16",
+    "at": "engine_gates.g_c1.worst",
+    "chance": 0.006,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 34,
+    "number": "9.021e-16",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "engine",
+     "gate",
+     "worst"
+    ]
+   },
+   {
+    "as": "2.99239799606E-15",
+    "at": "engine_gates.g_x0.worst",
+    "chance": 0.004,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 35,
+    "number": "2.992e-15",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "gate",
+     "worst"
+    ]
+   },
+   {
+    "as": "3.31349891982E-11",
+    "at": "engine_gates.g_x0.geometry_worst_bohr",
+    "chance": 0.0006,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 35,
+    "number": "3.313e-11",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "bohr",
+     "gate",
+     "geometry",
+     "worst"
+    ]
+   },
+   {
+    "as": "2.343126560833E-11",
+    "at": "engine_gates.g_f0.worst_absolute",
+    "chance": 0.0006,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 36,
+    "number": "2.343e-11",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "absolute",
+     "gate",
+     "worst"
+    ]
+   },
+   {
+    "as": "1.808162500819E-9",
+    "at": "engine_gates.g_f0.worst_relative_to_node",
+    "chance": 0.0003,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 36,
+    "number": "1.808e-9",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "gate",
+     "node",
+     "relative",
+     "worst"
+    ]
+   },
+   {
+    "as": "7.63907253426E-11",
+    "at": "engine_gates.g_f0.knot_leg.worst_absolute",
+    "chance": 0.0006,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 36,
+    "number": "7.639e-11",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "absolute",
+     "gate",
+     "knot",
+     "leg",
+     "worst"
+    ]
+   },
+   {
+    "as": "1.951563910474E-17",
+    "at": "engine_gates.g_f0.translation_sum_worst",
+    "chance": 0.0032,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 36,
+    "number": "1.952e-17",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "gate",
+     "sum",
+     "translation",
+     "worst"
+    ]
+   },
+   {
+    "as": "1.90635285335361E-11",
+    "at": "tip4p2005.force_is_its_own_derivative.worst",
+    "chance": 0.0006,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/references.json",
+    "line": 38,
+    "number": "1.906e-11",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "derivative",
+     "force",
+     "its",
+     "own",
+     "worst"
+    ]
+   },
+   {
+    "as": "0.18513883278973906",
+    "at": "rows[0].tip4p2005_remap_hydrogen_moved_bohr",
+    "chance": 0.0081,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/references.json",
+    "line": 39,
+    "number": "0.1851",
+    "places": 131,
+    "reach": "named",
+    "shares": [
+     "bohr",
+     "hydrogen",
+     "remap",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.0030376785285161634",
+    "at": "g_p0.median_abs_spread_hartree",
+    "chance": 0.2208,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 39,
+    "number": "3.038e-3",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "gate",
+     "hartree",
+     "median",
+     "spread"
+    ]
+   },
+   {
+    "as": "-0.02284270377527",
+    "at": "rows[29].e_ct_exact",
+    "chance": 0.3156,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/scores.json",
+    "line": 39,
+    "number": "2.28e-2",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-0.010995874965869769",
+    "at": "plants.i.carrier",
+    "chance": 0.0066,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 40,
+    "number": "1.0996e-2",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "carrier",
+     "gate"
+    ]
+   },
+   {
+    "as": "0.021760361582872666",
+    "at": "references.mbpol.plugin.plant_ii.carrier",
+    "chance": 0.0603,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 41,
+    "number": "2.176e-2",
+    "places": 10,
+    "reach": "named",
+    "shares": [
+     "carrier",
+     "gate",
+     "plant"
+    ]
+   },
+   {
+    "as": "0.000001068463318533051",
+    "at": "references.mbpol.plugin.plant_ii.energy_far",
+    "chance": 0.0088,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 41,
+    "number": "1.068e-6",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "far",
+     "gate",
+     "plant"
+    ]
+   },
+   {
+    "as": "0.000001068463318533051",
+    "at": "references.mbpol.plugin.plant_ii.energy_far",
+    "chance": 0.0756,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 41,
+    "number": "1.07e-6",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "far",
+     "gate",
+     "plant"
+    ]
+   },
+   {
+    "as": "0.011637652059479999",
+    "at": "by_family.linear.served_error.max_abs",
+    "chance": 0.0,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 48,
+    "number": "1.1637652059480e-2",
+    "places": 6,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.01163765205946",
+    "at": "cross_check_against_ct3_c1.ct3_worst_miss",
+    "chance": 0.0,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 49,
+    "number": "1.163765205946e-2",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "against"
+    ]
+   },
+   {
+    "as": "0.004457351569627697",
+    "at": "by_family.linear.served_error.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 64,
+    "number": "4.457e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "linear",
+     "rms",
+     "served"
+    ]
+   },
+   {
+    "as": "0.011637652059479999",
+    "at": "by_family.linear.served_error.max_abs",
+    "chance": 0.0603,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 64,
+    "number": "1.164e-2",
+    "places": 9,
+    "reach": "named",
+    "shares": [
+     "family",
+     "linear",
+     "max",
+     "served"
+    ]
+   },
+   {
+    "as": "0.0019167606793548534",
+    "at": "by_family.linear.mbpol_error_vs_exact.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 64,
+    "number": "1.917e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "linear",
+     "rms"
+    ]
+   },
+   {
+    "as": "0.004631150326378128",
+    "at": "by_family.linear.tip4p2005_remap_error.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 64,
+    "number": "4.631e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "linear",
+     "remap",
+     "rms",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.009545736651037114",
+    "at": "by_family.linear.tip4p2005_as_is_error.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 64,
+    "number": "9.546e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "linear",
+     "rms",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.0006384298044433261",
+    "at": "by_family.linear.interpolant_leave_one_out.rms",
+    "chance": 0.1497,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 64,
+    "number": "6.384e-4",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "interpolant",
+     "linear",
+     "rms"
+    ]
+   },
+   {
+    "as": "0.004748426899540284",
+    "at": "by_family.tilt.depth.mean_de_exact",
+    "chance": 0.7989,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 65,
+    "number": "4.75e-3",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "depth",
+     "family",
+     "mean",
+     "tilt"
+    ]
+   },
+   {
+    "as": "0.0015011545138031521",
+    "at": "by_family.tilt.served_error.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 65,
+    "number": "1.501e-3",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms",
+     "served",
+     "tilt"
+    ]
+   },
+   {
+    "as": "0.005481105302639996",
+    "at": "by_family.tilt.served_error.max_abs",
+    "chance": 0.2208,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 65,
+    "number": "5.481e-3",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "family",
+     "max",
+     "served",
+     "tilt"
+    ]
+   },
+   {
+    "as": "0.00480953951042639",
+    "at": "by_family.tilt.mbpol_error_vs_exact.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 65,
+    "number": "4.810e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms",
+     "tilt"
+    ]
+   },
+   {
+    "as": "0.011205205888772073",
+    "at": "by_family.tilt.tip4p2005_remap_error.rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 65,
+    "number": "1.121e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "remap",
+     "rms",
+     "tilt",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.010174268648879466",
+    "at": "by_family.tilt.tip4p2005_as_is_error.rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 65,
+    "number": "1.017e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms",
+     "tilt",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.00014752486832556646",
+    "at": "by_family.tilt.interpolant_leave_one_out.rms",
+    "chance": 0.1497,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 65,
+    "number": "1.475e-4",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "interpolant",
+     "rms",
+     "tilt"
+    ]
+   },
+   {
+    "as": "0.01757632026539966",
+    "at": "by_family.twist.depth.mean_de_exact",
+    "chance": 0.3156,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 66,
+    "number": "1.76e-2",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "depth",
+     "family",
+     "mean",
+     "twist"
+    ]
+   },
+   {
+    "as": "0.0020349014814935074",
+    "at": "by_family.twist.served_error.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 66,
+    "number": "2.035e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms",
+     "served",
+     "twist"
+    ]
+   },
+   {
+    "as": "0.005500339190589995",
+    "at": "by_family.twist.served_error.max_abs",
+    "chance": 0.2208,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 66,
+    "number": "5.500e-3",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "family",
+     "max",
+     "served",
+     "twist"
+    ]
+   },
+   {
+    "as": "0.012056492028377098",
+    "at": "by_family.twist.mbpol_error_vs_exact.rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 66,
+    "number": "1.206e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms",
+     "twist"
+    ]
+   },
+   {
+    "as": "0.024715038786756415",
+    "at": "by_family.twist.tip4p2005_remap_error.rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 66,
+    "number": "2.472e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "remap",
+     "rms",
+     "tip",
+     "twist"
+    ]
+   },
+   {
+    "as": "0.020521368547112076",
+    "at": "by_family.twist.tip4p2005_as_is_error.rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 66,
+    "number": "2.052e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms",
+     "tip",
+     "twist"
+    ]
+   },
+   {
+    "as": "0.0006821612585564728",
+    "at": "by_family.twist.interpolant_leave_one_out.rms",
+    "chance": 0.1497,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 66,
+    "number": "6.822e-4",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "family",
+     "interpolant",
+     "rms",
+     "twist"
+    ]
+   },
+   {
+    "as": "-0.0013907116237767423",
+    "at": "by_family.donor.depth.mean_de_exact",
+    "chance": 0.7989,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 67,
+    "number": "1.39e-3",
+    "places": 13,
+    "reach": "named",
+    "shares": [
+     "depth",
+     "donor",
+     "family",
+     "mean"
+    ]
+   },
+   {
+    "as": "0.0008947148444994726",
+    "at": "by_family.donor.served_error.rms",
+    "chance": 0.1497,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 67,
+    "number": "8.947e-4",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "donor",
+     "family",
+     "rms",
+     "served"
+    ]
+   },
+   {
+    "as": "0.0015772691034739998",
+    "at": "by_family.donor.served_error.max_abs",
+    "chance": 0.2208,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 67,
+    "number": "1.577e-3",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "donor",
+     "family",
+     "max",
+     "served"
+    ]
+   },
+   {
+    "as": "0.0011280922022621064",
+    "at": "by_family.donor.mbpol_error_vs_exact.rms",
+    "chance": 0.2208,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 67,
+    "number": "1.128e-3",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "donor",
+     "family",
+     "rms"
+    ]
+   },
+   {
+    "as": "0.002460290279018398",
+    "at": "by_family.donor.tip4p2005_remap_error.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 67,
+    "number": "2.460e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "donor",
+     "family",
+     "remap",
+     "rms",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.004109591493282357",
+    "at": "by_family.donor.tip4p2005_as_is_error.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 67,
+    "number": "4.110e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "donor",
+     "family",
+     "rms",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.00002202979230965748",
+    "at": "by_family.donor.interpolant_leave_one_out.rms",
+    "chance": 0.2489,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 67,
+    "number": "2.20e-5",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "donor",
+     "family",
+     "interpolant",
+     "rms"
+    ]
+   },
+   {
+    "as": "-0.0018029492716304001",
+    "at": "by_family.dbent.depth.mean_de_exact",
+    "chance": 0.7989,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 68,
+    "number": "1.80e-3",
+    "places": 20,
+    "reach": "named",
+    "shares": [
+     "dbent",
+     "depth",
+     "family",
+     "mean"
+    ]
+   },
+   {
+    "as": "0.0007567401837786603",
+    "at": "by_family.dbent.served_error.rms",
+    "chance": 0.1497,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 68,
+    "number": "7.567e-4",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "dbent",
+     "family",
+     "rms",
+     "served"
+    ]
+   },
+   {
+    "as": "0.0011308257595376",
+    "at": "by_family.dbent.served_error.max_abs",
+    "chance": 0.2208,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 68,
+    "number": "1.131e-3",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "dbent",
+     "family",
+     "max",
+     "served"
+    ]
+   },
+   {
+    "as": "0.000658952713520647",
+    "at": "by_family.dbent.mbpol_error_vs_exact.rms",
+    "chance": 0.8167,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 68,
+    "number": "6.59e-4",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "dbent",
+     "family",
+     "rms"
+    ]
+   },
+   {
+    "as": "0.0008746613238809889",
+    "at": "by_family.dbent.tip4p2005_remap_error.rms",
+    "chance": 0.1497,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 68,
+    "number": "8.747e-4",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "dbent",
+     "family",
+     "remap",
+     "rms",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.002224156300274802",
+    "at": "by_family.dbent.tip4p2005_as_is_error.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 68,
+    "number": "2.224e-3",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "dbent",
+     "family",
+     "rms",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.00006466500249735807",
+    "at": "by_family.dbent.interpolant_leave_one_out.rms",
+    "chance": 0.2489,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 68,
+    "number": "6.47e-5",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "dbent",
+     "family",
+     "interpolant",
+     "rms"
+    ]
+   },
+   {
+    "as": "-0.002671168505041",
+    "at": "by_family.twistbent.depth.mean_de_exact",
+    "chance": 0.7989,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 69,
+    "number": "2.67e-3",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "depth",
+     "family",
+     "mean",
+     "twistbent"
+    ]
+   },
+   {
+    "as": "0.0025826539702719998",
+    "at": "by_family.twistbent.served_error.max_abs",
+    "chance": 0.2208,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 69,
+    "number": "2.583e-3",
+    "places": 7,
+    "reach": "named",
+    "shares": [
+     "family",
+     "max",
+     "served",
+     "twistbent"
+    ]
+   },
+   {
+    "as": "0.0013404408209734674",
+    "at": "by_family.twistbent.mbpol_error_vs_exact.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 69,
+    "number": "1.340e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms",
+     "twistbent"
+    ]
+   },
+   {
+    "as": "0.0032465528983652097",
+    "at": "by_family.twistbent.tip4p2005_remap_error.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 69,
+    "number": "3.247e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "remap",
+     "rms",
+     "tip",
+     "twistbent"
+    ]
+   },
+   {
+    "as": "0.006775348397869077",
+    "at": "by_family.twistbent.tip4p2005_as_is_error.rms",
+    "chance": 0.2208,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 69,
+    "number": "6.775e-3",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms",
+     "tip",
+     "twistbent"
+    ]
+   },
+   {
+    "as": "0.0009991558711494324",
+    "at": "by_family.twistbent.interpolant_leave_one_out.rms",
+    "chance": 0.8167,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 69,
+    "number": "9.99e-4",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "family",
+     "interpolant",
+     "rms",
+     "twistbent"
+    ]
+   },
+   {
+    "as": "0.006385340718179802",
+    "at": "by_family.ALL.depth.mean_de_exact",
+    "chance": 0.7989,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 70,
+    "number": "6.39e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "depth",
+     "family",
+     "mean"
+    ]
+   },
+   {
+    "as": "0.01486991701264518",
+    "at": "by_family.ALL.tip4p2005_remap_error.rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 70,
+    "number": "1.487e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "remap",
+     "rms",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.013074093420229525",
+    "at": "by_family.ALL.tip4p2005_as_is_error.rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 70,
+    "number": "1.307e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.0004769337886940342",
+    "at": "by_family.ALL.interpolant_leave_one_out.rms",
+    "chance": 0.1497,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 70,
+    "number": "4.769e-4",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "family",
+     "interpolant",
+     "rms"
+    ]
+   },
+   {
+    "as": "-0.003701100836251124",
+    "at": "by_family.BOUND.depth.mean_de_exact",
+    "chance": 0.7989,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 71,
+    "number": "3.70e-3",
+    "places": 14,
+    "reach": "named",
+    "shares": [
+     "bound",
+     "depth",
+     "exact",
+     "family",
+     "mean"
+    ]
+   },
+   {
+    "as": "0.0032157665934468387",
+    "at": "by_family.BOUND.tip4p2005_remap_error.rms",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 71,
+    "number": "3.216e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bound",
+     "family",
+     "remap",
+     "rms",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.0063078196125081094",
+    "at": "by_family.BOUND.tip4p2005_as_is_error.rms",
+    "chance": 0.2208,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 71,
+    "number": "6.308e-3",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "bound",
+     "family",
+     "rms",
+     "tip"
+    ]
+   },
+   {
+    "as": "0.0002947869099106251",
+    "at": "by_family.BOUND.interpolant_leave_one_out.rms",
+    "chance": 0.1497,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 71,
+    "number": "2.948e-4",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bound",
+     "family",
+     "interpolant",
+     "rms"
+    ]
+   },
+   {
+    "as": "0.01971385277224924",
+    "at": "by_family.UNBOUND.depth.mean_de_exact",
+    "chance": 0.3156,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 72,
+    "number": "1.97e-2",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "depth",
+     "exact",
+     "family",
+     "mean",
+     "unbound"
+    ]
+   },
+   {
+    "as": "0.0030985076365154843",
+    "at": "by_family.UNBOUND.served_error.rms",
+    "chance": 0.2208,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 72,
+    "number": "3.099e-3",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms",
+     "served",
+     "unbound"
+    ]
+   },
+   {
+    "as": "0.010596498670150082",
+    "at": "by_family.UNBOUND.mbpol_error_vs_exact.rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 72,
+    "number": "1.060e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "exact",
+     "family",
+     "rms",
+     "unbound"
+    ]
+   },
+   {
+    "as": "0.022352544877965945",
+    "at": "by_family.UNBOUND.tip4p2005_remap_error.rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 72,
+    "number": "2.235e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "remap",
+     "rms",
+     "tip",
+     "unbound"
+    ]
+   },
+   {
+    "as": "0.01855339490852967",
+    "at": "by_family.UNBOUND.tip4p2005_as_is_error.rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 72,
+    "number": "1.855e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms",
+     "tip",
+     "unbound"
+    ]
+   },
+   {
+    "as": "0.0006428175868352305",
+    "at": "by_family.UNBOUND.interpolant_leave_one_out.rms",
+    "chance": 0.1497,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 72,
+    "number": "6.428e-4",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "family",
+     "interpolant",
+     "rms",
+     "unbound"
+    ]
+   },
+   {
+    "as": "-0.002748015259755",
+    "at": "by_family.HELD_OUT.depth.mean_de_exact",
+    "chance": 0.7989,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 73,
+    "number": "2.75e-3",
+    "places": 9,
+    "reach": "named",
+    "shares": [
+     "depth",
+     "family",
+     "held",
+     "mean"
+    ]
+   },
+   {
+    "as": "0.0000375840876962576",
+    "at": "by_family.HELD_OUT.mbpol_error_vs_exact.rms",
+    "chance": 0.2489,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 73,
+    "number": "3.76e-5",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "family",
+     "held",
+     "rms"
+    ]
+   },
+   {
+    "as": "-0.0035102910208873895",
+    "at": "by_family.HELD_OUT.tip4p2005_remap_error.mean_signed",
+    "chance": 0.2208,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 73,
+    "number": "3.510e-3",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "family",
+     "held",
+     "mean",
+     "remap",
+     "tip"
+    ]
+   },
+   {
+    "as": "-0.008840592681577263",
+    "at": "by_family.HELD_OUT.tip4p2005_as_is_error.mean_signed",
+    "chance": 0.2208,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 73,
+    "number": "8.841e-3",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "family",
+     "held",
+     "mean",
+     "tip"
+    ]
+   },
+   {
+    "as": "-0.0017228025577199976",
+    "at": "by_family.HELD_OUT.interpolant.mean_signed",
+    "chance": 0.2208,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 73,
+    "number": "1.723e-3",
+    "places": 16,
+    "reach": "named",
+    "shares": [
+     "family",
+     "held",
+     "interpolant",
+     "mean"
+    ]
+   },
+   {
+    "as": "0.006957212505912991",
+    "at": "by_family.linear.tip4p2005_remap_error.max_abs",
+    "chance": 0.7989,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 77,
+    "number": "6.96e-3",
+    "places": 6,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.1388353020322",
+    "at": "fences.sign_census.most_repulsive_hartree",
+    "chance": 0.0081,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 92,
+    "number": "1.388e-1",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "hartree",
+     "most",
+     "repulsive"
+    ]
+   },
+   {
+    "as": "3",
+    "at": "rule",
+    "chance": 0.1411,
+    "files": 5,
+    "how": "same",
+    "in": "conformance/water_observatory/compare0/served.json",
+    "line": 103,
+    "number": "3.00",
+    "places": 32,
+    "reach": "named",
+    "shares": [
+     "served"
+    ]
+   },
+   {
+    "as": "5.5",
+    "at": "price.tenth_of_price_core_seconds",
+    "chance": 0.3246,
+    "files": 11,
+    "how": "same",
+    "in": "conformance/water_observatory/field6/wall6.json",
+    "line": 104,
+    "number": "5.500",
+    "places": 11,
+    "reach": "beside",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "6.858317",
+    "at": "cross_hh_bohr[3]",
+    "chance": 0.8822,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/water_observatory/ct2/node_twistbent_R3.0_tw90_t30_d20.json",
+    "line": 104,
+    "number": "6.86",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "node"
+    ]
+   },
+   {
+    "as": "1.170",
+    "at": "line 47",
+    "chance": 0.8822,
+    "files": 8,
+    "how": "same",
+    "in": "conformance/water_observatory/liquid1/arm.log",
+    "line": 104,
+    "number": "1.17",
+    "places": 9,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "11.724559388986336",
+    "at": "rows[49].mbpol_force[5][2]",
+    "chance": 0.1911,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/mbpol_openmm.json",
+    "line": 104,
+    "number": "11.72",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5.02",
+    "at": "line 41",
+    "chance": 0.8822,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/r1pp_pooled_T.txt",
+    "line": 104,
+    "number": "5.02",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "9.550000000",
+    "at": "r[95]",
+    "chance": 0.8822,
+    "files": 16,
+    "how": "same",
+    "in": "conformance/water_observatory/liquid1/rdf.json",
+    "line": 104,
+    "number": "9.55",
+    "places": 16,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5.260",
+    "at": "line 45",
+    "chance": 0.8822,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/tscan1/view_search_T350.txt",
+    "line": 105,
+    "number": "5.26",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4.56",
+    "at": "line 43",
+    "chance": 0.8822,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/r1pp_pooled_T.txt",
+    "line": 105,
+    "number": "4.56",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5.926",
+    "at": "line 46",
+    "chance": 0.8822,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/replace0/view_search_scout432_rigid.txt",
+    "line": 105,
+    "number": "5.93",
+    "places": 6,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4.792761",
+    "at": "cross_ho_bohr[0]",
+    "chance": 0.3246,
+    "files": 7,
+    "how": "rounds",
+    "in": "conformance/water_observatory/ct2/node_tilt_R3.1_t180.json",
+    "line": 106,
+    "number": "4.793",
+    "places": 13,
+    "reach": "beside",
+    "shares": [
+     "node"
+    ]
+   },
+   {
+    "as": "4.680815",
+    "at": "cross_hh_bohr[0]",
+    "chance": 0.8822,
+    "files": 10,
+    "how": "rounds",
+    "in": "conformance/water_observatory/ct2/node_twist_R2.7_t0.json",
+    "line": 106,
+    "number": "4.68",
+    "places": 26,
+    "reach": "beside",
+    "shares": [
+     "node",
+     "twist"
+    ]
+   },
+   {
+    "as": "5.885375",
+    "at": "nodes[0].cross_hh_bohr[2]",
+    "chance": 0.8822,
+    "files": 14,
+    "how": "rounds",
+    "in": "conformance/water_observatory/ct1/wall_ct.json",
+    "line": 106,
+    "number": "5.89",
+    "places": 19,
+    "reach": "beside",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "3.753035657",
+    "at": "geometries[5].six[5][2]",
+    "chance": 0.3246,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/ct3/smooth/handovers.json",
+    "line": 107,
+    "number": "3.753",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.98",
+    "at": "line 9",
+    "chance": 0.8822,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/molsearch2_5ps/molsearch.read.txt",
+    "line": 107,
+    "number": "2.98",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "-25.36101840273841",
+    "at": "rows[7].mbpol_force[2][0]",
+    "chance": 0.1911,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/mbpol_openmm.json",
+    "line": 107,
+    "number": "25.36",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "11.65768421",
+    "at": "uncertainty.largest_component_fraction.g",
+    "chance": 0.1911,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/liquid2/seed0/arm.json",
+    "line": 107,
+    "number": "11.66",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3.536631921400",
+    "at": "rows[5].min_cross_ho_bohr",
+    "chance": 0.1411,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/served.json",
+    "line": 107,
+    "number": "3.54",
+    "places": 14,
+    "reach": "named",
+    "shares": [
+     "served"
+    ]
+   },
+   {
+    "as": "0.4869108907623373",
+    "at": "branches.family_share_of_squared_error.linear",
+    "chance": 0.0789,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 109,
+    "number": "0.487",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "error",
+     "linear",
+     "squared"
+    ]
+   },
+   {
+    "as": "0.1076923076923077",
+    "at": "branches.family_share_of_geometries.linear",
+    "chance": 0.0789,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 110,
+    "number": "0.108",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "geometries"
+    ]
+   },
+   {
+    "as": "11.6",
+    "at": "cpu_seconds",
+    "chance": 0.8178,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/field4/density_R3.1.json",
+    "line": 111,
+    "number": "11.6",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.002277118271365",
+    "at": "by_family.twist.interpolant_leave_one_out.max_abs",
+    "chance": 0.2208,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 123,
+    "number": "2.277e-3",
+    "places": 12,
+    "reach": "named",
+    "shares": [
+     "leave",
+     "one",
+     "twist"
+    ]
+   },
+   {
+    "as": "0.0024891243134370247",
+    "at": "by_family.ALL.ct_family_error.rms",
+    "chance": 0.2208,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 126,
+    "number": "2.489e-3",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "family",
+     "rms"
+    ]
+   },
+   {
+    "as": "0.009031148546030",
+    "at": "head_to_head.family_worst",
+    "chance": 0.2208,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/ct3/gate.json",
+    "line": 126,
+    "number": "9.031e-3",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "family",
+     "worst"
+    ]
+   },
+   {
+    "as": "2.49",
+    "at": "line 7",
+    "chance": 0.8822,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/rung2_mom/rung2_amend4.log",
+    "line": 129,
+    "number": "2.49",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.004293634409910003",
+    "at": "by_family.twistbent.ct_family_error.max_abs",
+    "chance": 0.2208,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 129,
+    "number": "4.294e-3",
+    "places": 6,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.001679895621105",
+    "at": "by_family.linear.interpolant_leave_one_out.max_abs",
+    "chance": 0.2208,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 136,
+    "number": "1.680e-3",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "leave",
+     "linear",
+     "one"
+    ]
+   },
+   {
+    "as": "0.040818913330908646",
+    "at": "by_family.twist.mbpol_error_vs_exact.max_abs",
+    "chance": 0.0603,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 150,
+    "number": "4.082e-2",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "twist"
+    ]
+   },
+   {
+    "as": "-0.0032668670589904086",
+    "at": "by_family.ALL.mbpol_error_vs_exact.mean_signed",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 150,
+    "number": "3.267e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "mean",
+     "signed"
+    ]
+   },
+   {
+    "as": "0.0026065949597781353",
+    "at": "by_family.BOUND.mbpol_error_vs_exact.max_abs",
+    "chance": 0.2208,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 151,
+    "number": "2.607e-3",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "bound"
+    ]
+   },
+   {
+    "as": "-0.0011270438446413047",
+    "at": "by_family.BOUND.mbpol_error_vs_exact.mean_signed",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 151,
+    "number": "1.127e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bound",
+     "mean",
+     "signed"
+    ]
+   },
+   {
+    "as": "-0.006094490592237439",
+    "at": "by_family.UNBOUND.mbpol_error_vs_exact.mean_signed",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 152,
+    "number": "6.094e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "mean",
+     "signed",
+     "unbound"
+    ]
+   },
+   {
+    "as": "10.6",
+    "at": "line 235",
+    "chance": 0.8178,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/census_mixed_fenced.log",
+    "line": 169,
+    "number": "10.6",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "40.8",
+    "at": "line 97",
+    "chance": 0.8178,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/census_traj_arm_hydrogen.log",
+    "line": 169,
+    "number": "40.8",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.951563910474E-17",
+    "at": "g_f0.translation_sum_worst",
+    "chance": 0.03,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/served.json",
+    "line": 183,
+    "number": "1.95e-17",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "served",
+     "sum",
+     "translation"
+    ]
+   },
+   {
+    "as": "0.019102",
+    "at": "line 41",
+    "chance": 0.2752,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/census_de4_on.log",
+    "line": 191,
+    "number": "1.910e-2",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.00812576617126961",
+    "at": "forces.served_vs_mbpol_per_atom_rms.mbpol_force_rms_over_geometries",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 203,
+    "number": "8.126e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "atom",
+     "force",
+     "geometries",
+     "over",
+     "rms"
+    ]
+   },
+   {
+    "as": "0.006519131847934276",
+    "at": "forces.served_vs_mbpol_per_atom_rms.rms_over_geometries",
+    "chance": 0.2208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 204,
+    "number": "6.519e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "atom",
+     "geometries",
+     "over",
+     "rms",
+     "served"
+    ]
+   },
+   {
+    "as": "0.043547999149764496",
+    "at": "forces.served_vs_mbpol_per_atom_rms.max",
+    "chance": 0.0603,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 204,
+    "number": "4.355e-2",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "atom",
+     "rms",
+     "served"
+    ]
+   },
+   {
+    "as": "0.028913311678955507",
+    "at": "forces.net_force_on_acceptor.mbpol_rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 205,
+    "number": "2.891e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "acceptor",
+     "force",
+     "net",
+     "rms"
+    ]
+   },
+   {
+    "as": "0.013831964466911343",
+    "at": "forces.net_force_on_acceptor.served_minus_mbpol_rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 206,
+    "number": "1.383e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "acceptor",
+     "minus",
+     "net",
+     "rms",
+     "served"
+    ]
+   },
+   {
+    "as": "0.016931737919353804",
+    "at": "forces.net_force_on_acceptor.tip4p2005_minus_mbpol_rms",
+    "chance": 0.0603,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 207,
+    "number": "1.693e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "acceptor",
+     "minus",
+     "net",
+     "rms",
+     "tip"
+    ]
+   },
+   {
+    "as": "1.220000e0",
+    "at": "line 377",
+    "chance": 0.8822,
+    "files": 9,
+    "how": "same",
+    "in": "conformance/water_observatory/b1b_fenced.log",
+    "line": 211,
+    "number": "1.22",
+    "places": 29,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2653",
+    "at": "line 1332",
+    "chance": 0.4082,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/rung2_chart.log",
+    "line": 220,
+    "number": "2653",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5151",
+    "at": "line 689",
+    "chance": 0.4082,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/rung2_chart.log",
+    "line": 220,
+    "number": "5151",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3471",
+    "at": "line 5",
+    "chance": 0.4082,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/scout432_pilot/threading_smoke_2026-09-18.txt",
+    "line": 220,
+    "number": "3471",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4.944140911102295",
+    "at": "references.mbpol.plugin.seconds",
+    "chance": 0.1411,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/gate.json",
+    "line": 223,
+    "number": "4.94",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "plugin",
+     "seconds"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 683,
+   "named": 6
+  },
+  "not_found": [
+   {
+    "line": 103,
+    "number": "23.310"
+   },
+   {
+    "line": 103,
+    "number": "34.948"
+   },
+   {
+    "line": 103,
+    "number": "11.638"
+   },
+   {
+    "line": 103,
+    "number": "9.66"
+   },
+   {
+    "line": 103,
+    "number": "27.96"
+   },
+   {
+    "line": 103,
+    "number": "114.84"
+   },
+   {
+    "line": 103,
+    "number": "60.98"
+   },
+   {
+    "line": 103,
+    "number": "40.07"
+   },
+   {
+    "line": 104,
+    "number": "44.969"
+   },
+   {
+    "line": 104,
+    "number": "50.470"
+   },
+   {
+    "line": 104,
+    "number": "59.52"
+   },
+   {
+    "line": 104,
+    "number": "14.23"
+   },
+   {
+    "line": 105,
+    "number": "53.275"
+   },
+   {
+    "line": 105,
+    "number": "47.794"
+   },
+   {
+    "line": 105,
+    "number": "5.481"
+   },
+   {
+    "line": 105,
+    "number": "27.48"
+   },
+   {
+    "line": 105,
+    "number": "49.90"
+   },
+   {
+    "line": 105,
+    "number": "12.57"
+   },
+   {
+    "line": 105,
+    "number": "20.91"
+   },
+   {
+    "line": 106,
+    "number": "51.469"
+   },
+   {
+    "line": 106,
+    "number": "46.676"
+   },
+   {
+    "line": 106,
+    "number": "49.32"
+   },
+   {
+    "line": 107,
+    "number": "35.906"
+   },
+   {
+    "line": 107,
+    "number": "32.153"
+   },
+   {
+    "line": 107,
+    "number": "33.93"
+   },
+   {
+    "line": 107,
+    "number": "19.48"
+   },
+   {
+    "line": 170,
+    "number": "138.8"
+   },
+   {
+    "line": 190,
+    "number": "4.188e-2"
+   },
+   {
+    "line": 192,
+    "number": "2.691e-2"
+   },
+   {
+    "line": 243,
+    "number": "1.048e-3"
+   },
+   {
+    "line": 271,
+    "number": "5.104e-6"
+   }
+  ],
+  "not_text": 127,
+  "numbers": 162,
+  "too_big": 0,
+  "too_short": 186
+ },
+ "verdict": ""
+}

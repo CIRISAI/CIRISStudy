@@ -1,0 +1,219 @@
+{
+ "answers": [],
+ "asked": "TIES-0 (Germany) — results, 2026-11-11. Branch (a). Three quarters of friendship ties lie within 300 km and a third within the home district; a law fitted between areas does NOT predict ties within one (KILLED), so the share within a kilometre has no licence; and users are not in proportion to residents.",
+ "commit": "8477c00a7d1f4d92f086a44ade4d1c8889109932",
+ "date": "2026-11-11T22:20:52-06:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-11-11T22:13:30-06:00",
+   "last_changed": "2026-11-11T22:13:30-06:00",
+   "plan": "conformance/scene/TIES0_PREREG.md",
+   "sha256": "57a33c9688a3b645684c59ee746ec5bebeede8ac8906375eccb03ab0d923ce10"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/scene/TIES0_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "9",
+   "report": "conformance/scene/TIES0_RESULTS.md",
+   "words": "What it is"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "15",
+   "report": "conformance/scene/TIES0_RESULTS.md",
+   "words": "The gate: the index's own conventions (G0)"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "24",
+   "report": "conformance/scene/TIES0_RESULTS.md",
+   "words": "Are users in proportion to residents (S0): NO, and one parameter does not capture how"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "31",
+   "report": "conformance/scene/TIES0_RESULTS.md",
+   "words": "How far ties reach (S1, a reading under that assumption)"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "53",
+   "report": "conformance/scene/TIES0_RESULTS.md",
+   "words": "The exponent (S2): met, narrowly, and it is not one number"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "64",
+   "report": "conformance/scene/TIES0_RESULTS.md",
+   "words": "Density beyond size (S3): not killed"
+  },
+  {
+   "kind": "section",
+   "label": "S7",
+   "line": "70",
+   "report": "conformance/scene/TIES0_RESULTS.md",
+   "words": "One inner scale (S4): KILLED"
+  },
+  {
+   "kind": "section",
+   "label": "S8",
+   "line": "89",
+   "report": "conformance/scene/TIES0_RESULTS.md",
+   "words": "Below the district (S6): NO LICENCE"
+  },
+  {
+   "kind": "section",
+   "label": "S9",
+   "line": "97",
+   "report": "conformance/scene/TIES0_RESULTS.md",
+   "words": "Readings"
+  },
+  {
+   "kind": "section",
+   "label": "S10",
+   "line": "107",
+   "report": "conformance/scene/TIES0_RESULTS.md",
+   "words": "What this is not, and what follows"
+  }
+ ],
+ "first_on_record": "2026-11-11T22:20:52-06:00",
+ "id": "conformance.scene.ties0",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/scene/TIES0_RESULTS.md",
+ "report_sha256": "f919ca8e7533d1db72c5e4ea4322f9d5822f45941a60df458c760c1724f21325",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/scene/ties0/ties0.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1.2200164104158973",
+    "at": "own_area_convention.median_R_B",
+    "chance": 0.0167,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/tables/ties0_de/ties_table.json",
+    "line": 20,
+    "number": "1.22",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.0245450278638486",
+    "at": "exponent.exponent_nuts3",
+    "chance": 0.0167,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/tables/ties0_de/ties_table.json",
+    "line": 55,
+    "number": "1.02",
+    "places": 6,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.1849628990568857",
+    "at": "exponent.exponent_nuts2",
+    "chance": 0.0167,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/tables/ties0_de/ties_table.json",
+    "line": 55,
+    "number": "1.18",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.241727613506159",
+    "at": "kernel_stake.g0.exponent",
+    "chance": 0.0167,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/tables/ties0_de/ties_table.json",
+    "line": 61,
+    "number": "1.24",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "exponent"
+    ]
+   },
+   {
+    "as": "0.5345254832407891",
+    "at": "kernel_stake.g0.rival_band_mean.within_0.05_population_share",
+    "chance": 0.2133,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/tables/ties0_de/ties_table.json",
+    "line": 79,
+    "number": "53.5%",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "mean",
+     "population",
+     "rival",
+     "share",
+     "within"
+    ]
+   },
+   {
+    "as": "1.0347716435517653",
+    "at": "former_border.ties_same_side_over_prediction",
+    "chance": 0.0167,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/tables/ties0_de/ties_table.json",
+    "line": 100,
+    "number": "1.03",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "side"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 116,
+   "named": 3
+  },
+  "not_found": [
+   {
+    "line": 6,
+    "number": "1323"
+   }
+  ],
+  "not_text": 7,
+  "numbers": 7,
+  "too_big": 0,
+  "too_short": 100
+ },
+ "verdict": ""
+}

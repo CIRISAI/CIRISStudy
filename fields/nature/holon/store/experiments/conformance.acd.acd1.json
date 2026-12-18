@@ -1,0 +1,579 @@
+{
+ "answers": [],
+ "asked": "ACD-1 Results — Separating A″, C, and D on 2D Gray–Scott Reaction–Diffusion",
+ "commit": "1e6bbeffca9909b31a90820c9eb71bb2ee1c89cb",
+ "date": "2026-11-28T18:50:43-06:00",
+ "expected": [
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T18:50:43-06:00",
+   "last_changed": "2026-11-28T18:50:43-06:00",
+   "plan": "conformance/acd/ACD1_PREREG.md",
+   "sha256": "7b49f384e39fb9f97b89bf5a3897dc5768ae581b15e635b8ca87f49f717f77c8"
+  },
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T18:50:43-06:00",
+   "last_changed": "2026-11-28T18:50:43-06:00",
+   "plan": "conformance/acd/ACD1_AMENDMENT_1.md",
+   "sha256": "014d6b4d50db231d18ff0a3a10f770182c46c2794881e44c81c111c9ad88e1ac"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "6",
+   "report": "conformance/acd/ACD1_RESULTS.md",
+   "words": "1. Stake Verdict Summary"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "17",
+   "report": "conformance/acd/ACD1_RESULTS.md",
+   "words": "2.1 Experiment 1 — Conserved-Balance Consumer `u_mass`"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "34",
+   "report": "conformance/acd/ACD1_RESULTS.md",
+   "words": "2.2 Experiment 2 — Multi-Consumer Sweep (`u_1..u_6` in `R1`)"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "48",
+   "report": "conformance/acd/ACD1_RESULTS.md",
+   "words": "2.3 Experiment 3 — Zero-Consumer Blind Ranker (`R1`)"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "58",
+   "report": "conformance/acd/ACD1_RESULTS.md",
+   "words": "3. Interpretation"
+  },
+  {
+   "kind": "section",
+   "label": "S7",
+   "line": "78",
+   "report": "conformance/acd/ACD1_RESULTS.md",
+   "words": "4. Amendment 1 Results (Fresh Seed `0x4143_4431_0002`, True Homogeneous `R0'`)"
+  }
+ ],
+ "first_on_record": "2026-11-28T18:50:43-06:00",
+ "id": "conformance.acd.acd1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/acd/ACD1_RESULTS.md",
+ "report_sha256": "6b5ab422b11c80785c951b74e58c6d6fce3179f1382afcc8cead3f630d5b59b5",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/acd/test_factors_tool.py",
+  "conformance/acd/acd1.py",
+  "conformance/acd/acd1_a1.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "0.8934776849761752",
+    "at": "r1_mass.max_defect_reduced",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "percent",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 11,
+    "number": "89.35%",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "defect",
+     "mass",
+     "max"
+    ]
+   },
+   {
+    "as": "0.5118414918414919",
+    "at": "multi_consumer.mean_pairwise_jaccard",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 12,
+    "number": "0.5118",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "consumer",
+     "jaccard",
+     "mean",
+     "multi",
+     "pairwise"
+    ]
+   },
+   {
+    "as": "0.5596447137453564",
+    "at": "blind_rank[0].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 13,
+    "number": "0.5596",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "blind",
+     "self"
+    ]
+   },
+   {
+    "as": "0.015453176795318872",
+    "at": "blind_rank[0].time_asym",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 13,
+    "number": "0.0155",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "asym",
+     "blind"
+    ]
+   },
+   {
+    "as": "0.9449235660857217",
+    "at": "r1_mass.r2_baseline",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 19,
+    "number": "0.9449",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "baseline"
+    ]
+   },
+   {
+    "as": "0.9972753870259539",
+    "at": "r1_mass.r2_with_d1",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 20,
+    "number": "0.9973",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.9449235660857217",
+    "at": "r1_mass.r2_baseline",
+    "chance": 0.0644,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 37,
+    "number": "0.945",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "baseline",
+     "mass"
+    ]
+   },
+   {
+    "as": "0.9970483497710927",
+    "at": "r0_mass.r2_baseline",
+    "chance": 0.0644,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 37,
+    "number": "0.997",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "baseline",
+     "mass"
+    ]
+   },
+   {
+    "as": "0.6750631355706724",
+    "at": "blind_rank[1].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 52,
+    "number": "0.6751",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "self"
+    ]
+   },
+   {
+    "as": "0.01035531614076592",
+    "at": "blind_rank[1].time_asym",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 52,
+    "number": "0.0104",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "asym",
+     "rank",
+     "time"
+    ]
+   },
+   {
+    "as": "0.9560083507914009",
+    "at": "blind_rank[2].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 53,
+    "number": "0.9560",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "self"
+    ]
+   },
+   {
+    "as": "0.942840921488888",
+    "at": "blind_rank[3].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 54,
+    "number": "0.9428",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "self"
+    ]
+   },
+   {
+    "as": "0.9678890572994432",
+    "at": "blind_rank[4].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 55,
+    "number": "0.9679",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "self"
+    ]
+   },
+   {
+    "as": "0.9670229803338098",
+    "at": "blind_rank[5].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_results.json",
+    "line": 56,
+    "number": "0.9670",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "self"
+    ]
+   },
+   {
+    "as": "0.8690723001403746",
+    "at": "r1_prime_mass.max_defect_reduced",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "percent",
+    "in": "conformance/acd/acd1_a1_results.json",
+    "line": 84,
+    "number": "86.91%",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "mass",
+     "max"
+    ]
+   },
+   {
+    "as": "0.9179408667053045",
+    "at": "r1_prime_mass.r2_baseline",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_a1_results.json",
+    "line": 84,
+    "number": "0.9179",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "mass"
+    ]
+   },
+   {
+    "as": "0.9963721843265934",
+    "at": "r1_prime_mass.r2_with_all",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_a1_results.json",
+    "line": 84,
+    "number": "0.9964",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "mass"
+    ]
+   },
+   {
+    "as": "0.5551984126984127",
+    "at": "multi_consumer.mean_pairwise_jaccard",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_a1_results.json",
+    "line": 85,
+    "number": "0.5552",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "consumer",
+     "jaccard",
+     "mean",
+     "multi"
+    ]
+   },
+   {
+    "as": "0.5923762126833243",
+    "at": "blind_rank[0].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_a1_results.json",
+    "line": 86,
+    "number": "0.5924",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "blind",
+     "self"
+    ]
+   },
+   {
+    "as": "0.029713136710194904",
+    "at": "blind_rank[0].time_asym",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_a1_results.json",
+    "line": 86,
+    "number": "0.0297",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "asym",
+     "blind"
+    ]
+   },
+   {
+    "as": "0.01760135539132711",
+    "at": "blind_rank[0].rent_closure_score",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd1_a1_results.json",
+    "line": 86,
+    "number": "0.0176",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "blind",
+     "score"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 4,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 4,
+    "number": "4090"
+   },
+   {
+    "line": 4,
+    "number": "62.77"
+   },
+   {
+    "line": 11,
+    "number": "969.23"
+   },
+   {
+    "line": 11,
+    "number": "46.36"
+   },
+   {
+    "line": 11,
+    "number": "25.7%"
+   },
+   {
+    "line": 18,
+    "number": "30.15"
+   },
+   {
+    "line": 22,
+    "number": "688.43"
+   },
+   {
+    "line": 22,
+    "number": "79.91"
+   },
+   {
+    "line": 22,
+    "number": "79.62%"
+   },
+   {
+    "line": 23,
+    "number": "343.95"
+   },
+   {
+    "line": 23,
+    "number": "45.29"
+   },
+   {
+    "line": 23,
+    "number": "54.83%"
+   },
+   {
+    "line": 24,
+    "number": "275.42"
+   },
+   {
+    "line": 24,
+    "number": "52.33"
+   },
+   {
+    "line": 24,
+    "number": "47.08%"
+   },
+   {
+    "line": 25,
+    "number": "168.58"
+   },
+   {
+    "line": 25,
+    "number": "46.19"
+   },
+   {
+    "line": 25,
+    "number": "32.26%"
+   },
+   {
+    "line": 26,
+    "number": "61.72"
+   },
+   {
+    "line": 26,
+    "number": "47.59"
+   },
+   {
+    "line": 26,
+    "number": "13.29%"
+   },
+   {
+    "line": 27,
+    "number": "32.62"
+   },
+   {
+    "line": 29,
+    "number": "0.1567"
+   },
+   {
+    "line": 29,
+    "number": "0.00868"
+   },
+   {
+    "line": 29,
+    "number": "0.2571"
+   },
+   {
+    "line": 38,
+    "number": "0.761"
+   },
+   {
+    "line": 38,
+    "number": "0.988"
+   },
+   {
+    "line": 39,
+    "number": "0.544"
+   },
+   {
+    "line": 39,
+    "number": "0.976"
+   },
+   {
+    "line": 40,
+    "number": "0.404"
+   },
+   {
+    "line": 40,
+    "number": "0.896"
+   },
+   {
+    "line": 41,
+    "number": "0.837"
+   },
+   {
+    "line": 42,
+    "number": "0.609"
+   },
+   {
+    "line": 80,
+    "number": "61.89"
+   }
+  ],
+  "not_text": 0,
+  "numbers": 55,
+  "too_big": 0,
+  "too_short": 143
+ },
+ "verdict": ""
+}

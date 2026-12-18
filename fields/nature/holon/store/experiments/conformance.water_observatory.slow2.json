@@ -1,0 +1,699 @@
+{
+ "answers": [],
+ "asked": "SLOW-2 — READ: branch (c). TICA and VAMP re-find q, and SLOW-1's search is the same instrument. No learned dictionary carries +0.02 beyond q. The integration kill fires: F fails PS-3, and so does SPIB",
+ "commit": "f49ab2fbff79a87200452553b948a623eaada67f",
+ "date": "2026-09-25T10:29:45-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-09-25T09:56:13-05:00",
+   "last_changed": "2026-09-25T10:29:45-05:00",
+   "plan": "conformance/water_observatory/SLOW2_PREREG.md",
+   "sha256": "d0e3ae608be80f60f9f13b2709effd819f9aa647ecff6af69f6fbc39fffc950a"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/water_observatory/SLOW2_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "13",
+   "report": "conformance/water_observatory/SLOW2_RESULTS.md",
+   "words": "0. Verdict"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "31",
+   "report": "conformance/water_observatory/SLOW2_RESULTS.md",
+   "words": "1. The arms (HELD-OUT T293 seed 2; CONTROL T400 seed 0)"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "109",
+   "report": "conformance/water_observatory/SLOW2_RESULTS.md",
+   "words": "2. What the prereg got wrong (appended to the PREREG under \"Notes on building\"; no stake moved)"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "129",
+   "report": "conformance/water_observatory/SLOW2_RESULTS.md",
+   "words": "3. What this decides"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "143",
+   "report": "conformance/water_observatory/SLOW2_RESULTS.md",
+   "words": "Not tested"
+  }
+ ],
+ "first_on_record": "2026-09-25T10:29:45-05:00",
+ "id": "conformance.water_observatory.slow2",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/water_observatory/SLOW2_RESULTS.md",
+ "report_sha256": "15bf5e92676260b27a8ece683555e77a3dd65672e844589d949a8dde299dd1e9",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/water_observatory/slow2_compare.py",
+  "conformance/water_observatory/slow3_train.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "4090",
+    "at": "env.gpu",
+    "chance": 0.4083,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow3/frozen/freeze_meta.json",
+    "line": 9,
+    "number": "4090",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "gpu"
+    ]
+   },
+   {
+    "as": "0.839",
+    "at": "line 8",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 17,
+    "number": "0.839",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "read",
+     "slow"
+    ]
+   },
+   {
+    "as": "0.836",
+    "at": "line 4",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 17,
+    "number": "0.836",
+    "places": 8,
+    "reach": "named",
+    "shares": [
+     "read",
+     "slow"
+    ]
+   },
+   {
+    "as": "0.0128",
+    "at": "line 50",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 18,
+    "number": "0.0128",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.0121",
+    "at": "line 19",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 18,
+    "number": "0.0121",
+    "places": 8,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.0139",
+    "at": "line 18",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 18,
+    "number": "0.0139",
+    "places": 8,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.684",
+    "at": "line 41",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 20,
+    "number": "0.684",
+    "places": 14,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "1",
+    "at": "arms.F integrated lam=10 (STAKE).0.train_log[1][0]",
+    "chance": 0.0197,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.json",
+    "line": 21,
+    "number": "1.000",
+    "places": 77,
+    "reach": "named",
+    "shares": [
+     "read",
+     "stake"
+    ]
+   },
+   {
+    "as": "0.935",
+    "at": "line 39",
+    "chance": 0.2411,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 21,
+    "number": "0.935",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.254",
+    "at": "line 40",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 22,
+    "number": "0.254",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.0316656745033192",
+    "at": "arms.A SLOW-1 search.None.T293_seed2.q_carry",
+    "chance": 0.4078,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/slow2/slow2_read.json",
+    "line": 33,
+    "number": "0.0317",
+    "places": 24,
+    "reach": "named",
+    "shares": [
+     "carry"
+    ]
+   },
+   {
+    "as": "0.331",
+    "at": "line 4",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 39,
+    "number": "0.331",
+    "places": 9,
+    "reach": "named",
+    "shares": [
+     "slow"
+    ]
+   },
+   {
+    "as": "0.0424",
+    "at": "line 4",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 39,
+    "number": "0.0424",
+    "places": 8,
+    "reach": "named",
+    "shares": [
+     "slow"
+    ]
+   },
+   {
+    "as": "0.0109",
+    "at": "line 4",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 39,
+    "number": "0.0109",
+    "places": 14,
+    "reach": "named",
+    "shares": [
+     "slow"
+    ]
+   },
+   {
+    "as": "0.0423",
+    "at": "line 8",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 40,
+    "number": "0.0423",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0108",
+    "at": "line 8",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 40,
+    "number": "0.0108",
+    "places": 7,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.498",
+    "at": "line 19",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 42,
+    "number": "0.498",
+    "places": 10,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0428",
+    "at": "line 50",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 42,
+    "number": "0.0428",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.192",
+    "at": "line 50",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 42,
+    "number": "0.192",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.39560495201907675",
+    "at": "arms.F integrated lam=100.2.T293_seed2.dir_struct[5]",
+    "chance": 0.2411,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/slow2/slow2_read.json",
+    "line": 42,
+    "number": "0.396",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "struct"
+    ]
+   },
+   {
+    "as": "0.293",
+    "at": "line 51",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 43,
+    "number": "0.293",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.22",
+    "at": "line 29",
+    "chance": 0.9989,
+    "files": 15,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/order1/order1_read.txt",
+    "line": 43,
+    "number": "0.220",
+    "places": 21,
+    "reach": "beside",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.496",
+    "at": "line 27",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 44,
+    "number": "0.496",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.0297",
+    "at": "line 52",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 44,
+    "number": "0.0297",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "read"
+    ]
+   },
+   {
+    "as": "0.357",
+    "at": "line 5",
+    "chance": 0.9989,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/molsearch1_warm_396K/hbond_search.txt",
+    "line": 44,
+    "number": "0.357",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.0438",
+    "at": "line 54",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 46,
+    "number": "0.0438",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0137",
+    "at": "line 54",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 46,
+    "number": "0.0137",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0135",
+    "at": "line 34",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 46,
+    "number": "0.0135",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0138",
+    "at": "line 32",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 46,
+    "number": "0.0138",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.174",
+    "at": "line 54",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 46,
+    "number": "0.174",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.389",
+    "at": "line 19",
+    "chance": 0.2411,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 46,
+    "number": "0.389",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.441",
+    "at": "line 55",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 47,
+    "number": "0.441",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0288",
+    "at": "line 55",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 47,
+    "number": "0.0288",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.131",
+    "at": "line 55",
+    "chance": 0.2411,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 47,
+    "number": "0.131",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-0.3713935618779164",
+    "at": "arms.F integrated lam=10 (STAKE).0.T293_seed2.dir_struct[3]",
+    "chance": 0.2411,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/slow2/slow2_read.json",
+    "line": 47,
+    "number": "0.371",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "stake",
+     "struct"
+    ]
+   },
+   {
+    "as": "0.019373124951647308",
+    "at": "R0.T293_seed2",
+    "chance": 0.4078,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/water_observatory/slow2/slow2_read.json",
+    "line": 48,
+    "number": "0.0194",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.24421973291083024",
+    "at": "arms.D VAMPnet.2.T293_seed2.sigma1.5",
+    "chance": 0.2411,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/slow2/slow2_read.json",
+    "line": 67,
+    "number": "0.244",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.140",
+    "at": "line 36",
+    "chance": 0.2411,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 67,
+    "number": "0.140",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.10732078476740445",
+    "at": "arms.D VAMPnet.0.T293_seed2.sigma1.10",
+    "chance": 0.2411,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/slow2/slow2_read.json",
+    "line": 68,
+    "number": "0.107",
+    "places": 10,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.9999",
+    "at": "line 56",
+    "chance": 0.0423,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 104,
+    "number": "0.9999",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1",
+    "at": "arms.F integrated lam=10 (STAKE).0.train_log[1][0]",
+    "chance": 0.0027,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.json",
+    "line": 104,
+    "number": "1.0000",
+    "places": 77,
+    "reach": "named",
+    "shares": [
+     "stake"
+    ]
+   },
+   {
+    "as": "0.016717139433743755",
+    "at": "arms.F integrated lam=100.1.T400_seed0.loading.s2",
+    "chance": 0.4078,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/slow2/slow2_read.json",
+    "line": 124,
+    "number": "0.0167",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.332",
+    "at": "line 35",
+    "chance": 0.2411,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/slow2/slow2_read.txt",
+    "line": 127,
+    "number": "0.332",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "slow"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 686,
+   "named": 3
+  },
+  "not_found": [],
+  "not_text": 127,
+  "numbers": 43,
+  "too_big": 0,
+  "too_short": 188
+ },
+ "verdict": ""
+}

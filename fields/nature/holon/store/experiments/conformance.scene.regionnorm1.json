@@ -1,0 +1,322 @@
+{
+ "answers": [],
+ "asked": "REGIONNORM-1 — results (2026-11-12): region carries a dwelling's make-up better than a climate zone does, and a state is its own thing",
+ "commit": "55b4edd02c09c1285750727055d4408d833032c9",
+ "date": "2026-11-12T19:06:21-06:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-11-12T19:03:09-06:00",
+   "last_changed": "2026-11-12T19:03:09-06:00",
+   "plan": "conformance/scene/REGIONNORM1_PREREG.md",
+   "sha256": "4b86811f35da662e346e47d02f7f27aeb72428ceb607c30d6d7ec85a996eee26"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/scene/REGIONNORM1_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "9",
+   "report": "conformance/scene/REGIONNORM1_RESULTS.md",
+   "words": "The readings"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "39",
+   "report": "conformance/scene/REGIONNORM1_RESULTS.md",
+   "words": "What it says, in the terms the lead used"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "47",
+   "report": "conformance/scene/REGIONNORM1_RESULTS.md",
+   "words": "What it does not say"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "56",
+   "report": "conformance/scene/REGIONNORM1_RESULTS.md",
+   "words": "What a generator takes from it"
+  }
+ ],
+ "first_on_record": "2026-11-12T19:06:21-06:00",
+ "id": "conformance.scene.regionnorm1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/scene/REGIONNORM1_RESULTS.md",
+ "report_sha256": "c612ba0711a72d1ae9e8e0f96ba21de6cd10d4a8c6a098f4ea5e6b3d5291ba4e",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/scene/regionnorm1/regionnorm1.py",
+  "conformance/scene/appearance0/appearance0.py",
+  "conformance/scene/buildgen1/buildgen1.py",
+  "conformance/scene/connect0/connect0.py",
+  "conformance/scene/devicegen1/devicegen1.py",
+  "conformance/scene/devices0/devices0.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "9238",
+    "at": "households.fit",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 7,
+    "number": "9238",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "households"
+    ]
+   },
+   {
+    "as": "18496",
+    "at": "households.in_the_file",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 7,
+    "number": "18496",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "households"
+    ]
+   },
+   {
+    "as": "0.6776",
+    "at": "L1.share_division_nearer",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 12,
+    "number": "0.678",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "division",
+     "nearer"
+    ]
+   },
+   {
+    "as": "0.619",
+    "at": "L1b.share_division_nearer",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 18,
+    "number": "0.619",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "nearer"
+    ]
+   },
+   {
+    "as": "0.5245",
+    "at": "states[46].distance_division_like_climate.like climate[0]",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 22,
+    "number": "0.524",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "division"
+    ]
+   },
+   {
+    "as": "0.1491",
+    "at": "states[20].distance_division_like_climate.division[2]",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 34,
+    "number": "0.149",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "climate",
+     "division",
+     "like"
+    ]
+   },
+   {
+    "as": "0.181",
+    "at": "L3.pairs.vint~storeys.by_division[1]",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 34,
+    "number": "0.181",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "division"
+    ]
+   },
+   {
+    "as": "0.1932",
+    "at": "states[6].distance_division_like_climate.division[0]",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 34,
+    "number": "0.193",
+    "places": 7,
+    "reach": "named",
+    "shares": [
+     "climate",
+     "division",
+     "like"
+    ]
+   },
+   {
+    "as": "0.247",
+    "at": "states[40].four_pools.division[1]",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 34,
+    "number": "0.247",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "division"
+    ]
+   },
+   {
+    "as": "0.1157",
+    "at": "states[1].distance_division_zone.division[3]",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 35,
+    "number": "0.116",
+    "places": 10,
+    "reach": "named",
+    "shares": [
+     "division"
+    ]
+   },
+   {
+    "as": "0.119",
+    "at": "states[21].distance_division_like_climate.like climate[3]",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 36,
+    "number": "0.119",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.12",
+    "at": "L2_pairs[151].permutation_mean",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 36,
+    "number": "0.120",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.4156",
+    "at": "states[3].four_pools.division[0]",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 36,
+    "number": "0.416",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.4412",
+    "at": "states[9].four_pools.division[0]",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 36,
+    "number": "0.441",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.643",
+    "at": "states[7].distance_division_like_climate.division[0]",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 37,
+    "number": "0.643",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.857",
+    "at": "states[11].distance_division_like_climate.division[0]",
+    "chance": 0.4567,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/regionnorm1/results.json",
+    "line": 37,
+    "number": "0.857",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 117,
+   "named": 2
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 16,
+  "too_big": 0,
+  "too_short": 41
+ },
+ "verdict": ""
+}

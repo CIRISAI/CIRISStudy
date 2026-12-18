@@ -1,0 +1,1828 @@
+{
+ "answers": [],
+ "asked": "FLUID-1 — results: the orientation lattice, read",
+ "commit": "d7c627ecc2c3556ff25bc57972d309312669f876",
+ "date": "2026-09-06T19:17:45-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-09-06T16:53:22-05:00",
+   "last_changed": "2026-09-06T16:53:22-05:00",
+   "plan": "conformance/mesh/FLUID1_PREREG.md",
+   "sha256": "e8a0c11fe5fd213b79fb713b9d952d262c7a87c9afb9a4b7049658e068be2ae8"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/mesh/FLUID1_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "13",
+   "report": "conformance/mesh/FLUID1_RESULTS.md",
+   "words": "The verdict, first"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "82",
+   "report": "conformance/mesh/FLUID1_RESULTS.md",
+   "words": "1. The transport, for the record"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "97",
+   "report": "conformance/mesh/FLUID1_RESULTS.md",
+   "words": "2. What it means for the element"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "118",
+   "report": "conformance/mesh/FLUID1_RESULTS.md",
+   "words": "3. Corrections to the freeze's letter"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "133",
+   "report": "conformance/mesh/FLUID1_RESULTS.md",
+   "words": "4. Bookkeeping, declared"
+  }
+ ],
+ "first_on_record": "2026-09-06T19:17:45-05:00",
+ "id": "conformance.mesh.fluid1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/mesh/FLUID1_RESULTS.md",
+ "report_sha256": "c8983dbe9eb4dfb413c1a7f4bd6b7b6500dcd0083b3efdb504a7a56d655f936a",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [],
+ "traced": {
+  "found": [
+   {
+    "as": "0.1082601719",
+    "at": "fhp_i[0].sc",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 17,
+    "number": "0.108",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.3371778952",
+    "at": "params.amplitude_table[1].amplitude",
+    "chance": 0.5813,
+    "files": 9,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 23,
+    "number": "1.337",
+    "places": 25,
+    "reach": "beside",
+    "shares": [
+     "run",
+     "table"
+    ]
+   },
+   {
+    "as": "1.2884964658",
+    "at": "params.amplitude_table[2].amplitude",
+    "chance": 0.5813,
+    "files": 9,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 23,
+    "number": "1.288",
+    "places": 23,
+    "reach": "beside",
+    "shares": [
+     "run",
+     "table"
+    ]
+   },
+   {
+    "as": "1.4200968106",
+    "at": "params.amplitude_table[3].amplitude",
+    "chance": 0.5813,
+    "files": 9,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 23,
+    "number": "1.420",
+    "places": 19,
+    "reach": "beside",
+    "shares": [
+     "run",
+     "table"
+    ]
+   },
+   {
+    "as": "0.2111813634",
+    "at": "chart[0].rent",
+    "chance": 0.4357,
+    "files": 7,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/screen.json",
+    "line": 25,
+    "number": "0.2112",
+    "places": 34,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.5526000000",
+    "at": "retention_read",
+    "chance": 0.4357,
+    "files": 9,
+    "how": "same",
+    "in": "conformance/mesh/edge0/gate.json",
+    "line": 25,
+    "number": "0.5526",
+    "places": 58,
+    "reach": "beside",
+    "shares": [
+     "read",
+     "retention"
+    ]
+   },
+   {
+    "as": "0.5525000000",
+    "at": "g3[0].held_fraction",
+    "chance": 0.4357,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 26,
+    "number": "0.5525",
+    "places": 13,
+    "reach": "beside",
+    "shares": [
+     "held"
+    ]
+   },
+   {
+    "as": "8.095971416e-1",
+    "at": "verdicts.G0.detail",
+    "chance": 0.093,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 27,
+    "number": "0.80960",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.8096272168",
+    "at": "p_break_phi0",
+    "chance": 0.093,
+    "files": 6,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/amplitude_table.json",
+    "line": 27,
+    "number": "0.80963",
+    "places": 16,
+    "reach": "beside",
+    "shares": [
+     "break"
+    ]
+   },
+   {
+    "as": "39.91382548",
+    "at": "line 997, seconds",
+    "chance": 0.6156,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/census.jsonl",
+    "line": 27,
+    "number": "39.9",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5.284306411e-1",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 30,
+    "number": "0.5284306411",
+    "places": 7,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "8e03",
+    "at": "line 2162, digest",
+    "chance": 0.4771,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/mesh/fluid0/census.jsonl",
+    "line": 31,
+    "number": "8000",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "census"
+    ]
+   },
+   {
+    "as": "2.93",
+    "at": "line 27",
+    "chance": 0.99,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/mesh/fluid0/sweep.log",
+    "line": 34,
+    "number": "2.93",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.84",
+    "at": "line 34",
+    "chance": 0.99,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/mesh/fluid0/sweep.log",
+    "line": 34,
+    "number": "2.84",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4.881117700e0",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0122,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 34,
+    "number": "4.88",
+    "places": 6,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.5773502692",
+    "at": "chart[24].dip_sd",
+    "chance": 0.8844,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/screen.json",
+    "line": 34,
+    "number": "0.577",
+    "places": 9,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.5922236979",
+    "at": "s.per_chirality[1].nu_k1",
+    "chance": 0.8844,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/read.json",
+    "line": 34,
+    "number": "0.592",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5.284306411e-1",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 34,
+    "number": "0.528",
+    "places": 7,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.1973240715",
+    "at": "line 760, sc",
+    "chance": 0.8844,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/census.jsonl",
+    "line": 35,
+    "number": "0.197",
+    "places": 18,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.2091412214",
+    "at": "gate_price_the_EDGE-0_counted_runs_(150_unaudited_+_50_audited_steps,_the_run's_own_mix).legs[0].value",
+    "chance": 0.8844,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 35,
+    "number": "0.209",
+    "places": 17,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.2894395004",
+    "at": "bond_census[0].bonds_per_particle_donor",
+    "chance": 0.8844,
+    "files": 7,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 39,
+    "number": "0.289",
+    "places": 17,
+    "reach": "beside",
+    "shares": [
+     "bond",
+     "bonds",
+     "particle"
+    ]
+   },
+   {
+    "as": "1.184343750",
+    "at": "b.box_bonds_per_molecule",
+    "chance": 0.99,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/read.json",
+    "line": 40,
+    "number": "1.18",
+    "places": 18,
+    "reach": "beside",
+    "shares": [
+     "box"
+    ]
+   },
+   {
+    "as": "3.649824888",
+    "at": "line 63, seconds",
+    "chance": 0.99,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/census.jsonl",
+    "line": 47,
+    "number": "3.65",
+    "places": 23,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "10.9",
+    "at": "line 16",
+    "chance": 0.6156,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/mesh/fluid0/sweep.log",
+    "line": 53,
+    "number": "10.9%",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.4200968106",
+    "at": "params.amplitude_table[3].amplitude",
+    "chance": 0.99,
+    "files": 9,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/gate.json",
+    "line": 61,
+    "number": "1.42",
+    "places": 38,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.5744175772",
+    "at": "plants.i.retention_at_a_max",
+    "chance": 0.4357,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 62,
+    "number": "0.5744",
+    "places": 6,
+    "reach": "beside",
+    "shares": [
+     "retention"
+    ]
+   },
+   {
+    "as": "0.0852415000",
+    "at": "slabs[0].widths[38]",
+    "chance": 0.8622,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 64,
+    "number": "0.0852",
+    "places": 11,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.08561834603",
+    "at": "line 1772, nu_k2_r2",
+    "chance": 0.8622,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/census.jsonl",
+    "line": 64,
+    "number": "0.0856",
+    "places": 7,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.337178",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0012,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 71,
+    "number": "1.337178",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "1.288496",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0012,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 71,
+    "number": "1.288496",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "1.420097",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0012,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 71,
+    "number": "1.420097",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "0.211181",
+    "at": "verdicts.P(i).detail",
+    "chance": 0.013,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 71,
+    "number": "0.211181",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "0.5525000000",
+    "at": "g3[0].held_fraction",
+    "chance": 0.013,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 71,
+    "number": "0.552500",
+    "places": 13,
+    "reach": "beside",
+    "shares": [
+     "gate",
+     "held"
+    ]
+   },
+   {
+    "as": "8.095971416e-1",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0018,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 71,
+    "number": "0.8095971",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "0.8096272168",
+    "at": "params.p_break_phi0",
+    "chance": 0.0018,
+    "files": 6,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 71,
+    "number": "0.8096272",
+    "places": 16,
+    "reach": "beside",
+    "shares": [
+     "break",
+     "gate"
+    ]
+   },
+   {
+    "as": "0.5526",
+    "at": "params.rent_rule",
+    "chance": 0.013,
+    "files": 9,
+    "how": "same",
+    "in": "conformance/mesh/edge0/gate.json",
+    "line": 74,
+    "number": "0.552600",
+    "places": 58,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "110494",
+    "at": "verdicts.G3.detail",
+    "chance": 0.0002,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 74,
+    "number": "110494",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "0.568300",
+    "at": "verdicts.G3.detail",
+    "chance": 0.013,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 74,
+    "number": "0.568300",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "0.567610",
+    "at": "verdicts.G3.detail",
+    "chance": 0.013,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 74,
+    "number": "0.567610",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "0.289440",
+    "at": "verdicts.P(i).detail",
+    "chance": 0.013,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 75,
+    "number": "0.289440",
+    "places": 10,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "0.284384",
+    "at": "verdicts.P(i).detail",
+    "chance": 0.013,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 75,
+    "number": "0.284384",
+    "places": 6,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "0.2884964658",
+    "at": "plants.i.carrier_a120_minus_1",
+    "chance": 0.8844,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 75,
+    "number": "0.288",
+    "places": 16,
+    "reach": "beside",
+    "shares": [
+     "carrier",
+     "gate"
+    ]
+   },
+   {
+    "as": "0.6042000000",
+    "at": "plants.ii.retention_plant",
+    "chance": 0.013,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 76,
+    "number": "0.604200",
+    "places": 6,
+    "reach": "beside",
+    "shares": [
+     "gate",
+     "retention"
+    ]
+   },
+   {
+    "as": "19",
+    "at": "gates.G2.work",
+    "chance": 0.6156,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/edge0/gate.json",
+    "line": 76,
+    "number": "19.0%",
+    "places": 20,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "6.625557251",
+    "at": "price.orientation_overhead",
+    "chance": 0.99,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 77,
+    "number": "6.63",
+    "places": 14,
+    "reach": "beside",
+    "shares": [
+     "gate",
+     "orientation",
+     "overhead",
+     "price"
+    ]
+   },
+   {
+    "as": "8.265513494",
+    "at": "line 134, d_k2",
+    "chance": 0.99,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/census.jsonl",
+    "line": 77,
+    "number": "8.27",
+    "places": 6,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.249659244",
+    "at": "line 54, seconds",
+    "chance": 0.99,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/census.jsonl",
+    "line": 77,
+    "number": "1.25",
+    "places": 32,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "25.80076738",
+    "at": "price.seconds_per_law",
+    "chance": 0.0289,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 77,
+    "number": "25.8",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "gate",
+     "law",
+     "price"
+    ]
+   },
+   {
+    "as": "170.9444614",
+    "at": "price.projected_seconds_per_law",
+    "chance": 0.1131,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 77,
+    "number": "170.9",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "gate",
+     "law",
+     "price"
+    ]
+   },
+   {
+    "as": "1.000000000",
+    "at": "params.a_colour",
+    "chance": 0.0122,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 77,
+    "number": "1.00",
+    "places": 11,
+    "reach": "named",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "0.2894395004",
+    "at": "plants.i.chart.bonds_per_particle_donor",
+    "chance": 0.4357,
+    "files": 6,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 78,
+    "number": "0.2894",
+    "places": 15,
+    "reach": "beside",
+    "shares": [
+     "gate",
+     "particle"
+    ]
+   },
+   {
+    "as": "0.5788790009",
+    "at": "plants.i.chart.bonds_per_particle_degree",
+    "chance": 0.4357,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 78,
+    "number": "0.5789",
+    "places": 9,
+    "reach": "beside",
+    "shares": [
+     "degree",
+     "gate",
+     "particle"
+    ]
+   },
+   {
+    "as": "1.184343750",
+    "at": "b.box_bonds_per_molecule",
+    "chance": 0.1088,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/read.json",
+    "line": 78,
+    "number": "1.1843",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "box"
+    ]
+   },
+   {
+    "as": "1.776515625",
+    "at": "b.band[1]",
+    "chance": 0.99,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/read.json",
+    "line": 78,
+    "number": "1.78",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "band"
+    ]
+   },
+   {
+    "as": "0.1973240715",
+    "at": "line 760, sc",
+    "chance": 0.4357,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/census.jsonl",
+    "line": 79,
+    "number": "0.1973",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.2086426735",
+    "at": "line 3769, nu_k2_r2",
+    "chance": 0.4357,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/census.jsonl",
+    "line": 79,
+    "number": "0.2086",
+    "places": 6,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.9935782892",
+    "at": "chart[12].release_over_formed",
+    "chance": 0.8844,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/screen.json",
+    "line": 79,
+    "number": "0.994",
+    "places": 115,
+    "reach": "beside",
+    "shares": [
+     "chart"
+    ]
+   },
+   {
+    "as": "0.3290040138",
+    "at": "transport[2].sc",
+    "chance": 0.4357,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 79,
+    "number": "0.3290",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.3433630321",
+    "at": "line 4592, sc",
+    "chance": 0.4357,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/census.jsonl",
+    "line": 79,
+    "number": "0.3434",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.1082601719",
+    "at": "fhp_i[0].sc",
+    "chance": 0.0028,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 79,
+    "number": "0.1083",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "0.1103018286",
+    "at": "fhp_i[1].sc",
+    "chance": 0.0028,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 79,
+    "number": "0.1103",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "434.8000000",
+    "at": "params.sc_water",
+    "chance": 0.1131,
+    "files": 6,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 79,
+    "number": "434.8",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "gate",
+     "water"
+    ]
+   },
+   {
+    "as": "0.7853036040",
+    "at": "w.rows[0].rate",
+    "chance": 0.4357,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/read.json",
+    "line": 80,
+    "number": "0.7853",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.4765110083",
+    "at": "w.rows[1].rate",
+    "chance": 0.4357,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/read.json",
+    "line": 80,
+    "number": "0.4765",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.2563455336",
+    "at": "w.rows[2].rate",
+    "chance": 0.4357,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/read.json",
+    "line": 80,
+    "number": "0.2563",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.1359498610",
+    "at": "chart[4].rest_fraction",
+    "chance": 0.4357,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/screen.json",
+    "line": 80,
+    "number": "0.1359",
+    "places": 11,
+    "reach": "beside",
+    "shares": [
+     "chart"
+    ]
+   },
+   {
+    "as": "0.7500000000",
+    "at": "w.rows[0].predicted",
+    "chance": 0.4357,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/read.json",
+    "line": 80,
+    "number": "0.7500",
+    "places": 11,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.4375000000",
+    "at": "w.rows[1].predicted",
+    "chance": 0.4357,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/read.json",
+    "line": 80,
+    "number": "0.4375",
+    "places": 7,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.2343750000",
+    "at": "w.rows[2].predicted",
+    "chance": 0.4357,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/read.json",
+    "line": 80,
+    "number": "0.2344",
+    "places": 7,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.1210810393",
+    "at": "line 320, nu_k1_r2",
+    "chance": 0.4357,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/census.jsonl",
+    "line": 80,
+    "number": "0.1211",
+    "places": 11,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.1088549726",
+    "at": "w.rows[3].relative",
+    "chance": 0.8844,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/read.json",
+    "line": 80,
+    "number": "0.109",
+    "places": 39,
+    "reach": "beside",
+    "shares": [
+     "relative"
+    ]
+   },
+   {
+    "as": "7131",
+    "at": "witness[0].probes",
+    "chance": 0.4771,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 80,
+    "number": "7131",
+    "places": 8,
+    "reach": "beside",
+    "shares": [
+     "probes"
+    ]
+   },
+   {
+    "as": "0.5115137132",
+    "at": "transport[0].nu_k2.value",
+    "chance": 0.8844,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 86,
+    "number": "0.512",
+    "places": 9,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.5142411105",
+    "at": "transport[1].nu_k2.value",
+    "chance": 0.8844,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 86,
+    "number": "0.514",
+    "places": 12,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.925138791",
+    "at": "transport[0].d_k1.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 86,
+    "number": "2.925",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.838625906",
+    "at": "transport[1].d_k1.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 86,
+    "number": "2.839",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "3.005528307",
+    "at": "transport[0].d_k2.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 86,
+    "number": "3.006",
+    "places": 6,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.986151046",
+    "at": "transport[1].d_k2.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 86,
+    "number": "2.986",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.8722201504",
+    "at": "transport[2].nu_k1.value",
+    "chance": 0.8844,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 87,
+    "number": "0.872",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.9286800000",
+    "at": "slabs[3].widths[180]",
+    "chance": 0.8844,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 87,
+    "number": "0.929",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.7068924294",
+    "at": "transport[2].nu_k2.value",
+    "chance": 0.8844,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 87,
+    "number": "0.707",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.7250043702",
+    "at": "transport[3].nu_k2.value",
+    "chance": 0.8844,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 87,
+    "number": "0.725",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.651092734",
+    "at": "transport[2].d_k1.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 87,
+    "number": "2.651",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.704400368",
+    "at": "transport[3].d_k1.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 87,
+    "number": "2.704",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.739005479",
+    "at": "transport[2].d_k2.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 87,
+    "number": "2.739",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.716627243",
+    "at": "transport[3].d_k2.value",
+    "chance": 0.5813,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 87,
+    "number": "2.717",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.3293927500",
+    "at": "slabs[2].widths[164]",
+    "chance": 0.8844,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 87,
+    "number": "0.329",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.3428117500",
+    "at": "slabs[1].widths[161]",
+    "chance": 0.8844,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 87,
+    "number": "0.343",
+    "places": 8,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.4506007628",
+    "at": "bond_census[1].bonds_per_particle_donor",
+    "chance": 0.8844,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 87,
+    "number": "0.451",
+    "places": 16,
+    "reach": "beside",
+    "shares": [
+     "bonds",
+     "particle",
+     "run"
+    ]
+   },
+   {
+    "as": "5.270810625e-1",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 88,
+    "number": "0.527",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "5.392310123e-1",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 88,
+    "number": "0.539",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "5.213910679e-1",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 88,
+    "number": "0.521",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "4.881117700e0",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0012,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 88,
+    "number": "4.881",
+    "places": 6,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "4.778534219e0",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0012,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 88,
+    "number": "4.779",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "5.125316154e0",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0012,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 88,
+    "number": "5.125",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "5.299006330e0",
+    "at": "verdicts.G0.detail",
+    "chance": 0.0012,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 88,
+    "number": "5.299",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.1103018286",
+    "at": "fhp_i[1].sc",
+    "chance": 0.0222,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid0/gate.json",
+    "line": 88,
+    "number": "0.110",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.5853695468",
+    "at": "transport[6].nu_k1.value",
+    "chance": 0.8844,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 89,
+    "number": "0.585",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.5687689515",
+    "at": "plants.i.plant.bonds_per_particle_degree",
+    "chance": 0.8844,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 89,
+    "number": "0.569",
+    "places": 11,
+    "reach": "beside",
+    "shares": [
+     "bonds",
+     "particle",
+     "plant"
+    ]
+   },
+   {
+    "as": "0.5102826855",
+    "at": "pair_arm[0].bonds_per_particle",
+    "chance": 0.8844,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 89,
+    "number": "0.510",
+    "places": 11,
+    "reach": "beside",
+    "shares": [
+     "bonds",
+     "particle",
+     "run"
+    ]
+   },
+   {
+    "as": "0.5026257396",
+    "at": "transport[7].nu_k2.value",
+    "chance": 0.8844,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 89,
+    "number": "0.503",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.914205852",
+    "at": "transport[6].d_k1.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 89,
+    "number": "2.914",
+    "places": 9,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.872546864",
+    "at": "transport[7].d_k1.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 89,
+    "number": "2.873",
+    "places": 10,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "3.044618224",
+    "at": "transport[6].d_k2.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 89,
+    "number": "3.045",
+    "places": 6,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "3.03",
+    "at": "line 48",
+    "chance": 0.5813,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/mesh/fluid0/sweep.log",
+    "line": 89,
+    "number": "3.030",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.2012721326",
+    "at": "droplets[5].anisotropy_in",
+    "chance": 0.8844,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 89,
+    "number": "0.201",
+    "places": 15,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.1980664063",
+    "at": "dense_fraction_cluster_arm",
+    "chance": 0.8844,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 89,
+    "number": "0.198",
+    "places": 26,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.2843844757",
+    "at": "plants.i.plant.bonds_per_particle_donor",
+    "chance": 0.8844,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 89,
+    "number": "0.284",
+    "places": 11,
+    "reach": "beside",
+    "shares": [
+     "bonds",
+     "particle",
+     "plant"
+    ]
+   },
+   {
+    "as": "0.6213774952",
+    "at": "transport[8].nu_k1.value",
+    "chance": 0.8844,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 90,
+    "number": "0.621",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.6381842988",
+    "at": "transport[9].nu_k1.value",
+    "chance": 0.8844,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 90,
+    "number": "0.638",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.5288140000",
+    "at": "slabs[3].widths[7]",
+    "chance": 0.8844,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 90,
+    "number": "0.529",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.5649131072",
+    "at": "transport[9].nu_k2.value",
+    "chance": 0.8844,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 90,
+    "number": "0.565",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.766241590",
+    "at": "transport[8].d_k1.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 90,
+    "number": "2.766",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.803369619",
+    "at": "transport[9].d_k1.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 90,
+    "number": "2.803",
+    "places": 6,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.898056231",
+    "at": "transport[8].d_k2.value",
+    "chance": 0.5813,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 90,
+    "number": "2.898",
+    "places": 6,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.96",
+    "at": "line 42",
+    "chance": 0.5813,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/mesh/fluid0/sweep.log",
+    "line": 90,
+    "number": "2.960",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.2246500000",
+    "at": "slabs[1].widths[137]",
+    "chance": 0.8844,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/mesh/edge0/run.json",
+    "line": 90,
+    "number": "0.225",
+    "places": 16,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.2276490030",
+    "at": "transport[9].sc",
+    "chance": 0.8844,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/run.json",
+    "line": 90,
+    "number": "0.228",
+    "places": 10,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.3138477377",
+    "at": "plants.ii.plant_census.bonds_per_particle_donor",
+    "chance": 0.8844,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/mesh/fluid1/gate.json",
+    "line": 90,
+    "number": "0.314",
+    "places": 10,
+    "reach": "beside",
+    "shares": [
+     "bonds",
+     "particle",
+     "plant"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 26,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 71,
+    "number": "60120180"
+   }
+  ],
+  "not_text": 3,
+  "numbers": 120,
+  "too_big": 0,
+  "too_short": 167
+ },
+ "verdict": ""
+}

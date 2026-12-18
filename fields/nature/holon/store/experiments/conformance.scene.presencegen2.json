@@ -1,0 +1,724 @@
+{
+ "answers": [],
+ "asked": "PRESENCEGEN-2 — results, 2026-11-12. The gate passed and 2024 is scored. The chain with one bit is within budget on every reading and the frame earns nothing over it; the frame's pooled tables miss Saturday; the move home after 2020 is not one knob. Both generators ship as calls with their verdicts, the chain as the one to use. The frozen branches named two different things to ship, and that is recorded as a fault of the freeze.",
+ "commit": "f07a5ee61d7e9fcae4b80c4467ad0eed16d65ae2",
+ "date": "2026-11-12T00:39:34-06:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-11-12T00:27:14-06:00",
+   "last_changed": "2026-11-12T00:27:14-06:00",
+   "plan": "conformance/scene/PRESENCEGEN2_PREREG.md",
+   "sha256": "5c65bf222e7e3bd2ad8890ac7783708ff4aed29b3aacaa234ce2b40eac01a334"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/scene/PRESENCEGEN2_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "18",
+   "report": "conformance/scene/PRESENCEGEN2_RESULTS.md",
+   "words": "Gate: passed"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "30",
+   "report": "conformance/scene/PRESENCEGEN2_RESULTS.md",
+   "words": "The readings on 2024"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "80",
+   "report": "conformance/scene/PRESENCEGEN2_RESULTS.md",
+   "words": "The branch, and a fault in the freeze"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "105",
+   "report": "conformance/scene/PRESENCEGEN2_RESULTS.md",
+   "words": "What a caller should know"
+  }
+ ],
+ "first_on_record": "2026-11-12T00:39:34-06:00",
+ "id": "conformance.scene.presencegen2",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/scene/PRESENCEGEN2_RESULTS.md",
+ "report_sha256": "88f9244c6c79171ad66c1c3c9a22ecbc595bec08b135702ba9f333a47171c8be",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/scene/presencegen2/presencegen2.py",
+  "engine/crates/holon-scene/src/presence.rs",
+  "conformance/scene/appearance0/appearance0.py",
+  "conformance/scene/buildgen1/buildgen1.py",
+  "conformance/scene/connect0/connect0.py",
+  "conformance/scene/devicegen1/devicegen1.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "16684",
+    "at": "fit.diaries_fit",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 8,
+    "number": "16684",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "diaries"
+    ]
+   },
+   {
+    "as": "7669",
+    "at": "scores.diaries_scored",
+    "chance": 0.0006,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 8,
+    "number": "7669",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "diaries",
+     "scored"
+    ]
+   },
+   {
+    "as": "0.6230161403113667",
+    "at": "G0.awake_share_diaries",
+    "chance": 0.0141,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 22,
+    "number": "0.6230",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "diaries",
+     "share"
+    ]
+   },
+   {
+    "as": "0.6228776507625208",
+    "at": "G0.awake_share.chain",
+    "chance": 0.0141,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 22,
+    "number": "0.6229",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "chain",
+     "share"
+    ]
+   },
+   {
+    "as": "0.645191360074252",
+    "at": "G0.awake_share.frame",
+    "chance": 0.0141,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 22,
+    "number": "0.6452",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "frame",
+     "share"
+    ]
+   },
+   {
+    "as": "0.6278559924040182",
+    "at": "G0.awake_share.countdown",
+    "chance": 0.0141,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 22,
+    "number": "0.6279",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "countdown",
+     "share"
+    ]
+   },
+   {
+    "as": "0.21428059105822886",
+    "at": "key_choice.sums.band",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 26,
+    "number": "0.214",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "band"
+    ]
+   },
+   {
+    "as": "0.3429408806973692",
+    "at": "scores.diaries_2024.spells_2h_or_less",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 34,
+    "number": "0.343",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "diaries",
+     "less",
+     "spells"
+    ]
+   },
+   {
+    "as": "0.32390041638917",
+    "at": "scores.chain.spells_2h_or_less",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 34,
+    "number": "0.324",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "chain",
+     "less",
+     "spells"
+    ]
+   },
+   {
+    "as": "0.3248506955625253",
+    "at": "scores.frame.spells_2h_or_less",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 34,
+    "number": "0.325",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "frame",
+     "less",
+     "spells"
+    ]
+   },
+   {
+    "as": "0.32264445931571584",
+    "at": "scores.countdown.spells_2h_or_less",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 34,
+    "number": "0.323",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "countdown",
+     "less",
+     "spells"
+    ]
+   },
+   {
+    "as": "0.32812163109630643",
+    "at": "scores.diaries_2024.spells_8h_or_more",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 35,
+    "number": "0.328",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "diaries",
+     "more",
+     "spells"
+    ]
+   },
+   {
+    "as": "0.3302437554186296",
+    "at": "scores.chain.spells_8h_or_more",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 35,
+    "number": "0.330",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "chain",
+     "more",
+     "spells"
+    ]
+   },
+   {
+    "as": "0.35873870669405666",
+    "at": "scores.frame.spells_8h_or_more",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 35,
+    "number": "0.359",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "frame",
+     "more",
+     "spells"
+    ]
+   },
+   {
+    "as": "0.3618932737469773",
+    "at": "scores.countdown.spells_8h_or_more",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 35,
+    "number": "0.362",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "countdown",
+     "more",
+     "spells"
+    ]
+   },
+   {
+    "as": "0.3375718234109009",
+    "at": "scores.diaries_2024.home_at_9_14_18",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 36,
+    "number": "0.338",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "diaries",
+     "home"
+    ]
+   },
+   {
+    "as": "0.3468101698880215",
+    "at": "scores.chain.home_at_9_14_18",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 36,
+    "number": "0.347",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "chain",
+     "home"
+    ]
+   },
+   {
+    "as": "0.34922522209837203",
+    "at": "scores.frame.home_at_9_14_18",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 36,
+    "number": "0.349",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "frame",
+     "home"
+    ]
+   },
+   {
+    "as": "0.3498869052841715",
+    "at": "scores.countdown.home_at_9_14_18",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 36,
+    "number": "0.350",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "countdown",
+     "home"
+    ]
+   },
+   {
+    "as": "0.2207961461840172",
+    "at": "scores.diaries_2024.asleep_in_hour_before_leaving",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 38,
+    "number": "0.221",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "asleep",
+     "before",
+     "diaries",
+     "hour",
+     "leaving"
+    ]
+   },
+   {
+    "as": "0.1981140492153714",
+    "at": "scores.chain.asleep_in_hour_before_leaving",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 38,
+    "number": "0.198",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "asleep",
+     "before",
+     "chain",
+     "hour",
+     "leaving"
+    ]
+   },
+   {
+    "as": "0.38096315940022313",
+    "at": "scores.frame.asleep_in_hour_before_leaving",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 38,
+    "number": "0.381",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "asleep",
+     "before",
+     "frame",
+     "hour",
+     "leaving"
+    ]
+   },
+   {
+    "as": "0.2063610454402681",
+    "at": "scores.countdown.asleep_in_hour_before_leaving",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 38,
+    "number": "0.206",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "asleep",
+     "before",
+     "countdown",
+     "hour",
+     "leaving"
+    ]
+   },
+   {
+    "as": "0.6121825017860041",
+    "at": "scores.diaries_2024.home_asleep_at_7_among_leaving_10_or_later",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 40,
+    "number": "0.612",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "asleep",
+     "diaries",
+     "home",
+     "later",
+     "leaving"
+    ]
+   },
+   {
+    "as": "0.5989563129498782",
+    "at": "scores.chain.home_asleep_at_7_among_leaving_10_or_later",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 40,
+    "number": "0.599",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "asleep",
+     "chain",
+     "home",
+     "later",
+     "leaving"
+    ]
+   },
+   {
+    "as": "0.4613331003220918",
+    "at": "scores.frame.home_asleep_at_7_among_leaving_10_or_later",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 40,
+    "number": "0.461",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "asleep",
+     "frame",
+     "home",
+     "later",
+     "leaving"
+    ]
+   },
+   {
+    "as": "0.618",
+    "at": "rows[429].shares_by_source_percent.hydro",
+    "chance": 0.9811,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/grid0/grid_table.json",
+    "line": 40,
+    "number": "0.618",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.1921484342417261",
+    "at": "scores.diaries_2024.stays_home",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 41,
+    "number": "0.192",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "diaries",
+     "home",
+     "stays"
+    ]
+   },
+   {
+    "as": "0.21163579785966552",
+    "at": "scores.chain.stays_home",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 41,
+    "number": "0.212",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "chain",
+     "home",
+     "stays"
+    ]
+   },
+   {
+    "as": "0.21111279874765176",
+    "at": "scores.frame.stays_home",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 41,
+    "number": "0.211",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "frame",
+     "home",
+     "stays"
+    ]
+   },
+   {
+    "as": "0.1697936204577019",
+    "at": "scores.frame.hourly_shares_largest_miss",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 42,
+    "number": "0.170",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "frame",
+     "largest",
+     "miss"
+    ]
+   },
+   {
+    "as": "0.11508588751516224",
+    "at": "S4.with_kind_shares_2015_2019_too.largest_miss",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 63,
+    "number": "0.115",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "kind",
+     "largest",
+     "miss",
+     "shares",
+     "too"
+    ]
+   },
+   {
+    "as": "0.12701703037128984",
+    "at": "S4.kind_shares_2015_2019.home",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 64,
+    "number": "0.127",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "home"
+    ]
+   },
+   {
+    "as": "0.18387439355639254",
+    "at": "S4.kind_shares_2022_2023.home",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 64,
+    "number": "0.184",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "home"
+    ]
+   },
+   {
+    "as": "0.30075568972696454",
+    "at": "S4.kind_shares_2022_2023.work, early start",
+    "chance": 0.1267,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 65,
+    "number": "0.301",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "shares"
+    ]
+   },
+   {
+    "as": "0.5687572566412289",
+    "at": "employed_share_by_age_band_15_24_25_64_65_plus[0]",
+    "chance": 0.1267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 112,
+    "number": "0.569",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.8044315596758009",
+    "at": "employed_share_by_age_band_15_24_25_64_65_plus[1]",
+    "chance": 0.1267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen2/results.json",
+    "line": 112,
+    "number": "0.804",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "2016341816221085133",
+    "at": "digest_native_and_wasm32",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/presencegen2/sidecar.json",
+    "line": 113,
+    "number": "2016341816221085133",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "digest",
+     "native",
+     "wasm"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 117,
+   "named": 2
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 38,
+  "too_big": 0,
+  "too_short": 118
+ },
+ "verdict": ""
+}

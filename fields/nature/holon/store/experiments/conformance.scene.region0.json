@@ -1,0 +1,126 @@
+{
+ "answers": [],
+ "asked": "REGION-0 — results (2026-11-12)",
+ "commit": "8adf573ecf8abc254973de9f66c4f27cd13e1e5e",
+ "date": "2026-11-12T19:00:54-06:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-11-12T18:59:54-06:00",
+   "last_changed": "2026-11-12T18:59:54-06:00",
+   "plan": "conformance/scene/REGION0_PREREG.md",
+   "sha256": "a9c3738c4996903609d6477763208012f68e6e3313540abd8493d84f9ca0c817"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/scene/REGION0_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "25",
+   "report": "conformance/scene/REGION0_RESULTS.md",
+   "words": "What this does not license"
+  }
+ ],
+ "first_on_record": "2026-11-12T19:00:54-06:00",
+ "id": "conformance.scene.region0",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/scene/REGION0_RESULTS.md",
+ "report_sha256": "7d12f8bce91c4941f9e568840240285f922465ad1239f1ca6f64b5754c79026c",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/scene/region0/region0.py",
+  "conformance/scene/appearance0/appearance0.py",
+  "conformance/scene/buildgen1/buildgen1.py",
+  "conformance/scene/connect0/connect0.py",
+  "conformance/scene/devicegen1/devicegen1.py",
+  "conformance/scene/devices0/devices0.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1.4",
+    "at": "R2.states[1].difference_pct",
+    "chance": 0.0122,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/region0/results.json",
+    "line": 15,
+    "number": "1.40%",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.46",
+    "at": "R2.states[2].difference_pct",
+    "chance": 0.0122,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/region0/results.json",
+    "line": 15,
+    "number": "1.46%",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "73425",
+    "at": "printed.coded_cells",
+    "chance": 0.0,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/region0/results.json",
+    "line": 19,
+    "number": "73425",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "cells"
+    ]
+   },
+   {
+    "as": "67383",
+    "at": "printed.cells_fully_one_state",
+    "chance": 0.0,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/region0/results.json",
+    "line": 19,
+    "number": "67383",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "cells",
+     "one",
+     "state"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 117,
+   "named": 2
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 4,
+  "too_big": 0,
+  "too_short": 20
+ },
+ "verdict": ""
+}

@@ -1,0 +1,732 @@
+{
+ "answers": [],
+ "asked": "DEVICES-0 (United States) — results, 2026-11-11. Branch (a). One smartphone per adult, not per person; a device table fitted in 2020 fails in 2024; the building matters; and the households without a computer are the ones without fixed broadband.",
+ "commit": "c6677a147076bdd8472e4b0761585e9f3d0961cc",
+ "date": "2026-11-11T21:56:45-06:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-11-11T21:52:08-06:00",
+   "last_changed": "2026-11-11T21:52:08-06:00",
+   "plan": "conformance/scene/DEVICES0_PREREG.md",
+   "sha256": "021288c8d95514a6db190169575c0f2febe8e7ed0c2c0db83decc59f89359cf0"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "8",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "The twin's censuses (S1): one refused, two certified, for the US"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "20",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "Who lives there, not how many (S2): neither met nor killed"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "34",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "A table fitted in another year (S3): KILLED"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "47",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "Drift, 2020 to 2024 (S4, a reading, two points only)"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "65",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "Does the building matter (S5): KILLED. It does"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "88",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "Do the have-nots cluster (S7): MET"
+  },
+  {
+   "kind": "section",
+   "label": "S7",
+   "line": "96",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "What a household already has (S6, a reading)"
+  },
+  {
+   "kind": "section",
+   "label": "S8",
+   "line": "113",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "The shape of a count (S8, a reading)"
+  },
+  {
+   "kind": "section",
+   "label": "S9",
+   "line": "120",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "Gates, plants and what went wrong"
+  },
+  {
+   "kind": "section",
+   "label": "S10",
+   "line": "131",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "What this is not"
+  },
+  {
+   "kind": "section",
+   "label": "S11",
+   "line": "138",
+   "report": "conformance/scene/DEVICES0_RESULTS.md",
+   "words": "What follows from it"
+  }
+ ],
+ "first_on_record": "2026-11-11T21:56:45-06:00",
+ "id": "conformance.scene.devices0",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/scene/DEVICES0_RESULTS.md",
+ "report_sha256": "88511bb30da7c889d28324f35ffac24fc160a97c803a2ee43fbf7ea54fe4147b",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/scene/devices0/devices0.py",
+  "conformance/scene/grid1/grid1.py",
+  "conformance/scene/grid1a/grid1a.py",
+  "conformance/scene/appearance0/appearance0.py",
+  "conformance/scene/buildgen1/buildgen1.py",
+  "conformance/scene/connect0/connect0.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "18496",
+    "at": "G0.2020.records",
+    "chance": 0.0,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 6,
+    "number": "18496",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "16676",
+    "at": "G0.2024.records",
+    "chance": 0.0,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 6,
+    "number": "16676",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.8130321399094614",
+    "at": "S1.smartphones per person.reference",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 12,
+    "number": "0.813",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "person",
+     "smartphones"
+    ]
+   },
+   {
+    "as": "0.575797091266828",
+    "at": "S1.laptops per person.reference",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 13,
+    "number": "0.576",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "person"
+    ]
+   },
+   {
+    "as": "2.25",
+    "at": "S1.phones, laptops, desktops and tablets per person.twin",
+    "chance": 0.1611,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 14,
+    "number": "2.25",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "desktops",
+     "laptops",
+     "person",
+     "phones",
+     "tablets",
+     "twin"
+    ]
+   },
+   {
+    "as": "2.1475747151067246",
+    "at": "S1.phones, laptops, desktops and tablets per person.reference",
+    "chance": 0.1611,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 14,
+    "number": "2.15",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "desktops",
+     "laptops",
+     "person",
+     "phones",
+     "tablets"
+    ]
+   },
+   {
+    "as": "0.9988289696821112",
+    "at": "S1.smartphones per adult 18 and over.reference",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 16,
+    "number": "0.999",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "adult",
+     "smartphones"
+    ]
+   },
+   {
+    "as": "1.22",
+    "at": "line 114",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/devices0/run2.log",
+    "line": 40,
+    "number": "1.22",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.21",
+    "at": "line 103",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/devices0/run2.log",
+    "line": 51,
+    "number": "1.21",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.0687428091374993",
+    "at": "S4.streaming device.y2020",
+    "chance": 0.1611,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 52,
+    "number": "1.07",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "device",
+     "streaming"
+    ]
+   },
+   {
+    "as": "1.4236975138601906",
+    "at": "S4.streaming device.y2024",
+    "chance": 0.1611,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 52,
+    "number": "1.42",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "device",
+     "streaming"
+    ]
+   },
+   {
+    "as": "1.95",
+    "at": "line 114",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/devices0/run2.log",
+    "line": 56,
+    "number": "1.95",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "2.11",
+    "at": "line 119",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/devices0/run2.log",
+    "line": 56,
+    "number": "2.11",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "2.2886498358334",
+    "at": "S4.television.y2020",
+    "chance": 0.1611,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 57,
+    "number": "2.29",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "television"
+    ]
+   },
+   {
+    "as": "1.38",
+    "at": "line 108",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/devices0/run2.log",
+    "line": 58,
+    "number": "1.38",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.3",
+    "at": "line 101",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/devices0/run2.log",
+    "line": 58,
+    "number": "1.30",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.01",
+    "at": "line 109",
+    "chance": 0.1611,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/devices0/run2.log",
+    "line": 60,
+    "number": "1.01",
+    "places": 7,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.11135543280767303",
+    "at": "S6.all.no_laptop_desktop_or_tablet[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 90,
+    "number": "11.1%",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "desktop",
+     "laptop",
+     "tablet"
+    ]
+   },
+   {
+    "as": "0.27218343473027634",
+    "at": "have_nots_cluster.share_no_fixed_broadband",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/tables/devices0_us/device_table.json",
+    "line": 90,
+    "number": "27.2%",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "broadband",
+     "fixed",
+     "have"
+    ]
+   },
+   {
+    "as": "2.8752559118360765",
+    "at": "S7.ratio",
+    "chance": 0.1611,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 92,
+    "number": "2.88",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.7278165652697237",
+    "at": "S6.all.fixed_broadband[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 100,
+    "number": "72.8%",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "broadband",
+     "fixed"
+    ]
+   },
+   {
+    "as": "0.6093843991420064",
+    "at": "S6.1.fixed_broadband[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 100,
+    "number": "60.9%",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "broadband",
+     "fixed"
+    ]
+   },
+   {
+    "as": "0.8186944324833234",
+    "at": "S6.4.fixed_broadband[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 100,
+    "number": "81.9%",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "broadband",
+     "fixed"
+    ]
+   },
+   {
+    "as": "0.145503559764487",
+    "at": "S6.5 or more.cellular_data_only[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 101,
+    "number": "14.6%",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "cellular",
+     "only"
+    ]
+   },
+   {
+    "as": "0.15965343393299952",
+    "at": "S6.1.cellular_data_only[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 101,
+    "number": "16.0%",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "cellular",
+     "only"
+    ]
+   },
+   {
+    "as": "0.12067880140681014",
+    "at": "S6.4.cellular_data_only[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 101,
+    "number": "12.1%",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "cellular",
+     "only"
+    ]
+   },
+   {
+    "as": "0.16201895430778324",
+    "at": "S6.1.no_internet[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 102,
+    "number": "16.2%",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "internet"
+    ]
+   },
+   {
+    "as": "0.4079650724842152",
+    "at": "S6.all.has_desktop[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 103,
+    "number": "40.8%",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "desktop"
+    ]
+   },
+   {
+    "as": "0.2744111944301761",
+    "at": "S6.1.has_desktop[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 103,
+    "number": "27.4%",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "desktop"
+    ]
+   },
+   {
+    "as": "0.47541754919434875",
+    "at": "S6.4.has_desktop[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 103,
+    "number": "47.5%",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "desktop"
+    ]
+   },
+   {
+    "as": "0.2282725769691505",
+    "at": "S6.1.no_laptop_desktop_or_tablet[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 104,
+    "number": "22.8%",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "desktop",
+     "laptop",
+     "tablet"
+    ]
+   },
+   {
+    "as": "0.7474338472058494",
+    "at": "S6.all.someone_home_all_five_weekdays[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 105,
+    "number": "74.7%",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "five",
+     "home",
+     "someone",
+     "weekdays"
+    ]
+   },
+   {
+    "as": "0.6521800084122328",
+    "at": "S6.1.someone_home_all_five_weekdays[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 105,
+    "number": "65.2%",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "five",
+     "home",
+     "someone",
+     "weekdays"
+    ]
+   },
+   {
+    "as": "0.7931503847008742",
+    "at": "S6.4.someone_home_all_five_weekdays[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 105,
+    "number": "79.3%",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "five",
+     "home",
+     "someone",
+     "weekdays"
+    ]
+   },
+   {
+    "as": "0.1362844093224139",
+    "at": "S6.1.nobody_home_any_weekday[0]",
+    "chance": 0.3544,
+    "files": 3,
+    "how": "percent",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 106,
+    "number": "13.6%",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "any",
+     "home",
+     "nobody",
+     "weekday"
+    ]
+   },
+   {
+    "as": "123.529",
+    "at": "rows[1658].value",
+    "chance": 0.0339,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/tables/grid0/grid_table.json",
+    "line": 122,
+    "number": "123.53",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "132.54",
+    "at": "rows[991].value",
+    "chance": 0.0339,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/grid0/grid_table.json",
+    "line": 122,
+    "number": "132.54",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "123.529",
+    "at": "rows[1658].value",
+    "chance": 0.2761,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/tables/grid0/grid_table.json",
+    "line": 123,
+    "number": "123.5",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "132.54",
+    "at": "rows[991].value",
+    "chance": 0.2761,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/tables/grid0/grid_table.json",
+    "line": 123,
+    "number": "132.5",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 116,
+   "named": 3
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 39,
+  "too_big": 0,
+  "too_short": 118
+ },
+ "verdict": ""
+}

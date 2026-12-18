@@ -1,0 +1,318 @@
+{
+ "answers": [],
+ "asked": "QVM-ACUITY-2 — READ: one blind procedure picks tableau, MPS and dense where they are cheapest and every certificate held, but S1 is KILLED on family T (the dense vector beats the sum at `n ≤ 20`, so the family's label was wrong, not the pick) and S4 is KILLED on family L (a depth-6 CX brickwork never needs more than `χ = 8`, so a `χ = 64` cap costs nothing extra). Branches (b) and (d), with a cost the stakes left out: the search itself runs 100× longer than the view it picks on family C",
+ "commit": "f08381c95eda78edb7e5d91921ba3b25175ee36c",
+ "date": "2026-09-23T17:02:36-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-09-23T16:05:52-05:00",
+   "last_changed": "2026-09-23T17:02:36-05:00",
+   "plan": "conformance/qasm/QVM_ACUITY2_PREREG.md",
+   "sha256": "2442bd5853e258f19e4a65de091f0247a971ae18442919a6795fb71047031335"
+  },
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-09-23T16:35:15-05:00",
+   "last_changed": "2026-09-23T16:35:15-05:00",
+   "plan": "conformance/qasm/QVM_ACUITY2_AMENDMENT_1.md",
+   "sha256": "8780597ce093926c49e07c543fa147a3b9b1017a4fc1899e05071240056070b6"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/qasm/QVM_ACUITY2_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "12",
+   "report": "conformance/qasm/QVM_ACUITY2_RESULTS.md",
+   "words": "0. Verdict"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "34",
+   "report": "conformance/qasm/QVM_ACUITY2_RESULTS.md",
+   "words": "1. The families"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "62",
+   "report": "conformance/qasm/QVM_ACUITY2_RESULTS.md",
+   "words": "2. The frozen probe, graded beside"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "72",
+   "report": "conformance/qasm/QVM_ACUITY2_RESULTS.md",
+   "words": "3. Plants"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "87",
+   "report": "conformance/qasm/QVM_ACUITY2_RESULTS.md",
+   "words": "4. How the MPS probe decides, and what it cost"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "108",
+   "report": "conformance/qasm/QVM_ACUITY2_RESULTS.md",
+   "words": "5. Owed"
+  }
+ ],
+ "first_on_record": "2026-09-23T17:02:36-05:00",
+ "id": "conformance.qasm.qvm_acuity2",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/qasm/QVM_ACUITY2_RESULTS.md",
+ "report_sha256": "6f7f6c38d36bccc371f594c6afce6ac3ab00f05404d47f737da99227de70ba10",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/qasm/qvm_acuity2_sweep.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1.0133137383376076",
+    "at": "S4.L.0.1.median",
+    "chance": 0.0337,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 21,
+    "number": "1.013",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "acuity",
+     "median"
+    ]
+   },
+   {
+    "as": "1.0210197864925217",
+    "at": "S4.L.0.01.median",
+    "chance": 0.0337,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 21,
+    "number": "1.021",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "acuity",
+     "median"
+    ]
+   },
+   {
+    "as": "1.0",
+    "at": "S4.T_executed_fraction.values[0]",
+    "chance": 0.0337,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 21,
+    "number": "1.000",
+    "places": 385,
+    "reach": "named",
+    "shares": [
+     "acuity",
+     "executed",
+     "fraction"
+    ]
+   },
+   {
+    "as": "1.0133137383376076",
+    "at": "S4.L.0.1.median",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 22,
+    "number": "1.01",
+    "places": 15,
+    "reach": "named",
+    "shares": [
+     "median"
+    ]
+   },
+   {
+    "as": "1",
+    "at": "readings.prefix.L.S3_violations[0].id",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 22,
+    "number": "1.00",
+    "places": 385,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.0172766774096103",
+    "at": "S5.T.rows[13].ratio",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 28,
+    "number": "1.02",
+    "places": 15,
+    "reach": "named",
+    "shares": [
+     "ratio"
+    ]
+   },
+   {
+    "as": "1.150353024838726",
+    "at": "readings.cadence.C.S2_ratios[0]",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 40,
+    "number": "1.15",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.464125169410786",
+    "at": "readings.cadence.C.S2_ratios[11]",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 40,
+    "number": "1.46",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "2.1954595695877095",
+    "at": "readings.cadence.T.S2_ratios[2]",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 41,
+    "number": "2.20",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.051e0",
+    "at": "rows[5].select_cadence.prices.mps.detail",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 42,
+    "number": "1.05",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "mps"
+    ]
+   },
+   {
+    "as": "1.830683",
+    "at": "rows[13].select_cadence.probe[2].projected",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 80,
+    "number": "1.83",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.733e0",
+    "at": "rows[35].select_cadence.prices.mps.detail",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 80,
+    "number": "1.73",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.070490849371285",
+    "at": "PQ4.flips[0].price_ratio",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 83,
+    "number": "1.07",
+    "places": 7,
+    "reach": "named",
+    "shares": [
+     "flips",
+     "price"
+    ]
+   },
+   {
+    "as": "1.784151154066556",
+    "at": "PQ4.flips[3].price_ratio",
+    "chance": 0.2167,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 83,
+    "number": "1.78",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "flips",
+     "price"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 14,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 9,
+    "number": "1390"
+   },
+   {
+    "line": 80,
+    "number": "1.69"
+   }
+  ],
+  "not_text": 1,
+  "numbers": 16,
+  "too_big": 0,
+  "too_short": 336
+ },
+ "verdict": ""
+}

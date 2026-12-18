@@ -1,0 +1,859 @@
+{
+ "answers": [],
+ "asked": "ACD-2 Results — Real-World A″ / C / D Test on NASA SPDF OMNI-2 (2023)",
+ "commit": "1e6bbeffca9909b31a90820c9eb71bb2ee1c89cb",
+ "date": "2026-11-28T18:50:43-06:00",
+ "expected": [
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T18:50:43-06:00",
+   "last_changed": "2026-11-28T18:50:43-06:00",
+   "plan": "conformance/acd/ACD2_PREREG.md",
+   "sha256": "16b84607d2fece388bad88add21b47aff5b630c386e5f9ef77fed1225b6f1609"
+  },
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T18:50:43-06:00",
+   "last_changed": "2026-11-28T18:50:43-06:00",
+   "plan": "conformance/acd/ACD2_AMENDMENT_1.md",
+   "sha256": "8e60064a27c7ec124a7644137d40784603660c5f75cdf8b63e58f76a5b570f89"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "7",
+   "report": "conformance/acd/ACD2_RESULTS.md",
+   "words": "1. Stake Verdict Summary"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "18",
+   "report": "conformance/acd/ACD2_RESULTS.md",
+   "words": "2.1 Four Independent Earth Magnetometer Consumers (Conditioned on Own Lag + Bulk SW)"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "33",
+   "report": "conformance/acd/ACD2_RESULTS.md",
+   "words": "2.2 Zero-Consumer Blind Ranker (`S4` — Honest Kill)"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "43",
+   "report": "conformance/acd/ACD2_RESULTS.md",
+   "words": "3. Scientific Interpretation (Real-World Boundary Between `A″`, `C`, and `D`)"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "60",
+   "report": "conformance/acd/ACD2_RESULTS.md",
+   "words": "4. Amendment 1 Results — Blind 2024 NASA OMNI-2 (`8,487` hours, Solar Cycle 25 Peak)"
+  }
+ ],
+ "first_on_record": "2026-11-28T18:50:43-06:00",
+ "id": "conformance.acd.acd2",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/acd/ACD2_RESULTS.md",
+ "report_sha256": "b1d0fb1c11f1564e78605f193816bccfaf65073ea97f1a8c82329316ba4142c6",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/acd/factors_tool.py",
+  "conformance/acd/acd2.py",
+  "conformance/acd/acd2_a1.py",
+  "conformance/acd/acd1_a1.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "8495",
+    "at": "n_valid_pairs",
+    "chance": 0.0002,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 5,
+    "number": "8495",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "valid"
+    ]
+   },
+   {
+    "as": "702.0948737177498",
+    "at": "earth_consumers.u_Dst.d1_detail[4].delta_dl",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 12,
+    "number": "702.09",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "dst"
+    ]
+   },
+   {
+    "as": "6.930652136693049",
+    "at": "earth_consumers.u_Dst.d1_detail[4].threshold",
+    "chance": 0.0411,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 12,
+    "number": "6.93",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "dst"
+    ]
+   },
+   {
+    "as": "0.24906500379948682",
+    "at": "earth_consumers.u_Dst.d1_detail[4].frac_defect_reduced",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "percent",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 12,
+    "number": "24.91%",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "defect",
+     "dst"
+    ]
+   },
+   {
+    "as": "701.0556977431396",
+    "at": "earth_consumers.u_Dst.d1_detail[0].delta_dl",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 12,
+    "number": "701.06",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "dst"
+    ]
+   },
+   {
+    "as": "0.24874657261796504",
+    "at": "earth_consumers.u_Dst.d1_detail[0].frac_defect_reduced",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "percent",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 12,
+    "number": "24.87%",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "defect",
+     "dst"
+    ]
+   },
+   {
+    "as": "0.4666666666666666",
+    "at": "multi_consumer.mean_pairwise_jaccard",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 13,
+    "number": "0.4667",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "jaccard",
+     "mean"
+    ]
+   },
+   {
+    "as": "0.5523224240136588",
+    "at": "blind_rank[0].self_closure_r2",
+    "chance": 0.0644,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 14,
+    "number": "0.552",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "blind",
+     "self"
+    ]
+   },
+   {
+    "as": "0.3145589579519571",
+    "at": "blind_rank[0].time_asym",
+    "chance": 0.0644,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 14,
+    "number": "0.315",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "asym",
+     "blind"
+    ]
+   },
+   {
+    "as": "0.17373796615123552",
+    "at": "blind_rank[0].rent_closure_score",
+    "chance": 0.0644,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 14,
+    "number": "0.174",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "blind",
+     "score"
+    ]
+   },
+   {
+    "as": "0.9546071693448189",
+    "at": "earth_consumers.u_Dst.r2_baseline",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 21,
+    "number": "0.9546",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "baseline",
+     "dst"
+    ]
+   },
+   {
+    "as": "0.9660335183923481",
+    "at": "earth_consumers.u_Dst.r2_with_all",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 21,
+    "number": "0.9660",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "dst"
+    ]
+   },
+   {
+    "as": "0.8548470986377306",
+    "at": "earth_consumers.u_Kp.r2_baseline",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 22,
+    "number": "0.8548",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "baseline"
+    ]
+   },
+   {
+    "as": "0.8604361134533356",
+    "at": "earth_consumers.u_Kp.r2_with_all",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 22,
+    "number": "0.8604",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3.046463294546822",
+    "at": "earth_consumers.u_ap.d1_detail[5].threshold",
+    "chance": 0.0411,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 22,
+    "number": "3.05%",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.8324178354945032",
+    "at": "earth_consumers.u_ap.r2_baseline",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 23,
+    "number": "0.8324",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "baseline"
+    ]
+   },
+   {
+    "as": "0.8398409124948273",
+    "at": "earth_consumers.u_ap.r2_with_all",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 23,
+    "number": "0.8398",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.046495408932299045",
+    "at": "earth_consumers.u_ap.d1_detail[4].frac_defect_reduced",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "percent",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 23,
+    "number": "4.65%",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "defect"
+    ]
+   },
+   {
+    "as": "0.6630681803604559",
+    "at": "earth_consumers.u_PCN.r2_baseline",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 24,
+    "number": "0.6631",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "baseline",
+     "pcn"
+    ]
+   },
+   {
+    "as": "0.7064670040887602",
+    "at": "earth_consumers.u_PCN.r2_with_all",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 24,
+    "number": "0.7065",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "pcn"
+    ]
+   },
+   {
+    "as": "0.10883390462216305",
+    "at": "earth_consumers.u_PCN.d1_detail[0].frac_defect_reduced",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "percent",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 24,
+    "number": "10.88%",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "defect",
+     "pcn"
+    ]
+   },
+   {
+    "as": "0.9849201528207577",
+    "at": "s1_neg_control_f107.r2_baseline",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 25,
+    "number": "0.9849",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "baseline",
+     "control",
+     "neg"
+    ]
+   },
+   {
+    "as": "0.9660335183923481",
+    "at": "earth_consumers.u_Dst.r2_with_all",
+    "chance": 0.0644,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 31,
+    "number": "0.966",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "dst"
+    ]
+   },
+   {
+    "as": "0.5523224240136588",
+    "at": "blind_rank[0].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 36,
+    "number": "0.5523",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "blind",
+     "closure",
+     "rank",
+     "self"
+    ]
+   },
+   {
+    "as": "0.3145589579519571",
+    "at": "blind_rank[0].time_asym",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 36,
+    "number": "0.3146",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "asym",
+     "blind",
+     "rank",
+     "time"
+    ]
+   },
+   {
+    "as": "0.17373796615123552",
+    "at": "blind_rank[0].rent_closure_score",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 36,
+    "number": "0.1737",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "blind",
+     "closure",
+     "rank",
+     "rent",
+     "score"
+    ]
+   },
+   {
+    "as": "0.21134777138177974",
+    "at": "blind_rank[1].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 37,
+    "number": "0.2113",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "self"
+    ]
+   },
+   {
+    "as": "0.09030105518328095",
+    "at": "blind_rank[1].time_asym",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 37,
+    "number": "0.0903",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "asym",
+     "rank",
+     "time"
+    ]
+   },
+   {
+    "as": "0.01908492676640954",
+    "at": "blind_rank[1].rent_closure_score",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 37,
+    "number": "0.0191",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "rent",
+     "score"
+    ]
+   },
+   {
+    "as": "0.5516958408182274",
+    "at": "blind_rank[2].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 38,
+    "number": "0.5517",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "self"
+    ]
+   },
+   {
+    "as": "0.026404400597499593",
+    "at": "blind_rank[2].time_asym",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 38,
+    "number": "0.0264",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "asym",
+     "rank",
+     "time"
+    ]
+   },
+   {
+    "as": "0.014567197988938844",
+    "at": "blind_rank[2].rent_closure_score",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 38,
+    "number": "0.0146",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "rent",
+     "score"
+    ]
+   },
+   {
+    "as": "0.3674850439437546",
+    "at": "blind_rank[3].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 39,
+    "number": "0.3675",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "self"
+    ]
+   },
+   {
+    "as": "0.020093835215536583",
+    "at": "blind_rank[3].time_asym",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 39,
+    "number": "0.0201",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "asym",
+     "rank",
+     "time"
+    ]
+   },
+   {
+    "as": "0.7090986890561286",
+    "at": "blind_rank[4].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 40,
+    "number": "0.7091",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "self"
+    ]
+   },
+   {
+    "as": "0.010018374062533239",
+    "at": "blind_rank[4].time_asym",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 40,
+    "number": "0.0100",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "asym",
+     "rank",
+     "time"
+    ]
+   },
+   {
+    "as": "0.5406153488156502",
+    "at": "blind_rank[5].self_closure_r2",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 41,
+    "number": "0.5406",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "closure",
+     "rank",
+     "self"
+    ]
+   },
+   {
+    "as": "0.011866964701230151",
+    "at": "blind_rank[5].time_asym",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 41,
+    "number": "0.0119",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "asym",
+     "rank",
+     "time"
+    ]
+   },
+   {
+    "as": "0.24874657261796504",
+    "at": "earth_consumers.u_Dst.d1_detail[0].frac_defect_reduced",
+    "chance": 0.0644,
+    "files": 1,
+    "how": "percent",
+    "in": "conformance/acd/acd2_results.json",
+    "line": 46,
+    "number": "24.9%",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "defect",
+     "dst"
+    ]
+   },
+   {
+    "as": "8487",
+    "at": "n_valid_pairs",
+    "chance": 0.0002,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/acd/acd2_a1_results.json",
+    "line": 60,
+    "number": "8487",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.03251711001814939",
+    "at": "earth_increments.u_Dst.r2_baseline",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_a1_results.json",
+    "line": 70,
+    "number": "0.0325",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "increments"
+    ]
+   },
+   {
+    "as": "0.26275335177250436",
+    "at": "earth_increments.u_Dst.r2_with_d1",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_a1_results.json",
+    "line": 70,
+    "number": "0.2628",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "increments"
+    ]
+   },
+   {
+    "as": "0.0282340380363731",
+    "at": "dDst_rectifier_extra_red",
+    "chance": 0.0267,
+    "files": 1,
+    "how": "percent",
+    "in": "conformance/acd/acd2_a1_results.json",
+    "line": 70,
+    "number": "2.82%",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "ddst",
+     "extra",
+     "rectifier",
+     "red"
+    ]
+   },
+   {
+    "as": "0.28356880168074805",
+    "at": "earth_increments.u_Dst.r2_with_all",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_a1_results.json",
+    "line": 70,
+    "number": "0.2836",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "increments"
+    ]
+   },
+   {
+    "as": "0.5694444444444444",
+    "at": "multi_consumer.d1_jaccard",
+    "chance": 0.0071,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/acd/acd2_a1_results.json",
+    "line": 71,
+    "number": "0.5694",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "consumer",
+     "jaccard",
+     "multi"
+    ]
+   },
+   {
+    "as": "0.8690723001403746",
+    "at": "r1_prime_mass.max_defect_reduced",
+    "chance": 0.0644,
+    "files": 1,
+    "how": "percent",
+    "in": "conformance/acd/acd1_a1_results.json",
+    "line": 76,
+    "number": "86.9%",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "acd",
+     "defect"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 4,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 5,
+    "number": "8759"
+   },
+   {
+    "line": 11,
+    "number": "10.7"
+   },
+   {
+    "line": 64,
+    "number": "8783"
+   },
+   {
+    "line": 70,
+    "number": "23.36%"
+   },
+   {
+    "line": 70,
+    "number": "54.4"
+   },
+   {
+    "line": 70,
+    "number": "67.7"
+   },
+   {
+    "line": 70,
+    "number": "19.8"
+   }
+  ],
+  "not_text": 0,
+  "numbers": 53,
+  "too_big": 0,
+  "too_short": 138
+ },
+ "verdict": ""
+}

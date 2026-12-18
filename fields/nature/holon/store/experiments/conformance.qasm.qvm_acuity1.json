@@ -1,0 +1,207 @@
+{
+ "answers": [],
+ "asked": "QVM-ACUITY-1 — READ: the cheap sector is found by a closure search, the hard part is priced before it runs, and the budgeted sum meets every acuity with a certificate that never lied — branch (a), with one clause of S4 missed on a seven-core box",
+ "commit": "05bc7fa21096d92d90ad9d03ef45f75e3640d0ad",
+ "date": "2026-09-26T12:43:41-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-09-21T20:55:48-05:00",
+   "last_changed": "2026-09-22T08:51:17-05:00",
+   "plan": "conformance/qasm/QVM_ACUITY1_PREREG.md",
+   "sha256": "42b6f315054cf620ecf1db5f075215feaf9967fa08b5f9ff26485a6445998920"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "10",
+   "report": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+   "words": "0. Verdict"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "29",
+   "report": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+   "words": "1. The numbers that matter"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "61",
+   "report": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+   "words": "2. What the search found that the prereg did not expect"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "75",
+   "report": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+   "words": "3. Against the state of the art, said exactly"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "85",
+   "report": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+   "words": "4. Owed"
+  }
+ ],
+ "first_on_record": "2026-09-21T22:04:19-05:00",
+ "id": "conformance.qasm.qvm_acuity1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/qasm/QVM_ACUITY1_RESULTS.md",
+ "report_sha256": "d5b64b05dd8b7c2ac951be4bd9f73189bbe7c3bb2e59d0a42d2280a992f96126",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/qasm/qvm_acuity_sweep.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "10.63134765625",
+    "at": "loadavg[0]",
+    "chance": 0.0444,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 7,
+    "number": "10.6",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "acuity",
+     "loadavg",
+     "qvm"
+    ]
+   },
+   {
+    "as": "0.1433849109509",
+    "at": "line 62, diff",
+    "chance": 0.45,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 17,
+    "number": "0.143",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.396240625180289",
+    "at": "full_sum_exponent[0].slope_log2_branches_per_T",
+    "chance": 0.2056,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 18,
+    "number": "0.396",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "exponent",
+     "full",
+     "sum"
+    ]
+   },
+   {
+    "as": "0.396240625180289",
+    "at": "full_sum_exponent[0].slope_log2_branches_per_T",
+    "chance": 0.0318,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 18,
+    "number": "0.3962",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "exponent",
+     "full",
+     "sum"
+    ]
+   },
+   {
+    "as": "2.549394",
+    "at": "line 42, run_prefix.certificate",
+    "chance": 0.2833,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 20,
+    "number": "2.55",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3",
+    "at": "grid.seeds[2]",
+    "chance": 0.005,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 26,
+    "number": "3.000",
+    "places": 296,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1",
+    "at": "shards",
+    "chance": 0.0333,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 35,
+    "number": "1.00",
+    "places": 746,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1",
+    "at": "shards",
+    "chance": 0.005,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 56,
+    "number": "1.000",
+    "places": 746,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 14,
+   "named": 1
+  },
+  "not_found": [],
+  "not_text": 1,
+  "numbers": 8,
+  "too_big": 0,
+  "too_short": 166
+ },
+ "verdict": ""
+}

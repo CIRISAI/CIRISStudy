@@ -1,0 +1,152 @@
+{
+ "answers": [],
+ "asked": "SELECT-1 — Results (GitHub Issue #4)",
+ "commit": "6525d8d9639d1f5f2e1be4e8e5868bb37f26c6d8",
+ "date": "2026-11-28T16:02:37-06:00",
+ "expected": [
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T16:02:37-06:00",
+   "last_changed": "2026-11-28T16:02:37-06:00",
+   "plan": "conformance/scene/SELECT1_PREREG.md",
+   "sha256": "ead7081d7805b7797ce9fb68b9745d442a84cdff2d704de4cc34f9b3f9fd6e4f"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/scene/SELECT1_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "10",
+   "report": "conformance/scene/SELECT1_RESULTS.md",
+   "words": "1. Scorecard"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "20",
+   "report": "conformance/scene/SELECT1_RESULTS.md",
+   "words": "2. Scientific Diagnosis (Honest Kill)"
+  }
+ ],
+ "first_on_record": "2026-11-28T16:02:37-06:00",
+ "id": "conformance.scene.select1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/scene/SELECT1_RESULTS.md",
+ "report_sha256": "689349f1f3560046f694ce6bbe10366060ee9498dae1037f833cb2c534283b43",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "Audit/prereg_audit.py",
+  "engine/crates/holon-render/examples/select1.rs",
+  "engine/crates/holon-render/src/sim.rs"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "4.821",
+    "at": "rows[379].shares_by_source_percent.other fossil",
+    "chance": 0.1383,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/grid0/grid_table.json",
+    "line": 15,
+    "number": "4.821",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "10",
+    "at": "line 19, seed",
+    "chance": 0.0111,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/select1_raw.jsonl",
+    "line": 16,
+    "number": "10.0",
+    "places": 20,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.3084934350639503",
+    "at": "table_2020.tablet.none[2]",
+    "chance": 0.4403,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 16,
+    "number": "0.3085",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.001558165788686",
+    "at": "line 56, rms_bohr",
+    "chance": 0.0011,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_raw.jsonl",
+    "line": 16,
+    "number": "1.56e-3",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "bohr",
+     "rms"
+    ]
+   },
+   {
+    "as": "0.3229664666639",
+    "at": "line 52, rms_bohr",
+    "chance": 0.0344,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_raw.jsonl",
+    "line": 16,
+    "number": "0.323",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "bohr",
+     "rms"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 118,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 15,
+    "number": "5.190"
+   },
+   {
+    "line": 16,
+    "number": "0.3251"
+   }
+  ],
+  "not_text": 7,
+  "numbers": 7,
+  "too_big": 0,
+  "too_short": 64
+ },
+ "verdict": ""
+}

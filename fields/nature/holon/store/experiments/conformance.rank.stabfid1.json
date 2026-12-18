@@ -1,0 +1,293 @@
+{
+ "answers": [],
+ "asked": "STABFID-1 — Exact Certified Stabilizer Fidelity Results (Hail Mary #3, `CAMPAIGNS.md` #3)",
+ "commit": "cfef4e4dfac9dffda4d3a7a92748a16cf5a7f801",
+ "date": "2026-11-28T18:50:38-06:00",
+ "expected": [
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T18:50:38-06:00",
+   "last_changed": "2026-11-28T18:50:38-06:00",
+   "plan": "conformance/rank/STABFID1_PREREG.md",
+   "sha256": "22a82242b5a2b9f760ba9346bf7b568bced3572a85db795a04c56d58411b5ab6"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/rank/STABFID1_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "10",
+   "report": "conformance/rank/STABFID1_RESULTS.md",
+   "words": "1. Scorecard (All Stakes MET)"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "21",
+   "report": "conformance/rank/STABFID1_RESULTS.md",
+   "words": "2. Exact Table (`100%` of `STAB_n`, `0.014–0.026 s` per `n = 5` state)"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "39",
+   "report": "conformance/rank/STABFID1_RESULTS.md",
+   "words": "3. Immediate Unlock (`n = 6` & `n = 8` Frontier)"
+  }
+ ],
+ "first_on_record": "2026-11-28T18:50:38-06:00",
+ "id": "conformance.rank.stabfid1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/rank/STABFID1_RESULTS.md",
+ "report_sha256": "0418650717c901d772e18b28f05032be38d703ba3f61a41c39b1294f54d1b147",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "engine/crates/holon/src/bin/stabfid1.rs",
+  "conformance/rank/stabfid45_run.py",
+  "conformance/rank/stabfid45_rust_verify.sh"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1080",
+    "at": "line 3, got",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 14,
+    "number": "1080",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "36720",
+    "at": "line 4, got",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 14,
+    "number": "36720",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "2423520",
+    "at": "line 5, got",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 14,
+    "number": "2423520",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.1250",
+    "at": "line 148",
+    "chance": 0.008,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 25,
+    "number": "1.125",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.0138",
+    "at": "line 12, wall",
+    "chance": 0.0078,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 30,
+    "number": "0.0138",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "0.0143",
+    "at": "line 13, wall",
+    "chance": 0.0078,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 31,
+    "number": "0.0143",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "1",
+    "at": "line 1, n",
+    "chance": 0.0008,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 32,
+    "number": "1.000",
+    "places": 21,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0140",
+    "at": "line 14, wall",
+    "chance": 0.0078,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 32,
+    "number": "0.0140",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "0.0162",
+    "at": "line 15, wall",
+    "chance": 0.0078,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 33,
+    "number": "0.0162",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "0.0148",
+    "at": "line 17, wall",
+    "chance": 0.0078,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 35,
+    "number": "0.0148",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "2",
+    "at": "line 2, n",
+    "chance": 0.0008,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 36,
+    "number": "2.000",
+    "places": 15,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0261",
+    "at": "line 18, wall",
+    "chance": 0.0078,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 36,
+    "number": "0.0261",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "4",
+    "at": "line 4, n",
+    "chance": 0.0008,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 37,
+    "number": "4.000",
+    "places": 7,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0235",
+    "at": "line 19, wall",
+    "chance": 0.0078,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid1_raw.jsonl",
+    "line": 37,
+    "number": "0.0235",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "315057600",
+    "at": "line 1, got",
+    "chance": 0.0,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/rank/stabfid2_raw.jsonl",
+    "line": 40,
+    "number": "315057600",
+    "places": 14,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 45,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 29,
+    "number": "2.250"
+   }
+  ],
+  "not_text": 18,
+  "numbers": 16,
+  "too_big": 0,
+  "too_short": 170
+ },
+ "verdict": ""
+}

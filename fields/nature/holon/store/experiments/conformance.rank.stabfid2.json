@@ -1,0 +1,239 @@
+{
+ "answers": [],
+ "asked": "STABFID-2 — Exhaustive Exact Stabilizer Fidelity at `n = 6` (`315,057,600`) and `n = 7` (`81,284,860,800`) on RTX 4090: RESULTS",
+ "commit": "cfef4e4dfac9dffda4d3a7a92748a16cf5a7f801",
+ "date": "2026-11-28T18:50:38-06:00",
+ "expected": [
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T18:50:38-06:00",
+   "last_changed": "2026-11-28T18:50:38-06:00",
+   "plan": "conformance/rank/STABFID2_PREREG.md",
+   "sha256": "7dcae1cd31e073b1bbfe09ed3752d34bd69382836e42cd332bbb33d032da6270"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/rank/STABFID2_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "10",
+   "report": "conformance/rank/STABFID2_RESULTS.md",
+   "words": "1. Scorecard (All Stakes MET)"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "20",
+   "report": "conformance/rank/STABFID2_RESULTS.md",
+   "words": "2. Exact Table (`100%` of `STAB_n`, RTX 4090 Laptop GPU)"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "32",
+   "report": "conformance/rank/STABFID2_RESULTS.md",
+   "words": "3. Throughput & `n = 8` (`CAMPAIGNS.md` #3 Open Frontier)"
+  }
+ ],
+ "first_on_record": "2026-11-28T18:50:38-06:00",
+ "id": "conformance.rank.stabfid2",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/rank/STABFID2_RESULTS.md",
+ "report_sha256": "798d77979c17703c022ce4641135b03224f6a9ebe1c1167e13d3c44c7bfb9c4e",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/rank/stabfid45_run.py",
+  "conformance/rank/stabfid45_rust_verify.sh"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "315057600",
+    "at": "line 1, got",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid2_raw.jsonl",
+    "line": 1,
+    "number": "315057600",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "stabfid"
+    ]
+   },
+   {
+    "as": "81284860800",
+    "at": "line 2, got",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid2_raw.jsonl",
+    "line": 1,
+    "number": "81284860800",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "stabfid"
+    ]
+   },
+   {
+    "as": "4090",
+    "at": "line 3",
+    "chance": 0.0604,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 1,
+    "number": "4090",
+    "places": 46,
+    "reach": "beside",
+    "shares": [
+     "stabfid"
+    ]
+   },
+   {
+    "as": "12",
+    "at": "line 3",
+    "chance": 0.1567,
+    "files": 15,
+    "how": "same",
+    "in": "conformance/rank/rank1_progress.log",
+    "line": 5,
+    "number": "12.0",
+    "places": 76,
+    "reach": "beside",
+    "shares": [
+     "rank"
+    ]
+   },
+   {
+    "as": "1.4651",
+    "at": "line 4, wall_cpu",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid2_raw.jsonl",
+    "line": 15,
+    "number": "1.4651",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "cpu"
+    ]
+   },
+   {
+    "as": "0.9568",
+    "at": "line 9, wall_gpu",
+    "chance": 0.0089,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/rank/stabfid2_raw.jsonl",
+    "line": 16,
+    "number": "0.957",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.1250",
+    "at": "line 148",
+    "chance": 0.0079,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 26,
+    "number": "1.125",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "8",
+    "at": "line 6, edges",
+    "chance": 0.0011,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid2_raw.jsonl",
+    "line": 27,
+    "number": "8.000",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "edges"
+    ]
+   },
+   {
+    "as": "0.9568",
+    "at": "line 9, wall_gpu",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/stabfid2_raw.jsonl",
+    "line": 28,
+    "number": "0.9568",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "41780418451200",
+    "at": "line 71",
+    "chance": 0.0,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 34,
+    "number": "41780418451200",
+    "places": 8,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 45,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 4,
+    "number": "04316"
+   },
+   {
+    "line": 24,
+    "number": "1.266"
+   },
+   {
+    "line": 25,
+    "number": "2.250"
+   },
+   {
+    "line": 28,
+    "number": "2.531"
+   }
+  ],
+  "not_text": 18,
+  "numbers": 14,
+  "too_big": 0,
+  "too_short": 102
+ },
+ "verdict": ""
+}

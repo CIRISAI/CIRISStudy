@@ -1,0 +1,353 @@
+{
+ "answers": [],
+ "asked": "PRESENCE-0 (United States) — results, 2026-11-11. Branch (a). People are awake 15 hours a day, not 20; half the employed are at a workplace at the peak, not all; and the working day moved home after 2020. The two transfer stakes are untestable at this budget.",
+ "commit": "274a5df92da727af90685d7131b4b7c8f4aa9d2e",
+ "date": "2026-11-11T22:12:14-06:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-11-11T21:58:20-06:00",
+   "last_changed": "2026-11-11T21:58:44-06:00",
+   "plan": "conformance/scene/PRESENCE0_PREREG.md",
+   "sha256": "e28242e9a9ae5d7d3b8fd7f35b3a2fca3540cc5da5b8de045b17ca91552d22fb"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/scene/PRESENCE0_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "9",
+   "report": "conformance/scene/PRESENCE0_RESULTS.md",
+   "words": "The three numbers the twin can take (R1)"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "22",
+   "report": "conformance/scene/PRESENCE0_RESULTS.md",
+   "words": "The table"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "38",
+   "report": "conformance/scene/PRESENCE0_RESULTS.md",
+   "words": "The regime moved (S5, a reading)"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "48",
+   "report": "conformance/scene/PRESENCE0_RESULTS.md",
+   "words": "Stakes"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "70",
+   "report": "conformance/scene/PRESENCE0_RESULTS.md",
+   "words": "A household's presence"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "78",
+   "report": "conformance/scene/PRESENCE0_RESULTS.md",
+   "words": "Gates, checks and what the method cost"
+  },
+  {
+   "kind": "section",
+   "label": "S7",
+   "line": "88",
+   "report": "conformance/scene/PRESENCE0_RESULTS.md",
+   "words": "What this is not"
+  },
+  {
+   "kind": "section",
+   "label": "S8",
+   "line": "95",
+   "report": "conformance/scene/PRESENCE0_RESULTS.md",
+   "words": "What follows from it"
+  }
+ ],
+ "first_on_record": "2026-11-11T22:12:14-06:00",
+ "id": "conformance.scene.presence0",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/scene/PRESENCE0_RESULTS.md",
+ "report_sha256": "8ce80335114531f34e9a8dd060c5d979fd4999089fcaf01798b3a424a7dafd9e",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/scene/presence0/presence0.py",
+  "conformance/scene/appearance0/appearance0.py",
+  "conformance/scene/buildgen1/buildgen1.py",
+  "conformance/scene/connect0/connect0.py",
+  "conformance/scene/devicegen1/devicegen1.py",
+  "conformance/scene/devices0/devices0.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "24353",
+    "at": "all_persons.diaries",
+    "chance": 0.0001,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/tables/presence0_us/presence_table.json",
+    "line": 6,
+    "number": "24353",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "diaries",
+     "presence",
+     "table"
+    ]
+   },
+   {
+    "as": "50649",
+    "at": "line 85",
+    "chance": 0.0001,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/presence0/run1.log",
+    "line": 7,
+    "number": "50649",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "20.4",
+    "at": "R1.weekly_mean_awake_share.twin_hours",
+    "chance": 0.0178,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/presence0/results.json",
+    "line": 13,
+    "number": "20.4",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "hours",
+     "twin"
+    ]
+   },
+   {
+    "as": "0.623",
+    "at": "strata.household of 2.table[0][21][1]",
+    "chance": 0.9122,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/presence0_us/presence_table.json",
+    "line": 13,
+    "number": "0.623",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "15",
+    "at": "R1.employed_at_workplace_Mon_Thu.hours_above_half_peak[8]",
+    "chance": 0.0178,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/presence0/results.json",
+    "line": 13,
+    "number": "15.0",
+    "places": 8,
+    "reach": "named",
+    "shares": [
+     "hours"
+    ]
+   },
+   {
+    "as": "0.414",
+    "at": "strata.age 25-64.table[1][10][2]",
+    "chance": 0.9122,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/presence0_us/presence_table.json",
+    "line": 42,
+    "number": "0.414",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.501",
+    "at": "strata.household of 1.table[2][8][1]",
+    "chance": 0.9122,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/presence0_us/presence_table.json",
+    "line": 42,
+    "number": "0.501",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.2669546535047868",
+    "at": "S5.employed_at_home_9_to_17_Mon_Thu.y2015_2019",
+    "chance": 0.9122,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/presence0/results.json",
+    "line": 43,
+    "number": "0.267",
+    "places": 7,
+    "reach": "named",
+    "shares": [
+     "employed",
+     "home"
+    ]
+   },
+   {
+    "as": "0.3864915202632378",
+    "at": "S5.employed_at_home_9_to_17_Mon_Thu.y2022_2024",
+    "chance": 0.9122,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presence0/results.json",
+    "line": 43,
+    "number": "0.386",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "employed",
+     "home"
+    ]
+   },
+   {
+    "as": "0.6327143557331121",
+    "at": "S5.weekly_mean_awake.y2015_2019",
+    "chance": 0.9122,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/scene/presence0/results.json",
+    "line": 45,
+    "number": "0.633",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "mean",
+     "weekly"
+    ]
+   },
+   {
+    "as": "0.115",
+    "at": "by_day_of_week.table[1][19][3]",
+    "chance": 0.9122,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/presence0_us/presence_table.json",
+    "line": 54,
+    "number": "0.115",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "day"
+    ]
+   },
+   {
+    "as": "3605",
+    "at": "S6b.records.non_metropolitan",
+    "chance": 0.0013,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/presence0/results.json",
+    "line": 67,
+    "number": "3605",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.7467",
+    "at": "strata.age 25-64.table[3][20][1]",
+    "chance": 0.9122,
+    "files": 1,
+    "how": "percent",
+    "in": "conformance/scene/tables/presence0_us/presence_table.json",
+    "line": 76,
+    "number": "74.7%",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1440",
+    "at": "grid.rows",
+    "chance": 0.3394,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/tables/appearance0/sidecar.json",
+    "line": 80,
+    "number": "1440",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "9.041202839522207",
+    "at": "G0.mean_sleep_hours",
+    "chance": 0.0133,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presence0/results.json",
+    "line": 80,
+    "number": "9.04",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "hours",
+     "mean",
+     "sleep"
+    ]
+   },
+   {
+    "as": "1.0383214145374793",
+    "at": "replicate_weights.ratio_10th_90th[1]",
+    "chance": 0.0133,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presence0/results.json",
+    "line": 85,
+    "number": "1.04",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 116,
+   "named": 3
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 16,
+  "too_big": 0,
+  "too_short": 102
+ },
+ "verdict": ""
+}

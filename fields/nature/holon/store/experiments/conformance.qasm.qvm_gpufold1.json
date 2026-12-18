@@ -1,0 +1,788 @@
+{
+ "answers": [],
+ "asked": "QVM-GPUFOLD-1 — READ: the budgeted prefix folds on the device as the same struct at every prefix, carries its class, and runs at 0.022–0.025× the S = 8 mesh at N = 8,748 with the round trip in — branch (a), with the cold path and the parity regime named",
+ "commit": "048b941384f1196a7403fab25cb5a3dc678a355c",
+ "date": "2026-09-23T16:24:19-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-09-23T16:10:25-05:00",
+   "last_changed": "2026-09-23T16:10:25-05:00",
+   "plan": "conformance/qasm/QVM_GPUFOLD1_PREREG.md",
+   "sha256": "28efaa6f12958dbfb6417db0745eefd8de47ff224250b714c0b2eb5cd47a502a"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "13",
+   "report": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+   "words": "0. Verdict"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "34",
+   "report": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+   "words": "1. G3 — the table"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "76",
+   "report": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+   "words": "2. What the prereg got wrong, once the code existed"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "123",
+   "report": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+   "words": "3. Owed"
+  }
+ ],
+ "first_on_record": "2026-09-23T16:24:19-05:00",
+ "id": "conformance.qasm.qvm_gpufold1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/qasm/QVM_GPUFOLD1_RESULTS.md",
+ "report_sha256": "80e95bbb7173ae0b8bc906117cf992379b4d3832040f8411d6ac4db712852295",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "engine/crates/holon-gpu/tests/qvm_gpufold_plants.rs",
+  "conformance/qasm/qvm_acuity2_sweep.py",
+  "conformance/qasm/qvm_acuity_sweep.py",
+  "conformance/qasm/surface_h2h.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "13",
+    "at": "line 3",
+    "chance": 0.1767,
+    "files": 7,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 9,
+    "number": "13.0",
+    "places": 385,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "12",
+    "at": "line 3",
+    "chance": 0.1767,
+    "files": 7,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 9,
+    "number": "12.0",
+    "places": 1860,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.027799802",
+    "at": "runs[275].wall_sum_s",
+    "chance": 0.4744,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 19,
+    "number": "0.0278",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "1458",
+    "at": "line 54, select_cadence.prices.sum.detail",
+    "chance": 0.0104,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 26,
+    "number": "1458",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "acuity"
+    ]
+   },
+   {
+    "as": "2916",
+    "at": "line 34, select_cadence.prices.sum.detail",
+    "chance": 0.0104,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 26,
+    "number": "2916",
+    "places": 154,
+    "reach": "beside",
+    "shares": [
+     "acuity"
+    ]
+   },
+   {
+    "as": "7",
+    "at": "line 10",
+    "chance": 0.2844,
+    "files": 8,
+    "how": "same",
+    "in": "conformance/qasm/bakeoff_local_2026-09-19.log",
+    "line": 45,
+    "number": "7.00",
+    "places": 667,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.454420",
+    "at": "line 178, select_cadence.probe[2].projected",
+    "chance": 0.2844,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 46,
+    "number": "2.45",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3.591840903447",
+    "at": "line 54, eps_m",
+    "chance": 0.2844,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck2_v1_raw.jsonl",
+    "line": 46,
+    "number": "3.59",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.33231099999397884",
+    "at": "rows[1].circuits[3].stim_ms",
+    "chance": 0.5611,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/bakeoff_results_ci_2026-09-19.json",
+    "line": 46,
+    "number": "0.332",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.125000000000000000",
+    "at": "line 138, run.value",
+    "chance": 0.5611,
+    "files": 6,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 46,
+    "number": "0.125",
+    "places": 176,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.3125000000000",
+    "at": "line 3, a_s",
+    "chance": 0.5611,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 47,
+    "number": "0.313",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.3200825214725",
+    "at": "line 68, a_s",
+    "chance": 0.5611,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 47,
+    "number": "0.320",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "12.388138",
+    "at": "rows[0].ours_s",
+    "chance": 0.1767,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/surface_h2h_large.json",
+    "line": 47,
+    "number": "12.4",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.650890",
+    "at": "line 222, run_prefix.certificate",
+    "chance": 0.2844,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 48,
+    "number": "2.65",
+    "places": 5,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "2.802514",
+    "at": "line 42, select_cadence.probe[0].projected",
+    "chance": 0.2844,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 48,
+    "number": "2.80",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.116",
+    "at": "line 5",
+    "chance": 0.5611,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/qasm/bakeoff_local_2026-09-19.log",
+    "line": 48,
+    "number": "0.116",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.1203410",
+    "at": "line 138, mps_hand_search_wall",
+    "chance": 0.5611,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 48,
+    "number": "0.120",
+    "places": 13,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "28.182358",
+    "at": "rows[1].ours_all[2]",
+    "chance": 0.1767,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/surface_h2h_large.json",
+    "line": 48,
+    "number": "28.2",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4.230e-1",
+    "at": "line 18, select_cadence.prices.mps.detail",
+    "chance": 0.5611,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 49,
+    "number": "0.423",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.4401433254453968",
+    "at": "S5.C.rows[4].ratio",
+    "chance": 0.5611,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 49,
+    "number": "0.440",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "ratio"
+    ]
+   },
+   {
+    "as": "0.4236182410532819",
+    "at": "rows[6].circuits[0].ratio",
+    "chance": 0.5611,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/qasm/bakeoff_results_ci_2026-09-19.json",
+    "line": 49,
+    "number": "0.424",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "ratio"
+    ]
+   },
+   {
+    "as": "0.441576628",
+    "at": "runs[332].wall_referee_s",
+    "chance": 0.5611,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 50,
+    "number": "0.442",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.42496992403344286",
+    "at": "S5.C.rows[2].ratio",
+    "chance": 0.5611,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_results.json",
+    "line": 50,
+    "number": "0.425",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "ratio"
+    ]
+   },
+   {
+    "as": "26",
+    "at": "line 86, run_prefix.note",
+    "chance": 0.019,
+    "files": 7,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 51,
+    "number": "26.00",
+    "places": 48,
+    "reach": "beside",
+    "shares": [
+     "run"
+    ]
+   },
+   {
+    "as": "0.425990811",
+    "at": "runs[342].wall_referee_s",
+    "chance": 0.5611,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 51,
+    "number": "0.426",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.4451790",
+    "at": "line 122, mps_hand_search_wall",
+    "chance": 0.5611,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 51,
+    "number": "0.445",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.429476351",
+    "at": "runs[310].wall_referee_s",
+    "chance": 0.5611,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 51,
+    "number": "0.429",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "9",
+    "at": "line 3",
+    "chance": 0.2844,
+    "files": 7,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 52,
+    "number": "9.00",
+    "places": 588,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.584",
+    "at": "rows[2].circuits[0].ours_ms",
+    "chance": 0.5611,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/qasm/bakeoff_results_ci_2026-09-19.json",
+    "line": 53,
+    "number": "0.584",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5.820e-1",
+    "at": "line 24",
+    "chance": 0.5611,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 53,
+    "number": "0.582",
+    "places": 36,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.5828523",
+    "at": "line 18, select_cadence.probe[2].projected",
+    "chance": 0.5611,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 54,
+    "number": "0.583",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.5994777",
+    "at": "line 146, select_cadence.prices.dense.price",
+    "chance": 0.5611,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 55,
+    "number": "0.599",
+    "places": 10,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.6250000000000",
+    "at": "line 10, a_s",
+    "chance": 0.5611,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 55,
+    "number": "0.625",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "6.000e-1",
+    "at": "line 230, select_cadence.prices.mps.detail",
+    "chance": 0.5611,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/qasm/qvm_acuity2_raw.jsonl",
+    "line": 56,
+    "number": "0.600",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.1748550000021396",
+    "at": "rows[2].circuits[1].stim_ms",
+    "chance": 0.2844,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/qasm/bakeoff_results_ci_2026-09-19.json",
+    "line": 64,
+    "number": "1.17",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3.951332062332",
+    "at": "line 66, eps_m",
+    "chance": 0.2844,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_xcheck2_v1_raw.jsonl",
+    "line": 64,
+    "number": "3.95",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "24.30052200000432",
+    "at": "rows[4].circuits[4].stim_ms",
+    "chance": 0.1767,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/bakeoff_results_ci_2026-09-19.json",
+    "line": 71,
+    "number": "24.3",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.096156716",
+    "at": "runs[280].wall_source_s",
+    "chance": 0.2844,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/qasm/qvm_acuity_results.json",
+    "line": 112,
+    "number": "1.10",
+    "places": 6,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.250000000000",
+    "at": "line 6, a_s",
+    "chance": 0.2844,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/qasm/qvm_xcheck1_raw.jsonl",
+    "line": 112,
+    "number": "1.25",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "10.689997",
+    "at": "rows[3].ours_median_s",
+    "chance": 0.1767,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/qasm/surface_h2h_results.json",
+    "line": 113,
+    "number": "10.7",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "median"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 15,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 1,
+    "number": "8748"
+   },
+   {
+    "line": 8,
+    "number": "4090"
+   },
+   {
+    "line": 9,
+    "number": "580.142"
+   },
+   {
+    "line": 17,
+    "number": "17296"
+   },
+   {
+    "line": 17,
+    "number": "11519"
+   },
+   {
+    "line": 19,
+    "number": "0.0247"
+   },
+   {
+    "line": 27,
+    "number": "3.125"
+   },
+   {
+    "line": 28,
+    "number": "2.34"
+   },
+   {
+    "line": 28,
+    "number": "7.81"
+   },
+   {
+    "line": 45,
+    "number": "4.43"
+   },
+   {
+    "line": 45,
+    "number": "0.318"
+   },
+   {
+    "line": 45,
+    "number": "0.330"
+   },
+   {
+    "line": 45,
+    "number": "0.322"
+   },
+   {
+    "line": 46,
+    "number": "0.307"
+   },
+   {
+    "line": 46,
+    "number": "0.321"
+   },
+   {
+    "line": 47,
+    "number": "5.70"
+   },
+   {
+    "line": 47,
+    "number": "8.93"
+   },
+   {
+    "line": 48,
+    "number": "0.335"
+   },
+   {
+    "line": 49,
+    "number": "6.28"
+   },
+   {
+    "line": 49,
+    "number": "6.99"
+   },
+   {
+    "line": 50,
+    "number": "8.52"
+   },
+   {
+    "line": 50,
+    "number": "12.49"
+   },
+   {
+    "line": 51,
+    "number": "20.85"
+   },
+   {
+    "line": 51,
+    "number": "15.5"
+   },
+   {
+    "line": 52,
+    "number": "10.68"
+   },
+   {
+    "line": 52,
+    "number": "26.6"
+   },
+   {
+    "line": 53,
+    "number": "20.97"
+   },
+   {
+    "line": 53,
+    "number": "24.74"
+   },
+   {
+    "line": 53,
+    "number": "0.601"
+   },
+   {
+    "line": 54,
+    "number": "24.49"
+   },
+   {
+    "line": 54,
+    "number": "27.07"
+   },
+   {
+    "line": 54,
+    "number": "0.586"
+   },
+   {
+    "line": 55,
+    "number": "80.04"
+   },
+   {
+    "line": 55,
+    "number": "91.59"
+   },
+   {
+    "line": 55,
+    "number": "0.591"
+   },
+   {
+    "line": 56,
+    "number": "23.21"
+   },
+   {
+    "line": 56,
+    "number": "24.33"
+   },
+   {
+    "line": 56,
+    "number": "24.4"
+   },
+   {
+    "line": 100,
+    "number": "2917"
+   },
+   {
+    "line": 110,
+    "number": "1.97"
+   }
+  ],
+  "not_text": 2,
+  "numbers": 80,
+  "too_big": 0,
+  "too_short": 186
+ },
+ "verdict": ""
+}

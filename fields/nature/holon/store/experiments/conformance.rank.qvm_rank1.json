@@ -1,0 +1,227 @@
+{
+ "answers": [],
+ "asked": "QVM-RANK-1 — READ: no six-term witness for seven copies of the H state; G2 met by a route the prereg did not name; the coverage is a partial exclusion — no rank-6 decomposition of |H⟩^⊗7 has three or fewer terms spanning a vector of span(|H⟩^⊗7, |H^⊥⟩^⊗7), and the two known classes of rank-6 decompositions of |H⟩^⊗6 do not extend — branch (b)",
+ "commit": "6ab1885f72271928a14169a04c8c6f7a938afef8",
+ "date": "2026-09-25T18:30:05-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-09-24T10:27:33-05:00",
+   "last_changed": "2026-09-24T20:58:54-05:00",
+   "plan": "conformance/rank/QVM_RANK1_PREREG.md",
+   "sha256": "f6eaa9b74c81f4a511fa80793670a1451940978473d658ae0d3d198fa43690dd"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/rank/QVM_RANK1_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "14",
+   "report": "conformance/rank/QVM_RANK1_RESULTS.md",
+   "words": "0. Verdict"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "38",
+   "report": "conformance/rank/QVM_RANK1_RESULTS.md",
+   "words": "1. The instrument"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "59",
+   "report": "conformance/rank/QVM_RANK1_RESULTS.md",
+   "words": "2. G2 — the controls"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "69",
+   "report": "conformance/rank/QVM_RANK1_RESULTS.md",
+   "words": "3. The shot and its coverage (G1, G3)"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "101",
+   "report": "conformance/rank/QVM_RANK1_RESULTS.md",
+   "words": "4. What the prereg got wrong"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "115",
+   "report": "conformance/rank/QVM_RANK1_RESULTS.md",
+   "words": "5. Findings along the way"
+  }
+ ],
+ "first_on_record": "2026-09-24T20:58:54-05:00",
+ "id": "conformance.rank.qvm_rank1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/rank/QVM_RANK1_RESULTS.md",
+ "report_sha256": "ff59e6b64471b5caca72cccb3c96bea24c33f55741eb4dc12cc3dc9ecdeca357",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "engine/crates/holon/src/bin/qvm_rank1.rs",
+  "engine/crates/holon-gpu/tests/rank1_twin.rs",
+  "engine/crates/holon/src/stabrank.rs",
+  "engine/crates/holon/tests/qvm_rank1.rs"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "4090",
+    "at": "line 3",
+    "chance": 0.0604,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/rank/stabfid45_raw.log",
+    "line": 10,
+    "number": "4090",
+    "places": 46,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1080",
+    "at": "line 7554",
+    "chance": 0.0604,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/rank/shot/classes5.txt",
+    "line": 24,
+    "number": "1080",
+    "places": 12,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1000",
+    "at": "line 4",
+    "chance": 0.0604,
+    "files": 16,
+    "how": "same",
+    "in": "conformance/rank/census/census_m4.txt",
+    "line": 26,
+    "number": "1000",
+    "places": 20753,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.27",
+    "at": "line 4",
+    "chance": 0.0211,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/rank1_progress.log",
+    "line": 71,
+    "number": "1.27",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "29",
+    "at": "line 29",
+    "chance": 0.0058,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/rank1_progress.log",
+    "line": 71,
+    "number": "29.00",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1236",
+    "at": "line 8646",
+    "chance": 0.0604,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/rank/shot/classes5.txt",
+    "line": 87,
+    "number": "1236",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "classes"
+    ]
+   },
+   {
+    "as": "1.9793e-1",
+    "at": "line 13",
+    "chance": 0.0056,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/rank/rank1_progress.log",
+    "line": 90,
+    "number": "0.198",
+    "places": 53,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 45,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 18,
+    "number": "30.4"
+   },
+   {
+    "line": 19,
+    "number": "97.6"
+   },
+   {
+    "line": 19,
+    "number": "1921914"
+   },
+   {
+    "line": 19,
+    "number": "13.6"
+   },
+   {
+    "line": 21,
+    "number": "4260"
+   },
+   {
+    "line": 29,
+    "number": "14142"
+   },
+   {
+    "line": 29,
+    "number": "4469574"
+   },
+   {
+    "line": 90,
+    "number": "5.26"
+   }
+  ],
+  "not_text": 18,
+  "numbers": 15,
+  "too_big": 0,
+  "too_short": 219
+ },
+ "verdict": ""
+}

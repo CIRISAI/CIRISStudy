@@ -1,0 +1,294 @@
+{
+ "answers": [],
+ "asked": "PRESENCEGEN-1 — results, 2026-11-12. Branch (e): the gate failed and nothing ships. The frame's days are awake 0.645 of the time where the diaries are awake 0.623; the chain's are 0.623. The stakes were not read and 2024 was not opened.",
+ "commit": "98a72343049e76bb63981e8bb1d01fc3eaffea03",
+ "date": "2026-11-12T00:26:25-06:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-11-12T00:09:55-06:00",
+   "last_changed": "2026-11-12T00:16:11-06:00",
+   "plan": "conformance/scene/PRESENCEGEN1_PREREG.md",
+   "sha256": "6f6925acc47b87c271b0b04af9ba10f250181e1b551820c3bf00dbf120ea4880"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/scene/PRESENCEGEN1_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "11",
+   "report": "conformance/scene/PRESENCEGEN1_RESULTS.md",
+   "words": "Before the parse: a plant failed and the freeze was corrected"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "18",
+   "report": "conformance/scene/PRESENCEGEN1_RESULTS.md",
+   "words": "The gate (G0)"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "33",
+   "report": "conformance/scene/PRESENCEGEN1_RESULTS.md",
+   "words": "Why the frame is too awake (diagnosis on 2022 and 2023, after the verdict)"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "52",
+   "report": "conformance/scene/PRESENCEGEN1_RESULTS.md",
+   "words": "What stands"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "59",
+   "report": "conformance/scene/PRESENCEGEN1_RESULTS.md",
+   "words": "What follows"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "67",
+   "report": "conformance/scene/PRESENCEGEN1_RESULTS.md",
+   "words": "CORRECTION 2026-11-12: 2024 was parsed, though not scored"
+  }
+ ],
+ "first_on_record": "2026-11-12T00:18:34-06:00",
+ "id": "conformance.scene.presencegen1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/scene/PRESENCEGEN1_RESULTS.md",
+ "report_sha256": "c24cb2c258ca6d24fe904770473c66292842b4139b367ca6866a3db86caf1763",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/scene/presencegen1/presencegen1.py",
+  "engine/crates/holon-scene/src/presence.rs",
+  "conformance/scene/appearance0/appearance0.py",
+  "conformance/scene/buildgen1/buildgen1.py",
+  "conformance/scene/connect0/connect0.py",
+  "conformance/scene/devicegen1/devicegen1.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "0.6450738164488193",
+    "at": "G0.awake_share_frame",
+    "chance": 0.0189,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen1/results.json",
+    "line": 1,
+    "number": "0.645",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "frame"
+    ]
+   },
+   {
+    "as": "0.6230161403113667",
+    "at": "G0.awake_share_diaries",
+    "chance": 0.0189,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen1/results.json",
+    "line": 1,
+    "number": "0.623",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "diaries"
+    ]
+   },
+   {
+    "as": "16684",
+    "at": "diaries",
+    "chance": 0.0,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/presencegen1/diagnosis.json",
+    "line": 7,
+    "number": "16684",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "diagnosis",
+     "diaries"
+    ]
+   },
+   {
+    "as": "0.4452755958196301",
+    "at": "R1.cells.tablet[0].generated",
+    "chance": 0.9811,
+    "files": 8,
+    "how": "rounds",
+    "in": "conformance/scene/devicegen1/results.json",
+    "line": 14,
+    "number": "0.445",
+    "places": 9,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.5391478920365826",
+    "at": "plants._late_8h_truth_chain_frame[0]",
+    "chance": 0.0189,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen1/results.json",
+    "line": 14,
+    "number": "0.539",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "frame"
+    ]
+   },
+   {
+    "as": "0.5330689308457156",
+    "at": "plants._late_8h_truth_chain_frame[2]",
+    "chance": 0.0189,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen1/results.json",
+    "line": 16,
+    "number": "0.533",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.214414354409349",
+    "at": "G0.travel_at_hour_start_over_minutes",
+    "chance": 0.0044,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen1/results.json",
+    "line": 23,
+    "number": "1.21",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "hour",
+     "minutes",
+     "over",
+     "start",
+     "travel"
+    ]
+   },
+   {
+    "as": "0.6230161403113667",
+    "at": "G0.awake_share_diaries",
+    "chance": 0.0024,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen1/results.json",
+    "line": 24,
+    "number": "0.6230",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "diaries",
+     "share"
+    ]
+   },
+   {
+    "as": "0.6228776507625208",
+    "at": "G0.awake_share_chain",
+    "chance": 0.0024,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen1/results.json",
+    "line": 25,
+    "number": "0.6229",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "chain",
+     "share"
+    ]
+   },
+   {
+    "as": "0.6450738164488193",
+    "at": "G0.awake_share_frame",
+    "chance": 0.0024,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen1/results.json",
+    "line": 26,
+    "number": "0.6451",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "awake",
+     "frame",
+     "share"
+    ]
+   },
+   {
+    "as": "0.10662274437024917",
+    "at": "asleep_in_the_hour_after_last_home",
+    "chance": 0.0189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/presencegen1/diagnosis.json",
+    "line": 44,
+    "number": "0.107",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "asleep",
+     "home"
+    ]
+   },
+   {
+    "as": "7669",
+    "at": "fit.diaries_score",
+    "chance": 0.0002,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/presencegen1/results.json",
+    "line": 72,
+    "number": "7669",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "diaries",
+     "score"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 116,
+   "named": 3
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 12,
+  "too_big": 0,
+  "too_short": 40
+ },
+ "verdict": ""
+}

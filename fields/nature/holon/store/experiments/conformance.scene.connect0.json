@@ -1,0 +1,517 @@
+{
+ "answers": [],
+ "asked": "CONNECT-0 — results (2026-11-12)",
+ "commit": "76459ee16aa145acc30cfcbe7f3b454a0b5f80f2",
+ "date": "2026-11-12T17:30:19-06:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-11-12T17:15:00-06:00",
+   "last_changed": "2026-11-12T17:15:00-06:00",
+   "plan": "conformance/scene/CONNECT0_PREREG.md",
+   "sha256": "ad1cf1a4019b3d8ec7998e905e2849c26a10b911062dbc0b11216fb83cb17888"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "7",
+   "report": "conformance/scene/CONNECT0_RESULTS.md",
+   "words": "One table of six was written"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "16",
+   "report": "conformance/scene/CONNECT0_RESULTS.md",
+   "words": "The United States, by state (the one table)"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "33",
+   "report": "conformance/scene/CONNECT0_RESULTS.md",
+   "words": "Eurostat: refused by a bar I set too tight"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "48",
+   "report": "conformance/scene/CONNECT0_RESULTS.md",
+   "words": "ITU: not obtained"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "55",
+   "report": "conformance/scene/CONNECT0_RESULTS.md",
+   "words": "What this does not license"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "62",
+   "report": "conformance/scene/CONNECT0_RESULTS.md",
+   "words": "Later the same day: the Eurostat tables are written, under a second amendment"
+  }
+ ],
+ "first_on_record": "2026-11-12T17:19:28-06:00",
+ "id": "conformance.scene.connect0",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/scene/CONNECT0_RESULTS.md",
+ "report_sha256": "72d1afe66ea97d766f367515c8dbe799a777f906fbac9c3c4ccf85db5770acbc",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/scene/connect0/connect0.py",
+  "conformance/scene/appearance0/appearance0.py",
+  "conformance/scene/buildgen1/buildgen1.py",
+  "conformance/scene/devicegen1/devicegen1.py",
+  "conformance/scene/devices0/devices0.py",
+  "conformance/scene/grid1/grid1.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "16.09",
+    "at": "rows[34].gap_K1_less_K2",
+    "chance": 0.0787,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/tables/connect0/acs_b28002_states.json",
+    "line": 21,
+    "number": "16.09",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "gap"
+    ]
+   },
+   {
+    "as": "24.02",
+    "at": "rows[12].gap_K1_less_K2",
+    "chance": 0.0787,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/tables/connect0/acs_b28002_states.json",
+    "line": 21,
+    "number": "24.02",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "gap"
+    ]
+   },
+   {
+    "as": "7.93",
+    "at": "S2b.p90_less_p10",
+    "chance": 0.1633,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 22,
+    "number": "7.93",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "12.76",
+    "at": "S2b.smallest_gap[1]",
+    "chance": 0.0787,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 24,
+    "number": "12.76",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "96.96",
+    "at": "rows[29].shares_percent.K1_any_access (lines 002+012)",
+    "chance": 0.0787,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/connect0/acs_b28002_states.json",
+    "line": 24,
+    "number": "96.96",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "access"
+    ]
+   },
+   {
+    "as": "84.19",
+    "at": "rows[29].shares_percent.K2_cable_fibre_dsl (007)",
+    "chance": 0.0787,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/tables/connect0/acs_b28002_states.json",
+    "line": 24,
+    "number": "84.19",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "33.13",
+    "at": "S2b.largest_gap[1]",
+    "chance": 0.0787,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 25,
+    "number": "33.13",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "87.77",
+    "at": "rows[51].shares_percent.K1_any_access (lines 002+012)",
+    "chance": 0.0787,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/connect0/acs_b28002_states.json",
+    "line": 25,
+    "number": "87.77",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "54.63",
+    "at": "rows[51].shares_percent.K2_cable_fibre_dsl (007)",
+    "chance": 0.0787,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/connect0/acs_b28002_states.json",
+    "line": 25,
+    "number": "54.63",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "30.27",
+    "at": "rows[1].gap_K1_less_K2",
+    "chance": 0.0787,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/connect0/acs_b28002_states.json",
+    "line": 25,
+    "number": "30.27",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "19.18",
+    "at": "S2b.median_gap",
+    "chance": 0.0787,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 25,
+    "number": "19.18",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "median"
+    ]
+   },
+   {
+    "as": "95.46",
+    "at": "printed_acs.fifty_states_and_dc_summed.K1",
+    "chance": 0.0787,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 26,
+    "number": "95.46%",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "states"
+    ]
+   },
+   {
+    "as": "93.32",
+    "at": "printed_acs.fifty_states_and_dc_summed.any_subscription",
+    "chance": 0.0787,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 26,
+    "number": "93.32%",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "any",
+     "states",
+     "subscription"
+    ]
+   },
+   {
+    "as": "76.53",
+    "at": "printed_acs.fifty_states_and_dc_summed.K2",
+    "chance": 0.0787,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 27,
+    "number": "76.53%",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "12.6",
+    "at": "printed_acs.fifty_states_and_dc_summed.cellular_only",
+    "chance": 0.0787,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 27,
+    "number": "12.60%",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "cellular"
+    ]
+   },
+   {
+    "as": "8.84",
+    "at": "cellular_only_share.lowest",
+    "chance": 0.1633,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 27,
+    "number": "8.84",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "cellular"
+    ]
+   },
+   {
+    "as": "25.8",
+    "at": "cellular_only_share.highest",
+    "chance": 0.0787,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 27,
+    "number": "25.80",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "cellular"
+    ]
+   },
+   {
+    "as": "4.54",
+    "at": "printed_acs.fifty_states_and_dc_summed.no_access",
+    "chance": 0.1633,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 28,
+    "number": "4.54%",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "94.76",
+    "at": "R2.eu27_2025",
+    "chance": 0.0787,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 35,
+    "number": "94.76",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "94.68",
+    "at": "rows[38].value",
+    "chance": 0.4233,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/tables/connect0/eurostat_household_internet.json",
+    "line": 35,
+    "number": "94.7",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "94.76",
+    "at": "R2.eu27_2025",
+    "chance": 0.4233,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 36,
+    "number": "94.8",
+    "places": 8,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "87.91",
+    "at": "R2.member_min_max[0]",
+    "chance": 0.0787,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 38,
+    "number": "87.91",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "99.28",
+    "at": "R2.member_min_max[1]",
+    "chance": 0.0787,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 38,
+    "number": "99.28",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "94.55",
+    "at": "R2.neighbours_2025.geo=EA",
+    "chance": 0.0787,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 39,
+    "number": "94.55",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "93.09",
+    "at": "R2.eu27_2023_printed_no_verdict",
+    "chance": 0.0787,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 39,
+    "number": "93.09",
+    "places": 4,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "93.09",
+    "at": "R2.eu27_2023_printed_no_verdict",
+    "chance": 0.4233,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/scene/connect0/results.json",
+    "line": 39,
+    "number": "93.1",
+    "places": 10,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "99.07",
+    "at": "rows[280].value",
+    "chance": 0.0787,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/connect0/eurostat_household_internet.json",
+    "line": 67,
+    "number": "99.07",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "eurostat"
+    ]
+   },
+   {
+    "as": "88.73",
+    "at": "rows[140].value",
+    "chance": 0.0787,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/connect0/eurostat_household_internet.json",
+    "line": 68,
+    "number": "88.73",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "33.68",
+    "at": "R2.R2_double_prime.seen.largest_increase[1]",
+    "chance": 0.3338,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/connect0/results_0b.json",
+    "line": 69,
+    "number": "33.68",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "increase",
+     "largest"
+    ]
+   },
+   {
+    "as": "3557",
+    "at": "tables.eurostat_household_internet_regions.json.rows",
+    "chance": 0.3027,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/tables/connect0/eurostat_sidecar.json",
+    "line": 75,
+    "number": "3557",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "eurostat",
+     "household",
+     "internet",
+     "regions",
+     "rows"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 115,
+   "named": 4
+  },
+  "not_found": [],
+  "not_text": 7,
+  "numbers": 30,
+  "too_big": 0,
+  "too_short": 52
+ },
+ "verdict": ""
+}

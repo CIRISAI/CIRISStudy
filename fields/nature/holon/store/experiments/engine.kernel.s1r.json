@@ -1,0 +1,140 @@
+{
+ "answers": [],
+ "asked": "S1R results: the read, in the kernel",
+ "commit": "2b48c85516ae5ef8a3707833323b47b2eb295ca0",
+ "date": "2026-12-02T14:03:35-06:00",
+ "expected": {
+  "missing": "no plan was found for it"
+ },
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "engine/kernel/S1R_RESULTS.md",
+   "words": "the opening of the report"
+  }
+ ],
+ "first_on_record": "2026-12-02T14:03:35-06:00",
+ "id": "engine.kernel.s1r",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "engine/kernel/S1R_RESULTS.md",
+ "report_sha256": "28bb83137d4a1d7956f844d36b497add38c3957a3748742b7c20f2d7c87146da",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "engine/crates/holon-kernel-ref/src/read1r.rs"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "0.3331204250253203",
+    "at": "derived.frac_5_15_dec",
+    "chance": 0.0,
+    "files": 1,
+    "how": "rounds",
+    "in": "engine/kernel/pins1r.json",
+    "line": 10,
+    "number": "0.333120",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.6665103325977612",
+    "at": "derived.frac_10_15_dec",
+    "chance": 0.0,
+    "files": 1,
+    "how": "rounds",
+    "in": "engine/kernel/pins1r.json",
+    "line": 10,
+    "number": "0.666510",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-0.08818103271702604",
+    "at": "derived.D[2].D_dec",
+    "chance": 0.0,
+    "files": 1,
+    "how": "rounds",
+    "in": "engine/kernel/pins1r.json",
+    "line": 14,
+    "number": "8.818103e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "-0.08818103271702604",
+    "at": "derived.D[2].D_dec",
+    "chance": 0.0028,
+    "files": 1,
+    "how": "rounds",
+    "in": "engine/kernel/pins1r.json",
+    "line": 15,
+    "number": "8.818e-2",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "4.529709940470639E-14",
+    "at": "derived.unread_max_norm_dev_dec",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "rounds",
+    "in": "engine/kernel/pins1r.json",
+    "line": 16,
+    "number": "4.530e-14",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "max",
+     "norm",
+     "unread"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 8,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 14,
+    "number": "0.0639%"
+   },
+   {
+    "line": 14,
+    "number": "0.0235%"
+   },
+   {
+    "line": 16,
+    "number": "3.219e-1"
+   },
+   {
+    "line": 19,
+    "number": "108397"
+   },
+   {
+    "line": 19,
+    "number": "162.3"
+   }
+  ],
+  "not_text": 147,
+  "numbers": 10,
+  "too_big": 2,
+  "too_short": 43
+ },
+ "verdict": ""
+}

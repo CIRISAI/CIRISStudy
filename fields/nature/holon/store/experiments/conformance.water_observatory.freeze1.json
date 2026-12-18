@@ -1,0 +1,409 @@
+{
+ "answers": [],
+ "asked": "FREEZE-1 Results — 1,000-Holon Water Freezing (Phase I → Phase II on RTX 4090)",
+ "commit": "2630cc029bfafb66e87d6886989bad5f8aa157a1",
+ "date": "2026-11-28T20:22:13-06:00",
+ "expected": [
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T20:22:13-06:00",
+   "last_changed": "2026-11-28T20:22:13-06:00",
+   "plan": "conformance/water_observatory/FREEZE1_PREREG.md",
+   "sha256": "cb6f4f5d5b10ccfa388be93eaa7545e29f8cade6f5e688e977978cefb76af545"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "7",
+   "report": "conformance/water_observatory/FREEZE1_RESULTS.md",
+   "words": "1. Stake Verdict Summary"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "16",
+   "report": "conformance/water_observatory/FREEZE1_RESULTS.md",
+   "words": "2. Regime Comparison (`N = 1,000` Water Holons)"
+  }
+ ],
+ "first_on_record": "2026-11-28T20:22:13-06:00",
+ "id": "conformance.water_observatory.freeze1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/water_observatory/FREEZE1_RESULTS.md",
+ "report_sha256": "0ad302372710e673e67442dbbe3b1e66bb347811548fa6b623563aa127c4e16f",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/water_observatory/freeze1.py",
+  "conformance/water_observatory/slow3_train.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1000",
+    "at": "line 52",
+    "chance": 0.4083,
+    "files": 75,
+    "how": "same",
+    "in": "conformance/water_observatory/b2_tests.log",
+    "line": 1,
+    "number": "1000",
+    "places": 170,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4090",
+    "at": "env.gpu",
+    "chance": 0.4083,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/slow3/frozen/freeze_meta.json",
+    "line": 1,
+    "number": "4090",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "freeze"
+    ]
+   },
+   {
+    "as": "1200",
+    "at": "line 30",
+    "chance": 0.4083,
+    "files": 16,
+    "how": "same",
+    "in": "conformance/water_observatory/b1b_b1_reproduction.log",
+    "line": 5,
+    "number": "1200",
+    "places": 54,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.698",
+    "at": "line 181",
+    "chance": 0.9989,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/census_hydrogen.log",
+    "line": 11,
+    "number": "0.698",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.707",
+    "at": "line 70",
+    "chance": 0.9989,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/rung2_occ/rung2_amend1.log",
+    "line": 11,
+    "number": "0.707",
+    "places": 9,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.43364583333333334",
+    "at": "r300_f_ice_mean",
+    "chance": 0.9989,
+    "files": 7,
+    "how": "rounds",
+    "in": "conformance/water_observatory/freeze1_results.json",
+    "line": 11,
+    "number": "0.434",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "ice",
+     "mean"
+    ]
+   },
+   {
+    "as": "0.834",
+    "at": "line 22",
+    "chance": 0.9989,
+    "files": 8,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/response1_L200_seed0/r1_closure_test.txt",
+    "line": 11,
+    "number": "0.834",
+    "places": 8,
+    "reach": "beside",
+    "shares": [
+     "test"
+    ]
+   },
+   {
+    "as": "0.455",
+    "at": "r205_f_ice_min",
+    "chance": 0.9989,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/water_observatory/freeze1_results.json",
+    "line": 11,
+    "number": "0.455",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "ice"
+    ]
+   },
+   {
+    "as": "0.83",
+    "at": "r205_f_ice_max",
+    "chance": 0.9989,
+    "files": 23,
+    "how": "same",
+    "in": "conformance/water_observatory/freeze1_results.json",
+    "line": 11,
+    "number": "0.830",
+    "places": 38,
+    "reach": "beside",
+    "shares": [
+     "ice"
+    ]
+   },
+   {
+    "as": "0.375",
+    "at": "line 5",
+    "chance": 0.9989,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/slow1/slow1_read.txt",
+    "line": 11,
+    "number": "0.375",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.07",
+    "at": "line 5",
+    "chance": 0.8822,
+    "files": 7,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/response1_L200_seed2/r1_closure_test.txt",
+    "line": 12,
+    "number": "2.07%",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "test"
+    ]
+   },
+   {
+    "as": "8.3",
+    "at": "line 239",
+    "chance": 0.8822,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/water_observatory/census_mixed_fenced.log",
+    "line": 13,
+    "number": "8.30%",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4.180",
+    "at": "sigma_seconds",
+    "chance": 0.8822,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/water_observatory/field7/orient_R3.4_t30.json",
+    "line": 13,
+    "number": "4.18%",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "92.756706",
+    "at": "sector.sigma_seconds",
+    "chance": 0.1913,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/ct2/node_twist_R2.7_t120.json",
+    "line": 18,
+    "number": "92.76",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "7.504793599060e1",
+    "at": "line 5",
+    "chance": 0.1913,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/water_observatory/field4/density_R2.5.json",
+    "line": 18,
+    "number": "75.05",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.328",
+    "at": "line 67",
+    "chance": 0.9989,
+    "files": 6,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/order1/order1_read.txt",
+    "line": 20,
+    "number": "0.328",
+    "places": 10,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.3400",
+    "at": "line 4",
+    "chance": 0.9989,
+    "files": 14,
+    "how": "same",
+    "in": "conformance/water_observatory/liquid2/size/cells4.log",
+    "line": 20,
+    "number": "0.340",
+    "places": 22,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.198",
+    "at": "line 6",
+    "chance": 0.9989,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/slow1/slow1_read.txt",
+    "line": 20,
+    "number": "0.198",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.259",
+    "at": "line 397",
+    "chance": 0.9989,
+    "files": 6,
+    "how": "same",
+    "in": "conformance/water_observatory/census_hydrogen.log",
+    "line": 20,
+    "number": "0.259",
+    "places": 6,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.4",
+    "at": "line 26",
+    "chance": 0.9989,
+    "files": 38,
+    "how": "same",
+    "in": "conformance/water_observatory/census_de4_off.log",
+    "line": 21,
+    "number": "0.400",
+    "places": 60,
+    "reach": "beside",
+    "shares": [
+     "off"
+    ]
+   },
+   {
+    "as": "0.438",
+    "at": "line 66",
+    "chance": 0.9989,
+    "files": 5,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/order1/order1_read.txt",
+    "line": 21,
+    "number": "0.438",
+    "places": 6,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3.650000000",
+    "at": "r[36]",
+    "chance": 0.8822,
+    "files": 16,
+    "how": "same",
+    "in": "conformance/water_observatory/liquid1/rdf.json",
+    "line": 22,
+    "number": "3.65%",
+    "places": 16,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4.587572554941175",
+    "at": "rows[62].mbpol_parts.MBPolElectrostaticsForce",
+    "chance": 0.8822,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/water_observatory/compare0/mbpol_openmm.json",
+    "line": 22,
+    "number": "4.59%",
+    "places": 10,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.26",
+    "at": "line 511",
+    "chance": 0.8822,
+    "files": 10,
+    "how": "same",
+    "in": "conformance/water_observatory/b1b_fenced.log",
+    "line": 22,
+    "number": "1.26",
+    "places": 12,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.080",
+    "at": "line 20",
+    "chance": 0.8822,
+    "files": 6,
+    "how": "same",
+    "in": "conformance/water_observatory/replace0/order1/order1_read.txt",
+    "line": 23,
+    "number": "1.08%",
+    "places": 8,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 689,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 5,
+    "number": "31.05"
+   }
+  ],
+  "not_text": 127,
+  "numbers": 26,
+  "too_big": 0,
+  "too_short": 52
+ },
+ "verdict": ""
+}

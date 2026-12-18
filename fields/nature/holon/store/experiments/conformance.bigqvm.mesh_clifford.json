@@ -1,0 +1,1985 @@
+{
+ "answers": [],
+ "asked": "MESH-CLIFFORD-1 — results: «TITLE TO BE FILLED WITH THE VERDICT WHEN THE TABLE IS TAKEN»",
+ "commit": "e78373996409e2d5140b1701f1862042b4e1bad4",
+ "date": "2026-09-23T15:21:24-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-09-21T19:29:43-05:00",
+   "last_changed": "2026-09-23T11:51:06-05:00",
+   "plan": "conformance/bigqvm/MESH_CLIFFORD_PREREG.md",
+   "sha256": "137b454985cff41a8f4cc8465852b1a6b12b4d21ec7ce9b72c53888d05351ea8"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "14",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "The verdict, first"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "19",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "§0 — the gates"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "38",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "§1 — the protocol as run"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "96",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "§2 — the protocol validation (NOT a reading)"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "136",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "§3 — the tables"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "141",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "§4 — on building the harness: what the freeze got wrong"
+  },
+  {
+   "kind": "section",
+   "label": "S7",
+   "line": "243",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "Read so far (2026-09-22, before any quiet-window timing)"
+  },
+  {
+   "kind": "section",
+   "label": "S8",
+   "line": "260",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "The profile (2026-09-23)"
+  },
+  {
+   "kind": "section",
+   "label": "S9",
+   "line": "279",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "d = 141 (n = 39,761), median of 3"
+  },
+  {
+   "kind": "section",
+   "label": "S10",
+   "line": "305",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "d = 45 (n = 4,049), median of 3"
+  },
+  {
+   "kind": "section",
+   "label": "S11",
+   "line": "326",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "Timer overhead"
+  },
+  {
+   "kind": "section",
+   "label": "S12",
+   "line": "337",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "The answer"
+  },
+  {
+   "kind": "section",
+   "label": "S13",
+   "line": "377",
+   "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+   "words": "G3 READ on the E-class window (2026-09-23, 13:45–15:20 CDT): the cut as frozen is BRANCH (b); the re-aim clears the stake on a table the load gate refused"
+  }
+ ],
+ "first_on_record": "2026-09-21T19:49:19-05:00",
+ "id": "conformance.bigqvm.mesh_clifford",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/bigqvm/MESH_CLIFFORD_RESULTS.md",
+ "report_sha256": "97a988b07b11d2dffb86835fb1bfb1ef3a430bb3a4863960625b55ba6bf232a5",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/bigqvm/mesh_quiet.sh",
+  "conformance/bigqvm/run_when_quiet.sh",
+  "conformance/bigqvm/mesh_h2h.py",
+  "conformance/bigqvm/mesh_profile.py",
+  "conformance/lib/run_conditions.sh",
+  "engine/crates/holon/examples/surface_flagship.rs"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1.25",
+    "at": "verdict.G4_memory.ceiling",
+    "chance": 0.1578,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/bigqvm/mesh_h2h_ecore.json",
+    "line": 27,
+    "number": "1.25",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "memory",
+     "verdict"
+    ]
+   },
+   {
+    "as": "0.763179",
+    "at": "rows[2].ours_s",
+    "chance": 0.0478,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/h2h_quiet_pcore.json",
+    "line": 89,
+    "number": "0.763",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "quiet"
+    ]
+   },
+   {
+    "as": "1.371112",
+    "at": "rows[2].ours_s",
+    "chance": 0.0208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/h2h_quiet_ecore.json",
+    "line": 89,
+    "number": "1.371",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "quiet"
+    ]
+   },
+   {
+    "as": "0.002034",
+    "at": "rows[0].wall.median_s",
+    "chance": 0.0032,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 110,
+    "number": "0.002034",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "median",
+     "wall"
+    ]
+   },
+   {
+    "as": "0.002016",
+    "at": "rows[0].wall.min_s",
+    "chance": 0.0032,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 110,
+    "number": "0.002016",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "min",
+     "wall"
+    ]
+   },
+   {
+    "as": "1.011904761904762",
+    "at": "rows[0].wall.spread",
+    "chance": 0.0208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 110,
+    "number": "1.012",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "spread",
+     "wall"
+    ]
+   },
+   {
+    "as": "0.0016494140727445483",
+    "at": "stim_rows[0].wall.median_s",
+    "chance": 0.0032,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 111,
+    "number": "0.001649",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "median",
+     "stim",
+     "wall"
+    ]
+   },
+   {
+    "as": "0.0015361880650743842",
+    "at": "stim_rows[0].wall.min_s",
+    "chance": 0.0032,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 111,
+    "number": "0.001536",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "min",
+     "stim",
+     "wall"
+    ]
+   },
+   {
+    "as": "1.0789115893709758",
+    "at": "stim_rows[0].wall.spread",
+    "chance": 0.0208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 111,
+    "number": "1.079",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "spread",
+     "stim",
+     "wall"
+    ]
+   },
+   {
+    "as": "4049",
+    "at": "rows[1].n",
+    "chance": 0.0011,
+    "files": 5,
+    "how": "same",
+    "in": "conformance/bigqvm/h2h_quiet_ecore.json",
+    "line": 112,
+    "number": "4049",
+    "places": 14,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.043492",
+    "at": "rows[1].wall.median_s",
+    "chance": 0.001,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 112,
+    "number": "0.043492",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "median",
+     "wall"
+    ]
+   },
+   {
+    "as": "0.041776",
+    "at": "rows[1].wall.min_s",
+    "chance": 0.001,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 112,
+    "number": "0.041776",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "min",
+     "wall"
+    ]
+   },
+   {
+    "as": "1.0667368824205286",
+    "at": "rows[1].wall.spread",
+    "chance": 0.0208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 112,
+    "number": "1.067",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "spread",
+     "wall"
+    ]
+   },
+   {
+    "as": "0.027545723016373813",
+    "at": "stim_rows[1].wall.median_s",
+    "chance": 0.001,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 113,
+    "number": "0.027546",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "median",
+     "stim",
+     "wall"
+    ]
+   },
+   {
+    "as": "0.027076901984401047",
+    "at": "stim_rows[1].wall.min_s",
+    "chance": 0.001,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 113,
+    "number": "0.027077",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "min",
+     "stim",
+     "wall"
+    ]
+   },
+   {
+    "as": "1.1197337875449103",
+    "at": "stim_rows[1].wall.spread",
+    "chance": 0.0208,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 113,
+    "number": "1.120",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "spread",
+     "stim",
+     "wall"
+    ]
+   },
+   {
+    "as": "1.230952380952381",
+    "at": "rows[0].ours_spread",
+    "chance": 0.1578,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/h2h_quiet_ecore.json",
+    "line": 115,
+    "number": "1.23",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "ours"
+    ]
+   },
+   {
+    "as": "1.58",
+    "at": "reps[0].stderr_tail[1]",
+    "chance": 0.3011,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S1_noprof.json",
+    "line": 115,
+    "number": "1.58",
+    "places": 6,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.371112",
+    "at": "rows[2].ours_s",
+    "chance": 0.1578,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/h2h_quiet_ecore.json",
+    "line": 116,
+    "number": "1.37",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "quiet",
+     "rows"
+    ]
+   },
+   {
+    "as": "1.4550252530025318",
+    "at": "rows[2].stim_s",
+    "chance": 0.1578,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/h2h_quiet_ecore.json",
+    "line": 116,
+    "number": "1.46",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "quiet",
+     "rows"
+    ]
+   },
+   {
+    "as": "1.3243854814999068",
+    "at": "rows[0].ratio",
+    "chance": 0.1578,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/h2h_quiet_ecore.json",
+    "line": 117,
+    "number": "1.32",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.4883955231583244",
+    "at": "rows[1].ratio",
+    "chance": 0.1578,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/h2h_quiet_ecore.json",
+    "line": 117,
+    "number": "1.49",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1024.",
+    "at": "reps[0].stderr_tail[3]",
+    "chance": 0.0031,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d45_S8_noprof.json",
+    "line": 247,
+    "number": "1024",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1",
+    "at": "seed",
+    "chance": 0.1578,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/bigqvm/mesh_h2h_dryrun_S1.json",
+    "line": 248,
+    "number": "1.00",
+    "places": 59,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "6.205796216032468",
+    "at": "rows[3].stim_median_s",
+    "chance": 0.1578,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/h2h_quiet_ecore.json",
+    "line": 250,
+    "number": "6.21",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "9940",
+    "at": "reps[0].result.results[0].metadata.measurements.random",
+    "chance": 0.0031,
+    "files": 7,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 252,
+    "number": "9940",
+    "places": 75,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "39761",
+    "at": "rows[3].n",
+    "chance": 0.0001,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/bigqvm/h2h_quiet_ecore.json",
+    "line": 279,
+    "number": "39761",
+    "places": 12,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.235944",
+    "at": "reps[2].result.results[0].metadata.profile_seconds.gate_1q",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 283,
+    "number": "0.236",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "gate",
+     "unsharded"
+    ]
+   },
+   {
+    "as": "0.258",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.gate_1q",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 283,
+    "number": "0.258",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "gate"
+    ]
+   },
+   {
+    "as": "0.135",
+    "at": "reps[0].stderr_tail[2]",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S1_noprof.json",
+    "line": 283,
+    "number": "0.135",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.1470",
+    "at": "reps[0].stderr_tail[8]",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 283,
+    "number": "0.147",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.017754",
+    "at": "reps[2].result.results[0].metadata.profile_seconds.cx_in_shard",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 284,
+    "number": "1.018",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "shard",
+     "unsharded"
+    ]
+   },
+   {
+    "as": "18.78",
+    "at": "reps[1].stderr_tail[18]",
+    "chance": 0.1433,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d45_unsharded.json",
+    "line": 284,
+    "number": "18.8",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "1.103618",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.cx_in_shard",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 284,
+    "number": "1.104",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "shard"
+    ]
+   },
+   {
+    "as": "18.74",
+    "at": "reps[0].stderr_tail[18]",
+    "chance": 0.1433,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d45_unsharded.json",
+    "line": 284,
+    "number": "18.7",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "0.483566",
+    "at": "reps[1].result.results[0].metadata.profile_seconds.cx_in_shard",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8.json",
+    "line": 284,
+    "number": "0.484",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "shard"
+    ]
+   },
+   {
+    "as": "10.71",
+    "at": "reps[0].loadavg_start[2]",
+    "chance": 0.1433,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 284,
+    "number": "10.7",
+    "places": 7,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "0.546062",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.cx_in_shard",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 284,
+    "number": "0.546",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "shard"
+    ]
+   },
+   {
+    "as": "19.875808715820312",
+    "at": "conditions_start.mem_available_gb",
+    "chance": 0.0911,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore.json",
+    "line": 284,
+    "number": "19.9",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.123",
+    "at": "reps[0].stderr_tail[2]",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_unsharded_noprof.json",
+    "line": 285,
+    "number": "0.123",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "0.123815",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.cx_cross_shard",
+    "chance": 0.2189,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 285,
+    "number": "0.124",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "cross",
+     "shard"
+    ]
+   },
+   {
+    "as": "0.102897",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.scan",
+    "chance": 0.2189,
+    "files": 6,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 287,
+    "number": "0.103",
+    "places": 10,
+    "reach": "beside",
+    "shares": [
+     "scan",
+     "unsharded"
+    ]
+   },
+   {
+    "as": "0.1380",
+    "at": "reps[1].stderr_tail[12]",
+    "chance": 0.2189,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 287,
+    "number": "0.138",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "0.139",
+    "at": "reps[1].stderr_tail[2]",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S1_noprof.json",
+    "line": 287,
+    "number": "0.139",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.14567",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.scan",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 287,
+    "number": "0.146",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "scan"
+    ]
+   },
+   {
+    "as": "0.1920",
+    "at": "reps[0].stderr_tail[13]",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 288,
+    "number": "0.192",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "0.242826",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.rowsum_serial",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 288,
+    "number": "0.243",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "rowsum",
+     "serial"
+    ]
+   },
+   {
+    "as": "0.165898",
+    "at": "reps[1].result.results[0].metadata.profile_seconds.rowsum_serial",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8.json",
+    "line": 288,
+    "number": "0.166",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "rowsum",
+     "serial"
+    ]
+   },
+   {
+    "as": "0.1870",
+    "at": "reps[1].stderr_tail[13]",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 288,
+    "number": "0.187",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.216794",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.det_product",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 291,
+    "number": "0.217",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "0.253221",
+    "at": "reps[1].result.results[0].metadata.profile_seconds.rowsum_serial",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 291,
+    "number": "0.253",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.2420",
+    "at": "reps[1].stderr_tail[16]",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S8.json",
+    "line": 291,
+    "number": "0.242",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.0439623328173424",
+    "at": "rows[6].wall.spread",
+    "chance": 0.1578,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore_reaim.not-citable-load10.json",
+    "line": 291,
+    "number": "1.04",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.26658",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.det_product",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 291,
+    "number": "0.267",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.47451",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.transpose_col_to_row",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 292,
+    "number": "2.475",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "col",
+     "row",
+     "transpose",
+     "unsharded"
+    ]
+   },
+   {
+    "as": "45.66",
+    "at": "reps[0].stderr_tail[17]",
+    "chance": 0.1433,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 292,
+    "number": "45.7",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "2.496637",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.transpose_col_to_row",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 292,
+    "number": "2.497",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "col",
+     "row",
+     "transpose"
+    ]
+   },
+   {
+    "as": "42.33",
+    "at": "reps[0].stderr_tail[17]",
+    "chance": 0.1433,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 292,
+    "number": "42.3",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.579",
+    "at": "reps[1].result.results[0].metadata.profile_seconds.transpose_col_to_row",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S8.json",
+    "line": 292,
+    "number": "2.579",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "col",
+     "row",
+     "transpose"
+    ]
+   },
+   {
+    "as": "57.12",
+    "at": "reps[1].stderr_tail[17]",
+    "chance": 0.1433,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8.json",
+    "line": 292,
+    "number": "57.1",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.652886",
+    "at": "reps[1].result.results[0].metadata.profile_seconds.transpose_col_to_row",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 292,
+    "number": "0.653",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "col",
+     "row",
+     "transpose"
+    ]
+   },
+   {
+    "as": "23.81",
+    "at": "reps[1].stderr_tail[17]",
+    "chance": 0.1433,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 292,
+    "number": "23.8",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "transpose"
+    ]
+   },
+   {
+    "as": "0.9773502564102564",
+    "at": "conditions_end.clock_pinned[2].frac_of_advertised",
+    "chance": 0.0478,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore_reaim.not-citable-load10.json",
+    "line": 293,
+    "number": "0.977",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "end"
+    ]
+   },
+   {
+    "as": "18",
+    "at": "conditions_start.affinity[2]",
+    "chance": 0.0911,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/bigqvm/mesh_h2h_ecore.json",
+    "line": 293,
+    "number": "18.0",
+    "places": 8,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.0194213159375016",
+    "at": "rows[1].stim_spread",
+    "chance": 0.0208,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/h2h_quiet_pcore.json",
+    "line": 293,
+    "number": "1.019",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "17.28",
+    "at": "reps[0].stderr_tail[18]",
+    "chance": 0.1433,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 293,
+    "number": "17.3",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.269783",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.transpose_row_to_col",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8.json",
+    "line": 293,
+    "number": "0.270",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "col",
+     "row",
+     "transpose"
+    ]
+   },
+   {
+    "as": "0.302207",
+    "at": "reps[1].result.results[0].metadata.profile_seconds.transpose_row_to_col",
+    "chance": 0.2189,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 293,
+    "number": "0.302",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "col",
+     "row",
+     "transpose"
+    ]
+   },
+   {
+    "as": "11",
+    "at": "conditions_end.wallclock",
+    "chance": 0.0911,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/bigqvm/mesh_h2h_ecore.json",
+    "line": 293,
+    "number": "11.0",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "end"
+    ]
+   },
+   {
+    "as": "0.308301",
+    "at": "reps[2].result.results[0].metadata.profile_seconds.reference_alloc",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 294,
+    "number": "0.308",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "alloc",
+     "reference",
+     "unsharded"
+    ]
+   },
+   {
+    "as": "0.320614",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.reference_alloc",
+    "chance": 0.2189,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 294,
+    "number": "0.321",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "alloc",
+     "reference"
+    ]
+   },
+   {
+    "as": "0.305904",
+    "at": "reps[0].result.results[0].metadata.profile_seconds.reference_alloc",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8.json",
+    "line": 294,
+    "number": "0.306",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "alloc",
+     "reference"
+    ]
+   },
+   {
+    "as": "1.0548036345663994",
+    "at": "rows[4].wall.spread",
+    "chance": 0.1578,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore_reaim.not-citable-load10.json",
+    "line": 294,
+    "number": "1.05",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.324425",
+    "at": "reps[1].result.results[0].metadata.profile_seconds.reference_alloc",
+    "chance": 0.2189,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 294,
+    "number": "0.324",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "alloc",
+     "reference"
+    ]
+   },
+   {
+    "as": "11.804853",
+    "at": "reps[0].result.results[0].metadata.timing_seconds.build",
+    "chance": 0.1433,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 294,
+    "number": "11.8",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5.419",
+    "at": "reps[0].stderr_tail[7]",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 298,
+    "number": "5.419",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "5.898",
+    "at": "reps[0].stderr_tail[7]",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 298,
+    "number": "5.898",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4.515",
+    "at": "reps[1].stderr_tail[7]",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S8.json",
+    "line": 298,
+    "number": "4.515",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.3120630994287161",
+    "at": "rows[5].wall.spread",
+    "chance": 0.1578,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore.json",
+    "line": 298,
+    "number": "1.31",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "2.742",
+    "at": "reps[1].stderr_tail[7]",
+    "chance": 0.0367,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 298,
+    "number": "2.742",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5.415649513999597",
+    "at": "stim_rows[1].wall.all_s[4]",
+    "chance": 0.1578,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore_reaim.not-citable-load10.json",
+    "line": 300,
+    "number": "5.42",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "7.442846",
+    "at": "reps[1].result.results[0].metadata.timing_seconds.wall",
+    "chance": 0.3011,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 300,
+    "number": "7.44",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "5.178699",
+    "at": "reps[2].result.results[0].metadata.timing_seconds.wall",
+    "chance": 0.3011,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 300,
+    "number": "5.18",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "5.9",
+    "at": "reps[0].stderr_tail[2]",
+    "chance": 0.3011,
+    "files": 7,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 300,
+    "number": "5.90",
+    "places": 21,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "7.012831",
+    "at": "reps[1].result.results[0].metadata.timing_seconds.wall",
+    "chance": 0.3011,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 300,
+    "number": "7.01",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5.014791",
+    "at": "reps[2].result.results[0].metadata.timing_seconds.wall",
+    "chance": 0.3011,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 300,
+    "number": "5.01",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4.49",
+    "at": "reps[2].stderr_tail[22]",
+    "chance": 0.3011,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d45_S1.json",
+    "line": 300,
+    "number": "4.49",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "4.521735",
+    "at": "reps[0].result.results[0].metadata.timing_seconds.measure",
+    "chance": 0.3011,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 301,
+    "number": "4.52",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5.590",
+    "at": "reps[2].stderr_tail[7]",
+    "chance": 0.3011,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S8.json",
+    "line": 301,
+    "number": "5.59",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.703762",
+    "at": "reps[0].result.results[0].metadata.timing_seconds.wall",
+    "chance": 0.3011,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 301,
+    "number": "2.70",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.73763005703222",
+    "at": "rows[3].stim_all[1]",
+    "chance": 0.1578,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/h2h_quiet_pcore.json",
+    "line": 301,
+    "number": "2.74",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "3.324737",
+    "at": "reps[2].result.results[0].metadata.timing_seconds.wall",
+    "chance": 0.3011,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 301,
+    "number": "3.32",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.1358449225525697",
+    "at": "rows[0].wall.spread",
+    "chance": 0.1578,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore.json",
+    "line": 310,
+    "number": "1.14",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.0134",
+    "at": "reps[1].stderr_tail[17]",
+    "chance": 0.1278,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d45_unsharded.json",
+    "line": 318,
+    "number": "0.0134",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "39.08",
+    "at": "reps[1].stderr_tail[17]",
+    "chance": 0.1433,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d45_unsharded.json",
+    "line": 318,
+    "number": "39.1",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "0.0136",
+    "at": "reps[0].stderr_tail[17]",
+    "chance": 0.1278,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d45_S1.json",
+    "line": 318,
+    "number": "0.0136",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "38.59",
+    "at": "reps[0].stderr_tail[17]",
+    "chance": 0.1433,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d45_S1.json",
+    "line": 318,
+    "number": "38.6",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.0141",
+    "at": "reps[1].stderr_tail[17]",
+    "chance": 0.1278,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d45_S1.json",
+    "line": 318,
+    "number": "0.0141",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "17.18",
+    "at": "reps[0].loadavg_end[0]",
+    "chance": 0.1433,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_unsharded.json",
+    "line": 318,
+    "number": "17.2",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "18.563723",
+    "at": "results[0].metadata.timing_seconds.gates",
+    "chance": 0.1433,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/flagship_d221.json",
+    "line": 319,
+    "number": "18.6",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3.061338",
+    "at": "reps[2].result.results[0].metadata.timing_seconds.per_round[0]",
+    "chance": 0.3011,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 319,
+    "number": "3.06",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "10.52",
+    "at": "reps[0].stderr_tail[19]",
+    "chance": 0.1433,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d45_unsharded.json",
+    "line": 320,
+    "number": "10.5",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "unsharded"
+    ]
+   },
+   {
+    "as": "14.203357",
+    "at": "rows[11].wall.max_s",
+    "chance": 0.0911,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore_reaim.not-citable-load10.json",
+    "line": 320,
+    "number": "14.2",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "0.03428",
+    "at": "reps[2].result.results[0].metadata.timing_seconds.wall",
+    "chance": 0.1278,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d45_unsharded.json",
+    "line": 324,
+    "number": "0.0343",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "unsharded",
+     "wall"
+    ]
+   },
+   {
+    "as": "0.03528",
+    "at": "reps[0].result.results[0].metadata.timing_seconds.wall",
+    "chance": 0.1278,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d45_S1.json",
+    "line": 324,
+    "number": "0.0353",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "0.03571",
+    "at": "reps[1].result.results[0].metadata.timing_seconds.wall",
+    "chance": 0.1278,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d45_S8.json",
+    "line": 324,
+    "number": "0.0357",
+    "places": 2,
+    "reach": "beside",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "0.025738",
+    "at": "rows[1].wall.min_s",
+    "chance": 0.0767,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore_reaim.not-citable-load10.json",
+    "line": 324,
+    "number": "0.0257",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "wall"
+    ]
+   },
+   {
+    "as": "0.032861",
+    "at": "rows[0].wall.min_s",
+    "chance": 0.0767,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore.json",
+    "line": 329,
+    "number": "0.0329",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "min"
+    ]
+   },
+   {
+    "as": "59640",
+    "at": "rows[3].measurements",
+    "chance": 0.0001,
+    "files": 4,
+    "how": "same",
+    "in": "conformance/bigqvm/h2h_quiet_ecore.json",
+    "line": 350,
+    "number": "59640",
+    "places": 10,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "2.579",
+    "at": "reps[1].result.results[0].metadata.profile_seconds.transpose_col_to_row",
+    "chance": 0.3011,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8.json",
+    "line": 357,
+    "number": "2.58",
+    "places": 3,
+    "reach": "beside",
+    "shares": [
+     "transpose"
+    ]
+   },
+   {
+    "as": "23.81",
+    "at": "reps[1].stderr_tail[17]",
+    "chance": 0.1433,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 367,
+    "number": "23.8%",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "11.804853",
+    "at": "reps[0].result.results[0].metadata.timing_seconds.build",
+    "chance": 0.1433,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/profile_d141_S8_transpose_parallel.json",
+    "line": 368,
+    "number": "11.8%",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "19880",
+    "at": "reps[0].result.results[0].header.memory_slots",
+    "chance": 0.0007,
+    "files": 7,
+    "how": "same",
+    "in": "conformance/bigqvm/profile_d141_S1.json",
+    "line": 371,
+    "number": "19880",
+    "places": 72,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.008532488001466",
+    "at": "rows[4].ratio_median",
+    "chance": 0.0208,
+    "files": 3,
+    "how": "rounds",
+    "in": "conformance/bigqvm/h2h_quiet_pcore.json",
+    "line": 386,
+    "number": "1.009",
+    "places": 5,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "1.0723334695545566",
+    "at": "verdict.G4_memory.worst_ratio_anywhere.ratio",
+    "chance": 0.1578,
+    "files": 5,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore.json",
+    "line": 386,
+    "number": "1.07",
+    "places": 5,
+    "reach": "named",
+    "shares": [
+     "anywhere",
+     "worst"
+    ]
+   },
+   {
+    "as": "25.353155",
+    "at": "rows[11].wall.median_s",
+    "chance": 0.0107,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore.json",
+    "line": 387,
+    "number": "25.35",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "31.077734",
+    "at": "rows[8].wall.median_s",
+    "chance": 0.0107,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore.json",
+    "line": 387,
+    "number": "31.08",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "35.78027063199988",
+    "at": "stim_rows[2].wall.median_s",
+    "chance": 0.0107,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore.json",
+    "line": 387,
+    "number": "35.78",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "stim"
+    ]
+   },
+   {
+    "as": "13.293664",
+    "at": "rows[11].wall.median_s",
+    "chance": 0.0107,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore_reaim.not-citable-load10.json",
+    "line": 392,
+    "number": "13.29",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "32.225915",
+    "at": "rows[8].wall.median_s",
+    "chance": 0.0107,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore_reaim.not-citable-load10.json",
+    "line": 392,
+    "number": "32.23",
+    "places": 3,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "35.9343115720003",
+    "at": "stim_rows[2].wall.median_s",
+    "chance": 0.0107,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/bigqvm/mesh_h2h_ecore_reaim.not-citable-load10.json",
+    "line": 393,
+    "number": "35.93",
+    "places": 3,
+    "reach": "named",
+    "shares": [
+     "stim"
+    ]
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 17,
+   "named": 5
+  },
+  "not_found": [
+   {
+    "line": 44,
+    "number": "45141221"
+   },
+   {
+    "line": 67,
+    "number": "0.822"
+   },
+   {
+    "line": 67,
+    "number": "1.201"
+   },
+   {
+    "line": 67,
+    "number": "0.989"
+   },
+   {
+    "line": 87,
+    "number": "9.54"
+   },
+   {
+    "line": 110,
+    "number": "3.215"
+   },
+   {
+    "line": 110,
+    "number": "3.092"
+   },
+   {
+    "line": 112,
+    "number": "19.743"
+   },
+   {
+    "line": 112,
+    "number": "19.620"
+   },
+   {
+    "line": 160,
+    "number": "13900"
+   },
+   {
+    "line": 186,
+    "number": "14.36"
+   },
+   {
+    "line": 250,
+    "number": "5.80"
+   },
+   {
+    "line": 250,
+    "number": "4.38"
+   },
+   {
+    "line": 283,
+    "number": "1.92"
+   },
+   {
+    "line": 284,
+    "number": "2.28"
+   },
+   {
+    "line": 293,
+    "number": "3.78"
+   },
+   {
+    "line": 318,
+    "number": "39.5"
+   },
+   {
+    "line": 357,
+    "number": "3.95"
+   },
+   {
+    "line": 371,
+    "number": "79522"
+   }
+  ],
+  "not_text": 1,
+  "numbers": 140,
+  "too_big": 0,
+  "too_short": 503
+ },
+ "verdict": ""
+}

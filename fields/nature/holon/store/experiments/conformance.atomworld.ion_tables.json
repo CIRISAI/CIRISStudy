@@ -1,0 +1,356 @@
+{
+ "answers": [],
+ "asked": "ION TABLES — results",
+ "commit": "1f99be607343fbd6984c703081490601dc509353",
+ "date": "2026-09-01T23:23:34-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-09-01T22:23:27-05:00",
+   "last_changed": "2026-09-01T22:23:27-05:00",
+   "plan": "conformance/atomworld/ION_TABLES_PREREG.md",
+   "sha256": "cbbf5ad5a4c29eee9f1b0acb457177f4246033de98890403bb4da9c76cea26b0"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/atomworld/ION_TABLES_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "11",
+   "report": "conformance/atomworld/ION_TABLES_RESULTS.md",
+   "words": "Verdict"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "31",
+   "report": "conformance/atomworld/ION_TABLES_RESULTS.md",
+   "words": "The table"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "52",
+   "report": "conformance/atomworld/ION_TABLES_RESULTS.md",
+   "words": "Gate by gate"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "68",
+   "report": "conformance/atomworld/ION_TABLES_RESULTS.md",
+   "words": "Plants — every one fired, none silent"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "83",
+   "report": "conformance/atomworld/ION_TABLES_RESULTS.md",
+   "words": "Two smaller readings, recorded because they are cheap to lose"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "98",
+   "report": "conformance/atomworld/ION_TABLES_RESULTS.md",
+   "words": "What G5 can and cannot catch, stated before someone else states it"
+  },
+  {
+   "kind": "section",
+   "label": "S7",
+   "line": "118",
+   "report": "conformance/atomworld/ION_TABLES_RESULTS.md",
+   "words": "What this does NOT discharge"
+  }
+ ],
+ "first_on_record": "2026-09-01T23:11:12-05:00",
+ "id": "conformance.atomworld.ion_tables",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/atomworld/ION_TABLES_RESULTS.md",
+ "report_sha256": "a00c5a21307db877bae4a9d89332f60bf20a0ab8b944b65259878bb39d4bbc39",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "Audit/prereg_audit.py",
+  "engine/crates/holon-chem/examples/emit_ion_tables.rs",
+  "engine/crates/holon-chem/src/ion_table.rs",
+  "engine/crates/holon-chem/tests/ion_tables.rs",
+  "conformance/atomworld/elements1_referee/build_curves.py",
+  "conformance/atomworld/elements1_referee/emit_engine.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "50000",
+    "at": "line 7",
+    "chance": 0.0009,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/atomworld/s3_runs/g0.log",
+    "line": 27,
+    "number": "50000",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "12.0",
+    "at": "species.He2.R_grid_bohr[130]",
+    "chance": 0.58,
+    "files": 40,
+    "how": "same",
+    "in": "conformance/atomworld/elements1_referee/elements_potential_partial.json",
+    "line": 33,
+    "number": "12.0",
+    "places": 184,
+    "reach": "beside",
+    "shares": [
+     "bohr"
+    ]
+   },
+   {
+    "as": "3136",
+    "at": "line 3147, poll",
+    "chance": 0.4768,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/atomworld/reaper_d10b/d10b_ozone.jsonl",
+    "line": 33,
+    "number": "3136",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5000",
+    "at": "line 12",
+    "chance": 0.4768,
+    "files": 19,
+    "how": "same",
+    "in": "conformance/atomworld/s2_runs/regen_budget5000.ABANDONED.log",
+    "line": 35,
+    "number": "5000",
+    "places": 35,
+    "reach": "beside",
+    "shares": [
+     "budget"
+    ]
+   },
+   {
+    "as": "1.85e0",
+    "at": "line 96",
+    "chance": 0.8589,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/atomworld/p2_de4_seeds/seed_0x53415423.log",
+    "line": 40,
+    "number": "1.85",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.5561491531935693",
+    "at": "species.H2.max_curvature_up_to_E.rungs[46].R_in_bohr",
+    "chance": 0.0027,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/atomworld/elements1_referee/elements_potential_partial.json",
+    "line": 43,
+    "number": "0.556149",
+    "places": 1,
+    "reach": "beside",
+    "shares": [
+     "bohr"
+    ]
+   },
+   {
+    "as": "1.847e-13",
+    "at": "line 11",
+    "chance": 0.004,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/atomworld/s3_runs/angle_cross_check.log",
+    "line": 60,
+    "number": "1.847e-13",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.4210854715202004E-14",
+    "at": "atoms.O.sectors.0.gap_A",
+    "chance": 0.0019,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/atomworld/elements1_referee/elements_atoms.json",
+    "line": 72,
+    "number": "1.421e-14",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.83789",
+    "at": "24.comp",
+    "chance": 0.9044,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/atomworld/elements3_masses.json",
+    "line": 73,
+    "number": "0.838",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.6639151428147770207",
+    "at": "geometries[3].ratio_abs_dE4_S0_over_max_abs_dE3",
+    "chance": 0.286,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/atomworld/h4_referee.json",
+    "line": 76,
+    "number": "1.664",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "-1.0572544358620337",
+    "at": "E_hartree[222]",
+    "chance": 0.286,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/atomworld/h2_potential.json",
+    "line": 76,
+    "number": "1.057",
+    "places": 7,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 72,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 21,
+    "number": "0.159653"
+   },
+   {
+    "line": 22,
+    "number": "0.1597"
+   },
+   {
+    "line": 26,
+    "number": "9018009"
+   },
+   {
+    "line": 35,
+    "number": "9.989e-11"
+   },
+   {
+    "line": 41,
+    "number": "75.169612229307"
+   },
+   {
+    "line": 42,
+    "number": "75.009959677828"
+   },
+   {
+    "line": 43,
+    "number": "1.911844"
+   },
+   {
+    "line": 43,
+    "number": "0.223535"
+   },
+   {
+    "line": 43,
+    "number": "75.393147462129"
+   },
+   {
+    "line": 45,
+    "number": "1.0040e-7"
+   },
+   {
+    "line": 45,
+    "number": "6.9088e-8"
+   },
+   {
+    "line": 46,
+    "number": "1.8474e-13"
+   },
+   {
+    "line": 59,
+    "number": "74.270732095"
+   },
+   {
+    "line": 59,
+    "number": "73.910165796"
+   },
+   {
+    "line": 61,
+    "number": "1.0148e-5"
+   },
+   {
+    "line": 62,
+    "number": "1.13e9"
+   },
+   {
+    "line": 64,
+    "number": "0.379432332077"
+   },
+   {
+    "line": 64,
+    "number": "8.338e-14"
+   },
+   {
+    "line": 72,
+    "number": "2.220e-16"
+   },
+   {
+    "line": 73,
+    "number": "0.8615"
+   },
+   {
+    "line": 73,
+    "number": "0.4530"
+   },
+   {
+    "line": 73,
+    "number": "0.458218"
+   },
+   {
+    "line": 74,
+    "number": "75.009960"
+   },
+   {
+    "line": 74,
+    "number": "0.383188"
+   }
+  ],
+  "not_text": 13,
+  "numbers": 35,
+  "too_big": 0,
+  "too_short": 72
+ },
+ "verdict": ""
+}

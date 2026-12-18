@@ -1,0 +1,375 @@
+{
+ "answers": [],
+ "asked": "PRICE-FORM-1 results: the main test, on the GPU kernel's native layout",
+ "commit": "b0f628a7b167f1576648f5f42704b2703dd9ddd8",
+ "date": "2026-12-07T16:34:34-06:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-12-06T17:36:03-06:00",
+   "last_changed": "2026-12-06T17:36:22-06:00",
+   "plan": "conformance/unify/PRICE_FORM1_STAKE.md",
+   "sha256": "03bdb031ccfe949f3371a350a606d28260ef2bef6c178b7aebfacbfbac82841b"
+  },
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-12-06T17:38:37-06:00",
+   "last_changed": "2026-12-06T17:38:37-06:00",
+   "plan": "conformance/unify/PRICE_FORM1_AMEND1.md",
+   "sha256": "714ac12230f6d0f9770bf067e80fdb63ac07be1fbc9db003f932f4a4f5381403"
+  },
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-12-06T17:41:38-06:00",
+   "last_changed": "2026-12-06T17:41:38-06:00",
+   "plan": "conformance/unify/PRICE_FORM1_AMEND2.md",
+   "sha256": "90260313a3599a1ac7436cbe07a34456cbebf76a2ea26248a94bb7f59a33363b"
+  },
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-12-07T15:24:58-06:00",
+   "last_changed": "2026-12-07T15:24:58-06:00",
+   "plan": "conformance/unify/PRICE_FORM1_AMEND3.md",
+   "sha256": "85340cb7efd638e32d27bb36cb0d14d280b2e049f4267ce446c2dabed4164ec2"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/unify/PRICE_FORM1_RESULTS.md",
+   "words": "the opening of the report"
+  }
+ ],
+ "first_on_record": "2026-12-07T16:34:25-06:00",
+ "id": "conformance.unify.price_form1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/unify/PRICE_FORM1_RESULTS.md",
+ "report_sha256": "120ee050ff5659b0d77371806dfd863cfdb147d5f1fe1bb5e54396fcd0cea534",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/unify/break_rank_one3_run/drive.sh",
+  "conformance/unify/mirror1_run/drive.sh",
+  "conformance/unify/nu_pass1_run/run.sh",
+  "conformance/unify/odd_place1_run/drive.sh",
+  "conformance/unify/place_move1_run/drive.sh"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "0.124994",
+    "at": "line 6",
+    "chance": 0.0478,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/gates/gcal.txt",
+    "line": 11,
+    "number": "0.124994",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "6.1355126372",
+    "at": "line 5",
+    "chance": 0.0,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/fpdir.txt",
+    "line": 18,
+    "number": "6.1355126372",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "6.1356486230",
+    "at": "line 3",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 19,
+    "number": "6.1356486230",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "6.1356612647",
+    "at": "line 3",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 20,
+    "number": "6.1356612647",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "6.1356708506",
+    "at": "line 3",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 21,
+    "number": "6.1356708506",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "6.1358085248",
+    "at": "line 7",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 22,
+    "number": "6.1358085248",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3.555555557",
+    "at": "line 12",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/unify/kept_hand/KEPT_FLOW.txt",
+    "line": 22,
+    "number": "3.5555556",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.0930",
+    "at": "line 11",
+    "chance": 0.9978,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/unify/hand5_runs/ELECTRON_addendum1_cyc.txt",
+    "line": 24,
+    "number": "0.0930",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.7583",
+    "at": "line 14",
+    "chance": 0.9113,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 24,
+    "number": "0.7583",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "6.1356625604",
+    "at": "line 5",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 24,
+    "number": "6.1356625604",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3.5554710",
+    "at": "line 5",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 24,
+    "number": "3.5554710",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3.5554932",
+    "at": "line 5",
+    "chance": 0.0003,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 25,
+    "number": "3.5554932",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.4637e-4",
+    "at": "line 6",
+    "chance": 0.024,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 25,
+    "number": "1.4637e-4",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "8.4818e-5",
+    "at": "line 6",
+    "chance": 0.6356,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 25,
+    "number": "8.48e-5",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.074e-4",
+    "at": "line 6",
+    "chance": 0.1969,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 26,
+    "number": "1.074e-4",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "3.556329e-5",
+    "at": "line 353",
+    "chance": 0.6356,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/unify/higgs2_runs/READ_raw_1.txt",
+    "line": 26,
+    "number": "3.56e-5",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.4596e-4",
+    "at": "line 7",
+    "chance": 0.024,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/unify/price_form1/runs/l2gpu/read.txt",
+    "line": 28,
+    "number": "1.4596e-4",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.394e-5",
+    "at": "line 202",
+    "chance": 0.6356,
+    "files": 10,
+    "how": "rounds",
+    "in": "conformance/unify/cross_rate1_runs/logs/form_L21.txt",
+    "line": 28,
+    "number": "1.39e-5",
+    "places": 17,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.9970",
+    "at": "line 50",
+    "chance": 1.0,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/unify/cross_rate1_runs/logs/form_L15.txt",
+    "line": 29,
+    "number": "0.997",
+    "places": 3,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.071057247e-4",
+    "at": "line 405",
+    "chance": 0.8522,
+    "files": 15,
+    "how": "rounds",
+    "in": "conformance/unify/break_rank_one3_run/rates/rates_R0.tsv",
+    "line": 34,
+    "number": "1.07e-4",
+    "places": 35,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.459942e-4",
+    "at": "line 3734",
+    "chance": 0.8522,
+    "files": 8,
+    "how": "rounds",
+    "in": "conformance/unify/higgs2_runs/READ_raw_1.txt",
+    "line": 35,
+    "number": "1.46e-4",
+    "places": 11,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 4052,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 18,
+    "number": "3.5553841"
+   },
+   {
+    "line": 19,
+    "number": "3.5554629"
+   },
+   {
+    "line": 20,
+    "number": "3.5554702"
+   },
+   {
+    "line": 21,
+    "number": "3.5554758"
+   },
+   {
+    "line": 31,
+    "number": "3.55548"
+   }
+  ],
+  "not_text": 173,
+  "numbers": 26,
+  "too_big": 1,
+  "too_short": 53
+ },
+ "verdict": ""
+}

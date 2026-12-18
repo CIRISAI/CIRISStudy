@@ -1,0 +1,432 @@
+{
+ "answers": [],
+ "asked": "SELECT-1 (Heterogeneous Carrier) — Results (GitHub Issue #4 §3a Follow-Up)",
+ "commit": "6525d8d9639d1f5f2e1be4e8e5868bb37f26c6d8",
+ "date": "2026-11-28T16:02:37-06:00",
+ "expected": [
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T16:02:37-06:00",
+   "last_changed": "2026-11-28T16:02:37-06:00",
+   "plan": "conformance/scene/SELECT1_HETERO_PREREG.md",
+   "sha256": "06f8aa6391174cfe5f841a2902555db8d1a5bdaabee395dda38308d00d9b88f1"
+  },
+  {
+   "before_the_report": false,
+   "first_on_record": "2026-11-28T16:02:37-06:00",
+   "last_changed": "2026-11-28T16:02:37-06:00",
+   "plan": "conformance/scene/SELECT1_HETERO_AMENDMENT_1.md",
+   "sha256": "a0c2fb960c6faed38aa320e156109bbb7a729527ceb6279f3032741fc56ca680"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/scene/SELECT1_HETERO_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "10",
+   "report": "conformance/scene/SELECT1_HETERO_RESULTS.md",
+   "words": "1. Scorecard (No Bars Moved)"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "21",
+   "report": "conformance/scene/SELECT1_HETERO_RESULTS.md",
+   "words": "2. Per-Budget Curve (Amendment 1, Equal Fine-Holon Count)"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "34",
+   "report": "conformance/scene/SELECT1_HETERO_RESULTS.md",
+   "words": "3. Takeaway for Issue #4 (`SELECT-1`)"
+  }
+ ],
+ "first_on_record": "2026-11-28T16:02:37-06:00",
+ "id": "conformance.scene.select1_hetero",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/scene/SELECT1_HETERO_RESULTS.md",
+ "report_sha256": "dce299aaa2a663c721e2485e11cb7eb7e6a4f8bdc0f0c44abcad4cb36d0f1e10",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "engine/crates/holon-render/examples/select1_hetero.rs"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "1.29",
+    "at": "line 107",
+    "chance": 0.141,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/devices0/run2.log",
+    "line": 14,
+    "number": "1.290",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.550049",
+    "at": "line 5, threshold",
+    "chance": 0.141,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_raw.jsonl",
+    "line": 14,
+    "number": "2.550",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "5.982197058327",
+    "at": "line 1, rms",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 25,
+    "number": "5.982",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "1.0",
+    "at": "line 31, d3_defect_ratio",
+    "chance": 0.141,
+    "files": 78,
+    "how": "same",
+    "in": "conformance/scene/discover1_a1_raw.jsonl",
+    "line": 25,
+    "number": "1.000",
+    "places": 2861,
+    "reach": "beside",
+    "shares": [
+     "ratio"
+    ]
+   },
+   {
+    "as": "5.560210754544",
+    "at": "line 3, rms",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 26,
+    "number": "5.560",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "2.139519773491",
+    "at": "line 4, rms",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 26,
+    "number": "2.140",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "0.385",
+    "at": "rows[510].shares_by_source_percent.bioenergy",
+    "chance": 0.9811,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/grid0/grid_table.json",
+    "line": 26,
+    "number": "0.385",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.139680082162",
+    "at": "line 5, rms",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 27,
+    "number": "1.140",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "0.7458417010548",
+    "at": "line 6, rms",
+    "chance": 0.0133,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 27,
+    "number": "0.746",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "0.654155939024363",
+    "at": "S3.laptop[5].difference",
+    "chance": 0.9811,
+    "files": 4,
+    "how": "rounds",
+    "in": "conformance/scene/devices0/results.json",
+    "line": 27,
+    "number": "0.654",
+    "places": 5,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.432008191971",
+    "at": "line 7, rms",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 28,
+    "number": "1.432",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "0.8273447722347",
+    "at": "line 8, rms",
+    "chance": 0.0133,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 28,
+    "number": "0.827",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "0.578",
+    "at": "rows[745].shares_by_source_percent.gas",
+    "chance": 0.9811,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/tables/grid0/grid_table.json",
+    "line": 28,
+    "number": "0.578",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "2.067583476976",
+    "at": "line 9, rms",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 29,
+    "number": "2.068",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "1.445508643980",
+    "at": "line 10, rms",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 29,
+    "number": "1.446",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "0.699",
+    "at": "rows[922].shares_by_source_percent.bioenergy",
+    "chance": 0.9811,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/grid0/grid_table.json",
+    "line": 29,
+    "number": "0.699",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1.131757819683",
+    "at": "line 11, rms",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 30,
+    "number": "1.132",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "1.085826518195",
+    "at": "line 12, rms",
+    "chance": 0.0018,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 30,
+    "number": "1.086",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "0.959",
+    "at": "household.household of 2.anyone_home_if_independent[2][20]",
+    "chance": 0.9811,
+    "files": 1,
+    "how": "same",
+    "in": "conformance/scene/tables/presence0_us/presence_table.json",
+    "line": 30,
+    "number": "0.959",
+    "places": 1,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "0.4339708973052",
+    "at": "line 13, rms",
+    "chance": 0.0133,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 31,
+    "number": "0.434",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "0.3738276509558",
+    "at": "line 14, rms",
+    "chance": 0.0133,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/select1_hetero_raw.jsonl",
+    "line": 31,
+    "number": "0.374",
+    "places": 1,
+    "reach": "named",
+    "shares": [
+     "rms",
+     "select"
+    ]
+   },
+   {
+    "as": "0.8614",
+    "at": "strata.household of 3 or more.table[1][4][0]",
+    "chance": 0.9811,
+    "files": 1,
+    "how": "rounds",
+    "in": "conformance/scene/tables/presence0_us/presence_table.json",
+    "line": 31,
+    "number": "0.861",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 117,
+   "named": 2
+  },
+  "not_found": [
+   {
+    "line": 14,
+    "number": "1.494"
+   },
+   {
+    "line": 14,
+    "number": "0.5057"
+   },
+   {
+    "line": 17,
+    "number": "7.28e-5"
+   },
+   {
+    "line": 17,
+    "number": "1.071e-4"
+   },
+   {
+    "line": 17,
+    "number": "1.04e-14"
+   }
+  ],
+  "not_text": 7,
+  "numbers": 27,
+  "too_big": 0,
+  "too_short": 91
+ },
+ "verdict": ""
+}

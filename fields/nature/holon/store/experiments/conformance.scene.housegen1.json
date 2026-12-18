@@ -1,0 +1,463 @@
+{
+ "answers": [],
+ "asked": "HOUSEGEN-1 — results, 2026-11-11. The generator ships, with one certified verdict and the rest unresolved: neither branch of the freeze. It beats the rule it replaces at every grain, and real tiles vary two to twelve times more than its draws.",
+ "commit": "29a4438b3d8a82153118b91124f1e3b253290a10",
+ "date": "2026-11-11T21:11:09-06:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-11-11T21:04:02-06:00",
+   "last_changed": "2026-11-11T21:04:02-06:00",
+   "plan": "conformance/scene/HOUSEGEN1_PREREG.md",
+   "sha256": "d830a56129483ded35c7712f857de12410a7651bbd6623c5eef7f0dc70ea1bcd"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "conformance/scene/HOUSEGEN1_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "9",
+   "report": "conformance/scene/HOUSEGEN1_RESULTS.md",
+   "words": "S1, on tiles it never saw: NEITHER met nor killed"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "34",
+   "report": "conformance/scene/HOUSEGEN1_RESULTS.md",
+   "words": "S4, what it replaces"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "39",
+   "report": "conformance/scene/HOUSEGEN1_RESULTS.md",
+   "words": "S5, per tile, the grain the twin reads (no bar)"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "56",
+   "report": "conformance/scene/HOUSEGEN1_RESULTS.md",
+   "words": "S6, variation between tiles: MET. A tile-level effect is the next thing to build"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "70",
+   "report": "conformance/scene/HOUSEGEN1_RESULTS.md",
+   "words": "S2 and S3, the draw against its own row: met"
+  },
+  {
+   "kind": "section",
+   "label": "S6",
+   "line": "86",
+   "report": "conformance/scene/HOUSEGEN1_RESULTS.md",
+   "words": "G0 and plants"
+  },
+  {
+   "kind": "section",
+   "label": "S7",
+   "line": "94",
+   "report": "conformance/scene/HOUSEGEN1_RESULTS.md",
+   "words": "What ships"
+  },
+  {
+   "kind": "section",
+   "label": "S8",
+   "line": "110",
+   "report": "conformance/scene/HOUSEGEN1_RESULTS.md",
+   "words": "What this is not"
+  },
+  {
+   "kind": "section",
+   "label": "S9",
+   "line": "118",
+   "report": "conformance/scene/HOUSEGEN1_RESULTS.md",
+   "words": "What follows from it"
+  }
+ ],
+ "first_on_record": "2026-11-11T21:11:09-06:00",
+ "id": "conformance.scene.housegen1",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "repo": "CIRISAI/CIRISHolon",
+ "report": "conformance/scene/HOUSEGEN1_RESULTS.md",
+ "report_sha256": "188ff889b936aae2aac4aa61a6ba732970c94d757bd1798fe290f9916d41de9c",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "conformance/scene/housegen1/housegen1.py",
+  "engine/crates/holon-scene/src/household.rs",
+  "conformance/scene/appearance0/appearance0.py",
+  "conformance/scene/buildgen1/buildgen1.py",
+  "conformance/scene/connect0/connect0.py",
+  "conformance/scene/devicegen1/devicegen1.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "2.268996028293993",
+    "at": "rows.village.persons_per_household_ALL",
+    "chance": 0.0567,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 16,
+    "number": "2.27",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "household",
+     "persons",
+     "village"
+    ]
+   },
+   {
+    "as": "2.307093",
+    "at": "S1.village.part_i_row_against_heldout.7.mean.generator",
+    "chance": 0.0567,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 16,
+    "number": "2.31",
+    "places": 16,
+    "reach": "named",
+    "shares": [
+     "generator",
+     "village"
+    ]
+   },
+   {
+    "as": "2.225121574393843",
+    "at": "S1.village.reference.mean",
+    "chance": 0.0093,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 16,
+    "number": "2.225",
+    "places": 16,
+    "reach": "named",
+    "shares": [
+     "village"
+    ]
+   },
+   {
+    "as": "0.11125607871969215",
+    "at": "S1.village.part_i_row_against_heldout.6.mean.budget",
+    "chance": 0.0722,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 16,
+    "number": "0.111",
+    "places": 14,
+    "reach": "named",
+    "shares": [
+     "budget",
+     "village"
+    ]
+   },
+   {
+    "as": "0.327148771316799",
+    "at": "S1.village.part_ii_generator_against_heldout.6.p1.generator",
+    "chance": 0.0722,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 17,
+    "number": "0.327",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "generator",
+     "village"
+    ]
+   },
+   {
+    "as": "0.3240878732222457",
+    "at": "S1.village.reference.p1",
+    "chance": 0.0722,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 17,
+    "number": "0.324",
+    "places": 22,
+    "reach": "named",
+    "shares": [
+     "village"
+    ]
+   },
+   {
+    "as": "2.1967800000000004",
+    "at": "S1.suburban.part_i_row_against_heldout.6.mean.generator",
+    "chance": 0.0567,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 18,
+    "number": "2.20",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "generator",
+     "suburban"
+    ]
+   },
+   {
+    "as": "2.23116",
+    "at": "S1.suburban.part_i_row_against_heldout.8.mean.generator",
+    "chance": 0.0567,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 18,
+    "number": "2.23",
+    "places": 20,
+    "reach": "named",
+    "shares": [
+     "generator",
+     "suburban"
+    ]
+   },
+   {
+    "as": "2.105347422836079",
+    "at": "S1.suburban.reference.mean",
+    "chance": 0.0093,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 18,
+    "number": "2.105",
+    "places": 16,
+    "reach": "named",
+    "shares": [
+     "suburban"
+    ]
+   },
+   {
+    "as": "0.10526737114180396",
+    "at": "S1.suburban.part_i_row_against_heldout.6.mean.budget",
+    "chance": 0.0722,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 18,
+    "number": "0.105",
+    "places": 16,
+    "reach": "named",
+    "shares": [
+     "budget",
+     "suburban"
+    ]
+   },
+   {
+    "as": "0.352459",
+    "at": "S1.suburban.part_i_row_against_heldout.6.p1.generator",
+    "chance": 0.0722,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 19,
+    "number": "0.352",
+    "places": 24,
+    "reach": "named",
+    "shares": [
+     "generator",
+     "suburban"
+    ]
+   },
+   {
+    "as": "0.3716118655183091",
+    "at": "S1.suburban.reference.p1",
+    "chance": 0.0722,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 19,
+    "number": "0.372",
+    "places": 16,
+    "reach": "named",
+    "shares": [
+     "suburban"
+    ]
+   },
+   {
+    "as": "27.814891352518668",
+    "at": "S1.terraced.n_eff_score",
+    "chance": 0.0122,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 30,
+    "number": "27.8",
+    "places": 2,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "2.045248",
+    "at": "S1.terraced.part_i_row_against_heldout.7.generator.mean",
+    "chance": 0.0567,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 31,
+    "number": "2.05",
+    "places": 14,
+    "reach": "named",
+    "shares": [
+     "mean"
+    ]
+   },
+   {
+    "as": "1.8807730596791132",
+    "at": "S1.terraced.reference.mean",
+    "chance": 0.0567,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 31,
+    "number": "1.88",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "mean"
+    ]
+   },
+   {
+    "as": "1.8473420000000003",
+    "at": "S1.apartment blocks.part_i_row_against_heldout.7.generator.mean",
+    "chance": 0.0567,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 31,
+    "number": "1.85",
+    "places": 16,
+    "reach": "named",
+    "shares": [
+     "mean"
+    ]
+   },
+   {
+    "as": "1.7431217615484063",
+    "at": "S1.apartment blocks.reference.mean",
+    "chance": 0.0567,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 31,
+    "number": "1.74",
+    "places": 6,
+    "reach": "named",
+    "shares": [
+     "mean"
+    ]
+   },
+   {
+    "as": "1.726116652291156",
+    "at": "S1.dense fabric.part_ii_generator_against_heldout.7.generator.mean",
+    "chance": 0.0567,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 31,
+    "number": "1.73",
+    "places": 4,
+    "reach": "named",
+    "shares": [
+     "mean"
+    ]
+   },
+   {
+    "as": "1.720386230260322",
+    "at": "S1.dense fabric.reference.mean",
+    "chance": 0.0567,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 31,
+    "number": "1.72",
+    "places": 22,
+    "reach": "named",
+    "shares": [
+     "mean"
+    ]
+   },
+   {
+    "as": "11.673266881893227",
+    "at": "S6.dense fabric.ratio",
+    "chance": 0.0122,
+    "files": 2,
+    "how": "rounds",
+    "in": "conformance/scene/housegen1/results.json",
+    "line": 59,
+    "number": "11.7",
+    "places": 2,
+    "reach": "named",
+    "shares": [
+     "dense",
+     "fabric"
+    ]
+   },
+   {
+    "as": "100000",
+    "at": "counted_apart.households",
+    "chance": 0.0105,
+    "files": 2,
+    "how": "same",
+    "in": "conformance/scene/mesh0/results.json",
+    "line": 88,
+    "number": "100000",
+    "places": 2,
+    "reach": "beside",
+    "shares": []
+   },
+   {
+    "as": "1000",
+    "at": "line 252",
+    "chance": 0.3398,
+    "files": 3,
+    "how": "same",
+    "in": "conformance/scene/household0_de/run1.log",
+    "line": 88,
+    "number": "1000",
+    "places": 4,
+    "reach": "beside",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 117,
+   "named": 2
+  },
+  "not_found": [
+   {
+    "line": 89,
+    "number": "12780190466950996998"
+   }
+  ],
+  "not_text": 7,
+  "numbers": 23,
+  "too_big": 0,
+  "too_short": 84
+ },
+ "verdict": ""
+}
