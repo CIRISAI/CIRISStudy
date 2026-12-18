@@ -72,17 +72,41 @@ def owner(i, experiments):
     return max((e for e in experiments if i.startswith(e + ".")), key=len, default=None)
 
 
+def form(shape):
+    """The shape of an answer, as words to end a prompt with. Anthropic holds Claude to a shape. A reader reached another way is only
+    asked for JSON, so it has to be told the form, or it makes one up and its answer is lost."""
+    def show(s):
+        if s.get("type") == "object":
+            return "{" + ", ".join('"%s": %s' % (k, show(v)) for k, v in s.get("properties", {}).items()) + "}"
+        if s.get("type") == "array":
+            return "[" + show(s.get("items", {})) + ", ...]"
+        return '"%s"' % " or ".join(map(str, s["enum"])) if "enum" in s else '"..."'
+    return "\n\nReturn one JSON object in exactly this form, and nothing else: %s\nA list with nothing in it is written []." % show(shape)
+
+
+def fits(o, s):
+    """Whether an answer is in the form asked for: its objects hold what they must, and its lists are lists."""
+    if s.get("type") == "object":
+        return isinstance(o, dict) and all(k in o and fits(o[k], s.get("properties", {}).get(k, {})) for k in s.get("required", []))
+    if s.get("type") == "array":
+        return isinstance(o, list) and all(fits(x, s.get("items", {})) for x in o)
+    return True
+
+
 def asker(d, log):
-    """A way to ask that reads back an answer already paid for, so a run that stopped carries on where it was."""
+    """A way to ask that reads back an answer already paid for, so a run that stopped carries on where it was. A reader that nothing
+    holds to the shape is told the form in words. An answer in another form counts as no answer, and is not kept to be read back."""
     (d / "answers").mkdir(parents=True, exist_ok=True)
 
     def ask(row, step, model, system, user, shape):
-        f = d / "answers" / (hashlib.sha256(json.dumps([model[0], model[4], system, user, shape]).encode()).hexdigest()[:20] + ".json")
+        said = system if model[0].startswith("claude-") else system + form(shape)
+        f = d / "answers" / (hashlib.sha256(json.dumps([model[0], model[4], said, user, shape]).encode()).hexdigest()[:20] + ".json")
         if f.exists():
             return json.loads(f.read_text(encoding="utf-8"))["object"]
-        o = flow.ask(log, row, step, model, system, user, shape)
-        if o is not None:
-            f.write_text(json.dumps({"object": o}, ensure_ascii=False), encoding="utf-8")
+        o = flow.ask(log, row, step, model, said, user, shape)
+        if o is None or not fits(o, shape):
+            return None
+        f.write_text(json.dumps({"object": o}, ensure_ascii=False), encoding="utf-8")
         return o
     return ask
 
@@ -187,6 +211,9 @@ def run(a, d, folder):
     plan = d / "plan.json"
     p = json.loads(plan.read_text(encoding="utf-8")) if plan.exists() else {"folder": str(folder.resolve()), "group": a.group, "foreign": str(Path(a.foreign).resolve()) if a.foreign else None, "seed": a.seed,
                                                                              "cap": a.cap, "models": {"judge": JUDGE, "check": CHECK, "outside": OUTSIDE}, "uses": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    now = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    if now != p["uses"] and now not in p.get("again", []):
+        p.setdefault("again", []).append(now)             # the code has changed since this run began: the plan says so
     plan.write_text(json.dumps(p, indent=1) + "\n", encoding="utf-8")
     folder = Path(p["folder"])
     T, qs, planted, recs, kept = tries(folder, p["group"], p["foreign"], p["seed"])

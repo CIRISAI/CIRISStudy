@@ -341,6 +341,9 @@ def run(a, d, folder):
     p = json.loads(plan.read_text(encoding="utf-8")) if plan.exists() else {
         "folder": str(folder.resolve()), "only": a.only, "foreign": str(Path(a.foreign).resolve()) if a.foreign else None, "seed": a.seed,
         "models": {"find": FIND, "check": CHECK, "outside": OUTSIDE}, "stakes": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    now = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    if now != p["stakes"] and now not in p.get("again", []):
+        p.setdefault("again", []).append(now)             # the code has changed since this run began: the plan says so
     plan.write_text(json.dumps(p, indent=1) + "\n", encoding="utf-8")
     folder = Path(p["folder"])
     h, recs, planted, W = work(folder, set(p["only"]) if p["only"] else None, p["foreign"], p["seed"])

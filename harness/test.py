@@ -915,12 +915,14 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements of d
         call = uuid.uuid4().hex
         log.add(event="start", call=call, row=row, step=step)
         log.add(event="end", call=call, row=row, step=step, cost=0.01)
-        seen.append((step, model[0], user))
+        seen.append((step, model[0], user)); told.append((step, system))
         P = re.findall(r"^(p\d+)\.\n    A: (.*)\n       When: .*\n    B: (.*)\n", user, re.M)
+        if step == "outside" and loose:                  # an answer in a form of its own, as a reader gives when it is not told one
+            return {l: "not the same thing" for l, x, y in P if "agent" in y}
         if step == "sort":
             return {"ties": [{"label": l, "relation": "repeats", "way": "b_to_a" if "again" in y else "a_to_b", "because": "the same drift"} for l, x, y in P if "drift" in x and "drift" in y or "agent" in y]}
         return {"wrong": [{"label": l, "why": "not the same thing"} for l, x, y in P if ("old gauge" in x + y and "agent" not in y if step == "check" else "agent" in y)]}
-    real_ask, flow.ask = flow.ask, reader
+    real_ask, flow.ask, told, loose = flow.ask, reader, [], False
     try:
         a = argparse.Namespace(name="l", folder=str(f), foreign=str(far), seed=5, cap=1.0)
         out = go(links.run, a, t / "runs" / "l", f)
@@ -937,6 +939,15 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements of d
         go(links.run, a, t / "runs" / "l", f)
         say(len(seen) == n == 3 and not any("a.s" in u or "b.s" in u or "z.agent" in u for _, _, u in seen) and {m for s, m, _ in seen if s == "outside"} == {flow.ASTRA[0]},
             "run again, nothing is asked twice; a reader is never shown a record's id, and the last reader is from another maker")
+        ask_for = 'Return one JSON object in exactly this form, and nothing else: {"wrong": [{"label": "...", "why": "..."}, ...]}'
+        say([ask_for in s for step, s in told] == [False, False, True] and uses.form(links.TIES).count('"supports or contradicts or') == 1,
+            "the reader from another maker is told the form of its answer in words; Claude is held to it by its maker")
+        loose = True
+        out = go(links.run, argparse.Namespace(name="m", folder=str(f), foreign=str(far), seed=5, cap=1.0), t / "runs" / "m", f)
+        doubt = [l.split("\t") for l in (t / "runs" / "m" / "doubt.tsv").read_text().splitlines()[1:]]
+        say(not list((t / "runs" / "m" / "kept").glob("*.json")) and {x[5] for x in doubt} >= {"outside"} and {x[6] for x in doubt if x[5] == "outside"} == {"no answer"}
+            and len(list((t / "runs" / "m" / "answers").glob("*.json"))) == 2,
+            "an answer in another form is no answer: nothing it read becomes a record, and it is not kept to be read back")
     finally:
         flow.ask = real_ask
 
