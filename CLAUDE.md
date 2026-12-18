@@ -37,7 +37,7 @@ CIRISHolon. That repository's task graph (`GANTT.md`) stays the plan of work. St
 | Statement, Ground, Comparison, Link, Use, Lesson | six records. Four are files; a ground and a lesson are written inside a statement |
 | `study:statement`, `study:comparison`, `study:link`, `study:use` | four names for CEG rows, all of type `scores`. Not registered yet: CC 3.1.12 is being kept |
 | Eight fields | Nature, Agreement, Models, Conduct, Governance, Secrecy and origin, Keeping and moving, Method |
-| Seven harvest steps, eleven forward steps | [`HARVEST.md`](HARVEST.md) and [`PROCESS.md`](PROCESS.md) |
+| Eight harvest steps, eleven forward steps | [`HARVEST.md`](HARVEST.md) and [`PROCESS.md`](PROCESS.md) |
 
 Decisions already made, so that they aren't reopened by accident:
 
@@ -48,6 +48,49 @@ Decisions already made, so that they aren't reopened by accident:
   the number moves with how surprising an answer would be.
 - Whether a record still stands, and how often a lesson has come up, are worked out each time and never stored.
 - A score of +1 says the checks held. It never says the claim is true.
+- Harvests run on the paid API, with Claude's calls in batches (`harness/batch.py`). Answering them by Claude Code workflow
+  agents on a subscription was built, tried and set aside on 2026-12-17: `harness/wf.py` is not used for a harvest.
+- The report is not cached between calls. Anthropic keeps its cache apart for each model, effort, set of instructions and shape
+  of answer, and a harvest's steps differ in those. Counted over ten harvests, it would have saved at most 2%.
+- A request in a batch is the request a direct call makes, and a test compares the two.
+
+## Next: resolution and search
+
+Set by the research lead on 2026-12-17. Not built yet.
+
+The harvests so far read a whole source closely. The next ones are led by questions, and the work moves from harvest to build on
+purpose: a question's harvest is the first step of building its answer. The first questions are the open tasks in CIRISHolon's
+`GANTT.md`: 121 tasks, each with the tasks it needs first, and five publication milestones, M1 to M5.
+
+1. **A coarse pass over everything**, by code: what each file is, when it was written, what it names and what it links to.
+2. **The path to each question**: the existing materials that lead to it, work already done on it included.
+3. **A close reading of those materials only**: the harvest's steps 3 to 8.
+4. **Go forward** on the question, standing on what was harvested.
+
+*Resolution* is how closely a file is read: listed, described on a card, cut into sections, harvested into statements, run again.
+*Search* decides where it is turned up. Exact names and links come first. Ranked search comes after, and is tested against the
+simpler way before it is trusted.
+
+Three things hold:
+
+- **A card or a search result decides what is read, and how closely. It is never put before a writer as a claim.** A writer reads
+  the original document, as now. This is the rule in `HARVEST.md`: what a study found is never shown to the next harvest.
+- **It has to work on other open science repositories.** A repository's questions come from whatever it keeps: a task graph, a
+  roadmap, open issues. Nothing in the tool may be true of CIRIS only.
+- **The records are Study's, whatever is read.** The eight fields, Study's own questions, `ciris/study/0` and the four names for
+  CEG rows. The values and the questions do not bend to the source.
+
+A card is kept beside a document, under its digest. Nothing is written into a source.
+
+Counted by code on 2026-12-17, at CIRISHolon `fd430a56` and CIRISOntology `16273e2`:
+
+- Holon has 1,672 documents, 26 MB. Ontology has 496, 6.7 MB. The kernel's 21 listed documents are 0.49 MB.
+- 26 of the 121 tasks name something exact to search for, and 10 of the 35 that milestone M4 needs. The rest are plain prose, so
+  exact names alone don't find the path.
+- A document rarely links to another: 39 of Holon's do, and 7 of Ontology's. Named keys such as `HAND-8` tie Holon's documents
+  together (1,382 carry one). Only 155 of Ontology's carry one.
+
+Open, for the research lead: whether a writer may be told which question sent it to a document. Proposed: no.
 
 ## Where things are
 
@@ -58,6 +101,10 @@ Decisions already made, so that they aren't reopened by accident:
 | `LANGUAGE.md` | why the language is split the way it is |
 | `format/` | `ciris/study/0`: the spec, the schema, the checker, examples, tests |
 | `harness/flow.py` | the LangGraph workflow: price, write, check, challenge, stop for a dispute |
+| `harness/batch.py` | runs `flow.py` with Claude's calls sent as batches, at half the price. The way to run a harvest |
+| `harness/gather.py`, `harness/trace.py` | list the experiments of a repository that keeps a plan and a result for each (`source.json` says where to look), and look for a report's numbers in the files kept with it. Code only |
+| `harness/compare.py` | gives another challenger the statements an earlier run's challenger judged |
+| `harness/wf.py`, `.claude/agents/study-reader.md`, `.claude/skills/harvest-workflow/` | Claude's calls answered by workflow agents in a Claude Code session. Set aside: see the decisions above |
 | `harness/conclude.py` | draws a study's answer from its statements, with the evidence under each point |
 | `harness/page.py`, `harness/studies.json` | builds the data behind the page. `studies.json` says which reports belong to which study |
 | `docs/` | the page: missions and fields first, then studies, then how each statement was checked |
@@ -86,7 +133,12 @@ None of these needs the network or costs money. To make the environment: `uv ven
 
 - Anything that builds or runs for long goes through the machine's scheduler: `grace-sched run --peak GB -- COMMAND`. Put no
   time limit round that call: waiting in the queue would use it up.
-- `flow.py run` spends money. `flow.py price` gives the cost without a call. State it first, and set `--cap`. Claude writes and checks, called at Anthropic
+- A GPU job also holds the machine's GPU lock, inside the scheduler's call: `flock -w 86400 ~/CIRISHolon/.claude/gpu.lock COMMAND`.
+  One at a time. Start at or below 75 C, and stop at 83 C, as CIRISHolon's `CLAUDE.md` says.
+- A harvest is run with `harness/.venv/bin/python harness/batch.py run NAME --store STORE --cap DOLLARS`, through the scheduler.
+  Anthropic says most batches end within the hour and every batch within a day, so a harvest can take hours. The first small
+  batches here took about two minutes each. Stopped, it carries on when run again. `batch.py usage NAME` says what each batch held and cost. `flow.py run` makes every call directly, at twice the price.
+- `flow.py run` and `batch.py run` spend money. `flow.py price` gives the cost of a direct run without a call. State it first, and set `--cap`. Claude writes and checks, called at Anthropic
   with the key kept for Study (`STUDY_ANTHROPIC_KEY` or `~/.study_ant_key`). The challenger and the third go through
   OpenRouter (`OPENROUTER_API_KEY` or `~/.openrouter_key`). Never print a key, copy it or write it to a file.
 - Run all three tests before a commit. If the format changes, change `FORMAT.md`, the schema, the checker, the examples and
