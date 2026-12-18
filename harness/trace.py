@@ -3,12 +3,15 @@
 
     from trace import trace, words
 
-    trace(report, text, paths, reports, body, cache)   what was found for one report, and the scripts that name the files it was found in
+    trace(report, text, paths, reports, body, cache, kept=())   what was found for one report, and the scripts that name the files it was found in
     words(e)                                           the same, as text for a model to read when somebody objects
 
 A number is looked for when it has three figures or more, or is a whole number of four digits or more that isn't a year. A file's
 number matches when it is the same, or rounds to it at the places the report gives. A number the report gives as a percent can also
 match a share: 43.2% and 0.4321.
+
+Some repositories keep the output of whole runs in one place, apart from the reports. Those files are passed as kept, and are looked
+in last of all: a run kept apart was not kept for one report, so a match there has all of the run's numbers to be luck among.
 
 A match says the number is in a file. It doesn't say the file's number means the same thing, and a number that isn't found may have
 been worked out from others, or copied from a screen. Files that hold many numbers match by luck, so each match carries its chance: of
@@ -188,42 +191,52 @@ def around(lines, n):
     return out | (names(lines[k]) if k != n - 1 else set())
 
 
-def trace(report, text, paths, reports, body, cache):
+def trace(report, text, paths, reports, body, cache, kept=()):
     """What code found of one report's numbers. paths is every file at the commit, reports every report, body gives a file's bytes.
-    It looks first in the files the report names, then in the rest of its folder, then in folders below that have reports of their own."""
+    It looks first in the files the report names, then in the rest of its folder, then in folders below that have reports of their own,
+    and last in kept: the files of runs the repository keeps apart from its reports."""
     here = folder(report)
     others = {folder(r) for r in reports if folder(r).startswith(here) and folder(r) != here}
     under = [p for p in paths if p.startswith(here) and p != report] if here else []
     said = named(text, report, set(paths))
     beside = {p for p in under if not any(p.startswith(o) for o in others)} - said
     tiers = [("named", sorted(said)), ("beside", sorted(beside)), ("below", sorted(set(under) - beside - said))]
+    if kept:
+        tiers.append(("kept", sorted(set(kept) - said - set(under) - {report})))
     idx, left = {}, {"too big": 0, "not text": 0}
     for reach, group in tiers:
         idx[reach] = Index()
         for p in group:
             if not p.lower().endswith(TEXT):
-                left["not text"] += not p.lower().endswith(CODE + (".md",)) and reach != "below"
+                left["not text"] += not p.lower().endswith(CODE + (".md",)) and reach in ("named", "beside")
                 continue
             if p not in cache:
                 b = body(p)
                 cache[p] = places(p, b) if len(b) <= BIG else None
             if cache[p] is None:
-                left["too big"] += reach != "below"
+                left["too big"] += reach in ("named", "beside")
             else:
                 idx[reach].add(p, cache[p])
     want, short = numbers(text)
     lines, rows, lost = text.split("\n"), [], []
     for tok, pc, line, times in sorted(want, key=lambda w: w[2]):
-        shown, near = tok + ("%" if pc else ""), around(lines, line)
+        shown, near, row = tok + ("%" if pc else ""), around(lines, line), None
         for reach, _ in tiers:
-            got = idx[reach].find(tok, pc)
+            # the first place a number is found is the one given. After a weak match, only a run kept apart is still asked, and it is
+            # given in place of the weak match only where its own match is not weak
+            got = None if row and reach != "kept" else idx[reach].find(tok, pc)
             if got:
                 how, hits, luck = got
                 share = lambda h: names(h[0].rsplit("/", 1)[-1] + " " + h[2]) & near
                 path, as_, where, _ = best = max(hits, key=lambda h: len(share(h)))       # the first of those that share most
-                rows.append({"line": line, "number": shown, "how": how, "reach": reach, "in": path, "at": where, "as": as_, "places": sum(h[3] for h in hits),
-                             "files": len({h[0] for h in hits}), "chance": round(luck, 4), "shares": sorted(share(best))})
-                break
+                r = {"line": line, "number": shown, "how": how, "reach": reach, "in": path, "at": where, "as": as_, "places": sum(h[3] for h in hits),
+                     "files": len({h[0] for h in hits}), "chance": round(luck, 4), "shares": sorted(share(best))}
+                firm = r["chance"] <= LUCK or bool(r["shares"])
+                row = r if firm or row is None else row
+                if firm:
+                    break
+        if row:
+            rows.append(row)
         else:
             lost.append({"line": line, "number": shown})
     hold = {}
@@ -247,18 +260,21 @@ def words(e):
         return ""
     how = {"same": "", "rounds": " (the report's number is this, rounded)", "percent": " (the report gives it as a percent)"}
     out = ["==== what code found when it looked for this report's numbers in the files kept with it",
-           "Code looked in %d files of text that the report names, %d more in its folder and %d in folders below it, as they were at commit %s."
+           "Code looked in %d files of text that the report names, %d more in its folder and %d in folders below it%s, as they were at commit %s."
            " It found %d of %d numbers."
            " A match says the number is in a file. It doesn't say the file's number means the same thing, so read where it was found."
            " Where a match is called weak, the files hold so many numbers that it could be luck: the share given is how many of all numbers"
            " of that size they would have matched."
            " A number that wasn't found may have been worked out from others. Numbers of under three figures weren't looked for."
            " Where the report's line and the place in the file share a name, the names are given."
-           % (t["looked_in"]["named"], t["looked_in"]["beside"], t["looked_in"]["below"], e["read_at"][:12], len(t["found"]), t["numbers"])]
+           % (t["looked_in"]["named"], t["looked_in"]["beside"], t["looked_in"]["below"],
+              ", and then in %d files of runs the repository keeps apart from its reports" % t["looked_in"]["kept"] if "kept" in t["looked_in"] else "",
+              e["read_at"][:12], len(t["found"]), t["numbers"])]
     for r in t["found"]:
         out.append("line %d: %s is in %s at %s, as %s%s%s%s%s%s" % (
             r["line"], r["number"], r["in"], r["at"], r["as"], how[r["how"]],
-            {"named": ", a file the report names", "beside": "", "below": ", in a folder that has a report of its own"}[r["reach"]],
+            {"named": ", a file the report names", "beside": "", "below": ", in a folder that has a report of its own",
+             "kept": ", in a run kept apart from the reports, which this report does not name"}[r["reach"]],
             "; it is there %d times, in %d files" % (r["places"], r["files"]) if r["places"] > 1 else "",
             ". Both name: " + ", ".join(r["shares"]) if r["shares"] else "",
             ". Weak: %d%% by luck" % round(100 * r["chance"]) if r["chance"] > LUCK else ""))

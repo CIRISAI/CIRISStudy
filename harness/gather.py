@@ -10,6 +10,7 @@ FOLDER is a source's folder under fields/. FOLDER/source.json says where to look
     report, plan   patterns for what a report and a plan are called
     plans          plans that can't be found by name: {report: [plan, ...]}
     trace          true to look for each report's numbers in the files kept with it, and to name the scripts that wrote those files
+    kept           patterns for where whole runs are kept apart from the reports. With trace, every report's numbers are looked for there last
 
 It writes evidence.tsv, changes.tsv, experiments.json, findings.tsv and the store, as Lock's collector and loader do. A report's
 sections stand where Lock's reports have labelled findings. A plan with no report is listed in unread.tsv, and so is why. With trace,
@@ -121,10 +122,11 @@ def main(folder):
     traced, last = [], {}
     if src.get("trace"):
         every, cache = [p for p in paths if any_of(src["report"], p)], {}
+        apart = [p for p in paths if any_of(src.get("kept", []), p)]
         for date, what, path, blob, commit, words in rows:
             last[path] = (commit, date)
         for e in ex:
-            e["traced"], e["tests"] = trace(e["report"], body(e["report"]).decode("utf-8"), paths, every, body, cache)
+            e["traced"], e["tests"] = trace(e["report"], body(e["report"]).decode("utf-8"), paths, every, body, cache, apart)
             traced += [[e["id"], x["line"], x["number"], x["how"], x["reach"], x["in"], x["at"], x["as"], x["places"], x["chance"], " ".join(x["shares"])] for x in e["traced"]["found"]]
             traced += [[e["id"], x["line"], x["number"], "not found", "", "", "", "", 0, "", ""] for x in e["traced"]["not_found"]]
         have = {(x[0], x[2]) for x in ev}
@@ -175,6 +177,11 @@ def main(folder):
         print("traced: of %d numbers, %d found with little chance of luck, %d more where the line and the place share a name, %d found weakly, %d not found; %d found only in a folder below; %d reports with none of the first two; %d numbers too short to look for; %d scripts named" % (
             sum(x["numbers"] for x in t), sum(len(firm(x)) for x in t), sum(len(named(x)) for x in t), sum(len(x["found"]) - len(firm(x)) - len(named(x)) for x in t), sum(len(x["not_found"]) for x in t),
             sum(r["reach"] == "below" for x in t for r in x["found"]), sum(not firm(x) and not named(x) and x["numbers"] > 0 for x in t), sum(x["too_short"] for x in t), len({p for e in ex for p in e["tests"]})))
+        if src.get("kept"):
+            there = lambda rs: sum(r["reach"] == "kept" for r in rs)
+            print("of those, in the %d files of runs kept apart from the reports: %d with little chance of luck, %d more by a shared name, %d weakly" % (
+                max((x["looked_in"]["kept"] for x in t), default=0), sum(there(firm(x)) for x in t), sum(there(named(x)) for x in t),
+                sum(there(x["found"]) - there(firm(x)) - there(named(x)) for x in t)))
     return 1 if bad else 0
 
 

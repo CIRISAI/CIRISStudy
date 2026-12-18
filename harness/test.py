@@ -326,11 +326,12 @@ with tempfile.TemporaryDirectory() as t:                 # a repository whose re
     g("checkout", "-q", "-b", "side"); (r / "other.txt").write_text("x\n"); g("add", "."); g("commit", "-q", "-m", "side work")
     g("checkout", "-q", "main"); (r / "more.txt").write_text("y\n"); g("add", "."); g("commit", "-q", "-m", "main work")
     g("merge", "-q", "--no-ff", "--no-commit", "side")
-    (r / "X_RESULTS.md").write_text(text + "\n## Mean\nThe mean drift was 0.2537 per step over the 40 trials kept in `data.csv`, and nothing else was changed in that run.\n")
+    (r / "X_RESULTS.md").write_text(text + "\n## Mean\nThe mean drift was 0.2537 per step over the 40 trials kept in `data.csv`, and nothing else was changed in that run. The peak was 61.375.\n")
     (r / "data.csv").write_text("what,value\nmean_drift,0.2537\n")
+    (r / "runs" / "one").mkdir(parents=True); (r / "runs" / "one" / "steps.log").write_text("step 3: peak 61.375, ok\n")
     (r / "run.py").write_text("open('data.csv').read()\n"); g("add", "."); g("commit", "-q", "-m", "merge, with the report and its data written in it")
     (f / "source.json").write_text(json.dumps({"repo": "CIRISAI/Pretend", "branch": "main", "report": ["_RESULTS\\.md$"], "plan": ["_PREREG\\.md$"], "take": ["."],
-                                               "plans": {"X_RESULTS.md": ["X_PREREG.md"]}, "trace": True}))
+                                               "plans": {"X_RESULTS.md": ["X_PREREG.md"]}, "trace": True, "kept": ["^runs/"]}))
     home, Path.home = Path.home, classmethod(lambda c: Path(t))
     try:
         with contextlib.redirect_stdout(io.StringIO()):
@@ -342,6 +343,9 @@ with tempfile.TemporaryDirectory() as t:                 # a repository whose re
     say(len(x) == 1 and x[0]["expected"][0]["before_the_report"] is True and x[0]["first_on_record"],
         "a report that came in with a merge still has its time, and its plan still counts as made before it")
     say(["data", "data.csv"] in kept, "and a file its numbers were found in, which came in with the same merge, is listed with its commit")
+    apart = [l.split("\t") for l in (f / "traced.tsv").read_text().splitlines()[1:] if l.split("\t")[4] == "kept"]
+    say([a[2:6] for a in apart] == [["61.375", "same", "kept", "runs/one/steps.log"]] and ["data", "runs/one/steps.log"] in kept and x[0]["traced"]["looked_in"]["kept"] == 1,
+        "a number the report gives without naming a file is found in the run the source says is kept apart, and that file is listed too")
 
 import survey, path as way
 with tempfile.TemporaryDirectory() as t:                 # a small repository with a plan of work, to survey and to find the path in
@@ -488,6 +492,22 @@ held["x/R.md"] = b"The drift was 0.555."
 weak = trace.trace("x/R.md", "The drift was 0.555.", list(held), ["x/R.md"], held.get, {})[0]["found"][0]
 say(weak["in"] == "x/many.txt" and weak["chance"] == 1.0, "a file that holds every number of that size matches by luck, and the match says so")
 say(tests == ["x/run.py"], "the script that names the file a number was found in becomes a test")
+held["x/R.md"] = tr.encode()
+held.update({"runs/one/steps.log": b"bound 7.2512 ok\nangle 61.375 ok\n", "x/R2.md": b"The angle was 61.375, and tau was 0.412."})
+apart = [p for p in held if p.startswith("runs/")]
+t2 = trace.trace("x/R2.md", held["x/R2.md"].decode(), list(held), ["x/R.md", "x/R2.md", "x/sub/R.md"], held.get, {}, apart)[0]
+got2 = {r["number"]: r for r in t2["found"]}
+say(got2["61.375"]["reach"] == "kept" and got2["61.375"]["in"] == "runs/one/steps.log" and t2["looked_in"]["kept"] == 1, "a number is found in a run the repository keeps apart from its reports")
+say(got2["0.412"]["reach"] == "beside", "a run kept apart is looked in last: what is beside the report comes first")
+say("kept" not in t["looked_in"] and trace.trace("x/R2.md", held["x/R2.md"].decode(), list(held), ["x/R2.md"], held.get, {})[0]["not_found"] == [{"line": 1, "number": "61.375"}],
+    "where no such place is named, none is looked in")
+held.update({"x/R3.md": b"The drift was 0.555.", "runs/one/drift.log": b"drift 0.555\n"})
+w3 = lambda kept: trace.trace("x/R3.md", "The drift was 0.555.", list(held), ["x/R3.md"], held.get, {}, kept)[0]["found"][0]
+say((w3(())["in"], w3(())["chance"]) == ("x/many.txt", 1.0) and (w3(["runs/one/drift.log"])["in"], w3(["runs/one/drift.log"])["reach"]) == ("runs/one/drift.log", "kept"),
+    "a weak match beside a report gives way to a match in a kept run that is not weak, and to nothing else")
+say(w3(["x/many.txt", "runs/one/steps.log"])["in"] == "x/many.txt", "and stays where the kept run does not hold the number")
+say("which this report does not name" in trace.words({"traced": t2, "read_at": "0" * 40}) and "1 files of runs the repository keeps apart" in trace.words({"traced": t2, "read_at": "0" * 40}),
+    "whoever is sent further back is told the run was kept apart and that the report does not name it")
 e = {**experiment("kind.drift", 1), "sort": "run", "traced": t}
 say("0.412 is in x/out.json at tau, as 0.41249" in flow.traced(e) and flow.traced(experiment("a.v1.read", 1)) == "", "the trace is put into words for whoever is sent further back, and an experiment without one gives none")
 # Claude's calls answered by workflow agents in a Claude Code session: wf.py, with stand-ins for the session and for the other maker.
