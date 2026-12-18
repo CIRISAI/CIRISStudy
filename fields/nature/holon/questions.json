@@ -1,0 +1,1516 @@
+{
+ "repo": "CIRISAI/CIRISHolon",
+ "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+ "file": "GANTT.md",
+ "questions": {
+  "A1": {
+   "words": "Factor spin rotations",
+   "row": "A1, A2, A3, A5",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M3"
+  },
+  "A2": {
+   "words": "stream occupation tiles",
+   "row": "A1, A2, A3, A5",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M3"
+  },
+  "A3": {
+   "words": "reuse contact factors",
+   "row": "A1, A2, A3, A5",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M3"
+  },
+  "A5": {
+   "words": "bound the omitted graph without storing it.",
+   "row": "A1, A2, A3, A5",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M3"
+  },
+  "A4": {
+   "words": "Contract deeper opposite-pair returns including re-scattering.",
+   "row": "A4",
+   "shared_row": false,
+   "needs": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "standing": false,
+   "group": "M3"
+  },
+  "A6": {
+   "words": "Certify the tagged response and both derivatives within `1e-6` across the four boxes.",
+   "row": "A6",
+   "shared_row": false,
+   "needs": [
+    "A4",
+    "A5"
+   ],
+   "standing": false,
+   "group": "M3"
+  },
+  "A9": {
+   "words": "Derive multiple occupancy and collisions",
+   "row": "A9, A10",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M2"
+  },
+  "A10": {
+   "words": "construct word, copy, charge and interaction sectors.",
+   "row": "A9, A10",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M2"
+  },
+  "A11": {
+   "words": "Select a stationary reference state",
+   "row": "A11, A12",
+   "shared_row": false,
+   "needs": [
+    "A9",
+    "A10"
+   ],
+   "standing": false,
+   "group": "M2"
+  },
+  "A12": {
+   "words": "prove the retained observables represent physical measurements.",
+   "row": "A11, A12",
+   "shared_row": false,
+   "needs": [
+    "A9",
+    "A10"
+   ],
+   "standing": false,
+   "group": "M2"
+  },
+  "A7": {
+   "words": "Derive separate controlled reductions for charged insertion and transverse links.",
+   "row": "A7",
+   "shared_row": false,
+   "needs": [
+    "A4",
+    "A5",
+    "A12"
+   ],
+   "standing": false,
+   "group": "M3"
+  },
+  "A8": {
+   "words": "Replay exact references, planted faults and independent kernel checks.",
+   "row": "A8",
+   "shared_row": false,
+   "needs": [
+    "A6",
+    "A7"
+   ],
+   "standing": false,
+   "group": "M3"
+  },
+  "A13": {
+   "words": "Control volume, momentum, long-time and continuum limits and their order.",
+   "row": "A13",
+   "shared_row": false,
+   "needs": [
+    "A11",
+    "A12"
+   ],
+   "standing": false,
+   "group": "M3"
+  },
+  "A14": {
+   "words": "Prove the common microscopic rule induces the sector operators.",
+   "row": "A14",
+   "shared_row": false,
+   "needs": [
+    "A9",
+    "A10",
+    "A11",
+    "A12"
+   ],
+   "standing": false,
+   "group": "M2"
+  },
+  "B1": {
+   "words": "HAND-8 compounded carrier",
+   "row": "B1, B2, B3",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M4"
+  },
+  "B2": {
+   "words": "HAND-9 kept reader",
+   "row": "B1, B2, B3",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M4"
+  },
+  "B3": {
+   "words": "PARTNER-SPEED-1 line D.",
+   "row": "B1, B2, B3",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M4"
+  },
+  "B4": {
+   "words": "Derive how the walk selects and holds the one-price strength.",
+   "row": "B4",
+   "shared_row": false,
+   "needs": [
+    "B1",
+    "B2",
+    "B3",
+    "F3"
+   ],
+   "standing": false,
+   "group": "M4"
+  },
+  "B6": {
+   "words": "Resolve the shifted node and winding obstruction",
+   "row": "B6, B7, B17",
+   "shared_row": false,
+   "needs": [
+    "A9",
+    "A10"
+   ],
+   "standing": false,
+   "group": "M3"
+  },
+  "B7": {
+   "words": "derive gauge constraints and dynamics",
+   "row": "B6, B7, B17",
+   "shared_row": false,
+   "needs": [
+    "A9",
+    "A10"
+   ],
+   "standing": false,
+   "group": "M4"
+  },
+  "B17": {
+   "words": "normalize generators and charges.",
+   "row": "B6, B7, B17",
+   "shared_row": false,
+   "needs": [
+    "A9",
+    "A10"
+   ],
+   "standing": false,
+   "group": "M3"
+  },
+  "B5": {
+   "words": "Identify the massive charged pole, spin, statistics and residue",
+   "row": "B5 → B9",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "B6",
+    "B17"
+   ],
+   "standing": false,
+   "group": "M3"
+  },
+  "B9": {
+   "words": "extract temporal and spatial coefficients.",
+   "row": "B5 → B9",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "B6",
+    "B17",
+    "B5"
+   ],
+   "standing": false,
+   "group": "M4"
+  },
+  "B8": {
+   "words": "Track an independent gapless transverse pole and damping",
+   "row": "B8, B10, B11",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "B7",
+    "B17"
+   ],
+   "standing": false,
+   "group": "M4"
+  },
+  "B10": {
+   "words": "extract electric and magnetic stiffnesses",
+   "row": "B8, B10, B11",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "B7",
+    "B17"
+   ],
+   "standing": false,
+   "group": "M4"
+  },
+  "B11": {
+   "words": "verify Ward identities including contact terms.",
+   "row": "B8, B10, B11",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "B7",
+    "B17"
+   ],
+   "standing": false,
+   "group": "M4"
+  },
+  "B12": {
+   "words": "Test axes, diagonals and reflections",
+   "row": "B12, B15",
+   "shared_row": false,
+   "needs": [
+    "B5",
+    "B8"
+   ],
+   "standing": false,
+   "group": "M4"
+  },
+  "B15": {
+   "words": "relate the physical cone to the microscopic signal bound in common units.",
+   "row": "B12, B15",
+   "shared_row": false,
+   "needs": [
+    "B5",
+    "B8"
+   ],
+   "standing": false,
+   "group": "M4"
+  },
+  "B13": {
+   "words": "Evaluate `Zx ZE − ZB Zt` across volumes",
+   "row": "B13 → B14 → B16",
+   "shared_row": false,
+   "needs": [
+    "B4",
+    "B9",
+    "B10",
+    "B11",
+    "B12",
+    "B15"
+   ],
+   "standing": false,
+   "group": "M4"
+  },
+  "B14": {
+   "words": "establish equality for all relevant species in the limit",
+   "row": "B13 → B14 → B16",
+   "shared_row": false,
+   "needs": [
+    "B4",
+    "B9",
+    "B10",
+    "B11",
+    "B12",
+    "B15",
+    "B13"
+   ],
+   "standing": false,
+   "group": "M4"
+  },
+  "B16": {
+   "words": "discharge [the cone theorem](lean/CIRISHolon/ContactEndToEnd.lean).",
+   "row": "B13 → B14 → B16",
+   "shared_row": false,
+   "needs": [
+    "B4",
+    "B9",
+    "B10",
+    "B11",
+    "B12",
+    "B15",
+    "B14"
+   ],
+   "standing": false,
+   "group": "M4"
+  },
+  "B18": {
+   "words": "Establish positive transverse stiffness",
+   "row": "B18 → B19",
+   "shared_row": false,
+   "needs": [
+    "B8",
+    "B10",
+    "B11",
+    "B17"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "B19": {
+   "words": "derive the normalized kinetic coupling.",
+   "row": "B18 → B19",
+   "shared_row": false,
+   "needs": [
+    "B8",
+    "B10",
+    "B11",
+    "B17",
+    "B18"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "B20": {
+   "words": "Establish anomaly consistency and the interaction correspondence.",
+   "row": "B20",
+   "shared_row": false,
+   "needs": [
+    "B7",
+    "B17"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "B21": {
+   "words": "Derive the conversion from `8π` at the cell",
+   "row": "B21 → B22",
+   "shared_row": false,
+   "needs": [
+    "B19",
+    "B20"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "B22": {
+   "words": "resolve the SPLIT-SPECTRUM-2 matching discrepancy.",
+   "row": "B21 → B22",
+   "shared_row": false,
+   "needs": [
+    "B19",
+    "B20",
+    "B21"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "B23": {
+   "words": "Derive `Z₄ᴿ` breaking",
+   "row": "B23 → B24",
+   "shared_row": false,
+   "needs": [
+    "A10"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "B24": {
+   "words": "determine its scale and split partner spectrum.",
+   "row": "B23 → B24",
+   "shared_row": false,
+   "needs": [
+    "A10",
+    "B23"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "B25": {
+   "words": "Calculate thresholds and running",
+   "row": "B25 → B26 → B27",
+   "shared_row": false,
+   "needs": [
+    "B22",
+    "B24",
+    "C15"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "B26": {
+   "words": "recover all three couplings jointly",
+   "row": "B25 → B26 → B27",
+   "shared_row": false,
+   "needs": [
+    "B22",
+    "B24",
+    "C15",
+    "B25"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "B27": {
+   "words": "prove normalization, matching and running.",
+   "row": "B25 → B26 → B27",
+   "shared_row": false,
+   "needs": [
+    "B22",
+    "B24",
+    "C15",
+    "B26"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C1": {
+   "words": "Resolve TURN-ONE-2 G-BITS; derive the reader rate at the join; establish the beat rows, rest edge and `m₁⁴ = 3/(8πN²)` independently.",
+   "row": "C1, C14, C19, C20, C21",
+   "shared_row": true,
+   "needs": [],
+   "standing": false,
+   "group": "M5"
+  },
+  "C14": {
+   "words": "Resolve TURN-ONE-2 G-BITS; derive the reader rate at the join; establish the beat rows, rest edge and `m₁⁴ = 3/(8πN²)` independently.",
+   "row": "C1, C14, C19, C20, C21",
+   "shared_row": true,
+   "needs": [],
+   "standing": false,
+   "group": "M5"
+  },
+  "C19": {
+   "words": "Resolve TURN-ONE-2 G-BITS; derive the reader rate at the join; establish the beat rows, rest edge and `m₁⁴ = 3/(8πN²)` independently.",
+   "row": "C1, C14, C19, C20, C21",
+   "shared_row": true,
+   "needs": [],
+   "standing": false,
+   "group": "M5"
+  },
+  "C20": {
+   "words": "Resolve TURN-ONE-2 G-BITS; derive the reader rate at the join; establish the beat rows, rest edge and `m₁⁴ = 3/(8πN²)` independently.",
+   "row": "C1, C14, C19, C20, C21",
+   "shared_row": true,
+   "needs": [],
+   "standing": false,
+   "group": "M5"
+  },
+  "C21": {
+   "words": "Resolve TURN-ONE-2 G-BITS; derive the reader rate at the join; establish the beat rows, rest edge and `m₁⁴ = 3/(8πN²)` independently.",
+   "row": "C1, C14, C19, C20, C21",
+   "shared_row": true,
+   "needs": [],
+   "standing": false,
+   "group": "M5"
+  },
+  "C2": {
+   "words": "Derive the rank-breaking contact and the change that breaks common copy-turn symmetry.",
+   "row": "C2, C4",
+   "shared_row": true,
+   "needs": [
+    "A9",
+    "A10"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C4": {
+   "words": "Derive the rank-breaking contact and the change that breaks common copy-turn symmetry.",
+   "row": "C2, C4",
+   "shared_row": true,
+   "needs": [
+    "A9",
+    "A10"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C3": {
+   "words": "Determine the family turn and both light scales.",
+   "row": "C3",
+   "shared_row": false,
+   "needs": [
+    "C1",
+    "C2"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C15": {
+   "words": "Establish one `tan β` for the join and third family.",
+   "row": "C15",
+   "shared_row": false,
+   "needs": [
+    "C14",
+    "B24"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C5": {
+   "words": "Put both word sectors in one weak-current basis",
+   "row": "C5 → C6 → C7 → C8",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "B17",
+    "C2",
+    "C4"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C6": {
+   "words": "propagate three source columns each",
+   "row": "C5 → C6 → C7 → C8",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "B17",
+    "C2",
+    "C4",
+    "C5"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C7": {
+   "words": "form Schur complements",
+   "row": "C5 → C6 → C7 → C8",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "B17",
+    "C2",
+    "C4",
+    "C6"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C8": {
+   "words": "check Hermiticity, kinetic normalization and source Gram matrices.",
+   "row": "C5 → C6 → C7 → C8",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "B17",
+    "C2",
+    "C4",
+    "C7"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C9": {
+   "words": "Extract quark and charged-lepton ratios",
+   "row": "C9, C10, C13",
+   "shared_row": false,
+   "needs": [
+    "C3",
+    "C8"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C10": {
+   "words": "compute CKM angles",
+   "row": "C9, C10, C13",
+   "shared_row": false,
+   "needs": [
+    "C3",
+    "C8"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C13": {
+   "words": "run conjugate, equal-charge, zero-contact and copy-blind controls.",
+   "row": "C9, C10, C13",
+   "shared_row": false,
+   "needs": [
+    "C3",
+    "C8"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C11": {
+   "words": "Compare normalized Jarlskog invariants from the commutator and mixing quartet",
+   "row": "C11 → C12",
+   "shared_row": false,
+   "needs": [
+    "C9",
+    "C10",
+    "C13"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C12": {
+   "words": "establish physical CP magnitude.",
+   "row": "C11 → C12",
+   "shared_row": false,
+   "needs": [
+    "C9",
+    "C10",
+    "C13",
+    "C11"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C16": {
+   "words": "Calculate one Higgs mass",
+   "row": "C16 → C17",
+   "shared_row": false,
+   "needs": [
+    "B24",
+    "C15"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C17": {
+   "words": "test the spectrum against collider, heavy-Higgs, rare-decay and relic constraints.",
+   "row": "C16 → C17",
+   "shared_row": false,
+   "needs": [
+    "B24",
+    "C15",
+    "C16"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C18": {
+   "words": "Assemble the physical mass and flavour proof.",
+   "row": "C18",
+   "shared_row": false,
+   "needs": [
+    "C12",
+    "C17"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C22": {
+   "words": "Construct neutral sources",
+   "row": "C22 → C23 → C24",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "C19",
+    "C20"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C23": {
+   "words": "identify three distinct poles",
+   "row": "C22 → C23 → C24",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "C19",
+    "C20",
+    "C22"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C24": {
+   "words": "extract their masses, dispersions and gaps.",
+   "row": "C22 → C23 → C24",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "C19",
+    "C20",
+    "C23"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C25": {
+   "words": "Test the absolute scale and gap ratio",
+   "row": "C25, C27",
+   "shared_row": false,
+   "needs": [
+    "C15",
+    "C21",
+    "C24"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C27": {
+   "words": "verify branch identity, degeneracy controls and convergence.",
+   "row": "C25, C27",
+   "shared_row": false,
+   "needs": [
+    "C15",
+    "C21",
+    "C24"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C26": {
+   "words": "Derive PMNS mixing in the shared charged-lepton and neutral bases.",
+   "row": "C26",
+   "shared_row": false,
+   "needs": [
+    "C8",
+    "C9",
+    "C24"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "C28": {
+   "words": "Assemble the neutral spectral and absolute-scale proof.",
+   "row": "C28",
+   "shared_row": false,
+   "needs": [
+    "C25",
+    "C26",
+    "C27"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D1": {
+   "words": "Define baryon number, charge-changing channels and physical CP.",
+   "row": "D1, D2, D4",
+   "shared_row": true,
+   "needs": [
+    "A9",
+    "A10"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D2": {
+   "words": "Define baryon number, charge-changing channels and physical CP.",
+   "row": "D1, D2, D4",
+   "shared_row": true,
+   "needs": [
+    "A9",
+    "A10"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D4": {
+   "words": "Define baryon number, charge-changing channels and physical CP.",
+   "row": "D1, D2, D4",
+   "shared_row": true,
+   "needs": [
+    "A9",
+    "A10"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D3": {
+   "words": "Exhibit a physical transition with `U†BU ≠ B`.",
+   "row": "D3",
+   "shared_row": false,
+   "needs": [
+    "D1",
+    "D2"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D5": {
+   "words": "Calculate CP-paired amplitudes",
+   "row": "D5 → D6",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "D3",
+    "D4",
+    "C12",
+    "C15"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D6": {
+   "words": "normalize the charge-weighted source with inverse processes.",
+   "row": "D5 → D6",
+   "shared_row": false,
+   "needs": [
+    "A8",
+    "A13",
+    "A14",
+    "D3",
+    "D4",
+    "C12",
+    "C15",
+    "D5"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E2": {
+   "words": "Construct the effective metric and stress-energy map.",
+   "row": "E2, E3",
+   "shared_row": true,
+   "needs": [
+    "A12"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E3": {
+   "words": "Construct the effective metric and stress-energy map.",
+   "row": "E2, E3",
+   "shared_row": true,
+   "needs": [
+    "A12"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E4": {
+   "words": "Derive gravitational equations and normalization",
+   "row": "E4 → E5",
+   "shared_row": false,
+   "needs": [
+    "E2",
+    "E3",
+    "A13"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E5": {
+   "words": "control discrete corrections.",
+   "row": "E4 → E5",
+   "shared_row": false,
+   "needs": [
+    "E2",
+    "E3",
+    "A13",
+    "E4"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E6": {
+   "words": "Derive `a(t)`",
+   "row": "E6 → E7",
+   "shared_row": false,
+   "needs": [
+    "E5",
+    "A14"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E7": {
+   "words": "determine `H(t)` and `T(t)` for both matter and sky.",
+   "row": "E6 → E7",
+   "shared_row": false,
+   "needs": [
+    "E5",
+    "A14",
+    "E6"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D7": {
+   "words": "Establish departure from equilibrium",
+   "row": "D7, E8",
+   "shared_row": false,
+   "needs": [
+    "E7",
+    "B24"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E8": {
+   "words": "connect the same thermal history to freeze-out.",
+   "row": "D7, E8",
+   "shared_row": false,
+   "needs": [
+    "E7",
+    "B24"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D8": {
+   "words": "Evolve three-flavour densities",
+   "row": "D8 → D9",
+   "shared_row": false,
+   "needs": [
+    "D6",
+    "D7",
+    "C25",
+    "C26"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D9": {
+   "words": "include heavy-state and `ΔL = 2` washout.",
+   "row": "D8 → D9",
+   "shared_row": false,
+   "needs": [
+    "D6",
+    "D7",
+    "C25",
+    "C26",
+    "D8"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D10": {
+   "words": "Propagate dilution, entropy and freeze-out",
+   "row": "D10 → D11 → D12",
+   "shared_row": false,
+   "needs": [
+    "D9",
+    "E8"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D11": {
+   "words": "establish surviving sign and magnitude",
+   "row": "D10 → D11 → D12",
+   "shared_row": false,
+   "needs": [
+    "D9",
+    "E8",
+    "D10"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D12": {
+   "words": "calculate `η_B`.",
+   "row": "D10 → D11 → D12",
+   "shared_row": false,
+   "needs": [
+    "D9",
+    "E8",
+    "D11"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D13": {
+   "words": "Check the common spectrum and thermal history",
+   "row": "D13 → D14",
+   "shared_row": false,
+   "needs": [
+    "D12",
+    "C17"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "D14": {
+   "words": "prove production and survival.",
+   "row": "D13 → D14",
+   "shared_row": false,
+   "needs": [
+    "D12",
+    "C17",
+    "D13"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E1": {
+   "words": "Establish the strength bound after the last move.",
+   "row": "E1",
+   "shared_row": false,
+   "needs": [
+    "B4"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E9": {
+   "words": "Derive gauge-invariant scalar and tensor spectra",
+   "row": "E9, E10",
+   "shared_row": false,
+   "needs": [
+    "E5",
+    "E7"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E10": {
+   "words": "calibrate scales, correlations and statistics.",
+   "row": "E9, E10",
+   "shared_row": false,
+   "needs": [
+    "E5",
+    "E7"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E11": {
+   "words": "Derive primordial amplitude, tilt, running and tensor content jointly.",
+   "row": "E11",
+   "shared_row": false,
+   "needs": [
+    "E1",
+    "E9",
+    "E10"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E12": {
+   "words": "Justify the transfer equations",
+   "row": "E12, E16",
+   "shared_row": false,
+   "needs": [
+    "E5",
+    "E7"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E16": {
+   "words": "determine organized dark-energy scaling and `w(z)`.",
+   "row": "E12, E16",
+   "shared_row": false,
+   "needs": [
+    "E5",
+    "E7"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E13": {
+   "words": "Compute temperature and polarization spectra",
+   "row": "E13 → E14",
+   "shared_row": false,
+   "needs": [
+    "E11",
+    "E12",
+    "E16",
+    "D12",
+    "C25"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E14": {
+   "words": "compare with covariance, nuisance uncertainties and cosmic variance.",
+   "row": "E13 → E14",
+   "shared_row": false,
+   "needs": [
+    "E11",
+    "E12",
+    "E16",
+    "D12",
+    "C25",
+    "E13"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E15": {
+   "words": "Test against independent CMB and supernova data",
+   "row": "E15 → E17",
+   "shared_row": false,
+   "needs": [
+    "E14"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "E17": {
+   "words": "assemble the cosmological proof.",
+   "row": "E15 → E17",
+   "shared_row": false,
+   "needs": [
+    "E14",
+    "E15"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "F1": {
+   "words": "Decide PRICE-FORM-2 at `1e-6`",
+   "row": "F1, F2, F3",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M5"
+  },
+  "F2": {
+   "words": "complete the 2,048-cut census",
+   "row": "F1, F2, F3",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M5"
+  },
+  "F3": {
+   "words": "derive the local speed-turning contact.",
+   "row": "F1, F2, F3",
+   "shared_row": false,
+   "needs": [],
+   "standing": false,
+   "group": "M4"
+  },
+  "F4": {
+   "words": "Calculate the next-order closed-set mass.",
+   "row": "F4",
+   "shared_row": false,
+   "needs": [
+    "F3",
+    "B19"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "F5": {
+   "words": "Establish one sixteen per baryon",
+   "row": "F5, F6",
+   "shared_row": false,
+   "needs": [
+    "B24",
+    "C15"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "F6": {
+   "words": "derive the proton-decay rate.",
+   "row": "F5, F6",
+   "shared_row": false,
+   "needs": [
+    "B24",
+    "C15"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "F7": {
+   "words": "Check one spectrum across the horizon, particle masses, gauge couplings, dark matter and baryogenesis.",
+   "row": "F7",
+   "shared_row": false,
+   "needs": [
+    "B27",
+    "C18",
+    "C28",
+    "D14",
+    "F4",
+    "F5",
+    "F6"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "F8": {
+   "words": "Prove implementation equivalence",
+   "row": "F8, F9, F10",
+   "shared_row": false,
+   "needs": [],
+   "standing": true,
+   "group": "M1"
+  },
+  "F9": {
+   "words": "certify numerical and limit errors with replay",
+   "row": "F8, F9, F10",
+   "shared_row": false,
+   "needs": [],
+   "standing": true,
+   "group": "M1"
+  },
+  "F10": {
+   "words": "audit each [master-chain hypothesis](conformance/unify/END_TO_END.md) against its derivation.",
+   "row": "F8, F9, F10",
+   "shared_row": false,
+   "needs": [],
+   "standing": true,
+   "group": "M1"
+  },
+  "F11": {
+   "words": "Assemble the cell-to-sky theorem",
+   "row": "F11 → F12",
+   "shared_row": false,
+   "needs": [
+    "B16",
+    "E17",
+    "F1",
+    "F2",
+    "F7",
+    "F8",
+    "F9",
+    "F10"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "F12": {
+   "words": "reconcile the [scorecard](STEELMAN.md), [campaigns](CAMPAIGNS.md) and evidence.",
+   "row": "F11 → F12",
+   "shared_row": false,
+   "needs": [
+    "B16",
+    "E17",
+    "F1",
+    "F2",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+   ],
+   "standing": false,
+   "group": "M5"
+  },
+  "G1": {
+   "words": "Restake three chip reads, each alone on fresh captures: the chip-time ratio at four steps a tick, the echo against the fired share, and the transmitted weight with the rotated control.",
+   "row": "G1",
+   "shared_row": false,
+   "needs": [],
+   "standing": false
+  },
+  "G2": {
+   "words": "Complete the chip-clock reads of amendments 9–12 and run line BUILD in its own protocol. Repeat amendment 14's read ahead of the front with the median as its statistic.",
+   "row": "G2",
+   "shared_row": false,
+   "needs": [],
+   "standing": false
+  },
+  "G3": {
+   "words": "Run a region backward and read what returns against distance from the walls and the number of ticks, with the cost of one disturbance at the turning point.",
+   "row": "G3",
+   "shared_row": false,
+   "needs": [],
+   "standing": false
+  },
+  "G4": {
+   "words": "Put the pump in the kernel's read tier with the rent as a ledger column, and add noise.",
+   "row": "G4",
+   "shared_row": false,
+   "needs": [],
+   "standing": false
+  },
+  "G5": {
+   "words": "Prove in Lean which walkers can meet inside a skip block, with its walls, and that the block is the plain walk on every second cell.",
+   "row": "G5",
+   "shared_row": false,
+   "needs": [],
+   "standing": false
+  },
+  "G6": {
+   "words": "Prove in Lean what a contact must do to be F3's turn at every mode, and whether a contact acting only where two things meet can do it.",
+   "row": "G6",
+   "shared_row": false,
+   "needs": [],
+   "standing": false
+  },
+  "G7": {
+   "words": "Send a tagged thing at mode `k` through partners carrying F3's contact. Compare its frame with the driven frame at mode `k` and read the momentum of both. The present contact is the control.",
+   "row": "G7",
+   "shared_row": false,
+   "needs": [
+    "F3",
+    "G6"
+   ],
+   "standing": false
+  },
+  "G8": {
+   "words": "Read the leak out of the one-body view when partners supply the upkeep, at RENT-CUT-1's pump, turn and read, and compare it with `7.873 %`.",
+   "row": "G8",
+   "shared_row": false,
+   "needs": [
+    "A11",
+    "G4"
+   ],
+   "standing": false
+  },
+  "G9": {
+   "words": "Reverse only the tagged walker on the two-walker kernel and read what returns. Reversing both is the control.",
+   "row": "G9",
+   "shared_row": false,
+   "needs": [],
+   "standing": false
+  }
+ },
+ "groups": {
+  "M1": {
+   "adds": [
+    "F8",
+    "F9",
+    "F10"
+   ],
+   "words": "[I](papers/I.md) walk and returns, [II](papers/II.md) beat and copies, [III](papers/III.md) predictive closure: audit the proofs and replay the computations each paper cites."
+  },
+  "M2": {
+   "adds": [
+    "A9",
+    "A10",
+    "A11",
+    "A12",
+    "A14"
+   ],
+   "words": "[IV](papers/IV.md): derive the sectors, stationary state and observables from one encounter rule and reproduce the interacting return."
+  },
+  "M3": {
+   "adds": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A13",
+    "B5",
+    "B6",
+    "B17"
+   ],
+   "words": "[V](papers/V.md): identify an isolated massive charged pole with nonzero residue, normalized charge, spin, statistics and controlled low-momentum dispersion across volumes."
+  },
+  "M4": {
+   "adds": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B14",
+    "B15",
+    "B16",
+    "F3"
+   ],
+   "words": "[V](papers/V.md): identify the independent transverse pole, prove `Zx(s) ZE = ZB Zt(s)` for every relevant species in the physical limit and relate the common speed to the causal bound."
+  },
+  "M5": {
+   "adds": [
+    "B18",
+    "B19",
+    "B20",
+    "B21",
+    "B22",
+    "B23",
+    "B24",
+    "B25",
+    "B26",
+    "B27",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "F1",
+    "F2",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F11",
+    "F12"
+   ],
+   "words": "Complete flavour in V and [unification and sky in VI](papers/VI.md). Assemble the cell-to-sky proof and reconcile every scorecard row with its evidence."
+  }
+ }
+}

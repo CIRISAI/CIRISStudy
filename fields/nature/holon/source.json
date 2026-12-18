@@ -15,6 +15,72 @@
  "leave": [
   "^archive/"
  ],
+ "trace": true,
+ "documents": [
+  "\\.md$"
+ ],
+ "keys": "\\b[A-Z][A-Z]+(?:-[A-Z0-9]+)*-\\d+[a-z]?\\b",
+ "roles": [
+  [
+   "report",
+   "_RESULTS?(_[A-Z0-9]+)?$"
+  ],
+  [
+   "plan",
+   "_(STAKE|PREREG|PLAN|PROTOCOL)(_V\\d+)?$"
+  ],
+  [
+   "draft",
+   "_(STAKE|PREREG|PLAN)_DRAFT\\w*$|_SPEC_DRAFT$"
+  ],
+  [
+   "amendment",
+   "_AMEND(MENT)?_?\\d*[a-z]?$"
+  ],
+  [
+   "check",
+   "_(NODE_)?CHECK$"
+  ],
+  [
+   "review",
+   "_REVIEW(_?\\d+)?$"
+  ],
+  [
+   "note",
+   "_(NOTES?|DERIVATIONS?|STATUS|RULINGS(_DRAFT)?|OBSTRUCTION|PARTIAL)$"
+  ],
+  [
+   "plan",
+   "^(?=SPEC_)"
+  ]
+ ],
+ "questions": {
+  "file": "GANTT.md",
+  "ids": [
+   "Tasks",
+   "Task"
+  ],
+  "needs": "Requires",
+  "words": "Deliverable",
+  "id": "[A-G]\\d+",
+  "aliases": {
+   "Common read": [
+    "A8",
+    "A13",
+    "A14"
+   ]
+  },
+  "standing": [
+   "Per result"
+  ],
+  "groups": {
+   "ids": "Milestone",
+   "adds": "Tasks added at this milestone",
+   "words": "Evidence required",
+   "id": "M\\d"
+  },
+  "ranked": 10
+ },
  "plans": {
   "conformance/ARITH1_RESULTS.md": [
    "conformance/ARITH1_STAKE.md"
@@ -924,6 +990,5 @@
   "engine/Q_SEAM_RESULTS.md": [
    "engine/Q_SEAM_PREREG.md"
   ]
- },
- "trace": true
+ }
 }

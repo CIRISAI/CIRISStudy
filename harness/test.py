@@ -343,6 +343,61 @@ with tempfile.TemporaryDirectory() as t:                 # a repository whose re
         "a report that came in with a merge still has its time, and its plan still counts as made before it")
     say(["data", "data.csv"] in kept, "and a file its numbers were found in, which came in with the same merge, is listed with its commit")
 
+import survey, path as way
+with tempfile.TemporaryDirectory() as t:                 # a small repository with a plan of work, to survey and to find the path in
+    r, f = Path(t) / "Small", Path(t) / "fields" / "nature" / "small"
+    f.mkdir(parents=True)
+    docs = {"PLAN.md": "# Plan\n\n| Milestone | Total | Tasks added at this milestone | Evidence required |\n|---|---:|---|---|\n| M1 · First | 2 | T1–T2 | [the paper](paper.md) |\n"
+                       "| M2 · Second | 3 | T3 | later |\n\n| Tasks | Requires | Deliverable |\n|---|---|---|\n"
+                       "| T1, T2 | — | ALPHA-1 drift on the bench; measure tidal locking of the inner moons. |\n| T3 | T1, T2 | Bake bread in a hot oven. |\n",
+            "paper.md": "# Paper\n\nSee [the note](notes/EQ.md).\n",
+            "notes/EQ.md": "# Equations\n\nEquation T2 and equation A1 hold. BETA-2 is staked on the same carrier.\n",
+            "x/ALPHA1_STAKE.md": "# ALPHA-1\n\nThe bar is 0.1 per step.\n", "x/ALPHA1_AMEND1.md": "# ALPHA-1, amended\n\nThe bar stays.\n",
+            "x/ALPHA1_RESULTS.md": "# ALPHA-1: the read\n\nOn 2026-12-01 the drift was 0.2537 per step.\n",
+            "x/BETA2_STAKE.md": "# BETA-2\n\nNot run yet.\n", "y/GAMMA3_RESULTS.md": "# GAMMA-3\n\nIt ran.\n",
+            "y/MOONS.md": "# Tidal locking of the inner moons\n\nThe inner moons are locked by tides, and the locking was measured twice.\n",
+            "y/BREAD.md": "# Bread\n\nFlour, water and salt, and the oven is hot.\n"}
+    g = lambda *a: subprocess.run(["git", "-C", str(r), "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True)
+    for k, v in docs.items():
+        (r / k).parent.mkdir(parents=True, exist_ok=True)
+        (r / k).write_text(v)
+    g("init", "-q", "-b", "main"); g("add", "."); g("commit", "-q", "-m", "all of it")
+    (f / "source.json").write_text(json.dumps({"repo": "CIRISAI/Small", "branch": "main", "keys": "\\b[A-Z][A-Z]+-\\d+\\b",
+        "roles": [["report", "_RESULTS$"], ["plan", "_STAKE$"], ["amendment", "_AMEND\\d*$"]],
+        "questions": {"file": "PLAN.md", "ids": ["Tasks", "Task"], "needs": "Requires", "words": "Deliverable", "id": "T\\d+",
+                      "groups": {"ids": "Milestone", "adds": "Tasks added at this milestone", "words": "Evidence required", "id": "M\\d"}, "ranked": 2}}))
+    home, Path.home = Path.home, classmethod(lambda c: Path(t))
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            survey.main(f); way.main(f, "M1")
+        upto1 = [l.split("\t") for l in (f / "path.tsv").read_text().splitlines()[1:]]
+        with contextlib.redirect_stdout(io.StringIO()):
+            way.main(f, "M2")
+        upto2 = [l.split("\t") for l in (f / "path.tsv").read_text().splitlines()[1:]]
+    finally:
+        Path.home = home
+    cs = {c["path"]: c for c in map(json.loads, (f / "cards.jsonl").read_text().splitlines()[1:])}
+    ex = survey.experiments(cs.values())
+    say(len(cs) == len(docs) and cs["x/ALPHA1_RESULTS.md"]["sha256"] == hashlib.sha256(docs["x/ALPHA1_RESULTS.md"].encode()).hexdigest()
+        and cs["x/ALPHA1_RESULTS.md"]["days"] == ["2026-12-01"] and cs["x/ALPHA1_RESULTS.md"]["numbers"] == 1 and cs["paper.md"]["links"] == ["notes/EQ.md"]
+        and cs["notes/EQ.md"]["keys"] == ["BETA-2"] and all(c["first"] for c in cs.values()), "every document gets a card, under its digest, with what it names")
+    say([cs[x]["role"] for x in ("x/ALPHA1_STAKE.md", "x/ALPHA1_AMEND1.md", "x/ALPHA1_RESULTS.md", "y/BREAD.md")] == ["plan", "amendment", "report", ""]
+        and {k: survey.state(v) for k, v in ex.items()} == {"x/ALPHA1": "run, with a plan", "x/BETA2": "planned, not run", "y/GAMMA3": "run, no plan of its name"},
+        "a plan, an amendment and a report that share a name are one experiment, and its state is told from them")
+    say(not g("status", "--porcelain").stdout and "0.2537" not in (f / "cards.jsonl").read_text(), "nothing is written into the source, and a card holds none of a document's findings")
+    q = json.loads((f / "questions.json").read_text())
+    say(q["questions"]["T1"]["words"] == "ALPHA-1 drift on the bench" and q["questions"]["T2"]["words"].startswith("measure tidal") and q["questions"]["T3"]["needs"] == ["T1", "T2"]
+        and q["groups"]["M1"]["adds"] == ["T1", "T2"] and q["questions"]["T3"]["group"] == "M2", "a plan's tables give each question its own words, what it needs first, and its group")
+    of = lambda rows, i, how: [x[4] for x in rows if x[0] == i and x[2] == how]
+    say(sorted(of(upto1, "T1", "names")) == ["x/ALPHA1_AMEND1.md", "x/ALPHA1_RESULTS.md", "x/ALPHA1_STAKE.md"] and of(upto1, "T2", "ranked")[:1] == ["y/MOONS.md"]
+        and "y/BREAD.md" not in [x[4] for x in upto1], "a question that names a key reaches that experiment, and one that names nothing reaches the document that shares its words")
+    say("notes/EQ.md" not in [x[4] for x in upto1 if x[0]] and of(upto1, "", "linked") == ["paper.md"] and of(upto1, "", "linked+1") == ["notes/EQ.md"]
+        and of(upto1, "", "named+1") == ["x/BETA2_STAKE.md"], "a question's id is never a tie: a document that says 'equation T2' is reached by the group's links, and not by T2")
+    say("T3" not in {x[0] for x in upto1} and of(upto2, "T3", "ranked")[:1] == ["y/BREAD.md"] and "y/GAMMA3_RESULTS.md" not in [x[4] for x in upto2], "only the groups asked for are followed")
+rk = way.Ranker({"a": "the walk returns after three frames of the beat", "b": "the oven is hot and the bread is done", "c": "frames of film in the oven"})
+say([x[0] for x in rk.first("when does the walk return, in frames of the beat?", 3)][:1] == ["a"] and "b" not in [x[0] for x in rk.first("the walk and the beat", 3)],
+    "shared words are weighed so that a rare one counts for more, and a document that shares none is not listed")
+
 e = {"id": "kind.drift", "sort": "run", "repo": "CIRISAI/Pretend", "read_at": COMMIT, "report": "R.md", "date": "2026-12-01", "asked": "A run", "expected": [], "answers": [],
      "findings": [{"label": a, "kind": "section", "words": w, "line": str(n), "report": "R.md"} for a, w, n in gather.sections(text)]}
 s = {"experiment": e, "file": "0" * 64, "field": "models", "today": "2026-12-16", "labels": ["S1", "S3"], "held": False, "report": text, "plan": "The bar is 0.1 per step."}

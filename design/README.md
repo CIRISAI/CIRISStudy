@@ -13,4 +13,4 @@ Written here, and not copied:
 
 - [`M4.md`](M4.md): proposed on 2026-12-17. The order of reading and its limits are agreed, and the rest is not. What CIRISHolon holds toward its fourth publication milestone,
   what reading it closely would cost, and what a new experiment has to carry to be kept the day it ends. Its counts were
-  made by scripts that are not in the repository yet.
+  made by working scripts. The coarse pass and the path have since been built as `harness/survey.py` and `harness/path.py`.
