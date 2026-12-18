@@ -311,6 +311,8 @@ say(ok, "without the key kept for Study it stops, and says where to put it")
 
 text = "# A run\n\n## Result\nThe measured drift was 0.25 per step across all 40 trials we ran, above the bar.\n\n## Files\n" + "run.py and data.csv hold everything that is needed to do this again from the start, in order.\n" + "\n## Setting\nForty trials were run one after another on one machine, with the same seed for each of them.\n"
 say([x[:2] for x in gather.sections(text)] == [("S1", "Result"), ("S3", "Setting")], "a report is cut at its headings, and a list of files isn't a finding")
+say(gather.name("README.md") == "readme" and gather.name("a/b/RESULTS.md") == "a.b" and gather.name("kernel/KERNEL.md") == "kernel.kernel",
+    "a report at the top of a repository with a plain name still has an id")
 say(gather.plans_for("k/EDIT1_RESULTS.md", ["k/PREREG_EDIT1.md", "k/PREREG_EDIT2.md"], {}) == ["k/PREREG_EDIT1.md"] and gather.plans_for("a/RESULTS.md", ["a/PREREGISTRATION.md", "b/PREREGISTRATION.md"], {}) == ["a/PREREGISTRATION.md"]
     and not gather.plans_for("k/CAL_RESULTS.md", ["k/PREREG_EDIT1.md"], {}), "a report gets its own plan, and never a neighbour's")
 e = {"id": "kind.drift", "sort": "run", "repo": "CIRISAI/Pretend", "read_at": COMMIT, "report": "R.md", "date": "2026-12-01", "asked": "A run", "expected": [], "answers": [],

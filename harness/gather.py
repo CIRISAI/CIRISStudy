@@ -45,7 +45,8 @@ def name(path):
     """A short id from a path: the folders that tell experiments apart, then the file if it says more."""
     f = [x for x in path.lower().rsplit(".", 1)[0].split("/") if x not in ("experiments", "data")]
     last = "_".join(w for w in re.split(r"[^a-z0-9]+", f[-1]) if w and w not in STOP)
-    return re.sub(r"[^a-z0-9_.]+", "_", ".".join(f[:-1][-3:] + ([last] if last else []))).strip("._")
+    i = re.sub(r"[^a-z0-9_.]+", "_", ".".join(f[:-1][-3:] + ([last] if last else []))).strip("._")
+    return i or re.sub(r"[^a-z0-9_]+", "_", f[-1]).strip("_")      # at the top of a repository, with a plain name: the name is all there is
 
 
 def plans_for(report, plans, named):
