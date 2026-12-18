@@ -3,7 +3,8 @@
  "missions": [
   {"id": "lock", "name": "CIRISLock", "repo": "CIRISAI/CIRISLock", "why": "It is meant for private coordination between people's own devices, with nobody in the middle, free and open source.", "how": "Secrecy and proof of origin between two parties, from parts that say nothing alone, stated as one function."},
   {"id": "ratchet", "name": "RATCHET", "repo": "CIRISAI/RATCHET", "why": "does the ethics pipeline an AI agent runs on actually change what it decides — and do the specific values in it matter, or only the scaffolding that carries them?", "how": "what does varying this break?"},
-  {"id": "coherence-ratchet", "name": "coherence-ratchet", "repo": "CIRISAI/coherence-ratchet", "why": "So one sector of reality goes unaudited by physics: arrangement, meaning, honesty. Keeping books there is what conscience is.", "how": "When things act together — cells, people, machines, stars — they share an account."}
+  {"id": "coherence-ratchet", "name": "coherence-ratchet", "repo": "CIRISAI/coherence-ratchet", "why": "So one sector of reality goes unaudited by physics: arrangement, meaning, honesty. Keeping books there is what conscience is.", "how": "When things act together — cells, people, machines, stars — they share an account."},
+  {"id": "holon", "name": "CIRISHolon", "repo": "CIRISAI/CIRISHolon", "why": "when two walkers meet and separate, how much of their shared history do we need to predict what happens next?", "how": "In one tick, a pattern can move at most one cell along each axis."}
  ],
  "studies": [
   {"id": "lock", "mission": "lock", "field": "secrecy", "asks": "Does the lock keep a message secret, and prove who sent it?", "from": ["lock"], "page": "README.md", "code": "cirislock.rs"},
@@ -18,6 +19,16 @@
   {"id": "hiding", "mission": "coherence-ratchet", "field": "agreement", "asks": "Can agents hide that they are coordinating?", "from": ["adversarial_neff", "f11_verification", "audit_pointer"]},
   {"id": "dark-energy", "mission": "coherence-ratchet", "field": "nature", "asks": "Is dark energy the balance of the universe's coordination?", "from": ["cosmo_entropic_potential", "dark_sector_mass", "dm_coherence", "entanglement_ledger"]},
   {"id": "tower", "mission": "coherence-ratchet", "field": "nature", "asks": "Does one law of coordination hold from scale to scale?", "from": ["open_system_pomega", "tower", "shadows"]},
-  {"id": "two-books", "mission": "coherence-ratchet", "field": "nature", "asks": "Do particle mixing and the oldest light follow the same law?", "from": ["sm_escalator_mixing", "mepp_flavor", "cmb_books"]}
+  {"id": "two-books", "mission": "coherence-ratchet", "field": "nature", "asks": "Do particle mixing and the oldest light follow the same law?", "from": ["sm_escalator_mixing", "mepp_flavor", "cmb_books"]},
+  {"id": "holon-papers", "mission": "holon", "field": "nature", "asks": "What do CIRISHolon's six papers claim, and how is each claim known?", "from": ["papers"]},
+  {"id": "holon-unify", "mission": "holon", "field": "nature", "asks": "Does one rule of the walk give the particles' masses and the strengths of the forces?", "from": ["conformance.unify", "conformance.arith1"]},
+  {"id": "holon-frame", "mission": "holon", "field": "nature", "asks": "What do the walk's frame and beat explain on their own, and where do they stop?", "from": ["conformance.omega"]},
+  {"id": "holon-water", "mission": "holon", "field": "nature", "asks": "Does the engine get water and atoms right from constants it derived itself?", "from": ["conformance.water_observatory", "conformance.atomworld", "conformance.replace1"]},
+  {"id": "holon-gravity", "mission": "holon", "field": "nature", "asks": "Do the model's tests of gravity pass the bars set before they ran?", "from": ["conformance.gravity"]},
+  {"id": "holon-kernel", "mission": "holon", "field": "nature", "asks": "Does the hand-written kernel compute what the mathematics says it should?", "from": ["engine"]},
+  {"id": "holon-lattice", "mission": "holon", "field": "nature", "asks": "Does the engine reproduce known results on a lattice that were not put into it?", "from": ["conformance.crystal", "conformance.baryo", "conformance.mesh"]},
+  {"id": "holon-qvm", "mission": "holon", "field": "nature", "asks": "How much of a quantum computation can the engine certify exactly, and at what cost?", "from": ["conformance.qasm", "conformance.rank", "conformance.bigqvm", "conformance.fstate_pilot"]},
+  {"id": "holon-scene", "mission": "holon", "field": "nature", "asks": "Does a generated scene of homes, people and devices match what surveys measured?", "from": ["conformance.scene"]},
+  {"id": "holon-methods", "mission": "holon", "field": "nature", "asks": "What did the tests of the method itself find: the selector, the separation of signals, the record and the reasoning?", "from": ["conformance.selector", "conformance.acd", "conformance.record", "conformance.reasoning"]}
  ]
 }

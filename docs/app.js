@@ -62,11 +62,13 @@ const attacked = (T) => T.rounds.filter((r) => r.result !== "declined");
 function answer(T) {
   if (T.end) return esc(T.end.answer);
   if (T.conf === "drawn") return "The reports have been read. The answer hasn't been drawn yet.";
-  if (!T.rounds) return `Not read yet. ${many(T.reports.length, "report is", "reports are")} waiting.`;
+  if (!T.rounds) return toRead(T) < T.reports.length ? `No answer yet. ${toRead(T)} of ${many(T.reports.length, "report")} ${toRead(T) === 1 ? "is" : "are"} still to be read.` : `Not read yet. ${many(T.reports.length, "report is", "reports are")} waiting.`;
   const last = attacked(T).at(-1), n = T.rounds.filter((r) => r.result === "broken" && r !== last).length;
   return last.result === "held" ? `Yes, as far as it has been tried. The last attack, on version ${last.version}, found no break. It was broken in ${many(n, "earlier round")}, and each break was answered.` : `Not yet. The last attack, on version ${last.version}, found ${last.result === "broken" ? "a break" : "faults"}.`;
 }
-const short = (T) => (T.end ? esc(T.end.short) : T.conf === "drawn" ? "The reports have been read" : T.rounds ? `${attacked(T).at(-1).result === "held" ? "Held" : "Failed"} the last of ${attacked(T).length} attacks` : `${many(T.reports.length, "report")} to read`);
+// the reports of a study that nobody has drawn a statement from yet
+const toRead = (T) => D.studies.filter((s) => T.reports.includes(s.id) && !s.says.length && !s.read).length;
+const short = (T) => (T.end ? esc(T.end.short) : T.conf === "drawn" ? "The reports have been read" : T.rounds ? `${attacked(T).at(-1).result === "held" ? "Held" : "Failed"} the last of ${attacked(T).length} attacks` : toRead(T) < T.reports.length ? `${toRead(T)} of ${many(T.reports.length, "report")} still to read` : `${many(T.reports.length, "report")} to read`);
 const topicRow = (T) => item(esc(T.asks), { pick: { topic: T.id }, cls: "topic", sub: short(T), flag: flagOf(T) });
 const flagOf = (T) => (T.end ? chip(...STATUS[T.end.status]) + " " : "") + (T.end && T.end.status === "open" && T.conf !== "person" ? "" : conf(T.conf));
 const spread = (L) => Object.keys(CONF).map((c) => [c, L.filter((x) => x.conf === c).length]).filter(([, n]) => n);
@@ -92,7 +94,7 @@ function viewStudy() {
     ${doc(`What was drawn out of it: ${many(L.length, "statement")}`, spread(L).map(([c, n]) => field(many(n, "statement"), `${conf(c)} ${esc(why(L.find((x) => x.conf === c)))} ${action("See them", { data: { conf: c } })}`)).join(""))}
     ${doc(`The ${many(T.reports.length, "report")}`, T.reports.map((i) => studyRow(byId.get(i))).join(""))}`;
   }
-  if (!T.rounds) return `${back}<h2>${esc(T.asks)}</h2>${card("", `<p class="sentence">${answer(T)}</p><p class="note">Written from ${day(T.since)} to ${day(T.to)}. The answer comes once the harvest has read them.</p>`, { cls: "head" })}
+  if (!T.rounds) return `${back}<h2>${esc(T.asks)}</h2>${card("", `<p class="sentence">${answer(T)}</p><p class="note">Written from ${day(T.since)} to ${day(T.to)}. The answer comes once the harvest has read ${toRead(T) < T.reports.length ? "the rest" : "them"}.</p>`, { cls: "head" })}
     ${doc(`The ${many(T.reports.length, "report")}`, T.reports.map((i) => studyRow(byId.get(i))).join(""))}`;
   const L = T.reports.flatMap((i) => byId.get(i).says), last = T.rounds.length - 1;
   return `${back}<h2>${esc(T.asks)}</h2>
