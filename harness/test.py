@@ -405,5 +405,149 @@ say(weak["in"] == "x/many.txt" and weak["chance"] == 1.0, "a file that holds eve
 say(tests == ["x/run.py"], "the script that names the file a number was found in becomes a test")
 e = {**experiment("kind.drift", 1), "sort": "run", "traced": t}
 say("0.412 is in x/out.json at tau, as 0.41249" in flow.traced(e) and flow.traced(experiment("a.v1.read", 1)) == "", "the trace is put into words for whoever is sent further back, and an experiment without one gives none")
+# Claude's calls answered by workflow agents in a Claude Code session: wf.py, with stand-ins for the session and for the other maker.
+import re, wf
+
+
+def session(root, run, answers):
+    """What Claude Code leaves behind after a workflow run. answers: {key: (what the agent returned, the agent's kind, the tools it called)}"""
+    j = root / "project" / "session" / "subagents" / "workflows" / run
+    j.mkdir(parents=True, exist_ok=True)
+    turn = lambda x, name: {"type": "assistant", "message": {"id": "m%d" % x, "model": "claude-x", "stop_reason": "tool_use", "content": [{"type": "tool_use", "id": "t%d" % x, "name": name} if name else {"type": "text", "text": ""}],
+                                                              "usage": {"input_tokens": 2, "cache_creation_input_tokens": 10, "cache_read_input_tokens": 5, "output_tokens": 7}}}
+    lines = [{"type": "launched"}]
+    for n, (k, (v, kind, tools)) in enumerate(answers.items()):
+        i = "%s-%d" % (run, n)
+        lines.append({"type": "started", "agentId": i, "label": k + " step row"})
+        if kind:
+            (j / ("agent-%s.meta.json" % i)).write_text(json.dumps({"agentType": kind}))
+            (j / ("agent-%s.jsonl" % i)).write_text("\n".join(json.dumps(turn(x, name)) for x, name in enumerate(tools) for _ in (1, 2)))      # a turn can be written down twice
+        lines.append({"type": "result" if v is not None else "failed", "agentId": i, "result": v})
+    (j / "journal.jsonl").write_text("\n".join(map(json.dumps, lines)))
+
+
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t)
+    d, root = t / "runs" / "r", t / "claude"
+    for x in ("asks", "answers"):
+        (d / x).mkdir(parents=True)
+    log, M, other = flow.Log(d, 1.0), ("claude-x", 1.0, 1.0, 100, "low"), ("another/y", 1.0, 1.0, 100, "low")
+    def waits(*a):
+        try:
+            wf.ask(log, *a)
+        except flow.Stop as e:
+            return str(e) == wf.WAIT
+    events = lambda: [r["event"] for r in log.read()]
+    first = ("row", "write", M, "rules", "report", None)
+    say(waits(*first) and waits(*first) and events() == ["start"] and len(wf.waiting(d)) == 1, "a call to Claude is written down and logged before anything is sent, once, and its part stops there")
+    k = next(iter(wf.waiting(d)))
+    session(root, "w1", {k: ('{"ok": 1}', "general-purpose", ["StructuredOutput"])})
+    session(root, "w2", {k: ('{"ok": 1}', wf.AGENT, ["Bash", "StructuredOutput"])})
+    n, no = wf.take(d, root)
+    say(n == 0 and len(no) == 2 and "general-purpose" in no[0][3] and "Bash" in no[1][3] and len(wf.waiting(d)) == 1, "an answer from another agent, or from one that called a tool, is refused")
+    session(root, "w3", {k: ({"ok": 1}, wf.AGENT, ["StructuredOutput"])})
+    n, no = wf.take(d, root)
+    say(n == 1 and not no and wf.ask(log, *first) == {"ok": 1} and wf.ask(log, *first) == {"ok": 1} and events() == ["start", "end"], "an answer from the agent with no tools is taken from the journal, and logged once")
+    end = log.read()[-1]
+    say(end["tokens"] == [17, 7] and end["cost"] == 0.0 and end["model"] == "claude-x" and "w3" in end["by"], "the log says which model answered, in which workflow, and counts its tokens once")
+    second = ("row2", "look", M, "rules", "another report", None)
+    waits(*second)
+    k2 = next(iter(wf.waiting(d)))
+    for r in ("v4", "v5", "v6"):
+        session(root, r, {k2: (None, None, [])})
+    say(wf.take(d, root) == (0, []) and waits(*second) and not wf.read(d / "asks" / (k2 + ".json"))["lost"], "an agent that never ran, as when a usage limit is reached, is not held against the call")
+    for r in ("w4", "w5", "w6"):
+        session(root, r, {k2: (None, wf.AGENT, [None])})
+    wf.take(d, root)
+    say(wf.ask(log, *second) is None and log.read()[-1]["why"].startswith("no answer") and not wf.waiting(d), "after three agents that ran and gave nothing, the call counts as unanswered and the steps go on")
+    asked, kept = [], wf.paid
+    wf.paid = lambda log, row, step, model, *x: asked.append(model[0]) or {"problems": []}
+    out = [wf.ask(log, "row", "outside", other, "rules", "report") for _ in (1, 2)]
+    wf.paid = kept
+    say(out == [{"problems": []}] * 2 and asked == ["another/y"], "another maker's model is called as before, and its answer is kept, so it is never paid for twice")
+    size, wf.BATCH = wf.BATCH, 1500
+    for n in range(5):
+        waits("p%d" % n, "write", M, "rules", "report %d " % n + "x" * 600, {"type": "object"})
+    top, n = wf.scripts(d, "r")
+    files = sorted((d / "rounds").glob("001-*.js"))
+    text = "".join(f.read_text() for f in files)
+    say(n == 5 and len(files) > 1 and all(str(f) in top.read_text() for f in files) and all(text.count('"key": "%s"' % k) == 1 for k in wf.waiting(d)) and all(f.stat().st_size < 2500 for f in files),
+        "the waiting calls are cut into script files small enough for the Workflow tool, each call in one of them, and one script starts them all")
+    say("agentType: '%s'" % wf.AGENT in text and '"prompt": "<instructions>\\nrules\\n</instructions>\\n\\nreport 0' in text, "each call goes to the agent with no tools, with the harness's instructions first")
+    wf.BATCH = size
+    try:
+        wf.ask(log, "big", "write", M, "rules", "x" * (wf.BATCH + 10), None); ok = False
+    except flow.Stop as e:
+        ok = "too long" in str(e) and len(wf.waiting(d)) == 5
+    say(ok, "a call too long for a script file stops its part, and nothing is sent")
+
+
+def hush(f, *a):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return f(*a)
+
+
+def robot(d, root, fake, scratch, n):
+    """A stand-in for one workflow run: each waiting call is answered by the agent with no tools."""
+    answers = {}
+    for k, x in wf.waiting(d).items():
+        m = flow.WRITER if x["step"] == "write" else (flow.SENIOR if x["model"] == flow.SENIOR[0] else flow.LAST) if x["step"] == "mend" else flow.CHECKER
+        answers[k] = (fake(scratch, x["row"], x["step"], m, x["system"], x["user"], x["shape"]), wf.AGENT, ["StructuredOutput"])
+    session(root, "run%d" % n, answers)
+
+
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t)
+    store = t / "fields/secrecy/pretend/store"
+    (store / "experiments").mkdir(parents=True)
+    names = ["lock.v%d.review" % k for k in range(1, 6)]
+    files = []
+    for i in names:
+        b = json.dumps(experiment(i, 2)).encode()
+        (store / "experiments" / (i + ".json")).write_bytes(b)
+        files.append({"digest": flow.digest(b), "path": "experiments/%s.json" % i})
+    (store / "files.jsonl").write_text("\n".join(map(json.dumps, files)) + "\n")
+    def fresh():
+        f = Fake()
+        f.late, f.simple, f.bare, f.disputed, f.up, f.outsider = True, names[1], names[1], names[2], {names[2]}, names[3]
+        return f
+    ns = lambda: argparse.Namespace(name="r", store=str(store), only=None, again=None, cap=9.0, seed=1, at_once=4)
+    piles = lambda d: {r["id"]: r["pile"] for r in json.loads((d / "report.json").read_text())}
+    planted = lambda text: re.findall(r"\d+ of \d+ seen by the simple check, \d+ more by another maker", text)
+    (t / "scratch").mkdir()
+    one_go, by_rounds, kept, rounds = fresh(), fresh(), wf.paid, 0
+    try:
+        flow.ask = one_go
+        direct = go(flow.run, ns(), t / "a")
+        flow.ask, wf.paid = real_ask, by_rounds
+        while rounds < 60 and hush(wf.next_, ns(), t / "claude", t / "b"):
+            robot(t / "b", t / "claude", by_rounds, flow.Log(t / "scratch", 1e9), rounds)
+            rounds += 1
+    finally:
+        flow.ask, wf.paid = real_ask, kept
+    lines = [json.loads(x) for x in (t / "b" / "attempts.jsonl").read_text().splitlines()]
+    mine = [r for r in lines if r.get("by")]
+    say(1 < rounds < 60 and piles(t / "a") == piles(t / "b") and "disputed" in piles(t / "b").values() and planted(direct) == planted((t / "b" / "last.out").read_text()) != [],
+        "answered by workflow agents, round by round, the steps end where they end when every call is paid for")
+    say(sorted(one_go.calls) == sorted(by_rounds.calls), "and each call is made once, the same calls as before")
+    say({r["call"] for r in mine if r["event"] == "start"} == {r["call"] for r in mine if r["event"] == "end"} and json.loads((t / "b" / "plan.json").read_text())["by"]["claude"].endswith("with no tools"),
+        "every such call has a line before and a line after, and the plan says how Claude was called")
+
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t)
+    d, was, asked, kept = t / "runs" / "conclusions", (conclude.INDEX, conclude.OUT), [], wf.paid
+    conclude.INDEX, conclude.OUT = t / "index.json", t / "conclusions.json"
+    conclude.INDEX.write_text(json.dumps({"topics": [{"id": "t", "asks": "Does it pass?", "reports": ["a"]}], "studies": [{"id": "a", "date": "2026-12-01", "says": [{"id": i, "conf": "high", **x} for i, x in says.items()]}]}))
+    wf.paid = lambda log, row, step, *x: asked.append(step) or {"problems": []}
+    ns = lambda *s: argparse.Namespace(study=list(s), cap=1.0)
+    try:
+        n1 = hush(wf.conclude_, ns("t"), t / "claude", d)
+        session(t / "claude", "c1", {k: (good, wf.AGENT, ["StructuredOutput"]) for k in wf.waiting(d)})
+        n2 = hush(wf.conclude_, ns(), t / "claude", d)
+        ok = n1 == 1 and n2 == 0 and asked == ["object"] and json.loads(conclude.OUT.read_text())["t"]["status"] == "partly" and not (d / "series.json").exists() and flow.HERE == Path(__file__).resolve().parent
+    finally:
+        conclude.INDEX, conclude.OUT = was
+        wf.paid = kept
+    say(ok, "a conclusion is drawn the same way: Claude by a workflow agent, and the other maker paid once")
 print("\n%s" % ("everything passed" if not bad else "%d WRONG" % bad))
 sys.exit(1 if bad else 0)
