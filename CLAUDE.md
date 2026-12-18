@@ -98,7 +98,13 @@ Where it stands on 2026-12-18, at CIRISHolon `fd430a56`:
 - Those three stopped at a refusal. A later reader refused about half of what the first tied, without being shown a report, and
   nothing more was done with it: 3,407 ties. The refusals leaned: 59% of the comparisons the first reader called missed and 42%
   of those it called met, and 166 of the 167 pairs it called a contradiction. So the counts kept lean toward met, and toward
-  agreement. `harness/again.py` takes a refusal back to the report. It is built and priced, and has not been run.
+  agreement. `harness/again.py` takes a refusal back to the report.
+- The second look was run on 2026-12-18 on the ties to tasks, the comparisons and the links called a contradiction or a
+  correction, for $92.78. Of 1,369 refused ties, 543 were withdrawn, 383 kept (178 of them mended), 433 refused twice and
+  10 not settled. The stores now hold 347 uses, 1,157 comparisons and 839 links. No pair stood as a contradiction once both
+  reports were read. Met and missed came out alike. One reading in seven came out differently when made again, and the 433
+  are not yet sorted for a person: most turn on the form, `effect` first. The 2,038 other refused links, and the 1,960 ties
+  kept in the first runs, have not been read against a report.
 - The papers and linked notes on the path are listed apart, in `fields/nature/holon-documents/`: 20 documents, 125 statements,
   112 uses. $6.33.
 - CIRISHolon is on the page as a fourth mission, with ten studies that follow its folders. Their questions are drafts. No answer
