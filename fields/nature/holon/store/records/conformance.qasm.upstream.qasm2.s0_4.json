@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.upstream.qasm2.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:35:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The max |sum of probabilities minus 1| was 0.0, against a bar of 1e-12, so M4 passed. The report does not say which circuits it covers. The plan says the M1 batch, which is n at most 6 and t at most 8, so it is not shown for n = 32 or t = 12.",
+  "about": {
+    "what": "instrument",
+    "name": "exactness of the Z[ω] representation"
+  },
+  "when": "CIRISHolon, conformance.qasm.upstream.qasm2, on record 2026-09-01. Per the plan, over the M1 batch of 150 fresh circuits with n at most 6 and t at most 8. The report itself gives no scope.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "298a88ed4c156847611619b88af63569f92159dace68aab9d766ef656efd2fa7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/upstream/QASM2_RESULTS.md",
+          "at": "line 8"
+        }
+      },
+      "how": "the report says: max |Σp − 1| = **0.0** — unitarity as an arithmetic invariant of the Z[ω] representation"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.upstream.qasm2 S0",
+    "label": "section"
+  }
+}

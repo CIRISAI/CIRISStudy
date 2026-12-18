@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "On fenced seed 0x53415425, the census reads block 0x0a08 (one O, two H) as held strict for 893.8 fs, clearing the staked 834 fs window. It was a block in 72.3% of frames (14,459 of 20,000). Control rate was 0.000 of 111 other (1 O, 2 H) sets. Verdict CERTIFIED-STRICT, plan branch (a).",
+  "about": {
+    "what": "instrument",
+    "name": "census reading of OH2 block on seed 0x53415425"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. Fenced MBE3 arm, pin a3b3d4b, one seed of eight, 20,000 frames (17.5 ps), |p|/bound 5.70e-5. Not a formation rate. The report says every certification is made under an O-O curve that did not converge; at this pin §10.5 gives the O-O worst residual as 2.7e-6, and §13.4 says the residual must be quoted with its iteration budget (2.683e-6 at budget 4000, 4.81e-6 at budget 5000). It calls the effect on membership small (about 1e-4 relative).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 23"
+        }
+      },
+      "how": "the report says: longest STRICT held run | **893.8 fs** — clears the staked 834 fs window unbroken"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S2",
+    "label": "section"
+  }
+}

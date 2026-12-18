@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.compare0.s8",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-08T18:21:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "One exact point costs 2,653–5,151 core-seconds, mean 3,471. The served run took 397 s wall (499 core-seconds), including 65×2 scene constructions and 3 finite-difference nodes at 36 coordinates each. TIP4P took 0.070 s, including both placements and its force check. MB-pol took 4.94 s, including the plant's two extra evaluations and a 36-coordinate force check. The report gives a ratio near 3e6 and says this is not a cost model for the liquid.",
+  "about": {
+    "what": "instrument",
+    "name": "cost per reading"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.compare0, on record 2026-09-08. Shared machine, cores 18–23. The served time is dominated by scene construction.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "050e864bd5db8b5529289c340f8e8e297fe74fe93a5b2e0b346f7cebd97adec8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/COMPARE0_RESULTS.md",
+          "at": "line 229"
+        }
+      },
+      "how": "the report says: one point of truth costs about `3.5e3` core-seconds and one point of a classical reference costs about `1e-3` — a factor near `3e6`."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.compare0 S8",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington3.s1_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T20:40:08-06:00",
+  "harvested": "2026-12-17",
+  "says": "On L=4, one T_walk step gives exact teleported T*H (m_0=0) or T^dag*H (m_0=1), up to outcome-dependent Pauli byproducts (site 2 lands in -Z^{m_1} x X^{m_0} H|psi>), on all 4x4 (input, outcome) pairs, with site 3 unentangled in |+>. On L=6, one step with the u4|+>_1 bridge gives exact U_CZ = e^{+i pi/4}(H_0 (x) H_2)K((-1)^{m_1+1} pi/4), i.e. K(-pi/4) for m_1=0 and K(+pi/4) for m_1=1, with P(m_1)=1/2, |+++>_345 unentangled and Makhlin (0,1) for both m_1.",
+  "about": {
+    "what": "instrument",
+    "name": "S2 1-step gates"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington3, on record 2026-12-08. Exact in Z[omega][1/2], Z-basis readout. L=4 input: site 0 |psi>, site 1 (x|+>), site 2 |+>, site 3 |0>, projection on sites 0,1. L=6: u4|+>_1 bridge, |0> on sites 3-5, readout of site 1.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4f59048453fb0ea0a8dfea3a7fffd9110caecb8aa91acf9ffa34219cab5f52ec"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON3_RESULTS.md",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: executes exact mediated `CZ`-class evolution `U_{CZ}^{(m_1)} = e^{+i pi/4} (H_0 (x) H_2) K((-1)^{m_1+1} pi/4)` with `P(m_1) = 1/2`"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington3 S1",
+    "label": "section"
+  }
+}

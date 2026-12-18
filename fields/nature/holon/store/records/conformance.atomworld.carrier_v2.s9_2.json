@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.carrier_v2.s9_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T08:37:51-05:00",
+  "harvested": "2026-12-17",
+  "says": "The format's refusal sits at the u32 pair index, at N ≥ 92,682. It is written into the header documentation and tested on both sides of the boundary.",
+  "about": {
+    "what": "instrument",
+    "name": "v2 writer envelope"
+  },
+  "when": "CIRISHolon, conformance.atomworld.carrier_v2, on record 2026-09-02. The limit follows from the u32 pair index. Gate G4 tested the writer, which refused at N = 92,683 with exit code 7.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4a5b0690fa3abce713a90021ccad8f0dc2a744f310719e09207a85f9f4cea9c7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/CARRIER_V2_RESULTS.md",
+          "at": "line 117"
+        }
+      },
+      "how": "the report says: it is written into\nthe header documentation, tested on both sides of the boundary, and given its own exit\ncode."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.carrier_v2 S9",
+    "label": "section"
+  }
+}

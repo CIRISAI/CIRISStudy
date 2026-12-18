@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.de5.s6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T05:48:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "Plant P-3 fired. With the Davidson iteration cap lowered to 2, a real solve exited on IterationCap and the instrument refused the case as VOID instead of scoring it.",
+  "about": {
+    "what": "instrument",
+    "name": "de5_audit plant P-3"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.de5, on record 2026-09-02. Atom Z8 solve (25 determinants) with fci::DAVIDSON_MAX_ITER set to 2.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f4e487da22b4ccddcbcee178b3eea41557a734184efd485474abce0293698225"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/DE5_RESULTS.md",
+          "at": "line 112"
+        }
+      },
+      "how": "the report says: VOID as staked: atom Z8 (n_det 25): exit iteration cap"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.de5 S6",
+    "label": "section"
+  }
+}

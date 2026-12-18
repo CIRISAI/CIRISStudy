@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.effective_cone2.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-15T15:41:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "G-EC2-0 is marked GREEN: the exact secular solver gave w0 = -0.0557652715 at L=6, against dense -0.05576527, diff 1.49e-9. The plan's bar was under 1e-9 for both w0 and c_eff. The gate line reports only the w0 comparison and gives no reason why 1.49e-9 passes.",
+  "about": {
+    "what": "instrument",
+    "name": "run_ec2_secular.py"
+  },
+  "when": "CIRISHolon, conformance.unify.effective_cone2, on record 2026-12-15. PAIR_B, L=6. The report used an exact 24x24 secular determinant solver in place of the planned matrix-free FFT plus Arnoldi, which stalled at L=9 and 12.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3850e71e398904bdceb7be480f815f755b53e14c15bae120a9c642f57dc4db27"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/EFFECTIVE_CONE2_RESULTS.md",
+          "at": "line 14"
+        }
+      },
+      "how": "the report says: G-EC2-0 (exact secular vs dense $L = 6$):** **GREEN** — $w_0 = -0.0557652715$ vs dense `-0.05576527` (`diff = 1.49e-9`, `min_sv = 5.32e-12`)."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.effective_cone2 S1",
+    "label": "section"
+  }
+}

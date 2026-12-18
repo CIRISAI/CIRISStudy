@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.order_limit1.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-11-30T14:43:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "The derivation reduces the walk to a linear system. The flux into the unwashed direction is lambda*a with lambda = 2 kappa p(1-p), and it sums to a logarithm of K: Lambda ~ ln zf + (1/3) ln K + C0/2 - gamma, with C0 = -1.2399. With L = Lambda + gamma, c_max = 1 - 2/sqrt(L) + O(1/Lambda) as Lambda goes to infinity. L grows like (1/3) ln K + ln ln K, so c_inf = 1.",
+  "about": {
+    "what": "model",
+    "name": "strong-washout derivation"
+  },
+  "when": "CIRISHolon, conformance.unify.order_limit1, on record 2026-11-30. First order in the reader across the freeze-out zone, with the zone averaged to a point, at large Lambda. C0 was computed by RK4. Lambda was computed both by quadrature of the kappa = 0 system with exact Bessel functions (plateau()) and in closed form (lambda_closed).",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c49cd16e78e6b0fe1641e95c20baa64af31e6666c060155ad12a5780f559cebe"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/ORDER_LIMIT1_RESULTS.md",
+          "at": "line 52"
+        }
+      },
+      "how": "the report says: `L -> infinity` as `(1/3) ln K + ln ln K`, hence `c_inf = 1`, independent of `p` because `p` only scales `x`."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.order_limit1 S2",
+    "label": "section"
+  }
+}

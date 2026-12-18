@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_xcheck1.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T15:22:27-06:00",
+  "harvested": "2026-12-17",
+  "says": "In the main sweep every n row closed 10/10, so all 60 instances closed. The per-n truncated counts (6, 7, 7, 6, 8, 7) sum to 41 with eps_M > 1e-6. Max eps_S was 0 on every row.",
+  "about": {
+    "what": "instrument",
+    "name": "sum_run vs mps_run main sweep closure and truncation"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_xcheck1, on record 2026-11-28. Amendment 1 seed 0x5843_484B_0002, n in {21,22,24,26,28,30}, 10 instances each, no dense referee. By chi, truncated: 28/30 at chi 2, 12/15 at chi 3, 1/15 at chi 4.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "79a01ed44b6b1c2cce267a1d6f44eb87ff3d7a51ea34f167c01bc8d45ae58d22"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+          "at": "line 39"
+        }
+      },
+      "how": "the report says: | 21 | 10/10 | 6 | `4.375e-01` | `0.000e+00` | `2.269e+00` | `-3.478e-15` | 0.037 | 0.001 |"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_xcheck1 S4",
+    "label": "section"
+  }
+}

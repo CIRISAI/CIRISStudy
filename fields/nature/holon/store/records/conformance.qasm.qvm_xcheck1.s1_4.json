@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_xcheck1.s1_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T15:22:27-06:00",
+  "harvested": "2026-12-17",
+  "says": "X4 was graded MET in both runs, but with different planted faults. The original fault Gate::T -> Gate::Tdg was caught by the cross-check on 0/20 and by the dense referee on 1/20. The amended fault Gate::T -> Gate::S was caught by the cross-check on 0/20 and by the referee on 3/20 (15%).",
+  "about": {
+    "what": "method",
+    "name": "P-SHARED common-mode probe X4"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_xcheck1, on record 2026-11-28. Original run on seed 0x5843_484B_0001 and amended run on seed 0x5843_484B_0002. Both used 20 circuits at n <= 20. The amendment also changed the carrier to need at least 2 in-cone T gates.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "79a01ed44b6b1c2cce267a1d6f44eb87ff3d7a51ea34f167c01bc8d45ae58d22"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+          "at": "line 18"
+        }
+      },
+      "how": "the report says: **`xcheck 0/20` (0%)**, **`referee 3/20` (15%)** — confirms 100% cross-check blind spot to shared `affine::Gate` front-end faults"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_xcheck1 S1",
+    "label": "section"
+  }
+}

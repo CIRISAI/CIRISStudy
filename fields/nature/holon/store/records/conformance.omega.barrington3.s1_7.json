@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington3.s1_7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T20:40:08-06:00",
+  "harvested": "2026-12-17",
+  "says": "U_stat^16 evaluates NAND(w_0,w_1) exactly on 4/4 inputs, landing in -omega^3|x=16,w_0;x=16,w_1;x=16,NAND> with zero amplitude on the other 46,655 basis states. On |+>|+>|0> it keeps exact linearity, and after Hadamards on both input walkers (H^(x 2)) the fidelity to the target is F=1; a mid-run measurement of (w_0,w_1) before H^(x 2) (plant P-G5) gives F=1/4.",
+  "about": {
+    "what": "instrument",
+    "name": "S3 NAND walk"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington3, on record 2026-12-08. Exact in Z[omega][1/2], 36^3=46,656-state space, walkers start at x=0 with B in |0>, 3 static dual-rail tracks, L=18, fixed coupler and bridge layout, spin locked to s=0.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4f59048453fb0ea0a8dfea3a7fffd9110caecb8aa91acf9ffa34219cab5f52ec"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON3_RESULTS.md",
+          "at": "line 16"
+        }
+      },
+      "how": "the report says: evaluates `NAND(w_0, w_1)` EXACTLY in `Z[omega][1/2]` on `4/4` inputs with landing state `-omega^3 |x=16, w_0; x=16, w_1; x=16, NAND(w_0, w_1)>`"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington3 S1",
+    "label": "section"
+  }
+}

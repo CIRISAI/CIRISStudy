@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington3.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T20:40:08-06:00",
+  "harvested": "2026-12-17",
+  "says": "All seven gates passed GREEN. G0 matched 21/21 FNV digests with 0 differing bits. G3 had 0 i64 overflows. G6 gave |norm-1|=0, reach 24, per-axis normalized second moments v = 0.158905, 0.159856, 0.161487 (bar [0.14,0.18]) and spread 0.002582 (bar <= 0.02).",
+  "about": {
+    "what": "instrument",
+    "name": "gates G0-G6"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington3, on record 2026-12-08. Tier B3 WASM (10,609 bytes, 0 imports) against the Rust referee. G6 used 3D Walk3 at t=12, v = m2(axis)/(4*144).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4f59048453fb0ea0a8dfea3a7fffd9110caecb8aa91acf9ffa34219cab5f52ec"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON3_RESULTS.md",
+          "at": "line 22"
+        }
+      },
+      "how": "the report says: `21/21` FNV-1a 64 digests identical (`0` differing bits)"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington3 S2",
+    "label": "section"
+  }
+}

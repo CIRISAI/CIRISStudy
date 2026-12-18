@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.compare0.s10_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-08T18:21:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "The first G-F0 cut read a relative 5.104e-6 against a 1e-6 bar and was recorded as a FAIL. The bar was re-stated as absolute, with the relative reading scaled by the node's largest component. It then read 2.343e-11 and passed, and the first reading was kept.",
+  "about": {
+    "what": "instrument",
+    "name": "G-F0 force gate"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.compare0, on record 2026-09-08. Force check on the held-out node. The bar was changed after the first reading, with the reason given as the scale being a component that passes through zero.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "050e864bd5db8b5529289c340f8e8e297fe74fe93a5b2e0b346f7cebd97adec8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/COMPARE0_RESULTS.md",
+          "at": "line 271"
+        }
+      },
+      "how": "the report says: G-F0's first cut read a relative `5.104e-6` against a `1e-6` bar and was recorded as a FAIL. The bar was wrong, not the force"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.compare0 S10",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.drift2_modes.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-07T06:37:25-06:00",
+  "harvested": "2026-12-17",
+  "says": "The gate set `modes` is green: all 14 gates pass at lattice 32 and at lattice 16. G-GP was red on the first records because the instrument computed A5's rect and fej closed forms as quotients that lose digits near k = ±pi. After commit f7e29fee, G-GP reads 1.421e-14 against the 1e-13 bar. The first records stay as they were.",
+  "about": {
+    "what": "instrument",
+    "name": "drift2 gate set `modes`, G-GP"
+  },
+  "when": "CIRISHolon, conformance.omega.drift2_modes, on record 2026-12-07. Mode set at lattice 32 and 16, after commit f7e29fee evaluated A5's own Dirichlet and Fejer kernels at the reduced argument x = k ∓ PI. The stake did not change. The report says the line set is red on G-CONE, so this green covers the mode set only.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "39ca6317b54655ce317087f2e814c1bec8746b031456ae56530ee1e6684be007"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/DRIFT2_RESULTS_MODES.md",
+          "at": "line 3"
+        }
+      },
+      "how": "the report says: G-GP was red on the first records because the instrument computed A5's rect and fej closed forms as quotients that lose digits near `k = ±pi`."
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.drift2_modes S0",
+    "label": "section"
+  }
+}

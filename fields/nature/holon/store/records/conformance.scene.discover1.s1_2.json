@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.scene.discover1.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T18:50:35-06:00",
+  "harvested": "2026-12-17",
+  "says": "In the original run, adding the SELECT-1 modes to the coarse view gave defect_aug / defect_coarse = 1.0000. The D3 bar was <= 0.50, so D3 was killed.",
+  "about": {
+    "what": "method",
+    "name": "SELECT-1 closure-defect reduction"
+  },
+  "when": "CIRISHolon, conformance.scene.discover1, on record 2026-11-28. Original run: 16x16 grid, k_f = 2, evaluated at the supercritical setting (nu = 0.025).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "19ef1052c57c415254091e6324d18d5a9deec2e21e2f9e8b8a49c69b30333ccc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/scene/DISCOVER1_RESULTS.md",
+          "at": "line 16"
+        }
+      },
+      "how": "the report says: `defect_aug / defect_coarse = 1.0000` (the high-`k` modes picked by `SELECT-1` carry zero macro transfer at `Re_super`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.scene.discover1 S1",
+    "label": "section"
+  }
+}

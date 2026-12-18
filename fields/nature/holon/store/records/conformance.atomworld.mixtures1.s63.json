@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.mixtures1.s63",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:02:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "The shipped tables were always generated at 192 knots: emit_pair_tables calls generate_pair_table with 192, and worst_residual accumulates at one place inside the knot loop. Walked knot by knot, HCl.json has a worst Davidson residual of 9.973546e-11 at knot 54 and Cl2.json one of 9.992044e-11 at knot 44, each 10.0% of the bar. All 192 of 192 knots in each file exit Converged or Trivial, so neither file has a capped knot.",
+  "about": {
+    "what": "record",
+    "name": "shipped HCl.json and Cl2.json"
+  },
+  "when": "CIRISHolon, conformance.atomworld.mixtures1, on record 2026-09-01. Both shipped grids, HCl.json and Cl2.json, walked knot by knot with examples/shipped_knot_audit at 192 knots. The nine-curve table that fed the bar's re-derivation was taken at 24 knots.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d68b95e2c65e76fef9ae94316762198f84e5b0c0f8da509541deb3c0ec21e597"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/MIXTURES1_RESULTS.md",
+          "at": "line 1067"
+        }
+      },
+      "how": "the report says: **Zero capped knots in either file.** So the water lane's hazard"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.mixtures1 S63",
+    "label": "section"
+  }
+}

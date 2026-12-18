@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s28",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The waterquench_traj runner silently kept de4_enabled false, although the protocol-identity gate passed. Regenerating the dE4 seed with it would have run the four-body term off. It was caught by reading the runner before launch.",
+  "about": {
+    "what": "instrument",
+    "name": "waterquench_traj and protocol_identity gate"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. After the dE4 work landed, before the arms were launched; the gate byte-compares only the frozen-protocol block.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 652"
+        }
+      },
+      "how": "the report says: the block was updated in both runners (a `MAX_ATOMS` → `DEFAULT_SCENE_ATOMS` rename), **the gate passed**, and `waterquench_traj` silently kept `Sim::empty()`'s `de4_enabled: false`."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S28",
+    "label": "section"
+  }
+}

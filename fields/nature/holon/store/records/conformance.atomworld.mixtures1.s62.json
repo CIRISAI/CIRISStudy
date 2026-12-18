@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.mixtures1.s62",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:02:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "The supplied curvature column never enters the force loop. PotentialTable::d2 is read only inside the d2_mismatch diagnostic, and curvature() returns the interpolant's own second derivative. So a bad d2 knot can only inflate a reported disagreement. The schema was not changed, and the manifest note was updated.",
+  "about": {
+    "what": "instrument",
+    "name": "PotentialTable::d2"
+  },
+  "when": "CIRISHolon, conformance.atomworld.mixtures1, on record 2026-09-01. Code reading of table.rs lines 303 and 308.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d68b95e2c65e76fef9ae94316762198f84e5b0c0f8da509541deb3c0ec21e597"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/MIXTURES1_RESULTS.md",
+          "at": "line 1028"
+        }
+      },
+      "how": "the report says: `PotentialTable::d2` is\nread in exactly two places (`table.rs:303` and `:308`), both inside the `d2_mismatch`\ndiagnostic"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.mixtures1 S62",
+    "label": "section"
+  }
+}

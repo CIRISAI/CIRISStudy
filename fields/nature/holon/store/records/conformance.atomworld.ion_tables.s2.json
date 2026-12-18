@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.ion_tables.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T23:23:34-05:00",
+  "harvested": "2026-12-17",
+  "says": "The H3O+ table has 96 knots on q in [1,12] bohr, all converged on the determinant route (3136 determinants), worst Davidson residual 9.989e-11 Ha at budget 5000. The asymptote is -75.169612229307 Ha, and the well has D_e 0.223535 Ha at q_e 1.911844 bohr. Grid uncertainty is 1.0040e-7 Ha over the full 285-point sweep. The gate's 24-point subset read 6.9088e-8 Ha.",
+  "about": {
+    "what": "model",
+    "name": "H3O+ stretch table in STO-3G"
+  },
+  "when": "CIRISHolon, conformance.atomworld.ion_tables, on record 2026-09-01. STO-3G exact-in-model FCI, cpu. D_e is against fragments frozen at in-complex geometry, so it overstates the relaxed depth. None of it is compared to experiment.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "adf0230b9591003953f5b63715995168a1e7a4b2d3a6c2c12c127439e257baf7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/ION_TABLES_RESULTS.md",
+          "at": "line 45"
+        }
+      },
+      "how": "the report says: **1.0040e-7 Ha** over 285 held-out points (the full sweep; the gate's staked subset read 6.9088e-8 over 24)"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.ion_tables S2",
+    "label": "section"
+  }
+}

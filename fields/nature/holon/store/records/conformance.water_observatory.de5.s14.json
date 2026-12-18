@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.de5.s14",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T05:48:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The frozen G2 scf_converged clause voided 24 of 24 configs. A probe against the served (O,H,H) table found worst |live-served| of 5.386e-4 Ha with the flag true (n=76) and 6.678e-4 Ha with it false (n=68). Amendment A-1 was made post-data and records the flag instead of VOIDing.",
+  "about": {
+    "what": "method",
+    "name": "amendment A-1 and the scf_converged clause"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.de5, on record 2026-09-02. 68 of 240 triple solves (28%) had a non-converged SCF at trajectory geometries. Compared with s2_water_table.txt. The banked log de5_scf_probe.log was truncated to 50 of 144 rows under a summary counting all 144.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f4e487da22b4ccddcbcee178b3eea41557a734184efd485474abce0293698225"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/DE5_RESULTS.md",
+          "at": "line 293"
+        }
+      },
+      "how": "the report says: **The flag does not predict disagreement.** The two worst cases differ by 1.24x"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.de5 S14",
+    "label": "section"
+  }
+}

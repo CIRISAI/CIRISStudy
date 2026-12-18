@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.de5.s18",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T05:48:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "Within each geometry stratum the SCF flag is flat. For theta>=150 the medians are 1.393e-4 converged (n=6) against 1.822e-4 not converged (n=7). For theta<150 they are 1.746e-6 (n=70) against 7.811e-7 (n=61). The marginal rank correlation is -0.3383: non-converged solves agree slightly better with the table, which the report calls a confound with geometry.",
+  "about": {
+    "what": "instrument",
+    "name": "SCF convergence flag vs live-served disagreement"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.de5, on record 2026-09-02. 144 (O,H,H) triples from the untruncated de5_probe.log, against the served table.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f4e487da22b4ccddcbcee178b3eea41557a734184efd485474abce0293698225"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/DE5_RESULTS.md",
+          "at": "line 361"
+        }
+      },
+      "how": "the report says: Its marginal rank correlation is\n`rho = -0.3383` — **negative**"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.de5 S18",
+    "label": "section"
+  }
+}

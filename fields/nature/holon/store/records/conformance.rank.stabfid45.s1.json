@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid45.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-29T21:04:40-06:00",
+  "harvested": "2026-12-17",
+  "says": "For T10, |K_5^(3)>^{⊗2} on n=10, the argmax found is a certified k=8 stabilizer state with exact overlap 1/4. It is a product state across the 5|5 cut (Schmidt rank 1). So F is at least 1/4, equal to the product value (1/2)^2. The 25/64 in the program header is the k=5 sector value of the single copy, not F.",
+  "about": {
+    "what": "world",
+    "name": "stabilizer fidelity of |K_5^(3)>^{⊗2}, lower bound"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid45, on record 2026-11-29. n=10 search plus the independent verifier on the witness. The single-copy value 1/2 comes from two exhaustive searches over all 2,423,520 five-qubit stabilizer states.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6391c48dbc9d88865585480e11677fb54283e9c363f0403aec7748efe14d3044"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID45_RESULTS.md",
+          "at": "line 18"
+        }
+      },
+      "how": "the report says: The argmax is a certified `k = 8` stabilizer state with exact overlap `1/4`, and it is a product state across the `5|5` cut"
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid45 S1",
+    "label": "section"
+  }
+}

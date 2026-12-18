@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_xcheck1.s5_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T15:22:27-06:00",
+  "harvested": "2026-12-17",
+  "says": "For the shared fault Gate::T -> Gate::S, the cross-check detected 0/20 (max |a_S - a_M| = 4.00e-15) and the dense referee on the uncorrupted circuit detected 3/20 (15%).",
+  "about": {
+    "what": "method",
+    "name": "P-SHARED common-mode probe"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_xcheck1, on record 2026-11-28. Amendment 1 seed 0x5843_484B_0002, 20 circuits at n <= 20, fault applied to the affine::Gate stream given to both views.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "79a01ed44b6b1c2cce267a1d6f44eb87ff3d7a51ea34f167c01bc8d45ae58d22"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+          "at": "line 62"
+        }
+      },
+      "how": "the report says: Cross-check detection: **`0/20` (0%)** (`max |a_S - a_M| = 4.00e-15`)."
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_xcheck1 S5",
+    "label": "section"
+  }
+}

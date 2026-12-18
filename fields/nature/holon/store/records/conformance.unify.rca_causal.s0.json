@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.rca_causal.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-15T17:08:58-06:00",
+  "harvested": "2026-12-17",
+  "says": "At L=24, order three took 0.195 s and 48.375 MiB of kernel memory, against 6.978 s and 2212.44 MiB in the earlier parity replay. These are single four-worker runs.",
+  "about": {
+    "what": "instrument",
+    "name": "folded causal-box kernel"
+  },
+  "when": "CIRISHolon, conformance.unify.rca_causal, on record 2026-12-15. Single four-worker runs at L=24, order three. The folded box holds for a uniform tagged source. The 1e-6 truncation gate is NOT-READ at L=24.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4c602c21d458ade5d63d843f7047caa12e1cf7e5df5132046d10ba48dfa6d3d1"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/RCA_CAUSAL_RESULTS.md",
+          "at": "line 3"
+        }
+      },
+      "how": "the report says: At L=24, order three took 0.195 s and 48.375 MiB of kernel memory\ninstead of 6.978 s and 2212.44 MiB in the earlier parity replay."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.rca_causal S0",
+    "label": "section"
+  }
+}

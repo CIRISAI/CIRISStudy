@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.scene.select1_hetero.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T16:02:37-06:00",
+  "harvested": "2026-12-17",
+  "says": "SH-1 was killed on both reads. The ratio of mean observed-holon RMS (bits over box, k in {8,12,16,20}) was 1.494 on the original 1D score and 0.5057 on the 3-axis Amendment 1 score. The bar was <= 0.25.",
+  "about": {
+    "what": "instrument",
+    "name": "SELECT-1 bits allocator, SH-1"
+  },
+  "when": "CIRISHolon, conformance.scene.select1_hetero, on record 2026-11-28. Heterogeneous 32-holon scene; original seed 0x5E1E_CAFE_0001 (1D x-axis) and Amendment 1 seed 0x5E1E_CAFE_0002 (3-axis).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab8c7c306e317dab08653388345e2b979290b50de87867b6edbfda2fb13fc552"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/scene/SELECT1_HETERO_RESULTS.md",
+          "at": "line 14"
+        }
+      },
+      "how": "the report says: **KILLED on `0.25` bar** (`ratio = 0.5057`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.scene.select1_hetero S1",
+    "label": "section"
+  }
+}

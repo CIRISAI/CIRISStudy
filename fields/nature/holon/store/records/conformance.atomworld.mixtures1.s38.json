@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.mixtures1.s38",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-09-01T16:02:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "At 9 orbitals the MPS arm is unreachable. Nine orbitals hold at most 15,876 determinants, below the 50,000 route threshold, so no input selects AutomaticRoute::Mps. Two gates in tests/pair.rs hold this, with the arm first going live at 10 orbitals (max 63,504).",
+  "about": {
+    "what": "instrument",
+    "name": "AutomaticRoute::Mps gate"
+  },
+  "when": "CIRISHolon, conformance.atomworld.mixtures1, on record 2026-09-01. MPS_MAX_ORBITALS = 9 and MPS_ROUTE_THRESHOLD = 50,000 determinants. The arm-unreachable gate was shown firing at 10 and passing at 9.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d68b95e2c65e76fef9ae94316762198f84e5b0c0f8da509541deb3c0ec21e597"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/MIXTURES1_RESULTS.md",
+          "at": "line 625"
+        }
+      },
+      "how": "the report says: Nine orbitals hold at most `C(9,4)·C(9,5)` = **15,876** over every filling, so the two conditions cannot both hold"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.mixtures1 S38",
+    "label": "section"
+  }
+}

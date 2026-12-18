@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s10",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The first census version converted the 834 fs window to frames once from the header dt, but the engine's timestep halves. On hydrogen seed 0x53415421 the 500-frame window was 417 fs in fact, making certification twice as easy as staked.",
+  "about": {
+    "what": "instrument",
+    "name": "census window conversion"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. Hydrogen seed 0x53415421: header dt 1.0772, timestep halves after eleven frames, 19,988 of 20,000 frames at 0.5386. Found before any verdict was reached.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 275"
+        }
+      },
+      "how": "the report says: 417 fs against a staked 834, making certification twice as easy as it was staked to be."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S10",
+    "label": "section"
+  }
+}

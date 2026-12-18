@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.carrier_v2.s13",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T08:37:51-05:00",
+  "harvested": "2026-12-17",
+  "says": "The campaign lists six defects found in itself. Four were code defects that were fixed and tested: from_v1 silently dropped bond bits above the pair count, a mid-frame truncation was a parse error, a too-short file exited 3 instead of 4, and the occupancy grid disagreed with cells.rs on the upper face.",
+  "about": {
+    "what": "instrument",
+    "name": "traj2 reader and writer"
+  },
+  "when": "CIRISHolon, conformance.atomworld.carrier_v2, on record 2026-09-02. Found in the v2 reader and writer during this campaign. Defect 1 was found because a plant fixture set bit 119 on a twelve-atom scene by mistake. Defect 4 was found by inspection, not by a gate.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4a5b0690fa3abce713a90021ccad8f0dc2a744f310719e09207a85f9f4cea9c7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/CARRIER_V2_RESULTS.md",
+          "at": "line 188"
+        }
+      },
+      "how": "the report says: Now refused, naming the offending bit, the frame, and the scene's real pair count."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.carrier_v2 S13",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s18",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The served arm panicked after its O-O curve. At a3b3d4b, ozone::generate() is a hard stub returning None, so --ozone=served cannot run at this pin. The runner died loudly rather than running with an empty table.",
+  "about": {
+    "what": "instrument",
+    "name": "served ozone arm"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. Pin a3b3d4b, --ozone=served.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 442"
+        }
+      },
+      "how": "the report says: At `a3b3d4b`, `holon_chem::ozone::generate()` is a hard stub — `pub fn generate() -> Option<OzoneTable> { None }`."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S18",
+    "label": "section"
+  }
+}

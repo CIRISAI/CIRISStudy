@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.view_search.s1_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-20T23:16:51-05:00",
+  "harvested": "2026-12-17",
+  "says": "Read from the transverse-current autocorrelation, the model's η is 1.4–1.9 × 10⁻⁴ Pa s at 128 waters (k = 0.40 Å⁻¹) and 4.4–5.8 × 10⁻⁴ Pa s at 432 waters (k = 0.27 Å⁻¹). These are values at those wavevectors, not a k-independent viscosity. The report puts them at 20–30 % accuracy. The amended band is 2–30 × 10⁻⁴: 432 is inside it and 128 is just under it.",
+  "about": {
+    "what": "world",
+    "name": "model equilibrium viscosity at k = 0.40 and 0.27 per Å"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.view_search, on record 2026-09-20. Exponential fit over lags where the autocorrelation exceeds 0.2, per seed, after per-seed centring. Lag resolution is 100 fs on 5–6 ps banked equilibrium walks, three seeds each, both operators at 128 waters. The in-sample singular values were too biased to use.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "187a2cf5f7f37b330bc41aa9e9b8fbc5872625ef31c3ee1c9bedfc0840001ad6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/VIEW_SEARCH_RESULTS.md",
+          "at": "line 13"
+        }
+      },
+      "how": "the report says: 128 waters `1.4–1.9 × 10⁻⁴`** (both operators, three seeds each), **432 waters `4.4–5.8 × 10⁻⁴`**"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.view_search S1",
+    "label": "section"
+  }
+}

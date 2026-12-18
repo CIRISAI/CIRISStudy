@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.mixtures1.s64_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-09-01T16:02:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "The movement from 4884704 would break anything asserting bit identity, such as pinned bit-digests and artifacts expected to reproduce from their emitter, though no tolerance gate fires.",
+  "about": {
+    "what": "instrument",
+    "name": "sigma_direct_t FCI kernel, commit 4884704"
+  },
+  "when": "CIRISHolon, conformance.atomworld.mixtures1, on record 2026-09-01. Argued from the measured knot movement; the report does not report a pinned digest being run against it.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d68b95e2c65e76fef9ae94316762198f84e5b0c0f8da509541deb3c0ec21e597"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/MIXTURES1_RESULTS.md",
+          "at": "line 1088"
+        }
+      },
+      "how": "the report says: What it breaks is anything asserting IDENTITY:\npinned bit-digests, and any artifact expected to reproduce from its emitter."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.mixtures1 S64",
+    "label": "section"
+  }
+}

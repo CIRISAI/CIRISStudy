@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.compare0.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-08T18:21:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "Against FCI/STO-3G, the served law's RMS error is 7.1 times smaller than TIP4P/2005's over all 65 geometries and 4.8 times smaller over the 37 bound ones. The report says this is doubly in-sample: the same geometries, and FCI/STO-3G is the law's own training reference, not what TIP4P/2005 targets. It is not an accuracy claim.",
+  "about": {
+    "what": "model",
+    "name": "served law vs TIP4P/2005"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.compare0, on record 2026-09-08. 65 dimer geometries. 64 are the law's fit set. TIP4P/2005 uses the remap placement rule. The truth is FCI/STO-3G.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "050e864bd5db8b5529289c340f8e8e297fe74fe93a5b2e0b346f7cebd97adec8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/COMPARE0_RESULTS.md",
+          "at": "line 335"
+        }
+      },
+      "how": "the report says: The `7.1×` over TIP4P/2005 is doubly in-sample: same geometries and same reference."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.compare0 S1",
+    "label": "section"
+  }
+}

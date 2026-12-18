@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.upstream.qasm2.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:35:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "Amplitude-query wall time grew by 1.005 log2-seconds per T-gate at n = 10. This is inside the band [0.8, 1.2], so M2 passed.",
+  "about": {
+    "what": "instrument",
+    "name": "T-count scaling of the Magic tier"
+  },
+  "when": "CIRISHolon, conformance.qasm.upstream.qasm2, on record 2026-09-01. n = 10, amplitude-query wall time. The plan gives t = 5 to 12.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "298a88ed4c156847611619b88af63569f92159dace68aab9d766ef656efd2fa7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/upstream/QASM2_RESULTS.md",
+          "at": "line 6"
+        }
+      },
+      "how": "the report says: **1.005 log2-seconds per T-gate** at n = 10 — the 2^t branch law to half a percent"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.upstream.qasm2 S0",
+    "label": "section"
+  }
+}

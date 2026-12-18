@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.field.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-05T23:35:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "Gates G0, G1′, G2, G3, G4 and G5 passed and plants (i), (ii) and (iii) fired. Force-vs-derivative error was 1.2e-9 (stake 1e-8), the momentum residual 5.0e-14 under a 3.7e-10 bound, and the open-box ledger had drift_peak 8.3e-6 hartree. The charge was q_H = 0.231380372. G1 under walls was void as a gate (drift 3.2e-6 against a bound of 20.1 hartree). G1′'s drift ≤ drift_bound clause is true but uninformative, because the envelope is four orders loose; the two-arm plant (ii) test is what showed an unposted transition.",
+  "about": {
+    "what": "instrument",
+    "name": "field.rs field term"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.field, on record 2026-09-05. Four-water scene, 2,000 steps, 293 K, open box for G1′ and G2. Run under the amendment-1 unit rule, which a later correction says left two of four waters uncharged at step 16 of the walled scene.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5889dd5426a0ff8612e6dea6cd3bf8850d2a92efb136bc722df717e1b6e866de"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/FIELD_RESULTS.md",
+          "at": "line 24"
+        }
+      },
+      "how": "the report says: the O(h²) envelope cannot fail here (fence P20)"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.field S1",
+    "label": "section"
+  }
+}

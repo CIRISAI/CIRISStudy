@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.mixtures1.s42",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:02:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "solve_determinant asked Davidson for a 1e-11 tolerance, below its own 1e-10 expansion floor. Six heavy-atom curves (H-Li, Li2, H-Cl, ClF, Cl2, N2) stagnated with worst residuals of 9.5e-11 to 1.0e-10, while H2, H-He and He2 converged or were trivial.",
+  "about": {
+    "what": "instrument",
+    "name": "Davidson solver in solve_determinant"
+  },
+  "when": "CIRISHolon, conformance.atomworld.mixtures1, on record 2026-09-01. Old ask of 1e-11, exit-reason enum added, nine curves in the campaign.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d68b95e2c65e76fef9ae94316762198f84e5b0c0f8da509541deb3c0ec21e597"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/MIXTURES1_RESULTS.md",
+          "at": "line 682"
+        }
+      },
+      "how": "the report says: `solve_determinant` was asking for **1e-11** — an order of magnitude below the solver's own expansion floor, and therefore unreachable by construction"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.mixtures1 S42",
+    "label": "section"
+  }
+}

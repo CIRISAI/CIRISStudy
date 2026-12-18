@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid45.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-29T21:04:40-06:00",
+  "harvested": "2026-12-17",
+  "says": "Device-side tallies of orbit × tasks run × states per task equal the closed-form real-state counts exactly in the six sectors run: k=9,8,7 at n=9 and k=10,9,8 at n=10. Enumerated plus Cauchy-Schwarz-pruned counts equal R_n exactly. Run times: T9 2.34 s, T10 85.4 s, longest single run 173.5 s.",
+  "about": {
+    "what": "instrument",
+    "name": "device-side coverage counters"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid45, on record 2026-11-29. Clean runs on one RTX 4090 Laptop GPU, every flat and pair having run exactly its task count. Lower sectors were pruned by Cauchy-Schwarz, not run; the pruned count is a closed form.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6391c48dbc9d88865585480e11677fb54283e9c363f0403aec7748efe14d3044"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID45_RESULTS.md",
+          "at": "line 63"
+        }
+      },
+      "how": "the report says: device-side tallies `Σ orbit × tasks run × states per task`, every flat and pair having run exactly its task count (`tasks_exact`)"
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid45 S5",
+    "label": "section"
+  }
+}

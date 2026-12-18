@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s32",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "Banked reference, arm A and arm B print identical temperature and drift at frames 2000 and 4000. At frame 6000 arm A matches the reference at 248 K, 139 dE4 solves and drift 9.35e-5, while arm B shows 0 solves. Only wall clock differs.",
+  "about": {
+    "what": "instrument",
+    "name": "dE4 on/off arms vs banked reference"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. Seed 0x53415422, fenced; dE4 first fires at frame 5000 in the reference.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 740"
+        }
+      },
+      "how": "the report says: Identical in all three printed quantities; only the wall clock differs (733 s against 2061 s), which is machine contention and not physics."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S32",
+    "label": "section"
+  }
+}

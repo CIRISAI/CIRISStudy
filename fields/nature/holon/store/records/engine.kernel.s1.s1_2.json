@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.s1.s1_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-01T20:27:17-06:00",
+  "harvested": "2026-12-17",
+  "says": "Every float cell times 2^28 equals the integer walk at frame 7. The WebGPU shader returns the same 131 072 integers as the kernel.",
+  "about": {
+    "what": "instrument",
+    "name": "S1 kernel and WebGPU shader"
+  },
+  "when": "CIRISHolon, engine.kernel.s1, on record 2026-12-01. Integer walk at frame 7; WebGPU on NVIDIA via Vulkan.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a41df8f22d19545bd9f89a76ada5c61721f98ac747902624b82ee73f56d3793b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/S1_RESULTS.md",
+          "at": "line 7"
+        }
+      },
+      "how": "the report says: every one of them, times `2^28`, equals the integer walk at frame 7, and the WebGPU shader returns the same 131 072 integers as the kernel."
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.s1 S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington3.s1_6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T20:40:08-06:00",
+  "harvested": "2026-12-17",
+  "says": "Unitary T_walk on L=4 stays Clifford on all 8 Pauli generators with S_4=1. Replacing y by y*x leaves the Clifford group in 1 step and gives exact S_4=81/256 after 2 steps, so M_2=1.660150.",
+  "about": {
+    "what": "instrument",
+    "name": "S2 Clifford vs non-Clifford walk"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington3, on record 2026-12-08. L=4, from |0000>, exact in Z[omega][1/2]; M_2 in f64 against tol_magic 1e-11.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4f59048453fb0ea0a8dfea3a7fffd9110caecb8aa91acf9ffa34219cab5f52ec"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON3_RESULTS.md",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: replacing `y` by `y * x` (`T_walk_nc`) leaves the Clifford group in `1` uniform step (`is_clifford = false`) and drives `|0000>` in `2` steps to exact `S_4 = 81/256 = 0.31640625`"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington3 S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.lorentz1.s2_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-02T08:22:23-06:00",
+  "harvested": "2026-12-17",
+  "says": "On the five scanned values rho = 1, 1.25, 1.5, 1.75, 2, kappa stays negative. The smallest |kappa| is 2.80, at rho = 1.25. No zero was found on the stable interval.",
+  "about": {
+    "what": "model",
+    "name": "photon family P(rho) scan"
+  },
+  "when": "CIRISHolon, conformance.unify.lorentz1, on record 2026-12-02. Photon family P(rho) only, with the fermion fixed to the split walk A B C B A; rho in [1,2], the stable interval. Scan at mu = 0.05, shifted to mu -> 0 by the rho = 1 offset 0.003322. B_2 at rho = 2 was run at tolerance 1e-4, with an error of at most 4e-4 in kappa as stated by the report.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2edafd193cda47a1e76e80d0127b34ed57afaa9421734fb3c8526809c00ad027"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/LORENTZ1_RESULTS.md",
+          "at": "line 42"
+        }
+      },
+      "how": "the report says: `kappa` stays negative across the interval and never crosses zero. The smallest `|kappa|` is 2.80, at `rho = 1.25`."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.lorentz1 S2",
+    "label": "section"
+  }
+}

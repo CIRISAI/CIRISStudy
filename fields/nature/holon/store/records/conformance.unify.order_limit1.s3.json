@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.order_limit1.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-30T14:43:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "The formula c_max matches the banked values at K = 8 to 46 for p = 0.5 and 0.3, and all ten values lie inside the stake's bound 0.15/zbar. At p = 0.5 the error is +0.00912 at K = 8 and +0.00051 at K = 46, roughly halving per rung.",
+  "about": {
+    "what": "instrument",
+    "name": "order_limit.rs c_max formula"
+  },
+  "when": "CIRISHolon, conformance.unify.order_limit1, on record 2026-11-30. K = 8, 12, 20, 30, 46; p = 0.5 and 0.3; banked values from FRAME_COEFF.md table 4.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c49cd16e78e6b0fe1641e95c20baa64af31e6666c060155ad12a5780f559cebe"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/ORDER_LIMIT1_RESULTS.md",
+          "at": "line 71"
+        }
+      },
+      "how": "the report says: The error at p = 0.5 halves at every rung (0.0091, 0.0044, 0.0020, 0.0010, 0.0005)"
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.order_limit1 S3",
+    "label": "section"
+  }
+}

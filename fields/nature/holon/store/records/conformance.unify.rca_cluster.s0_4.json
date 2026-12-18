@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.rca_cluster.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-15T17:08:58-06:00",
+  "harvested": "2026-12-17",
+  "says": "Largest conditional kernel memory grows from 14.56 MiB at L=6 to 2212.44 MiB at L=24. Wall time grows from 0.104 s to 6.978 s.",
+  "about": {
+    "what": "instrument",
+    "name": "cluster benchmark profile"
+  },
+  "when": "CIRISHolon, conformance.unify.rca_cluster, on record 2026-12-15. One four-worker run per box including initialization and all three sectors. Memory is the largest single WASM allocation, excluding worker and host overhead. This is not a timing of a full 192-walker tensor.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "96945241b22629690e37f57a371607ab164ec9efe123d5c00b25eb4f157fe6f1"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/RCA_CLUSTER_RESULTS.md",
+          "at": "line 17"
+        }
+      },
+      "how": "the report says: | 24 | 192 | 2212.44 | 6.978 | 0.9999999967 | NOT-READ |"
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.rca_cluster S0",
+    "label": "section"
+  }
+}

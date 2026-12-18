@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.compare0.s5_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-08T18:21:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "The interpolant's leave-one-out RMS, 4.769e-4 hartree, is 0.23 of the served law's RMS over all geometries, so the RMS trigger of branch 2 (at least 0.5) is not met. The report doesn't say whether the freeze's other trigger, the nearest-neighbour band 0.1211–0.4030, was checked.",
+  "about": {
+    "what": "method",
+    "name": "branch 2 test"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.compare0, on record 2026-09-08. Leave-one-out over the map's 60 sites, against the served RMS over 65 geometries. Branch 2 is tested only after branch 1, which fired.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "050e864bd5db8b5529289c340f8e8e297fe74fe93a5b2e0b346f7cebd97adec8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/COMPARE0_RESULTS.md",
+          "at": "line 134"
+        }
+      },
+      "how": "the report says: its leave-one-out RMS is `0.23` of the served law's own RMS, so branch 2 of the freeze's §3"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.compare0 S5",
+    "label": "section"
+  }
+}

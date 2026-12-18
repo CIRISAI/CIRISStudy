@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.scene.select1_hetero.s1_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T16:02:37-06:00",
+  "harvested": "2026-12-17",
+  "says": "Under Amendment 1, P-HETERO-SWAP had 8/12 near holons carried and 9/12 far holons rejected, against a bar of 10/12 each. The original read gave 8/12 and 12/12. The report says the ranking flips toward near strong holons, with the same autocorrelation leak on the i.i.d. null.",
+  "about": {
+    "what": "instrument",
+    "name": "P-HETERO-SWAP plant"
+  },
+  "when": "CIRISHolon, conformance.scene.select1_hetero, on record 2026-11-28. Amendment 1 3-axis score, with k_strong and k_weak swapped. In the harness the swapped scene runs on seed 0x5E1E_CAFE_0002 XOR 0xFFFF, not on the base seed. The threshold is 3 × max_null from 20 i.i.d. time shuffles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab8c7c306e317dab08653388345e2b979290b50de87867b6edbfda2fb13fc552"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/scene/SELECT1_HETERO_RESULTS.md",
+          "at": "line 16"
+        }
+      },
+      "how": "the report says: Ranking flips cleanly toward near strong holons, with the same oscillatory autocorrelation leak on the i.i.d. null."
+    }
+  ],
+  "native": {
+    "id": "conformance.scene.select1_hetero S1",
+    "label": "section"
+  }
+}

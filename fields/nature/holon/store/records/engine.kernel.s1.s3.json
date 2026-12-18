@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.s1.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-01T20:27:17-06:00",
+  "harvested": "2026-12-17",
+  "says": "S0's K6 asked for 4 memory pages, but SPEC_S1 fixes memory at 480. K6 now asks for 480, and S0's gates are 9 of 9 on the joined kernel.",
+  "about": {
+    "what": "record",
+    "name": "gate.mjs K6"
+  },
+  "when": "CIRISHolon, engine.kernel.s1, on record 2026-12-01. After the run.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a41df8f22d19545bd9f89a76ada5c61721f98ac747902624b82ee73f56d3793b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/S1_RESULTS.md",
+          "at": "line 31"
+        }
+      },
+      "how": "the report says: S0's `gate.mjs` K6 asked for 4 memory pages; `SPEC_S1.md` fixes the memory at 480, and K6 now asks for that."
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.s1 S3",
+    "label": "section"
+  }
+}

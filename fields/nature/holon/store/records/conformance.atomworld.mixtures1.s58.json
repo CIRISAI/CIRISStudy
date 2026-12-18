@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.mixtures1.s58",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:02:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "The tier ruling moved CONVERGED_RESIDUAL from 1e-10 to 1e-9. This flips Cl2's published converged field from false to true with no energy moving, since its residual stays at 1.0005e-10. Both shipped copies were regenerated from emit_pair_tables at that point, and the pre-ruling artifact is kept. A later section says that after commit 4884704 moved the last bits, neither table is regenerated, so the tree no longer reproduces from its emitter.",
+  "about": {
+    "what": "record",
+    "name": "shipped Cl2.json"
+  },
+  "when": "CIRISHolon, conformance.atomworld.mixtures1, on record 2026-09-01. Cl2 residual unchanged at 1.0005e-10. The regeneration came before commit 4884704. After that commit neither table is regenerated, pending one regeneration once a second queued movement settles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d68b95e2c65e76fef9ae94316762198f84e5b0c0f8da509541deb3c0ec21e597"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/MIXTURES1_RESULTS.md",
+          "at": "line 979"
+        }
+      },
+      "how": "the report says: flips Cl2's published `converged` field from `false` to `true` **with no energy moving** — its\nresidual is unchanged at 1.0005e−10."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.mixtures1 S58",
+    "label": "section"
+  }
+}

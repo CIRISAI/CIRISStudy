@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s9",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "nm -C found zero quaternary::de4_ohhh_fci symbols in this lane's waterquench_traj build and one in the running waterquench. The sim.rs dispatch of dE4 is in no commit, though quaternary.rs itself is committed and gated.",
+  "about": {
+    "what": "record",
+    "name": "provenance of dE4 arm"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. Checked at pin a3b3d4b on 2026-09-01. §12.4 later says symbol-table checks are sound on presence but worthless on absence, because the call can be inlined; it says the earlier pinning conclusions stand because they rested on presence in one binary against source that could not call it.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 237"
+        }
+      },
+      "how": "the report says: `nm -C` on my `waterquench_traj` finds zero `quaternary::de4_ohhh_fci` symbols; on the running `waterquench` it finds one."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S9",
+    "label": "section"
+  }
+}

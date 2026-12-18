@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_xcheck1.s2_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T15:22:27-06:00",
+  "harvested": "2026-12-17",
+  "says": "In the original freeze, X2 failed with P-SUM at 16/20 and P-MPS at 18/20. Several instances had zero marginal probability or branch 0 orthogonal to the marginal. One P-MPS instance (id=0) truncated heavily (eps_M = 0.736) only on spectator bonds outside the light cone.",
+  "about": {
+    "what": "method",
+    "name": "original X2 carrier"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_xcheck1, on record 2026-11-28. Original seed 0x5843_484B_0001, n <= 20 plant carriers.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "79a01ed44b6b1c2cce267a1d6f44eb87ff3d7a51ea34f167c01bc8d45ae58d22"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+          "at": "line 28"
+        }
+      },
+      "how": "the report says: one (`id=0`) truncated heavily (`eps_M = 0.736`) exclusively on spectator bonds *outside* the observable's light cone (`diff = 1.22e-15`)."
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_xcheck1 S2",
+    "label": "section"
+  }
+}

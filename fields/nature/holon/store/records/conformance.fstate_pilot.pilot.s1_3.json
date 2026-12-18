@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.fstate_pilot.pilot.s1_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-30T19:11:33-05:00",
+  "harvested": "2026-12-17",
+  "says": "The tracker's real per-qubit gadget is `tdg; h; rz(θ); h`, with the rotation between Hadamards. This was checked byte-level in their qasm. The first reproduction had instead placed the face rotations terminally before measurement, and its ~10³ s extrapolation is withdrawn.",
+  "about": {
+    "what": "method",
+    "name": "first face-family reproduction"
+  },
+  "when": "CIRISHolon, conformance.fstate_pilot.pilot, on record 2026-08-30. Retracted 2026-08-27 on review. Findings 1 and 2 are single-gate discriminators and stand.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e89b08c102b70ef83883103b04a0ec464c4c3d6f7c3408ff91b89229e02fd09b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/fstate_pilot/PILOT_RESULTS.md",
+          "at": "line 25"
+        }
+      },
+      "how": "the report says: Their actual per-qubit gadget is `tdg; h; rz(θ); h` — the rotation sits BETWEEN Hadamards (verified byte-level in their qasm)"
+    }
+  ],
+  "native": {
+    "id": "conformance.fstate_pilot.pilot S1",
+    "label": "section"
+  }
+}

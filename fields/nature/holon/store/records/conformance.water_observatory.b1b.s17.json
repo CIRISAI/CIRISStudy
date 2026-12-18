@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.b1b.s17",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T21:32:11-05:00",
+  "harvested": "2026-12-17",
+  "says": "The git log shows the B1b freeze committed at 1569288, one commit before the instrument changes at b4ef534. The auditor admitted the freeze before that commit, and the full-tree check found 39 preregs seen and 0 refused.",
+  "about": {
+    "what": "record",
+    "name": "git ordering of freeze and instrument"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.b1b, on record 2026-09-01. Git history quoted in the report; the 39-prereg count comes from the full-tree loop of gate 9c.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ec51205ff53c8482a29114edbda72c9cb0e2280ba2917d1148307cd1c2fa3860"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/B1B_RESULTS.md",
+          "at": "line 279"
+        }
+      },
+      "how": "the report says: Gate 9c's auditor returned\n`ADMITTED B1B_PREREG.md` before `1569288` was made, and its full-tree loop passes with both\nfreezes present: **39 preregs seen, 0 refused.**"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.b1b S17",
+    "label": "section"
+  }
+}

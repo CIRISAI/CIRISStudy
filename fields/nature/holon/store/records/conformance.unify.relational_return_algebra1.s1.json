@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.relational_return_algebra1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-15T15:01:50-06:00",
+  "harvested": "2026-12-17",
+  "says": "All four gates (G-RRA0 to G-RRA3) came out green and all four planted faults (P-RRA0 to P-RRA3) were convicted. Examples: L=6 normalized unitarity 3.55e-14, and the 5-pulse plant gave 0.654498 instead of pi/4.",
+  "about": {
+    "what": "instrument",
+    "name": "kernel_relational_simd.wasm and the gates G-RRA0 to G-RRA3"
+  },
+  "when": "CIRISHolon, conformance.unify.relational_return_algebra1, on record 2026-12-15. Kernel relational_simd vs ladder on PAIR_A/PAIR_B schedules; unitarity checked at L=3 and L=6 under Amendment 1, with the bar normalized by sqrt(dim).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "80d07cea6114a8fa4720ea76d51dedb421ae1fa5a5307811f46a61fcdff64adf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/RELATIONAL_RETURN_ALGEBRA1_RESULTS.md",
+          "at": "line 11"
+        }
+      },
+      "how": "the report says: **G-RRA0:** GREEN — `kernel_relational_simd.wasm` vs `kernel_ladder.wasm` bit-exact (`6 * pi/24 = 0.785398163397448`); **P-RRA0** convicted (`5` pulses = `0.654498`)."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.relational_return_algebra1 S1",
+    "label": "section"
+  }
+}

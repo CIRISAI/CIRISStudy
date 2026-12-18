@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s17_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "ozone.rs changed between 45a513a and pin a3b3d4b (19 insertions, 53 deletions), so the served arm cannot be a clean G2 at this pin and no G2 verdict is taken from it.",
+  "about": {
+    "what": "instrument",
+    "name": "served ozone arm"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. Comparison of commit 45a513a (behind p2_waterquench.log) with pin a3b3d4b.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 410"
+        }
+      },
+      "how": "the report says: `ozone.rs` changed between `45a513a` (the commit behind `p2_waterquench.log`) and my pin `a3b3d4b` — 19 insertions, 53 deletions."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S17",
+    "label": "section"
+  }
+}

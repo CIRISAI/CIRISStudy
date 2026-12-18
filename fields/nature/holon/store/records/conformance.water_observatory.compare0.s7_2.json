@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.compare0.s7_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-08T18:21:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "RMS net force on the acceptor over the 65 geometries is 4.188e-2 hartree/bohr for the served law and 1.910e-2 for TIP4P remap. Against MB-pol the served law's net-force difference is 1.383e-2 and TIP4P's is 1.693e-2, a 1.22 times margin. Per atom the served-minus-MB-pol RMS is 6.519e-3, which is 0.80 of MB-pol's own force RMS of 8.126e-3. These are model-against-model readings with no truth behind them.",
+  "about": {
+    "what": "model",
+    "name": "force comparison"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.compare0, on record 2026-09-08. 65 geometries, hartree/bohr, MB-pol via the OpenMM plugin",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "050e864bd5db8b5529289c340f8e8e297fe74fe93a5b2e0b346f7cebd97adec8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/COMPARE0_RESULTS.md",
+          "at": "line 210"
+        }
+      },
+      "how": "the report says: on the net molecular force the served law is nearer MB-pol than TIP4P/2005 is (`1.383e-2` against `1.693e-2`) — a `1.22×` margin"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.compare0 S7",
+    "label": "section"
+  }
+}

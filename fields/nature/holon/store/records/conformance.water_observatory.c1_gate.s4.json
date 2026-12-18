@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.c1_gate.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T18:41:39-05:00",
+  "harvested": "2026-12-17",
+  "says": "All four DVR references converged on four axes, worst residual 7.14e-10 Ha for H₂, within the 1e-9 tolerance. The exact and banked references agree to all printed digits; the interpolant's Hermite error is 3.41e-14 Ha. ZPE is 0.011288114850 Ha for H₂ and 0.008006844017 Ha for D₂.",
+  "about": {
+    "what": "instrument",
+    "name": "sinc-DVR referee"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.c1_gate, on record 2026-09-01. Sinc-DVR on a box with a 4096-knot banked table; 1D, J=0, STO-3G FCI.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bdbe20b6a7e4eb3e5c7ca40960371b07d51b876d00378e399dbfeb97d73923fa"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/C1_GATE_RESULTS.md",
+          "at": "line 112"
+        }
+      },
+      "how": "the report says: the 4096-knot cubic Hermite interpolant on the\n`R^{-1/4}` grid departs from the model it was built from by **3.41e-14 hartree**"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.c1_gate S4",
+    "label": "section"
+  }
+}

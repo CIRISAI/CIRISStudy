@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.upstream.qasm2.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T20:35:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The T-count slope was 1.005 log2-seconds per T-gate, which is exponential in t. The qubit slope was a log-log slope of 1.261, which is polynomial in n. S2 restates the qubit slope as 1.26.",
+  "about": {
+    "what": "instrument",
+    "name": "cost scaling of the Magic tier"
+  },
+  "when": "CIRISHolon, conformance.qasm.upstream.qasm2, on record 2026-09-01. T-count slope at n = 10, over t = 5 to 12 per the plan. Qubit slope over n = 12 to 32 at t = 6. Both are amplitude-query wall times.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "298a88ed4c156847611619b88af63569f92159dace68aab9d766ef656efd2fa7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/upstream/QASM2_RESULTS.md",
+          "at": "line 31"
+        }
+      },
+      "how": "the report says: T-count at slope 1.005, qubits at slope 1.26"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.upstream.qasm2 S2",
+    "label": "section"
+  }
+}

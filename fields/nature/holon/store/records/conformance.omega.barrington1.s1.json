@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.barrington1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-04T20:31:03-06:00",
+  "harvested": "2026-12-17",
+  "says": "On the 32-grid, the NAND-tree program of depth d uses 6*4^d-5 frames. It gave c where the formula is true and 1 where false on every one of the 65,536 inputs at depth 4 (1,531 frames). At depth 5 (6,139 frames) it did so on 65,538 inputs only, a sample out of 2^32 possible inputs.",
+  "about": {
+    "what": "instrument",
+    "name": "barrington1 NAND-tree programs"
+  },
+  "when": "CIRISHolon, conformance.omega.barrington1, on record 2026-12-04. Exact arithmetic on the 32-grid, complete NAND trees over distinct inputs, run 2026-12-04. Depth 4 is exhaustive and depth 5 is a sample. The programs assume something outside the thing picks the frames from the input bits.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "dbf12ed2e7c08da0b1c700499a4784d4a493c10624d18df6960d0cb542ef5ecc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/BARRINGTON1_RESULTS.md",
+          "at": "line 14"
+        }
+      },
+      "how": "the report says: Checked on every input to depth 4 (65,536 inputs, 1,531 frames) and on 65,538 inputs at depth 5 (6,139 frames): every value is `c` where the formula is true and `1` where it is false."
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.barrington1 S1",
+    "label": "section"
+  }
+}

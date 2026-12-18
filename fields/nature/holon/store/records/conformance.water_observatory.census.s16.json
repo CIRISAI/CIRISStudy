@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s16",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "On the hydrogen arm, 6 of 8 seeds reproduce the banked P1 final-frame molecule multiset. Seeds 0x…5427 and 0x…5428 differ: the reference reads [H2 H2 H2 H2 H4] and this run reads [H2 H2 H2 H2 H2 H2].",
+  "about": {
+    "what": "instrument",
+    "name": "G2 reference diff"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. Hydrogen arm at pin a3b3d4b (H-H worst residual 8.7e-11) against p1_hydrogen.log (banked Aug 30, 1.2e-12); 20,000 frames.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 378"
+        }
+      },
+      "how": "the report says: Against `conformance/atomworld/s2_runs/p1_hydrogen.log`: **6 of 8 seeds reproduce.**"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S16",
+    "label": "section"
+  }
+}

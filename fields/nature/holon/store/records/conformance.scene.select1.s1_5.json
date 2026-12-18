@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.scene.select1.s1_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T16:02:37-06:00",
+  "harvested": "2026-12-17",
+  "says": "SEL-3 at the default 10.0 bohr is KILLED. G1 momentum passed 18/18 but G2 ledger passed only 13/18. Over k in {12,16,20,24,32}, mean observed RMS was 0.3085 bohr for box and 0.3251 bohr for bits.",
+  "about": {
+    "what": "instrument",
+    "name": "ACUITY-B bits vs box allocator at 10.0 bohr"
+  },
+  "when": "CIRISHolon, conformance.scene.select1, on record 2026-11-28. ACUITY-B at spacing 10.0 bohr, 9 budgets × 2 allocators for the gates, mean RMS over k in {12,16,20,24,32}. The plan kills SEL-3 on any G1/G2 failure.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1a1220b79fe8aad4e8e117de423e6c222a3fcb3ef4ef48aa251a56a7edfc04e0"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/scene/SELECT1_RESULTS.md",
+          "at": "line 16"
+        }
+      },
+      "how": "the report says: `G1` momentum `18/18` PASS; `G2` ledger `13/18` PASS. Across `k ∈ {12, 16, 20, 24, 32}`, mean observed RMS: **box `0.3085` bohr vs. bits `0.3251` bohr**"
+    }
+  ],
+  "native": {
+    "id": "conformance.scene.select1 S1",
+    "label": "section"
+  }
+}

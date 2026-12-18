@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.mixtures1.s52_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:02:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "On engine-solved curves leg two (uncertainty exceeds the well) cannot fire, because any uncertainty large enough to swallow the well has already reached the 1e-4 Ha resolution bar and leg one speaks first. Leg two fires only for a shipped file that declares a well shallower than 1e-4 Ha, with a declared uncertainty at or above that declared D_e but still below 1e-4 Ha. Exactly at a bar is refused.",
+  "about": {
+    "what": "instrument",
+    "name": "uncertainty gate leg two"
+  },
+  "when": "CIRISHolon, conformance.atomworld.mixtures1, on record 2026-09-01. Holds because locate_well returns None unless the depth exceeds WELL_MIN_DEPTH = 1e-4 Ha, the same constant as the resolution bar; the two are pinned by assertion. Leg two is reachable only on the shipped-file door, where D_e is the file's own declaration. The first production-loader plant expected leg two and got leg one.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d68b95e2c65e76fef9ae94316762198f84e5b0c0f8da509541deb3c0ec21e597"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/MIXTURES1_RESULTS.md",
+          "at": "line 943"
+        }
+      },
+      "how": "the report says: an uncertainty large enough to swallow the well has already exceeded the resolution bar, and leg one speaks first — leg two is unreachable on the engine-solved door"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.mixtures1 S52",
+    "label": "section"
+  }
+}

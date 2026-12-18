@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.c1_gate.s13_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T18:41:39-05:00",
+  "harvested": "2026-12-17",
+  "says": "At one bead the ring step and velocity Verlet disagreed by 1.05e-11 bohr over 5000 steps. The cause was a propagator written on momenta. After rewriting it on velocities, with one copy shared by the 1D sampler and the 3D dynamics, the gate reads exactly 0.0.",
+  "about": {
+    "what": "instrument",
+    "name": "free ring-polymer propagator"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.c1_gate, on record 2026-09-01. P = 1, 5000 steps.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bdbe20b6a7e4eb3e5c7ca40960371b07d51b876d00378e399dbfeb97d73923fa"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/C1_GATE_RESULTS.md",
+          "at": "line 318"
+        }
+      },
+      "how": "the report says: they disagreed by 1.05e-11 bohr over 5000 steps. Cause: the free-ring-polymer propagator was written on momenta"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.c1_gate S13",
+    "label": "section"
+  }
+}

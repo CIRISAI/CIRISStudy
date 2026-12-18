@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.fill_write1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-14T23:08:41-06:00",
+  "harvested": "2026-12-17",
+  "says": "On the certified kernel, the first frame's write of the heaviest state leaves A_W = +1.2518959e-3 against the filled start's A2 = +1.2540075e-3, so R_W = 0.9983161 with tol_R = 7.717e-4. |R_W - 1| + tol_R = 2.456e-3, within the 0.01 bar, so W-INSIDE fires.",
+  "about": {
+    "what": "instrument",
+    "name": "first_write1 walk, line W"
+  },
+  "when": "CIRISHolon, conformance.omega.fill_write1, on record 2026-12-14. Cell's own length, W9 write (a third at tier one's frames 3, 6, 9, whole at frame 9), then walked by the record's decays and inverse decays at zero-temperature kinematics; rungs 32, 64, 128; kernel 488faa8a. Rests on the stake's rulings R-PLACE, R-REF (reference is the filled start A2, not A2_W), R-BATH and R-SRC.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b0648d3664297a023ab49c1906151b40644fa0a61f9190fb9ed1efd45e13c3b8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/FILL_WRITE1_RESULTS.md",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: then walked by the record's decays and inverse decays, leaves `A_W = +1.2518959e-3` against the filled start's `A2 = +1.2540075e-3`."
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.fill_write1 S1",
+    "label": "section"
+  }
+}

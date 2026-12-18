@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.scene.select1_hetero.s1_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T16:02:37-06:00",
+  "harvested": "2026-12-17",
+  "says": "In Amendment 1, SH-3 was VOID. Velocity-Verlet relative energy drift was 1.071e-4 against the 1e-4 bound, 7% over, at dt = 0.01. Momentum residual was 1.04e-14, within its 1e-10 bound. The plan defines VOID as an instrument defect. The original read met both bounds (7.28e-5 and 2.2e-14).",
+  "about": {
+    "what": "instrument",
+    "name": "Velocity-Verlet reference integrator, SH-3"
+  },
+  "when": "CIRISHolon, conformance.scene.select1_hetero, on record 2026-11-28. 32-holon Velocity-Verlet reference, dt = 0.01, Amendment 1 run, seed 0x5E1E_CAFE_0002. The plan says exceeding either bound makes the stake VOID (instrument defective).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab8c7c306e317dab08653388345e2b979290b50de87867b6edbfda2fb13fc552"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/scene/SELECT1_HETERO_RESULTS.md",
+          "at": "line 17"
+        }
+      },
+      "how": "the report says: Velocity-Verlet `rel_dE = 1.071e-4` exceeded `1e-4` by 7% at `dt = 0.01`."
+    }
+  ],
+  "native": {
+    "id": "conformance.scene.select1_hetero S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.field.s4_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-05T23:35:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "The harvest writers wrote positive numbers with a leading '+' (`{:+.12e}`), so every wall, prediction, exchange and orientation record under field6/–field9/ failed to parse as JSON. The '+' was removed by script from 83 banked files under field6/–field8/ and three FIELD-9 records, values unchanged.",
+  "about": {
+    "what": "record",
+    "name": "field6–field9 harvest files"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.field, on record 2026-09-05. FIELD-6 through FIELD-9 records, 2026-09-05.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5889dd5426a0ff8612e6dea6cd3bf8850d2a92efb136bc722df717e1b6e866de"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/FIELD_RESULTS.md",
+          "at": "line 90"
+        }
+      },
+      "how": "the report says: every `wall*.json`, `prediction*.json`, exchange and orientation record under `field6/`–`field9/` failed to parse"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.field S4",
+    "label": "section"
+  }
+}

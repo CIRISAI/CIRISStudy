@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.scene.select1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T16:02:37-06:00",
+  "harvested": "2026-12-17",
+  "says": "SEL-1 met its plan bar: P-COUPLED was CARRIED on 10/10 seeds and P-DECOUPLED was REJECTED on 10/10 seeds. The threshold was 3 × max_null over 20 time shuffles; the plan and harness also apply a 1e-9 resolution floor.",
+  "about": {
+    "what": "method",
+    "name": "SEL-1 compression rule"
+  },
+  "when": "CIRISHolon, conformance.scene.select1, on record 2026-11-28. Planted 200-step linear-Gaussian series, 10 seeds, 20 time shuffles per case, threshold (3.0 * max_null).max(1e-9) in the harness.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1a1220b79fe8aad4e8e117de423e6c222a3fcb3ef4ef48aa251a56a7edfc04e0"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/scene/SELECT1_RESULTS.md",
+          "at": "line 14"
+        }
+      },
+      "how": "the report says: `P-COUPLED`: **`10/10` (100%)** `CARRIED`; `P-DECOUPLED`: **`10/10` (100%)** `REJECTED` under derived `3 × max_null` threshold (`20` time shuffles)."
+    }
+  ],
+  "native": {
+    "id": "conformance.scene.select1 S1",
+    "label": "section"
+  }
+}

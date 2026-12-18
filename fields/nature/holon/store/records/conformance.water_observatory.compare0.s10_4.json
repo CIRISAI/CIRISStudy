@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.compare0.s10_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-08T18:21:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "Four traps were found in the MB-pol OpenMM plugin. Plant (ii) first failed silently because all four forces collapsed into one group and every MB-pol sector read zero. The forces are now labelled by mbpol.xml declaration order. Two facts check the labelling: the three-body sector is exactly 0.0 on a dimer, and the one-body sector cancels in the interaction to 3.6e-15.",
+  "about": {
+    "what": "instrument",
+    "name": "MB-pol OpenMM plugin wrapper"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.compare0, on record 2026-09-08. MB-pol through paesanilab/mbpol 1.1.2 on openmm 7.2.2.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "050e864bd5db8b5529289c340f8e8e297fe74fe93a5b2e0b346f7cebd97adec8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/COMPARE0_RESULTS.md",
+          "at": "line 292"
+        }
+      },
+      "how": "the report says: plant (ii) failed silently for want of a carrier** — an absence-shaped defect that passed its own check."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.compare0 S10",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_xcheck1.s5_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-11-28T15:22:27-06:00",
+  "harvested": "2026-12-17",
+  "says": "The report concludes that cross-view checking reliably catches single-view kernel or certificate bugs above n > 20 but gives zero protection against shared affine::Gate front-end defects. This is argued, not run at n > 20.",
+  "about": {
+    "what": "method",
+    "name": "cross-view checking"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_xcheck1, on record 2026-11-28. Rests on two planted single-view faults (P-SUM even-branch doubling, P-MPS zero charge with in-cone truncation at chi = 2) and one shared fault (T -> S, cross-check 0/20), all at n <= 20. The n > 20 sweep had no planted fault.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "79a01ed44b6b1c2cce267a1d6f44eb87ff3d7a51ea34f167c01bc8d45ae58d22"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+          "at": "line 64"
+        }
+      },
+      "how": "the report says: Cross-view checking reliably catches single-view kernel or certificate bugs above `n > 20`, but provides zero protection against shared front-end / `affine::Gate` defects."
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_xcheck1 S5",
+    "label": "section"
+  }
+}

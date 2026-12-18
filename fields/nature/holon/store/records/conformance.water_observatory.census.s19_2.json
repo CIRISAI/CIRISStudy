@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s19_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report attributes the O-O move to a tier.rs sparsity optimisation between the commits. It says the change alters the floating-point accumulation order in the CI solve and so where the solve converges.",
+  "about": {
+    "what": "instrument",
+    "name": "tier.rs CI solve"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. Between commits 45a513a and a3b3d4b. The cause is reasoned, not isolated by a run.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 492"
+        }
+      },
+      "how": "the report says: which changes the floating-point accumulation ORDER in the CI solve, which changes where the solve converges."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S19",
+    "label": "section"
+  }
+}

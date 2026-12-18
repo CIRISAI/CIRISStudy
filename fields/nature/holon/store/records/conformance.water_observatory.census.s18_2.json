@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s18_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The report concludes that p2_waterquench.log is not reproducible from any current commit. It also says a verified worktree at 45a513a still generates the surface and could give a bit-level G2, but that run was not done.",
+  "about": {
+    "what": "record",
+    "name": "p2_waterquench.log reproducibility"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. Current commits as of 2026-09-01/02. Argued, not tested across commits. The 45a513a worktree is the stated exception.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 462"
+        }
+      },
+      "how": "the report says: the water lane has a verified worktree at `45a513a` (`/home/emoore/holon-wt/p2pin`) where the surface still generates"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S18",
+    "label": "section"
+  }
+}

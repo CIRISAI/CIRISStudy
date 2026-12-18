@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s29_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The O–O pair curve has worst residual 4.81e-6 at budget 5000 against the code's 1e-9 threshold, and 2.683e-6 at budget 4000, so the larger budget gave the larger residual. The curve exits IterationCap: 12 of 96 knots cap at 4000 and at 5000, and nine still at 20000. The report says the residual may not be quoted as an error bar and must be quoted with its budget.",
+  "about": {
+    "what": "instrument",
+    "name": "O–O pair curve convergence"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. Both dE4 arms, O–O curve at 96 knots. Worst residuals are given for budgets 4000 and 5000 only. The caps sit in the dissociation tail past about 6 bohr, where the bonded edge criterion is evaluated.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 753"
+        }
+      },
+      "how": "the report says: The O–O curve exits **`IterationCap`** at every reachable budget — 12 of 96 knots cap at 4000 and at 5000, nine still at 20000."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S29",
+    "label": "section"
+  }
+}

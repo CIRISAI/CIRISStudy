@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.omega.drive_program1.s1_9",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-12-09T11:45:20-06:00",
+  "harvested": "2026-12-17",
+  "says": "A function of n cells on a line is first read at T*(n) = (n - 1)/2 frames for odd n = 3, 5, ..., 17 when inputs are spaced M apart, at every M = 1..4. Under a constant M >= 2 it is never read within 8 frames for inputs spaced 1 apart. The drive buys M cells of distance per frame, not inputs per frame.",
+  "about": {
+    "what": "instrument",
+    "name": "line walk first-read time"
+  },
+  "when": "CIRISHolon, conformance.omega.drive_program1, on record 2026-12-09. Line walk, transverse mode (5,3), constant M = 1..4, T up to 8. It follows from G7's dilation and the fill at (5,3). The branch table prints T* = 1, ..., 8 at spacing M and \"none\" at spacing 1 for M = 2, 3, 4.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f3c84fde00ad01bacdafaff2d762a729d398f57e4f900c454104eae673e77472"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/omega/DRIVE_PROGRAM1_RESULTS.md",
+          "at": "line 36"
+        }
+      },
+      "how": "the report says: So a function of `n` cells on a line is first read at `T*(n) = (n - 1)/2` frames, `n = 3, 5, ..., 17`, for inputs spaced `M` apart at every `M = 1..4`"
+    }
+  ],
+  "native": {
+    "id": "conformance.omega.drive_program1 S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.rca_pair_return1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-15T17:23:35-06:00",
+  "harvested": "2026-12-17",
+  "says": "The collective kernel gains one export, travel_blocks. The 1,430-byte WASM is pinned to a stated SHA-256 hash. The host code, which changes the basis and the error calculation, is not covered by that pin.",
+  "about": {
+    "what": "instrument",
+    "name": "travel_blocks collective kernel"
+  },
+  "when": "CIRISHolon, conformance.unify.rca_pair_return1, on record 2026-12-15. The pin covers the WASM build only. The report does not give a hash for the host code.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "52675d625ef260e01119434596d14db3c01b8765f4c20313b4775024f5f4d7ff"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/RCA_PAIR_RETURN1_RESULTS.md",
+          "at": "line 21"
+        }
+      },
+      "how": "the report says: The 1,430-byte WASM is pinned to SHA-256 `5c09dbb3b1619957961a4ea5439a5c115852f98f960de0141b0e3d492efb4bdd`."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.rca_pair_return1 S1",
+    "label": "section"
+  }
+}

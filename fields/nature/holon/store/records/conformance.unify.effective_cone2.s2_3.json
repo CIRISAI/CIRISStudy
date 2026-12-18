@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.effective_cone2.s2_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-15T15:41:38-06:00",
+  "harvested": "2026-12-17",
+  "says": "The report labels the neutral outcome FINITE-VOLUME-DRIFT. It says all gates were green and that c_eff drifts from 0.7546 to 0.8285 between L=6 and 12, with L=9 at 1.629 (3.749%).",
+  "about": {
+    "what": "method",
+    "name": "neutral outcome branch"
+  },
+  "when": "CIRISHolon, conformance.unify.effective_cone2, on record 2026-12-15. Plan branch: gates pass but c_eff or diag_dev drifts with L. The report used a secular solver instead of the planned Arnoldi, and G-EC2-0 diff 1.49e-9 sits above the plan's 1e-9 bar.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3850e71e398904bdceb7be480f815f755b53e14c15bae120a9c642f57dc4db27"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/EFFECTIVE_CONE2_RESULTS.md",
+          "at": "line 7"
+        }
+      },
+      "how": "the report says: **`FINITE-VOLUME-DRIFT`** (all gates GREEN; even volumes $L = 6, 12$ round to `0.107%` $\\to$ **`0.056%`** while $c_{\\text{eff}}$ drifts `0.7546` $\\to$ `0.8285`"
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.effective_cone2 S2",
+    "label": "section"
+  }
+}

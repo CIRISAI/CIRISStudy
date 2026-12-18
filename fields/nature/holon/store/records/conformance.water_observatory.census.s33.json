@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s33",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "This census's O-O pair curve has worst residual 4.81e-6 at budget 5000, against the code's CONVERGED_RESIDUAL of 1e-9, identical in both arms. The curve exits IterationCap: 12 of 96 knots cap at budgets 4000 and 5000, nine still at 20000. A capped residual under thick restart is a sample of a non-monotone sequence, not an upper bound, so 4.81e-6 may not be quoted as an error bar.",
+  "about": {
+    "what": "instrument",
+    "name": "O-O pair curve convergence"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. 96-knot O-O curve at budget 5000; the caps lie in the dissociation tail past about 6 bohr, where the bond outer turning point sits. Every certification in the report inherits this.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 758"
+        }
+      },
+      "how": "the report says: A capped residual under thick restart is a SAMPLE of a non-monotone sequence, not an upper bound, so 4.81e-6 may not be quoted as an error bar."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S33",
+    "label": "section"
+  }
+}

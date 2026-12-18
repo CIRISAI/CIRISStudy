@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.mixtures1.s41",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T16:02:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "D1 stays NOT ADMITTED. The MPO now builds in well under a second, and the blocker is DMRG accuracy: at chi=32, SiO is 1.1e-2 Ha from exact after 664 s (6 sweeps) and S2 3.5e-3 after 575 s (3 sweeps), against a 1e-8 stake. D1_RECORD stays NONE, and Si2 and Na2 stay out.",
+  "about": {
+    "what": "instrument",
+    "name": "D1 DMRG bridge"
+  },
+  "when": "CIRISHolon, conformance.atomworld.mixtures1, on record 2026-09-01. Ladder at chi=32, BUDGET stops on SiO and S2 at their equilibria; the ladder stops climbing chi after BUDGET, and a much larger budget at a larger chi was never tested. The report gives the SiO MPO build as 0.07 s in one place and 0.31 s in another.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d68b95e2c65e76fef9ae94316762198f84e5b0c0f8da509541deb3c0ec21e597"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/MIXTURES1_RESULTS.md",
+          "at": "line 667"
+        }
+      },
+      "how": "the report says: SiO sits 1.1e−2 Ha from exact after 664 s, which is six orders from the 1e−8 stake, and S2 3.5e−3 after 575 s."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.mixtures1 S41",
+    "label": "section"
+  }
+}

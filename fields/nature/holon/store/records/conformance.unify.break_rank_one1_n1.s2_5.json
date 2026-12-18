@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.break_rank_one1_n1.s2_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-08T00:57:25-06:00",
+  "harvested": "2026-12-17",
+  "says": "The jobs ran at low priority with 4 worker threads and used no device. No job was paused, since no device step waited on the 75 C start mark.",
+  "about": {
+    "what": "method",
+    "name": "job scheduling"
+  },
+  "when": "CIRISHolon, conformance.unify.break_rank_one1_n1, on record 2026-12-08. Scheduler run with --priority low and nice -n 19",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "924f5cbb85ab1d0acac442eecc064e56e6518330c42daa2bfe6446570fdb0943"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/BREAK_RANK_ONE1_RESULTS_N1.md",
+          "at": "line 45"
+        }
+      },
+      "how": "the report says: No device\nstep waited on the 75 C start mark while they ran, so no job was paused."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.break_rank_one1_n1 S2",
+    "label": "section"
+  }
+}

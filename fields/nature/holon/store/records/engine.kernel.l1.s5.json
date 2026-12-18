@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.l1.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-03T12:34:28-06:00",
+  "harvested": "2026-12-17",
+  "says": "The l1gpu lane (CUDA, double precision, no fused multiply-add) evaluates the same integrand on a uniform grid. Its point agrees with the referee's to 3.3e-14 and it makes 7e7 evaluations a second. It is not part of the kernel; it is the independent check of LORENTZ-1Q's Amendments 2 and 4.",
+  "about": {
+    "what": "instrument",
+    "name": "l1gpu"
+  },
+  "when": "CIRISHolon, engine.kernel.l1, on record 2026-12-03. Uniform grid on the GPU lane; one point compared with the referee.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "34faadd3cbd1796c3b94ddb8a7d54ab9502acee3ccd56dca6fd67c2b3e0d688a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/L1_RESULTS.md",
+          "at": "line 42"
+        }
+      },
+      "how": "the report says: It is the independent check of LORENTZ-1Q's Amendments 2 and 4 and is not part of the kernel."
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.l1 S5",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.s1.s2_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-01T20:27:17-06:00",
+  "harvested": "2026-12-17",
+  "says": "Before the box-limiting cut, the kernel was 9 707 bytes with both tiers (S0 alone: 5 188). A fine frame took 12 ms in Node, with or without marks.",
+  "about": {
+    "what": "instrument",
+    "name": "J8 cost"
+  },
+  "when": "CIRISHolon, engine.kernel.s1, on record 2026-12-01. Measured in Node before the first cut. S5 gives the 12 ms as a fine frame averaged over the 13-frame run. The uncut kernel sweeps all 262 144 sites whatever the packet's size. After the cut in S5 the same average is 2.1 ms and the kernel is 10 494 bytes.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a41df8f22d19545bd9f89a76ada5c61721f98ac747902624b82ee73f56d3793b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/S1_RESULTS.md",
+          "at": "line 23"
+        }
+      },
+      "how": "the report says: the kernel is 9 707 bytes with both tiers (S0 alone: 5 188); a fine frame takes 12 ms in Node, marks or no marks"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.s1 S2",
+    "label": "section"
+  }
+}

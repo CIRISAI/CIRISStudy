@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.mixtures1.s39_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-09-01T16:02:19-05:00",
+  "harvested": "2026-12-17",
+  "says": "Combined with MPS_ROUTE_THRESHOLD = 50,000, AutomaticRoute::Mps is unreachable, because a space large enough to route to MPS is past the determinant bound. The arm is kept, and the fix is one constant if sweeps improve.",
+  "about": {
+    "what": "instrument",
+    "name": "AutomaticRoute::Mps"
+  },
+  "when": "CIRISHolon, conformance.atomworld.mixtures1, on record 2026-09-01. Argued from the constants and the chi=32, 300 s per cell ladder. The report says a much larger budget at a larger chi was never tested.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d68b95e2c65e76fef9ae94316762198f84e5b0c0f8da509541deb3c0ec21e597"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/MIXTURES1_RESULTS.md",
+          "at": "line 649"
+        }
+      },
+      "how": "the report says: that makes `AutomaticRoute::Mps` **unreachable**: a space large enough to be routed to MPS is necessarily past the determinant bound."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.mixtures1 S39",
+    "label": "section"
+  }
+}

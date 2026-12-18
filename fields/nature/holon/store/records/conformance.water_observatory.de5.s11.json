@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.de5.s11",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T05:48:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The worst single-solve Davidson residual over every scored solve is 9.993e-11 Ha, against a bar of 1.0e-9. The worst per-config residual sum over its 31 solves is 1.779e-09 Ha, which is 28,106x below the 5.0e-5 Ha bound and 1,005,266x below the smallest measured |dE5|.",
+  "about": {
+    "what": "instrument",
+    "name": "de5_audit numerical resolution (Davidson residuals)"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.de5, on record 2026-09-02. All scored solves on the 24 planar O2H3 configs, CPU, solver budget 5000, scored under amended G2 (scf_converged=false recorded, not VOIDed).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f4e487da22b4ccddcbcee178b3eea41557a734184efd485474abce0293698225"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/DE5_RESULTS.md",
+          "at": "line 217"
+        }
+      },
+      "how": "the report says: worst per-config residual SUM over its 31 solves: **1.779e-09 Ha**"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.de5 S11",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "engine.kernel.l1.s2_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-03T12:34:28-06:00",
+  "harvested": "2026-12-17",
+  "says": "LG6 is marked \"reported\" rather than PASS, and the report gives no bar for it. With the depth floor mind = 1, A(0.025) is 2.3e-8 from mind = 3, with 65 times fewer boxes.",
+  "about": {
+    "what": "instrument",
+    "name": "LG6 depth floor"
+  },
+  "when": "CIRISHolon, engine.kernel.l1, on record 2026-12-03. Adaptive sum of A(0.025), mind = 1 against mind = 3.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "34faadd3cbd1796c3b94ddb8a7d54ab9502acee3ccd56dca6fd67c2b3e0d688a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "engine/kernel/L1_RESULTS.md",
+          "at": "line 26"
+        }
+      },
+      "how": "the report says: reported: `mind = 1` is `2.3e-8` from `mind = 3` on `A(0.025)` with 65 times fewer boxes"
+    }
+  ],
+  "native": {
+    "id": "engine.kernel.l1 S2",
+    "label": "section"
+  }
+}

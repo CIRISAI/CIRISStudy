@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.compare0.s6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-08T18:21:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "The MB-pol gap to FCI/STO-3G has RMS 7.059e-3 (all 65), 1.599e-3 (37 bound) and 1.060e-2 (28 unbound). Its mean signed gap is −3.267e-3 over all and −1.127e-3 over bound, so MB-pol binds more. The gap is about 1 kcal/mol on bound geometries and reaches 40.8 mHa at twist_R2.7_t120. On the held-out node it is 3.76e-5, reported as a coincidence at one geometry.",
+  "about": {
+    "what": "model",
+    "name": "MB-pol Hamiltonian gap"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.compare0, on record 2026-09-08. 65 dimer geometries, MB-pol OpenMM plugin against FCI/STO-3G",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "050e864bd5db8b5529289c340f8e8e297fe74fe93a5b2e0b346f7cebd97adec8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/COMPARE0_RESULTS.md",
+          "at": "line 163"
+        }
+      },
+      "how": "the report says: The gap is a SIGNED bias, not a scatter."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.compare0 S6",
+    "label": "section"
+  }
+}

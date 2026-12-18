@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.b1b.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T21:32:11-05:00",
+  "harvested": "2026-12-17",
+  "says": "For the mixed class (4 O + 8 H), the largest |E_switch(c*)| at c*=15.0 bohr is 1.150526e-5 Ha (seed 0x0000000053415424, frame 10144). It passes the entitled bound 0.10·B_s on all 8 seeds and fails the incurred-drift bound 0.10·D_s on 3 of 8 seeds, at worst 2.496× the criterion.",
+  "about": {
+    "what": "instrument",
+    "name": "longrange_audit E_switch, CLASS-MIX-FENCED"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.b1b, on record 2026-09-01. CLASS-MIX-FENCED, 8 seeds, all 20,000 frames each, 12 neutral atoms, two dimensions, walls, c*=15.0 bohr, E_switch estimator. Counterfactual: the census scenes discard nothing as they stand (pair_switch == None). The O–O curve exited IterationCap (residual 4.8e-6). Lower bound past the table edge.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ec51205ff53c8482a29114edbda72c9cb0e2280ba2917d1148307cd1c2fa3860"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/B1B_RESULTS.md",
+          "at": "line 32"
+        }
+      },
+      "how": "the report says: the discard is small against what the integrator was entitled to lose and not against what it actually lost."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.b1b S2",
+    "label": "section"
+  }
+}

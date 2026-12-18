@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.b1b.s10_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-01T21:32:11-05:00",
+  "harvested": "2026-12-17",
+  "says": "W1 is marked PASS for the mixed class (3 curves) and hydrogen (1 curve). W1 checks route and size fields, not convergence. The O-O curve exited IterationCap with residual 4.809e-6, above the 1e-9 convergence threshold. The plan says exit is not pass/fail for O-O.",
+  "about": {
+    "what": "instrument",
+    "name": "W1 solver certificate gate"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.b1b, on record 2026-09-01. B1b run; W1 gates route, n_det, n_basis and solver_budget; the solver fields are printed and not gated on a value.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ec51205ff53c8482a29114edbda72c9cb0e2280ba2917d1148307cd1c2fa3860"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/B1B_RESULTS.md",
+          "at": "line 177"
+        }
+      },
+      "how": "the report says: **W1** solver certificate | **PASS** (3 curves) | **PASS** (1 curve)"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.b1b S10",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.compare0.s1_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-08T18:21:05-05:00",
+  "harvested": "2026-12-17",
+  "says": "MB-pol differs from the FCI/STO-3G answer by 7.059e-3 hartree RMS over all 65 geometries and 1.599e-3 over the 37 bound ones. The served law's own RMS errors against FCI/STO-3G are 2.096e-3 and 6.740e-4. The sizes are not like-for-like, since 64 of 65 points are the law's fit set.",
+  "about": {
+    "what": "model",
+    "name": "MB-pol vs exact minimal basis"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.compare0, on record 2026-09-08. 65 dimer geometries, MB-pol via the OpenMM plugin (paesanilab/mbpol 1.1.2). MBX cross-check owed.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "050e864bd5db8b5529289c340f8e8e297fe74fe93a5b2e0b346f7cebd97adec8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/COMPARE0_RESULTS.md",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: differs from the exact minimal-basis answer by `7.059e-3` hartree RMS over all sixty-five and `1.599e-3` over the thirty-seven bound ones."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.compare0 S1",
+    "label": "section"
+  }
+}

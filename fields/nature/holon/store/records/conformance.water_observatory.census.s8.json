@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.census.s8",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T07:27:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "The census printed a control rate of 0.077 (5 of 65) for H2 in the hydrogen arm, giving VOID. It printed 0.037 (1 of 27) in the mixed arm, where H2 is CERTIFIED-STRICT.",
+  "about": {
+    "what": "instrument",
+    "name": "control rate in two arms"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.census, on record 2026-09-02. Hydrogen arm: 12 H atoms, pool 65, six H2, five peers passing. Mixed arm: 8 H atoms, pool 27, two H2, one peer passing. The report says physics and thresholds are identical.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cf33a7535f8ab3336a17e83317958dd0c971240c17fefbd87ce6256b3b6a00af"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/CENSUS_RESULTS.md",
+          "at": "line 213"
+        }
+      },
+      "how": "the report says: Both numbers are exactly the arithmetic — 5/65 and 1/27 — and both appear in the census output verbatim."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.census S8",
+    "label": "section"
+  }
+}

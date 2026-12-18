@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.scene.discover1.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T18:50:35-06:00",
+  "harvested": "2026-12-17",
+  "says": "In Amendment 1, SELECT-1 recall was 1/5, and all of its top-5 modes returned carried = false. Energy-only scored 2/5. The D1 bar was recall >= 3/5 and >= energy. Both parts missed, so D1 was killed. D3 was killed with defect ratio 1.0000 (bar <= 0.50).",
+  "about": {
+    "what": "method",
+    "name": "single-mode SELECT-1"
+  },
+  "when": "CIRISHolon, conformance.scene.discover1, on record 2026-11-28. Fresh k_f = 3, 24x24 grid, stationary sub-critical pilot at ν = 0.06 with white kicks σ = 0.08. Top-5 modes. Supercritical ν = 0.012, as the amendment states.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "19ef1052c57c415254091e6324d18d5a9deec2e21e2f9e8b8a49c69b30333ccc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/scene/DISCOVER1_RESULTS.md",
+          "at": "line 36"
+        }
+      },
+      "how": "the report says: `SELECT-1` recall: **`1/5`** (`[(1,-5), (5,-4), (5,4), (1,1), (4,-1)]`, with **all top-5 returning `carried = false`**)"
+    }
+  ],
+  "native": {
+    "id": "conformance.scene.discover1 S3",
+    "label": "section"
+  }
+}

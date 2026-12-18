@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.response1.s12",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-23T20:29:56-06:00",
+  "harvested": "2026-12-17",
+  "says": "On the 36-cycle aligned average at 200 m/s, the face chart (h = 0.25 Å, 8 cells) reads D = 0.180 (jackknife SE 0.058), α = 1.03, R² = 0.97. That meets the staked D ≤ 0.2 and α in [0.8, 1.25] by 0.020, about a third of one SE. The stake carries no significance clause. At the h = 0.5 Å sensitivity, D = 0.215.",
+  "about": {
+    "what": "instrument",
+    "name": "r1_closure_test.py face chart R1″"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.response1, on record 2026-11-23. Pooled 36 cycles (12 per seed), integral form, 200 m/s longitudinal arms, which the report treats as outside the linear regime. Read by r1_closure_test.py extended to several arm directories.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f671f3a60969698ffbed3a459e4fbc2bdca786b4cba7dc0fb557000393c6c5d0"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/RESPONSE1_RESULTS.md",
+          "at": "line 206"
+        }
+      },
+      "how": "the report says: `D_lead = 0.180`, jackknife SE `0.058`; `D_tail = 0.689`; `α = 1.03`; `R² = 0.97`. Sensitivity `h = 0.5 Å`: `D = 0.215`, `α = 1.02`"
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.response1 S12",
+    "label": "section"
+  }
+}

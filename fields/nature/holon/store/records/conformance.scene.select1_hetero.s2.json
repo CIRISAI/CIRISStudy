@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.scene.select1_hetero.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T16:02:37-06:00",
+  "harvested": "2026-12-17",
+  "says": "At equal fine-holon count, the bits allocator had lower RMS than the geometric box at the six tested budgets k = 8, 12, 16, 20, 24 and 28. The bits/box ratios were 0.385, 0.654, 0.578, 0.699, 0.959 and 0.861, so the k=24 result is nearly a tie. At k=4 the two were equal (5.982), and at k=32 both were 0.000.",
+  "about": {
+    "what": "instrument",
+    "name": "SELECT-1 bits vs geometric box per-budget curve"
+  },
+  "when": "CIRISHolon, conformance.scene.select1_hetero, on record 2026-11-28. Amendment 1, 32-holon heterogeneous scene, one seed 0x5E1E_CAFE_0002, 64-frame evaluation against the full reference. That reference was VOID under SH-3 (rel_dE 1.071e-4 against a 1e-4 bound).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab8c7c306e317dab08653388345e2b979290b50de87867b6edbfda2fb13fc552"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/scene/SELECT1_HETERO_RESULTS.md",
+          "at": "line 30"
+        }
+      },
+      "how": "the report says: | 24 | `1.132` | `1.086` | **`0.959`** |"
+    }
+  ],
+  "native": {
+    "id": "conformance.scene.select1_hetero S2",
+    "label": "section"
+  }
+}

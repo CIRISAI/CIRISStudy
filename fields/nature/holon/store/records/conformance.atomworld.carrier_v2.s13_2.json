@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.carrier_v2.s13_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T08:37:51-05:00",
+  "harvested": "2026-12-17",
+  "says": "Two items were recorded and not repaired. The freeze's G1 was two gates written as one, reported as a refinement. The ladder collected the leased worker count and never printed it, and it drops the pool without calling WorkerPool::retire; the report says nothing observes that imbalance because the arena dies with the pool, and that the omission changes no number.",
+  "about": {
+    "what": "instrument",
+    "name": "ladder runner (run_rung)"
+  },
+  "when": "CIRISHolon, conformance.atomworld.carrier_v2, on record 2026-09-02. Found in the ladder runner (run_rung) and in the freeze. Term counts are worker-count invariant by holon-md/tests/bit_identity.rs, per the report.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4a5b0690fa3abce713a90021ccad8f0dc2a744f310719e09207a85f9f4cea9c7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/CARRIER_V2_RESULTS.md",
+          "at": "line 233"
+        }
+      },
+      "how": "the report says: Nothing observes the imbalance — the arena is owned by the pool and dies with it"
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.carrier_v2 S13",
+    "label": "section"
+  }
+}

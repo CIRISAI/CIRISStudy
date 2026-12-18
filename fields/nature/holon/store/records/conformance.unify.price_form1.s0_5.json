@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.price_form1.s0_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-07T16:34:34-06:00",
+  "harvested": "2026-12-17",
+  "says": "The error bound is E = 1.4637e-4 in I (8.48e-5 in A). Its terms are: extrapolation 1.3e-6, |D_FP| 1.074e-4, |D_dir| 3.56e-5, axis spread 1.4e-6 and dropped core 6.9e-7. D_FP and D_dir are values carried over from the Rust instrument, not computed on this run. The gap between the two Aitken values is not one of the terms of E.",
+  "about": {
+    "what": "method",
+    "name": "error bound E of the extrapolation"
+  },
+  "when": "CIRISHolon, conformance.unify.price_form1, on record 2026-12-07. Error rule of amendment 2. Amendment 3 carries D_FP and D_dir over from the Rust instrument, because the kernel matches route R within 1e-8 in PV at levels 2 to 4.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a2d982d01a9539f1d1ab196f946225ae4996d432956ce2a3ed4068691b7b94a3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/PRICE_FORM1_RESULTS.md",
+          "at": "line 25"
+        }
+      },
+      "how": "the report says: `E = 1.4637e-4` in `I` (`8.48e-5` in `A`): the extrapolation `1.3e-6`, `|D_FP|` `1.074e-4`, `|D_dir|` `3.56e-5`"
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.price_form1 S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.unify.word_cost.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-07T19:35:23-06:00",
+  "harvested": "2026-12-17",
+  "says": "U1, U3 and F3 are counted once as one observable, since line C reads C2. Their ratio is not consistent (z=-11.46) and their neutron is consistent (|N-1.0014|=0.0014). Q2 is consistent in neither (z=+2.40; neutron 0.3214 off). Q3 has a consistent ratio (z=-0.47) but not neutron (0.3347 off).",
+  "about": {
+    "what": "method",
+    "name": "COMPARE"
+  },
+  "when": "CIRISHolon, conformance.unify.word_cost, on record 2026-12-07. Ratio compared against 5.364+-0.065; the report does not state the neutron bar. This holds under the driver's non-finite-share rule; under bare IEEE comparison COMPARE would lose Q3, U3 and F3 and read CMP-NEUTRON.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "33d983f945a0b4882e5f2281ceb56ddb46428b2148f209be4df0e49166ec2f15"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/unify/WORD_COST_RESULTS.md",
+          "at": "line 143"
+        }
+      },
+      "how": "the report says: **Q3:** the ratio is consistent (`z = -0.47`); the neutron is not (`0.3347`)."
+    }
+  ],
+  "native": {
+    "id": "conformance.unify.word_cost S5",
+    "label": "section"
+  }
+}

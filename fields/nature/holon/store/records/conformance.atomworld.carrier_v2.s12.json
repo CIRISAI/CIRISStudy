@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.atomworld.carrier_v2.s12",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T08:37:51-05:00",
+  "harvested": "2026-12-17",
+  "says": "The v2 format stores no per-cell occupancy and no per-atom internal/external force split. Occupancy is derived by the reader, with escapees counted separately, and a test checks that grid total × frames + escapees = N × frames.",
+  "about": {
+    "what": "instrument",
+    "name": "Trajectory2::mean_cell_occupancy"
+  },
+  "when": "CIRISHolon, conformance.atomworld.carrier_v2, on record 2026-09-02. Design choice for the v2 format. The books-balance test is run on the reader derivation; no other condition is given.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4a5b0690fa3abce713a90021ccad8f0dc2a744f310719e09207a85f9f4cea9c7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/atomworld/CARRIER_V2_RESULTS.md",
+          "at": "line 163"
+        }
+      },
+      "how": "the report says: Its test asserts the books balance: grid total × frames + escapees = N × frames."
+    }
+  ],
+  "native": {
+    "id": "conformance.atomworld.carrier_v2 S12",
+    "label": "section"
+  }
+}

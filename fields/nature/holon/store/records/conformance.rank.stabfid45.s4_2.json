@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.rank.stabfid45.s4_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-29T21:04:40-06:00",
+  "harvested": "2026-12-17",
+  "says": "Cauchy-Schwarz was checked as an inequality: every F_k was at most 2^{k-n} and below the top sector. At n=9 k=6 the maximum is 1/8, meeting the bound. At n=10 k=7, a sample of 2,000 flats gave 9/128, within 1/8.",
+  "about": {
+    "what": "method",
+    "name": "Cauchy-Schwarz bound check"
+  },
+  "when": "CIRISHolon, conformance.rank.stabfid45, on record 2026-11-29. Every k at n=6,7; n=9 k=6 over all flats; n=10 k=7 only a 2,000-flat sample.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6391c48dbc9d88865585480e11677fb54283e9c363f0403aec7748efe14d3044"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/rank/STABFID45_RESULTS.md",
+          "at": "line 57"
+        }
+      },
+      "how": "the report says: all `F_k <= 2^{k-n}`, all `< ` the top sector; `n=9 k=6`: `1/8` (bound met); `n=10 k=7` sample: `9/128 <= 1/8`"
+    }
+  ],
+  "native": {
+    "id": "conformance.rank.stabfid45 S4",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.water_observatory.de5.s8",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-09-02T05:48:12-05:00",
+  "harvested": "2026-12-17",
+  "says": "31 O2H3 candidates were enumerated and 24 drawn, so 7 were left undrawn and declared. The draw's first implementation over-ran the cap (31 drawn), which was found and fixed before any config was scored.",
+  "about": {
+    "what": "method",
+    "name": "sample draw and cap"
+  },
+  "when": "CIRISHolon, conformance.water_observatory.de5, on record 2026-09-02. N_TARGET = 24; H5 and OH4 had 0 candidates.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f4e487da22b4ccddcbcee178b3eea41557a734184efd485474abce0293698225"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/water_observatory/DE5_RESULTS.md",
+          "at": "line 160"
+        }
+      },
+      "how": "the report says: Drawn total **24**, against `N_TARGET = 24`. The seven undrawn candidates are the declared\nexcess; nothing was silently capped."
+    }
+  ],
+  "native": {
+    "id": "conformance.water_observatory.de5 S8",
+    "label": "section"
+  }
+}

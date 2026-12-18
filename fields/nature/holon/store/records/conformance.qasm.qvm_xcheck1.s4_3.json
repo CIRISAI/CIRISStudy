@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "conformance.qasm.qvm_xcheck1.s4_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-11-28T15:22:27-06:00",
+  "harvested": "2026-12-17",
+  "says": "The report's table gives a maximum ratio |a_S - a_M|/(eps_S + eps_M) of 0.3321 at chi = 2, 0.0398 at chi = 3 and 0.0124 at chi = 4. Its own id = 7 row at chi = 4 (diff 7.661e-15, eps_S 0, eps_M 4.182e-15) gives a ratio above 1, so the chi = 4 maximum does not match.",
+  "about": {
+    "what": "record",
+    "name": "ratio by chi table"
+  },
+  "when": "CIRISHolon, conformance.qasm.qvm_xcheck1, on record 2026-11-28. Amendment 1 seed 0x5843_484B_0002, n = 21..30. The value 0.3321 was not found in the kept files.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "79a01ed44b6b1c2cce267a1d6f44eb87ff3d7a51ea34f167c01bc8d45ae58d22"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+          "path": "conformance/qasm/QVM_XCHECK1_RESULTS.md",
+          "at": "line 54"
+        }
+      },
+      "how": "the report says: `id = 7` (`n = 21`, `chi = 4`), `|a_S - a_M| = 7.661e-15`, `eps_S = 0.0`, `eps_M = 4.182e-15`"
+    }
+  ],
+  "native": {
+    "id": "conformance.qasm.qvm_xcheck1 S4",
+    "label": "section"
+  }
+}
