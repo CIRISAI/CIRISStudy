@@ -863,30 +863,52 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements to t
     finally:
         flow.ask = real
 
-import stakes
+import os, stakes, bank
 with tempfile.TemporaryDirectory() as t:                 # what a plan said beforehand, against what was found
     t = Path(t)
     r, f, far = t / "Bench", t / "fields" / "nature" / "bench", t / "fields" / "conduct" / "other" / "store"
     (r / "x").mkdir(parents=True); f.mkdir(parents=True); (far / "records").mkdir(parents=True)
-    g = lambda *a: subprocess.run(["git", "-C", str(r), "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True)
-    put = lambda name, text, words: ((r / "x" / name).write_text(text), g("add", "."), g("commit", "-q", "-m", words))
+    tick = iter(range(1, 99))                              # each commit a minute after the last, so that their order is the clock's too
+
+    def g(*a):
+        day = "2026-12-01T10:%02d:00+00:00" % next(tick) if a[0] == "commit" else "2026-12-01T10:00:00+00:00"
+        return subprocess.run(["git", "-C", str(r), "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True,
+                              text=True, env={**os.environ, "GIT_COMMITTER_DATE": day, "GIT_AUTHOR_DATE": day}).stdout.strip()
+
+    def put(name, text, words, also=()):
+        for n, x in ((name, text),) + tuple(also):
+            (r / n).parent.mkdir(parents=True, exist_ok=True)
+            (r / n).write_text(x)
+        g("add", ".")
+        g("commit", "-q", "-m", words)
+        return g("rev-parse", "HEAD")
     stake = "# ALPHA-1\n\nG1: the drift is at most 0.30 per step on the bench, or the claim fails. G1 is given a chance of 0.7 to be met. Three runs.\n\nG5: the read is repeated at night.\n"
     report = "# ALPHA-1: the read\n\n## The bench\nOn the bench the drift was 0.2537 per step, in each of three runs. Meanwhile the loaf rose in the oven beside the bench.\n"
     g("init", "-q", "-b", "main")
-    put("ALPHA1_STAKE.md", stake, "the stake")
-    put("ALPHA1_RESULTS.md", report, "the first read")
-    put("ALPHA1_AMEND1.md", "# Amendment 1\n\nG2: the drift at double load is at most 0.50 per step. G2 is given a chance of 0.8 to be met.\n", "an amendment, before the second read")
-    put("ALPHA1_RESULTS.md", report + "\n## Double load\nAt double load the drift was 0.61 per step. The bench stayed within one degree through the read.\n", "the second read")
-    put("ALPHA1_STAKE.md", stake + "\nG3: the bench stays within one degree through the read. G3 is given a chance of 0.8 to be met.\n", "a rule written in after its result")
-    put("ALPHA1_AMEND2.md", "# Amendment 2\n\nG4: the drift is read on the bench and nowhere else.\n", "an amendment, after everything")
+    put("x/ALPHA1_STAKE.md", stake, "the stake")
+    put("x/ALPHA1_RESULTS.md", report, "the first read")
+    put("x/ALPHA1_AMEND1.md", "# Amendment 1\n\nG2: the drift at double load is at most 0.50 per step. G2 is given a chance of 0.8 to be met.\n", "an amendment, before the second read")
+    put("x/ALPHA1_RESULTS.md", report + "\n## Double load\nAt double load the drift was 0.61 per step. The bench stayed within one degree through the read.\n", "the second read")
+    put("x/ALPHA1_STAKE.md", stake + "\nG3: the bench stays within one degree through the read. G3 is given a chance of 0.8 to be met.\n", "a rule written in after its result")
+    put("x/ALPHA1_AMEND2.md", "# Amendment 2\n\nG4: the drift is read on the bench and nowhere else.\n", "an amendment, after everything")
+    g("checkout", "-q", "-b", "work")                      # a second experiment, staked and run on a branch, and landed on main in one commit
+    beta = "# BETA-2\n\nCampaign 7.\n\n## Answers\nPASS if the mean drift is at most 0.30 per step, FAIL if not. PASS is given a chance of 0.7. Three runs.\n"
+    data = "what,value\nmean_drift,0.2537\n"
+    frozen = put("y/BETA2_STAKE.md", beta, "BETA-2 stake, committed alone")
+    result = "# BETA-2: the read\n\nStarted 2026-12-01T10:20:00Z and ended 2026-12-01T10:25:00Z. The instrument was at %s, run with `python3 run.py`.\n\n## Mean\nPASS. The mean drift was 0.2537 per step, kept in `beta2_runs/data.csv` (sha256 %s).\n" % (
+        frozen, hashlib.sha256(data.encode()).hexdigest())
+    put("y/BETA2_RESULTS.md", result, "BETA-2 read", [("y/beta2_runs/data.csv", data)])
+    g("checkout", "-q", "main")
+    put("y/BETA2_STAKE.md", beta, "Records: BETA-2, the stake and the read", [("y/BETA2_RESULTS.md", result), ("y/beta2_runs/data.csv", data)])
     (f / "source.json").write_text(json.dumps({"repo": "CIRISAI/Bench", "branch": "main", "report": ["_RESULTS\\.md$"], "plan": ["_STAKE\\.md$", "_AMEND\\d\\.md$"], "take": ["."],
-                                               "plans": {"x/ALPHA1_RESULTS.md": ["x/ALPHA1_STAKE.md", "x/ALPHA1_AMEND1.md", "x/ALPHA1_AMEND2.md"]}}))
+                                               "plans": {"x/ALPHA1_RESULTS.md": ["x/ALPHA1_STAKE.md", "x/ALPHA1_AMEND1.md", "x/ALPHA1_AMEND2.md"], "y/BETA2_RESULTS.md": ["y/BETA2_STAKE.md"]},
+                                               "trace": True, "bank": {"serves": ["\\bCampaign \\d+"]}}))
     home, Path.home, flow_home, flow.HOME, flip, stakes.FLIP = Path.home, classmethod(lambda c: t), flow.HOME, t, stakes.FLIP, 1
     real = flow.ask
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             gather.main(f)
-        e = json.loads((f / "experiments.json").read_text())["experiments"][0]
+        e, e2 = json.loads((f / "experiments.json").read_text())["experiments"]
         head = subprocess.run(["git", "-C", str(r), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
         one_s = lambda i, says, quote: {"spec": "ciris/study/0", "type": "statement", "id": i, "author": "CIRISStudy harness", "held": "reported", "kind": "fact", "says": says,
                                         "about": {"what": "world", "name": "the bench"}, "when": "Bench, %s, on record 2026-12-01. Three runs." % e["id"], "strength": "measured",
@@ -957,8 +979,17 @@ with tempfile.TemporaryDirectory() as t:                 # what a plan said befo
         say(len(asked) == 5, "run again, nothing is asked twice")
         with contextlib.redirect_stdout(io.StringIO()) as o:
             stakes.listing(f)
-        say("1  every plan in a commit the report's first was built on" not in o.getvalue() and "1  some plan, and not every one" in o.getvalue() and (f / "sealed.tsv").exists(),
-            "and code alone lists which plans were on record before the report first was")
+        sealed = {x.split("\t")[1]: x.split("\t")[4:6] for x in (f / "sealed.tsv").read_text().splitlines()[1:]}
+        say("1  every plan in a commit the report's first was built on, on any pushed branch" in o.getvalue() and "0  every plan in an earlier commit of the branch that was listed" in o.getvalue()
+            and "1  some plan, and not every one" in o.getvalue() and sealed["y/BETA2_STAKE.md"] == ["yes", "no"] and sealed["x/ALPHA1_AMEND1.md"] == ["no", "no"] and e2["expected"][0]["before_the_report"] is False,
+            "a stake frozen on a branch, and landed on main in one commit with its result, is found on record before it; the listed branch alone does not show it")
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            yes, no, all_of = bank.main([str(f), e2["id"]]), bank.main([str(f), e["id"]]), bank.main([str(f)])
+        o, table = o.getvalue(), {x.split("\t")[0]: x.split("\t") for x in (f / "bank.tsv").read_text().splitlines()[1:]}
+        say(yes == 0 and "%s: has all seven" % e2["id"] in o and "1  all seven" in o and table[e2["id"]][3:10] == ["yes"] * 7,
+            "an experiment with all seven things can be banked: sealed on its branch, its task named, its rules, its answer, its numbers and their file's digest, its commit and command, its times")
+        say(no == 1 and "%s: lacks sealed, serves, rules, answer, numbers, rerun, times" % e["id"] in o and "x/ALPHA1_AMEND1.md" in table[e["id"]][10] and "no mark of: answers" in table[e["id"]][12],
+            "one that lacks any is refused, and each thing it lacks is named")
     finally:
         Path.home, flow.HOME, stakes.FLIP, flow.ask = home, flow_home, flip, real
 print("\n%s" % ("everything passed" if not bad else "%d WRONG" % bad))

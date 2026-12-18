@@ -19,18 +19,21 @@ Three things are code's and never a model's:
 - The rule's words have to be in the plan, letter for letter. A rule whose words are not there is dropped and counted.
 - A chance is kept only if the plan's own words hold the number. Where the plan gives it for the other of two answers, code
   takes it from one.
-- Whether the rule was sealed before the result. Code finds the first version of the plan that holds the rule's words, and the
-  first version of the report that holds the words the statement quotes. `before`: the rule's words are in a commit that the
-  commit of the result's words was built on. `after`: no version of that plan is. `unknown`: the plan was there but not these
-  words, or the two are on lines of history that met later, or the statement's words were not found.
+- Whether the rule was sealed before the result. Code finds the earliest commit, on any branch that was pushed, in which the
+  report held the words the statement quotes. `before`: the plan held the rule's words in a commit that one was built on.
+  `after`: no version of the plan was under it, and the plan was first written on top of it. `unknown`: the plan was there
+  without these words, or the two came on record in one commit, or on lines of history that never met.
+
+  Every pushed branch is read, and not only the one that was listed. A repository that freezes a stake on a branch, and lands
+  the stake and its result on its main branch in one commit, keeps the order on the branch and loses it on main.
 
 Two kinds of mistake are planted. Statements from another field's store are put among the experiment's own: a rule tied to
 one is a mistake of the first reader. And for one experiment in four, each later reader is asked once more with one comparison
 turned round, met for missed: a reader that lets it stand has missed it. What is planted is counted and never written.
 
-What is weak. "On record before" is about the repository's history, and says nothing of what was known off the record. A rule
-reworded after its result counts as `unknown`, though an earlier wording may have been sealed. A model reads only the plan as
-it stands now, so a rule that was taken out is not seen. A comparison says a result met or missed a rule. It never says the
+What is weak. "On record before" is about the repository's history, and says nothing of what was known off the record. A branch
+that was deleted takes its order with it. A rule reworded after its result counts as `unknown`, though an earlier wording may
+have been sealed. A model reads only the plan as it stands now, so a rule that was taken out is not seen. A comparison says a result met or missed a rule. It never says the
 statement is true.
 """
 import argparse, collections, csv, hashlib, json, random, re, subprocess, sys
@@ -97,55 +100,101 @@ def rows(p):
 
 
 class History:
-    """Every version of a source's plans and reports, as gather.py listed them, read back from the repository and checked."""
+    """A source's plans and reports as gather.py listed them, and when their words first came on record, on any pushed branch."""
 
     def __init__(self, folder):
         self.listing = json.loads((folder / "experiments.json").read_text(encoding="utf-8"))
         self.repo, self.dir = self.listing["repo"], flow.HOME / self.listing["repo"].split("/")[1]
-        self.versions = collections.defaultdict(list)
+        src = json.loads((folder / "source.json").read_text(encoding="utf-8")) if (folder / "source.json").exists() else {}
+        remote = src.get("branch", "").rsplit("/", 1)[0] if "/" in src.get("branch", "") else ""
+        self.refs = "--remotes=" + remote if remote else "--branches"         # what was pushed; a repository with no remote has its own branches
+        self.versions = collections.defaultdict(list)                         # the versions on the branch that was listed
         for r in rows(folder / "changes.tsv"):
             if r["what"] != "removed":
                 self.versions[r["path"]].append(r)
-        self.texts, self.built = {}, {}
+        self.held = {v["sha256"] for vs in self.versions.values() for v in vs}
+        self.texts, self.blobs, self.cache = {}, {}, {}
+
+    def git(self, *a, check=True):
+        return subprocess.run(["git", "-C", str(self.dir), *a], capture_output=True, check=check).stdout
 
     def text(self, v):
-        """One version, with marks and spacing evened out. It has to be the bytes that were listed."""
+        """One listed version, as written and with marks and spacing evened out. It has to be the bytes that were listed."""
         if v["sha256"] not in self.texts:
-            b = subprocess.run(["git", "-C", str(self.dir), "show", "--end-of-options", "%s:%s" % (v["commit"], v["path"])], capture_output=True, check=True).stdout
+            b = self.git("show", "--end-of-options", "%s:%s" % (v["commit"], v["path"]))
             if hashlib.sha256(b).hexdigest() != v["sha256"]:
                 raise ValueError("%s at %s is not the version that was listed" % (v["path"], v["commit"][:12]))
             self.texts[v["sha256"]] = (b.decode("utf-8", "replace"), flow.plain(b.decode("utf-8", "replace"))[0])
         return self.texts[v["sha256"]]
 
-    def first_with(self, path, words):
-        q = flow.plain(words)[0].strip()
-        return next((v for v in self.versions.get(path, []) if q and q in self.text(v)[1]), None)
+    def at(self, commit, path):
+        """The file at a commit: its digest and its evened-out text. None if it is not there."""
+        k = ("at", commit, path)
+        if k not in self.cache:
+            blob = self.git("rev-parse", "--verify", "-q", "%s:%s" % (commit, path), check=False).decode().strip()
+            if blob and blob not in self.blobs:
+                b = self.git("cat-file", "blob", blob)
+                self.blobs[blob] = (hashlib.sha256(b).hexdigest(), flow.plain(b.decode("utf-8", "replace"))[0])
+            self.cache[k] = self.blobs[blob] if blob else None
+        return self.cache[k]
+
+    def holds(self, commit, path, words=""):
+        x = self.at(commit, path)
+        return x is not None and flow.plain(words)[0].strip() in x[1]
+
+    def day(self, commit):
+        k = ("day", commit)
+        if k not in self.cache:
+            self.cache[k] = self.git("show", "-s", "--format=%cI", commit).decode().strip()
+        return self.cache[k]
+
+    def touched(self, path):
+        """Every commit that changed a file, on any branch that was pushed, oldest first by the time it was committed."""
+        k = ("touched", path)
+        if k not in self.cache:
+            o = self.git("log", self.refs, "--format=%ct %H %P", "--", path).decode().splitlines()
+            self.cache[k] = [(x.split()[1], x.split()[2:]) for x in sorted(o, key=lambda x: int(x.split()[0]))]
+        return self.cache[k]
+
+    def first(self, path, words=""):
+        """The earliest commit in which a file held these words and no commit it was built on did."""
+        k = ("first", path, words)
+        if k not in self.cache:
+            self.cache[k] = next((c for c, parents in self.touched(path) if self.holds(c, path, words) and not any(self.holds(x, path, words) for x in parents)), None)
+        return self.cache[k]
+
+    def under(self, commit, path, words=""):
+        """The newest commit that a commit was built on in which the file held these words. None if there is none."""
+        k = ("under", commit, path, words)
+        if k not in self.cache:
+            self.cache[k] = next((c for c in self.git("rev-list", commit, "--", path).decode().split() if c != commit and self.holds(c, path, words)), None)
+        return self.cache[k]
 
     def before(self, a, b):
         """Was commit b built on commit a?"""
         if a == b:
             return False
-        if (a, b) not in self.built:
-            self.built[a, b] = subprocess.run(["git", "-C", str(self.dir), "merge-base", "--is-ancestor", a, b], capture_output=True).returncode == 0
-        return self.built[a, b]
+        if ("built", a, b) not in self.cache:
+            self.cache["built", a, b] = subprocess.run(["git", "-C", str(self.dir), "merge-base", "--is-ancestor", a, b], capture_output=True).returncode == 0
+        return self.cache["built", a, b]
 
-    def place(self, v, at):
-        return {"place": {"repo": self.repo, "commit": v["commit"], "path": v["path"], "at": "%s %s" % (at, v["date"][:10])}}
+    def place(self, commit, path, at):
+        return {"place": {"repo": self.repo, "commit": commit, "path": path, "at": "%s %s" % (at, self.day(commit)[:10])}}
 
     def seal(self, plan, quote, report, said):
-        """before, after or unknown; the places that say so; and the version of the plan the rule is read from."""
-        now = self.versions[plan][-1]
-        rule, result = self.first_with(plan, quote), self.first_with(report, said)
-        if not rule or not result:
-            return "unknown", None, now
-        earlier = [v for v in self.versions[plan] if self.before(v["commit"], result["commit"])]
-        with_words = [v for v in earlier if flow.plain(quote)[0].strip() in self.text(v)[1]]
-        there = self.place(result, "the result's words, first on record")
-        if with_words:
-            return "before", [self.place(rule, "the rule's words, first on record"), there], with_words[-1]
-        if not earlier:
-            return "after", [self.place(self.versions[plan][0], "the plan, first on record"), there], now
-        return "unknown", [self.place(rule, "the rule's words, first on record"), there], now
+        """before, after or unknown; the places that say so; and the commit of the plan the rule is read from, where one stood before."""
+        result = self.first(report, said) if said else None
+        if not result:
+            return "unknown", None, None
+        there = self.place(result, report, "the result's words, first on record")
+        rule = self.under(result, plan, quote)
+        if rule:
+            return "before", [self.place(rule, plan, "the rule's words, on record"), there], rule
+        new = self.first(plan)
+        if new and not self.under(result, plan) and self.before(result, new):
+            return "after", [self.place(new, plan, "the plan, first on record"), there], None
+        words = self.first(plan, quote)
+        return "unknown", [self.place(words, plan, "the rule's words, first on record"), there] if words else None, None
 
 
 def said(r):
@@ -270,14 +319,17 @@ def read_one(ask, i, w, recs, planted):
 def record(h, e, c, recs, taken):
     """The comparison as the format writes it, with how it was sealed."""
     st = recs[c["statement"]]
-    sealed, by, v = h.seal(c["path"], c["quote"], e["report"], said(st))
+    sealed, by, under = h.seal(c["path"], c["quote"], e["report"], said(st))
+    now = h.versions[c["path"]][-1]
+    was = h.at(under, c["path"])[0] if under else now["sha256"]         # the version that stood before the result, or the one read now
+    where = "%s, in the words: %s" % (c["path"], c["quote"])
     i = "%s.vs.%s" % (c["statement"], flow.slug(c["clause"])[:40].strip("_") or hashlib.sha256(c["quote"].encode()).hexdigest()[:8])
     i = i[:120].rstrip("._")
     i = next(x for x in [i] + ["%s_%d" % (i[:116], n) for n in range(2, 999)] if x not in taken)
     taken.add(i)
     planned, finished = c["planned"], c["finished"]
     r = {"spec": "ciris/study/0", "type": "comparison", "id": i, "author": AUTHOR, "statement": {"record": c["statement"]},
-         "stake": {"file": {"alg": "sha-256", "value": v["sha256"]}, "at": "%s, in the words: %s" % (c["path"], c["quote"])},
+         "stake": {"file": {"alg": "sha-256", "value": was}, "at": where} if was in h.held else {"place": {"repo": h.repo, "commit": under, "path": c["path"], "at": "in the words: " + c["quote"]}},
          "clause": c["clause"], "expected": c["expected"], "chance": chance(c, h.text(h.versions[c["path"]][-1])[0]), "sealed": sealed,
          **({"sealed_by": by} if by else {}),
          "runs": {"planned": planned, "finished": finished} if planned >= 1 and finished >= 1 else
@@ -384,7 +436,7 @@ def price(folder, only, foreign, seed):
 
 
 def listing(folder):
-    """sealed.tsv: for each plan of each run, whether a version of it was on record before the report first was."""
+    """sealed.tsv: for each plan of each run, whether it was on record, on any pushed branch, before the report first was."""
     h = History(folder)
     out, c = [], collections.Counter()
     for e in h.listing["experiments"]:
@@ -392,22 +444,20 @@ def listing(folder):
         if not isinstance(e["expected"], list):
             c["no plan"] += 1
             continue
-        first = h.versions[e["report"]][0]
+        first = h.first(e["report"])
         yes = []
         for p in e["expected"]:
-            vs = h.versions[p["plan"]]
-            built = sum(h.before(v["commit"], first["commit"]) for v in vs)
-            yes.append((bool(built), p["before_the_report"]))
-            out.append([e["id"], p["plan"], len(vs), vs[0]["date"], first["date"], "yes" if built else "no", "yes" if p["before_the_report"] else "no", len(vs) - built])
+            under, new = h.under(first, p["plan"]), h.first(p["plan"])
+            yes.append((bool(under), p["before_the_report"]))
+            out.append([e["id"], p["plan"], h.day(new), h.day(first), "yes" if under else "no", "yes" if p["before_the_report"] else "no", new, first])
             c["plans"] += 1
-            c["plans changed after the report was first on record"] += bool(built) and built < len(vs)
-        c["every plan in a commit the report's first was built on"] += all(a for a, _ in yes)
-        c["every plan in an earlier commit, by the order gather.py used"] += all(b for _, b in yes)
+        c["every plan in a commit the report's first was built on, on any pushed branch"] += all(a for a, _ in yes)
+        c["every plan in an earlier commit of the branch that was listed, as gather.py has it"] += all(b for _, b in yes)
         c["some plan, and not every one"] += any(a for a, _ in yes) and not all(a for a, _ in yes)
         c["no plan in a commit the report's first was built on"] += not any(a for a, _ in yes)
     with (folder / "sealed.tsv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(["experiment", "plan", "versions", "plan_first_on_record", "report_first_on_record", "built_on", "earlier_by_order", "versions_not_built_on"])
+        w.writerow(["experiment", "plan", "plan_first_on_record", "report_first_on_record", "built_on", "earlier_on_the_listed_branch", "plan_commit", "report_commit"])
         w.writerows(out)
     for k, v in c.items():
         print("%5d  %s" % (v, k))
