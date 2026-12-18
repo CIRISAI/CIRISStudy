@@ -551,5 +551,174 @@ with tempfile.TemporaryDirectory() as t:
         conclude.INDEX, conclude.OUT = was
         wf.paid = kept
     say(ok, "a conclusion is drawn the same way: Claude by a workflow agent, and the other maker paid once")
+# Claude's calls sent as Message Batches: batch.py, with a stand-in for Anthropic's batches.
+import batch, types
+box = types.SimpleNamespace
+
+
+def result(k, text='{"ok": 1}', stop="end_turn", kind="succeeded"):
+    return box(custom_id=k, result=box(type=kind, error=box(error=box(type="overloaded_error")), message=box(model="claude-x", stop_reason=stop, content=[box(type="text", text=text)],
+               usage=box(input_tokens=1000, output_tokens=100, cache_creation_input_tokens=0, cache_read_input_tokens=0))))
+
+
+class Batches:
+    """A stand-in for Anthropic's batches. A batch has ended when it is in ready, or, if told to, the second time it is asked after."""
+
+    def __init__(self, answer, by_itself=False):
+        self.answer, self.by_itself, self.sent, self.ready, self.looks, self.saw, self.on_create = answer, by_itself, {}, set(), {}, [], None
+
+    def create(self, requests):
+        if self.on_create:
+            self.saw.append(self.on_create())
+        i = "b%d" % (len(self.sent) + 1)
+        self.sent[i] = list(requests)
+        return box(id=i)
+
+    def retrieve(self, i):
+        self.looks[i] = self.looks.get(i, 0) + 1
+        return box(processing_status="ended" if i in self.ready or self.by_itself and self.looks[i] > 1 else "in_progress", created_at=None, ended_at=None)
+
+    def results(self, i):
+        return [self.answer(r) for r in self.sent[i]]
+
+
+class Seen(Exception):
+    pass
+
+
+def shows(**k):
+    raise Seen(k)
+
+
+was = flow.anthropic.Anthropic, flow.key
+flow.anthropic.Anthropic, flow.key = (lambda **k: box(beta=box(messages=box(with_raw_response=box(create=shows))))), (lambda who: "k")
+try:
+    real_claude(M, "rules", "report", {"type": "object"}); sent = {}
+except Seen as e:
+    sent = e.args[0]
+finally:
+    flow.anthropic.Anthropic, flow.key = was
+ours = batch.request({"key": "k1", "model": list(M), "system": "rules", "user": "report", "shape": {"type": "object"}})
+say(ours["custom_id"] == "k1" and sent and {k: v for k, v in sent.items() if k not in ("betas", "fallbacks")} == ours["params"] and set(sent) - set(ours["params"]) == {"betas", "fallbacks"},
+    "a request in a batch is the request a direct call makes, but for the model a declined call is handed to")
+
+with tempfile.TemporaryDirectory() as t:
+    d = Path(t) / "runs" / "r"
+    for x in ("asks", "answers", "batches"):
+        (d / x).mkdir(parents=True)
+    log, M, other, kept_client, kept_paid = flow.Log(d, 1.0), ("claude-x", 1.0, 1.0, 100, "low"), ("another/y", 1.0, 1.0, 100, "low"), batch.CLIENT, batch.paid
+    events = lambda: [r["event"] for r in log.read() if r["event"] in ("start", "end")]
+    whys = lambda: [r["why"] for r in log.read() if r["event"] == "end"]
+    def waits(*a):
+        try:
+            batch.ask(log, *a)
+        except flow.Stop as e:
+            return str(e) == batch.WAIT
+    def round_():
+        went = batch.send(d, log)
+        b.ready.update(b.sent)
+        return went, batch.take(d, log)
+    b = Batches(lambda r: result(r["custom_id"]))
+    b.on_create = lambda: (events(), [x["id"] for x in batch.batches(d)])
+    batch.CLIENT = box(messages=box(batches=b))
+    try:
+        first = ("row", "write", M, "rules", "report", {"type": "object"})
+        say(waits(*first) and waits(*first) and events() == [] and len(batch.waiting(d)) == 1 and not b.sent, "a call to Claude is written down once, its part stops there, and nothing is sent yet")
+        went = batch.send(d, log)
+        say(went == (1, 0) and b.saw == [(["start"], [None])] and batch.batches(d)[0]["id"] == "b1" and b.sent["b1"][0] == batch.request(batch.read(d / "asks" / (b.sent["b1"][0]["custom_id"] + ".json"))),
+            "the call has its line in the log, and its batch a file, before anything is sent")
+        say(batch.take(d, log) == (0, 1) and waits(*first) and batch.send(d, log) == (0, 0) and len(b.sent) == 1, "a batch that is out is waited for, and its calls are not sent again")
+        b.ready.add("b1")
+        say(batch.take(d, log) == (1, 0) and batch.ask(log, *first) == {"ok": 1} and batch.ask(log, *first) == {"ok": 1} and batch.take(d, log) == (0, 0) and len(whys()) == 1
+            and abs(log.read()[-1]["cost"] - 0.00055) < 1e-12 and not batch.waiting(d), "its answer is taken once, at half the price of a direct call, and never asked for again")
+        second = ("row", "look", M, "rules", "another report", None)
+        b.answer = lambda r: result(r["custom_id"], kind="errored")
+        waits(*second)
+        left = [(round_(), len(batch.waiting(d)))[1] for _ in range(3)]
+        say(left == [1, 1, 0] and whys()[-3:] == ["errored: overloaded_error"] * 3 and batch.ask(log, *second) is None and events().count("start") == events().count("end") == 4,
+            "a call that fails in its batch is sent again, three times at most, and then counts as unanswered")
+        asked = []
+        batch.paid = lambda log, row, step, model, *x: asked.append((step, model[0])) or {"direct": 1}
+        third = ("row", "challenge", M, "rules", "a report about a lock", None)
+        b.answer = lambda r: result(r["custom_id"], text="", stop="refusal")
+        waits(*third); round_()
+        out = [batch.ask(log, *third) for _ in (1, 2)]
+        say(out == [{"direct": 1}] * 2 and asked == [("challenge", "claude-x")] and whys()[-1] == "declined", "a call that is declined in a batch is made again directly, once")
+        out = [batch.ask(log, "row", "outside", other, "rules", "report") for _ in (1, 2)]
+        say(out == [{"direct": 1}] * 2 and asked[1:] == [("outside", "another/y")] and not batch.waiting(d), "a call to another maker is made directly and at once, and paid for once")
+        batch.NOW = {batch.key_of(M, "rules", "a short one", None)}
+        say(batch.ask(log, "row", "sides", M, "rules", "a short one") == {"direct": 1} and asked[-1] == ("sides", "claude-x") and not batch.waiting(d), "a call that is to be made directly is not kept for a batch")
+        batch.NOW = set()
+        for n in (1, 2):
+            waits("row", "look", M, "rules", "report %d" % n, None)
+        n, spent = len(b.sent), flow.Log(d, 0).spent
+        went = batch.send(d, flow.Log(d, spent + 0.00008))
+        try:
+            batch.send(d, flow.Log(d, spent)); ok = False
+        except SystemExit as e:
+            ok = "spending limit" in str(e)
+        say(went == (1, 1) and ok and len(b.sent) == n + 1, "what a batch can cost at most is held against the limit: what doesn't fit waits, and with no money left nothing is sent")
+        def fails(requests):
+            raise OSError("gone")
+        b.create = fails
+        try:
+            batch.send(d, log); ok = False
+        except SystemExit as e:
+            ok = "was not taken" in str(e)
+        say(ok and whys()[-1].startswith("not sent: OSError") and batch.batches(d)[-1]["failed"] and len(batch.waiting(d)) == 2 and events().count("start") == events().count("end") + 1,
+            "a batch that Anthropic didn't take is on record as failed, and its calls wait again")
+    finally:
+        batch.CLIENT, batch.paid, batch.NOW = kept_client, kept_paid, set()
+
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t)
+    store = t / "fields/secrecy/pretend/store"
+    (store / "experiments").mkdir(parents=True)
+    names = ["lock.v%d.review" % k for k in range(1, 6)]
+    files = []
+    for i in names:
+        x = json.dumps(experiment(i, 2)).encode()
+        (store / "experiments" / (i + ".json")).write_bytes(x)
+        files.append({"digest": flow.digest(x), "path": "experiments/%s.json" % i})
+    (store / "files.jsonl").write_text("\n".join(map(json.dumps, files)) + "\n")
+    ns = lambda **k: argparse.Namespace(**{**dict(name="r", store=str(store), only=None, again=None, cap=9.0, seed=1, at_once=4, every=0, direct_under=0, resend=False), **k})
+    (t / "scratch").mkdir()
+    scratch, naps = flow.Log(t / "scratch", 1e9), []
+    one_go, in_batches, at_once = fresh(), fresh(), fresh()
+    def answer(r):
+        q = batch.read(t / "b" / "asks" / (r["custom_id"] + ".json"))
+        return result(q["key"], json.dumps(in_batches(scratch, q["row"], q["step"], tuple(q["model"]), q["system"], q["user"], q["shape"])))
+    b, kept_client, kept_paid = Batches(answer, True), batch.CLIENT, batch.paid
+    try:
+        flow.ask = one_go
+        direct = go(flow.run, ns(), t / "a")
+        flow.ask, batch.paid, batch.CLIENT = real_ask, in_batches, box(messages=box(batches=b))
+        said = go(batch.run_, ns(), t / "b", naps.append)
+        again = go(batch.run_, ns(), t / "b", naps.append)
+        k = b.sent["b1"][0]["custom_id"]
+        batch.put(t / "b" / "batches" / "900.json", {"n": 900, "id": None, "keys": [k], "most": 0.0, "sent": 0.0})
+        try:
+            go(batch.run_, ns(), t / "b", naps.append); stops = False
+        except SystemExit as e:
+            stops = "its id was not kept" in str(e) and "--resend" in str(e)
+        on = go(batch.run_, ns(resend=True), t / "b", naps.append)
+        batch.paid = at_once
+        none = Batches(answer)
+        batch.CLIENT = box(messages=box(batches=none))
+        go(batch.run_, ns(direct_under=10 ** 6), t / "c", naps.append)
+    finally:
+        flow.ask, batch.paid, batch.CLIENT = real_ask, kept_paid, kept_client
+    lines = [json.loads(x) for x in (t / "b" / "attempts.jsonl").read_text().splitlines()]
+    mine = [r for r in lines if str(r.get("by", "")).startswith("batch") and r["by"] != "batch 900"]
+    say(len(b.sent) > 3 and len(naps) >= len(b.sent) and piles(t / "a") == piles(t / "b") and "disputed" in piles(t / "b").values() and planted(direct) == planted(said) != [],
+        "sent in batches, round by round, the steps end where they end when every call is direct")
+    say(sorted(one_go.calls) == sorted(in_batches.calls) and sum(len(x) for x in b.sent.values()) == len(mine) / 2 and "%d batches" % len(b.sent) in said, "and each call is made once, the same calls as before")
+    say({r["call"] for r in mine if r["event"] == "start"} == {r["call"] for r in mine if r["event"] == "end"} and (by := json.loads((t / "b" / "plan.json").read_text())["by"])["claude"].startswith("Message Batches") and by["sdk"],
+        "every such call has a line before and a line after, and the plan says how Claude was called")
+    say(planted(again) == planted(said) and stops and planted(on) == planted(said) and [r for r in lines if r["event"] == "end"][-1]["why"] == "its id was not kept",
+        "a finished run sends nothing more, and a batch whose id was not kept stops the run until it is told to go on")
+    say(not none.sent and piles(t / "c") == piles(t / "a") and sorted(at_once.calls) == sorted(one_go.calls), "with few calls waiting they are made directly, and the answers are the same")
+    use = go(batch.usage, argparse.Namespace(name="r"), t / "b")
+    say("if direct" in use and use.count("answered") == len(b.sent) and "made directly" in use, "what each batch held and cost can be listed")
 print("\n%s" % ("everything passed" if not bad else "%d WRONG" % bad))
 sys.exit(1 if bad else 0)
