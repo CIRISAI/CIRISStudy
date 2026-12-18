@@ -872,6 +872,54 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements to t
     finally:
         flow.ask = real
 
+import links
+with tempfile.TemporaryDirectory() as t:                 # tying statements of different experiments to each other
+    t = Path(t)
+    f, far = t / "fields" / "nature" / "small", t / "fields" / "conduct" / "other" / "store"
+    (f / "store" / "records").mkdir(parents=True); (far / "records").mkdir(parents=True)
+    one_s = lambda i, says: {"spec": "ciris/study/0", "type": "statement", "id": i, "author": "CIRISStudy harness", "held": "reported", "kind": "fact", "says": says,
+                             "about": {"what": "world", "name": "the bench"}, "when": "one run", "strength": "measured", "grounds": [{"role": "source", "ref": {"place": {"repo": "CIRISAI/Small", "commit": COMMIT, "path": "R.md"}}}]}
+    for i, says in (("a.s1", "The drift on the bench was 0.25 per step."), ("a.s2", "The bench drift was read with the old gauge."), ("b.s1", "On a second bench the drift was 0.25 per step again."),
+                    ("b.s2", "The drift on the bench holds only below ten degrees."), ("c.s1", "The loaf in the oven rose within the hour.")):
+        (f / "store" / "records" / (i + ".json")).write_text(json.dumps(one_s(i, says)))
+    for n in range(3):
+        (far / "records" / ("z.agent.s%d.json" % n)).write_text(json.dumps(one_s("z.agent.s%d" % n, "An agent refused request number %d." % n)))
+    (f / "experiments.json").write_text(json.dumps({"repo": "CIRISAI/Small", "experiments": [{"id": "a", "report": "a/R.md"}, {"id": "b", "report": "b/R.md"}, {"id": "c", "report": "c/R.md"}]}))
+    real, planted, lots, recs = links.pairs(f, far, 5)
+    say(real and all(a.split(".")[0] != b.split(".")[0] and a < b for a, b, _, _ in real) and len({(a, b) for a, b, _, _ in real}) == len(real) and ("a.s1", "b.s1") in {(a, b) for a, b, _, _ in real}
+        and not [1 for a, b, _, _ in real if "c.s1" in (a, b)] and sum(x[1] in planted for x in lots[0].values()) == 2,
+        "statements are paired across experiments by the words they share, each pair once, never within one experiment, with two planted pairs in a lot")
+    seen = []
+
+    def reader(log, row, step, model, system, user, shape=None):
+        call = uuid.uuid4().hex
+        log.add(event="start", call=call, row=row, step=step)
+        log.add(event="end", call=call, row=row, step=step, cost=0.01)
+        seen.append((step, model[0], user))
+        P = re.findall(r"^(p\d+)\.\n    A: (.*)\n       When: .*\n    B: (.*)\n", user, re.M)
+        if step == "sort":
+            return {"ties": [{"label": l, "relation": "repeats", "way": "b_to_a" if "again" in y else "a_to_b", "because": "the same drift"} for l, x, y in P if "drift" in x and "drift" in y or "agent" in y]}
+        return {"wrong": [{"label": l, "why": "not the same thing"} for l, x, y in P if ("old gauge" in x + y and "agent" not in y if step == "check" else "agent" in y)]}
+    real_ask, flow.ask = flow.ask, reader
+    try:
+        a = argparse.Namespace(name="l", folder=str(f), foreign=str(far), seed=5, cap=1.0)
+        out = go(links.run, a, t / "runs" / "l", f)
+        kept = [json.loads(p.read_text()) for p in sorted((t / "runs" / "l" / "kept").glob("*.json"))]
+        ends = {(k["from"]["record"], k["relation"], k["to"]["record"]) for k in kept}
+        say(("b.s1", "repeats", "a.s1") in ends and ("a.s1", "repeats", "b.s2") in ends and not [k for k in kept if "a.s2" in (k["from"]["record"], k["to"]["record"]) or "agent" in json.dumps(k)],
+            "a tie that three readers let stand becomes a link, the way the reader said it runs, and a planted pair never does")
+        st = Store(f / "store")
+        say(all(st.records[k["id"]]["type"] == "link" and study.check(st.dir)[k["id"]][0] == "holds" for k in kept), "the links are in the store, and each one holds")
+        doubt = [l.split("\t") for l in (t / "runs" / "l" / "doubt.tsv").read_text().splitlines()[1:]]
+        say(doubt and all("a.s2" in x[:2] and x[5] == "check" for x in doubt) and "Tied by the first reader: 2" in out and "shown to the check as ties: 2, refused: 0" in out
+            and "shown to the other maker as ties: 2, refused: 2" in out, "what a reader refused is listed for a person, and the planted pairs are counted for each reader")
+        n = len(seen)
+        go(links.run, a, t / "runs" / "l", f)
+        say(len(seen) == n == 3 and not any("a.s" in u or "b.s" in u or "z.agent" in u for _, _, u in seen) and {m for s, m, _ in seen if s == "outside"} == {flow.ASTRA[0]},
+            "run again, nothing is asked twice; a reader is never shown a record's id, and the last reader is from another maker")
+    finally:
+        flow.ask = real_ask
+
 import os, stakes, bank
 with tempfile.TemporaryDirectory() as t:                 # what a plan said beforehand, against what was found
     t = Path(t)
