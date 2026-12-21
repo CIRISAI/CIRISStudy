@@ -1,8 +1,50 @@
-# Draft entry for the Constitution
+# The entry in the Constitution, and the draft that was sent
 
-*A draft. The number 3.1.12 is being kept for it. It waits for the format to be published.*
+*Adopted. The Constitution published the entry as CC 3.1.12 on its `rc24` branch at
+[`5134916d`](https://github.com/CIRISAI/CIRISConstitution/commit/5134916d), on 2026-12-20. It is not in a tagged release yet.
+The published text is the one that counts. What follows the first section is the draft as it was sent, kept as a working paper.*
 
-## The entry
+*Read for this page on 2026-12-21: `constitution/part_3_the_namespace.md` and `constitution/part_2_the_grammar.md` at
+`5134916d`. The branch was at `9a0e2572` that day, two commits later, and neither commit changes a line that names study.*
+
+## Where the published entry differs from the draft
+
+The Constitution registers four families under an eleventh component, `study`. Each is a `scores` row whose wire leaf is the
+prefix followed by `:v1`. The registration is provisional (CC 3.1.7 R2(a)), because `ciris/study/0` is not frozen. These points
+are in the published entry and not in the draft below. They were listed in issue #1 of this repository, and each was checked
+against the published text.
+
+- **What a blob holds is never a reason to refuse a row.** "No rule of this document reads the content of a blob the row cites,
+  and a node refuses no row for what its blob holds. A node MAY check a blob it holds against the format, and what it finds is its
+  own report beside the row." A row that scores −1 says the checks were run and did not hold, so it is a good row over a record
+  that fails them.
+- **A row does not wait for its blob.** "A reader that cannot fetch a cited blob has no evidence for the record, and that is no
+  refusal of the row."
+- **Taking back acts within one group.** A `supersedes`, a `recants` or a `withdraws` "acts within its own group only. One that
+  names a row of another group changes nothing there, and it is not refused for that."
+- **`study:link`** is "one relation between two records". The draft's "where neither rests on the other" is not in the entry.
+- **The format is named.** "The format of the four families is the Study format, version 0, whose spec string is `ciris/study/0`.
+  The format is not frozen. `spec` names the format whose checks were run." `spec` is any text of 1 to 128 bytes.
+- **The payload has no `confidence` member**, where a `holon` row has one. The score is +10^6 or −10^6, "no other value", and
+  "No row of the four families is without a score."
+- **`refs`** carries the row a row follows under `prev`, further heads of its group under `further_prev`, the row acted on under
+  `target`, and the rows it cites under the also role `cites`. Issue #1 says a head or `stands_on` is refused. The entry's own
+  words are "The role `stands_on` is about authority and is never used here" and "The row names no head."
+- **Every digest in the payload is bytes**, never hex.
+- **Two of the three steps below were done on the Constitution's side:** the rows its tables are generated from, and the four
+  families' place in CC 2.4.1.1, which now says they are read as CC 3.1.12 states.
+
+Readers named in issue #1, not checked here: CIRISPersist, on its 63.3 branch, and CIRISVerify, which holds the registry at
+`5134916d`.
+
+## What is left
+
+1. **Freeze the format.** Test T1 of CC 1.2 is the one still open. Until `ciris/study/0` is frozen the registration stays
+   provisional. When to freeze it is the research lead's decision.
+2. **Sign rows.** `harness/store.py` writes each row unsigned, with its payload as the published entry has it. Nothing has been
+   signed.
+
+## The entry, as drafted
 
 ### 3.1.12 `study` — CIRISStudy — the records of a study
 
@@ -78,12 +120,13 @@ evidence for `slashing:*`.
 | **T3** old verdicts can be checked again | passes: `:v1`, `spec` and the pinned digests, with a checker to run again |
 | **T4** never the sole evidence for `slashing:*` | passes: the entry says so |
 
-## Before it can be sent
+## Before it can be sent, as the draft had it
 
 1. Publish the format in [`../format/`](../format/FORMAT.md), with its digest, by making this repository public or putting
-   it in one that is.
-2. Add the rows the Constitution generates its tables from, as `holon` has.
-3. Add the four families to the exemption in CC 2.4.1.1, because their rows are read in groups.
+   it in one that is. *Done: the repository is public.*
+2. Add the rows the Constitution generates its tables from, as `holon` has. *Done on the Constitution's side.*
+3. Add the four families to the exemption in CC 2.4.1.1, because their rows are read in groups. *Done on the Constitution's
+   side.*
 
-Until then, a trial can use the private range, `x_private:`. Rows there never leave for the wider network, and they can't
-be promoted later under the same name (CC 3.1.7).
+The draft went on: "Until then, a trial can use the private range, `x_private:`." With the entry published, a trial uses the four
+names themselves.

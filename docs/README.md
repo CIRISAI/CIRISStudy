@@ -23,6 +23,9 @@ round that led there. From a round, each finding opens to what was done about it
 | low | It's argued and not tried, or a test no longer passes. |
 | none yet | Another maker's model objected, and the objection is still to be checked. |
 
+The records written on 2026-12-21 for CIRISOntology and RATCHET were read by models of one maker only, so none of them can be high. They
+are not on the page yet.
+
 Where a study is a series of attacks, it's medium when the last one found no break, and high when somebody from outside has attacked it too.
 Where it isn't, `harness/conclude.py` draws the answer from the study's statements. Each point of it names the statements it rests on, and the
 answer has the confidence of its weakest point. A check that hasn't been done is never

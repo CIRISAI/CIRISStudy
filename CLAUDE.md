@@ -35,7 +35,7 @@ CIRISHolon. That repository's task graph (`GANTT.md`) stays the plan of work. St
 | Study, Record, Seal | three kinds of writing: what is meant, what happened, who said so |
 | Lock, Kernel, Compare | three functions: what stays hidden, what still stands, what matched |
 | Statement, Ground, Comparison, Link, Use, Lesson | six records. Four are files; a ground and a lesson are written inside a statement |
-| `study:statement`, `study:comparison`, `study:link`, `study:use` | four names for CEG rows, all of type `scores`. Not registered yet: CC 3.1.12 is being kept |
+| `study:statement`, `study:comparison`, `study:link`, `study:use` | four names for CEG rows, all of type `scores`. Registered as CC 3.1.12, published on 2026-12-20 on CIRISConstitution's `rc24` at `5134916d`. Provisional while `ciris/study/0` is not frozen |
 | Eight fields | Nature, Agreement, Models, Conduct, Governance, Secrecy and origin, Keeping and moving, Method |
 | Eight harvest steps, eleven forward steps | [`HARVEST.md`](HARVEST.md) and [`PROCESS.md`](PROCESS.md) |
 
@@ -47,9 +47,19 @@ Decisions already made, so that they aren't reopened by accident:
 - Surprise is worked out from the chance a stake gave an answer. Three runs is the default for a truly open question, and
   the number moves with how surprising an answer would be.
 - Whether a record still stands, and how often a lesson has come up, are worked out each time and never stored.
+- What has to be looked at again when a record is taken back ("falling dominoes") is settled by CEG, and Study inherits it.
+  Decided by the research lead on 2026-12-21. `LANGUAGE.md`, "When a record is taken back", says how.
 - A score of +1 says the checks held. It never says the claim is true.
 - Harvests run on the paid API, with Claude's calls in batches (`harness/batch.py`). Answering them by Claude Code workflow
   agents on a subscription was built, tried and set aside on 2026-12-17: `harness/wf.py` is not used for a harvest.
+- For the harvest of CIRISOntology, and the links and comparisons of CIRISOntology and RATCHET, the research lead set that
+  aside on 2026-12-21. They were done by workflow agents (`harness/wf.py`), with Opus at every step that asks Claude.
+- The reader from another maker was left out of those runs for want of funds. Decided by the research lead on 2026-12-21, and
+  kept in each run's plan. What it costs: every statement and every tie was read by one maker only. A planted mistake that the
+  simple check misses stays missed: 3 of the 42 planted in the Ontology harvest. A statement mended a second time has no
+  reader after the mend, so its part waits whole for a person: 5 parts, 68 statements. A tie is kept on two readers. On
+  CIRISHolon the third refused about half of the links and ties to tasks that the check let stand, and a fifth of the
+  comparisons. `harness/compare.py` can give another maker's reader the same statements later.
 - The report is not cached between calls. Anthropic keeps its cache apart for each model, effort, set of instructions and shape
   of answer, and a harvest's steps differ in those. Counted over ten harvests, it would have saved at most 2%.
 - A request in a batch is the request a direct call makes, and a test compares the two.
@@ -123,6 +133,36 @@ Where it stands on 2026-12-18, at CIRISHolon `fd430a56`:
 - The path is thin. 30 of M4's 35 tasks name nothing exact, and search by shared words on a line of four words is poor. That
   is why everything was read.
 
+Where it stands on 2026-12-21:
+
+- The six additions that CIRISHolon's `study/proposal/` asked for are in `ciris/study/0`: `decided_by`, `owed` and `paper` on a
+  statement, the ground `replay`, a freeze in `sealed_by`, and the relation `replaces`. Nine examples show them. The format is
+  still not frozen.
+- CIRISHolon's own Study records are in `fields/nature/holon-forward/`, byte for byte, by `harness/forward.py`: 5,874 records from
+  46 folders at CIRISHolon `0aa4577b`. Each keeps its own field. 28 fail, each `rests_on_something_weaker`, once the harvested
+  records are held beside them. Its proposal's account of going forward, and its checklist, are copied into `forward/`. Its
+  tools for agent teams (`tools/evidence/`, `study/workflows/study-forward.js`) were read and not brought: they are in Node.
+- CIRISOntology was listed at `16273e22` into two fields, a draft split: Models, 22 experiments, and Nature, 85. The harvest
+  kept 431 statements in Models and 1,575 in Nature. 68 statements wait for a person, in 5 parts.
+- Links and comparisons were written, two readers each: Ontology Nature 562 links and 531 comparisons, Ontology Models 78 and
+  104, RATCHET Conduct 274 and 24, RATCHET Models 40 and 91, RATCHET Agreement 27 links. Agreement has no plan to compare. No
+  use was written: neither repository keeps a task graph, and `uses.py` needs questions (`questions.json`).
+- 50 of RATCHET's 91 new comparisons have a chance, each a number in its plan's own words. They are the first in a store. No
+  plan of CIRISOntology gives one.
+- The two readers here refused much less than on CIRISHolon. The first tied 11% to 32% of the pairs shown, where Sonnet tied
+  38%, and the check refused 11% to 16% of those ties, where it refused 49%. With no third reader, 10% to 28% of the pairs shown
+  became links, against 10% on CIRISHolon before its second look. The models, the sources and the number of readers all
+  differ, so these counts can't say why. 39 links are contradictions. None has been read against its reports, and on
+  CIRISHolon none stood once both reports were read.
+- All 1,648 calls, in 12 runs, were answered by the model asked, and none had to be sent again. 167 calls to another maker were
+  not made. The agents took in 35.2 million tokens, 2.5 million of them read from a cache, and gave out 1.5 million. Nothing was
+  paid.
+- `harness/bank.py` reads a stake block where a plan has one. None of the 289 runs listed at `fd430a56` has one, and its table
+  is unchanged.
+
+Open, for the research lead: the 68 statements that wait; whether Ontology's split into Models and Nature stands; questions for
+CIRISOntology and RATCHET; when to freeze `ciris/study/0`; and whether the page shows the new stores. It has not been rebuilt.
+
 Counted by code on 2026-12-17, at CIRISHolon `fd430a56` and CIRISOntology `16273e2`:
 
 - Holon has 1,672 documents, 26 MB. Ontology has 496, 6.7 MB. The kernel's 21 listed documents are 0.49 MB. `survey.py` makes
@@ -147,7 +187,7 @@ it to a document. Proposed for the second: no.
 
 | Path | What |
 |---|---|
-| `PROCESS.md` | the eleven steps for new work. A copy is in CIRISHolon: change both together |
+| `PROCESS.md` | the eleven steps for new work. A copy is in CIRISHolon: change both together. Since 2026-12-19 CIRISHolon's `PROCESS.md` is that copy with what going forward added, so the two no longer have the same words |
 | `HARVEST.md` | the eight steps for past work, the eight fields, the order of work |
 | `LANGUAGE.md` | why the language is split the way it is |
 | `format/` | `ciris/study/0`: the spec, the schema, the checker, examples, tests |
@@ -157,15 +197,16 @@ it to a document. Proposed for the second: no.
 | `harness/survey.py`, `harness/path.py` | the coarse pass and the path: a card for each document, and the documents that lead to each question of a repository's plan. Code only |
 | `harness/ledger.py` | for each question: the experiments on its path, the reports read, and the statements, ties and rules on record. Code only |
 | `harness/bank.py` | says whether an experiment can be banked the day it ends: seven things, looked for by code, and which of them it lacks |
-| `harness/uses.py`, `harness/stakes.py`, `harness/links.py` | write `use`, `comparison` and `link` records from harvested statements. Three readers each, with planted mistakes. Direct calls, paid |
+| `harness/uses.py`, `harness/stakes.py`, `harness/links.py` | write `use`, `comparison` and `link` records from harvested statements. Three readers each, with planted mistakes. Direct calls, paid. `--no-other-maker` leaves the third out, a person's decision kept in the plan |
 | `harness/again.py` | the second look at what a later reader of those three refused. A senior reader answers the objection from the report, the two later readers read again with the report, and what is refused twice waits for a person. Direct calls, paid |
 | `harness/compare.py` | gives another challenger the statements an earlier run's challenger judged |
-| `harness/wf.py`, `.claude/agents/study-reader.md`, `.claude/skills/harvest-workflow/` | Claude's calls answered by workflow agents in a Claude Code session. Set aside: see the decisions above |
+| `harness/wf.py`, `.claude/agents/study-reader.md`, `.claude/skills/harvest-workflow/` | Claude's calls answered by workflow agents in a Claude Code session: `next` for a harvest, `tie` for uses, comparisons and links, `conclude` for answers. Set aside, and used on 2026-12-21: see the decisions above |
+| `harness/forward.py`, `forward/` | copies the Study records a repository keeps of its own into a store, byte for byte, and lists what they name that no store holds. Code only. `forward/` holds CIRISHolon's account of going forward and its checklist |
 | `harness/conclude.py` | draws a study's answer from its statements, with the evidence under each point |
 | `harness/page.py`, `harness/studies.json` | builds the data behind the page. `studies.json` says which reports belong to which study |
 | `docs/` | the page: missions and fields first, then studies, then how each statement was checked |
 | `harness/timeline.py` | puts everything a harvest has a time for in one list, in order |
-| `harness/store.py` | keeps records as files, with their unsigned rows |
+| `harness/store.py` | keeps records as files, with their unsigned rows. `also.json` names the stores a store's records stand on |
 | `fields/FIELD/SOURCE/` | what one harvest found: its collector, evidence, experiments and reruns |
 | `design/` | working papers, the draft Constitution entry, the outside review |
 
@@ -187,9 +228,10 @@ python3 harness/survey.py fields/nature/holon
 python3 harness/path.py fields/nature/holon M4
 python3 harness/ledger.py fields/nature/holon M4
 harness/.venv/bin/python harness/bank.py fields/nature/holon
+python3 harness/forward.py fields/nature/holon-forward
 ```
 
-None of these needs the network or costs money. The last four work from the local copy of CIRISHolon and what was listed from it. To make the environment: `uv venv --python 3.12 harness/.venv`, then
+None of these needs the network or costs money. The last five work from the local copy of CIRISHolon and what was listed from it. To make the environment: `uv venv --python 3.12 harness/.venv`, then
 `uv pip install --python harness/.venv/bin/python --require-hashes --only-binary :all: -r harness/requirements.txt`.
 
 - Anything that builds or runs for long goes through the machine's scheduler: `grace-sched run --peak GB -- COMMAND`. Put no
@@ -205,6 +247,11 @@ None of these needs the network or costs money. The last four work from the loca
   `run NAME FOLDER --cap DOLLARS`. An answer is kept under its prompt, so a run that is stopped asks nothing twice. They need
   `harness/.venv/bin/python`, and so does `bank.py`. `again.py price NAME` and `again.py run NAME --cap DOLLARS` look again at
   what a run of one of the three refused, and are paid the same way.
+- By workflow, `harness/.venv/bin/python harness/wf.py next NAME --store STORE --cap DOLLARS` runs a harvest, and
+  `wf.py tie TOOL NAME FOLDER --foreign STORE` runs `uses`, `stakes` or `links`. Both take `--claude MODEL` and
+  `--no-other-maker`. Each writes a script for the calls that wait: launch it with the Workflow tool, and run the same command
+  again when it has finished, until it says that nothing waits. The skill `harvest-workflow` says how. The agents cost no
+  money: their tokens count against the plan the session is signed in to.
 - `flow.py run` and `batch.py run` spend money. `flow.py price` gives the cost of a direct run without a call. State it first, and set `--cap`. Claude writes and checks, called at Anthropic
   with the key kept for Study (`STUDY_ANTHROPIC_KEY` or `~/.study_ant_key`). The challenger and the third go through
   OpenRouter (`OPENROUTER_API_KEY` or `~/.openrouter_key`). Never print a key, copy it or write it to a file.

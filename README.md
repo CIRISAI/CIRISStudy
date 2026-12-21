@@ -4,8 +4,10 @@
 
 CIRISStudy exists so that a claim has grounds, a step has permission, and a person can always say stop.
 
-*This is a draft. The process grew out of a working project, but no study has gone through all eleven steps as written.
-The record format has a checker that runs. It isn't frozen.*
+*This is a draft. The process grew out of a working project. CIRISHolon reports that six of its registrations went
+through the eleven steps in order on 2026-12-18 and 2026-12-19, and that five of the steps asked too little. The steps
+were amended from that account on 2026-12-21. Study hasn't checked the account against the records. The record format
+has a checker that runs. It isn't frozen.*
 
 ## Five rules
 
@@ -48,6 +50,7 @@ That needs Python and nothing else.
 | [`format/`](format/FORMAT.md) | the record format, its checker, and real findings written in it |
 | [`harness/`](harness) | the workflow that writes and challenges records, and the store that keeps them |
 | [`fields/`](fields) | what each harvest has found so far |
+| [`forward/`](forward) | CIRISHolon's account of going forward, and its checklist, copied with where they came from |
 | [`docs/`](docs) | the page for exploring it: <https://cirisai.github.io/CIRISStudy/> |
 | [`CREDITS.md`](CREDITS.md) | whose ideas these are, and which credits have been checked |
 | [`design/`](design) | the working papers: what's missing, what exists already, and an outside review |

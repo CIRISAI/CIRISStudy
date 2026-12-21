@@ -36,4 +36,6 @@ means the linked page or summary was opened, and not the person's own work.
 
 The process grew in [CIRISHolon](https://github.com/CIRISAI/CIRISHolon), whose mistakes are the lines in italics.
 GPT-6.3 Astra reviewed the design, and its review is kept whole in [`design/ASTRA_REVIEW.md`](design/ASTRA_REVIEW.md).
+The six additions to the format of 2026-12-21, and the lines added to the steps that day, come from CIRISHolon's
+[`study/proposal/`](https://github.com/CIRISAI/CIRISHolon/tree/main/study/proposal), read in whole at `0aa4577b`.
 Claude drafted these pages with Eric Moore, who decides what they say.

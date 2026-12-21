@@ -1,6 +1,7 @@
 # The harvest
 
-*How work that has already been done becomes records. It's under way on the first field, CIRISLock.*
+*How work that has already been done becomes records. It began on the first field, CIRISLock. By 2026-12-21 it had read
+CIRISHolon, RATCHET, coherence-ratchet and CIRISOntology.*
 
 Most findings were never written down as findings. They sit in commits, test runs, reviews and logs. The harvest goes
 back to that original record and brings them out, with their evidence attached.
@@ -71,7 +72,11 @@ note of where it came from.
    Then harvest again, because sorting shows what's missing.
 3. **Automate the lessons.** Each one becomes a check that can refuse a plan. Where that can't be done, the record
    says why.
-4. **Go forward.** The same steps, records and checks then run new work from the task graph in CIRISHolon.
+4. **Go forward.** The same steps, records and checks then run new work from a repository's plan: a task graph, a
+   roadmap or its open issues. The records made at the time go in the repository's own forward store
+   (`study/forward/<experiment>/records/`), beside copies of the older records they stand on (`cited/`), with a list
+   made by code of the older records that need another look (`NEEDS_ANOTHER_LOOK.tsv`) and a folder holding both
+   that the checker reads (`held/`). [`PROCESS_FORWARD.md`](forward/PROCESS_FORWARD.md) says how each step was run.
 
 ## Where things are kept
 
@@ -87,3 +92,8 @@ A field has a folder under [`fields/`](fields), and records are kept in a store 
 
 The last two are made from the records and `files.jsonl`, so they can be thrown away and made again. A row still needs an author, a time,
 a scope and a composite signature (CC 2.6.1.7).
+
+A store may stand on others. `also.json` in a store names them, by their paths from it. A record or a file one of them holds counts
+as held, and a row one of them has made counts as made already. That is how a repository's forward records are kept here without a
+second copy of the harvested records they rest on: `harness/forward.py` takes them in byte for byte, and
+`fields/nature/holon-forward/` is the first.
