@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.sky_forecast.s11_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-25T23:28:37-05:00",
+  "harvested": "2026-12-21",
+  "says": "The switch from outcome (a) to (b) falls between 25 and 40 Mpc/h. The plan expected it between 40 and 100. R = 25 passes on statistics (z_s = 23) but fails the binarization control (t_corr = 0.5-0.9), so it is withdrawn. What is left is a conditional GO at R = 10-15 only.",
+  "about": {
+    "what": "method",
+    "name": "go/no-go verdict"
+  },
+  "when": "CIRISOntology, scratchpad.sky_forecast, on record 2026-07-25. Leading-order mocks the author generated. The plan expected (a) at R <= 40 and (b) at R >= 100. The GO holds only if a real-data design jointly forward-models the spatial filter, the median split and Poisson sampling and shows the residual is below the signal. The report says this is not automatic: matched sampling leaves 26-136% of the GAP at t = 4.5-11.3.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b08549ca6dc145413b0d4d8b2619530b7f6fe9139f01604c30c0f1eddb115c05"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/SKY_FORECAST_RESULTS.md",
+          "at": "line 342"
+        }
+      },
+      "how": "the report says: **`R = 25` is withdrawn**:\n  > it passes on statistics (`z_s = 23`) and fails the binarization control (`t_corr = 0.5–0.9`)."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.sky_forecast S11",
+    "label": "section"
+  }
+}

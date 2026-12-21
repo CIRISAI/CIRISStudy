@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.sky_forecast.s19",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-25T23:28:37-05:00",
+  "harvested": "2026-12-21",
+  "says": "With 10 realisations, Poisson sampling of the exact-zero F0 field at R = 10 shifts E more as the density falls, monotonically, at t = 12-31. F7 survives, and the earlier 3-realisation null is retracted as under-powered. At R = 10 a product-state WHITE base also fires (max |t| = 33.6 vs 31.4 for F0), which the report attributes to post-sampling smoothing. Only at R = 25 is the effect shown to need pair structure (WHITE t = 1.4, F0 t = 11.0).",
+  "about": {
+    "what": "instrument",
+    "name": "Poisson shot-noise gate"
+  },
+  "when": "CIRISOntology, scratchpad.sky_forecast, on record 2026-07-25. N = 384, L = 768, R = 10 (and R = 25 for the valve comparison), n̄ from 1e-2 to 1e-4 (h/Mpc)^3, three geometries",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b08549ca6dc145413b0d4d8b2619530b7f6fe9139f01604c30c0f1eddb115c05"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/SKY_FORECAST_RESULTS.md",
+          "at": "line 588"
+        }
+      },
+      "how": "the report says: **At `R = 10` both fire**, because there the post-sampling *smoothing*\n  — a cross-cell filter, which no no-creation theorem covers — dominates over the per-cell\n  channel."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.sky_forecast S19",
+    "label": "section"
+  }
+}
