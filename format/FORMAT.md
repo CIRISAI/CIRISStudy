@@ -168,7 +168,8 @@ Three rules for whoever counts what is for a record and what is against it. `stu
 tools do, and each rule comes from a count they got wrong.
 
 - **A `qualifies` from a statement grounded on a proof or a run narrows the claim; it is support with a scope, never counted
-  against.** `corrects` and `contradicts` count against.
+  against.** `corrects` and `contradicts` count against. A `corrects` to a record that already carries the correction is
+  historical context, and does not count against it.
 - **A `tests` link from a `question` held open is an owed test of the record it names.** It lends that record nothing: no
   proof or run of the question's counts toward it, and it turns nothing against it.
 - **`replaces` runs from a record of a frozen plan to a record of the draft it replaced.** A record of a replaced draft weighs

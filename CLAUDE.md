@@ -64,7 +64,7 @@ Decisions already made, so that they aren't reopened by accident:
   of answer, and a harvest's steps differ in those. Counted over ten harvests, it would have saved at most 2%.
 - A request in a batch is the request a direct call makes, and a test compares the two.
 - A `corrects` link may point at a record that also reflects the correction: the correction was carried back into it, and
-  the link becomes historical context. Decided by the research lead on 2026-12-21.
+  the link becomes historical context. It does not count against that record. Decided by the research lead on 2026-12-21.
 
 ## Resolution and search
 
@@ -155,8 +155,8 @@ Where it stands on 2026-12-21:
 - The two readers here refused much less than on CIRISHolon. The first tied 11% to 32% of the pairs shown, where Sonnet tied
   38%, and the check refused 11% to 16% of those ties, where it refused 49%. With no third reader, 10% to 28% of the pairs shown
   became links, against 10% on CIRISHolon before its second look. The models, the sources and the number of readers all
-  differ, so these counts can't say why. 39 links are contradictions. None has been read against its reports, and on
-  CIRISHolon none stood once both reports were read.
+  differ, so these counts can't say why. 39 links are contradictions. A review on 2026-12-21 read each against its reports,
+  and 7 stand. On CIRISHolon none stood once both reports were read. None of the review's advice on links is applied.
 - All 1,648 calls, in 12 runs, were answered by the model asked, and none had to be sent again. 167 calls to another maker were
   not made. The agents took in 35.2 million tokens, 2.5 million of them read from a cache, and gave out 1.5 million. Nothing was
   paid.
