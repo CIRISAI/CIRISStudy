@@ -146,7 +146,8 @@ Where it stands on 2026-12-21:
   tools for agent teams (`tools/evidence/`, `study/workflows/study-forward.js`) were read and not brought: they are in Node.
 - CIRISOntology was listed at `16273e22` into two fields, a draft split: Models, 22 experiments, and Nature, 85. The harvest
   kept 455 statements in Models and 1,619 in Nature. The 68 that waited, in 5 parts, were kept by the research lead on
-  2026-12-21, after a review: `design/REVIEW-2026-12-21.md`. They have no links or comparisons yet.
+  2026-12-21, after a review: `design/REVIEW-2026-12-21.md`. They have no links or comparisons yet: item 7 at the head of
+  that review says what waits and how to make them.
 - Links and comparisons were written, two readers each: Ontology Nature 562 links and 531 comparisons, Ontology Models 78 and
   104, RATCHET Conduct 274 and 24, RATCHET Models 40 and 91, RATCHET Agreement 27 links. Agreement has no plan to compare. No
   use was written: neither repository keeps a task graph, and `uses.py` needs questions (`questions.json`).
@@ -158,10 +159,11 @@ Where it stands on 2026-12-21:
   differ, so these counts can't say why. 39 links were kept as contradictions and 30 as corrections. A review on 2026-12-21
   read each against its reports, and so did a second reading the same day. The two agree on 64, and what they agree on is on
   record beside each run, in `decided.json`: 21 links mended, 18 taken back, 15 corrections marked as historical context. No
-  link file was changed or removed, so a count has to read the decisions, and `harness/retie.py against` does. 15 links now
-  count against 13 records, and 5 of them wait for the research lead. In the CIRISHolon store 13 links count against 10
-  records. One reader read them: 2 stand, and 11 wait with that reading's advice. Every reading is one maker's.
-  `design/LINKS-2026-12-21.md` is the account.
+  link file was changed or removed, so a count has to read the decisions, and `harness/retie.py against` does. 16 links then
+  waited for the research lead: 5 here, and 11 of the 13 that counted against a record in the CIRISHolon store, which one
+  reader had read. The lead took the second reading's advice on all 16 the same day. 12 links now count against 11 records
+  here, and 2 against 2 in the CIRISHolon store. One of the 12 was written by that decision: no run had proposed it. No link
+  waits. Every reading is one maker's. `design/LINKS-2026-12-21.md` is the account.
 - All 1,648 calls, in 12 runs, were answered by the model asked, and none had to be sent again. 167 calls to another maker were
   not made. The agents took in 35.2 million tokens, 2.5 million of them read from a cache, and gave out 1.5 million. Nothing was
   paid.
@@ -206,7 +208,7 @@ it to a document. Proposed for the second: no.
 | `harness/survey.py`, `harness/path.py` | the coarse pass and the path: a card for each document, and the documents that lead to each question of a repository's plan. Code only |
 | `harness/ledger.py` | for each question: the experiments on its path, the reports read, and the statements, ties and rules on record. Code only |
 | `harness/bank.py` | says whether an experiment can be banked the day it ends: seven things, looked for by code, and which of them it lacks |
-| `harness/uses.py`, `harness/stakes.py`, `harness/links.py` | write `use`, `comparison` and `link` records from harvested statements. Three readers each, with planted mistakes. Direct calls, paid. `--no-other-maker` leaves the third out, a person's decision kept in the plan |
+| `harness/uses.py`, `harness/stakes.py`, `harness/links.py` | write `use`, `comparison` and `link` records from harvested statements. Three readers each, with planted mistakes. Direct calls, paid. `--no-other-maker` leaves the third out, a person's decision kept in the plan. `links.py --after RUN` shows a later run only the pairs no reader was shown |
 | `harness/again.py` | the second look at what a later reader of those three refused. A senior reader answers the objection from the report, the two later readers read again with the report, and what is refused twice waits for a person. Direct calls, paid |
 | `harness/retie.py` | what was decided about a run's links after it ended, and the links that count against a record. Code only |
 | `harness/compare.py` | gives another challenger the statements an earlier run's challenger judged |
