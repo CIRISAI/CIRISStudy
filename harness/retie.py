@@ -204,6 +204,23 @@ def against(folder):
     return out, context, back
 
 
+def order(folder):
+    """{link id: the statement its reason calls "A"}. A link keeps from, to and a reason. The reason names the two statements A and
+    B, as the readers were shown them, and the record does not keep which was which. The run that wrote the link does, in its
+    ties.json. A link is listed here only where a tie of a run on this store makes that very link: the same id, the same reason."""
+    recs, here, out = Store(Path(folder) / "store").records, Path(folder).resolve(), {}
+    for f in sorted((HERE / "runs").glob("*/ties.json")):
+        p = json.loads((f.parent / "plan.json").read_text(encoding="utf-8"))
+        if "folder" not in p or folder_of(p).resolve() != here:
+            continue
+        for x in json.loads(f.read_text(encoding="utf-8")):
+            if x.get("tied") and x.get("way") in ("a_to_b", "b_to_a") and x.get("relation") in links.RELATIONS:
+                i = links.record(x)["id"]
+                if recs.get(i, {}).get("because") == x["because"]:
+                    out[i] = x["a"]
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="what", required=True)

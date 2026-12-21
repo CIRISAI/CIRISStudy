@@ -232,6 +232,63 @@ with tempfile.TemporaryDirectory() as t:
     say(all(r["payload"]["evidence_refs"][1] in s.files for r in s.rows), "each row names its experiment")
     say("not waiting" in go(flow.decide, argparse.Namespace(decisions=dec), d), "a decision can't be made twice")
 
+    # The page's data: page.py, from this run's working state and its store. Nothing is asked of a model.
+    def the_page():
+        import page
+        stood = [k for k, v in pile.items() if k.startswith(fake.stands) and v == "disputed"]
+        settle({"runs": {d.name: {"keep": stood, "refuse": {}}}})              # a person keeps a statement the models still disputed
+        known = [json.loads(x) | {"kind": "experiment"} for x in (store / "files.jsonl").read_text().splitlines()]
+        (store / "files.jsonl").write_text("\n".join(map(json.dumps, known + [{"digest": flow.digest(REPORT.encode()), "kind": "report", "at": "R.md"}])) + "\n")
+        real = page.RUNS, page.FIELDS, page.OUT, page.topics
+        page.RUNS, page.FIELDS, page.OUT, page.topics = Path(t), Path(t) / "fields", Path(t) / "out", lambda S: {"meta": {}, "missions": [], "studies": []}
+        read = lambda f: json.loads((page.OUT / f).read_text(encoding="utf-8"))
+        try:
+            go(page.main, ["r"])
+            one, past = read("index.json"), read("history.json")
+            X = {x["id"]: x for s in one["studies"] for x in s["says"]}
+            waits = [k for k, v in pile.items() if k.startswith(fake.lost)]
+            say(len(X) == len(pile) and all(X[k]["pile"] == v for k, v in pile.items()) and {X[k]["conf"] for k in waits} == {"person"} and not any("decided" in X[k] for k in waits + keep + plain),
+                "the page shows every statement of the run. What is disputed needs a person, and what the checks agree on shows no decision")
+            say(X[stood[0]]["conf"] == "kept" and X[stood[0]]["decided"]["keep"] and X[stood[0]]["pile"] == "disputed" and past[stood[0]]["past"][-1]["step"] == "decided",
+                "a statement a person kept over a dispute is shown as kept by a person, with no confidence set for it")
+            say(X[no[0]]["conf"] == "out" and X[no[0]]["decided"]["why"] == "x" and not X[no[0]]["decided"]["keep"], "one a person left out is shown as left out, with the reason")
+            gate = {g["id"]: g for g in one["gates"]}
+            say(gate["disputed"]["is"] == "you" and gate["disputed"]["why"].startswith("%d statements still disputed, and a person has decided 2" % len(waits)) and gate["quotes"]["is"] == "yes" and gate["files"]["is"] == "yes",
+                "the count of disputes is of those that still wait, and says how many a person decided")
+            say(one["runs"][0]["who"]["outside"] != "not asked" and "carried" not in one and "carried" not in one["runs"][0], "a run with its working state here is read from it, and nothing is carried")
+            (d / "progress.sqlite").rename(Path(t) / "aside.sqlite")
+            said = go(page.main, ["r"])
+            two = read("index.json")
+            held = sum(x["id"] in flow.Store(store).bytes for x in X.values())
+            say(all(one[k] == two[k] for k in ("studies", "files", "gates", "news")) and read("history.json") == past and two["runs"] == [one["runs"][0] | {"carried": one["built"]}],
+                "without a run's working state, the page says of it what the page data built before said, and marks the run as carried")
+            say(two["carried"] == {"runs": {"r": one["built"]}, "statements": len(X), "held": held} and 0 < held < len(X) and "%d of those are in a store" % held in said and "WRONG" not in said,
+                "each carried statement that the store holds is held beside its record and its row there, and the count is given")
+            b = (store / "records" / (keep[0] + ".json")).read_bytes()
+            (store / "records" / (keep[0] + ".json")).write_bytes(b.replace(b"lost its count", b"kept its count"))
+            say("%s: what the page carries for it is not the record the store holds" % keep[0] in go(page.main, ["r"]), "a carried statement that is not the store's record is named")
+            (store / "records" / (keep[0] + ".json")).write_bytes(b)
+            go(page.main, ["r"])
+            try:
+                go(page.main, ["r", "another"]); refused = ""
+            except SystemExit as e:
+                refused = str(e)
+            say("nothing in the page data to carry: another" in refused, "a run with no working state and nothing built before is refused, and never left out in silence")
+            (Path(t) / "aside.sqlite").rename(d / "progress.sqlite")
+            x = read("index.json")
+            x["runs"] = [x["runs"][0] | {"id": "earlier"}]
+            for s in x["studies"][:1]:
+                s["says"] = [y | {"run": "earlier"} for y in s["says"]]
+            (page.OUT / "index.json").write_text(json.dumps(x), encoding="utf-8")
+            try:
+                go(page.main, ["earlier", "r"]); refused = ""
+            except SystemExit as e:
+                refused = str(e)
+            say("was read by earlier, whose working state is not here, and by r, whose is" in refused, "a report read by a run that is here and by one that is not is refused: the page needs both, or neither")
+        finally:
+            page.RUNS, page.FIELDS, page.OUT, page.topics = real
+    the_page()
+
 # The real ask(), with a stand-in for the provider.
 real_claude, M = flow.claude, ("claude-x", 1.0, 1.0, 10, "low")
 
@@ -497,6 +554,8 @@ say(wrong(rests_on=good["rests_on"][:2] + [point("It passed 36 of 40.", "a.1")])
 say(wrong(answer="word " * 60) and wrong(answer="We think so.") and wrong(rests_on=good["rests_on"][:2]), "too long, too thin, or speaking as \"we\" is refused")
 topic = {"id": "t", "asks": "Does it pass?"}
 say(conclude.seal(topic, says) != conclude.seal(topic, {**says, "a.2": {**says["a.2"], "says": "It failed twice."}}), "a conclusion shows when a statement under it has changed")
+say(set(conclude.study({"topics": [{"id": "t", "reports": ["a"]}], "studies": [{"id": "a", "date": "2026-12-01", "says": [{"id": c, "conf": c} for c in ("low", "kept", "out", "person", "checking")]}]}, "t")[1]) == {"low", "kept"},
+    "an answer is drawn from what a person kept, and never from what a person left out or what still waits")
 real, calls = flow.ask, []
 def stand_in(log, i, step, *rest):
     calls.append(step)
@@ -720,6 +779,52 @@ with tempfile.TemporaryDirectory() as t:
         "with the other maker left out by a person, the steps go to their end with nothing paid, the plan says so, and the run says another maker read nothing")
     say(skipped and len({r["call"] for r in skipped}) == len(skipped) and not [r for r in lines2 if r.get("step") == "outside" and r["event"] in ("start", "end")] and str(t / "e") in wf.OFF,
         "each call that was not made is logged once as skipped, and never as a call that was made or answered")
+
+    # A run's working state made again from its log: replay.py. No call is made.
+    def made_again():
+        import replay, shutil
+        go(flow.decide, argparse.Namespace(decisions=None), t / "e")
+        made, asked_again = replay.replay(t / "e", t / "again"), []
+        flow.ask = lambda *a, **k: asked_again.append(a)
+        try:
+            values = lambda f: {i: flow.graph(None, f, flow.opened(f)).get_state(flow.conf(i)).values for i in [x[0] for x in plan2["parts"]] + [x[1] + "+" + x[2] for x in json.loads((t / "e" / "plan.json").read_text())["planted"]]}
+            first, second = values(t / "e"), values(made["folder"])
+        finally:
+            flow.ask = real_ask
+        say(first == second and len(first) > len(plan2["parts"]) and made["given"] == made["calls"] > 0 and made["skipped_again"] == made["skipped"] == len(skipped) and not asked_again,
+            "made again from its log, a run's working state is the state the run left, part by part, with every answer given back once and no call made")
+        say(made["kept"] == len(flow.Store(store).bytes) > 0 and made["decisions"] > 0 and made["statements"] == len(piles(t / "e")) and (made["folder"] / "report.json").read_bytes() == (t / "e" / "report.json").read_bytes(),
+            "its decisions are made again too: what it keeps is the store's records, byte for byte, and its report is the run's report")
+        when = {c.created_at[:19] + "Z" for i in first for c in flow.graph(None, made["folder"], flow.opened(made["folder"])).get_state_history(flow.conf(i))}
+        say(when <= {r["at"] for r in lines2} | {r["at"] for r in map(json.loads, (t / "e" / "attempts.jsonl").read_text().splitlines())}, "each step made again is dated from the log, and not from the clock")
+        def tried(change):
+            src = t / ("try%d" % len(list(t.glob("try*")))) / "e"
+            shutil.copytree(t / "e", src, ignore=shutil.ignore_patterns("progress.sqlite*", "kept", "workflow"))
+            change(src)
+            try:
+                replay.replay(src, src.parent / "out")
+            except SystemExit as e:
+                return str(e)
+        def other_answer(src):
+            rows = [json.loads(x) for x in (src / "attempts.jsonl").read_text().splitlines()]
+            r = next(x for x in rows if x["event"] == "end" and x.get("step") == "write" and "answer" in x)
+            r["answer"] = json.dumps(wf.obj(r["answer"])).replace("lost its count", "kept its count")
+            (src / "attempts.jsonl").write_text("".join(json.dumps(x) + "\n" for x in rows))
+        say(tried(lambda src: None) is None and "can't be made again from its log" in (tried(other_answer) or ""), "a log whose answer was changed can't be made into a state: the calls that follow are not the calls it holds")
+        def other_report(src):
+            (src / "report.json").write_text((src / "report.json").read_text().replace("lost its count", "kept its count"))
+        def other_code(src):
+            (src / "plan.json").write_text(json.dumps(json.loads((src / "plan.json").read_text()) | {"flow": "0" * 64}))
+        say("is not the report.json in the repository" in (tried(other_report) or "") and "made with another flow.py" in (tried(other_code) or ""),
+            "a run whose report is not what its log gives is refused, and so is one made with another flow.py")
+        was_runs, replay.RUNS = replay.RUNS, t / "home"
+        try:
+            shutil.copytree(t / "e", t / "home" / "e", ignore=shutil.ignore_patterns("progress.sqlite*", "kept", "workflow"))
+            out1, out2 = go(replay.main, ["e"]), go(replay.main, ["e"])
+        finally:
+            replay.RUNS = was_runs
+        say("progress.sqlite is written" in out1 and "Nothing is done" in out2 and values(t / "home" / "e") == first, "replay.py NAME puts the state in the run's folder, and leaves a run alone that has one")
+    made_again()
 
 with tempfile.TemporaryDirectory() as t:
     t = Path(t)
@@ -1137,6 +1242,9 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements of d
                 "the run's log keeps each decision, with who made it and the digest of the link it is about, and the links taken back can be listed")
             out = go(retie.run, "n", True)
             say("0 links written, 0 decisions logged" in out and len(events()) == 2 and Store(f / "store").bytes == st.bytes, "applied again, nothing is written and nothing is logged twice")
+            shown_as, way = retie.order(f), {links.record(x)["id"]: x["way"] for x in json.loads((d / "ties.json").read_text()) if x["tied"]}
+            say(set(shown_as) == {k1["id"], k2["id"]} and all(shown_as[k["id"]] == k["from" if way[k["id"]] == "a_to_b" else "to"]["record"] for k in (k1, k2)) and len(set(way.values())) == 2,
+                "which statement a link's reason calls A is read from the run's own ties: the one it points from where the tie ran A to B, and the one it points at where it ran B to A. A link a decision wrote has no such tie")
             out = go(links.run, argparse.Namespace(name="n", folder=str(f), foreign=str(far), seed=5, cap=1.0, no_other_maker=True), d, f)
             say(names("n") == kept_before and Store(f / "store").bytes == st.bytes and "decided after the run, in decided.json: mend 1, withdraw 1" in out,
                 "made again, the run keeps what its readers let stand, the store keeps the mended link, and the status says what was decided since")

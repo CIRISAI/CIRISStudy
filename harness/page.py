@@ -6,7 +6,13 @@
 Studies come from the stores under fields/. Statements, and everything that happened to them, come from the harvest runs named, in
 the order they were made. Where two runs finished the same part, the later one gives the statements and the earlier one their past.
 
-    docs/data/index.json     the missions, the studies under them, the reports, their files, the statements and the runs
+A run's working state (runs/NAME/progress.sqlite) is not in the repository. Where a run named has none on this machine, what the page
+data already built says of it is carried: its figures, its statements and their past, as they are. replay.py makes a run's state again
+from its log, where the log is kept. What is carried is held beside the stores: a carried statement that a store holds has to be the
+record there, with the row there. The page says which runs were carried, and from the data built when.
+
+    docs/data/index.json     the missions, the studies under them, the reports, their files, the statements and the runs. A statement
+                             that a link on record counts against carries those links, each with how it was read (retie.py against)
     docs/data/history.json   for each statement: how it was first put, who checked it, what they said, how it was mended
     docs/data/news.json      when this was written, and what finished; small, so an open page can ask for it again
 """
@@ -18,9 +24,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import conclude
 import flow
+import retie
 from store import Store
 
 OUT = HERE.parent / "docs" / "data"
+RUNS = HERE / "runs"
+FIELDS = HERE.parent / "fields"
+PLAN = HERE / "studies.json"
 WORDS = {"reader's test": "test", "reference": "code", "old reference": "code", "old page": "page"}
 NAMES = {"claude-sonnet-5-5": "Sonnet 5.5", "claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "openai/gpt-6.3-astra": "GPT-6.3 Astra"}
 EMPTY = set()                               # experiments that were read and had no finding in them, such as a plan
@@ -94,16 +104,30 @@ def walk(app, run, part, recs, past, who):
     return recs, past, before
 
 
-def runs_of(names):
-    """Each run's own figures, and for each part the last run that finished it."""
+def runs_of(names, was=None):
+    """Each run's own figures, and for each part the last run that finished it. A run with no working state here is carried from was,
+    the page data already built."""
     runs, last, first = [], {}, {}
+    old = {r["id"]: r for r in (was or {}).get("runs", [])}
+    gone = [n for n in names if not (RUNS / n / "progress.sqlite").exists()]
+    if [n for n in gone if n not in old]:
+        raise SystemExit("no working state here, and nothing in the page data to carry: %s. replay.py makes a run's state again from its log" % ", ".join(n for n in gone if n not in old))
     for name in names:
-        d = HERE / "runs" / name
+        d = RUNS / name
+        if name in gone:
+            runs.append({**old[name], "carried": old[name].get("carried", was["built"]), "_outside": {}, "_decided": {}})
+            continue
         p = json.loads((d / "plan.json").read_text(encoding="utf-8"))
+        if p.get("from") in gone:
+            raise SystemExit("%s starts from %s, whose working state is not here. The page needs both, or neither" % (name, p["from"]))
         log = flow.Log(d, p["cap"])
         app = flow.graph(log, d, flow.opened(d))
         who = {k: NAMES.get(m[0] if isinstance(m, list) else m, str(m)) for k, m in p["models"].items()}
-        ends = [e for e in log.read() if e["event"] == "end"]
+        by = p.get("by", {})
+        if str(by.get("others", "")).startswith("not asked"):       # a person's decision, kept in the plan
+            who["outside"] = "not asked"
+        events = log.read()
+        ends = [e for e in events if e["event"] == "end"]
         cost = collections.Counter()
         for e in ends:
             cost[e.get("step", "other")] += e.get("cost") or 0
@@ -128,9 +152,11 @@ def runs_of(names):
                 outside[k] = [said(x) for x in v["problems"] if isinstance(x, dict) and x.get("record") == k]
         mine = [app.get_state(flow.conf(x[0])).values for x in p["parts"]]
         read = [len(outside) + sum(v.get("ext_n") or 0 for v in mine), sum(x["serious"] for L in outside.values() for x in L) + sum(len(flow.serious(v.get("ext_first"))) for v in mine)]
+        tokens = [e["tokens"] for e in ends if isinstance(e.get("tokens"), list) and len(e["tokens"]) == 2]
         runs.append({"id": name, "field": p["field"], "from": ends[0]["at"], "to": ends[-1]["at"], "cap": p["cap"], "cost": round(sum(cost.values()), 2), "steps": {k: round(c, 2) for k, c in cost.most_common()},
                      "calls": len(ends), "parts": len(p["parts"]), "done": len(done), "planted": planted, "outside": read,
-                     "who": who, "again": p.get("from"), "_outside": outside})
+                     "who": who, "again": p.get("from"), "by": {k: by[k] for k in ("claude", "others") if k in by}, "tokens": [sum(t[0] for t in tokens), sum(t[1] for t in tokens)],
+                     "_outside": outside, "_decided": {e["row"]: e["at"][:10] for e in events if e["event"] == "decision"}})
     return runs, last, first
 
 
@@ -141,18 +167,28 @@ def statements(runs, last, first):
         recs, past, v = walk(app0, name, part, None, None, who0)
         if app0 is not app:
             recs, past, v = walk(app, name, part, recs, past, who)
-        seen = next(r["_outside"] for r in runs if r["id"] == name)
+        seen, at = next((r["_outside"], r["_decided"].get(part)) for r in runs if r["id"] == name)
+        told = v.get("decision") or {}
         for n, r in enumerate(recs):
             i, p = r["id"], r["grounds"][1]["ref"]["place"]
             h = past[n]
             if i in seen:
                 h = h + [{"step": "outside", "by": who.get("outside", "GPT-6.3 Astra"), "at": h[-1]["at"], "said": seen[i]}]
+            # What the checks agree on is kept and nobody is asked. A person's decision shows where it went past them, or left a statement out.
+            decided = {"keep": False, "why": told["refuse"][i], "at": at} if i in (told.get("refuse") or {}) else {"keep": True, "at": at} if v["piles"][i] != "agreed" and i in (told.get("keep") or []) else None
+            if decided:
+                h = h + [{"step": "decided", "by": "a person", **decided}]
             history[i] = {"past": h, "sides": [{k: x.get(k) for k in ("what", "for", "against")} for x in v.get("sides") or [] if x.get("record") == i]}
-            out[r["grounds"][0]["ref"]["file"]["value"]].append({
-                "id": i, "says": r["says"], "when": r["when"].split(". ", 1)[-1], "strength": r["strength"], "kind": r["kind"], "run": name, "full": r["when"],
-                "quote": r["grounds"][1]["how"].replace("the report says: ", "", 1), "line": int(p["at"].split()[-1]), "pile": v["piles"][i],
-                "mended": sum(x["step"] == "mended" for x in h), "outside": sum(x["serious"] for x in seen[i]) if i in seen else next((sum(x["serious"] for x in y["said"]) for y in reversed(h) if y["step"] == "outside"), None), "_row": r})
+            out[r["grounds"][0]["ref"]["file"]["value"]].append(shown_of(r, name) | {"pile": v["piles"][i],
+                "mended": sum(x["step"] == "mended" for x in h), "outside": sum(x["serious"] for x in seen[i]) if i in seen else next((sum(x["serious"] for x in y["said"]) for y in reversed(h) if y["step"] == "outside"), None),
+                **({"decided": decided} if decided else {}), "_row": r})
     return out, history
+
+
+def shown_of(r, run):
+    """What the page shows of a statement's own record."""
+    return {"id": r["id"], "says": r["says"], "when": r["when"].split(". ", 1)[-1], "strength": r["strength"], "kind": r["kind"], "run": run, "full": r["when"],
+            "quote": r["grounds"][1]["how"].replace("the report says: ", "", 1), "line": int(r["grounds"][1]["ref"]["place"]["at"].split()[-1])}
 
 
 def again(e):
@@ -163,7 +199,10 @@ def again(e):
 
 def confidence(x, e):
     """How far the chain behind a statement reaches. A disagreement stops it: between the same makers' models it goes to a person, and
-    from another maker it's checked against the report first."""
+    from another maker it's checked against the report first. Where a person has decided, the page says that and sets no confidence:
+    the checks did not settle it."""
+    if x.get("decided"):
+        return "kept" if x["decided"]["keep"] else "out"
     if x["pile"] != "agreed":
         return "person"
     if x["outside"]:
@@ -173,12 +212,17 @@ def confidence(x, e):
     return ("low", "medium", "high")[(again(e) == "passed") + (x["outside"] == 0)]        # run again with nothing failing, and two makers agreeing
 
 
-def reports(told):
-    out, files, store_bad, rows, quotes = [], {}, [], 0, [0, 0]
-    for store in sorted((HERE.parent / "fields").glob("*/*/store")):
+def reports(told, was=None, gone=None):
+    """Every report listed in a store, with the statements drawn from it. gone is {run: field} for the runs with no working state here:
+    what was (the page data already built) says of their reports is carried, and held beside the store."""
+    out, files, store_bad, rows, quotes, carried, gone = [], {}, [], 0, [0, 0], {"statements": 0, "held": 0}, gone or {}
+    before = {(s["field"], s["source"], s["id"]): s for s in (was or {}).get("studies", [])}
+    for store in sorted(FIELDS.glob("*/*/store")):
         field, source = store.parts[-3], store.parts[-2]
         known = {f["digest"]: f for f in map(json.loads, (store / "files.jsonl").read_text(encoding="utf-8").splitlines())}
-        store_bad += Store(store).check()
+        kept = Store(store)
+        store_bad += kept.check()
+        rowed = {r["payload"]["record"]: r["payload"] for r in kept.rows}
         by_path = collections.defaultdict(list)
         for d, f in known.items():
             for at in [f] + f.get("also", []):
@@ -189,6 +233,8 @@ def reports(told):
             if f["kind"] == "experiment":
                 here.append((d, json.loads((store / f["path"]).read_bytes())))
         mine = [x for d, _ in here for x in told.get(d[8:], [])]
+        counts = retie.against(store.parent)[0] if here else {}        # the links that count against a record, by FORMAT's rule
+        first = retie.order(store.parent) if counts else {}             # and which statement each one's reason calls "A"
         row = {}
         if mine:
             with tempfile.TemporaryDirectory() as t:
@@ -200,26 +246,42 @@ def reports(told):
                 row = {r["payload"]["record"]: r["payload"] for r in s.rows}
                 rows += len(row)
         for d, e in here:
-            refs = [("plan", "sha-256:" + p["sha256"]) for p in e["expected"]] if isinstance(e["expected"], list) else []
+            refs = [("plan", "sha-256:" + p["sha256"]) for p in e["expected"]] if isinstance(e.get("expected"), list) else []
             refs += [("what was read", "sha-256:" + e["object_sha256"])] if e.get("object_sha256") else []
             refs += [("test", by_path[t][-1]) for t in e["tests"] if by_path.get(t)]
             refs += [("report", "sha-256:" + e["report_sha256"])]
             for _, r in refs:
                 k = known[r]
                 files.setdefault(r, {"kind": WORDS.get(k["kind"], k["kind"]), "at": k.get("at") or k.get("path"), "repo": e["repo"], "commit": k.get("commit") or e["read_at"], "date": k.get("date", "")[:10]})
-            says = told.get(d[8:], [])
+            says = [{**{k: v for k, v in x.items() if k != "_row"}, "refs": row[x["id"]]["evidence_refs"], "row": {k: row[x["id"]].get(k) for k in ("type", "dimension", "score") if k in row[x["id"]]}} for x in told.get(d[8:], [])]
+            old = before.get((field, source, e["id"]))
+            lent = [x for x in old["says"] if x["run"] in gone] if old else []
+            if lent and says:
+                raise SystemExit("%s was read by %s, whose working state is not here, and by %s, whose is. The page needs both, or neither" % (e["id"], lent[0]["run"], says[0]["run"]))
+            if lent and old["digest"] != d:
+                raise SystemExit("%s has changed since the page data was built, and the working state of %s is not here to read it again" % (e["id"], lent[0]["run"]))
+            for x in lent:                          # a carried statement that a store holds is the record there, with the row there
+                carried["statements"] += 1
+                if x["id"] in kept.bytes:
+                    pay = rowed.get(x["id"], {})
+                    same = shown_of(json.loads(kept.bytes[x["id"]]), x["run"]).items() <= x.items() and x["refs"] == pay.get("evidence_refs") and x["row"] == {k: pay[k] for k in ("type", "dimension", "score") if k in pay}
+                    carried["held"] += same
+                    store_bad += [] if same else ["%s: what the page carries for it is not the record the store holds" % x["id"]]
+            says = says or [dict(x) for x in lent]
             if says:
                 text = flow.plain(flow.show(e, e["report"]))[0]
                 for x in says:
                     quotes[1] += 1
                     quotes[0] += flow.plain(x["quote"])[0].strip() in text
-            plans = e["expected"] if isinstance(e["expected"], list) else []
+            plans = e["expected"] if isinstance(e.get("expected"), list) else []
+            empty = e["id"] in EMPTY or bool(old and old["read"] and not old["says"] and field in gone.values())     # read, with no finding in it
             out.append({"id": e["id"], "field": field, "source": source, "asked": e["asked"][0].upper() + e["asked"][1:], "date": e.get("first_on_record", e["date"])[:10], "digest": d, "repo": e["repo"], "commit": e["read_at"], "report": e["report"],
                         "refs": [list(x) for x in dict.fromkeys(refs)], "planned": any(p["before_the_report"] for p in plans),
-                        "says": [{**{k: v for k, v in x.items() if k != "_row"}, "conf": confidence(x, e), "again": again(e), "refs": row[x["id"]]["evidence_refs"], "row": {k: row[x["id"]].get(k) for k in ("type", "dimension", "score") if k in row[x["id"]]}} for x in says],
-                        "_e": e, "read": bool(says) or e["id"] in EMPTY, "parts": [] if says else [f["words"] for f in e["findings"]]})
+                        "says": [{**x, "conf": confidence(x, e), "again": again(e)} | ({"against": [{"by": r["from"]["record"], "relation": r["relation"], "because": r["because"], "read": how, "a": first.get(r["id"])} for r, how in counts[x["id"]]]} if x["id"] in counts else {})
+                                 for x in says],
+                        "_e": e, "read": bool(says) or empty, "parts": [] if says else [f["words"] for f in e["findings"]]})
     out.sort(key=lambda s: (s["date"], s["field"], s["id"]))
-    return out, files, store_bad, rows, quotes
+    return out, files, store_bad, rows, quotes, carried
 
 
 def shown(repo, at, path):
@@ -300,20 +362,20 @@ def rounds(S):
 def concluded(t, mine, told):
     """A study whose answer was drawn from its statements by conclude.py. Its confidence is that of its weakest point, and a point has
     that of the best statement under it."""
-    says = {x["id"]: x["conf"] for s in mine for x in s["says"]}
+    order = ["low", "medium", "high"]
+    says = {x["id"]: x["conf"] if x["conf"] in order else "low" for s in mine for x in s["says"]}        # a statement a person kept has no confidence of its own: it counts as the lowest
     c = told.get(t["id"])
     t["conf"] = "drawn"
     if not c:
         return
     now = conclude.seal(*conclude.study({"topics": [t], "studies": mine}, t["id"]))
-    order = ["low", "medium", "high"]
     t["end"] = {k: c[k] for k in ("answer", "short", "status", "rests_on", "against", "next", "of", "said")} | {"by": [NAMES.get(x, x) for x in c["by"]], "behind": now != c["seal"]}
     t["conf"] = "person" if c["disputed"] else min((max((says.get(i, "low") for i in p["from"]), key=order.index) for p in c["rests_on"]), key=order.index)
 
 
 def topics(S):
     """Missions, and the studies under them. A study is a question and everything done about it, however many reports that took."""
-    plan = json.loads((HERE / "studies.json").read_text(encoding="utf-8"))
+    plan = json.loads(PLAN.read_text(encoding="utf-8"))
     told = json.loads(conclude.OUT.read_text(encoding="utf-8")) if conclude.OUT.exists() else {}
     left = {s["id"] for s in S}
     for m in plan["missions"]:
@@ -370,38 +432,56 @@ def gates(S, runs, store_bad, quotes):
     says = [x for s in S for x in s["says"]]
     used = {x["run"] for x in says}
     planted = [x for r in runs if r["id"] in used for x in r["planted"]]
-    got, odd, split = sum(x["seen"] for x in planted), sum(x["outside"] or 0 for x in says), sum(x["pile"] == "disputed" for x in says)
+    got, odd, split = sum(x["seen"] for x in planted), sum(x["outside"] or 0 for x in says), sum(x["conf"] == "person" for x in says)
+    unshown, settled = sum(x["outside"] is None for x in says), sum("decided" in x for x in says)
     done = sum(s["read"] for s in S)
     return [
         {"id": "files", "ask": "Is every file the one its record names?", "is": "no" if store_bad else "yes", "why": "%d problems found" % len(store_bad) if store_bad else "all %d reports match their fingerprints" % len(S)},
         {"id": "quotes", "ask": "Is every quote really in its report?", "is": "yes" if quotes[0] == quotes[1] else "no", "why": "%d of %d found word for word" % tuple(quotes)},
         {"id": "planted", "ask": "Does the checking catch mistakes planted on purpose?", "is": "yes" if planted and got == len(planted) else "no", "why": "%d of %d caught" % (got, len(planted)), "go": {"view": "runs", "run": runs[-1]["id"]}},
-        {"id": "outside", "ask": "Does a model from another maker agree?", "is": "no" if odd else "yes", "why": "%d serious objections across %d statements it was shown" % (odd, sum(x["outside"] is not None for x in says)), "next": "Each objection gets checked against the report.", "go": {"view": "say", "only": "checking", "topic": None}},
-        {"id": "disputed", "ask": "Is every dispute settled?", "is": "you" if split else "yes", "why": "%d statement%s still disputed" % (split, "" if split == 1 else "s"), "go": {"view": "needs"}},
+        {"id": "outside", "ask": "Does a model from another maker agree?", "is": "no" if odd else "later" if unshown else "yes",
+         "why": "%d serious objections across %d statements it was shown%s" % (odd, len(says) - unshown, ", and %d statements it was not shown" % unshown if unshown else ""), "next": "Each objection gets checked against the report.", "go": {"view": "say", "only": "checking", "topic": None}},
+        {"id": "disputed", "ask": "Is every dispute settled?", "is": "you" if split else "yes", "why": "%d statement%s still disputed%s" % (split, "" if split == 1 else "s", ", and a person has decided %d" % settled if settled else ""), "go": {"view": "needs"}},
         {"id": "harvested", "ask": "Have all the listed reports been read this way?", "is": "later", "why": "%d of %d so far" % (done, len(S)), "go": {"view": "fields"}},
         {"id": "signed", "ask": "Are the records signed?", "is": "later", "why": "none yet"},
     ]
 
 
 def main(names):
-    runs, last, first = runs_of(names)
+    was = json.loads((OUT / "index.json").read_text(encoding="utf-8")) if (OUT / "index.json").exists() else None
+    runs, last, first = runs_of(names, was)
+    gone = {r["id"]: r["field"] for r in runs if "carried" in r}
     told, history = statements(runs, last, first)
-    S, files, bad, rows, quotes = reports(told)
+    S, files, bad, rows, quotes, carried = reports(told, was, gone)
+    if carried["statements"]:
+        past = json.loads((OUT / "history.json").read_text(encoding="utf-8"))
+        lent = [x["id"] for s in S for x in s["says"] if x["run"] in gone]
+        if [i for i in lent if i not in past]:
+            raise SystemExit("history.json has nothing for a statement that is carried: " + ", ".join([i for i in lent if i not in past][:10]))
+        history.update({i: past[i] for i in lent})
     plan = topics(S)
     for s in S:
         s.pop("_e")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for r in runs:
-        r.pop("_outside")
+        r.pop("_outside"), r.pop("_decided")
     news = [{"at": r["to"], "what": "run", "run": r["id"], "field": r["field"], "done": r["done"], "parts": r["parts"], "says": sum(x["run"] == r["id"] for s in S for x in s["says"])} for r in runs]
     prompts = [{"name": n, "by": b, "text": t} for n, b, t in (
         ("Writing the statements", "writer", flow.taught(flow.WRITE, "write")), ("The simple check", "checker", flow.taught(flow.LOOK, "look")), ("The check for missing conditions", "checker", flow.taught(flow.CONDITIONS, "look")),
         ("Mending", "senior", flow.MEND), ("The challenge", "challenger", flow.taught(flow.CHALLENGE, "look")), ("Setting out both sides", "third", flow.SIDES))]
     OUT.mkdir(parents=True, exist_ok=True)
-    for f, x in (("index", {"built": now, "meta": plan["meta"], "missions": plan["missions"], "directions": directions(plan), "topics": plan["studies"], "studies": S, "files": files, "runs": runs, "gates": gates(S, runs, bad, quotes), "news": news, "lessons": flow.LESSONS, "prompts": prompts}), ("history", history), ("news", {"built": now, "news": news})):
+    index = {"built": now, "meta": plan["meta"], "missions": plan["missions"], "directions": directions(plan), "topics": plan["studies"], "studies": S, "files": files, "runs": runs, "gates": gates(S, runs, bad, quotes), "news": news, "lessons": flow.LESSONS, "prompts": prompts}
+    if gone:
+        index["carried"] = {"runs": {r["id"]: r["carried"] for r in runs if "carried" in r}, **carried}
+    for f, x in (("index", index), ("history", history), ("news", {"built": now, "news": news})):
         (OUT / (f + ".json")).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         print("%-13s %5d KB" % (f + ".json", (OUT / (f + ".json")).stat().st_size // 1024))
     print("%d studies, %d files, %d statements, %d rows, %d problems" % (len(S), len(files), sum(len(s["says"]) for s in S), rows, len(bad)))
+    if gone:
+        print("carried from the page data built before, for want of their working state: %d runs, %d statements. %d of those are in a store, each the record and the row there, and %d are in no store" % (
+            len(gone), carried["statements"], carried["held"], carried["statements"] - carried["held"] - sum("what the page carries" in b for b in bad)))
+    for b in bad[:40]:
+        print("  WRONG  " + b)
 
 
 if __name__ == "__main__":

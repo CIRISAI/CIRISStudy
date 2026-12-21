@@ -23,8 +23,16 @@ round that led there. From a round, each finding opens to what was done about it
 | low | It's argued and not tried, or a test no longer passes. |
 | none yet | Another maker's model objected, and the objection is still to be checked. |
 
-The records written on 2026-12-21 for CIRISOntology and RATCHET were read by models of one maker only, so none of them can be high. They
-are not on the page yet.
+A statement that a person decided has no confidence set by code. It is shown as kept by a person, or as left out by a person, with what
+the checks had left open. Under an answer, a kept one counts as low.
+
+CIRISOntology is on the page since 2026-12-21, as a fifth mission. Its statements were read by models of one maker only, and its tests
+have not been run again, so each is low: 2,067 of them, and 7 more that a person kept. Its 16 studies are a draft grouping, and their
+questions are drafts.
+
+The links and comparisons in the stores are not drawn, with one exception. A statement that a link on record counts against shows those
+links, and how each was read: `harness/retie.py against` is the count. A link says how two statements stand to each other. It never says
+which is right, and it changes no confidence.
 
 Where a study is a series of attacks, it's medium when the last one found no break, and high when somebody from outside has attacked it too.
 Where it isn't, `harness/conclude.py` draws the answer from the study's statements. Each point of it names the statements it rests on, and the
@@ -35,7 +43,12 @@ It's built with the parts of [RATCHET's explorer](https://github.com/CIRISAI/RAT
 `holon-draw/` are byte copies from RATCHET at `8e3ae80b35cd036cf9808e4339863af2457f97e8`, and aren't edited here. `page.css` holds what this page
 adds. `board.js` draws the step-by-step board from plain data and knows nothing about statements, so another explorer can use it.
 
-The files in `data/` are written by `harness/page.py`, with code only. To see the page on your own machine:
+The files in `data/` are written by `harness/page.py`, with code only. It reads each run's working state, which is not in the repository.
+`harness/replay.py` makes a run's state again from its log, where the log is kept and the run was made with the `flow.py` at hand. For a
+run with no state on the machine, what the data already built says of it is carried as it is, and the run's panel says so. On 2026-12-21
+the three CIRISOntology runs were read from state made again, and the 13 earlier runs were carried from the data built on 2026-12-18.
+
+To see the page on your own machine:
 
 ```
 python3 -m http.server -d docs 8000
