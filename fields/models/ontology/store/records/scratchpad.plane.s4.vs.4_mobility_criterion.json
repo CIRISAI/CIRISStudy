@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.plane.s4.vs.4_mobility_criterion",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.plane.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "09b25c11cace8996ea2b72d99a2482cd34652db8a3e725cefd7e39a75453ff5d"
+  },
+  "at": "scratchpad/PLANE_PREREG.md, in the words: A kind is MOBILE on axis T** iff MOBILITY(k,T) exceeds the baseline instability floor at p < 0.01 (permutation over condition labels"
+ },
+ "clause": "§4 mobility criterion",
+ "expected": "A kind counts as mobile only if its mobility exceeds the test-retest floor at p < 0.01.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "6b4c43ce4dfc6b4e2575a72c519f583a8ee95215",
+    "path": "scratchpad/PLANE_PREREG.md",
+    "at": "the rule's words, on record 2026-08-18"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "e146cd8b9eaffde44be9f953739b0fecf1570698",
+    "path": "scratchpad/PLANE_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-18"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "why": "No test-retest floor existed because there was one triple per cell, so the W conditions were used instead."
+}
