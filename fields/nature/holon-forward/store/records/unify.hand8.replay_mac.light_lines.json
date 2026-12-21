@@ -1,0 +1,109 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "unify.hand8.replay_mac.light_lines",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-18T18:29:17-06:00",
+  "says": "Each of light's five lines (main, np, npp, b34, half) at forms F3 and F5, run twice on the Mac's processor path, equals the card's pass-1 line in every field but threads and secs: 20 of 20 lines, 1,892 of 1,892 compared fields. With the card's threads and secs put back, all 20 have the sha256 of the card's committed line.",
+  "about": {
+    "what": "instrument",
+    "name": "HAND-8's light tier, kernel_h8.wasm on the processor path against the card's device server"
+  },
+  "when": "Apple M4 with no card, macOS 26.5.1, node v26.3.0; kernel_h8.wasm (sha256 91e5f2a6...) run by hand6_drive.mjs on worker threads under nice -n 19, forms 3 and 5 at lam = 1, on 2026-12-18. F3 at N = 128, 96, 64, pass m1 on 6 threads and m2 on 8; F5 at N = 224, 192, 160, both passes on 8 threads. The card's lines are conformance/unify/hand8_runs/f3 and f5 (*_p1.txt) as committed at 9c3689e4. The comparison was made again by code for these records (replay_compare.txt). The Mac's lines are kept in the run folder and copied beside these records; they are not committed. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8c0ff78724277013dd03ea26e1ab2e39e66e04822ea3292513a5e08687a694ad"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/replay_compare.txt"
+      },
+      "how": "the forward study's field-by-field and sha256 comparison of the Mac's 20 lines with the committed lines"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4ba5f91c6a3c7bc07bd9343f56f6ccb0adeec790244bb92acbc4bdcfd6211c58"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/chain.log"
+      },
+      "how": "the chain's log: start and end of each line of F3 pass m2, F5 passes m1 and m2, and F0"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cdabfd90c19847de4004d1bbadc732ca20bd8289451cde5ebc2f96b51233303f"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/f3_m1.log"
+      },
+      "how": "the log of F3 pass m1"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3a38583367fe455afc65a12e11940ffd700a14052f8419abde7203259ce11e33"
+        },
+        "at": "conformance/unify/hand8_runs/REPLAY_MAC.md at ccdae4f004844fa130437553fc4cffbf9c0d97ab; the same bytes at faf1da0d5be631b9c5f12fdc45b6834b8fb1981c under conformance/unify/hand_ladder1_runs/"
+      },
+      "how": "section Light: 5 of 5 lines equal at each form and pass"
+    }
+  ],
+  "wrong_if": "any of the 20 lines differs from the card's committed line in a field other than threads or secs, or the copied lines are not what hand6_drive.mjs printed on this Mac.",
+  "numbers": [
+    {
+      "name": "lines equal to the card's",
+      "value": "20",
+      "unit": "lines",
+      "out_of": "20"
+    },
+    {
+      "name": "compared fields that differ",
+      "value": "0",
+      "unit": "fields",
+      "out_of": "1892"
+    },
+    {
+      "name": "lines with the card's sha256 after threads and secs are put back",
+      "value": "20",
+      "unit": "lines",
+      "out_of": "20"
+    },
+    {
+      "name": "seconds, F3 main, pass m1 on 6 threads",
+      "value": "333.691",
+      "unit": "s"
+    },
+    {
+      "name": "seconds, F3 main, pass m2 on 8 threads",
+      "value": "265.478",
+      "unit": "s"
+    },
+    {
+      "name": "seconds, F5 main, pass m1 on 8 threads",
+      "value": "907.461",
+      "unit": "s"
+    },
+    {
+      "name": "seconds, F5 main, pass m2 on 8 threads",
+      "value": "861.050",
+      "unit": "s"
+    },
+    {
+      "name": "seconds, F3 main on the card, 1 thread",
+      "value": "9348.859",
+      "unit": "s"
+    }
+  ]
+}

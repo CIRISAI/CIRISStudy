@@ -1,0 +1,39 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a1_g2_frame_resolved.vs.g2_as_amended",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a1_g2_frame_resolved"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "ddd84329f6c360cb6078978a040c32412cfb025f",
+   "path": "conformance/unify/LORENTZ3_AMEND1.md",
+   "at": "The fixes, item 4"
+  }
+ },
+ "clause": "G2 as amended by amendment 1, fix 4: the gauge function indexed by the block's position in time",
+ "expected": "The Ward residual at rounding, <= 1e-12, on the frame and the beat, and the frame-resolved residual with the gauge function c_m indexed by the block's position in time, not by its label, <= 1e-12. Pure-gauge factorisation as staked.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ddd84329f6c360cb6078978a040c32412cfb025f",
+    "path": "conformance/unify/LORENTZ3_AMEND1.md",
+    "at": "line 12: the reading 6.8e-16, 1.3e-15 is in the commit that amends the rule, 2026-12-02T16:19:55-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "unfinished",
+ "why": "Amended by the stake's author (the amendment names no person) on 2026-12-02, on the ground that \"only that makes the telescoped sum `c_2 U(k+q) - c_{-1} U(k)`\". The frame-resolved residual is reported under the amendment (6.8e-16 on one frame, 1.3e-15 on three, inside 1e-12; 2.0 and 2.6 with the opposite link sign); the report does not say on which three-frame list, or whether a list whose labels differ from its time positions was read. The plain residual and the pure-gauge factorisation are not reported. The reading is in the commit that amends the rule, so it is sealed after and tentative."
+}

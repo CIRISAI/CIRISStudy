@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run4.owed_left",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "After the fourth pass 4 of the 31 owed statements are stated with sorry in LocalState.lean (site_kept_not_divisible_walk, site_walk_not_lone, walker_joint_triple_sees, site_joint_triple_sees); 27 are proved as stated, none is refuted. Each of the four is proved at spin and walkOn and owed because of walkAll alone. No Lean attempt was written at walkAll for these four, so none has a recorded failed attempt; what was found on the way, numerically in scratch (not an instrument): (1) per site the zero-momentum route does not carry over: the shared site readers record where a read happened, so one fresh per-site frame already differs from the per-walker frame on a site-uniform input (cos^2(pi/12) against cos(pi/6) on site-off-diagonal entries), and the per-site adjoint of WJ has two values (about 0.650 and 0.658) by relative site; (2) all reads are sigma_x on the readers, so in the readers' x basis the per-site kept map is the average over the 8 sign patterns chi of U_chi^(xN) rho U_chi^(xN)^dagger, the lone carried map is the product of the one-walker averages, and an observable W0 (x) 1 (x) 1 sees occupant 0 alone; written in Lean this needs a reduction lemma (operators on readers that depend only on b xor b' commute with the other occupants' reads) not yet built; (3) per walker the reader record is the expectation of V = U_-^dagger U_+ per occupant (Gr01 = (V^dagger - V)/4 up to transpose); V is -i n on the zero-momentum spin space but has no simple form at momenta 1, 2, and for the minus sign three occupants cannot all sit in the 2-dimensional zero-momentum space, so with any observables that are scalar outside it the record difference of two states with equal pair marginals vanishes; JOINT minus at walkAll therefore needs V at nonzero momentum exactly (entries in Q(sqrt2, sqrt3, i)). The scratch check of pass 3 (all four true at walkAll for N = 1 to 3, both signs, and JOINT with the rhoPar states) stands, taken as generated, not re-checked.",
+ "about": {
+  "what": "model",
+  "name": "LocalState.lean"
+ },
+ "when": "Written 2026-12-19 (shell clock 06:5x -0600; the task text gave 14:30) at the fourth pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, proofs only, class walkAll, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4a60c636406e2c2f542e20a8d30c04281f4caabd",
+     "path": "conformance/unify/a9a_local_state/logs/g1_local.log",
+     "at": "the 4 lines 'declaration uses sorry'"
+    }
+   },
+   "how": "lake env lean CIRISHolon/LocalState.lean, from lean/"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 3, OWED table"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

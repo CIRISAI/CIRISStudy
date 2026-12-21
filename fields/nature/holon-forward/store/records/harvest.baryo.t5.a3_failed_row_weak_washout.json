@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.a3_failed_row_weak_washout",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report puts A3's failed row down to weak washout of the tau flavour (pK = 1.5): the leak window is short there and the assumption that kappa is far below W over the window is marginal.",
+ "about": {
+  "what": "model",
+  "name": "why A3 failed at p = 0.15, K = 10"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. An explanation given after the result. The stake set no exemption for weak washout, and the arm stays killed.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 69"
+    }
+   },
+   "how": "the report says: - A3's failed row (p=0.15, K=10) has the τ flavour in weak washout (pK = 1.5). There the leak"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 70"
+    }
+   },
+   "how": "the report says: window is short and the Zeno regime assumption (κ ≪ W over the window) is marginal."
+  }
+ ],
+ "numbers": [
+  {
+   "name": "pK of the failed row",
+   "value": "1.5",
+   "unit": "washout strength of the tau flavour"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

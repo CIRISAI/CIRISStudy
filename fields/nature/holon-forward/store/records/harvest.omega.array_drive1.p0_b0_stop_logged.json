@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.p0_b0_stop_logged",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T12:11:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The pilot's kept log records that after block 1's fourth void attempt the phase stopped under the frozen cap: 4 voided blocks pass one third of 10 planned, B0 for its lines.",
+ "about": {
+  "what": "record",
+  "name": "ARRAY-DRIVE-1 pilot P0, the kept block log"
+ },
+ "when": "ARRAY-DRIVE-1 pilot P0 on 2026-12-07 at 11:30:53, under the stake as frozen, before amendment 3 was committed (11:33:30) and before the pilot was restarted at block 1 attempt 5 (11:34:03).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/p0/p0_blocks.log",
+     "at": "line 81"
+    }
+   },
+   "how": "the report says: p0: 4 voided blocks pass one third of 10 planned: phase stops (B0 for its lines)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "06424b22494cb3769b8266a3855cfbfbc9cde5300a18e5709c8d51f6d1d25aa9"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_blocks.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "voided blocks",
+   "value": "4",
+   "unit": "blocks"
+  },
+  {
+   "name": "planned blocks",
+   "value": "10",
+   "unit": "blocks"
+  }
+ ]
+}

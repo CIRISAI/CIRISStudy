@@ -1,0 +1,51 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.decision_after_rerun",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "After the rerun the results give the decision as ONE or MANY, not NONE and not WAITING: F0 holds and no line the decision rests on reads NOT-READ; between ONE and MANY it rests on F5, F3 and K15, each with a line owed by reads 2, 4 and 5. The decision is taken when those reads land. By the record F0's lambda_3 lies 5.35e-2 from the whole bit, outside w = 1.96e-4; line R is owed after the decision.",
+ "about": {
+  "what": "record",
+  "name": "HAND-CARRIER-1's decision (section 8) after read 1 under amendment 1"
+ },
+ "when": "By the stake's section 8 order, with reads 2 (HAND-9), 4 (B1b's ladders), 5 (the H-K15 ladder) and 6 not made. Unreviewed: the results file records no review of itself.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a78b44a6d328e3f1ab4bafb09b86747654c65d3ad2f8a3053d1a978ca5974c88"
+    },
+    "at": "conformance/unify/HAND_CARRIER1_RESULTS.md at 0727a166, the table's last rows and the paragraph under it"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.f0_holds_lambda3"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "|1 - lambda_3|",
+   "value": "0.0535",
+   "unit": "strength of the read"
+  },
+  {
+   "name": "w on F0, line R's window",
+   "value": "0.000196",
+   "unit": "strength of the read"
+  }
+ ],
+ "native": {
+  "id": "HAND-CARRIER-1 read 1 under amendment 1, the decision",
+  "label": "ONE or MANY; not NONE, not WAITING"
+ }
+}

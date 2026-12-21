@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand_carrier1.read1.line_c_replays.vs.replays",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand_carrier1.read1.line_c_replays"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "6845c60957016405a0e3ff7605f80d8db3be1cd3",
+   "path": "conformance/unify/HAND_CARRIER1_STAKE.md"
+  }
+ },
+ "clause": "Runs (sections 6 and 10): each stage compared byte for byte; the staked stage three runs",
+ "expected": "Each stage is read twice and compared byte for byte (section 6). The staked stage takes three runs on the F carriers, the third from a fresh build of the frozen commit with another thread count; a third run that differs from the first two in a byte makes the line NOT-READ until an amendment (section 10).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6845c60957016405a0e3ff7605f80d8db3be1cd3",
+    "path": "conformance/unify/HAND_CARRIER1_STAKE.md",
+    "at": "the freeze commit, 2026-12-18T16:04:50-06:00; an ancestor of 0727a166"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0727a16633201e908ab9a5157c41113713a37f80",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the rerun's results, committed 2026-12-18T18:19:11-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 9
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "byte-equal",
+ "why": "Section 10 plans one run for each end where section 6 takes two; the run made nine. The third run was built from the instrument commit 36de5adb, which is after the freeze."
+}

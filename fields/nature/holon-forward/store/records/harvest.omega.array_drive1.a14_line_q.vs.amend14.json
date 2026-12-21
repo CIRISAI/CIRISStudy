@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a14_line_q.vs.amend14",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.mf_line_q"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "c4415e1603647faa2fa337f04d830a3d274f254c",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND14.md",
+   "at": "line 68"
+  }
+ },
+ "clause": "amendment 14 section 4, line Q: anything ahead of the front",
+ "expected": "Q-NOTHING: on both clocks and in all 4 arms the mean tick of positions 0 to 19 before the cone's earliest arrival differs from c0 by no more than 0.15 % of a tick on the cycle counter and 0.5 % on the global timer.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c4415e1603647faa2fa337f04d830a3d274f254c",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND14.md",
+    "at": "the rule's commit, 2026-12-09T15:47:29-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f10d89d4449df14f887214f582b0c35315735e05",
+    "path": "conformance/omega/array_drive1/w3/a14/early.txt",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:56:47-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 25,
+  "finished": 25
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "why": "Q-EARLY fired by the staked statistic: +0.84 to +1.41 % on the cycle counter against a mark of 0.15 %, and +1.48 to +1.97 % on the global timer against 0.5 %. The branch defines what it says: \"something reached the far positions ahead of the front\". So the prediction missed, and by the staked read the effect was found. The report then reads the captures one by one and reruns 20 an arm, and concludes that the far positions' tick is the same with and without a driven block, the mean being moved by a two-state behaviour between captures. That second reading and its median were not staked, and on the rerun the staked mean still reads +0.153 % against the 0.15 % mark. The report says the line is owed again. Discovery: counts as zero. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps."
+}

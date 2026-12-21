@@ -1,0 +1,52 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.so10.forced.proof.forced_charge",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "For every state s, charge6 (wordOf s (forcedBit s)) = 6b + 2|n| - 6, six times b + |n|/3 - 1.",
+ "about": {
+  "what": "model",
+  "name": "Forced.forced_charge"
+ },
+ "when": "Read 2026-12-19 for the A12 plan (stake draft 2, 21dca5a8, unreviewed, not frozen). In the checked tree: the file is imported by the root lean/CIRISHolon.lean. Built here on 2026-12-18 (lake build of the module at the earlier read step), axioms standard. Taken as generated, not re-checked; checked only that it exists where named. An identity between two formulas on the code; that the right side is the walk's charge rests on FRAME-SIXTEEN-1 S1 and the corner-bit transfer.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "21dca5a84dd19f906623efab00655faba5310432",
+     "path": "lean/CIRISHolon/Forced.lean",
+     "at": "forced_charge, line 235"
+    }
+   },
+   "how": "Lean theorem, statement read; not built at this step"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "21dca5a84dd19f906623efab00655faba5310432",
+     "path": "conformance/unify/SO10_FORCED_STAKE.md",
+     "at": "section 3 and section 12"
+    }
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.omega.frame_sixteen1.s1"
+   },
+   "how": "that the right side is the walk's charge rests on FRAME-SIXTEEN-1 S1 and the corner-bit transfer; taken as generated, not re-checked; the theorem itself does not depend on it, its reading as the walk's does"
+  }
+ ],
+ "native": {
+  "id": "Forced.forced_charge"
+ }
+}

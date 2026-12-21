@@ -1,0 +1,45 @@
+{
+  "spec": "ciris/study/0",
+  "type": "comparison",
+  "id": "unify.hand8.replay_mac.p_z5c.vs.section_3_hand_6_s_plant_p_z5c_by_reference_a_pl",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "statement": {
+    "record": "unify.hand8.replay_mac.p_z5c"
+  },
+  "stake": {
+    "place": {
+      "repo": "CIRISAI/CIRISHolon",
+      "commit": "1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff",
+      "path": "conformance/unify/HAND8_STAKE.md"
+    }
+  },
+  "clause": "section 3, HAND-6's plant P-Z5c by reference: a plant fails when its gate stays green",
+  "expected": "With P-Z5c in, G-Z5 does not stay green: the plant is caught on each read form.",
+  "chance": {
+    "missing": "the stake gives none"
+  },
+  "sealed": "before",
+  "sealed_by": [
+    {
+      "place": {
+        "repo": "CIRISAI/CIRISHolon",
+        "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+        "path": "conformance/unify/HAND8_STAKE.md"
+      }
+    },
+    {
+      "place": {
+        "repo": "CIRISAI/CIRISHolon",
+        "commit": "1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff",
+        "path": "conformance/unify/HAND8_STAKE.md"
+      }
+    }
+  ],
+  "runs": {
+    "planned": 4,
+    "finished": 4
+  },
+  "state": "scored",
+  "match": "met",
+  "why": "Sealed before, read from git. The stake's frozen text is at 1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff (committed 2026-12-14, on origin/unify/lambda-star). Main carried that text, with the one line that names the freeze (2 lines in, 1 out), at fd430a56 (2026-12-16), and fd430a56 is an ancestor of ccdae4f0, the commit that put the replay on record on 2026-12-18. The freeze commit itself is not an ancestor of ccdae4f0, of faf1da0d or of the reader's commit 5d040e5d: the stake reached those lines as a copy. The replay repeats a read whose result was on record on 2026-12-15, so it tests the instrument on another machine and is no new test of the rule."
+}

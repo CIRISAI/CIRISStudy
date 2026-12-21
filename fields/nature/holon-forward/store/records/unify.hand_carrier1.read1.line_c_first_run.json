@@ -1,0 +1,148 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.line_c_first_run",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "On the first run line C at lambda_3 = 0.946455 on the F carriers' reader read NOT-READ: G-RANGE-F was red, so no staked read was taken and none of read 1's read runs was made. The results give the decision as WAITING on G-RANGE-F and its number, 0.249302 < 0.25 at T = 171. Twelve gate jobs ran; the eleven before G-RANGE-F were green, each with its plant convicted.",
+ "about": {
+  "what": "record",
+  "name": "HAND-CARRIER-1 read 1, first run: line C at lambda_3 and the decision of section 8"
+ },
+ "when": "HAND-CARRIER-1 read 1 (stake frozen at 6845c609, GANTT B4a, campaign 44): KEPT-READ-1's hand-written WebAssembly fork fork.wasm 3b92a917 with host hc1.mjs and Rust referee kr1ref, on one Mac mini (arm64, macOS 26.5.1, Node v26.3.0), each job under nice -n 19. The first run, instrument 262655ca, 2026-12-18T16:22:01 to 16:22:16 -0600; the stake as frozen, before amendment 1. Unreviewed: the results file records no review of itself.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "12e851e8f372bddaf0710dfe83b420c0c72cb5f93b4f883b78e81b7a6be69e9e"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/run_gates.out at e5c77981"
+   },
+   "how": "its last line: BRANCH: NOT-READ (gate frange_0.946455, rc 1)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d4dc44119120ab3282c740e74ddafaf46065880ca7c4390ea0d77e7bd6446fde"
+    },
+    "at": "conformance/unify/HAND_CARRIER1_RESULTS.md at e5c77981"
+   },
+   "how": "the results' table: C at lambda_3 NOT-READ; the decision WAITING"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "798a69fb472038715d5c6d3ccbdf159cefa920c88f6d9d580db7a925fba44776"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs/TIMES.txt at e5c77981"
+   },
+   "how": "twelve jobs, start and end of each"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_range_f_first_run"
+   },
+   "how": "the red gate"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_nu_fork"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_nu_ref"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_fork"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_turn"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_hop"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_series_h"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_place_h"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_reset_f"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_replay_k1"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_replay_h1"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_mode"
+   }
+  }
+ ],
+ "wrong_if": "A log of a line C read at a strength in (0, 1] made on 262655ca before amendment 1 exists, or run_gates.out ends on another branch.",
+ "numbers": [
+  {
+   "name": "gate jobs run",
+   "value": "12",
+   "unit": "jobs"
+  },
+  {
+   "name": "gate jobs green",
+   "value": "11",
+   "unit": "jobs",
+   "out_of": "12"
+  },
+  {
+   "name": "read runs made",
+   "value": "0",
+   "unit": "runs"
+  }
+ ],
+ "native": {
+  "id": "HAND-CARRIER-1 read 1, first run",
+  "label": "NOT-READ; WAITING"
+ }
+}

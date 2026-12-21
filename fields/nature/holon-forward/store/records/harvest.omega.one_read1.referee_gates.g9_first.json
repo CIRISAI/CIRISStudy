@@ -1,0 +1,84 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.g9_first",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "At the first read G9's 35 nodes read 4.9e-15 relative at worst, inside the frozen bar of 1e-12, and G9's N4 was RED: 5.8e-12 relative at worst against the same bar. N4 was within 1.3e-12 at chi = 45 to 90 degrees and up to 5.8e-12 at 15 and 30 degrees.",
+ "about": {
+  "what": "instrument",
+  "name": "G9, the node law, as frozen"
+ },
+ "when": "CIRISHolon, ONE-READ-1 (campaign 75), the referee alone: Rust on the CPU through grace-sched, 2026-12-07, branch omega/one-read1-run. First read, under the stake as frozen (3b9c1faa); no amendment existed yet. No tier had run. 6 angles by 3 widths. The walk's read was taken as bloch_minus_identity(n, 1 - e), after a first harness had read worse.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: | G9, the 35 nodes | `4.9e-15` relative worst over 6 angles x 3 widths (bar `1e-12`) | `g9.txt` |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 18"
+    }
+   },
+   "how": "the report says: | G9, N4 | **RED**: `5.8e-12` relative worst (bar `1e-12`); at `chi = 45°` to `90°` within `1.3e-12`, at `15°` and `30°` up to `5.8e-12` | `g9.txt` |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9dfd56ed7621356636d90ece98aa74ce55979292c5da6dc8d785c8f2dc558e13"
+    }
+   },
+   "how": "the kept output of G9 at the first read"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "G9 nodes, worst relative",
+   "value": "0.0000000000000049",
+   "unit": "relative"
+  },
+  {
+   "name": "G9 N4, worst relative",
+   "value": "0.0000000000058",
+   "unit": "relative"
+  },
+  {
+   "name": "G9 bar as frozen",
+   "value": "0.000000000001",
+   "unit": "relative"
+  },
+  {
+   "name": "G9 N4 at 45 to 90 degrees, within",
+   "value": "0.0000000000013",
+   "unit": "relative"
+  },
+  {
+   "name": "turning nodes",
+   "value": "35",
+   "unit": "nodes"
+  }
+ ],
+ "found": "2026-12-07T21:10:27-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "G9"
+ }
+}

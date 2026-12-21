@@ -1,0 +1,84 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.wave_b.tests",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T16:10:40-06:00",
+  "says": "On land/all-b, cargo test --release --no-fail-fast gives 1,436 passed and 9 failed over 15 crates. Twelve crates have no failure, among them holon-kernel-ref (86 passed), holon-unify (318) and holon-closure (175). holon-draw fails 4 of 67, holon-draw-ladder 1 of 152 and holon-render 4 of 372.",
+  "about": {
+    "what": "record",
+    "name": "cargo test on land/all-b"
+  },
+  "when": "Apple M4, macOS, 2026-12-18, the rerun from scratchpad/wave-b/tests.sh, one crate at a time; its summary is copied beside these records. The notes say the first run gave the same counts. holon-gpu (CUDA) is not built on macOS. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fe7d47cf5316057d4710d400cd8c48ebc1afdbb95ddda36cec81fe5b888148d9"
+        },
+        "at": "study/forward/land.all_2026_12_18.wave_b/evidence/wave_b_tests_summary.txt"
+      },
+      "how": "the rerun's summary: exit code, suites, passed, failed and the failed tests' names for each crate"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "478fdc1481c2086f25629e551cb04ac599e8422677206b85927f884942d8a148"
+        },
+        "at": "/Users/macmini/CIRISHolon-wt/land-all-b-NOTES.md, not committed; copied to study/forward/land.all_2026_12_18.wave_b/evidence/"
+      },
+      "how": "the test table and 'The nine failures'"
+    }
+  ],
+  "wrong_if": "the summary gives another count for a crate, or a failing test not named in the notes.",
+  "numbers": [
+    {
+      "name": "tests passed, 15 crates",
+      "value": "1436",
+      "unit": "tests"
+    },
+    {
+      "name": "tests failed, 15 crates",
+      "value": "9",
+      "unit": "tests"
+    },
+    {
+      "name": "tests failed, holon-kernel-ref",
+      "value": "0",
+      "unit": "tests",
+      "out_of": "86"
+    },
+    {
+      "name": "tests failed, holon-unify",
+      "value": "0",
+      "unit": "tests",
+      "out_of": "318"
+    },
+    {
+      "name": "tests failed, holon-draw",
+      "value": "4",
+      "unit": "tests",
+      "out_of": "67"
+    },
+    {
+      "name": "tests failed, holon-draw-ladder",
+      "value": "1",
+      "unit": "tests",
+      "out_of": "152"
+    },
+    {
+      "name": "tests failed, holon-render",
+      "value": "4",
+      "unit": "tests",
+      "out_of": "372"
+    }
+  ]
+}

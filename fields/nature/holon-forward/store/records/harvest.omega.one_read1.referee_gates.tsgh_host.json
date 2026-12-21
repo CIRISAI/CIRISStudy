@@ -1,0 +1,81 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.tsgh_host",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "TSGH on ONE-READ-1's TS host is green: a table of m = 1,048,562 is refused and one of m = 1,048,561 admitted. Its plant TP29 turns it red.",
+ "about": {
+  "what": "instrument",
+  "name": "TSGH and plant TP29 on ONE-READ-1's TS host"
+ },
+ "when": "CIRISHolon, ONE-READ-1, TS's host, run at 11:35 to 11:36 on 2026-12-09 (a26590d8), after TS's staked read (201b67f0, 11:23). Amendment 7 says TSGH and TP29 enter no outcome of SPEC_TS section 14.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b0631fef271b3bf059292ec496715efe68b258ff",
+     "path": "conformance/omega/ONE_READ1_RESULTS.md",
+     "at": "line 174"
+    }
+   },
+   "how": "the report says: - TSGH on ONE-READ-1's TS host is green (`m = 1,048,562` refused, `1,048,561` admitted), its plant TP29 turns it red, and A5-P1 is"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a26590d8290ce84b40854e288b746e0c24a59a9d",
+     "path": "conformance/omega/one_read1/ts_notd_plants.txt",
+     "at": "line 30"
+    }
+   },
+   "how": "the kept output prints: TSGH (ONE-READ-1's TS host) bound 1048561: m = 1048562 refused, m = 1048561 admitted (want refused, admitted): GREEN"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a26590d8290ce84b40854e288b746e0c24a59a9d",
+     "path": "conformance/omega/one_read1/ts_notd_plants.txt",
+     "at": "line 33"
+    }
+   },
+   "how": "the kept output prints: TSGH (ONE-READ-1's TS host) bound 1048576, plant TP29: m = 1048562 admitted, m = 1048561 admitted (want refused, admitted): RED"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5c1e29f18cdb44a789d5107751642d403d0865c65515ca58e6d8a0b67b7c263f"
+    }
+   },
+   "how": "the kept output"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "table size refused",
+   "value": "1048562",
+   "unit": "entries"
+  },
+  {
+   "name": "table size admitted",
+   "value": "1048561",
+   "unit": "entries"
+  }
+ ],
+ "found": "2026-12-09T11:36:31-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "TSGH, TP29"
+ }
+}

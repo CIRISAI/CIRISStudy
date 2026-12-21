@@ -1,0 +1,62 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.p0_block1_voids",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T12:11:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "Block 1's first four attempts were void under the two clauses of the protocol that amendment 3 then changed.",
+ "about": {
+  "what": "instrument",
+  "name": "ARRAY-DRIVE-1 placed timing array (holon-gpu, one sensor kernel per SM)"
+ },
+ "when": "ARRAY-DRIVE-1 pilot P0, block 1, attempts 1 to 4 of one trial each on 2026-12-07, under the stake as frozen (before amendment 3): the display server Xorg listed on the device, and the power state 3 before the pre-settle and 0 after the capture, with the clock inside the capture within 0.51 %.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 13"
+    }
+   },
+   "how": "the report says: block 1's first four"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 14"
+    }
+   },
+   "how": "the report says: attempts void under the two clauses amendment 3 then changed"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "06424b22494cb3769b8266a3855cfbfbc9cde5300a18e5709c8d51f6d1d25aa9"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_blocks.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "void attempts of block 1",
+   "value": "4",
+   "unit": "attempts"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.plant_a5p2.vs.a5_p2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.plant_a5p2"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cb3d429a019514b22b6481adbf58966c0c68b18c",
+   "path": "conformance/omega/ONE_READ1_AMEND5.md",
+   "at": "item 5, plant A5-P2"
+  }
+ },
+ "clause": "A5-P2: an operator-form row is refused on a log with one bit differing",
+ "expected": "A log whose returns differ from the referee in one bit is handed to the host's operator-form row. The row must be refused. If it is printed, the plant fails.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7c2d7bd25f6747b44e9897b9e188e09cf216800f",
+    "path": "conformance/omega/ONE_READ1_AMEND5.md",
+    "at": "the same blob on omega/one-read1-hosts, 2026-12-08T08:06:36-06:00; an ancestor of every tier read (08204c7e, fadc5bf9, 9c461d56, 90931bb1, 201b67f0) and of the results at c365fa37"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d2f1dd527b8ae7a7a2de713516379381d68f1edb",
+    "path": "conformance/omega/one_read1/host_ts_kernel_dry_A5P2_STOP.txt",
+    "at": "the plant's kept stop file, 2026-12-09T11:22:20-06:00; 7c2d7bd2 is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "A5-P2 stops the TS host before any row"
+}

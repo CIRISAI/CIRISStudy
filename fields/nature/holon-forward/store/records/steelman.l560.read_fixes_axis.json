@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l560.read_fixes_axis",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "says": "A read with keep other than one fixes exactly the vectors along its axis (Read.read_fixes_iff); a read never lengthens a vector (read_contracts).",
+ "about": {
+  "what": "model",
+  "name": "the read map"
+ },
+ "when": "Carries: e ≠ 1; a unit axis and 0 ≤ e ≤ 1 for read_contracts. That this defined map is the physical read is the model.. Evidence as the evaluation found it: lean/CIRISHolon/Read.lean:133 read_fixes_iff (he : e ≠ 1), statement confirmed by reading; :161 read_contracts. On origin/main fd430a56, imported (lean/CIRISHolon.lean:46), grep finds no sorry. CI: verify.yml runs the Lean job (lake build + Audit/AxiomAudit.lean) only when lean/ or formal/ changed. The latest main run (fd430a56, success) shows 'Object contract (Lean) skipped', so the CI on main's head did not build Lean. Lean is not installed here, so nothing was run. The steelman calls it: checked (\"Checked in Lean\", \"two theorems\"). Read at origin/main fd430a56; Lean was not built in this session.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 586"
+    }
+   },
+   "how": "reading the steelman"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Read.lean",
+     "at": "read_fixes_iff (:133), read_contracts (:161)"
+    }
+   },
+   "how": "the theorem's statement read; not built here"
+  }
+ ],
+ "native": {
+  "id": "STEELMAN.md",
+  "label": "line 560; evaluation class: derived, checked"
+ }
+}

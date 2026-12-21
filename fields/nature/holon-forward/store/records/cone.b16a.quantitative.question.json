@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "cone.b16a.quantitative.question",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "GANTT B16a asks for the cone theorem with residuals in Lean (cone_within): with one shared positive pair ZE, ZB and c^2 = ZB/ZE, does |R_s| <= eps_s together with four residual bounds on D_s (axis da, symm ds, cyc dc, refl dr) give, for every entry, |D_s - c^2 I| <= max(c^2 eps + da + dc, (dr + ds)/2 + dc)? With it: which binders of cone_iff_cross B16 may replace by bounds, and whether the cone is held by one species alone or only by the set S of B14a.",
+ "about": {
+  "what": "model",
+  "name": "the cone theorem with residuals, CONE-WITHIN (B16a)"
+ },
+ "when": "Written 2026-12-18 from draft 2 of the stake (commit a44d861b, local, not pushed), mended after three reader reports on draft 1. The draft is not frozen and no person has reviewed it; draft 2 has been read by no one but its author. No Lean is written, nothing is built or run, and every rule reads NOT-DECIDED. R_s = (x_s ZE - ZB t_s)/(ZB t_s). The task's wording counts cross as an eighth hypothesis of cone_iff_cross; in the Lean source it is the right side of the iff and a hypothesis only of contact_end_to_end. Not asked here: whether the cone holds on any walk, at any L, for any species; no D_s, no Z scalar of the theorem and no joint R_s has been read by anyone.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a44d861bcff4e8825a47fdacf2321cbddb3b2e81",
+     "path": "conformance/unify/B16A_CONE_THEOREM_STAKE.md",
+     "at": "section 1, section 3.2 and the stake block"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a44d861bcff4e8825a47fdacf2321cbddb3b2e81",
+     "path": "GANTT.md",
+     "at": "lines 165 to 168 (rows B16a, B13 to B14, B16)"
+    }
+   },
+   "how": "the GANTT rows that ask it; a draft plan, unreviewed by a person"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_contact_tier.s3_4"
+   },
+   "how": "an open conclusion: the symmetries, positivities and the cross equality 'remain obligations'; these are the binders the question asks to turn into bounds. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l58.cone_iff_cross"
+   },
+   "how": "its 'when' says 'No Z value is on record at any L (B13)', which the question's 'no Z scalar of the theorem ... has been read by anyone' leans on. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.proof.cone_iff_cross"
+   },
+   "how": "cross is the right side of the iff and not a binder: the count of seven hypotheses comes from it"
+  }
+ ],
+ "native": {
+  "id": "B16A_CONE_THEOREM_STAKE.md",
+  "label": "DRAFT 2, not frozen"
+ }
+}

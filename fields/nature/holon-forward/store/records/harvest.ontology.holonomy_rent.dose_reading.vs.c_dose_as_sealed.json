@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.ontology.holonomy_rent.dose_reading.vs.c_dose_as_sealed",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.ontology.holonomy_rent.dose_reading"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISOntology",
+   "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+   "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+   "at": "section 7, C-DOSE, line 356; section 6 item 6, lines 339-341"
+  }
+ },
+ "clause": "C-DOSE and 6.6 as sealed: scheme agreement judged against the stochastic floor",
+ "expected": "Three dosing schemes at matched mean effort. Agreement within the stochastic floor, the spread across the 64 realizations: the plateau is a rent quantity. Disagreement beyond it: 6.6 fires, the plateau is scheme-dependent and no single curve of held gain may be quoted.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+    "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+    "at": "the freeze commit, 2026-07-27T20:54:50-05:00; it holds this file alone and is an ancestor of the result's first commit on every branch that holds the result (git merge-base --is-ancestor; git log --all)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "8f04a32c065c4f187c99abe691ccda78e3dca86e",
+    "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+    "at": "the result's first commit on any branch, 2026-07-27T21:15:04-05:00, which also first holds the three scripts and the raw JSON"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "verdict": "the 0.125 gap does not exceed it and section 6.6 does not fire",
+ "why": "The rule says what follows from each answer and favours none, so it is scored with no match. By the staked floor the three schemes agree. The periodic value compared is a cycle average made post hoc (S3); read at one depth, as staked, the periodic arm is aliased."
+}

@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.qasm.bakeoff.s1_ci.vs.s1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.qasm.bakeoff.s1_ci"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "b831500200687139bc3215ad2cf43ca783390483",
+   "path": "conformance/qasm/BAKEOFF_PREREG.md",
+   "at": "line 28"
+  }
+ },
+ "clause": "S1: ahead at every size on the worst circuit (CI run, the citable venue)",
+ "expected": "At each of the seven sizes, the worst of the five ratios ours/stim is below 1.0. Kill: any size at which one circuit's ratio is 1.0 or more; then the stance's line becomes 'ahead on the mean at m/7, on every circuit at m′/7', with both numbers.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b831500200687139bc3215ad2cf43ca783390483",
+    "path": "conformance/qasm/BAKEOFF_PREREG.md",
+    "at": "the freeze commit, 2026-09-19T09:04:09-05:00; the only commit that first holds the prereg on any branch (git log --all). The audit footer of 2026-09-21 (7a24c607) says it moved no stake, gate or number, and the lines above it are byte-equal (checked by code)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "01095861a2c9eab24735ea86af6e125080e67e73",
+    "path": "conformance/qasm/bakeoff_results_ci_2026-09-19.json",
+    "at": "the CI result's first commit on every branch, 2026-09-19T09:24:02-05:00; the freeze commit is its ancestor. GitHub Actions gives run 35448424648 as a workflow_dispatch on main at head 87e98495ed79be8a0bd7f90921f36f15b7439ff9, created 2026-09-19T14:20:17Z and ended 14:23:36Z (gh run view, read 2026-12-18); that head has the freeze commit and the harness change as ancestors, sixteen minutes after the freeze"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 35,
+  "finished": 35
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "S1 7/7, worst ratio anywhere 0.758"
+}

@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "cone.b14a.species.thing",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "S of generation 0 is the Lean type Species with two constructors, charged (the B5 pole row) and transverse (the B8 pole row), deriving DecidableEq and Fintype, with Nonempty and card 2. Each member is tagged with its reader, the forced reader at a fixed start, and B14a's pair case is tagged 'measured apart'. Membership in the type is by name; whether the member's pole is identified is evidence the type cannot hold.",
+ "about": {
+  "what": "model",
+  "name": "Species : the type S of B14a, generation 0"
+ },
+ "when": "Written 2026-12-19 by the B14a forward study from a draft that no person has reviewed. lean/CIRISHolon/SpeciesDraft.lean at commit 34d65b46 (local, not pushed) is not imported by the root. It was built alone on this Mac (lake env lean, Lean 4.14.0, pinned Mathlib) against the built library of the fwd-base worktree, whose lean/CIRISHolon differs from this tree only by four untracked drafts it does not import; zero errors, zero warnings, no sorry; #print axioms on five of its theorems gives propext, Classical.choice, Quot.sound only. CI has not run it. Edges: the reader and pair-case tags are data the types cannot check; nothing in the file defines D, x, t, ZE or ZB from a walk, a pole or a read. On the record searched, neither pole is identified (END_TO_END_AUDIT_M4.md:301 to 314, taken as generated, not re-checked), so the two members are slots named by the GANTT row, and their content is owed by B5, B8 and the reads after them.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "34d65b46966997e7df735332de50ae5d959a8e17",
+     "path": "lean/CIRISHolon/SpeciesDraft.lean",
+     "at": "Species, line 39; Species.reader, line 70; pairCase, line 80; species_card and Species.forall_iff"
+    }
+   },
+   "how": "the definitions, built alone, unreviewed"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9402562e50e76d23ccfbb6e783a64b135161ad54",
+     "path": "GANTT.md",
+     "at": "line 163 (row B14a), lines 159, 160 and 166 (B5, B8/B10, B13 to B14)"
+    }
+   },
+   "how": "names the two members; a draft plan"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9402562e50e76d23ccfbb6e783a64b135161ad54",
+     "path": "conformance/unify/END_TO_END_AUDIT_M4.md",
+     "at": "lines 282 to 322"
+    }
+   },
+   "how": "the audit's Species proposal, the same two constructors; taken as generated, not re-checked"
+  }
+ ],
+ "native": {
+  "id": "CIRISHolon.SpeciesDraft.Species",
+  "label": "draft, unreviewed"
+ }
+}

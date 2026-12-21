@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.proof.site_reader_sum",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "A reader kept at one fine site and read by each occupant there over a beat of 3 frames at pi/12 a frame turns by pi/4 times the sum of the occupants' eigenvalues of A (siteBeat_eq, site_overlap); so at N = 2 the records of (+,+) and (-,-) overlap by -1 and are not told apart, and at N = 3 those of (+,+,+) and (+,-,-) overlap by -1, while (+,+) against (+,-) and (+,+,+) against (+,+,-) overlap by 0 (site_N2, site_N3).",
+ "about": {
+  "what": "model",
+  "name": "LocalStateDraft.site_N2, site_N3, siteBeat_eq"
+ },
+ "when": "Written 2026-12-19 from draft 2 of the stake LOCAL-STATE-2 at commit 77a0d760 (local, not pushed, not frozen), which no person has reviewed. The Lean draft is not imported by lean/CIRISHolon.lean, so CI's Lean job and Audit/AxiomAudit.lean do not see it; it elaborated on this machine with lake env lean CIRISHolon/LocalStateDraft.lean (Lean 4.14.0, the pinned Mathlib): exit 0, 0 errors, 11 sorry warnings, all on the theorems the stake lists as owed; #print axioms of the proved declarations gave propext, Classical.choice, Quot.sound only. The occupants are taken in eigenstates of the walk's A with eigenvalues +-1, the reads applied in sequence on one reader bit started in |0>, the regime ReadStack's (pi/12 a frame, assigned there). Built from ReadStack.turn_step and ReadWidth.record, taken as generated, not re-checked.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "77a0d760bec96c78f2d22fc1a318586aef2a2db7",
+     "path": "lean/CIRISHolon/LocalStateDraft.lean",
+     "at": "theorems turnBy_record, overlap_record, siteBeat_eq, site_overlap, site_N2 (line 394), site_N3"
+    }
+   },
+   "how": "elaborated here with lake env lean; not imported by the root; not in CI"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "77a0d760bec96c78f2d22fc1a318586aef2a2db7",
+     "path": "lean/CIRISHolon/ReadStack.lean",
+     "at": "theorem turn_step"
+    }
+   },
+   "how": "the lemma the proof rests on; built here; taken as generated, not re-checked"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "77a0d760bec96c78f2d22fc1a318586aef2a2db7",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 3, PROVED, the N = 1, 2, 3 items"
+    }
+   },
+   "how": "read in this step; written by this study; the commit is local, not pushed"
+  }
+ ]
+}

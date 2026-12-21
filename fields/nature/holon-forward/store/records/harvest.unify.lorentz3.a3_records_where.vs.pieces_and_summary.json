@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a3_records_where.vs.pieces_and_summary",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a3_records_where"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+   "path": "conformance/unify/LORENTZ3_STAKE.md",
+   "at": "section 9, Pieces; the header, line 7"
+  }
+ },
+ "clause": "Section 9: the pieces, the summariser and the results file",
+ "expected": "One file for each piece under lorentz3_runs/: A and B_j for arm in {F, B} and walk in {single, fwd, rev} at the four mu, at 1e-5 and 3e-6; T2_<walk>, out_A_<walk>_mu0.2, ball_<walk>_<node>_mu<mu>, branch_n{1,2}_mu0.2, P1_* to P6_*. A summariser analyse_lorentz3 writes lorentz3_runs/SUMMARY.txt. Results in conformance/unify/LORENTZ3_RESULTS.md.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+    "path": "conformance/unify/LORENTZ3_STAKE.md",
+    "at": "the rule on record at 2026-12-02T16:06:08-06:00; this commit is an ancestor of every commit below on the one line of history that holds these files (481 of 680 refs hold it; the others hold neither rule nor result)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "43a5b8cd74ca635bdb8e38cb3451e704855b92d4",
+    "path": "conformance/unify/lorentz3_runs/A_frame_mu0.2_t5.txt",
+    "at": "the first kept pieces, committed 2026-12-02T18:25:09-06:00; the last, 2026-12-02T19:09:28-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "unfinished",
+ "why": "Of the staked pieces, the sixteen single-frame A and B_j at 1e-5 are kept. Nothing at 3e-6 is kept; the beat's A is kept at 1e-3 only (four mu forward, two reversed) and its B_j not at all; no arm-B piece, and no T2_, out_A_, ball_, branch_n or P1_ to P6_ piece is on any branch. SUMMARY.txt and LORENTZ3_RESULTS.md are on no branch (searched 2026-12-18 by git log --all over 680 refs); the result is written inside amendment 3."
+}

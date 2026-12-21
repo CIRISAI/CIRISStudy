@@ -1,0 +1,59 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l707.rent_ratio",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "harvested": "2026-12-18",
+ "says": "A held word's rent per beat is a(1 - rho)/(1 - a), so the pump cancels in a ratio, and at first order every turning word costs one unit, giving 16/3 for the sixteen and 1 for the neutron.",
+ "about": {
+  "what": "model",
+  "name": "the rent of a held word"
+ },
+ "when": "Carries: The pump-and-rent model of holding a word, a modelling choice. Rent read as mass, an identification (theory). The weak-hold limit (every share at most epsilon). First order only. What the steelman calls it: proved (WordCost.lean, 21 theorems; `origin_no_turn`). Evidence as evaluated on 2026-12-18 at origin/main fd430a56: Confirmed: WordCost.lean has 21 theorems on main. `rent_is_throughput` (:74, needs a ≠ 1), `cost_ratio` (:111), `sixteen_over_three` (:130), `weak_hold` (:138) and `weak_hold_limit` (:197) all carry a ≠ 0, a ≠ 1 plus share bounds. `origin_no_turn` is Forced.lean:99, not WordCost.lean.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 737"
+    }
+   },
+   "how": "reading the steelman at this line"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/WordCost.lean",
+     "at": "rent_is_throughput, line 74; cost_ratio, line 111; sixteen_over_three, line 130; weak_hold_limit, line 197"
+    }
+   },
+   "how": "the statement was read on origin/main; no proof was run on this reading"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Forced.lean",
+     "at": "origin_no_turn, line 99"
+    }
+   },
+   "how": "the statement was read on origin/main; no proof was run on this reading"
+  }
+ ],
+ "native": {
+  "id": "STEELMAN.md line 737",
+  "label": "proved (WordCost.lean, 21 theorems; `origin_no_turn`)"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.lines_a_b_as_held",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The results carry lines A and B from the stake unread by this run: A-F0 holds at 0.946455 off F0's six closings, A-F3 holds, A-F5 holds off its closings, A-K3 fails; B-F0 is FOUND, settled (lambda_1 and lambda_2 derived, lambda_3 = 0.946455 read by HAND-6 by linear interpolation between 0.90 and 0.95), and B-F5 is FOUND, settled (mu_1 to mu_4 derived). The stake marks HAND-6's read sealed after, and lambda_3's location by HAND-6 amendment 6 is owed.",
+ "about": {
+  "what": "record",
+  "name": "HAND-CARRIER-1 lines A and B on the F carriers and H-K3, as the stake's sections 4 and 5 give them"
+ },
+ "when": "By derivation in the frozen stake (sections 4 and 5), from the Lean theorems it names (NoLogAtOne.closings, WilsonRead.gap_iff, CompoundKeep.Kb_zero_iff, Kb_lt_one, no_closing, Gamma_zero_iff) and HAND-6's results; no line A or B was run in read 1. The stake had one review before its freeze. This record does not check the theorems.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3629e0b9158cd6067df4436c83427a56e183743d4692262d9bc9f0af3a38dbc5"
+    },
+    "at": "conformance/unify/HAND_CARRIER1_STAKE.md at 6845c609, sections 4 and 5"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a78b44a6d328e3f1ab4bafb09b86747654c65d3ad2f8a3053d1a978ca5974c88"
+    },
+    "at": "conformance/unify/HAND_CARRIER1_RESULTS.md at 0727a166, 'The answer: every line of sections 4 to 8'"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.hand6.s0_3"
+   },
+   "how": "lambda_3 = 0.946455 is HAND-6's linear interpolate; locating it more finely is owed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.hand6.s0_2"
+   },
+   "how": "the sign change of d between 0.90 and 0.95"
+  }
+ ]
+}

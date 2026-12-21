@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.scope_gpu_not_met",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-29T12:50:56-06:00",
+ "harvested": "2026-12-18",
+ "says": "The stance says GPU tableau baselines are not met.",
+ "about": {
+  "what": "instrument",
+  "name": "holon Clifford tier against stim, scope of the claim"
+ },
+ "when": "STANCE.md as rewritten 2026-11-29 (fffba8d4), now in archive/2026-12-02/STANCE.md; the same sentence is in TIERS.md line 155 at that commit. A statement of the claim's scope beside the bake-off line; no run of this experiment measures it. The field screen of 2026-11-23 heads its tableau section 'BASELINES we have not met' and lists other groups' GPU simulators with their own numbers on their own machines; no run of this record against a GPU tableau simulator is found (searched conformance/qasm, conformance/BENCHMARKS.md and the screen at fffba8d4).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fffba8d4dbed328b58101ea5f2b367ffe5c5f314",
+     "path": "STANCE.md",
+     "at": "line 70"
+    }
+   },
+   "how": "the report says: There is no many-shot sampler and GPU tableau baselines are not met."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fffba8d4dbed328b58101ea5f2b367ffe5c5f314",
+     "path": "conformance/prior_art/QVM_FIELD_2026-11.md",
+     "at": "line 72"
+    }
+   },
+   "how": "the field screen's heading: ## 2. The stabilizer tableau — BASELINES we have not met"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "scope_gpu_not_met"
+ }
+}

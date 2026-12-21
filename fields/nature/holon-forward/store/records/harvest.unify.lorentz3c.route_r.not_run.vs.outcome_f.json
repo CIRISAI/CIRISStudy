@@ -1,0 +1,39 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3c.route_r.not_run.vs.outcome_f",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3c.route_r.not_run"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "d000d9934187a882068c248104238223a7111569",
+   "path": "conformance/unify/LORENTZ3C_AMEND2.md",
+   "at": "section 3, Outcome of arm F"
+  }
+ },
+ "clause": "The outcome of arm F: F1, F3, F4 or F2",
+ "expected": "Exactly one, in this order: F1 no reading, F3 an axis runs, F4 settles not alike, F2 regulator-free and alike.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d000d9934187a882068c248104238223a7111569",
+    "path": "conformance/unify/LORENTZ3C_AMEND2.md",
+    "at": "the rule on record at 2026-12-03T19:42:40-06:00; no result is on any branch, so the order of rule and result cannot be shown yet"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "not_run",
+ "why": "The regulator ladder on the GPU lane was not run when this report was read, and no ladder result was found on any branch on 2026-12-18. Amendment 2 says the stake's shared gates '(CG1, CG1v, CG2, CG2b, CG5 to CG7, CG9, S1) decide both Z1 and F1'. It was written after CG7b had failed and after amendment 1, and does not say whether 'CG5 to CG7' takes in CG7b; if it does, F1 is already the outcome. Arm F's value and axes have been seen by route R and by an off-stake ladder, so this outcome can no longer be read blind."
+}

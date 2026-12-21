@@ -1,0 +1,86 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.as1_points_printed",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:44:53-06:00",
+ "harvested": "2026-12-18",
+ "says": "MOVING-READ-1's stake as frozen names AS1 on V-C at L = 6 and 12, d = +3, -3 and 0, places 0 to 4. The kept logs print AS1 at one point for each L: place 0, d = +3.",
+ "about": {
+  "what": "record",
+  "name": "the AS1 points MOVING-READ-1 planned and the points its kept logs print"
+ },
+ "when": "MOVING-READ-1's stake as frozen at 63c42ffc (2026-12-06T18:00:05-06:00) and its run records at 0c74eddc, which hold two AS1 logs, read-a.txt (L = 6) and read-a_L12.txt (L = 12). KEYSTONE-1's stake reads AS1 'at each (L, d, place) the run prints', so the printed points are these two, and the one with a mode off the cone is L = 12, place 0, d = +3. Not found yet: an AS1 print at d = -3 or 0 or at places 1 to 4; the search so far is conformance/omega/moving_read1_runs/ and conformance/omega/moving_read1/ on every branch (git log --all), which hold eight files and no other AS1 log. KEYSTONE-1's reading says 'AS1 (i), L = 12, place 0, d = +3' and does not say the other planned points were not printed.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "63c42ffcaf8633914349e539d16895455ce96bb9",
+     "path": "conformance/omega/MOVING_READ1_STAKE.md",
+     "at": "line 382"
+    }
+   },
+   "how": "the report says: - **AS1.** On V-C at `L = 6` and `12`, `d = +3, -3, 0`, places 0 to 4:"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0671601244280f54327c1ec81468d4442b9346e1649fd7490ad42a1959c31589"
+    },
+    "at": "conformance/omega/moving_read1_runs/read-a.txt at 47f581a6, line 1"
+   },
+   "how": "the kept log at L = 6 is headed: == TEST (a), AS1 on V-C L = 6, place 0, d = +3"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6a82814301f115169ca21e465f01006df3687402c573c118d15e74155752c908"
+    },
+    "at": "conformance/omega/moving_read1_runs/read-a_L12.txt at 0c74eddc, line 1"
+   },
+   "how": "the kept log at L = 12 is headed: == TEST (a), AS1 on V-C L = 12, place 0, d = +3 (box per MOVING_READ1_AMEND2)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "values of L the stake names for AS1",
+   "value": "2",
+   "unit": "values"
+  },
+  {
+   "name": "values of d the stake names for AS1",
+   "value": "3",
+   "unit": "values"
+  },
+  {
+   "name": "places the stake names for AS1",
+   "value": "5",
+   "unit": "places"
+  },
+  {
+   "name": "AS1 points the kept logs print",
+   "value": "2",
+   "unit": "points"
+  },
+  {
+   "name": "printed AS1 points with a mode off the cone",
+   "value": "1",
+   "unit": "points",
+   "out_of": "2"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "MOVING-READ-1's stake"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.ln3_cone",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-03T20:31:46-06:00",
+ "harvested": "2026-12-18",
+ "says": "At the six axis points the electron's cone is three times as wide across as the photon's, and the report gives this as where the ln 3 comes from.",
+ "about": {
+  "what": "model",
+  "name": "the source of the ln 3 in the axis points' residue"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. The report's account, in its reason 'The six axis points carry it'; the closed form with ln 3 is G_A = (4 sqrt 3 - 9)(9 ln 3 - 4) / 8, from geometry/RESIDUE1.md. An argument of the local analysis, not a run.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 36"
+    }
+   },
+   "how": "the report says: The electron's cone there is three times as wide across as the photon's: the `ln 3`. (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "98871e65243a7d6005513032edeff5d1db9313135553127f16cf94f7054dcc46"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/geometry/RESIDUE1.md"
+   },
+   "how": "the kept file"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C route R read",
+  "label": "report"
+ }
+}

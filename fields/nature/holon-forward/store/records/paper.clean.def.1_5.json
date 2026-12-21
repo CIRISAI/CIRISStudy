@@ -1,0 +1,82 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.def.1_5",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Frame $0$ is the five steps along directions $a, b, c, b, a$ of sizes $1, 1, 2, 1, 1$ half-cells: $F_0 = H_a^1 H_b^1 H_c^2 H_b^1 H_a^1$ (as a list, applied left to right). Frame $r$ is frame $0$ with the directions turned $r$ places, $a \\to b \\to c \\to a$. The mirror order is Fillion-Gourdeau, MacLean and Laflamme's (2017); the splitting is Strang's (1968). An update obeys the one rule when it moves no value more than one cell, two half-cells, along any direction. A frame gives each direction two half-cells of steps, one cell; everything moves by these steps.",
+ "about": {
+  "what": "model",
+  "name": "Definition 1.5 (Frame)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 156, draft for the research lead of 2026-12-19, not posted. 4 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 156, {#def:1.5}"
+    }
+   },
+   "how": "the paper states it (Definition 1.5, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "frame, line 156 (def)"
+    }
+   },
+   "how": "StraightLine.frame: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "turn, line 424 (def)"
+    }
+   },
+   "how": "StraightLine.turn: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/OneRule.lean",
+     "at": "OneRule, line 31 (def)"
+    }
+   },
+   "how": "OneRule.OneRule: proved, no sorry in its code; module CIRISHolon.OneRule in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkObject.lean",
+     "at": "frame_eq, line 104 (theorem)"
+    }
+   },
+   "how": "WalkObject.frame_eq: proved, no sorry in its code; module CIRISHolon.WalkObject in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  }
+ ],
+ "native": {
+  "id": "CLEAN_PAPER.md Definition 1.5",
+  "label": "proved and checked; class: stated in Lean and checked"
+ }
+}

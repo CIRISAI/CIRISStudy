@@ -1,0 +1,59 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.owed_read",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-18T15:40:15-06:00",
+ "harvested": "2026-12-18",
+ "says": "Owed: the research lead's amendment that orders line L's read on the processor path, the read of line L itself (delta_gamma^phi), and with it line D, d_tot = d_H8 + delta_gamma^phi - delta_f^Y.",
+ "about": {
+  "what": "record",
+  "name": "PARTNER-SPEED-1 line L on branch unify/partner-lineL"
+ },
+ "when": "As of the branch tip 9522f39c on 2026-12-18. The stake's line D reads NOT READ while line L is unread. GANTT.md row B3 (14cb98da, e837e1a9) says the same: owed are the amendment for the processor path, the read and d_tot, and \"Next: freeze the amendment, read line L, form d_tot\". Not found yet: any ruling of the research lead on line L; searched the contract, its amendment, the nine commit messages, PARTNER_SPEED1_AMEND1 to 4 and GANTT.md.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+     "at": "line 150"
+    }
+   },
+   "how": "the report says: here runs on the processor path, `kernel_psl.wasm` on two threads; that path is the lead's to order by an amendment."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+     "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+     "at": "line 59"
+    }
+   },
+   "how": "the report says: - **Line D.** `d_tot = d_H8 + delta_gamma^phi - delta_f^Y`, in order: NOT READ (a gate red, a plant not caught, `d_H8` or"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "14cb98da0ef44a19c50b059777783ef6872e4719",
+     "path": "GANTT.md",
+     "at": "line 156, row B3"
+    }
+   },
+   "how": "owed are the same amendment for the processor path, its read and `d_tot`"
+  }
+ ],
+ "native": {
+  "id": "SPEC_PARTNER_SPEED_L section 7; stake, line D"
+ }
+}

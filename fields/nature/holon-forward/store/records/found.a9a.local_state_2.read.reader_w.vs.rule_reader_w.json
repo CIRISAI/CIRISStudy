@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "found.a9a.local_state_2.read.reader_w.vs.rule_reader_w",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "found.a9a.local_state_2.read.reader_w"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+   "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+   "at": "the stake block, rule.READER-W, and section 5, Rule READER-W"
+  }
+ },
+ "clause": "rule.READER-W: one answer per class among NOT-READ | CONTROL-BROKEN | NOT-DECIDED | KEPT-NEEDED-PER-WALKER (lone, repeated) | KEPT-PARTIAL-PER-WALKER (lone, repeated) | KEPT-NOT-NEEDED-PER-WALKER (lone, repeated)",
+ "expected": "class spin: KEPT-NEEDED-PER-WALKER (lone, repeated), forecast from the paper arithmetic at N = 1; classes walkOn, walkAll: not forecast",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane (the stake's chance line)"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+    "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+    "at": "the freeze commit, committed alone, 2026-12-19T01:51:49-06:00; the read was made 2026-12-19T08:24 to 08:30 -06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "KEPT-NEEDED-PER-WALKER (lone, repeated) at spin, walkOn and walkAll",
+ "why": "The forecast at spin is met; at walkOn and walkAll the stake forecast nothing, and amendment 1 recorded outcomes seen at the rational turn (4/5, 3/5) bearing on them, sealed after. Run 2 (CI) was not made; the stake lets the read stand on G1-local when the push is withheld."
+}

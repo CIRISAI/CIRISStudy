@@ -1,0 +1,36 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.no_staked_point",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note says no fresh points were chosen and no staked point was integrated.",
+ "about": {
+  "what": "record",
+  "name": "whether any fresh point was staked or integrated under v0 or v1"
+ },
+ "when": "OVERSHOOT1_NOTE.md as first committed (521c71a4, 2026-11-29T14:33:07-06:00), after v0 and v1. Its v2 section says the same again at 78b5286a (line 155). On every branch (git log --all) the first file of fresh-point predictions under conformance/baryo/overshoot1 is fresh_predictions.json at 824f2d88, 2026-11-29T14:47:09-06:00, after all three versions of the note and for another predictor (the washout-clock walk).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 3"
+    }
+   },
+   "how": "the report says: No fresh points were chosen and no staked point was integrated."
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

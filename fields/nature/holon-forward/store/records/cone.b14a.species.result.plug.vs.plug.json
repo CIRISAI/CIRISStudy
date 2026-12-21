@@ -1,0 +1,40 @@
+{
+  "spec": "ciris/study/0",
+  "type": "comparison",
+  "id": "cone.b14a.species.result.plug.vs.plug",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "statement": {
+    "record": "cone.b14a.species.result.plug"
+  },
+  "stake": {
+    "place": {
+      "repo": "CIRISAI/CIRISHolon",
+      "commit": "19c80c220138ff042dc935a9619c63285b2a9d71",
+      "path": "conformance/unify/B14A_SPECIES_STAKE.md"
+    }
+  },
+  "clause": "rule PLUG (section 4.3), present branch",
+  "expected": "NOT-DECIDED with ConeQuant absent; PLUG-AS-IS when ConeQuant is present",
+  "chance": {
+    "missing": "the research lead rules no chances on this lane"
+  },
+  "sealed": "after",
+  "sealed_by": [
+    {
+      "place": {
+        "repo": "CIRISAI/CIRISHolon",
+        "commit": "19c80c220138ff042dc935a9619c63285b2a9d71",
+        "path": "conformance/unify/B14A_SPECIES_STAKE.md"
+      }
+    }
+  ],
+  "runs": {
+    "planned": 3,
+    "finished": 1
+  },
+  "state": "scored",
+  "match": "met",
+  "verdict": "PLUG-AS-IS (1 of 3), on the present branch: ConeQuant arrived between the two passes (merge of main at 3904cb58)",
+  "why": "Sealed after: section 11 of the stake says every comparison is after for what it saw before the freeze (the source text of cone_within carries no binder on S); amendment 4 (088f0e38) built the instruments for the present branch before any PLUG outcome was seen. The second instrument reads NOT-DECIDED on PLUG (briefed before ConeQuant), reported, not resolved. effect found: the plug elaborates as is.",
+  "effect": "found"
+}

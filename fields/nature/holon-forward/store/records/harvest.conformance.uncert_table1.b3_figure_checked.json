@@ -1,0 +1,61 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.b3_figure_checked",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The results file committed with the run lists the order coefficient at washout 60 as corrected in the record from 0.3537 to 0.3536 (0.353646), prediction 12, \"rounded twice\". In the same commit PREDICTIONS.md item 12 reads 0.3536.",
+ "about": {
+  "what": "record",
+  "name": "the check of the failing published figure, prediction 12 at washout 60"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. This is outside the run text: the run text prints no check of the published figure against its record. The results file (ARITH1_RESULTS.md, shared with ARITH-1 and JOIN-UNCERT-1) says each corrected figure \"was a last-digit rounding in a published figure, found by recomputing from the stated inputs\"; it does not name the record the figure was checked against. Not found yet: a line saying the figure was checked against ORDER_LIMIT1_RESULTS.md, the record PREDICTIONS.md item 12 cites; that file still prints 0.3537 at origin/main (fd430a56, lines 21 and 29). Searched: the run text, ARITH1_RESULTS.md and the diff of ae08ebdd.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/ARITH1_RESULTS.md",
+     "at": "line 42"
+    }
+   },
+   "how": "the report says: | order coefficient at washout 60, `0.3537` | `0.3536` (`0.353646`) | prediction 12; rounded twice |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "PREDICTIONS.md",
+     "at": "line 83"
+    }
+   },
+   "how": "the report says: `0.3508`, `0.3523` and `0.3536` at washout 50, 55 and 60. It passes `3/8` at washout 261"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "published figure before",
+   "value": "0.3537",
+   "unit": "coefficient"
+  },
+  {
+   "name": "figure after",
+   "value": "0.3536",
+   "unit": "coefficient"
+  },
+  {
+   "name": "recomputed",
+   "value": "0.353646",
+   "unit": "coefficient"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

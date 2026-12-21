@@ -1,0 +1,44 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.wave_b.records_rule",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "reported",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T16:10:40-06:00",
+  "says": "Wave B's notes say a check by git alone over all 30 merges found the 1,070 record paths that only a branch changed to be exactly the branch's, every path only main changed to be main's, and four record paths changed on both sides: two taken whole from main and the two CROSS-RATE-1 records taken whole from the branch. No record was edited.",
+  "about": {
+    "what": "record",
+    "name": "conformance records through wave B's merges"
+  },
+  "when": "As wave B's notes say; the notes are not committed and are copied beside these records. Not made again for these records. The check compares blob ids and opens no record. Its output (records_check.txt, 5.9 MB) is in the session's scratchpad and is not copied here. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "478fdc1481c2086f25629e551cb04ac599e8422677206b85927f884942d8a148"
+        },
+        "at": "/Users/macmini/CIRISHolon-wt/land-all-b-NOTES.md, not committed; copied to study/forward/land.all_2026_12_18.wave_b/evidence/"
+      },
+      "how": "section Reruns from scratchpad/wave-b/, 'Rule 6, by git alone'"
+    }
+  ],
+  "wrong_if": "a record path on land/all-b holds bytes that are neither main's nor its branch's.",
+  "numbers": [
+    {
+      "name": "record paths only a branch changed, equal to the branch's",
+      "value": "1070",
+      "unit": "paths",
+      "out_of": "1070"
+    },
+    {
+      "name": "record paths changed on both sides",
+      "value": "4",
+      "unit": "paths"
+    }
+  ]
+}

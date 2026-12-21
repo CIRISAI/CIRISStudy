@@ -1,0 +1,80 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.line_c2.choice.bars",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18T20:07:18-06:00",
+ "says": "The bars come from Weyl's and Wedin's bounds with measured residuals, read from the map before any start is applied: e_M measured as ||M - M_dd||_F + e_dd (ceiling sqrt(2) N^2 b_w = 2.508e-9); s_0 = e_M + r_A + 2 (r_U + r_V); z_F = 2 s_0 / sigma_g, needing sigma_g >= 2 s_0; z_S = 6 s_0 / sigma_g^2; z_tau = (z_S + |tau| z_F) / (1 - Fbar - z_F); z_D = 2 z_F; z_T = z_tau(-) + z_tau(+); z_W, z_WT and G-SHIFT's bars the sums over two maps; z_R on L(171) = 171 (e_M + e_v) / F_min + z_L + 5e-10 (third pair 7.947e-10 + 685.9 e_M, first pair 7.776e-10 + 646.0 e_M, 1.721e-6 at e_M's ceiling).",
+ "about": {
+  "what": "method",
+  "name": "LINE-C2's bars"
+ },
+ "when": "Draft 2 of the stake at 7989bd81 (a local commit on the study's branch, not pushed): not frozen, no instrument code written, no run made. Draft 1 (fc6a9da7) was attacked by two readers; the mended text has been read by no one but its author. Listed by the stake as underived: b_w = (30 n + 30) eps = 4.330e-13 with the hops on (carried from amendment 1 line 84 and held on every column by G-WORD against double-double); the constants in e_dd (16), e_v (2), s_c (3) and e_B (8); z_per past the first step of the chain; T_2 = 1,024; the scale 2.533e-5. z_tau scales with each member's own |tau|, not with the difference read or its sign. sigma_g is unknown until the map is built, so the instrument's power is unknown; the power line (z_D against 2.533e-5) is printed before any start is applied. The bars were rederived in draft 2 and are unreviewed.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 5"
+    }
+   },
+   "how": "reading the draft stake"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.line_c2.proof.weyl_wedin"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0727a16633201e908ab9a5157c41113713a37f80",
+     "path": "conformance/unify/HAND_CARRIER1_AMEND1.md",
+     "at": "lines 84 and 117"
+    }
+   },
+   "how": "b_w for thirty fresh reads with the hops off, and read 1's z_L"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_reset_f"
+   },
+   "how": "b_w = (30 n + 30) eps is the bound that gate held"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_range_f_rerun"
+   },
+   "how": "the least F of each pair enters z_R"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.level_take_beside"
+   },
+   "how": "z_L and the L(171) values that z_R is a bar on"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.nu_dose1.s4"
+   },
+   "how": "an earlier case of underived bars in this family; a lesson taken, nothing measured carried"
+  }
+ ],
+ "native": {
+  "id": "HAND_CARRIER1_LINEC2_STAKE.md",
+  "label": "section 5"
+ }
+}

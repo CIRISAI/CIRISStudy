@@ -1,0 +1,55 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "contact.f3a.g6.result.affl",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T02:42:13-06:00",
+  "says": "affine_kick_iff: a kick k -> D*k + c, componentwise mod 32, turns the walk at setting m at every mode exactly when c is a sign kick and D is its sign pattern times m. It is built, reads SAME and is pinned. Rule AFFL reads PROVED-AS-STATED, 1 of 2 runs.",
+  "about": {
+    "what": "model",
+    "name": "the kicks affine on each axis that turn the walk (affine_kick_iff)"
+  },
+  "when": "As for contact.f3a.g6.result.closed; unreviewed.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b097ba4c6eb6614ee978b6e3b23ad7466e6c821a4e1145e4717929d8e6401e2b"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/read/READS.txt"
+      }
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6fbb7d620e042e9d6f383029a87595cf4838bfaef67d027de1d343ed4edbc8b4"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/GATES_SUMMARY.log"
+      }
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "contact.f3a.g6.stake2.proof.driven_frame_scaled_mode"
+      },
+      "how": "the rule's turn is read against drivenZ, which drivenZ_eq (lean/CIRISHolon/ContactTurn.lean:510-514) rewrites by Drive.driven_frame_scaled_mode (lean/CIRISHolon/DriveProgram.lean:110), imported, not proved again in this run; the stake marks it settled, not tested again; taken as generated, not re-checked"
+    }
+  ],
+  "wrong_if": "Run 2 fails, or a checked (D, c, m) against it is found.",
+  "numbers": [
+    {
+      "name": "staked declarations in the library, SAME and pinned",
+      "value": "1",
+      "unit": "declarations",
+      "out_of": "1"
+    }
+  ]
+}

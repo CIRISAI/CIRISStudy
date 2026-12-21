@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.local_lead_narrower.r2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-09-19T09:08:06-05:00",
+ "harvested": "2026-12-18",
+ "says": "The report concludes that the lead is narrower on the local host than on the CI runner.",
+ "about": {
+  "what": "instrument",
+  "name": "bake-off venue, local host against CI runner"
+ },
+ "when": "Written with the local run, before the CI dispatch under the prereg. The local side is the run's five-circuit means (0.56 to 0.77). The CI side (0.50 to 0.68) has no run named in the report; the only figures found that round to it are the single-circuit ratios of BENCHMARKS.md's tenth entry (harvest.qasm.bakeoff.ci_reference_range), so the report sets means of five beside single readings. The CI run under the prereg, banked sixteen minutes later, does not reproduce 0.50 to 0.68: its means run from 0.444 to 0.733. Size by size on that run the CI mean is below the local mean at all seven sizes (0.607, 0.733, 0.525, 0.480, 0.483, 0.476, 0.444 against 0.619, 0.761, 0.561, 0.727, 0.768, 0.768, 0.732). Random Clifford circuits of depth 20 n over {x, z, h, s, sdg, cx}, n in {64, 128, 256, 512, 1024, 2048, 4096}, every qubit measured; K = 5 circuits per size (seeds 1000 + n + 100 k), medians of 5 repetitions per circuit; engine-only timing, holon clifford-sample against stim.TableauSimulator.do, stim 1.16.0, single shot. BAKEOFF_PREREG.md as frozen at b8315002, no amendment in force. The prereg says it does not test correctness, the magic tier, or stim's absolute speed on other hardware.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "05aacdff2a519d306e3bb96bc04d0a4744426c9a",
+     "path": "conformance/qasm/QASM_SUITE.md",
+     "at": "line 47"
+    }
+   },
+   "how": "the report says: The lead is narrower on this host than on the CI runner"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.qasm.bakeoff.local_means"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.qasm.bakeoff.ci_reference_range"
+   }
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "local_lead_narrower.r2"
+ }
+}

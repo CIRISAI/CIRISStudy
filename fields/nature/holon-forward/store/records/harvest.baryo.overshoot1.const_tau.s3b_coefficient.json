@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.s3b_coefficient",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "S3b is reported MET: the measured coefficient a_tau agrees with the committed prediction -sum rho_k / z_k^2 within 0.1 to 0.5 % at K = 10 (kappa 0.09 to 5) and 0.5 to 1.0 % at K = 46 (kappa 0.09 to 1), against a tolerance of 10 %; at K = 46, kappa = 5 the table gives 8.00811e-4 against 8.00806e-4.",
+ "about": {
+  "what": "model",
+  "name": "the constant-frame coefficient a_tau against the committed prediction"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Cells: kappa = 0.0889, 0.1581, 0.2812, 0.5, 1.0 and 5.0 at K = 10 and at K = 46, twelve in all. Ladder edges_tau (frames of constant duration in cosmic time, ticks uniform in z^2, n_M frames per Hubble time at z = 1), z from 0.01 to 60, rungs n_M = 8, 16, 32, 64, 128 (14400 to 230400 frames); a_tau is Richardson's limit of n_M D on the last three rungs, D = (Tr_RE - Tr_ER)/Tr_sym. The prediction is the n_ref = 1024 column of CONST_TAU_PRED.md, committed at 8c0632ac (2026-11-29T20:24:51-06:00). The rule is 10 % where |a_pred| >= 0.02 and 2e-3 absolute elsewhere (kappa = 5 at both K). By this harvest's arithmetic on the report's own table (check_numbers.py), the differences are 0.06 to 0.08 % at K = 10 and 0.42 to 0.48 % at K = 46 for kappa <= 1, and 5e-7 and 5e-9 absolute at the two kappa = 5 cells: smaller than the verdict row's figures, and inside the tolerance either way.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 12"
+    }
+   },
+   "how": "the report says: | S3b coefficient `-Int rho z^-2` | MET | within 0.1 to 0.5 % (K = 10, kappa 0.09 to 5) and 0.5 to 1.0 % (K = 46, kappa 0.09 to 1), tolerance 10 % |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 38"
+    }
+   },
+   "how": "the report says:    46   5.0000 |   7.99352e-4   7.99911e-4   8.00502e-4   8.00722e-4   8.00766e-4 |   8.00811e-4   1.32e-7  1.000 |  -2.86956e-2   opp   8.00806e-4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "difference from prediction, K = 10, as the verdict row gives it, low end",
+   "value": "0.1",
+   "unit": "percent"
+  },
+  {
+   "name": "difference from prediction, K = 10, as the verdict row gives it, high end",
+   "value": "0.5",
+   "unit": "percent"
+  },
+  {
+   "name": "difference from prediction, K = 46, as the verdict row gives it, low end",
+   "value": "0.5",
+   "unit": "percent"
+  },
+  {
+   "name": "difference from prediction, K = 46, as the verdict row gives it, high end",
+   "value": "1",
+   "unit": "percent"
+  },
+  {
+   "name": "tolerance",
+   "value": "10",
+   "unit": "percent"
+  },
+  {
+   "name": "a_tau at K = 46, kappa = 5",
+   "value": "0.000800811",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred at K = 46, kappa = 5",
+   "value": "0.000800806",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "S3b"
+ }
+}

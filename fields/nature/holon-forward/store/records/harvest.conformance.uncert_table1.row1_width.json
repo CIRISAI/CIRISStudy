@@ -1,0 +1,59 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.row1_width",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "With the Planck 2018 uncertainties, H0 +-0.80 % and Omega_Lambda +-1.07 % taken as independent, Lambda carries 1.93 %. The run says the two are positively correlated, about 0.9, and that the correlation is not applied.",
+ "about": {
+  "what": "model",
+  "name": "prediction 1, the measurement uncertainty of Lambda = 3/N^2"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Linear propagation, central differences at one sigma, inputs taken as independent. The model column reads none: w = -1 is the frame's statement.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 7"
+    }
+   },
+   "how": "the report says: Lambda goes as H0^2 Omega_Lambda, 1.93 %"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "H0 relative uncertainty",
+   "value": "0.8",
+   "unit": "percent"
+  },
+  {
+   "name": "Omega_Lambda relative uncertainty",
+   "value": "1.07",
+   "unit": "percent"
+  },
+  {
+   "name": "Lambda relative uncertainty",
+   "value": "1.93",
+   "unit": "percent"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

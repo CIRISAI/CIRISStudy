@@ -1,0 +1,122 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.p0_blocks_after_look",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T11:52:21-06:00",
+ "harvested": "2026-12-18",
+ "says": "The second look, on blocks 1 to 9, was made before the pilot's commit with blocks 9 and 10 still to rerun. The kept log stamps block 9's second attempt as started at 12:02:32 and block 10 at 12:06:01 on 2026-12-07, so two of the ten kept blocks were taken after the pilot's data had been looked at. The look's note says it decides nothing and that P0's commit is computed by its own rule on its own blocks.",
+ "about": {
+  "what": "record",
+  "name": "ARRAY-DRIVE-1 pilot P0, the order of the second look and the last two kept blocks"
+ },
+ "when": "ARRAY-DRIVE-1 pilot P0 on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven (arm C0): a free-running timing sensor on every one of 76 SMs, read on the wall timer on a 100 us grid; the source is one 100 ms load step on SMs 0 to 3. Ten kept blocks of 6 trials (60 kept trials), 15 blocks attempted. Stake frozen 2026-12-06 (V8); run 2026-12-07 under amendment 3 (the display server excepted, the power state read at the end of the pre-settle); amendments 1 and 2 were committed before the first block, and amendment 4 (a medium of its own, changing no line, arm, gate, floor or branch of the frozen stake) at 11:49:32, after block 8 was kept and before blocks 9 and 10 were retaken. The four void attempts of block 1 and blocks 1 to 9 were looked at before the commit, and that is disclosed; blocks 9 and 10 were retaken after the second look.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 20"
+    }
+   },
+   "how": "the look's note says: Made before P0's commit, with blocks 9 and 10 still to rerun. It decides nothing; P0's commit is computed by its own"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 21"
+    }
+   },
+   "how": "the look's note says: rule on its own blocks and says this look was made."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/p0/p0_blocks.log",
+     "at": "line 323"
+    }
+   },
+   "how": "the kept log prints: 2026-12-07T12:02:32-06:00 p0 block 9 attempt 2: reserve 3 min"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/p0/p0_blocks.log",
+     "at": "line 349"
+    }
+   },
+   "how": "the kept log prints: 2026-12-07T12:06:01-06:00 p0 block 10 attempt 1: reserve 3 min"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 7"
+    }
+   },
+   "how": "the pilot's report discloses, as looked at before its commit: the four void attempts of block 1 and blocks 1 to 9"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9b5a6225a6f8e0819a47b4f51e0d0ca1db86d111",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "the file"
+    }
+   },
+   "how": "git dates the second look's commit 2026-12-07T11:52:21-06:00, after block 9's first attempt was killed (11:49:16) and before its second (12:02:32). The pilot's report discloses the look and does not say that two kept blocks came after it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "06424b22494cb3769b8266a3855cfbfbc9cde5300a18e5709c8d51f6d1d25aa9"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_blocks.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "032a91ea60adb9b7c37d40722cb63a8f3976660437e98322466479d83b417815"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/void_look/hints.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 9b5a6225"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "kept blocks taken after the second look",
+   "value": "2",
+   "unit": "blocks",
+   "out_of": "10"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.pbit_amended.vs.p_bit_rerun",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.pbit_amended"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+   "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+   "at": "section 4, G-BIT, P-BIT"
+  }
+ },
+ "clause": "P-BIT, G-BIT's plant, on the rerun under amendment 1",
+ "expected": "With the referee's pins taken one ulp up in K_b, some output differs.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+    "at": "the freeze commit of line L's contract, 2026-12-18T15:21:27-06:00; an ancestor of both runs. Amendment 1 (cc69b485) does not touch this rule"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+    "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+    "at": "line 84, the gate's row in PARTNER-SPEED-1's frozen stake, 2026-12-15T00:44:32-06:00; it places line L's gates on the card, the contract runs them on the processor"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+    "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+    "at": "the same rule's first result, on record 2026-12-18T15:36:31-06:00, before this rerun"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "720ed6d581dffb4ece3f2facea966fde974d6e27",
+    "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel.txt",
+    "at": "the rerun, on record 2026-12-18T15:38:13-06:00; the one commit that first holds it is on land/all-2026-12-18, unify/partner-lineL"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "299 of 1,280 words differed, as on the first run. The plant's 20 pins are point pins, byte-equal before and after amendment 1. The rule is the contract's as committed at 60041322, before either run, and so sealed before. Its result on this kernel and these points had been seen on the first run (e046dfc9), and the rerun was ordered by amendment 1 after that look: a repeat that prints the same line, not a second test, and not to be counted as a second met."
+}

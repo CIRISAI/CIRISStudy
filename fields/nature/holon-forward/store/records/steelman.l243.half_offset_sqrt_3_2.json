@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l243.half_offset_sqrt_3_2",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "says": "At d = 1/2 the top speed is sqrt(3/2) = 1.2247, and that walk is the one-pass walk of the literature.",
+ "about": {
+  "what": "model",
+  "name": "the offset family of walks"
+ },
+ "when": "Given that the d = 1/2 clock is Fhalf: measured on the 32-grid by OFFSET-1's P1 and proved for all k only by hand (Prop p:trace). The bound needs Fhalf^2 < 1. That the walk is the one-pass walk is OFFSET-1's P3 on the 32-grid plus prior art (Cedzich et al. eq. 5.12, Bialynicki-Birula).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 253"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/OffsetWalk.lean",
+     "at": "three_cylinders, line 228; three_cylinders_sharp, line 261"
+    }
+   },
+   "how": "a bound on the function Fhalf"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.offset1.s1"
+   },
+   "how": "P1 at d = 1/2 and P3, the far end is the one-pass walk"
+  }
+ ]
+}

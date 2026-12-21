@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.a5.omitted_bound.choice.a4a_profile",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Part B (A4a) runs without a state at L = 12, 18, 24 (N = 24, 81, 192), density 1/72, one beat, causal side 12 (S = 6, V = 216), with at most 20 sampled labels plus the binomial tail taken as generated; d* is the smallest d with c(d)*144 <= 1e-6, c(d) = sum_n prob_n (base_n(d) + trunc_max) + tail, trunc_max = expm1(12 beats 1e-18), and 'layer size' is all four of orbits, amplitudes, travel edges and stored edges at d* for n = 19.",
+ "about": {
+  "what": "method",
+  "name": "what A4a computes and how d* is defined"
+ },
+ "when": "Written 2026-12-19 by the forward study from its own stake draft 2, conformance/unify/A5_OMITTED_BOUND_STAKE.md at commit 22ee86f9 (local, not pushed, not frozen). Three adversarial agents read draft 1; no person has reviewed the stake, draft 2 or this record, and draft 2 waits on the research lead's reading before freeze. Nothing has been run under the stake. A choice of the forward study that no proof forces, open to the research lead; held as reported from the stake, so no wrong_if is given.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "22ee86f9b41f606b171ac50cd37a6e7165d5fe8e",
+     "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+     "at": "lines 312-336, section 6"
+    }
+   },
+   "how": "the stake states this choice; reported from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_collective1_check.s0_2"
+   },
+   "how": "d* is the first depth meeting this release rule, applied to the r = 2 component (c(d)*144 <= 1e-6). Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s2"
+   },
+   "how": "base_n(d) is s2's capped return bound, with hhat_j where enumeration stops. Taken as generated, not re-checked."
+  }
+ ]
+}

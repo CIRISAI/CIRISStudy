@@ -1,0 +1,54 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.test.id_3_5",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Owed: the registered computation of the price at 10^-6 (Conjecture 2.33), the test that decides Identification 3.5 (Corners are the price's coefficient).",
+ "about": {
+  "what": "world",
+  "name": "the test of Identification 3.5 (Corners are the price's coefficient)"
+ },
+ "when": "WHAT: the registered computation of the price at 10^-6 (Conjecture 2.33). CONFIRMS: the coefficient read at 1e-6 lies within twice its error of 32/9 (Conjecture 2.33 holds). KILLS: the coefficient read at 1e-6 lies more than twice its error from 32/9 (Conjecture 2.33). DECIDED BY: the price at 1e-6. REGISTERED: PRICE_FORM2_STAKE (frozen 2026-12-07 at 78fc675b, not read). Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 955; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 955, {#id:3.5}"
+    }
+   },
+   "how": "the paper states the result and the test that decides it (Identification 3.5)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78fc675b7bedb41ce9ce1bc97e7f2a60e50aea90",
+     "path": "conformance/unify/PRICE_FORM2_STAKE.md",
+     "at": "head: frozen 2026-12-07"
+    }
+   },
+   "how": "registered: PRICE_FORM2_STAKE, frozen 2026-12-07 at 78fc675b; not read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.comp.c_3"
+   },
+   "how": "done: Computation C.3, the price computed, 0.0205139, converged over six resolutions, within the sixth resolution's error of the closed form 0.0205144"
+  }
+ ],
+ "native": {
+  "id": "one_walk.tex Identification 3.5, its test",
+  "label": "owed test; group: computation; state: registered"
+ }
+}

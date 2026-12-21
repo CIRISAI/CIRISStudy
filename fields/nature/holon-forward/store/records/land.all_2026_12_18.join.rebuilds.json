@@ -1,0 +1,66 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.join.rebuilds",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "reported",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T18:47:05-06:00",
+  "says": "The landing's commit messages and draft notes say every kernel module rebuilds byte for byte from the landed tree with wasm-tools 1.264.0, ten modules among them kernel.wasm ce5ead1d, kernel_h8.wasm 91e5f2a6, kernel_h8e2.wasm 2e0149ed, kernel_h8e.wasm 46db2f11 and kernel_h9.wasm caac018a; and that the forks of lanes W2 and W3 do not rebuild on the landed src/.",
+  "about": {
+    "what": "instrument",
+    "name": "the kernel builders on the landing"
+  },
+  "when": "As commits 53e4faca and 9c3689e4 and the draft notes say. No build log is committed; not made again for these records. The committed files' sha256 were read from git and are the ones named. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f8c5ba8f4a4ff0a91f33e33631e7a699e06becca32511969ea57d4ed2ac06474"
+        },
+        "at": "study/forward/land.all_2026_12_18.join/evidence/landing_commit_messages.txt"
+      },
+      "how": "53e4faca and 9c3689e4"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0bec9955ced384e75125d47446bdbd051f27244bc70f4d65350d0ef837b91b0c"
+        },
+        "at": "/Users/macmini/CIRISHolon-wt/land-all-NOTES.md as it stood when read, not committed; copied to study/forward/land.all_2026_12_18.join/evidence/"
+      },
+      "how": "the table of modules under The kernel"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d694599fcb4e6ce54012bf54146413e801c413665a25c6eebea5d1398fda1be"
+        },
+        "at": "study/forward/land.all_2026_12_18.join/evidence/landing_git_checks.txt"
+      },
+      "how": "sha256 of the committed kernel files at 9c3689e4"
+    }
+  ],
+  "wrong_if": "a rebuild from 9c3689e4 gives a module with another sha256, or fork_dl2 or fork_tf3 builds on the landed src/.",
+  "numbers": [
+    {
+      "name": "modules said to rebuild byte for byte",
+      "value": "10",
+      "unit": "modules",
+      "out_of": "10"
+    },
+    {
+      "name": "fork builders that stop on the landed src/",
+      "value": "2",
+      "unit": "builders"
+    }
+  ]
+}

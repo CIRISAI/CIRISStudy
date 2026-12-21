@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.gcharge_first.vs.stake_g_charge",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.gcharge_first"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+   "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+   "at": "line 73, Gates, Light (line L, on the card), G-CHARGE (B-iv)"
+  }
+ },
+ "clause": "G-CHARGE (B-iv) in the frozen stake's words",
+ "expected": "The instrument's pencil in a uniform phi: zeros at omega +- 3 phi to 1e-12 at 500 points; on the card.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+    "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+    "at": "line 73, the freeze commit of PARTNER-SPEED-1's stake, 2026-12-15T00:44:32-06:00; an ancestor of the contract (60041322) and of the result on every branch that holds it"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+    "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+    "at": "the result, on record 2026-12-18T15:36:31-06:00; the one commit that first holds it is on land/all-2026-12-18, unify/partner-lineL"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "unclear",
+ "why": "The run read theta_+- against +-omega + 3 phi, the contract's set, on the processor, and found them within 4.441e-16 at 500 points. The first zero, omega + 3 phi, is the stake's. The second was read at -omega + 3 phi, the negative of the stake's omega - 3 phi, and no run read the pencil against omega - 3 phi. Whether the stake's words are a short way of writing the contract's set is said nowhere in the stake, the contract, amendment 1 or the commit messages; the gate host's own comment (psl_gates.mjs line 114) uses the stake's words over code that checks the contract's set. The stake also places the gate on the card, and this machine has none. Unclear, and not counted as met."
+}

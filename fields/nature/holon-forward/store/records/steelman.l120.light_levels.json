@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l120.light_levels",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The light levels are derived in closed form with one light scale (campaign 131, LightFamilies.lean).",
+ "about": {
+  "what": "model",
+  "name": "LightFamilies.lean and the six-spin form"
+ },
+ "when": "Class in the evaluation of 2026-12-18: derived, unchecked. The steelman calls it: derived. It carries: The six-spin form (outside the built tree). Second-order perturbation theory. theta_J ≠ mu. Against the label: Downgraded from derived, checked. Only the closed-form algebra is machine-checked. The step that makes it the light families' levels rests on an unimported file and a comment, so overall it is derived, unchecked, GIVEN the six-spin form. Checked by: LightFamilies.lean is imported (root line 106) and proves the algebra of a secular equation for arbitrary theta, h. SixSpin is not imported by lean/CIRISHolon.lean (re-checked by grep). The second-order elimination is stated in the header, not proved.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 125"
+    }
+   },
+   "how": "the claim as the steelman states it"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/LightFamilies.lean",
+     "at": "the secular equation's algebra"
+    }
+   }
+  }
+ ]
+}

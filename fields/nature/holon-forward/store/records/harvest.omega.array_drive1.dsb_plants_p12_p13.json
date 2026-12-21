@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dsb_plants_p12_p13",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Plants P12 (the backward block's wall lets its weight go) and P13 (the naive hop of two at the skip block's wall) turned G-D-BITS red and G-D-NORM red on the card's record, 0.36 and 0.14 from 1.",
+ "about": {
+  "what": "instrument",
+  "name": "medium W3 (drive and skip, forward and backward) on the card, its gates"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 13 with its corrections 1 and 2 (medium W3: drive and skip, forward and backward) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, 38 positions of 16 cells, 800 ticks, coin 45 degrees, every capture alone on the card at 64 to 73 C. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Plants as amendment 13's correction 1 builds them.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 20"
+    }
+   },
+   "how": "the report says: P12 (the backward block's wall lets its weight go) and P13 (the naive hop of two at the skip block's"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 21"
+    }
+   },
+   "how": "the report says: `naive_slab_not_injective`): G-D-BITS red and G-D-NORM red on the card's record (`0.36` and `0.14` from `1`)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3836ded3f07c39a24f67539d9bdcb23128d5a342949786091c8de608e8892fb3"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a13/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "norm departure under P12",
+   "value": "0.36",
+   "unit": "pure number"
+  },
+  {
+   "name": "norm departure under P13",
+   "value": "0.14",
+   "unit": "pure number"
+  }
+ ]
+}

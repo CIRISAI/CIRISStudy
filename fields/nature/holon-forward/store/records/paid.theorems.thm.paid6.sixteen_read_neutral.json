@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paid.theorems.thm.paid6.sixteen_read_neutral",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The sixteen read together are neutral. At every turning momentum the group-read map summed over the sixteen allowed words is `0`, the charge sum of `charge_sums_vanish`. Lean statement: theorem sixteen_read_neutral (k : Axis → ℝ) (hk : Phi k ≠ 0) : ∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), iota (fun k p => orbitShare k p) k w = 0",
+ "about": {
+  "what": "record",
+  "name": "CIRISHolon.Paid6.sixteen_read_neutral (Lean, unchecked)"
+ },
+ "when": "Unchecked: a Lean theorem at the commit named in its grounds, on which CI's Lean job (Object contract (Lean): lake build, then the axiom audit) has not run. It is not proved on the record until that job passes at that commit. Built on 2026-12-19 on one Mac at this commit with lake build of the whole root CIRISHolon (lean v4.14.0, the manifest's Mathlib), and the axiom audit run there (lake env lean Audit/AxiomAudit.lean: 6417 declarations, sorry-free, standard axioms only): a report, not the check. Written for owed item P39 (proved in part, second round). One thing or the set: the set of sixteen allowed words jointly; no lone word is neutral in general. The reader: the group read at each word's place. Not harvested; written by one agent from the file's docstrings and the reviewers' notes.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid6.lean",
+     "at": "sixteen_read_neutral, line 288"
+    }
+   },
+   "how": "Lean proof in the file at this commit, no sorry and no new axiom; built locally with the whole library, not yet checked by CI's Lean job, which is the check"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid6.lean",
+     "at": "sixteen_read_neutral, line 288"
+    }
+   },
+   "how": "the theorem's statement and docstring as written in the file at this commit"
+  }
+ ],
+ "wrong_if": "CI's Lean job fails on this theorem at this commit, or its axiom audit reports sorryAx or a non-standard axiom under it; or the Lean statement at the place named does not say what this record reports."
+}

@@ -1,0 +1,125 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.t11",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "All five checks of row 11 hold: N_pred 1.97881e61 cells against the published 1.979e61, r = 1.92861 against 1.929, the margin to the edge 0.03569 against 0.036, the model width of ln r 0.514515 against 0.5145 and the measurement width 0.0113669 against 0.01137.",
+ "about": {
+  "what": "record",
+  "name": "prediction 11, the final horizon, recomputed against its published and paper figures"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Each figure is rounded half away from zero to the staked digits. n* = 1.68561e4 carried from FRAME_JOIN1_RUN.txt, the walk is not rerun; v = 174 GeV, g* = 228.75. The two widths are checked against the stake's own paper results; the model width rests on a 15 % bracket on y_tau and d that the run labels a placeholder.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 93"
+    }
+   },
+   "how": "the report says: check 11 N_pred, cells                         1.97881007e61 -> 1.97900000e61 (published 1.97900000e61, 4 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 94"
+    }
+   },
+   "how": "the report says: check 11 r = N_pred / N_meas                   1.92861159e0 -> 1.92900000e0 (published 1.92900000e0, 4 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 95"
+    }
+   },
+   "how": "the report says: check 11 margin to the edge (2 - r)/2          3.56942049e-2 -> 3.60000000e-2 (published 3.60000000e-2, 2 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 96"
+    }
+   },
+   "how": "the report says: check 11 model width of ln r                   5.14515207e-1 -> 5.14500000e-1 (published 5.14500000e-1, 4 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 97"
+    }
+   },
+   "how": "the report says: check 11 measurement width of ln r             1.13668656e-2 -> 1.13700000e-2 (published 1.13700000e-2, 4 digits): holds"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "N_pred recomputed",
+   "value": "19788100700000000000000000000000000000000000000000000000000000",
+   "unit": "cells"
+  },
+  {
+   "name": "r = N_pred / N_meas recomputed",
+   "value": "1.92861159",
+   "unit": "ratio"
+  },
+  {
+   "name": "r published",
+   "value": "1.929",
+   "unit": "ratio"
+  },
+  {
+   "name": "margin (2 - r)/2 recomputed",
+   "value": "0.0356942049",
+   "unit": "fraction"
+  },
+  {
+   "name": "model width of ln r recomputed",
+   "value": "0.514515207",
+   "unit": "natural log"
+  },
+  {
+   "name": "measurement width of ln r recomputed",
+   "value": "0.0113668656",
+   "unit": "natural log"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "T11"
+ }
+}

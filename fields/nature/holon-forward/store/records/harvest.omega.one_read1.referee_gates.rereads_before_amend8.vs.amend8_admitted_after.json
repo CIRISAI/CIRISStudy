@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.rereads_before_amend8.vs.amend8_admitted_after",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.rereads_before_amend8"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "d9f647e00505d6ca991b6343c88fdf9c4836211b",
+   "path": "conformance/omega/ONE_READ1_AMEND8.md",
+   "at": "what this amendment binds, items 1 and 2"
+  }
+ },
+ "clause": "Amendment 8: the second and third reads admitted as reads made under it, written after them",
+ "expected": "TS's rows count from the first read at 201b67f0; the second and third reads are replays of it, admitted to the record as reads made under this amendment, written after them. They add no row and decide no branch.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6195389b4341d982b5b8868665eba2d418c81b58",
+    "path": "conformance/omega/one_read1/TS_REREAD.md",
+    "at": "the rereads' commit, 2026-12-09T12:04:18-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d9f647e00505d6ca991b6343c88fdf9c4836211b",
+    "path": "conformance/omega/ONE_READ1_AMEND8.md",
+    "at": "the amendment's commit, 2026-12-09T13:25:11-06:00, on main, after the reads it covers"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "why": "Not scored. Amendment 8 was written after the two reads it admits and names no outcome that could have failed: it is a ruling on the record, not a rule the reads were tested against. The campaign's lead session wrote it on 2026-12-09 because amendment 7, section 2.5, requires an amendment before a row is read twice; it says the order is the lead session's fault and changes no row, bar or branch. The comparison to section 2.5 as it stood is beside this one, and it is missed."
+}

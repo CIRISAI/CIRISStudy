@@ -1,0 +1,65 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.as1_iii",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T03:45:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "AS1 (iii) holds at L = 12, place 0, d = +3: the class rates are (Gamma, 0, 0) on 1296 of 1296 modes, with Gamma_1 = 1.194707e-1 on the read's class and the other two classes at most 3.248e-13.",
+ "about": {
+  "what": "model",
+  "name": "the class rates of one read on V-C"
+ },
+ "when": "KEYSTONE-1 (campaign 129): no run of its own. It reads THREE-FAMILIES-1's records (conformance/unify/three_families1/GATES.txt and READ.txt at a00e0fe2) and MOVING-READ-1's (conformance/omega/moving_read1_runs/ at 0c74eddc) against a stake frozen at eb0beede, 2026-12-06T21:09:03-06:00. Read under KEYSTONE-1's amendment 1 (deciding point L = 12, place 0, d = +3; F4 from the j printed by the rerun), committed at 0f7f4bd5, 2026-12-07T03:45:20-06:00, after both runs had been seen. MOVING-READ-1, line A1, test (a): one read with a place (assumption A1, choices C1 to C4) on the V-C box. Zero bar and distinct bar 100 phi = 3.543e-13, from G0's floor. Read under MOVING-READ-1's amendments 1 and 2 and KEYSTONE-1's amendment 1, each written after a run was seen. One point only: L = 12, place 0, d = +3, first-order rate at one read strength. The reading takes the rate as a Dirac mass by MOVING-READ-1's relation R-ONE, which the stake calls a relation used, not derived.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c4fd0be4d122526db9abc5143b849d4e737f02f6",
+     "path": "conformance/unify/KEYSTONE1_READ.md",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: | AS1 (iii) | class rates `(Gamma, 0, 0)` on 1296 of 1296 modes; `Gamma_1 = 1.194707e-1`; the other two classes at most `3.248e-13` | yes, 8 % under the zero bar |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6a82814301f115169ca21e465f01006df3687402c573c118d15e74155752c908"
+    },
+    "at": "conformance/omega/moving_read1_runs/read-a_L12.txt at 0c74eddc, line 5"
+   },
+   "how": "the kept log prints: AS1 (iii): modes with class rates (Gamma, 0, 0): 1296 of 1296; read class Gamma_1 in [1.194707e-1, 1.194707e-1]; largest |Gamma_1| of the other two classes 3.248e-13"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "modes with class rates (Gamma, 0, 0)",
+   "value": "1296",
+   "unit": "modes",
+   "out_of": "1296"
+  },
+  {
+   "name": "Gamma_1 on the read's class",
+   "value": "0.1194707",
+   "unit": "rate per beat (first order)"
+  },
+  {
+   "name": "largest |Gamma_1| of the other two classes",
+   "value": "0.0000000000003248",
+   "unit": "rate per beat (first order)"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "reading"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.cw_beside.vs.beside_c_w",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.cw_beside"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+   "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+   "at": "section 4, G-CHARGE, beside it (lines 116 to 118)"
+  }
+ },
+ "clause": "Beside G-CHARGE, deciding nothing: the source of the 3",
+ "expected": "P = W0^dagger OUT_0 at field 0, q = 0, at 100 points equals -i c_w 1 with |c_w - 3| and every off-diagonal entry at most 1e-12.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+    "at": "the freeze commit of line L's contract, 2026-12-18T15:21:27-06:00; an ancestor of the result's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+    "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+    "at": "the result, on record 2026-12-18T15:36:31-06:00; the one commit that first holds it is on land/all-2026-12-18, unify/partner-lineL"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Worst 4.136e-15 against 1e-12, c_w between 2.999999999999996 and 3.000000000000004; the host's worst takes |Re| + |c_w - 3| on the diagonal and the modulus of every off-diagonal entry (psl_gates.mjs lines 162 and 163). The rerun prints the same line. The contract says this check decides nothing; it is no gate of the stake and has no plant. The derivations' hosts had read c = 3 to 4e-15 before the contract was written, so the outcome was expected from them."
+}

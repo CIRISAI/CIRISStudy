@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "found.a9a.local_state_2.read.content.vs.rule_content",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "found.a9a.local_state_2.read.content"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+   "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+   "at": "the stake block, rule.CONTENT, and section 5, Rule CONTENT"
+  }
+ },
+ "clause": "rule.CONTENT: NOT-READ | CONTROL-BROKEN | NOT-DECIDED | CONTENT-DIFFERS | CONTENT-PARTIAL | CONTENT-REFUTED",
+ "expected": "CONTENT-DIFFERS (the witness pair (+,+) against (-,-) at N = 2: erased per walker, kept with sign -1 per site at pi/12); forecast on paper",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane (the stake's chance line)"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+    "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+    "at": "the freeze commit, committed alone, 2026-12-19T01:51:49-06:00; the read was made 2026-12-19T08:24 to 08:30 -06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "CONTENT-DIFFERS",
+ "why": "Run 2 (CI) was not made; the stake lets the read stand on G1-local when the push is withheld."
+}

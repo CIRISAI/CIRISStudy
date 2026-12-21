@@ -1,0 +1,218 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a5.omitted_bound.result.dstar",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19T06:35:05-06:00",
+ "says": "With the fixed profile (a sample of n spectators omits nothing at d >= n) and K2's hhat_j past the enumerated h_0, h_1, the r = 2 component c(d) 144 first meets 1e-6 at d = 15 at L = 12 (1.0458467978354783e-7; d = 14 gives 1.4836390883001129e-6), at d = 17 at L = 18 (1.921559131759481e-7; d = 16 gives 1.4511815143455473e-6) and at d = 17 at L = 24 (5.260917026127884e-7; d = 16 gives 3.492465281295435e-6). Rule DSTAR reads DSTAR-15, DSTAR-17, DSTAR-17; the layer at d* for n = 19 is given by upper counts only (4.0e27 orbits, 4.2e33 amplitudes), which do not decide whether it fits the 1 GiB arena.",
+ "about": {
+  "what": "model",
+  "name": "the A4a depth profile c(d) of the omitted pair-transfer bound at L = 12, 18, 24, side 12, under amendment 3"
+ },
+ "when": "2026-12-19, this Mac (arm64 macOS, Node v26.3.0), kernel_collective_simd.wasm 5c09dbb3; stake frozen at d8136186 with amendments 1 (203a88c2), 2 (ad4f6462) and 3 (83484f90); fixed profile a4a_profile.mjs at 6007cd9e, unchanged to 845fdf2d. Profile runs 1 (forward, 06:34:44-06:34:55 -0600) and 2 (--reverse, 06:34:55-06:35:05 -0600) under nice -n 19; run 3 not made, so \"2 of 3\". Regime: theta = pi/24, Q = -1/3, one beat, side 12 (S = 6, V = 216), density 1/72, at most 20 labels with the binomial tail, candidate K2 past the enumerated h_0, h_1, cap 2, trunc_max = expm1(12e-18). A read after a defect was found and the corrected first depths (15, 17, 17) were seen by an independent reader before the rerun (amendment 3 section 2). Written by the forward study from its own runs and from a results document no person has reviewed.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f9cffad16ce72cf4632bd06ce7e99d5eac9247b701d02ac5d7f889ab12c15675"
+    },
+    "at": "CIRISAI/CIRISHolon d944dfd9090544747d1f0c98d6a4bca81e6f7b34 conformance/unify/a5_runs/logs/amend3_run1_a4a_profile.log"
+   },
+   "how": "profile run 1, --candidate K2 --table, at 6007cd9e: the rows d = 1..d*, dstar and sizes per L"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aa9248f9f4bd5574c7da4791478775068581a0a468c3e2eb822b0c424f49aa3c"
+    },
+    "at": "CIRISAI/CIRISHolon d944dfd9090544747d1f0c98d6a4bca81e6f7b34 conformance/unify/a5_runs/logs/amend3_run2_a4a_profile.log"
+   },
+   "how": "profile run 2, --reverse, the same rows and answers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e4cb2cc9da9d93fd65d8d8ee40e5adf8412ca253f849578f3115024924b1260f"
+    },
+    "at": "CIRISAI/CIRISHolon d944dfd9090544747d1f0c98d6a4bca81e6f7b34 conformance/unify/a5_runs/logs/amend3_run1_table.jsonl"
+   },
+   "how": "run 1 table: every row d = 1..19, every sample base and h_j with its source"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c745cd03c9ac92c88315e948a22caf0cc12f0462974099abe09da91ed1dec91f"
+    },
+    "at": "CIRISAI/CIRISHolon d944dfd9090544747d1f0c98d6a4bca81e6f7b34 conformance/unify/a5_runs/logs/amend3_gates_a4a_profile.log"
+   },
+   "how": "G-REPRO (27 numbers, 2.78e-17; plant 1.857), G-COPY-A4A (26 of 26 at n = 7..19) and G-COMPLETE (627 of 627 exact zeros; plant the unfixed hFor fails 459), gates-only run at 6007cd9e: green, plants convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ec661af3ed534318c1a5bbb677ba37bfbbced08a99c676c4ba94214acd7ca009"
+    },
+    "at": "CIRISAI/CIRISHolon d944dfd9090544747d1f0c98d6a4bca81e6f7b34 conformance/unify/a5_runs/logs/amend3_count_plants.log"
+   },
+   "how": "the G-COPY-A4A count plant: pairBasis throws at n = 10, 25 compared, gate red; convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "591e41edee64a71359296e0baf01cd8e14384efbe620cfa72826a541d5f5b300"
+    },
+    "at": "CIRISAI/CIRISHolon 542861cce5af053ee5eb9048b33bc7283a6c69cc conformance/unify/a5_runs/logs/amend3_G_SECOND.log"
+   },
+   "how": "G-SECOND: the second program (written separately from a sheet that states the zeroing rule) against run 1 on 1,387 keys, largest relative difference 1.15e-14 against 1e-12, 0 faults; plant (the unfixed table) 572 faults; convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aec4891ffc5d26fd34a43f702cf6b3fa71e8f12aac6843592da4ae966b8ccdaf"
+    },
+    "at": "CIRISAI/CIRISHolon d944dfd9090544747d1f0c98d6a4bca81e6f7b34 conformance/unify/a5_runs/logs/amend3_compare_precheck.log"
+   },
+   "how": "run 1 table against run 2 table: 1,387 keys within 6.2e-16 relative"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.result.closed"
+   },
+   "how": "CLOSED reads K2, so DSTAR uses K2 past the enumeration and is not UNEVALUABLE-AT-d. Stands as scored; taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.result.enum"
+   },
+   "how": "ENUM reads ABOVE-ALL, so DSTAR is not NOT-READ on ENUM. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.result.loose"
+   },
+   "how": "LOOSE reads HELD, so DSTAR is not NOT-READ on LOOSE. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.definition.thing"
+   },
+   "how": "what hhat_j is. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.choice.a4a_profile"
+   },
+   "how": "the A4a profile: L = 12, 18, 24, side 12, density 1/72, at most 20 labels with the binomial tail. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.proof.return_bound_mono"
+   },
+   "how": "the bound with hhat_j is at least the bound with h_j, so c(d) past the enumerated depths is an upper bound."
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.rca_collective1_check.s0_2"
+   },
+   "how": "the 1e-6 release bar the depths are read against, inherited from RCA_COLLECTIVE1_CHECK.md:20-21, chosen, not derived; for the research lead. A different bar moves the depths. Not rests_on: that record is a rule of strength open, and study.py refuses a measured fact resting on an open one; the tie is carried by the link rca_collective1_check_s0_2.led_to.dstar and by the comparison's clause."
+  }
+ ],
+ "wrong_if": "A replay of a4a_profile.mjs --candidate K2 at 6007cd9e finds a different first depth meeting 1e-6 at any L in {12, 18, 24}, or G-COMPLETE or G-SECOND red on a replay.",
+ "numbers": [
+  {
+   "name": "first depth meeting 1e-6, L = 12",
+   "value": "15",
+   "unit": "depth"
+  },
+  {
+   "name": "first depth meeting 1e-6, L = 18",
+   "value": "17",
+   "unit": "depth"
+  },
+  {
+   "name": "first depth meeting 1e-6, L = 24",
+   "value": "17",
+   "unit": "depth"
+  },
+  {
+   "name": "r = 2 component at d = 15, L = 12",
+   "value": "0.00000010458467978354783",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 14, L = 12",
+   "value": "0.0000014836390883001129",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 17, L = 18",
+   "value": "0.0000001921559131759481",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 16, L = 18",
+   "value": "0.0000014511815143455473",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 17, L = 24",
+   "value": "0.0000005260917026127884",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 16, L = 24",
+   "value": "0.000003492465281295435",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 4 (largest), L = 24",
+   "value": "52.06254749096989",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "upper count of amplitudes at d* for n = 19, L = 12",
+   "value": "4205256299238808500000000000000000",
+   "unit": "amplitudes"
+  },
+  {
+   "name": "largest relative difference, run 1 against run 2 table",
+   "value": "0.0000000000000006198820855362845",
+   "unit": "relative"
+  },
+  {
+   "name": "largest relative difference, run 1 against the second program",
+   "value": "0.000000000000011540005033923802",
+   "unit": "relative"
+  },
+  {
+   "name": "release bar",
+   "value": "0.000001",
+   "unit": "bound per component"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.line_c2.proof.contraction_fixed_set",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-18T20:07:18-06:00",
+ "says": "For a map Psi with ||Psi|| <= 1 on a finite-dimensional space, Psi x = mu x with |mu| = 1 exactly when Psi^T x = conj(mu) x; so A = 1 - Psi has the same null space on both sides, E = 1 - A^+ A, and A^+ inverts A off the fixed set.",
+ "about": {
+  "what": "model",
+  "name": "contractions on a finite-dimensional Hilbert space"
+ },
+ "when": "Not in Lean. Draft 2 of the stake at 7989bd81 (a local commit on the study's branch, not pushed): not frozen, no instrument code written, no run made. Draft 1 (fc6a9da7) was attacked by two readers; the mended text has been read by no one but its author. A standard result, cited by the stake as Sz.-Nagy and Foias, Harmonic Analysis of Operators on Hilbert Space, chapter I, proposition 3.1; the book was not opened in this step. Its one hypothesis is constructed by result 1 and measured by G-CONTR.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 3, result 2"
+    }
+   },
+   "how": "names the theorem and draws the consequence; the book's proof was not read here"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.line_c2.proof.mixture_of_unitaries"
+   },
+   "how": "gives the hypothesis ||Psi|| <= 1"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 3, The four results under them, none in Lean; section 5"
+    }
+   },
+   "how": "the draft stake says so; the result is cited there, not proved in Lean"
+  }
+ ]
+}

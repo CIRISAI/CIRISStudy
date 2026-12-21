@@ -1,0 +1,59 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "unify.hand8.land.freeze_cited",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T16:41:28-06:00",
+  "says": "HAND8_RESULTS.md on land/hand8 and at the landing's tip names the stake's freeze commit in full, 1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff. That commit is on origin/unify/lambda-star and is not an ancestor of land/hand8 or of main; it is an ancestor of the landing's tip 9c3689e4 through the merge fbf764b1. Main's HAND8_STAKE.md is the frozen text with 2 lines in and 1 out, the line that names the freeze.",
+  "about": {
+    "what": "record",
+    "name": "the HAND-8 stake's freeze commit and where it is reachable"
+  },
+  "when": "Read from git on 2026-12-18 in the worktree /Users/macmini/CIRISHolon-wt/land-all-a, read-only; the commands' output is kept beside these records (landing_git_checks.txt). The freeze commit is dated 2026-12-14T09:35:55-06:00; amendment 1 is bc3fefae (09:59:47) and amendment 2 db8fb3cd (10:06:08), each with the blob main holds. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d694599fcb4e6ce54012bf54146413e801c413665a25c6eebea5d1398fda1be"
+        },
+        "at": "study/forward/unify.hand8.land/evidence/landing_git_checks.txt"
+      },
+      "how": "git merge-base --is-ancestor, git rev-parse of the blobs, git diff --numstat, and a count of the lines of HAND8_RESULTS.md that hold the full commit id"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fe46f1eb9d884db414da015b3544748fec1d6705fd89b52299b268358b63f249"
+        },
+        "at": "study/forward/unify.hand8.land/evidence/land_hand8_commit_messages.txt"
+      },
+      "how": "commit b0527e09: 'the stake's freeze commit in full'"
+    }
+  ],
+  "wrong_if": "HAND8_RESULTS.md at a86ed51f or 9c3689e4 does not hold the 40-character id, or 1f8173c6 is not an ancestor of 9c3689e4.",
+  "numbers": [
+    {
+      "name": "lines of HAND8_RESULTS.md that hold the full freeze commit",
+      "value": "1",
+      "unit": "lines"
+    },
+    {
+      "name": "lines of HAND8_STAKE.md added on main after the freeze",
+      "value": "2",
+      "unit": "lines"
+    },
+    {
+      "name": "lines of HAND8_STAKE.md removed on main after the freeze",
+      "value": "1",
+      "unit": "lines"
+    }
+  ]
+}

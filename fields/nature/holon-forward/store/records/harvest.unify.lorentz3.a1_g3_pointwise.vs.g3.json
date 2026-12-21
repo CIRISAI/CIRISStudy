@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a1_g3_pointwise.vs.g3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a1_g3_pointwise"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+   "path": "conformance/unify/LORENTZ3_STAKE.md",
+   "at": "section 5, G3"
+  }
+ },
+ "clause": "G3, coupling and closing",
+ "expected": "Inside and outside contour closings agree pointwise to 1e-12 and integrated to 1e-7 at mu = 0.2. The coefficient of ln(1/mu) in A lies within 15 percent of 1/(8 pi^2) = 0.012665; the ratio of the beat's coefficient to the single frame's lies in [0.80, 1.25]. The coefficient of ln(1/mu) in each delta_f,j has magnitude <= 1.27e-3.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+    "path": "conformance/unify/LORENTZ3_STAKE.md",
+    "at": "the rule on record at 2026-12-02T16:06:08-06:00; this commit is an ancestor of every commit below on the one line of history that holds these files (481 of 680 refs hold it; the others hold neither rule nor result)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ddd84329f6c360cb6078978a040c32412cfb025f",
+    "path": "conformance/unify/LORENTZ3_AMEND1.md",
+    "at": "the reading, first on record 2026-12-02T16:19:55-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "unfinished",
+ "why": "Only the pointwise closing is reported (8.0e-16, 2.0e-15, 1.3e-14, inside 1e-12), and on the beat it was read with the closed form amendment 2 found faulty; the rerun is not on record. The integrated closing and the three logarithm coefficients were not found on any branch on 2026-12-18; A on the beat grew faster than a logarithm, so no coefficient was fitted."
+}

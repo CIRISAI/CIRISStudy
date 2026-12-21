@@ -1,0 +1,65 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.def.1_2",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Let $V$ be an abelian group. A spin rule on $V$ is, for each direction $a$, a pair of additive maps $U_a, D_a : V \\to V$ with $U_a^2 = U_a$, $D_a^2 = D_a$, $U_a D_a = D_a U_a = 0$ and $U_a + D_a = \\mathrm{id}$: on each direction every value splits into a part that rides forward and a part that rides back.",
+ "about": {
+  "what": "model",
+  "name": "Definition 1.2 (Spin rule)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 132, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 132, {#def:1.2}"
+    }
+   },
+   "how": "the paper states it (Definition 1.2, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "Spin, line 207 (structure)"
+    }
+   },
+   "how": "StraightLine.Spin: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkObject.lean",
+     "at": "step_eq, line 99 (theorem)"
+    }
+   },
+   "how": "WalkObject.step_eq: proved, no sorry in its code; module CIRISHolon.WalkObject in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.one_walker_spine"
+   },
+   "how": "holds the same checked declaration StraightLine.Spin"
+  }
+ ],
+ "native": {
+  "id": "CLEAN_PAPER.md Definition 1.2",
+  "label": "proved and checked; class: stated in Lean and checked"
+ }
+}

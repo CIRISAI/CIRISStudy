@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_note_status.vs.v2_blinding",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.v2_note_status"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+   "path": "conformance/baryo/overshoot1/V2_PLAN.md",
+   "at": "line 78"
+  }
+ },
+ "clause": "the blinding rule, unchanged",
+ "expected": "The blinding rule is unchanged: no integration of the flavour block at a staked point or a bracketing grid.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+    "path": "conformance/baryo/overshoot1/V2_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+    "path": "conformance/baryo/OVERSHOOT1_NOTE.md"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "a rule about what is done after the run, not about a run"
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Sealed before by ancestry: the plan's commit 54c46dbc (2026-11-29T14:37:33-06:00) is an ancestor of 78b5286a (2026-11-29T14:39:04-06:00), the first commit on any branch that holds the note's section on v2; 91 seconds apart, so the history shows the order of the commits and no more. The note says no fresh points were chosen and no staked point was integrated, and no file of fresh points exists on any branch before 2026-11-29T14:47:09-06:00, after the note. The ladder, which the plan itself says converges to the model's own solution as an integrator, was run on two banked curves only, as planned. So as of the note the rule had no staked point to bite on: it is met because nothing was staked. Fresh points were staked later for the fourth form, in another experiment not harvested here. It rests on the note's word for anything run outside the kept files. A rule about the method, so no effect is given."
+}

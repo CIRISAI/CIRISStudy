@@ -1,0 +1,114 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.zeno_leak_reading_condition_not_met",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The plan's condition for the Zeno-leak reading of the crossover, that A2, A2s and A3 all pass, was not met: A2 and A2s passed, and A3 was killed on one row where kappa90 sits above a third of the BDR edge.",
+ "about": {
+  "what": "record",
+  "name": "the outcome of the plan's joint condition on A2, A2s and A3"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. The plan gave the A3 kill a meaning before the run: the BDR \"κ ≈ W\" reading is right and the framework's is wrong. The report does not apply that meaning. Its verdict section says the stake \"failed on one weak-flavour row\", and its misfits section puts the row down to weak washout (pK = 1.5), an explanation written after the result. Not found yet: any line of the report that says the BDR reading is right, or that says why the plan's meaning of the kill does not apply. Searched: RESULTS.md whole, PROVENANCE.md and RESUME.md at ca2c8cba. The other 14 rows have kappa90 6 to 120 times below the edge.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PREREG.md",
+     "at": "line 126"
+    }
+   },
+   "how": "the report says: - A2/A2s/A3 PASS: the flavour crossover in strong washout is set by the W-independent Zeno leak"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 34"
+    }
+   },
+   "how": "the report says: ratios 0.49–1.97; κ90/BDR edge 0.008–0.16, except p=0.15, K=10: 0.38 (κ90 = 2.13 > 1.87) | **KILL** (one row; weak-flavour pK = 1.5) |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 23"
+    }
+   },
+   "how": "the report says: the BDR edge\" stake also failed on one weak-flavour row. **Grade: convergent-credited.** The"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PREREG.md",
+     "at": "line 128"
+    }
+   },
+   "how": "the report says:   scale, falling slowly with K. KILL (A2s slope ≥ 0 or A3 above BDR/3): the BDR \"κ ≈ W\" reading"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "81f965999c306654aaa092c3fe3e210cde545921502753ce2beab8314039a17c"
+    },
+    "at": "conformance/baryo/t5/verdicts.json, keys A2, A2s, A3"
+   },
+   "how": "the kept file verdicts.json, first on record in ca2c8cba"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23671656641b4937614ccf3bb8f81bff179257693a3d016c1f34cc19cafb367c"
+    },
+    "at": "conformance/baryo/t5/analyze.log, lines 2-4 and 31"
+   },
+   "how": "the kept file analyze.log, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "arms of the joint condition that passed",
+   "value": "2",
+   "unit": "arms",
+   "out_of": "3"
+  },
+  {
+   "name": "kappa90 at p = 0.15, K = 10",
+   "value": "2.1258263496412986",
+   "unit": "kappa",
+   "high": "1.8710041002969298"
+  },
+  {
+   "name": "A3 rows in band",
+   "value": "14",
+   "unit": "rows",
+   "out_of": "15"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

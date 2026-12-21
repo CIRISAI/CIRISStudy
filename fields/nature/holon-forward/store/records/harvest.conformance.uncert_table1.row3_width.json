@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.row3_width",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The lightest mass carries 0.48 % from N_meas. With NuFIT 6.0 the normal-order sum carries +-0.226 meV and the inverted-order sum +-0.404 meV. The NuFIT 6.1 centres shift the sums to 61.37 and 101.24 meV.",
+ "about": {
+  "what": "model",
+  "name": "prediction 3, the measurement uncertainty of the neutrino masses and sums"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Linear propagation, central differences at one sigma, inputs taken as independent. Parts of the normal sum: N_meas 0.014, dm21 0.106, dm31 0.199 meV. The model column is the ordering, 61.36 against 101.26 meV.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 31"
+    }
+   },
+   "how": "the report says: normal sum +-0.226 meV (N_meas 0.014, dm21 0.106, dm31 0.199), inverted sum +-0.404 meV"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "lightest mass relative uncertainty",
+   "value": "0.48",
+   "unit": "percent"
+  },
+  {
+   "name": "normal-order sum uncertainty",
+   "value": "0.226",
+   "unit": "meV"
+  },
+  {
+   "name": "inverted-order sum uncertainty",
+   "value": "0.404",
+   "unit": "meV"
+  },
+  {
+   "name": "normal-order sum at NuFIT 6.1 centres",
+   "value": "61.37",
+   "unit": "meV"
+  },
+  {
+   "name": "inverted-order sum at NuFIT 6.1 centres",
+   "value": "101.24",
+   "unit": "meV"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

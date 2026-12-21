@@ -1,0 +1,38 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "contact.f3a.g6.proof.kick_turn_iff_of_inj",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "In any group with turns that add angles and the Period32 property, a kick d is the turn at setting m at mode k (frame at k + d equals the driven frame) if and only if d is congruent to (m - 1) k modulo 32 on each axis, PROVIDED the frame is one-to-one modulo 32 (FrameInjMod32). Without that hypothesis: the kick is the turn exactly when k + d lies in the frame fibre of m k (kick_turn_iff_same_frame), and congruence implies the turn (kick_turn_of_congr_32).",
+ "about": {
+  "what": "model",
+  "name": "F3aDraft.kick_turn_iff_of_inj, kick_turn_iff_same_frame, kick_turn_of_congr_32"
+ },
+ "when": "Written 2026-12-19 by the forward study from its own draft lean/CIRISHolon/F3aDraft.lean at commit 6604916a (local, not pushed, not imported by the root). The file was checked here with `lake env lean` with no error, no warning and no sorry; #print axioms gives only propext, Classical.choice and Quot.sound. No person has reviewed the draft or this record. The converse rests wholly on FrameInjMod32, which Part B shows is false for the walk's own turns; on the walk this theorem has a false premise and says nothing.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "adaaec560f96dfc7c0319d56d075beaed1fae7060e9c3f98a7f293a59bc12747"
+    },
+    "at": "lean/CIRISHolon/F3aDraft.lean: kick_turn_iff_of_inj; kick_turn_iff_same_frame; kick_turn_of_congr_32"
+   },
+   "how": "lake env lean, no error, no sorry"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "contact.f3a.g6.proof.kick_proportional_is_turn"
+   },
+   "how": "the one direction already on main"
+  }
+ ],
+ "wrong_if": "The file fails to check under lake env lean at commit 6604916a."
+}

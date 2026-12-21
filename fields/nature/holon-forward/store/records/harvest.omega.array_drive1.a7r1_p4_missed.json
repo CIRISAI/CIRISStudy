@@ -1,0 +1,62 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.a7r1_p4_missed",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "method",
+ "found": "2026-12-09T11:25:30-06:00",
+ "harvested": "2026-12-18",
+ "says": "In step 3's first run on the card, plant P4 was missed: 0 weights and 0 final amplitudes differ. With nothing driven the walk's weight sits only on cells with the parity of 33 + t, so P4's half-turn on cell 144 after tick 200 acted on amplitudes that are exactly 0.0.",
+ "about": {
+  "what": "instrument",
+  "name": "medium W2 (the walk with Drive.lean's driven block) on the card, plant P4"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 7, step 3's first run on the card, 2026-12-09 (27 captures in one hold of the device lock, the card at 65 C at most), before ruling 1 moved P4 to outer tick 201 and the kernel was rebuilt.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND7_RULING1.md",
+     "at": "line 18"
+    }
+   },
+   "how": "the report says: **P4 was missed:** 0 weights and 0 final amplitudes differ"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND7_RULING1.md",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: `33 + 200` is odd and 144 is even, so both amplitudes there are exactly `0.0` and"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ba7321d91e585555c4d102cd92f24b7f7b9aec68ac5f0df944e68846c6ab5788"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/dial/step3_first.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 05d6998c"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "weights differing under P4 at tick 200",
+   "value": "0",
+   "unit": "weights"
+  }
+ ]
+}

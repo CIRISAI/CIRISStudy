@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.2_12",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "$\\sum_{\\text{allowed}} (6Q)^2 = 192$, so the sixteen carry $\\sum Q^2 = 192/36 = 16/3$.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 2.12 (Squared charge)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 442, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 442, {#thm:2.12}"
+    }
+   },
+   "how": "the paper states it (Theorem 2.12, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/Forced.lean",
+     "at": "squared_charge, line 367 (theorem)"
+    }
+   },
+   "how": "Forced.squared_charge: proved, no sorry in its code; module CIRISHolon.Forced in the root import list lean/CIRISHolon.lean; axioms propext, Quot.sound (printed, LEAN_NAMES.tsv)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/Forced.lean",
+     "at": "dark_ratio_and_neutron, line 381 (theorem)"
+    }
+   },
+   "how": "Forced.dark_ratio_and_neutron: proved, no sorry in its code; module CIRISHolon.Forced in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_13"
+   },
+   "how": "the paper's marker: uses def:1.13"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 2.12",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

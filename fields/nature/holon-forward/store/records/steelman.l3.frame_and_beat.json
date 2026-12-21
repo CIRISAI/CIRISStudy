@@ -1,0 +1,70 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l3.frame_and_beat",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "says": "A frame is five steps and moves a pattern at most one cell along each axis; three frames with the axes turned make a beat of fifteen steps (also lines 16-19, 67, 68).",
+ "about": {
+  "what": "model",
+  "name": "the walk: frame and beat"
+ },
+ "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: derived, checked). It carries: The walk's definition (conditional shifts, palindromic five-hop frame, cyclic turn of axes). 'Top speed' means the walk's support bound; calling it light's speed is a separate identification. Evidence as the evaluation read it: lean/CIRISHolon/StraightLine.lean:417 step1_one_cell_per_frame, Step2 nearby; CubeWalk.lean frame_in_cell, beat_three_cells. Lean tree in gantt-m4 has no diff against origin/main fd430a56; every cited module is imported by lean/CIRISHolon.lean; grep -w finds no sorry or admit as tactics (only words in comments) and no axiom declarations. CI: .github/workflows/verify.yml builds Lean and runs Audit/AxiomAudit.lean only when lean/, formal/ or tools/tla_check.sh changed, or on a manual full run. I did not check that the last such run was green. Lean is not installed here, and no proof was run.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 3"
+    }
+   },
+   "how": "the steelman says so; its own label: proved (cites StraightLine.lean, CubeWalk.lean)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "step1_one_cell_per_frame, line 417"
+    }
+   },
+   "how": "Lean theorem, read and not run again here"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "step2_three_frames_one_beat, line 474"
+    }
+   },
+   "how": "Lean theorem, read and not run again here"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/CubeWalk.lean",
+     "at": "frame_in_cell, beat_three_cells"
+    }
+   },
+   "how": "Lean theorem, read and not run again here"
+  }
+ ],
+ "native": {
+  "id": "STEELMAN.md line 3",
+  "label": "proved (cites StraightLine.lean, CubeWalk.lean)"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.fault_reading",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18T15:36:44-06:00",
+ "harvested": "2026-12-18",
+ "says": "Amendment 1 places the fault in the contract's naming: section 2 defines theta_+- by $h1_atan2, fdlibm's e_atan2.c on the whole plane, while section 3 names bk_trig::atan2_k for the referee, which is fdlibm on y >= +0 only and returns the upper half plane's angle for y < 0. It says Im zeta_- is negative at every pencil pin, so the referee's theta_- took the wrong sign, and that the kernel's is the whole plane's, as G-CHARGE read it against the host's -omega + 3 phi.",
+ "about": {
+  "what": "instrument",
+  "name": "the referee's atan2 in psl_pencil (SPEC_PARTNER_SPEED_L sections 2 and 3)"
+ },
+ "when": "SPEC_PARTNER_SPEED_L_AMEND1.md, \"The fault\", lines 16 to 21, at cc69b485 (2026-12-18T15:36:44-06:00). The report's reading, not a measured finding: it was written after the red first run was seen, 13 seconds after that run's commit, by the session that ran the gates; it names no author and no reviewer. The amendment does not say in words that the kernel is without fault; it says the kernel's theta_- is the whole plane's. Not found yet: a kept record that Im zeta_- is negative at every pencil pin; searched the two gate logs and the commit messages. What bears on it: on the first run G-CHARGE read theta_- at 500 seeded points (not the 50 pencil pins) against the host's -omega + 3 phi to 4.441e-16, and on the rerun, the referee's atan2 alone changed, 0 of 24,250 words differed. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cc69b4857fad91c3ee17c925f579d3166515dc09",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L_AMEND1.md",
+     "at": "line 16"
+    }
+   },
+   "how": "the report says: Section 2 defines `theta_+- = $h1_atan2(Im zeta_+-, Re zeta_+-)`. `$h1_atan2` (`src/d0_hand1.wat`) is fdlibm's"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cc69b4857fad91c3ee17c925f579d3166515dc09",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L_AMEND1.md",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: `e_atan2.c` on the whole plane, its quadrant word `m` from the signs of `y` and `x`. Section 3 names"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cc69b4857fad91c3ee17c925f579d3166515dc09",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L_AMEND1.md",
+     "at": "line 18"
+    }
+   },
+   "how": "the report says: `bk_trig::atan2_k` for the referee; that function is fdlibm on `y >= +0` only (SPEC_L2 section 1) and returns the"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cc69b4857fad91c3ee17c925f579d3166515dc09",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L_AMEND1.md",
+     "at": "line 19"
+    }
+   },
+   "how": "the report says: upper half plane's angle for `y < 0`. `Im zeta_- = (cx (-sn)) + (sx c)` is negative at every pencil pin, so the"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cc69b4857fad91c3ee17c925f579d3166515dc09",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L_AMEND1.md",
+     "at": "line 20"
+    }
+   },
+   "how": "the report says: referee's `theta_-` took the wrong sign; the kernel's is the whole plane's, as G-CHARGE read it against the host's"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.unify.partner_speed1.line_l.gbit_first_where"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.unify.partner_speed1.line_l.gcharge_first"
+   }
+  }
+ ],
+ "native": {
+  "id": "SPEC_PARTNER_SPEED_L amendment 1, The fault"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run4.gate.g4",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "G4 is GREEN: sigcheck reports 0 differences between LocalState.lean and the draft at the frozen commit, 27 sorry proofs replaced (walker_kept_not_divisible_walk added to the 26), 487 helpers; moving walker_kept_not_divisible_walk to the end of the file left its statement and its scope (no variable in force) unchanged. Plants P-K, P-L, P-Q are each convicted.",
+ "about": {
+  "what": "instrument",
+  "name": "A9a gate G4"
+ },
+ "when": "Written 2026-12-19 (shell clock 06:5x -0600; the task text gave 14:30) at the fourth pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, proofs only, class walkAll, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4a60c636406e2c2f542e20a8d30c04281f4caabd",
+     "path": "conformance/unify/a9a_local_state/logs/g4_sigcheck.log",
+     "at": "whole file"
+    }
+   },
+   "how": "run_gates.sh"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4a60c636406e2c2f542e20a8d30c04281f4caabd",
+     "path": "conformance/unify/a9a_local_state/logs/g4_plants.log",
+     "at": "whole file"
+    }
+   },
+   "how": "run_gates.sh"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 7, G4"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

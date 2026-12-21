@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.prop.1_4",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "$H_a^n H_a^m = H_a^{m+n}$ and $H_a^0 = \\mathrm{id}$.",
+ "about": {
+  "what": "model",
+  "name": "Proposition 1.4 (Steps add)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 147, draft for the research lead of 2026-12-19, not posted. 3 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 147, {#prop:1.4}"
+    }
+   },
+   "how": "the paper states it (Proposition 1.4, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "hop_hop, line 226 (theorem)"
+    }
+   },
+   "how": "StraightLine.hop_hop: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "hop_zero, line 232 (theorem)"
+    }
+   },
+   "how": "StraightLine.hop_zero: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkObject.lean",
+     "at": "steps_add, line 176 (theorem)"
+    }
+   },
+   "how": "WalkObject.steps_add: proved, no sorry in its code; module CIRISHolon.WalkObject in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_3"
+   },
+   "how": "the paper's marker: uses def:1.3"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Proposition 1.4",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

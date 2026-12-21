@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.g0_ii_flavour",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "G0 (ii) passes for the flavour copies. The report gives bit equality for apply_flavour against read_vec only. Against bloch it gives differences: read_vec 4.4e-16, persists 2.2e-16 and predict_persists 4.4e-16. held_charge's three loops call read_vec, which the report checks by text.",
+ "about": {
+  "what": "instrument",
+  "name": "G0 (ii), the flavour copies against the shared path"
+ },
+ "when": "CIRISHolon, ONE-READ-1 (campaign 75), the referee alone: Rust on the CPU through grace-sched, 2026-12-07, branch omega/one-read1-run. First read, under the stake as frozen (3b9c1faa); no amendment existed yet. No tier had run. The row was rewritten at 8f96b5c4, nine minutes after the first commit, when the carrier form apply_flavour was added. A first output had printed G0 (ii) RED (predict_persists 2.7e-15); the report calls that a harness fault and keeps the output. The results' summary of this row reads 'every bit equal to the shared path' for every inline copy; this report gives that for apply_flavour and read_vec, and gives persists and predict_persists as differences from bloch.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 11"
+    }
+   },
+   "how": "the report says: | G0 (ii), flavour copies | PASS: `apply_flavour` equals `read_vec` in every bit; `read_vec` against `bloch` `4.4e-16`, `persists` `2.2e-16`, `predict_persists` `4.4e-16`;"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2a116832fe2127e716591787f28277298ddf762f93d6906c71e3a0efe09bf875"
+    }
+   },
+   "how": "the kept output of G0 as the report cites it (second version, 8f96b5c4)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "G0 (ii) read_vec against bloch",
+   "value": "0.00000000000000044",
+   "unit": "absolute"
+  },
+  {
+   "name": "G0 (ii) persists against bloch",
+   "value": "0.00000000000000022",
+   "unit": "absolute"
+  },
+  {
+   "name": "G0 (ii) predict_persists against bloch",
+   "value": "0.00000000000000044",
+   "unit": "absolute"
+  },
+  {
+   "name": "G0 bar",
+   "value": "0.000000000000001",
+   "unit": "absolute"
+  }
+ ],
+ "found": "2026-12-07T21:18:54-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "G0 (ii), flavour copies"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.owed_galg_plants",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "method",
+ "found": "2026-12-07T12:11:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "Were arm NOISE, gate G-ALG and the stake's thirteen plants run, with the plant floors the stake says are always computed, also when G-WAVE is red? Not found yet: the pilot's report names NULL, REF, INJ-CAL, CHAR and BUILD as still to run and does not name NOISE, G-ALG or the plants. Searched git log --all over conformance/omega/ARRAY_DRIVE1* and conformance/omega/array_drive1/ (217 paths on all branches): the folders are p0, void_look, discover, dial, a8, pump and w3, and none holds a file of NULL, REF, INJ-CAL, MAIN, CHAR, BUILD, BUSY or arm NOISE.",
+ "about": {
+  "what": "record",
+  "name": "ARRAY-DRIVE-1, gate G-ALG, arm NOISE and the plants of section 13"
+ },
+ "when": "ARRAY-DRIVE-1 pilot P0 on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven (arm C0): a free-running timing sensor on every one of 76 SMs, read on the wall timer on a 100 us grid; the source is one 100 ms load step on SMs 0 to 3. Ten kept blocks of 6 trials (60 kept trials), 15 blocks attempted. Stake frozen 2026-12-06 (V8); run 2026-12-07 under amendment 3 (the display server excepted, the power state read at the end of the pre-settle); amendments 1 and 2 were committed before the first block, and amendment 4 (a medium of its own, changing no line, arm, gate, floor or branch of the frozen stake) at 11:49:32, after block 8 was kept and before blocks 9 and 10 were retaken. The four void attempts of block 1 and blocks 1 to 9 were looked at before the commit, and that is disclosed; blocks 9 and 10 were retaken after the second look.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 45"
+    }
+   },
+   "how": "the report says: SPEED and REFLECT are not read on the bare sensors. NULL, REF, INJ-CAL, CHAR and BUILD still run under the stake"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+     "at": "line 295"
+    }
+   },
+   "how": "the stake says of the plant floors: They are always computed, also when G-WAVE is red on the real P0, so every plant runs under the expected outcome."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+     "at": "line 273"
+    }
+   },
+   "how": "the stake says: - **G-ALG.** Arm NOISE: every read null on all three synthetic inputs"
+  }
+ ]
+}

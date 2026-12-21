@@ -1,0 +1,37 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.wave_b.c_failures_main",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "keeping",
+  "found": "2026-12-18T16:10:40-06:00",
+  "says": "Wave B's notes read the nine failures as none caused by the merges: holon-draw's four are the branch's own (its shade.rs fails the same four compiled alone), and the five in holon-draw-ladder and holon-render come from code and data identical to main. Three of those five are bit-for-bit receipts that differ in last bits on this Mac.",
+  "about": {
+    "what": "record",
+    "name": "the cause of the test failures on land/all-b"
+  },
+  "when": "The notes' reading, from byte comparison of the code and data with main's and from compiling the branch's shade.rs alone. The notes say the five 'give the same result on main's code on this machine'; no log of a run on main is named. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "land.all_2026_12_18.wave_b.tests"
+      }
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "478fdc1481c2086f25629e551cb04ac599e8422677206b85927f884942d8a148"
+        },
+        "at": "/Users/macmini/CIRISHolon-wt/land-all-b-NOTES.md, not committed; copied to study/forward/land.all_2026_12_18.wave_b/evidence/"
+      },
+      "how": "'The nine failures'"
+    }
+  ],
+  "wrong_if": "one of the five tests passes on main at fd430a56 on this Mac, or shade.rs's four pass on its branch tip."
+}

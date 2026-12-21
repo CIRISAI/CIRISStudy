@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.survey.balls",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T18:55:00-06:00",
+ "says": "On form 9 at lam = 1, 27 of the 35 nodes off the origin have a ball minimum half-gap g_n below 0.1 and are balled. The smallest g_n is 3.603e-5 at (pi, pi, pi), where r_0 = 3.378e-6 and the ball takes 17 shells (33 step-halved). The 27 balls take 17,805,312 points under the rule and 91,029,504 under the step-halved rule, and their G-Z8 (i) bounds 1/(2 sin(0.99 g_n)) run from 5.24 to 1.40e4.",
+ "about": {
+  "what": "model",
+  "name": "HAND-9's carrier (form 9): the node balls"
+ },
+ "when": "2026-12-18, hand9_survey K9 1 at 11dc70b8, the referee holon_unify::hand6 with Form::K9, this Mac (Apple M4), one thread; lam = 1, the record's start. No integral of the carrier had been taken. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ba3093f3624ff0f427a5c17024bc54f496d1ba230436ec9d8c1773f6e29753ac"
+    },
+    "at": "CIRISAI/CIRISHolon 11dc70b8c6101cbea2e009a40d0cb02d456a6794 conformance/unify/hand9_runs/SURVEY_K9.txt"
+   },
+   "how": "one line a node, and one G-Z8 (i) line a ball"
+  }
+ ],
+ "wrong_if": "A rerun of hand9_survey K9 1 at 11dc70b8 gives a different count of balled nodes, or a g_n at (pi, pi, pi) other than 3.603e-5.",
+ "numbers": [
+  {
+   "name": "nodes balled",
+   "value": "27",
+   "unit": "nodes",
+   "out_of": "35"
+  },
+  {
+   "name": "smallest g_n, at (pi, pi, pi)",
+   "value": "0.00003603334",
+   "unit": "half-gap"
+  },
+  {
+   "name": "r_0 at (pi, pi, pi)",
+   "value": "0.0000033781",
+   "unit": "momentum"
+  },
+  {
+   "name": "points in the balls, the rule",
+   "value": "17805312",
+   "unit": "points"
+  },
+  {
+   "name": "points in the balls, the step-halved rule",
+   "value": "91029504",
+   "unit": "points"
+  },
+  {
+   "name": "G-Z8 (i) ball bound",
+   "value": "14016",
+   "unit": "dimensionless",
+   "low": "5.2421",
+   "high": "14016"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 survey, the node balls"
+ }
+}

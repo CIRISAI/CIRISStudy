@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.throughput",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T19:17:22-06:00",
+ "says": "Measured beside the gates over 2^22 arguments, the emulated-f64 shader ran the five leaves at 1.04e8 to 4.31e8 points a second on the GPU with the readback excluded (7.9e7 to 1.80e8 with it), against 2.63e7 to 9.13e7 on one WebAssembly thread and 1.02e8 to 2.59e8 on eight: 1.91 to 4.79 times one thread and 0.76 to 3.49 times eight.",
+ "about": {
+  "what": "instrument",
+  "name": "throughput of the WGSL step 1 leaves on an Apple M4 against V8"
+ },
+ "when": "2026-12-18, one Apple M4 (10-core GPU, Metal, macOS 26.5.1), Dawn in Node (npm webgpu 0.6.2, Node v26.3.0); binary64 emulated in u32 arithmetic (f64e.wgsl d4e377e4). One invocation a record; one timing a function, no repeats or spread reported; the library untuned, every add through the 128-bit path. The contract says the measurement decides nothing. The contract had one adversarial review before its freeze; no review of the runs or of WGSL_RESULTS.md is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5ecf726888db171d830adba69b9537e249f44f80a0f71dcd1ec98fbea9539518"
+    },
+    "at": "CIRISAI/CIRISHolon 48236d99ce66ab1ee5b8e1b2ea1f164329f30db7 engine/kernel/wgsl/runs/unit/unit_record.txt"
+   },
+   "how": "the 'throughput' lines"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bdb85b7d6eb9a7f949f2307a0abf59bee465981c1453891296d632ae738683d3"
+    },
+    "at": "CIRISAI/CIRISHolon 48236d99ce66ab1ee5b8e1b2ea1f164329f30db7 engine/kernel/wgsl/runs/unit/unit_record.json"
+   }
+  }
+ ],
+ "wrong_if": "A repeat of the timing on this machine gives a ratio to one thread outside 1.5 to 6 for one of the five leaves.",
+ "numbers": [
+  {
+   "name": "GPU points a second, l1_sin",
+   "value": "104467479",
+   "unit": "points/s"
+  },
+  {
+   "name": "GPU points a second, l1_cos",
+   "value": "112115941",
+   "unit": "points/s"
+  },
+  {
+   "name": "GPU points a second, $atan",
+   "value": "104398032",
+   "unit": "points/s"
+  },
+  {
+   "name": "GPU points a second, sqrt",
+   "value": "343000000",
+   "unit": "points/s"
+  },
+  {
+   "name": "GPU points a second, div",
+   "value": "430800000",
+   "unit": "points/s"
+  },
+  {
+   "name": "GPU over one WebAssembly thread",
+   "value": "1.91",
+   "unit": "ratio",
+   "low": "1.91",
+   "high": "4.79"
+  },
+  {
+   "name": "GPU over eight WebAssembly threads",
+   "value": "0.76",
+   "unit": "ratio",
+   "low": "0.76",
+   "high": "3.49"
+  }
+ ],
+ "native": {
+  "id": "WGSL throughput"
+ }
+}

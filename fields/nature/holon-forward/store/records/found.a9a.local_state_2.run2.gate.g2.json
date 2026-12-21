@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run2.gate.g2",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "G2 is RED: print_axioms on LocalState.lean prints sorryAx for 5 of 251 declarations (the 5 owed statements); every other prints only propext, Classical.choice, Quot.sound. Plant P-G2 is convicted: 34 of 87 on the draft.",
+ "about": {
+  "what": "instrument",
+  "name": "A9a gate G2"
+ },
+ "when": "Written 2026-12-19 at the second pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, read the gates, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fb6aedd9372bf6333c1088663db56c2b5bb602c9",
+     "path": "conformance/unify/a9a_local_state/logs/g2_axioms_LocalState.log",
+     "at": "whole file"
+    }
+   },
+   "how": "run_gates.sh"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fb6aedd9372bf6333c1088663db56c2b5bb602c9",
+     "path": "conformance/unify/a9a_local_state/logs/summary.txt",
+     "at": "g2 lines"
+    }
+   },
+   "how": "run_gates.sh"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 7, G2"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

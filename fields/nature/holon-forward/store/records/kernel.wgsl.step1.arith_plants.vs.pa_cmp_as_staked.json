@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kernel.wgsl.step1.arith_plants.vs.pa_cmp_as_staked",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "kernel.wgsl.step1.arith_plants"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "2d070881efc2626922f4586a813a10977697806d",
+   "path": "engine/kernel/SPEC_WGSL.md",
+   "at": "section 5, G-W-ARITH, Plants, PA-CMP"
+  }
+ },
+ "clause": "Plant PA-CMP as staked",
+ "expected": "Turns G-W-ARITH red on lt; and, in G-W-UNIT, shows at $atan(-0).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2d070881efc2626922f4586a813a10977697806d",
+    "path": "engine/kernel/SPEC_WGSL.md",
+    "at": "the freeze commit, 2026-12-18T19:01:39-06:00; an ancestor of the run's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "db6de6a4839aed8aa67766384671293bb175b97f",
+    "path": "engine/kernel/wgsl/runs/arith/arith_record.txt",
+    "at": "the result, on record 2026-12-18T19:13:17-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 1
+ },
+ "state": "unfinished",
+ "why": "Convicted on lt (1 case, -0 < +0). The G-W-UNIT part was struck by amendment 1 before G-W-UNIT ran, on a derivation that $atan returns -0 before the comparison is read; PA-CMP was not run in G-W-UNIT."
+}

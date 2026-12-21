@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.t13",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The recomputed SU(3) meson centre is 3.72364 against the published 3.7238, a relative difference of 4.24e-5 inside the bar of 5e-4; the check holds. The row prints its value as 3.7236.",
+ "about": {
+  "what": "record",
+  "name": "prediction 13, the SU(3) meson centre, recomputed against its published figure"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. This check is on a relative bar, not on printed digits: the stake leaves the digits to ARITH1_STAKE.md. At four decimals the recomputed 3.7236 differs from the published 3.7238.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 117"
+    }
+   },
+   "how": "the report says: check 13 SU(3) meson centre                    3.72364226e0 against 3.72380000e0, relative 4.24e-5 (bar 5e-4): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 119"
+    }
+   },
+   "how": "the report says: value: 3.7236 in units of the coupling (the last digit is read in ARITH1)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "SU(3) meson centre recomputed",
+   "value": "3.72364226",
+   "unit": "units of the coupling"
+  },
+  {
+   "name": "SU(3) meson centre published",
+   "value": "3.7238",
+   "unit": "units of the coupling"
+  },
+  {
+   "name": "relative difference",
+   "value": "0.0000424",
+   "unit": "relative"
+  },
+  {
+   "name": "bar",
+   "value": "0.0005",
+   "unit": "relative"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "T13"
+ }
+}

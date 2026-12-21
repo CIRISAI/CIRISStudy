@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.order_of_read.vs.ruling_logs_digests_for_logs",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.order_of_read"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "5b576918b524194ec191cee33f43f8bff41acb42",
+   "path": "conformance/omega/ONE_READ1_RULING_LOGS.md",
+   "at": "Ruled"
+  }
+ },
+ "clause": "Amendment 5, item 6, as the lead session's ruling on the logs reads it",
+ "expected": "For the call logs, 'committed' is met by committing, in tier_<t>.json, each log's sha256 and its call count, with a sha256 manifest of the gzipped files committed beside tier_<t>.json. tier_<t>.txt and tier_<t>.json are committed in full, before the next tier's first staked call.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "bfbb1fc1b881739860a110040d0b3871f9f11308",
+    "path": "conformance/omega/ONE_READ1_RULING_LOGS.md",
+    "at": "the ruling's first commit, 2026-12-08T08:08:08-06:00, committed alone; it says lane R's staked read had started seconds before and no row had been printed"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "08204c7e5baff9d8cf98d9905508007710a14ce2",
+    "path": "conformance/omega/one_read1/tier_R.txt",
+    "at": "the first tier output on record, 2026-12-08T17:13:01-06:00, dated after the ruling"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "verdict": "Each tier's output was committed before the next tier's first staked call; each log's sha256 and call count in its tier's json, a manifest of the gzipped files beside it",
+ "why": "The ruling is the campaign's lead session's, of 2026-12-08, on the ground that lane R's logs come to about 450 MB; it is not the research lead's. The report says the ruling was followed. For four of the five reads a manifest is on record. For lane R's first read no manifest file is found yet (searched git log --all under conformance/omega/one_read1), and on TS three logs were written over by same-named sessions, with their digests standing in tier_ts.json."
+}

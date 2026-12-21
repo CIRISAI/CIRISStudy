@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dial_line_c_why",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-09T11:47:22-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report concludes that line C's derivation left out that the record of every cell's weight is written once an outer tick, not once a step, so the gain in chip time is the sharing of a tick's fixed work (the exchange with the outside and the record) over more steps.",
+ "about": {
+  "what": "instrument",
+  "name": "medium W2 (the walk with Drive.lean's driven block) on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 8 (medium W2 with 2, 3 or 4 steps a tick, 4 to 64 cells a position, and a backward step) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09; frozen with no blind review, written and run by the lead session alone on the research lead's direction; every capture alone on the card at 63 to 71 C with the software power cap and thermal flags set (0x24); timing reads are ratios of medians of five captures taken in turn. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line C; the plain tick's cycles grow by about 525 a cell.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 60"
+    }
+   },
+   "how": "the report says: The derivation left out that the record of every cell's weight is written once an outer tick, not once a"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 62"
+    }
+   },
+   "how": "the report says: time is the sharing of a tick's fixed work (the exchange with the outside and the record) over more steps"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d1ece79e7668a9045f69053fc8b5f38095fb4eac75f4dd671adbc31304606cc8"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/a8/lineC.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 66a85d76"
+  }
+ ]
+}

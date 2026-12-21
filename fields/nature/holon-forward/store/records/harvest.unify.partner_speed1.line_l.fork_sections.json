@@ -1,0 +1,83 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.fork_sections",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:35:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The commit that holds the fork says the base, rebuilt by wat2wasm 1.0.41 from 2ecae604, equalled kernel_h8.wasm 91e5f2a6 in every non-custom section, and that the fork keeps the base's 341 function bodies byte-equal and its data equal while extending types 76 to 84, globals 233 to 240 and exports 118 to 126.",
+ "about": {
+  "what": "instrument",
+  "name": "tier PSL, kernel_psl.wasm 0732b654, line L's fork of HAND-8's F3 light tier"
+ },
+ "when": "As the commit message of ca95cba0 says; build_psl.sh makes these checks through psl_sections.mjs and stops on a mismatch. Not found yet: a kept build log; searched conformance/unify/partner_speed1_runs and engine/kernel/psl on the branch. The contract says this machine had wat2wasm and no wasm-tools, so the base's digest itself was not reproduced, only its non-custom sections. The build was not made again for this record. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8136dd892ffd9522eddf365e89b7587f43e1eaa411c5e36d08e518692577f765"
+    },
+    "at": "study/forward/harvest.unify.partner_speed1.line_l/evidence/line_l_commit_messages.txt line 17 (git log of unify/partner-lineL, the commits' own words)"
+   },
+   "how": "the report says: keeps the base's 341 function bodies byte-equal, its data equal, and extends types 76 -> 84, globals 233 -> 240, exports 118 -> 126"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca95cba01c94a86a4b7236e1ebbbdcf76f7ad751",
+     "path": "engine/kernel/psl/build_psl.sh",
+     "at": "line 40"
+    }
+   },
+   "how": "the build's check of the fork against the rebuilt base"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "base function bodies kept byte-equal",
+   "value": "341",
+   "unit": "bodies"
+  },
+  {
+   "name": "types in the fork",
+   "value": "84",
+   "unit": "types"
+  },
+  {
+   "name": "types in the base",
+   "value": "76",
+   "unit": "types"
+  },
+  {
+   "name": "globals in the fork",
+   "value": "240",
+   "unit": "globals"
+  },
+  {
+   "name": "globals in the base",
+   "value": "233",
+   "unit": "globals"
+  },
+  {
+   "name": "exports in the fork",
+   "value": "126",
+   "unit": "exports"
+  },
+  {
+   "name": "exports in the base",
+   "value": "118",
+   "unit": "exports"
+  }
+ ],
+ "native": {
+  "id": "build_psl.sh"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v0_nine_of_14",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:29:08-06:00",
+ "harvested": "2026-12-18",
+ "says": "Under v0, 9 of the 14 overshooting banked curves miss by more than 20 % in (ratio minus one); the worst is -63.5 % at K = 100, p = 0.3.",
+ "about": {
+  "what": "model",
+  "name": "OVERSHOOT-1 predictor v0 against T5's banked peak ratios"
+ },
+ "when": "OVERSHOOT-1 predictor v0 (adiabatic eigenmode quadrature, no fitted parameter), its one retrodiction run on T5's fifteen banked curves of the two-flavour pure-reader leptogenesis toy: K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr_flavoured; residual in (ratio minus one), predicted over banked. No plan for v0 is kept apart from its script: the run and the script first appear in one commit (a4fb61de). V1_PLAN.md gives this result as its status. The v0 log prints the residuals and no pass mark. The count of 9 is the plan's and the note's; counted here by code from the residuals in retrodiction.json it is also 9: p = 0.5 at K = 10, 30, 100; p = 0.3 at K = 30, 100, 300, 1000; p = 0.15 at K = 300, 1000. The 20 % bar is the one V1_PLAN.md fixed afterwards for v1; no bar for v0 is on record before its run. All 14 residuals are negative.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+     "path": "conformance/baryo/overshoot1/V1_PLAN.md",
+     "at": "line 6"
+    }
+   },
+   "how": "the report says: fifteen banked curves and FAILED: 9 of 14 overshooting curves miss by more than 20 % in"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+     "path": "conformance/baryo/overshoot1/V1_PLAN.md",
+     "at": "line 7"
+    }
+   },
+   "how": "the report says: (ratio minus one), worst 63.5 % (p = 0.3, K = 100)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a4fb61deeb2ce9fa65bfdcfe44975bdb8cbc19e7",
+     "path": "conformance/baryo/overshoot1/retrodiction.log",
+     "at": "line 8"
+    }
+   },
+   "how": "the report says: K=   100 p=0.30 | banked ratio 1.3141 (refined 1.3145) kp 0.521 | pred ratio 1.1147 kp 0.653 mono=False | slow-only 0.8714 | resid(ratio-1) -63.5%"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b8fe905534e968cb0c57d583f3a4f2f2e837c4e4ee6c5f7d937274c6a400976e"
+    },
+    "at": "line 8"
+   },
+   "how": "the kept log of the v0 retrodiction run"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ba7e67f31398f9a90d73b1e7c5ec2f533e513f52024c7854d7b0a20cce66bd9a"
+    }
+   },
+   "how": "retrodiction.json: 9 of the 14 residuals are beyond 0.20"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "overshooting curves beyond 20 % under v0",
+   "value": "9",
+   "unit": "curves",
+   "out_of": "14"
+  },
+  {
+   "name": "worst v0 residual, K = 100, p = 0.3",
+   "value": "-63.5",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v0",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

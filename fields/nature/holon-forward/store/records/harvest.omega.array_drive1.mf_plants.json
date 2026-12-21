@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.mf_plants",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "The two plants on the read each gave K-NONE: P16, the onsets of one capture shuffled, reads rank correlation 0.03 and pace 0.02; P17, a capture with nothing driven read as a driven arm, has no onset.",
+ "about": {
+  "what": "instrument",
+  "name": "the onset reader of amendment 14"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 14 (medium W3 with the global timer kept beside the cycle counter) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, source at cell 32, 35 fresh captures (five rounds of seven arms taken in turn) and 40 more (20 with nothing driven, 20 with a block of 8 at two steps a tick); every gate of amendment 13 green on every capture. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 32"
+    }
+   },
+   "how": "the report says: P16, the onsets of one capture shuffled: rank correlation `0.03`, pace `0.02`, so K-NONE. P17,"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 33"
+    }
+   },
+   "how": "the report says: a capture with nothing driven read as a driven arm: no onset, so K-NONE"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "36046f76b47c5bb8b2c66ef0ad0641d0dac2a391838e2df550d6af60c663231e"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a14/plants.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "rank correlation under P16",
+   "value": "0.03",
+   "unit": "Spearman rho"
+  },
+  {
+   "name": "pace under P16",
+   "value": "0.02",
+   "unit": "ticks a site"
+  }
+ ]
+}

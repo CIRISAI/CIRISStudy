@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.derived_bars.speed_lane.bracket_rule",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The proposal replaces the located bracket's 0.01: a zero is located when a check rung at the interpolate reads 0 (|r| + e <= B); where one end is a closing the bracket must be at most 2 w wide, 3.86e-4 on F0, 26 times finer than 0.01; for two rungs the curvature estimate gives D <= 0.0110 on F0. HAND-6's lambda* = 0.946455 stands on a 0.05 bracket, which the rule does not meet; amendment 6's bracket 0.9400 to 0.95 meets it. Line C's halving 0.001 becomes 2 w, and did not fire in read 1.",
+ "about": {
+  "what": "value",
+  "name": "the bracket widths 0.01 (HAND-CARRIER-1 section 5) and 0.001 (section 6)"
+ },
+ "when": "A proposal for the research lead on branch lean/derived-bars at af120c07 (from 1fff8951); it edits no stake. Sections 1 to 10 and the Lean carry one review's fixes (c8c1e396), section 11 another's (ac312b7a), and section 12 the review recorded in its Review part; the document names no reviewer. Not ruled by the research lead. DerivedBars.lean is unchecked: Lean is not on this machine. On F0. Inputs: w (from B and HAND-6's slope); d'' = -4.22 and -1.95 from HAND-6's rungs, estimates and no bound; the interpolation theorem, stated and not proved; mid_within in Lean, unchecked.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "be8fc29759fd4c209898c6b9d334ae0ac32d83eefeeebe902d5132a7ac6a1ab1"
+    },
+    "at": "conformance/unify/DERIVED_BARS.md at af120c07, sections 5 and 7"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3bd12258a3435cdb2abe052dafdf804a0508b6166bc3101efd6abeece8cffa50"
+    },
+    "at": "lean/CIRISHolon/DerivedBars.lean at af120c07"
+   },
+   "how": "unchecked; no Lean on this machine"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.derived_bars.speed_lane.window_w"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.line_c_stages_beside"
+   },
+   "how": "read 1's stages all MINUS, so the halving did not fire"
+  }
+ ],
+ "wrong_if": "A zero located by a check rung reading 0 lies outside the one-speed window, or d'' on the bracket is larger than the three rungs show.",
+ "numbers": [
+  {
+   "name": "2 w on F0",
+   "value": "0.000386",
+   "unit": "strength of the read"
+  },
+  {
+   "name": "two-rung bracket by the curvature estimate, F0",
+   "value": "0.011",
+   "unit": "strength of the read"
+  },
+  {
+   "name": "the stake's bracket",
+   "value": "0.01",
+   "unit": "strength of the read"
+  },
+  {
+   "name": "the stake's halving width for line C",
+   "value": "0.001",
+   "unit": "strength of the read"
+  }
+ ],
+ "native": {
+  "id": "DERIVED_BARS.md sections 5 and 7"
+ }
+}

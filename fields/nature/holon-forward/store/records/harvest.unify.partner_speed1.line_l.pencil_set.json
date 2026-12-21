@@ -1,0 +1,131 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.pencil_set",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:36:31-06:00",
+ "harvested": "2026-12-18",
+ "says": "The contract names psl_pencil at 40 modes for G-BIT; the pin writer wrote 50 pencil pins, 40 with P-CHARGE off and 10 with P-CHARGE on, and both runs compared all 50 (250 words).",
+ "about": {
+  "what": "record",
+  "name": "PARTNER-SPEED-1 line L on branch unify/partner-lineL"
+ },
+ "when": "SPEC_PARTNER_SPEED_L.md line 109 at 60041322 against examples/psl_pins.rs at d88ce0f2 (its header, line 8), the gate host's commit message at 79c03f48 (\"psl_pencil at 50\") and the two gate logs (\"pencil 250\", five words a pin). The 10 added pins were in the pin writer before the first run, so amendment 1's \"no gate, bar, plant or point set\" changes holds of the amendment itself; the step from the contract's 40 to the 50 compared was made between the contract and the first run. Not found yet: any amendment or note that records it; searched the contract, amendment 1 and the nine commit messages. All 50 pencil pins differed on the first run and none on the rerun. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+     "at": "line 109"
+    }
+   },
+   "how": "the report says: field; `psl_pencil` at 40 modes. P-BIT: the referee's pins with one ulp in `K_b`; some output differs."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d88ce0f2f62c3fea8cfd6234ba9113e484e89b98",
+     "path": "engine/crates/holon-kernel-ref/examples/psl_pins.rs",
+     "at": "line 8"
+    }
+   },
+   "how": "the report says: //!   pen:   40 modes at P-CHARGE off and 10 at P-CHARGE on, phi drawn after each mode;"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+     "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+     "at": "line 2"
+    }
+   },
+   "how": "the report says: G-BIT: 24250 f64 words against the referee's pins (point 7680, variants 5120, mats 11200, pencil 250), 50 differ"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "720ed6d581dffb4ece3f2facea966fde974d6e27",
+     "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel.txt",
+     "at": "line 2"
+    }
+   },
+   "how": "the report says: G-BIT: 24250 f64 words against the referee's pins (point 7680, variants 5120, mats 11200, pencil 250), 0 differ"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8136dd892ffd9522eddf365e89b7587f43e1eaa411c5e36d08e518692577f765"
+    },
+    "at": "study/forward/harvest.unify.partner_speed1.line_l/evidence/line_l_commit_messages.txt line 24 (git log of unify/partner-lineL, the commits' own words)"
+   },
+   "how": "the report says: psl_mats at 40 modes x 4 fields; psl_pencil at 50) and the refusal rule"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f22d5eee39c573714d75c7447c3d081e3781a7a4b1cddd23306fb117f06e795b"
+    },
+    "at": "CIRISAI/CIRISHolon e046dfc90f8d97a0c91d2391b0b9126c0d157b4e conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt"
+   },
+   "how": "the kept log"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1323a41c8113098a3d5105e25a9de8fba3c38ba0e5483346a1caa114f6cd51eb"
+    },
+    "at": "CIRISAI/CIRISHolon 720ed6d581dffb4ece3f2facea966fde974d6e27 conformance/unify/partner_speed1_runs/L_GATES_kernel.txt"
+   },
+   "how": "the kept log"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "pencil modes in the contract",
+   "value": "40",
+   "unit": "modes"
+  },
+  {
+   "name": "pencil pins compared",
+   "value": "50",
+   "unit": "pins"
+  },
+  {
+   "name": "pins with P-CHARGE off",
+   "value": "40",
+   "unit": "pins"
+  },
+  {
+   "name": "pins with P-CHARGE on",
+   "value": "10",
+   "unit": "pins"
+  },
+  {
+   "name": "pencil words compared",
+   "value": "250",
+   "unit": "words"
+  }
+ ],
+ "native": {
+  "id": "G-BIT, the pencil pins"
+ }
+}

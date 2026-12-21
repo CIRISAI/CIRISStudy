@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.plant_p6.vs.section_9_p6",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.plant_p6"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+   "path": "conformance/omega/ONE_READ1_STAKE.md",
+   "at": "section 9, Plants, row P6"
+  }
+ },
+ "clause": "Section 9, plant P6 on G1",
+ "expected": "A plant on a gate must turn that gate red. P6, the read placed one sub-step late: F(5) = 0.3994, not 0.333334.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+    "path": "conformance/omega/ONE_READ1_STAKE.md",
+    "at": "the freeze commit, 2026-12-07T20:46:17-06:00, committed alone before any code"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "aa65b0958b0e471d52621d20900d28eb228dd640",
+    "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+    "at": "the result's first commit on any branch, 2026-12-07T21:10:27-06:00, on omega/one-read1-run; the freeze commit is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "verdict": "P6 F(6) = 0.399437",
+ "why": "The value is the row's 0.3994, and the report names it F(6) where the row names F(5). The kept output reads the share at place 6 and sets it against G1's F(5) = 0.333334. Whether that is the row's quantity under another index or a different quantity is not said. The report gives the landing value and does not print the gate's colour."
+}

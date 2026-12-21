@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l411.adjoint.read_order",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The adjoint of travel-then-read is read-then-travel, exactly (the frame read backward is the mirror walk).",
+ "about": {
+  "what": "model",
+  "name": "the frame, travel then read, and its adjoint"
+ },
+ "when": "As STEELMAN.md states it at line 411 on origin/main (fd430a56); the evaluation of 2026-12-18 classes it 'derived, checked', load-bearing. It carries: read_order: hT, the travel is self-adjoint under dot; the read is the class read on 3-vectors (Read.Vec), not the lattice walk. adjoint_of_travel_then_read: abstract star monoid with star T = T and star R = R. frame_read_backward: any spin rule and any invertible read; it is an INVERSE statement using R.symm and the mirror, not the same read. Evidence as the evaluation read it: lean/CIRISHolon/Read.lean:126 read_order (via read_order_adj :118); StraightLine.lean:760 frame_read_backward, :777 adjoint_of_travel_then_read, :880 step4_frame_read_backward. git diff origin/main shows no change under lean/ or conformance/; Read and StraightLine are imported by lean/CIRISHolon.lean (:46, :40); grep finds no sorry or axiom in either file. CI: .github/workflows/verify.yml job 'lean' (lean-action, then lake env lean Audit/AxiomAudit.lean) runs only when lean/, formal/ or tools/tla_check.sh change, or on a full manual run. I read the statements; Lean is not installed and I ran no proof.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 433"
+    }
+   },
+   "how": "the steelman's sentence; the steelman calls it: checked (Checked in Lean, steps 4)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Read.lean",
+     "at": "line 126, read_order"
+    }
+   },
+   "how": "the Lean theorem, read on origin/main; no proof was run in this step"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "lines 760, 777, 880: frame_read_backward, adjoint_of_travel_then_read, step4_frame_read_backward"
+    }
+   },
+   "how": "the Lean theorem, read on origin/main; no proof was run in this step"
+  }
+ ]
+}

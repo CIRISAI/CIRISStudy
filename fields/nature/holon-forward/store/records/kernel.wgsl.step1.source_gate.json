@@ -1,0 +1,80 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.source_gate",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T19:17:22-06:00",
+ "says": "The source gate read GREEN on the certified build: the 41,513-byte shader has no f16, f32 or f64 token, no float literal and no float builtin, and its f64e_ call counts equal the translator's instruction counts (add 26, sub 19, mul 41, div 5, sqrt 1, abs 2, neg 6, nearest 1, lt 7, ge 1).",
+ "about": {
+  "what": "instrument",
+  "name": "the source gate on the translated shader step1.wgsl (71842685)"
+ },
+ "when": "2026-12-18, one Apple M4 (10-core GPU, Metal, macOS 26.5.1), Dawn in Node (npm webgpu 0.6.2, Node v26.3.0); binary64 emulated in u32 arithmetic (f64e.wgsl d4e377e4). 6 functions translated, 502 statements. The contract had one adversarial review before its freeze; no review of the runs or of WGSL_RESULTS.md is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5ecf726888db171d830adba69b9537e249f44f80a0f71dcd1ec98fbea9539518"
+    },
+    "at": "CIRISAI/CIRISHolon 48236d99ce66ab1ee5b8e1b2ea1f164329f30db7 engine/kernel/wgsl/runs/unit/unit_record.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "71842685db2ca0a063b8a52baf53bc4def9f15c98182c1bacfbf85bcdee0fb7a"
+    },
+    "at": "CIRISAI/CIRISHolon 48236d99ce66ab1ee5b8e1b2ea1f164329f30db7 engine/kernel/wgsl/runs/unit/step1.wgsl"
+   },
+   "how": "the shader the gate read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.wgsl.step1.xp22"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.wgsl.step1.xp26"
+   }
+  }
+ ],
+ "wrong_if": "The committed shader holds a float token, literal or builtin, or a call count that differs from the translator's.",
+ "numbers": [
+  {
+   "name": "shader size",
+   "value": "41513",
+   "unit": "bytes"
+  },
+  {
+   "name": "f64e_add calls",
+   "value": "26",
+   "unit": "calls",
+   "out_of": "26"
+  },
+  {
+   "name": "f64e_mul calls",
+   "value": "41",
+   "unit": "calls",
+   "out_of": "41"
+  },
+  {
+   "name": "functions translated",
+   "value": "6",
+   "unit": "functions"
+  }
+ ],
+ "native": {
+  "id": "WGSL source gate"
+ }
+}

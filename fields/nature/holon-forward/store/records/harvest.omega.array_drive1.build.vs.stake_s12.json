@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.build.vs.stake_s12",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.pump_build_not_run"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+   "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+   "at": "line 261"
+  }
+ },
+ "clause": "stake section 12 with section 10, line BUILD: the expected branch as frozen",
+ "expected": "BUILD-NONE: after CHAR stakes f0, the slab drive at 2 f0 shows neither growth nor phase lock at f0 beyond the NULL floors, in S-RES or S-OFF.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+    "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+    "at": "the rule's commit, 2026-12-06T18:16:44-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d94a51b063369d3871db04f7613e6c349cbbc016",
+    "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:12:44-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 30,
+  "finished": 0
+ },
+ "state": "not_run",
+ "why": "Phases NULL, CHAR and BUILD have no record on any branch. The pilot says BUILD still runs under the stake; the pump report of 2026-12-09 says that line's own protocol has not been run. The pump sweep's reads (no growth of the line at the drive, a 50.022 Hz cadence) are discovery under amendments 9 to 11 on a different arm and protocol and are not a reading of this rule."
+}

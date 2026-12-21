@@ -1,0 +1,59 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.wave_b.merges",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T16:10:40-06:00",
+  "says": "Branch land/all-b is 30 merge commits on main's fd430a56 and one commit that regenerates claims.json, tip 6a6ff015, with 1,761 files changed. No top-level file differs from main, and its kernel.wasm is main's, 3694277f.",
+  "about": {
+    "what": "record",
+    "name": "branch land/all-b, wave B of the landing"
+  },
+  "when": "Read from git on 2026-12-18 in the worktree /Users/macmini/CIRISHolon-wt/land-all-a, read-only; the commands' output is kept beside these records (landing_git_checks.txt). Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d694599fcb4e6ce54012bf54146413e801c413665a25c6eebea5d1398fda1be"
+        },
+        "at": "study/forward/land.all_2026_12_18.wave_b/evidence/landing_git_checks.txt"
+      },
+      "how": "the forward study's git checks"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "478fdc1481c2086f25629e551cb04ac599e8422677206b85927f884942d8a148"
+        },
+        "at": "/Users/macmini/CIRISHolon-wt/land-all-b-NOTES.md, not committed; copied to study/forward/land.all_2026_12_18.wave_b/evidence/"
+      },
+      "how": "the table of merges"
+    }
+  ],
+  "wrong_if": "git gives another count of first-parent merges on fd430a56..6a6ff015, a top-level file that differs, or another kernel.",
+  "numbers": [
+    {
+      "name": "first-parent merge commits",
+      "value": "30",
+      "unit": "commits"
+    },
+    {
+      "name": "files changed against fd430a56",
+      "value": "1761",
+      "unit": "files"
+    },
+    {
+      "name": "top-level files that differ from main",
+      "value": "0",
+      "unit": "files"
+    }
+  ]
+}

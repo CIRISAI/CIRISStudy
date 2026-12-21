@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a9_inkind.vs.amend9",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.pump_candidates"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "29ec84e090892893eec615217cc3cf49c6febf44",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND9.md",
+   "at": "line 39"
+  }
+ },
+ "clause": "amendment 9 sections 2 and 3: the in-kind expectation of a pump, the candidate rule and the pump on a candidate",
+ "expected": "In kind: a drive at frequency f that meets one of the medium's own lines at f / 2 shows a line at f / 2, held in phase with the drive and larger late in the capture than early; a drive that meets none shows no line at f / 2. A candidate is a drive whose line at f / 2, as the median over sensors of line over floor, stands above its band's median by 5 median absolute deviations. On a candidate, five captures of 30 s at its frequency and five at 1.19 times it read the half line's growth and the spread of its phase.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "29ec84e090892893eec615217cc3cf49c6febf44",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND9.md",
+    "at": "the rule's commit, 2026-12-09T14:47:55-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d94a51b063369d3871db04f7613e6c349cbbc016",
+    "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:12:44-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 1
+ },
+ "state": "unfinished",
+ "why": "The expectation is in kind and names both outcomes; what would test it is the pump on a candidate, and that has no run on record. From the one band reported: two steps (6.73 and 8.00 Hz) stand above the mark on the reader's statistic, which is not amendment 9's (the median over sensors on any series; \"the reader does not compute it yet\"), so no candidate by the staked rule is on record. The report's \"It does not grow\" is of the line at the drive in the three thirds of a capture, not of a line at half the drive, and nothing reads whether a half line is held in phase. The report's own summary is that growth and lock at twice a natural frequency \"is not what these reads show\". The pump on the clock's own line was replaced by amendment 12 before any capture of it. The bands below 1 Hz and above 64 Hz have no report. Discovery: counts as zero."
+}

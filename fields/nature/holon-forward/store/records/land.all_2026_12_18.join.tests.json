@@ -1,0 +1,63 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.join.tests",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T18:47:05-06:00",
+  "says": "Cargo test logs written on the landing's worktree after the tip commit give, for eight crates: holon-kernel-ref 90 passed, holon-unify 319, holon-closure 175, holon-baryo 77 and q8-mps 91, none failed; holon-draw 67 passed and 4 failed, holon-draw-ladder 154 and 2, holon-render 355 and 8.",
+  "about": {
+    "what": "record",
+    "name": "cargo test on land/all-2026-12-18"
+  },
+  "when": "Apple M4, macOS; logs written 19:19 to 19:40 on 2026-12-18, counted from their 'test result' lines for these records. The logs do not name the commit they ran on. The draft notes' test section is not filled in, and their list of known failures gives 1 for holon-draw-ladder and 4 for holon-render, where the logs show 2 and 8. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c57fe27b59d1801fc68a86f1a250a48f6acfc6f1da4ec7513ba1cb6aceab10d1"
+        },
+        "at": "study/forward/land.all_2026_12_18.join/evidence/landing_tests_counts.txt"
+      },
+      "how": "the count from the eight logs, with each log's sha256 and the failed tests' names"
+    }
+  ],
+  "wrong_if": "the logs' 'test result' lines sum to other counts, or the logs are from another tree.",
+  "numbers": [
+    {
+      "name": "tests failed, holon-kernel-ref",
+      "value": "0",
+      "unit": "tests",
+      "out_of": "90"
+    },
+    {
+      "name": "tests failed, holon-unify",
+      "value": "0",
+      "unit": "tests",
+      "out_of": "319"
+    },
+    {
+      "name": "tests failed, holon-draw",
+      "value": "4",
+      "unit": "tests",
+      "out_of": "71"
+    },
+    {
+      "name": "tests failed, holon-draw-ladder",
+      "value": "2",
+      "unit": "tests",
+      "out_of": "156"
+    },
+    {
+      "name": "tests failed, holon-render",
+      "value": "8",
+      "unit": "tests",
+      "out_of": "363"
+    }
+  ]
+}

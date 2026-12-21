@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kernel.wgsl.step1.xp26.vs.xp26_w_as_amended",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "kernel.wgsl.step1.xp26"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "90f469e545c91623c931f74ecc1a052d5bca376a",
+   "path": "engine/kernel/SPEC_WGSL_AMEND1.md",
+   "at": "section 4"
+  }
+ },
+ "clause": "Plant XP26-W as amended",
+ "expected": "Must turn both the bits and the source gate red.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2d070881efc2626922f4586a813a10977697806d",
+    "path": "engine/kernel/SPEC_WGSL.md",
+    "at": "the freeze commit, 2026-12-18T19:01:39-06:00; an ancestor of the run's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "90f469e545c91623c931f74ecc1a052d5bca376a",
+    "path": "engine/kernel/SPEC_WGSL_AMEND1.md",
+    "at": "amendment 1, 2026-12-18T19:11:46-06:00, 'before any run of G-W-UNIT'; an ancestor of the run's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "48236d99ce66ab1ee5b8e1b2ea1f164329f30db7",
+    "path": "engine/kernel/wgsl/runs/unit/unit_record.txt",
+    "at": "the result, on record 2026-12-18T19:17:22-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Amended before G-W-UNIT ran, from the source gate's counting rule; the amendment says no run of G-W-UNIT had been made, and git cannot show whether the planted build's source gate had been seen."
+}

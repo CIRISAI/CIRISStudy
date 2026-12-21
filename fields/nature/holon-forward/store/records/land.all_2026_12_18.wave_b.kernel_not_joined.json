@@ -1,0 +1,55 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.wave_b.kernel_not_joined",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "reported",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T16:10:40-06:00",
+  "says": "Wave B's notes say land/all-b keeps main's kernel.wasm (500 pages) and takes none of the seven tier kernels, while their fragments, gates and pins came in. build.sh on its src/ stops at the parse: a static name check finds 18 globals read that no fragment defines. The tiers' gates and pins name their own kernels.",
+  "about": {
+    "what": "instrument",
+    "name": "the main kernel on land/all-b"
+  },
+  "when": "As wave B's notes say; the notes are not committed and are copied beside these records. Not made again for these records. The name check is static; wasm-tools was not run by wave B. CI does not assemble src/. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "478fdc1481c2086f25629e551cb04ac599e8422677206b85927f884942d8a148"
+        },
+        "at": "/Users/macmini/CIRISHolon-wt/land-all-b-NOTES.md, not committed; copied to study/forward/land.all_2026_12_18.wave_b/evidence/"
+      },
+      "how": "section For the lead, 'One kernel binary'"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d694599fcb4e6ce54012bf54146413e801c413665a25c6eebea5d1398fda1be"
+        },
+        "at": "study/forward/land.all_2026_12_18.wave_b/evidence/landing_git_checks.txt"
+      },
+      "how": "sha256 of kernel.wasm on land/all-b and on main: both 3694277f"
+    }
+  ],
+  "wrong_if": "build.sh assembles land/all-b's src/, or kernel.wasm on land/all-b is not main's.",
+  "numbers": [
+    {
+      "name": "globals read that no fragment defines",
+      "value": "18",
+      "unit": "globals"
+    },
+    {
+      "name": "tier kernels taken",
+      "value": "0",
+      "unit": "kernels",
+      "out_of": "7"
+    }
+  ]
+}

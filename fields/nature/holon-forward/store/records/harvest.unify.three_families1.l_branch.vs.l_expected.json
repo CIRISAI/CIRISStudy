@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.three_families1.l_branch.vs.l_expected",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.three_families1.l_branch"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "e4a5f28084e1afccf9c88757bf0142d7b42b01b5",
+   "path": "conformance/unify/three_families_prefreeze/STAKE_PASS3.md",
+   "at": "lines 309 to 310"
+  }
+ },
+ "clause": "Arm L's expected branch",
+ "expected": "Expected: L-IS-COLOUR, decided on paper: L fails F3. LS3 is expected to show 0 of 3 flips commuting with L; that is reported, and would decide between L-FAMILY and L-SPATIAL only if LS2 failed.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e4a5f28084e1afccf9c88757bf0142d7b42b01b5",
+    "path": "conformance/unify/three_families_prefreeze/STAKE_PASS3.md",
+    "at": "the rule on record at 2026-12-06T17:04:49-06:00; this commit is an ancestor of the result's first commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a3d102f67ba527e838ce83725fc7ea21e91a3981",
+    "path": "conformance/unify/three_families1/READ.txt",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T01:37:02-06:00; one line of history, so the same on every branch that holds it"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "why": "L-IS-COLOUR fired, with 0 of 3 flips beside it. The governing text is amendment 1's STAKE_PASS3; the frozen stake's own line 303 also expects L-IS-COLOUR. Effect is none because the branch says the screw is colour and not a family map. The stake decided this on paper and calls the run a check, not a hit. Erratum row 10 (conformance/ERRATA_2026-12-07.md line 20, on record 2026-12-06T21:20:06-06:00, before the run) corrects the wording 'colour as the start phase' at the frozen stake's lines 117, 262 and 300, which hold the L-IS-COLOUR row and an Expected line; it does not name the governing STAKE_PASS3's lines that carry the same wording (117, 262 to 269, 306), among them the paper argument for this branch. The erratum says 'The threefold the stake reasons about is unchanged'. The frozen stake's own Expected (lines 303 to 305) is compared apart, in l_branch.vs.l_expected_frozen."
+}

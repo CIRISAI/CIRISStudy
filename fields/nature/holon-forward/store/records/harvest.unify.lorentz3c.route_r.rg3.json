@@ -1,0 +1,65 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.rg3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T20:31:46-06:00",
+ "harvested": "2026-12-18",
+ "says": "Gate RG3, route R's axes: the three axes agree to 6e-9; pass.",
+ "about": {
+  "what": "instrument",
+  "name": "gate RG3, the agreement of route R's three axes"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. The bar staked is 2 e_R, 8.8e-5 at e_R = 4.4e-5.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 57"
+    }
+   },
+   "how": "the report says: | RG3 route R's axes | agree to `6e-9`; pass | (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0f64b6567fd6d1bec314a4fe0575dd434cc6bd77af0a456b8fa215bb80f14e80"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/route_r/routeR_L2.txt"
+   },
+   "how": "the kept log of the run"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f60b037721fe466e0ee1f6b367e63fa01403798268a6c5ab7d8a53f5d8ebe8f"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/route_r/routeR_L3.txt"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "largest difference between axes",
+   "value": "0.000000006",
+   "unit": "per unit of the coupling"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C RG3",
+  "label": "report"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.plant_a4p1.vs.a4_p1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.plant_a4p1"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "c9ae90551d9addbf861012876d83b8b817680e82",
+   "path": "conformance/omega/ONE_READ1_AMEND4.md",
+   "at": "item 4, the plant A4-P1"
+  }
+ },
+ "clause": "A4-P1, c0 + 1e-9 in the kraus copy only, must turn G0 (iii) at L = 12 red",
+ "expected": "The plant fails if the gate stays green (largest ratio at most 1); then G0 is FAULT. The landing is derived, and to be confirmed when the gate runs with every draw printed: of order 6e-11 per unit, about 3,000 times B.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c9ae90551d9addbf861012876d83b8b817680e82",
+    "path": "conformance/omega/ONE_READ1_AMEND4.md",
+    "at": "the amendment's commit, 2026-12-07T22:35:06-06:00; it states the landing 'as derived and confirmed when the gate runs'"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+    "path": "conformance/omega/one_read1/g0_l12.txt",
+    "at": "the result's first commit on any branch, 2026-12-07T23:57:05-06:00; the amendment's commit is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "caught: every draw red, ratio 1.33e4 to 2.36e4 (median 1.90e4), above the derived order of 3,000",
+ "why": "The rule's failing condition is a green gate, and every draw is red. The size is another matter: the read is 4.4 to 7.9 times the derived 3,000. The amendment's derivation is a lower bound (the change is at least 1e-9 sqrt 2 tr(P_on rho)), so a larger read does not contradict it, and the report says 'above the derived order', not that the order is confirmed."
+}

@@ -1,0 +1,133 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dsb_line_h",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Line H fired H-RETURN, as predicted, read after P18 and P19 were caught: the weight at cell 304 after the last tick returns to within 1.04e-14 for the whole path driven at two and at four steps a tick and run back, 5.3e-15 for the whole path skipped and run back, and 5.8e-15 for a block of 30 at m = -1. The first take read the same values before G-E-RETURN had a plant that convicts it.",
+ "about": {
+  "what": "model",
+  "name": "driven and skipped walks run backward on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 13 with its corrections 1 and 2 (medium W3: drive and skip, forward and backward) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, 38 positions of 16 cells, 800 ticks, coin 45 degrees, every capture alone on the card at 64 to 73 C. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line H: echo arms k36m2e120, k36m4e60, z36e120 and r30e100, source at cell 304; taken again on four fresh captures after correction 2; the bar is 1e-12.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 46"
+    }
+   },
+   "how": "the report says: **Line H, backward: H-RETURN, as predicted** (read after P18 and P19 were caught; the first take read the same"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 47"
+    }
+   },
+   "how": "the report says: values before G-E-RETURN had a plant that convicts it)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 51"
+    }
+   },
+   "how": "the report says: | `k36m2e120` | the whole path at two steps a tick, 120 ticks, then each tick backward | `1.04e-14` |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 53"
+    }
+   },
+   "how": "the report says: | `z36e120` | the whole path skipped, 120 ticks, then the skip's inverse | `5.3e-15` |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 54"
+    }
+   },
+   "how": "the report says: | `5.8e-15` |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "42f56e0cbf49475af9ce1c1cd260163095f2b73962cb792b5f45851312a35dd5"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a13_h/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3836ded3f07c39a24f67539d9bdcb23128d5a342949786091c8de608e8892fb3"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a13/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "return, k36m2e120, departure from 1",
+   "value": "0.0000000000000104",
+   "unit": "pure number"
+  },
+  {
+   "name": "return, k36m4e60, departure from 1",
+   "value": "0.0000000000000104",
+   "unit": "pure number"
+  },
+  {
+   "name": "return, z36e120, departure from 1",
+   "value": "0.0000000000000053",
+   "unit": "pure number"
+  },
+  {
+   "name": "return, r30e100, departure from 1",
+   "value": "0.0000000000000058",
+   "unit": "pure number"
+  },
+  {
+   "name": "the bar",
+   "value": "0.000000000001",
+   "unit": "pure number"
+  }
+ ],
+ "native": {
+  "id": "H-RETURN",
+  "label": "as predicted"
+ }
+}

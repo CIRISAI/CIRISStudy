@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.predictor_v1.note_one_table.vs.note_both_tables",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.note_one_table"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+   "path": "conformance/baryo/overshoot1/V1_PLAN.md",
+   "at": "line 61"
+  }
+ },
+ "clause": "on failure: write the note with both tables",
+ "expected": "Any failure = v1 fails; STOP; write `conformance/baryo/OVERSHOOT1_NOTE.md` with both tables.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+    "path": "conformance/baryo/overshoot1/V1_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+    "path": "conformance/baryo/OVERSHOOT1_NOTE.md"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "a rule about what is done after the run, not about a run"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "why": "Sealed before by ancestry: the plan's commit e580caf9 (2026-11-29T14:31:52-06:00) is an ancestor of 521c71a4 (2026-11-29T14:33:07-06:00), the first commit on any branch that holds the note; 75 seconds apart, so the history shows the order of the commits and no more. The note was written, 17 seconds after the run's commit. It carries one merged table, not two: v0's ratio and residual beside v1's ratio, residual and kappa_peak. v0's kappa_peak column and its slow-only column, which v0's own table has (retrodiction.log lines 1 to 15), are not in it. The plan does not say what a table must hold, so whether one merged table without those columns is 'both tables' is not settled by the report. The STOP of the same line is compared apart, to the record work_went_on. A rule about the record, so no effect is given."
+}

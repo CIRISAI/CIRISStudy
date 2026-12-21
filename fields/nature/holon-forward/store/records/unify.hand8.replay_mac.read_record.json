@@ -1,0 +1,78 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "unify.hand8.replay_mac.read_record",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-18T18:29:17-06:00",
+  "says": "The reader's record on the Mac's lines (the read and its four plants, 51 lines) equals the card's committed record from its first section on, byte for byte, at F3 and at F5 and on both passes: 4 of 4 records, 204 of 204 lines. The two passes of each form give one sha256.",
+  "about": {
+    "what": "record",
+    "name": "HAND-8's read record at F3 and F5, the Mac's against the card's"
+  },
+  "when": "Apple M4 with no card, macOS 26.5.1, node v26.3.0; kernel_h8.wasm (sha256 91e5f2a6...) run by hand6_drive.mjs on worker threads under nice -n 19, forms 3 and 5 at lam = 1, on 2026-12-18. The reader is hand6_read built from hand1/hand8-recert at 5d040e5d, run on the Mac's five lines of each pass (m1 and m2) with the electron's values the card's read was given (--delta-f and --e-f), not recomputed here. Both passes of a form give the same bytes. The read record is kept in the run folder and copied beside these records; only REPLAY_MAC.md is committed. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader. The card's records are hand8_runs/READ_F3_pass1.txt and READ_F5_pass1.txt at 9c3689e4; their first line, which names the card's run, is left out of the comparison.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "39872df922b0218acf206c68b7226da0cf84b3c3ce6bf1d593fb6104b110e16a"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/READ_F3_m1.txt"
+      },
+      "how": "the Mac's read record at F3, pass m1; pass m2 has the same sha256"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ef7fd2e3b7e9bc4264f2987bf9d8a3afaf0df6aa1b04f6646e82799cec6b083b"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/READ_F5_m1.txt"
+      },
+      "how": "the Mac's read record at F5, pass m1; pass m2 has the same sha256"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3a38583367fe455afc65a12e11940ffd700a14052f8419abde7203259ce11e33"
+        },
+        "at": "conformance/unify/hand8_runs/REPLAY_MAC.md at ccdae4f004844fa130437553fc4cffbf9c0d97ab; the same bytes at faf1da0d5be631b9c5f12fdc45b6834b8fb1981c under conformance/unify/hand_ladder1_runs/"
+      },
+      "how": "the committed report of the replay"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8c0ff78724277013dd03ea26e1ab2e39e66e04822ea3292513a5e08687a694ad"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/replay_compare.txt"
+      },
+      "how": "the forward study's comparison, line by line and by bytes, of the four Mac records with the committed records"
+    }
+  ],
+  "wrong_if": "a line of any of the four Mac records differs from the card's committed record, or the two passes of a form differ.",
+  "numbers": [
+    {
+      "name": "read records equal to the card's",
+      "value": "4",
+      "unit": "records",
+      "out_of": "4"
+    },
+    {
+      "name": "lines that differ",
+      "value": "0",
+      "unit": "lines",
+      "out_of": "204"
+    }
+  ]
+}

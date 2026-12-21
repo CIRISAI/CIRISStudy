@@ -1,0 +1,83 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.weak_washout_ok",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:32:50-06:00",
+ "harvested": "2026-12-18",
+ "says": "In the v1 log the two curves at p = 0.15, K = 10 and K = 30 are both marked ok: a ratio of 1.0000 on the monotone curve, and a residual of -6.6 % at K = 30, the smallest of the 14.",
+ "about": {
+  "what": "model",
+  "name": "v1 at weak washout, p = 0.15 and K = 10 to 30"
+ },
+ "when": "OVERSHOOT-1 predictor v1 (sudden approximation at the end of the adiabatic era, eps = 1e-3, no fitted parameter), one retrodiction run on T5's fifteen banked curves of the two-flavour pure-reader leptogenesis toy: K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr_flavoured; residual in (ratio minus one), predicted over banked. V1_PLAN.md as frozen at e580caf9, no amendment. v1 was made after the banked curves and v0's residuals were seen, so this is a retrodiction and not a test on fresh points. These are the two curves the plan named, before the run, as an expected failure mode (weak washout, pK of order 1). The log's FAIL lines are elsewhere: p = 0.5 at K = 10, 30, 100; p = 0.3 at K = 30, 100; p = 0.15 at K = 300, 1000. Neither the note nor the log sets this beside the plan's expectation; the two are set side by side here, from log lines 11 and 12 and plan line 65. The plan's two other expected modes (the dropped coherence feed after z*, the slaving of the third mode) are causes the run does not isolate. Not found yet: any result on them; searched the log, the json and the note.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4020490154d46781975c629bb069727bba2cd46a",
+     "path": "conformance/baryo/overshoot1/retrodiction_v1.log",
+     "at": "line 11"
+    }
+   },
+   "how": "the report says: K=    10 p=0.15 banked 1.0000 kp 10000.000 | v1 1.0000 kp 10000.000 | resid n/a ok"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4020490154d46781975c629bb069727bba2cd46a",
+     "path": "conformance/baryo/overshoot1/retrodiction_v1.log",
+     "at": "line 12"
+    }
+   },
+   "how": "the report says: K=    30 p=0.15 banked 1.1079 kp 2.121 | v1 1.1009 kp 2.469 | resid -6.6% ok"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+     "path": "conformance/baryo/overshoot1/V1_PLAN.md",
+     "at": "line 65"
+    }
+   },
+   "how": "the report says: Weak washout (pK of order 1: p = 0.15, K = 10-30) where the early era is not adiabatic either;"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "56994c1e46f68c22ed939bdf1fce439b6b27e080883b09253e3c74ca93a67c1d"
+    },
+    "at": "line 12"
+   },
+   "how": "the kept log of the single v1 retrodiction run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "v1 peak ratio, K = 10, p = 0.15",
+   "value": "1.0000",
+   "unit": "ratio"
+  },
+  {
+   "name": "residual in (ratio minus one), K = 30, p = 0.15",
+   "value": "-6.6",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

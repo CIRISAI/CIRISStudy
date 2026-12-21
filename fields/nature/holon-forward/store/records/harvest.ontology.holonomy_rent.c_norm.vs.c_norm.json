@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.ontology.holonomy_rent.c_norm.vs.c_norm",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.ontology.holonomy_rent.c_norm"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISOntology",
+   "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+   "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+   "at": "section 7, C-NORM, line 354"
+  }
+ },
+ "clause": "C-NORM, the forbidden scalar rescale run as a control",
+ "expected": "Gain plateaus at exactly 1 by construction; fidelity identical to that at q = 0, because a scalar rescale cannot move direction.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+    "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+    "at": "the freeze commit, 2026-07-27T20:54:50-05:00; it holds this file alone and is an ancestor of the result's first commit on every branch that holds the result (git merge-base --is-ancestor; git log --all)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "8f04a32c065c4f187c99abe691ccda78e3dca86e",
+    "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+    "at": "the result's first commit on any branch, 2026-07-27T21:15:04-05:00, which also first holds the three scripts and the raw JSON"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "The two fidelities agree to 16 significant figures and differ in the last unit of the last place, which the report puts down to float64 round-off. Its first wording, every digit, was corrected 39 seconds after the first commit."
+}

@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.derived_bars.speed_lane.cpt_tie_forecast_three_checks",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The proposal derives, under three conditions, that the two members have equal Fbar and equal decay rates, a forecast of TIE in Fbar: (C1) each hop of the minus member is the transpose of the reversed hop of the plus member, (C2) the starts are complex conjugates, and (C3) the read places reversed. It finds (C3) does not hold in the position basis on placement (F)'s printed places unless the transpose carries a translation or reflection. So the forecast needs three checks, K1 (per-hop CPT), K2 (the start) and K3 (the places), computed on the schedule's matrices with no lambda in them. None of the three has been made.",
+ "about": {
+  "what": "model",
+  "name": "the CPT relation between the third pair's members on the fresh-reader schedule"
+ },
+ "when": "A proposal for the research lead on branch lean/derived-bars at af120c07 (from 1fff8951); it edits no stake. Sections 1 to 10 and the Lean carry one review's fixes (c8c1e396), section 11 another's (ac312b7a), and section 12 the review recorded in its Review part; the document names no reviewer. Not ruled by the research lead. DerivedBars.lean is unchecked: Lean is not on this machine. Inputs: KEPT-READ-1's measured CPT distance 1.7e-15 on the kept reader's beat (the whole beat, not per hop); placement (F)'s places from hplace.txt; fix_swap in Lean, unchecked. The derivation is the review's, checked step by step in section 12.4; the review's statement omitted (C3). K1 to K3 are owed.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "be8fc29759fd4c209898c6b9d334ae0ac32d83eefeeebe902d5132a7ac6a1ab1"
+    },
+    "at": "conformance/unify/DERIVED_BARS.md at af120c07, section 12, part 4"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3bd12258a3435cdb2abe052dafdf804a0508b6166bc3101efd6abeece8cffa50"
+    },
+    "at": "lean/CIRISHolon/DerivedBars.lean at af120c07"
+   },
+   "how": "unchecked; no Lean on this machine"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.derived_bars.speed_lane.peripheral_part_lambda_free"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_place_h"
+   },
+   "how": "the places c = 0 1 1 2 2 3 3 3 3 4 4 4 6 6 6"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.kept_read1.s1_5"
+   },
+   "how": "'The CPT distance max |B(-k1) - (B0 B1 B2)^T (+k1)| was 1.7e-15'"
+  }
+ ],
+ "wrong_if": "K1 or K2 fails at rounding, or K3 finds the read's sector projectors unequal under every common translation or reflection.",
+ "native": {
+  "id": "DERIVED_BARS.md section 12, part 4"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.p0_sample_median",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T12:11:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The pilot's kept log prints each trial's median sample: 12,300 ns in 67 of the 77 trials attempted and 13,400 ns in the other 10, all of them in block 9's first, void attempt. It prints each trial's coverage, 0.99988 at the least. It prints no 99.9th percentile of the sample; none was found in the pilot's report, its commit text or its commit JSON either.",
+ "about": {
+  "what": "instrument",
+  "name": "ARRAY-DRIVE-1 placed timing array (holon-gpu, one sensor kernel per SM)"
+ },
+ "when": "ARRAY-DRIVE-1 pilot P0 on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven (arm C0): a free-running timing sensor on every one of 76 SMs, read on the wall timer on a 100 us grid; the source is one 100 ms load step on SMs 0 to 3. Ten kept blocks of 6 trials (60 kept trials), 15 blocks attempted. Stake frozen 2026-12-06 (V8); run 2026-12-07 under amendment 3 (the display server excepted, the power state read at the end of the pre-settle); amendments 1 and 2 were committed before the first block, and amendment 4 (a medium of its own, changing no line, arm, gate, floor or branch of the frozen stake) at 11:49:32, after block 8 was kept and before blocks 9 and 10 were retaken. The four void attempts of block 1 and blocks 1 to 9 were looked at before the commit, and that is disclosed; blocks 9 and 10 were retaken after the second look.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/p0/p0_blocks.log",
+     "at": "line 93"
+    }
+   },
+   "how": "the kept log prints: P0 block 1 attempt 5 slot 0 try 0: clock void false (worst 0.0034099909356230906), idle void false, coverage 1.0, median 12300.0 ns"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/p0/p0_blocks.log",
+     "at": "line 302"
+    }
+   },
+   "how": "the kept log prints: P0 block 9 attempt 1 slot 2 try 0: clock void true (worst 0.042762276606309144), idle void false, coverage 0.9998809523809524, median 13400.0 ns"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND4.md",
+     "at": "lines 14 to 15"
+    }
+   },
+   "how": "amendment 4 says of the support check, made before the pilot: \"a sample is `12,300 ns` with its 99.9th percentile one step above the median\". That is the support check's figure, not one printed by P0"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "06424b22494cb3769b8266a3855cfbfbc9cde5300a18e5709c8d51f6d1d25aa9"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_blocks.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "median sample, 67 trials",
+   "value": "12300",
+   "unit": "ns"
+  },
+  {
+   "name": "median sample, block 9 first attempt",
+   "value": "13400",
+   "unit": "ns"
+  },
+  {
+   "name": "trials printing 12,300 ns",
+   "value": "67",
+   "unit": "trials",
+   "out_of": "77"
+  },
+  {
+   "name": "trials printing 13,400 ns",
+   "value": "10",
+   "unit": "trials",
+   "out_of": "77"
+  },
+  {
+   "name": "lowest coverage printed",
+   "value": "0.99988",
+   "unit": "share of bins"
+  }
+ ]
+}

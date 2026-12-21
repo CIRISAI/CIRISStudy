@@ -1,0 +1,110 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.pump_no_growth",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:59:09-06:00",
+ "harvested": "2026-12-18",
+ "says": "The line at the drive is the same in the three thirds of a capture at the drives where a third resolves it (5.75, 6.47 and 6.19 % at 20 Hz; 24.9, 25.9 and 26.1 % at 3 Hz): it does not grow. At slow drives the clock already goes the whole way between its two levels, 2,360 and about 1,487 MHz.",
+ "about": {
+  "what": "world",
+  "name": "the card's SM clock under a switched load"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 9, capture d9_show on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: four steps of 6 s (none, 3, 10 and 20 Hz) in arm ALL at full strength, the card at 60 to 69 C; the clock over 10 ms blocks. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 106"
+    }
+   },
+   "how": "the report says: is the same in the three thirds of a capture at the drives where a third resolves it (`5.75`, `6.47`, `6.19 %` at"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 107"
+    }
+   },
+   "how": "the report says: 20 Hz; `24.9`, `25.9`, `26.1 %` at 3 Hz). It does not grow."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 105"
+    }
+   },
+   "how": "the report says: at slow drives the clock already goes the whole way between its two levels"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aca3ec621e32640c518fca6305d16679e17f32a07d2c7f2eeba7da62014e699f"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/pump/d9_show/sweep.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1802e47c"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e48bdc137e22990b719b96074cd0e92541c7357ca90cacb3c3dbf66ebec453aa"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/pump/d9_show/sweep.json"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1802e47c"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "line at 20 Hz, first third",
+   "value": "5.75",
+   "unit": "% of the clock"
+  },
+  {
+   "name": "line at 20 Hz, second third",
+   "value": "6.47",
+   "unit": "% of the clock"
+  },
+  {
+   "name": "line at 20 Hz, last third",
+   "value": "6.19",
+   "unit": "% of the clock"
+  },
+  {
+   "name": "line at 3 Hz, first third",
+   "value": "24.9",
+   "unit": "% of the clock"
+  },
+  {
+   "name": "line at 3 Hz, second third",
+   "value": "25.9",
+   "unit": "% of the clock"
+  },
+  {
+   "name": "line at 3 Hz, last third",
+   "value": "26.1",
+   "unit": "% of the clock"
+  }
+ ]
+}

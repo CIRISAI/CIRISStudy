@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.join_uncert1.u0.vs.u0",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.join_uncert1.u0"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+   "path": "conformance/omega/JOIN_UNCERT1_STAKE.md",
+   "at": "line 45"
+  }
+ },
+ "clause": "U0, the centre (instrument check)",
+ "expected": "joining_constant(228.75, 174.0) / (1.68561e4 x N_meas) reads 1.9286 +- 0.0001, and N_meas reads 1.026028e61 to its printed digits.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+    "path": "conformance/omega/JOIN_UNCERT1_STAKE.md",
+    "at": "the stake's only commit on any branch (git log --all), 2026-12-02T15:35:56-06:00; it is an ancestor (the grandparent) of the result's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+    "path": "conformance/omega/JOIN_UNCERT1_RUN.txt",
+    "at": "the result's first and only commit on any branch (git log --all), 2026-12-02T15:37:18-06:00; a single line of history, so the same on each of the 484 refs that hold it"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "r0 = 1.92861 is inside 1.9286 +- 0.0001 and N_meas prints as staked. A rule about the instrument, so no effect. Both numbers were on record before the stake (FRAME_JOIN1_RUN.txt), so the check was not blind. Ancestry shows the stake on record first, by 82 seconds; the instrument was committed between them. Git shows the order of record, not when the run was made."
+}

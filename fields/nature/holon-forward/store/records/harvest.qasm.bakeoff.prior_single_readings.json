@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.prior_single_readings",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-09-19T09:08:06-05:00",
+ "harvested": "2026-12-18",
+ "says": "The report says the 2026-08-27 quiet-runner runs behind 'ahead of stim 7/7' timed one circuit per size and five repetitions of it, which it counts as seven single readings.",
+ "about": {
+  "what": "record",
+  "name": "the 2026-08-27 bake-off runs behind the stance's 'ahead of stim 7/7'"
+ },
+ "when": "The report's audit of the earlier runs (seed = 1000 + n, one circuit per size, medians of five), written 2026-09-19 as the reason for the prereg. The earlier runs are entries six, eight and ten of conformance/BENCHMARKS.md; they were not re-read for this record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "05aacdff2a519d306e3bb96bc04d0a4744426c9a",
+     "path": "conformance/qasm/QASM_SUITE.md",
+     "at": "line 42"
+    }
+   },
+   "how": "the report says: five repetitions of it — seven single readings. The harness now runs five independent"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "circuits per size in the earlier runs",
+   "value": "1",
+   "unit": "circuits"
+  },
+  {
+   "name": "single readings",
+   "value": "7",
+   "unit": "readings"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "prior_single_readings"
+ }
+}

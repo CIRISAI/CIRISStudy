@@ -1,0 +1,114 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.disclosure_rows_read",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T18:32:50-06:00",
+ "harvested": "2026-12-18",
+ "says": "The stake's author had seen none of the agent's rows when the stake was frozen, stopped the run at 18:31 on finding it, and then read the rows: photon W on the cell gave delta (mean of the axes) 0.0320, 0.0842, 0.1373, 0.1735, 0.1939, and 0.20407 at k = 5.",
+ "about": {
+  "what": "record",
+  "name": "what of the agent's unrequested cell rows was read, and when"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. Amendment 1, section 2. That the author had seen none of them at the freeze is the author's own account; nothing kept can show it. The value at k = 5 is one of arm V's staked regulators, read before the run at tolerance 1e-3 (the run's is 2e-6) and on a cell taken as a weight.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_AMEND1.md",
+     "at": "line 33"
+    }
+   },
+   "how": "amendment 1 says: The stake's author had seen none of them when the (first on record at f1fa11ad, 2026-12-03T18:32:50-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_AMEND1.md",
+     "at": "line 34"
+    }
+   },
+   "how": "amendment 1 says: stake was frozen, and stopped the run at 18:31 on finding it. The rows were then read. Photon W, cell, (first on record at f1fa11ad, 2026-12-03T18:32:50-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_AMEND1.md",
+     "at": "line 35"
+    }
+   },
+   "how": "amendment 1 says: `delta` (mean of the axes): `0.0320, 0.0842, 0.1373, 0.1735, 0.1939`, and `0.20407` at `k = 5`. (first on record at f1fa11ad, 2026-12-03T18:32:50-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "48f8e066bc8acaa2c14456c77e8a2f0eddc6e3d69d98985d71c1388a7cc522b8"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/set_aside/agent_cell_rows.log"
+   },
+   "how": "the kept file"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "265c19d2bf92ea1138c1e0519872c743ae22dd7a4e0a34aba513a3749cf30e24"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/set_aside/agent_cell_rows.txt"
+   },
+   "how": "the kept file"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "delta, mu = 0.2",
+   "value": "0.0320",
+   "unit": "per unit of the coupling"
+  },
+  {
+   "name": "delta, mu = 0.1",
+   "value": "0.0842",
+   "unit": "per unit of the coupling"
+  },
+  {
+   "name": "delta, mu = 0.05",
+   "value": "0.1373",
+   "unit": "per unit of the coupling"
+  },
+  {
+   "name": "delta, mu = 0.025",
+   "value": "0.1735",
+   "unit": "per unit of the coupling"
+  },
+  {
+   "name": "delta, mu = 0.0125",
+   "value": "0.1939",
+   "unit": "per unit of the coupling"
+  },
+  {
+   "name": "delta, mu = 0.00625 (k = 5)",
+   "value": "0.20407",
+   "unit": "per unit of the coupling"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C amendment 1, section 2",
+  "label": "report"
+ }
+}

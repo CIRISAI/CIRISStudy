@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.g_hop",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "G-HOP read green with its plant convicted: the largest word difference between the five hops' product and the frame block (2 blocks, 3 frames, 32 modes) is 0 against the bar 40 eps = 8.882e-15; the plant (hops 0 and 1 swapped, third pair, m = 2) gives 0.25.",
+ "about": {
+  "what": "instrument",
+  "name": "HAND-CARRIER-1 read 1's instrument: gate G-HOP"
+ },
+ "when": "HAND-CARRIER-1 read 1 (stake frozen at 6845c609, GANTT B4a, campaign 44): KEPT-READ-1's hand-written WebAssembly fork fork.wasm 3b92a917 with host hc1.mjs and Rust referee kr1ref, on one Mac mini (arm64, macOS 26.5.1, Node v26.3.0), each job under nice -n 19. Run twice, at 2026-12-18T16:22 -0600 on instrument 262655ca (host hc1.mjs 77130890) and at 18:15 -0600 on 36de5adb (host 0a1de8db); the two logs are byte-equal (one sha256). Unreviewed: the results file records no review of itself.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ec1b3994f0348f3f85558e91dac223838ed34473afd26521da927f9e9262e119"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/hop.txt at 0727a166; the same bytes as conformance/unify/hand_carrier1_runs/read1/logs/hop.txt at e5c77981"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ec1b3994f0348f3f85558e91dac223838ed34473afd26521da927f9e9262e119"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/hop.txt at 0727a166"
+   },
+   "how": "hops 0 and 1 swapped gives 2.500e-1, over the bar"
+  }
+ ],
+ "wrong_if": "The committed log differs from this, or on a rerun at 36de5adb the difference exceeds 8.882e-15, or the swapped hops stay within it.",
+ "numbers": [
+  {
+   "name": "largest word difference, five hops' product against the frame block",
+   "value": "0",
+   "unit": "absolute",
+   "high": "0.000000000000008882"
+  },
+  {
+   "name": "the same with hops 0 and 1 swapped (plant)",
+   "value": "0.25",
+   "unit": "absolute"
+  }
+ ],
+ "native": {
+  "id": "HAND-CARRIER-1 read 1, G-HOP"
+ }
+}

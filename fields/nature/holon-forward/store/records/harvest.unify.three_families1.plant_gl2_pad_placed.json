@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.three_families1.plant_gl2_pad_placed",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:45:27-06:00",
+ "harvested": "2026-12-18",
+ "says": "GL2's plant is placed on the first triple: that triple's fibre is replaced by the origin's fibre padded to dimension 6 with two copies of itself.",
+ "about": {
+  "what": "instrument",
+  "name": "where GL2's plant is placed"
+ },
+ "when": "The instrument examples/three_families1.rs as committed at b282f0d1 (2026-12-07T01:45:27-06:00), an ancestor of the rerun's commit with no later change to the file; read by the harvester on 2026-12-18, not run. The gates text under the plant reads 'equal multiplicity on 9 of 10 triple fibres' and does not itself say where the padded fibre was put; the source does.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b282f0d192329a45eea7e2059af3dc8a5d976860",
+     "path": "engine/crates/holon-unify/examples/three_families1.rs",
+     "at": "line 1292"
+    }
+   },
+   "how": "the report says: /// `L` on the node fibres at start 0: `W(k) = V F_first(0, k)^-1` from `k` to `rho k`. `pad` is GL2's plant: the first"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b282f0d192329a45eea7e2059af3dc8a5d976860",
+     "path": "engine/crates/holon-unify/examples/three_families1.rs",
+     "at": "line 1293"
+    }
+   },
+   "how": "the report says: /// triple's fibre is replaced by the origin's fibre padded to dimension 6 with two copies of itself."
+  }
+ ],
+ "native": {
+  "id": "three_families1.rs",
+  "label": "instrument source"
+ }
+}

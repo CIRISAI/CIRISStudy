@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.cg5",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T20:31:46-06:00",
+ "harvested": "2026-12-18",
+ "says": "Gate CG5, the cell: on 1,000,000 points the lane's cell and the brute-force nearest-soft-point test had 0 disagreements; the cell's volume is 8.191859062888, 0.033025 of the zone.",
+ "about": {
+  "what": "instrument",
+  "name": "gate CG5, arm V's cell as the cube less four tetrahedra"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. Pointwise gate, lorentz3c tool; amendment 1 says it had been run by 18:32 on 2026-12-03, after the freeze.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 51"
+    }
+   },
+   "how": "the report says: | CG5 the cell | 1,000,000 points, 0 disagreements; volume `8.191859062888`, `0.033025` of the zone | (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "704be8a2238d300fd88ff6ca266010d8ece47dc93bf23c7510861b5ce0f535dd"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/gates/gates_pointwise.txt"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "points",
+   "value": "1000000",
+   "unit": "points"
+  },
+  {
+   "name": "disagreements",
+   "value": "0",
+   "unit": "points"
+  },
+  {
+   "name": "cell volume",
+   "value": "8.191859062888",
+   "unit": "volume"
+  },
+  {
+   "name": "share of the zone",
+   "value": "0.033025",
+   "unit": "fraction"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C CG5",
+  "label": "report"
+ }
+}

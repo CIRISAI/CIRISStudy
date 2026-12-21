@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.pcharge_first.vs.p_charge",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.pcharge_first"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+   "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+   "at": "section 4, G-CHARGE, P-CHARGE"
+  }
+ },
+ "clause": "P-CHARGE, G-CHARGE's plant",
+ "expected": "With selp 0x02 (the time link with c = 1) the difference is above 1e-12.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+    "at": "the freeze commit of line L's contract, 2026-12-18T15:21:27-06:00, on unify/partner-lineL; an ancestor of the result's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+    "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+    "at": "line 73, G-CHARGE's row in PARTNER-SPEED-1's frozen stake. Its words are not the contract's: the stake puts the zeros at omega +- 3 phi and the plant's at omega +- phi, the contract and the run at +-omega + 3 phi, and omega - 3 phi is the negative of -omega + 3 phi. Neither document notes the difference. This comparison is to the contract's rule; the stake's words have a comparison of their own, 2026-12-15T00:44:32-06:00; an ancestor of the contract and of the result. It places line L's gates on the card; the contract runs them on the processor"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+    "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+    "at": "the result, on record 2026-12-18T15:36:31-06:00; the one commit that first holds it is on land/all-2026-12-18, unify/partner-lineL (git log --all, git branch -a --contains)"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Worst 0.4999 against 1e-12, in the contract's observable: the distance of theta_+- from +-omega + 3 phi with the time link's charge set to 1. The frozen stake words this gate otherwise (zeros at omega +- 3 phi, the plant's at omega +- phi); see the statement gcharge_wording and the comparison to the stake's words, which is unclear."
+}

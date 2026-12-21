@@ -1,0 +1,60 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_rule2_owed",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-11-29T14:39:04-06:00",
+ "harvested": "2026-12-18",
+ "says": "Did the n = 1 walk fail all three parts of its rule, or two? The note and the run's commit message say all; the kept log gives rule 2 as True. Not found yet: a correction of either.",
+ "about": {
+  "what": "record",
+  "name": "the count of failed parts in the note's account of v2"
+ },
+ "when": "Searched on 2026-12-18 in every branch of CIRISAI/CIRISHolon (git log --all): the two versions of OVERSHOOT1_NOTE.md that carry the v2 section (78b5286a, 0091f871) both say 'fails all of it'; retrodiction_v2.log exists in one version only (c905c7dd). Issues, pull requests and saved sessions were not searched. Either way PASS = False.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 90"
+    }
+   },
+   "how": "the report says: **The n = 1 walk fails all of it.**"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: rule 2 (monotone): True"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.baryo.overshoot1.predictor_v1.v2_rule2"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.baryo.overshoot1.predictor_v1.v2_note_fails_all"
+   }
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v2",
+  "label": "owed: a count that differs between note and log"
+ }
+}

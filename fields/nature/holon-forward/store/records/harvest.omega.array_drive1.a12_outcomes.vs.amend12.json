@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a12_outcomes.vs.amend12",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.owed_pump"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "9280b20bc2f6f7bedb816ce4fed7b583638b5b6a",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND12.md",
+   "at": "line 36"
+  }
+ },
+ "clause": "amendment 12 section 3: resonance, a tongue and a pump on the clock's slow turn at low strength",
+ "expected": "Resonance: the gain at 1/32 strength is largest within 0.1 Hz of 1.07 Hz and is there 1.5 times or more its mean over the drives at 0.6, 0.7, 2.3 and 2.6 Hz; otherwise no resonance is read. A tongue: the locked run around 1.07 Hz is wider at strength 1/8 than at 1/32 and at least 0.07 Hz wide at 1/8; otherwise none. A pump: at 2.14 Hz the half line stands at 5 floors or more, its last four windows are 1.5 times its first four or more and its phase spread is below 0.5 rad, and at 1.8 and 2.6 Hz it does not; otherwise no pump is read. Plants P-S7 and P-S8 read as stated.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9280b20bc2f6f7bedb816ce4fed7b583638b5b6a",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND12.md",
+    "at": "the rule's commit, 2026-12-09T15:22:27-06:00; git merge-base --is-ancestor: it is not an ancestor of the result's first commit on any branch (git log --all). No result of this rule is on record. The report that lists the sweep as owed is cited at its last version (90565184, on main, where the run branch was landed as one commit); the amendment's commit is dated 33 minutes before it. The first band that report gives was read before amendment 12 was written, and amendment 12 says so."
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "90565184f49b01a0125ad765a494add125c6b9c0",
+    "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:59:09-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "amendment 12 plans 40 driven steps of 60 s and six with no drive; none has a record"
+ },
+ "state": "not_run",
+ "why": "Not found yet: any capture, kept file or report of it on any branch; the pump folder holds the first band of sweep D9, d9_show, the shakedown and limit_read.txt only (git log --all), and the first band's report lists it as owed. Whether a capture was made and not kept is not on record. Discovery: it would count as zero under amendment 2. The rule names each outcome and its opposite and favours none. It replaces amendment 9's pump on the clock's own line, which was set at full strength and was not run."
+}

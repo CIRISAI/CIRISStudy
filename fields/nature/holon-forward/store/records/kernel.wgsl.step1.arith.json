@@ -1,0 +1,72 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.arith",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T19:13:17-06:00",
+ "says": "G-W-ARITH read GREEN: 118,296,954 cases over 70 operations, every f64, i64 and i32 operation of the contract, each EXACT against WebAssembly in V8, with 0 differing. fma's 2,903,267 cases were checked against exact BigInt arithmetic and against Rust's f64::mul_add on the M4's CPU, and the two referees agreed on every case.",
+ "about": {
+  "what": "instrument",
+  "name": "f64e.wgsl, emulated binary64 and i64 in WGSL, against the CPU"
+ },
+ "when": "2026-12-18, one Apple M4 (10-core GPU, Metal, macOS 26.5.1), Dawn in Node (npm webgpu 0.6.2, Node v26.3.0); binary64 emulated in u32 arithmetic (f64e.wgsl d4e377e4). Every operation has at least 2^20 uniform random bit patterns plus the edge, tie, cancellation and over/underflow sets, from a fixed seed; a NaN from arithmetic is compared by class. The contract had one adversarial review before its freeze; no review of the runs or of WGSL_RESULTS.md is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0b214c933491950ac73b78e0eadc6d98b5f97fa5b34b97c5388905587f446b91"
+    },
+    "at": "CIRISAI/CIRISHolon db6de6a4839aed8aa67766384671293bb175b97f engine/kernel/wgsl/runs/arith/arith_record.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7088b091acbf4273abb1ed1f4f62da6df417c1bd9966b1adb8fef5dd04ba855a"
+    },
+    "at": "CIRISAI/CIRISHolon db6de6a4839aed8aa67766384671293bb175b97f engine/kernel/wgsl/runs/arith/arith_record.json"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.wgsl.step1.arith_plants"
+   }
+  }
+ ],
+ "wrong_if": "A replay of gate_arith.mjs on this adapter shows a case whose device bits differ from the referee's, or another adapter with the same shader text does.",
+ "numbers": [
+  {
+   "name": "cases",
+   "value": "118296954",
+   "unit": "cases"
+  },
+  {
+   "name": "operations",
+   "value": "70",
+   "unit": "operations"
+  },
+  {
+   "name": "cases differing",
+   "value": "0",
+   "unit": "cases",
+   "out_of": "118296954"
+  },
+  {
+   "name": "fma cases",
+   "value": "2903267",
+   "unit": "cases"
+  }
+ ],
+ "native": {
+  "id": "G-W-ARITH"
+ }
+}

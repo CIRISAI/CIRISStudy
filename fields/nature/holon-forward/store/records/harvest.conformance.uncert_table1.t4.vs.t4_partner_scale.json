@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.conformance.uncert_table1.t4.vs.t4_partner_scale",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.conformance.uncert_table1.t4"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+   "path": "conformance/UNCERT_TABLE1_STAKE.md",
+   "at": "Staked, T4 (row 4), line 49"
+  }
+ },
+ "clause": "Staked, T4 (row 4), line 49",
+ "expected": "Each recomputed value, rounded half away from zero to the stated digits, equals the published figure. The partner scale at which M_U = 1.85e16 GeV is 522 GeV (3 digits) and at 1.25e16 GeV is 1724 GeV (4), by bisection in ln m_S, tan beta 50.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+    "path": "conformance/UNCERT_TABLE1_STAKE.md",
+    "at": "the freeze commit, 2026-12-02T15:35:56-06:00; the stake has this one commit on any branch (git log --all), and it is an ancestor of the result's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+    "path": "conformance/UNCERT_TABLE1_RUN.txt",
+    "at": "the result's first and only commit on any branch (git log --all), 2026-12-02T15:37:18-06:00, 82 seconds after the freeze commit; the instrument was committed between them (65d566e5, 2026-12-02T15:36:06-06:00). The order is the commits' order: git cannot show when the run itself was made"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "holds, twice"
+}

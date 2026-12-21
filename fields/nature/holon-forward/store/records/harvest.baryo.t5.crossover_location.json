@@ -1,0 +1,97 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.crossover_location",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The measured midpoint kappa-half is 0.024 to 0.39 across the 15 rows. The measured kappa90 is 6 to 120 times below the BDR fully-flavoured edge (kappa about 2.5 to 13) in 14 of 15 rows.",
+ "about": {
+  "what": "model",
+  "name": "where the flavour crossover sits in the reading rate"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. Delta-epsilon = 0, p in {0.5, 0.3, 0.15}, K from 10 to 1000. The report turns kappa-half into M1 of about 1.5e12 GeV (K = 10, p = 0.15) to 2.5e13 GeV (K = 1000, p = 0.5) through kappa = 5.9e11 GeV / M1, which it says has an O(1) prefactor uncertainty. The fifteenth row is the one that killed A3.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 46"
+    }
+   },
+   "how": "the report says: - **Crossover location.** κ½ = 0.024–0.39. In M1 terms, flavour effects are half on at"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 48"
+    }
+   },
+   "how": "the report says: fully-flavoured edge at κ ≈ 2.5–13; measured κ90 is 6–120× below it in 14/15 rows. This"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23671656641b4937614ccf3bb8f81bff179257693a3d016c1f34cc19cafb367c"
+    },
+    "at": "conformance/baryo/t5/analyze.log, lines 6-35"
+   },
+   "how": "the kept file analyze.log, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "kappa-half, smallest (p = 0.5, K = 1000)",
+   "value": "0.023682430740458223",
+   "unit": "kappa"
+  },
+  {
+   "name": "kappa-half, largest (p = 0.15, K = 10)",
+   "value": "0.39364900425820254",
+   "unit": "kappa"
+  },
+  {
+   "name": "BDR edge, lowest",
+   "value": "2.540",
+   "unit": "kappa"
+  },
+  {
+   "name": "BDR edge, highest",
+   "value": "13.094",
+   "unit": "kappa"
+  },
+  {
+   "name": "rows with kappa90 6 to 120 times below the edge",
+   "value": "14",
+   "unit": "rows",
+   "out_of": "15"
+  },
+  {
+   "name": "M1 where flavour effects are half on, lowest",
+   "value": "1500000000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "M1 where flavour effects are half on, highest",
+   "value": "25000000000000",
+   "unit": "GeV"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a7_p4.vs.amend7",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.a7r1_p4_missed"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "b9e5fce439596b747af4dfd8995bd902c7afee66",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND7.md",
+   "at": "line 164"
+  }
+ },
+ "clause": "amendment 7 section 4, plant P4 as frozen (outer tick 200)",
+ "expected": "On the card against the unplanted twin, plant P4 (a half-turn not recorded at position 9, outer tick 200) must turn G-D-BITS red.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b9e5fce439596b747af4dfd8995bd902c7afee66",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND7.md",
+    "at": "the rule's commit, 2026-12-09T11:19:49-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "05d6998c619f5945a4e9559ad48ebedce296edd7",
+    "path": "conformance/omega/array_drive1/dial/step3_first.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T11:26:14-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "why": "P4 changed nothing: 0 weights and 0 final amplitudes differ. Ruling 1 shows the plant could not fail at tick 200, where the cell it acts on is empty by parity. A rule about the instrument. The first run's log is first on record at d86d782c (the landing on main); the commit of step 3 on the run branch, 05d6998c, is cited as the result's commit."
+}

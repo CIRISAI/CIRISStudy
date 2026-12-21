@@ -1,0 +1,110 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dsb_line_j",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Line J fired J-AS-DERIVED, as predicted: at m = 0 the weight through the right end is exactly 0 at all 800 ticks and no weight passes the block's first cell; at m = -1 the front arrives at tick 572 (574 staked, within 2) with 1.7087e-4 through the end, the same as with nothing driven; at m = -2 it arrives at tick 509 (510 staked) with 1.2065e-2 through the end, the same as the block at two steps a tick.",
+ "about": {
+  "what": "model",
+  "name": "a walk's front meeting a block at 0, -1 and -2 steps a tick, run on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 13 with its corrections 1 and 2 (medium W3: drive and skip, forward and backward) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, 38 positions of 16 cells, 800 ticks, coin 45 degrees, every capture alone on the card at 64 to 73 C. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line J: arms k8m0, k8m-1 and k8m-2, source at cell 32.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 56"
+    }
+   },
+   "how": "the report says: **Line J, a front that meets a block at 0, -1 and -2 steps a tick: J-AS-DERIVED, as predicted.**"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 57"
+    }
+   },
+   "how": "the report says: weight through the right end is exactly `0` at all 800 ticks and no weight passes the block's first cell (cell 480)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 58"
+    }
+   },
+   "how": "the report says: At `m = -1` the front arrives at tick 572 (574 staked, within 2) and the weight through the end is `1.7087e-4`, the"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 59"
+    }
+   },
+   "how": "the report says: same as with nothing driven. At `m = -2` it arrives at tick 509 (510 staked) with `1.2065e-2` through the end, the"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3836ded3f07c39a24f67539d9bdcb23128d5a342949786091c8de608e8892fb3"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a13/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "weight through the right end at m = 0",
+   "value": "0",
+   "unit": "weight"
+  },
+  {
+   "name": "arrival at m = -1",
+   "value": "572",
+   "unit": "tick"
+  },
+  {
+   "name": "arrival at m = -2",
+   "value": "509",
+   "unit": "tick"
+  },
+  {
+   "name": "weight through the end at m = -1",
+   "value": "0.00017087",
+   "unit": "weight"
+  },
+  {
+   "name": "weight through the end at m = -2",
+   "value": "0.012065",
+   "unit": "weight"
+  }
+ ],
+ "native": {
+  "id": "J-AS-DERIVED",
+  "label": "as predicted"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_phase",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:39:04-06:00",
+ "harvested": "2026-12-18",
+ "says": "Shifting the tick grid by half a tick moves the n = 1 walk's Tr_peak/Tr0 by up to 26.3 %; the note says the n = 1 answer therefore depends on the phase of the frame.",
+ "about": {
+  "what": "instrument",
+  "name": "sensitivity of the n = 1 walk to the phase of its tick grid"
+ },
+ "when": "OVERSHOOT-1 predictor v2, the third form tried: the symmetric walk round the evolve and read square at n = 1, one frame per Hubble time (tick edges at z = exp(k), one at z = 1, from 0.01 to 60: 10 ticks), no fitted parameter; one retrodiction run on T5's fifteen banked curves (K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15) of the two-flavour pure-reader leptogenesis toy; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr0, the peak over the unflavoured limit. V2_PLAN.md as frozen at 54c46dbc; its one later change (c9b6cc39, 'M-1' written 'M - 1') touches no rule. v2 was made at the research lead's instruction after the banked curves and two failures were seen, so this is a retrodiction and not a test on fresh points. The plan fixed the phase (an edge at z = 1) and named this as a diagnostic to report, not a rule.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: phase shift by half a tick: max |change| in Tr_peak/Tr0 = 26.3%"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 110"
+    }
+   },
+   "how": "the report says: The grid shifted by half a tick moves Tr_peak/Tr0 by up to 26 %, so the n = 1 answer also depends on the phase of the frame."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e1119c51f3e404cd929d1b2500d5114add8a72f40073db8830d0e9072f249695"
+    },
+    "at": "line 24"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "largest change in Tr_peak/Tr0 under a half-tick shift",
+   "value": "26.3",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v2",
+  "label": "retrodiction of the n = 1 walk on T5's fifteen banked curves"
+ }
+}

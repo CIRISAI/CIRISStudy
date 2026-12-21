@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.p4_read_off_zero",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "Plant P4 is reported as passing: with the read off, and with the washout off, the defect on the lin and tau ladders is zero to 1e-13.",
+ "about": {
+  "what": "instrument",
+  "name": "plant P4: read off and washout off"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. A plant of the stake: all five must hold or the run is not read. The report restates the bound and prints no measured value; none is found yet (same search as P1).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 16"
+    }
+   },
+   "how": "the report says: | P4 read-off, washout-off zero defect on lin and tau | pass | <= 1e-13 |"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "bound on the relative defect",
+   "value": "0.0000000000001",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "P4"
+ }
+}

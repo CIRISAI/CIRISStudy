@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.count.vs.s5_count",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.count"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+   "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+   "at": "section 5, the table, line 134"
+  }
+ },
+ "clause": "Section 5's count, as the rate record states it",
+ "expected": "In all 5,200,128 points; 233,247,744 calls in HAND-6's form and 270,406,656 in the driver's.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+    "at": "the freeze commit of line L's contract, 2026-12-18T15:21:27-06:00; an ancestor of the rate record's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+    "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+    "at": "the rate record, 2026-12-18T15:40:15-06:00; the one commit is on land/all-2026-12-18, unify/partner-lineL"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "The rate record gives the same totals and points. The rate host does not count the layout: psl_rate.mjs carries the scalar's and the links' calls as constants (58,311,936 and 174,935,808; 67,601,664 and 202,804,992), whose sums are the contract's totals. So this agrees as arithmetic; it is not a second count of the layout's points."
+}

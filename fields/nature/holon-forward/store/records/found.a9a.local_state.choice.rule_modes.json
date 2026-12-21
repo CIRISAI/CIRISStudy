@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state.choice.rule_modes",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "Rule MODES reads I, the factors among spin, copy, word that are independent modes at the fine cell, and d, the count of modes there, with answers NOT-READ, NOT-DECIDED, MODES-SPIN (d = 2), MODES-SPIN-WORD (d = 32), WORD-OPEN, MODES-OTHER; draft 1 expected WORD-OPEN.",
+ "about": {
+  "what": "method",
+  "name": "LOCAL-STATE-1 draft 1: rule MODES"
+ },
+ "when": "Draft 1 of the stake LOCAL-STATE-1 at commit 658e11b1 (local, not pushed, not frozen): no Lean written, no run made, reviewed by no person. Three readers who had not seen the plan each said redraft (step 4 of this run) and the author agrees; the draft is recorded here as it stands, not mended. No chances: the research lead rules none on this lane. Hole: only WORD-OPEN is reachable as drafted (no theorem is staked for MODES-SPIN or MODES-SPIN-WORD, and cap_regroup is a tautology), so the expected answer comes by construction, not by a read. Not claimed: that MODES is a read.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "658e11b1246e586cfb3daf6af6f92e2fe00d2fc8",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE.md",
+     "at": "stake block, lines 19-22; section 5, lines 258-263"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.word_cost.s7"
+   },
+   "how": "no operator on record acts across the word index: the ground for WORD-OPEN; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.sixteen_words"
+   },
+   "how": "d = 32 is 2 spins by 16 words"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.choice.copy_not_a_mode"
+   },
+   "how": "the copy is left out of the modes"
+  }
+ ],
+ "native": {
+  "id": "A9A_LOCAL_STATE_STAKE.md",
+  "label": "DRAFT 1, not frozen, readers say redraft"
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.g_range_f_rerun",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "On the rerun G-RANGE-F under amendment 1 (F_min > 0, T = 171) read green at all four strengths, each with its plant firing. The third pair's F_min over beats 1 to 171 is 0.249302 at 0.946455, 0.250679 at 0.90, 0.249213 at 0.95 and 0.249321 at 0.9457, each set by the k1 = +pi/4 member; C1's is 0.264702 at each. With the k1 = +pi/4 member's start set to zero its F is zero at every beat and the pair's F_min is 0.",
+ "about": {
+  "what": "instrument",
+  "name": "HAND-CARRIER-1 read 1's instrument: gate G-RANGE-F under amendment 1 (F_min > 0)"
+ },
+ "when": "HAND-CARRIER-1 read 1 (stake frozen at 6845c609, GANTT B4a, campaign 44): KEPT-READ-1's hand-written WebAssembly fork fork.wasm 3b92a917 with host hc1.mjs and Rust referee kr1ref, on one Mac mini (arm64, macOS 26.5.1, Node v26.3.0), each job under nice -n 19. The rerun, instrument 36de5adb, host hc1.mjs 0a1de8db, 2026-12-18T18:15:16 to 18:15:21 -0600; the fresh schedule at L = 16, n = 64, placement (F). Unreviewed: the results file records no review of itself.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23f9266d0ef6490f7b48d78a1c9c02c1f5324c854714ee6c0b7c59f63f8f8da3"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/frange_0.946455.txt at 0727a166"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f1ed4a60ac42b593855e5a6c710ec05e62037a0971b6ebc0e73051cdee7695c5"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/frange_0.90.txt at 0727a166"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "255a4064ddac0f24db6b40a46346d78b840ff5f106f47c3c525e6dccc42c509e"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/frange_0.95.txt at 0727a166"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6c56de006dd9be34ef5c03150662c75a6f9878b3ead02f3b6b9b0cd11b697f6c"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/frange_0.9457.txt at 0727a166"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23f9266d0ef6490f7b48d78a1c9c02c1f5324c854714ee6c0b7c59f63f8f8da3"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/frange_0.946455.txt at 0727a166"
+   },
+   "how": "the plant, the k1 = +pi/4 member's start set to zero, pre-checked at each strength: its F is zero at every beat, the pair's F_min 0; it fires"
+  }
+ ],
+ "wrong_if": "A committed log gives an F_min of zero on a staked pair, or the zeroed start leaves the gate green.",
+ "numbers": [
+  {
+   "name": "third pair F_min over beats 1 to 171 at lambda 0.946455",
+   "value": "0.2493022",
+   "unit": "fidelity with the start",
+   "low": "0"
+  },
+  {
+   "name": "third pair F_min at lambda 0.90",
+   "value": "0.2506791",
+   "unit": "fidelity with the start",
+   "low": "0"
+  },
+  {
+   "name": "third pair F_min at lambda 0.95",
+   "value": "0.2492126",
+   "unit": "fidelity with the start",
+   "low": "0"
+  },
+  {
+   "name": "third pair F_min at lambda 0.9457",
+   "value": "0.2493215",
+   "unit": "fidelity with the start",
+   "low": "0"
+  },
+  {
+   "name": "C1 F_min at lambda 0.946455, 0.95 and 0.9457",
+   "value": "0.2647016",
+   "unit": "fidelity with the start",
+   "low": "0"
+  },
+  {
+   "name": "C1 F_min at lambda 0.90",
+   "value": "0.2647024",
+   "unit": "fidelity with the start",
+   "low": "0"
+  },
+  {
+   "name": "third pair k1 = -pi/4 least F at lambda 0.946455",
+   "value": "0.257419",
+   "unit": "fidelity with the start"
+  }
+ ],
+ "native": {
+  "id": "HAND-CARRIER-1 read 1 under amendment 1, G-RANGE-F"
+ }
+}

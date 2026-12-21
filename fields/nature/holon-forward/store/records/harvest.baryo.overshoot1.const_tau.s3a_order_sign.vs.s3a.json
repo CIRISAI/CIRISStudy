@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.const_tau.s3a_order_sign.vs.s3a",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.const_tau.s3a_order_sign"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a087e648acf189303985781bd1052263a1c45b4e",
+   "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md"
+  }
+ },
+ "clause": "S3a (order and sign), at each cell where |a_pred| >= 0.02",
+ "expected": "MET: measured order q within 0.05 of 1 at the cells with kappa <= 0.5 (within 0.15 at kappa = 1 and 5), and sign(a_tau) = sign(a_pred) at every such cell, and at the kappa <= 0.2812 cells a_tau has the sign opposite to the banked c for the same assignment (K = 46 included). MISS in order: q outside the band at a converged cell. MISS in sign: a_tau and a_pred differ in sign, or a_tau equals the banked c in sign at a kappa <= 0.2812 cell.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a087e648acf189303985781bd1052263a1c45b4e",
+    "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+    "at": "the stake, first on record 2026-11-29T19:39:28-06:00; git log --all shows this one commit for the file on every branch"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+    "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+    "at": "the report's first commit, 2026-11-29T22:41:12-06:00, the same commit on every branch that holds it; git merge-base --is-ancestor says the stake's commit is its ancestor. The prediction (8c0632ac, 20:24:51) is an ancestor of the report too; git gives the order of commits, not of runs, and the tau mode of the example was already in 8b2a8ddc (20:19:30)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8c0632ac26bd0e714ac811f5d95406ae944ed3cd",
+    "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
+    "at": "the staked coefficient, committed 2026-11-29T20:24:51-06:00, 2 h 16 min before the report"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "MET",
+ "why": "The table's q at the ten cells is 1.003 to 1.024 and every a_tau there has the prediction's sign; the verdict row itself omits the kappa = 1 orders, which the table gives (1.003 and 1.021)."
+}

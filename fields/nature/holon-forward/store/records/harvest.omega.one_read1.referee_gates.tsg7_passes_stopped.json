@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.tsg7_passes_stopped",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "Two TSG7 device passes after the first were stopped at 83 C and are not reads. TSG7's first device pass was green, with 0 of 16,332 walks differing, and seventeen passes remained.",
+ "about": {
+  "what": "instrument",
+  "name": "TSG7, TS's device passes, runs that were stopped"
+ },
+ "when": "CIRISHolon, TS's build, step 8 (the device), as amendment 7 saw it on 2026-12-09. The card is shared with three other lines. The device passes decide only between TS's letter (a) and (c).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "79907863e16294084f2454e00a6ac0a7a322378f",
+     "path": "conformance/omega/ONE_READ1_AMEND7.md",
+     "at": "line 42"
+    }
+   },
+   "how": "the report says:     pass is green (0 of 16,332 walks differing). Two later passes were stopped at 83 C and are not reads. Seventeen TSG7"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "device passes stopped",
+   "value": "2",
+   "unit": "passes"
+  },
+  {
+   "name": "temperature at the stop",
+   "value": "83",
+   "unit": "degrees C"
+  },
+  {
+   "name": "walks differing in the first pass",
+   "value": "0",
+   "unit": "walks",
+   "out_of": "16332"
+  },
+  {
+   "name": "TSG7 passes remaining",
+   "value": "17",
+   "unit": "passes"
+  }
+ ],
+ "found": "2026-12-09T10:01:16-06:00",
+ "harvested": "2026-12-18"
+}

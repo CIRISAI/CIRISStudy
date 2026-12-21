@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand9.survey.stencil.vs.stencil_as_amended",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand9.survey.stencil"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "995854d75aab1890ddbefb8736e64f696641efd1",
+   "path": "conformance/unify/HAND9_AMEND2.md",
+   "at": "section 4, item 6"
+  }
+ },
+ "clause": "The series-side stencil bound at the step cap 2^-11, amendment 2",
+ "expected": "0.5 max |d_j m| h_max below 1e-3 at h_max = 2^-11 on forms 9, 10, 11.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "995854d75aab1890ddbefb8736e64f696641efd1",
+    "path": "conformance/unify/HAND9_AMEND2.md",
+    "at": "the amendment as ruled, 2026-12-18T18:57:56-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "11dc70b8c6101cbea2e009a40d0cb02d456a6794",
+    "path": "conformance/unify/hand9_runs/SURVEY_K9.txt",
+    "at": "the result it had seen, on record 2026-12-18T18:55:00-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "The research lead changed the instrument's step after the survey showed the bound at 2^-10 above 1e-3; the bar 1e-3 did not move. The same survey that missed the rule sets the new step, so this is not a test of a prediction. The largest slope was measured on form 9 only."
+}

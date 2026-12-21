@@ -1,0 +1,138 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_washout_frame",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:39:04-06:00",
+ "harvested": "2026-12-18",
+ "says": "A frame of one tick per unit of integrated washout, run on the banked curves after the n = 1 walk failed, comes within 3.2 % in Tr_peak/Tr0 on all 15 curves, with the monotone curve monotone and kappa_peak within a factor 0.99 to 1.47 on the other 14. The note reports it as a finding, not a pass.",
+ "about": {
+  "what": "model",
+  "name": "which frame, if any, closes the v2 rule on the banked curves"
+ },
+ "when": "Run on T5's fifteen banked curves only, in the v2 run (c905c7dd). The note's own caveats: the frame was found after the run, among three frames tried; it uses 12, 36, 118, 354 and 1179 ticks at K = 10, 30, 100, 300 and 1000, so at large K it is the converged integrator of the ladder, and the cases that tell are K = 10 and 30; its spread over p at fixed K (4.7, 6.2, 7.5, 5.8, 3.6 %) does not meet the 5 % of prediction (ii). The third frame tried, uniform ticks of one unit of z, does not close: error up to 11.7 %, kappa_peak off by up to 17.7 times. The note says this is not a prediction.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 42"
+    }
+   },
+   "how": "the report says: frame one_per_washout_efold: max |err| in Tr_peak/Tr0 = 3.2%, kappa ratio range 0.99-1.47"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 149"
+    }
+   },
+   "how": "the report says: ### What frame, if any, closes (a finding, not a pass)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 151"
+    }
+   },
+   "how": "the report says: it was found after the run, among three frames tried"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 41"
+    }
+   },
+   "how": "the report says: frame uniform_dz1: max |err| in Tr_peak/Tr0 = 11.7%, kappa ratio range 1.00-17.72"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/frames_washout.log",
+     "at": "line 6"
+    }
+   },
+   "how": "the report says: K=    10 p=0.30 ticks   12 peak/Tr0 2.8294 banked 2.7415 err +3.2% mono=False kappa ratio 1.47"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e1119c51f3e404cd929d1b2500d5114add8a72f40073db8830d0e9072f249695"
+    },
+    "at": "line 42"
+   },
+   "how": "the kept log of the run"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "005f0908647d1838919e73069262e64abdc84c5e4dfc123a45e0d619c44e933c"
+    },
+    "at": "line 6"
+   },
+   "how": "frames_washout.log, the kept log of the washout frame on the fifteen banked curves"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "largest error in Tr_peak/Tr0, K = 10, p = 0.30",
+   "value": "3.2",
+   "unit": "%"
+  },
+  {
+   "name": "lowest ratio of kappa_peak to banked",
+   "value": "0.99",
+   "unit": "ratio"
+  },
+  {
+   "name": "highest ratio of kappa_peak to banked",
+   "value": "1.47",
+   "unit": "ratio"
+  },
+  {
+   "name": "ticks at K = 10",
+   "value": "12",
+   "unit": "ticks"
+  },
+  {
+   "name": "ticks at K = 1000",
+   "value": "1179",
+   "unit": "ticks"
+  },
+  {
+   "name": "frames tried",
+   "value": "3",
+   "unit": "frames"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v2",
+  "label": "a finding made after the run, on the banked curves"
+ }
+}

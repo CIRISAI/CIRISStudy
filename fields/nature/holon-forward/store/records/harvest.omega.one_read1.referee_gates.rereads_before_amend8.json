@@ -1,0 +1,96 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.rereads_before_amend8",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "TS's rows were read a second and a third time on 2026-12-09 with no amendment committed first, though amendment 7, section 2.5, requires one. The second read's tier_ts.txt is byte-identical to the first read's; the third equals it but for the lead-word line. Amendment 8 says the order is the lead session's fault.",
+ "about": {
+  "what": "record",
+  "name": "the second and third reads of TS's rows"
+ },
+ "when": "ONE-READ-1, kernel 06805289, 2026-12-09: the rereads committed at 6195389b (12:04) after the binding's check passed; amendment 8 written after them and committed alone at d9f647e0 (13:25). Made on the research lead's question \"Why no reread?\".",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d9f647e00505d6ca991b6343c88fdf9c4836211b",
+     "path": "conformance/omega/ONE_READ1_AMEND8.md",
+     "at": "line 5"
+    }
+   },
+   "how": "the report says: except under an amendment committed alone that says what was seen\"). The order is the fault of the lead session, and"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d9f647e00505d6ca991b6343c88fdf9c4836211b",
+     "path": "conformance/omega/ONE_READ1_AMEND8.md",
+     "at": "line 29"
+    }
+   },
+   "how": "the report says:   - The second, under the first read's lead word: its `tier_ts.txt` is byte-identical to the first read's."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d9f647e00505d6ca991b6343c88fdf9c4836211b",
+     "path": "conformance/omega/ONE_READ1_AMEND8.md",
+     "at": "line 33"
+    }
+   },
+   "how": "the report says: and its 94 call logs equal the first read's in every line but the directory of the table files."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "afabf0a37f67166b523c989e775d927569ae6b472b430e21cdbd5bca58bef10f"
+    }
+   },
+   "how": "the first read's output, to which the second is byte-identical"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "09ee531d5f974f80f925ddb73be3aed4f39dbd52bf267e34a1824b33fb1f189a"
+    }
+   },
+   "how": "the third read's output"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "87f7589511f0ceb801e124f010fe9875c92fb194df0517d5140385ca5945b813"
+    }
+   },
+   "how": "the reread's record"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "call logs of the third read equal to the first read's but for a directory",
+   "value": "94",
+   "unit": "logs"
+  }
+ ],
+ "found": "2026-12-09T13:25:11-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "amendment 8"
+ }
+}

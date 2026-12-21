@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand_carrier1.read1.g_reset_f.vs.g_reset_f_as_amended",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand_carrier1.read1.g_reset_f"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "1fff8951543ad43fc224e5580bccbf650382d5a0",
+   "path": "conformance/unify/HAND_CARRIER1_AMEND1.md"
+  }
+ },
+ "clause": "G-RESET-F with the full closed form (amendment 1, section 4)",
+ "expected": "Two beats of thirty fresh reads at theta_h equal thirty steps of the record's fresh read (channel A) within (30 n + 30) eps = 4.33e-13 a word: the rest kept, the plane-with-rest block times c^30 = (1 - lambda/2)^15, each half of the plane kept, between the halves times (1 - lambda)^30. Plant: the reader kept across the beat: convicted.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fff8951543ad43fc224e5580bccbf650382d5a0",
+    "path": "conformance/unify/HAND_CARRIER1_AMEND1.md",
+    "at": "amendment 1's last commit, 2026-12-18T18:13:12-06:00; an ancestor of the instrument commit 36de5adb (18:15:10) and of the results 0727a166; the rerun's jobs start at 18:15:14 (logs_a1/TIMES.txt)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5c7798157f00a1b89de0549d78c9f7e79e6e507",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the first run's results, 16:25:26, which the amendment's section 6 says were opened before its rulings"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0727a16633201e908ab9a5157c41113713a37f80",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the rerun's results, 18:19:11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "GREEN; plant CONVICTED",
+ "why": "Amended by the drafting session at the research lead's word (amendment 1, fault c), on the ground that the frozen clause states two of the channel's four blocks. The amendment was written knowing the first run's instrument already used the full form and read 5.551e-16; the rerun's log is the first run's, byte for byte. It keeps the finding under the amended clause and tests nothing new."
+}

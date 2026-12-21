@@ -1,0 +1,77 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.sign_all_14",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note says the predictor with no fitted parameter gives the sign: an overshoot on all 14 curves where T5 found one.",
+ "about": {
+  "what": "model",
+  "name": "what the mechanism sentence gives: the sign"
+ },
+ "when": "OVERSHOOT-1 predictor v1 (sudden approximation at the end of the adiabatic era, eps = 1e-3, no fitted parameter), one retrodiction run on T5's fifteen banked curves of the two-flavour pure-reader leptogenesis toy: K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr_flavoured; residual in (ratio minus one), predicted over banked. V1_PLAN.md as frozen at e580caf9, no amendment. v1 was made after the banked curves and v0's residuals were seen, so this is a retrodiction and not a test on fresh points. The plan staked no bar on this: the pass rule (V1_PLAN.md lines 54 to 60) has no clause on it. It is a reading made after the run. The plan staked a size band on the 14 curves and no sign. Said of the predictor in both forms. In the v1 log every one of the 14 has a v1 ratio above 1, from 1.0314 to 1.4525; in v0's log every one has a predicted ratio above 1, from 1.0313 to 1.4412.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 59"
+    }
+   },
+   "how": "the report says: - the **sign**: overshoot on all 14 curves where T5 found one;"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4020490154d46781975c629bb069727bba2cd46a",
+     "path": "conformance/baryo/overshoot1/retrodiction_v1.log",
+     "at": "line 6"
+    }
+   },
+   "how": "the report says: K=    10 p=0.30 banked 1.0391 kp 2.344 | v1 1.0314"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "56994c1e46f68c22ed939bdf1fce439b6b27e080883b09253e3c74ca93a67c1d"
+    },
+    "at": "line 6"
+   },
+   "how": "the kept log of the single v1 retrodiction run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "curves with a predicted overshoot",
+   "value": "14",
+   "unit": "curves",
+   "out_of": "14"
+  },
+  {
+   "name": "smallest v1 ratio among them, K = 10, p = 0.30",
+   "value": "1.0314",
+   "unit": "ratio"
+  },
+  {
+   "name": "largest v1 ratio, K = 1000, p = 0.50",
+   "value": "1.4525",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

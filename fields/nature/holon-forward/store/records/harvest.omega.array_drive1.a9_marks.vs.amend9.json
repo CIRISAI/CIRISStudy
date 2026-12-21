@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a9_marks.vs.amend9",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.pump_marks"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "29ec84e090892893eec615217cc3cf49c6febf44",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND9.md",
+   "at": "line 72"
+  }
+ },
+ "clause": "amendment 9 section 4: the card's marks and what a step records",
+ "expected": "A step starts at or below 72 C and the sweep stops at 85 C. Every step records the temperature, the power, the throttle flags, the clock rule's worst deviation and whether another process was on the card; a step with another process on the card is not read.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "29ec84e090892893eec615217cc3cf49c6febf44",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND9.md",
+    "at": "the rule's commit, 2026-12-09T14:47:55-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d94a51b063369d3871db04f7613e6c349cbbc016",
+    "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:12:44-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 1
+ },
+ "state": "unfinished",
+ "why": "One band of three has a report. In it every step started at 72 C, ended at 74 to 77 C and had no other process on the card, which is what the marks ask. The band below 1 Hz was captured (correction 1 of amendments 9 and 10) and has no report or kept file on any branch, and the band above 64 Hz has none; their temperatures are not found. So the rule is not scored for the sweep. A rule about the instrument."
+}

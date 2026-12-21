@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.qasm.bakeoff.local_venue.vs.load_rule",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.qasm.bakeoff.local_venue"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "b831500200687139bc3215ad2cf43ca783390483",
+   "path": "conformance/qasm/BAKEOFF_PREREG.md",
+   "at": "line 18"
+  }
+ },
+ "clause": "The venue: a local run is admitted only with its load average printed in the record",
+ "expected": "The CI runner (bakeoff.yml, manual dispatch) is the citable venue; a local run is admitted only with its load average printed in the record. The rule sets no number the load must stay under.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b831500200687139bc3215ad2cf43ca783390483",
+    "path": "conformance/qasm/BAKEOFF_PREREG.md",
+    "at": "the freeze commit, 2026-09-19T09:04:09-05:00; the only commit that first holds the prereg on any branch (git log --all). The audit footer of 2026-09-21 (7a24c607) says it moved no stake, gate or number, and the lines above it are byte-equal (checked by code)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "05aacdff2a519d306e3bb96bc04d0a4744426c9a",
+    "path": "conformance/qasm/bakeoff_local_2026-09-19.log",
+    "at": "the local result's first commit on every branch, 2026-09-19T09:08:06-05:00; the freeze commit is its parent (git merge-base --is-ancestor) and is dated 3 minutes 57 seconds before it, which is the test this harvest uses for 'before'. What git does not show: the same commit holds the harness change the prereg says came after the freeze, and the log and JSON carry no time, so when the harness was edited and the run started is not found yet (harvest.qasm.bakeoff.prereg_order_claim holds the prereg's own account, open). The kept timings sum to 50.3 s, which fits inside the interval. A second reader held that this should read 'unknown'; see challenge.tsv"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 35,
+  "finished": 35
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "load average 0.08 (a CI runner is ~0; a loaded host is not the citable venue)"
+}

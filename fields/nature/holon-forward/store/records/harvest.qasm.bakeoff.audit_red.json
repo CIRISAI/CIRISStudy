@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.audit_red",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-09-21T17:33:05-05:00",
+ "harvested": "2026-12-18",
+ "says": "The prereg's audit footer says it was added on 2026-09-21 for Audit/prereg_audit.py after CI had read red since 2026-09-19.",
+ "about": {
+  "what": "record",
+  "name": "BAKEOFF_PREREG.md and the prereg audit gate"
+ },
+ "when": "The footer was added at 7a24c607 (2026-09-21 17:33 -05:00) to 25 freezes and amendments at once; that commit's message says they were 'written since the last green run' and now 'carry the audit footer the gate demands'. GitHub Actions lists the verify workflow as failed on all 16 of its runs from 2026-09-19T14:20:13Z (head 87e98495, the first push that held this prereg) to 2026-09-21T20:37:18Z (head 067dc1b6) and as passed at 7a24c607, 2026-09-21T22:33:09Z (gh run list, read 2026-12-18; runs before 2026-09-19 were not read). Which of the 25 texts the gate refused, and whether this prereg was one, is not found yet: the Actions logs were not read and no kept file names it. The CI bake-off dispatch itself (run 35448424648) passed.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7a24c607c799caa0b24087096a5320380db3adf1",
+     "path": "conformance/qasm/BAKEOFF_PREREG.md",
+     "at": "line 48"
+    }
+   },
+   "how": "the report says: *Audit footer, added 2026-09-21 for `Audit/prereg_audit.py` after CI read red since 2026-09-19;"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "verify runs listed as failed, 2026-09-19 to 2026-09-21",
+   "value": "16",
+   "unit": "runs",
+   "out_of": "17"
+  },
+  {
+   "name": "freezes and amendments given the footer in the same commit",
+   "value": "25",
+   "unit": "files"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "audit_red"
+ }
+}

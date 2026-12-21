@@ -1,0 +1,68 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.g6_b",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "G6 (b) passes, exact, on Forced's table. Of 65,536 assignments, 1 gives one generation's census, the forced one. The squared charges are 192, 36 and 24, and R_A = 16/3 and N_A = 2/3 come from the shares.",
+ "about": {
+  "what": "instrument",
+  "name": "G6 (b), the Forced table and the squared charge"
+ },
+ "when": "CIRISHolon, ONE-READ-1 (campaign 75), the referee alone: Rust on the CPU through grace-sched, 2026-12-07, branch omega/one-read1-run. First read, under the stake as frozen (3b9c1faa); no amendment existed yet. No tier had run. G6 (c), (d) and (e) are not in this report. Amendment 5, item 4, later moved G6 (c)'s CPT identity to the referee at its banked 0, EXACT (REFEREE_G1_G5.md); the stake gives (d) to lane R and (e) to WC.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 15"
+    }
+   },
+   "how": "the report says: | G6 (b) | PASS, EXACT: Forced's table; 1 of 65,536 assignments gives one generation's census, the forced one; squared charge `192, 36, 24`; `R_A = 16/3`, `N_A = 2/3` from the shares | `g6.txt` |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d843a6bcb93665c529f54f215772e65b8ad88fa811f29da3a087d5bedef39810"
+    }
+   },
+   "how": "the kept output of G6 (a) and (b)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "assignments giving one generation's census",
+   "value": "1",
+   "unit": "assignments",
+   "out_of": "65536"
+  },
+  {
+   "name": "squared charge, first",
+   "value": "192",
+   "unit": "charge squared"
+  },
+  {
+   "name": "squared charge, second",
+   "value": "36",
+   "unit": "charge squared"
+  },
+  {
+   "name": "squared charge, third",
+   "value": "24",
+   "unit": "charge squared"
+  }
+ ],
+ "found": "2026-12-07T21:10:27-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "G6 (b)"
+ }
+}

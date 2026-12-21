@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.const_tau.p1_same_order_zero.vs.p1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.const_tau.p1_same_order_zero"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a087e648acf189303985781bd1052263a1c45b4e",
+   "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md"
+  }
+ },
+ "clause": "Plant P1",
+ "expected": "Same order in both sectors gives zero net on every ladder (geo, lin, tau): worst |net|/|total| <= 1e-12 for ER-ER, RE-RE, Sym-Sym at every rung.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a087e648acf189303985781bd1052263a1c45b4e",
+    "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+    "at": "the stake, first on record 2026-11-29T19:39:28-06:00; git log --all shows this one commit for the file on every branch"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+    "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+    "at": "the report's first commit, 2026-11-29T22:41:12-06:00, the same commit on every branch that holds it; git merge-base --is-ancestor says the stake's commit is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "pass",
+ "why": "The stake's rule is 'all must hold or the run is not read'. The report gives the verdict and restates the bound; it prints no measured worst value and no log is kept."
+}

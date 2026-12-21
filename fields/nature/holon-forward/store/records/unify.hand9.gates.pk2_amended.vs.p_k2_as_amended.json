@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand9.gates.pk2_amended.vs.p_k2_as_amended",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand9.gates.pk2_amended"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a823b2534d0fce72c3335c7e2e9352269c7affd8",
+   "path": "conformance/unify/HAND9_AMEND1.md",
+   "at": "section 2, plant P-K2"
+  }
+ },
+ "clause": "P-K2 under G-K2 as amended by amendment 1",
+ "expected": "G-K2 fails if any of the 72 prints differs from the record's text; under P-K2 each of the three clauses refuses on its own.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a823b2534d0fce72c3335c7e2e9352269c7affd8",
+    "path": "conformance/unify/HAND9_AMEND1.md",
+    "at": "the amendment, committed alone 2026-12-18T16:47:16-06:00; an ancestor of the rerun's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d0e49452ba598c1af262a0cc9c7d773cb80e8ad3",
+    "path": "conformance/unify/hand9_runs/replay_gk1_gk5.txt",
+    "at": "the result the amendment had seen, on record 2026-12-18T15:40:42-06:00: G-K2 red as staked, printed equal at 72 of 72, and at 2 of 72 under P-K2"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e51ae4141ab689d388afef767ea0a1a6d567f66c",
+    "path": "conformance/unify/hand9_runs/gk2_amend1_plantpk2.txt",
+    "at": "the rerun, on record 2026-12-18T18:24:22-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "The amendment had already seen the plant's numbers (2 of 72 printed equal, 1.121e-1, 5.489e-1) in the replay, so this is not a test of a prediction."
+}

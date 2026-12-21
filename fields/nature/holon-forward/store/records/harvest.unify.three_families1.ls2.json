@@ -1,0 +1,82 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.three_families1.ls2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:37:02-06:00",
+ "harvested": "2026-12-18",
+ "says": "Of the 108 held patterns, read together after one frame, the 36 L-orbits each hold exactly 1/3. Of the 108 K-orbits none holds 1/3, and each holds its pattern's single-copy fraction; the read marks the staked counts as holding.",
+ "about": {
+  "what": "model",
+  "name": "the turn fraction after one frame on L-orbits and K-orbits of the held patterns"
+ },
+ "when": "THREE-FAMILIES-1 (campaign 36), run record first committed 2026-12-07T01:37:02-06:00, read under the stake frozen 2026-12-06 with amendment 1 in force (three_families_prefreeze/STAKE_PASS3.md governs where it differs) and the rulings on the instrument's twelve points, all three committed before the instrument and before any result. Exact arithmetic for arms L, A and C; f64 for arm B and the node census. Gates and read were run again whole at 2026-12-07T03:45:00-06:00 after a print-only change to GA3's message; the version cited is that second one, and the two differ only in the source digest lines and GA3's message. Arm L, stake LS2, read as ruling 9 fixed it: L-orbits at start 0, a K-orbit through k as (k, 0), (rho k, 2), (rho^2 k, 1), 'summed' meaning read together in HELD-CHARGE-1's sense. All 108 patterns are on the 2 pi/8 grid; exact in Q(sqrt 2).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/READ.txt",
+     "at": "line 23"
+    }
+   },
+   "how": "the report says: LS2 (colour): 108 held patterns (all on the 2pi/8 grid: true); L-orbits of size 3: 36 (fixed 0, open 0), fraction 1/3 on 36 of them; K-orbits: 108, fraction 1/3 on 0, equal to the pattern's single-copy fraction on 108. Staked: 36 of 36; 0 of 108; 108 of 108 (exact, Q(sqrt 2)). -> HOLDS"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6f0e2f50925fd5779c8aa7a6bfbccd69b343a63e9bc9894759dd3ce24d9b2ecd"
+    },
+    "at": "CIRISAI/CIRISHolon a00e0fe21d135e7351bf150fb42af96d8d70af24 conformance/unify/three_families1/READ.txt"
+   },
+   "how": "the kept run text, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "held patterns",
+   "value": "108",
+   "unit": "patterns"
+  },
+  {
+   "name": "L-orbits of size 3",
+   "value": "36",
+   "unit": "orbits"
+  },
+  {
+   "name": "L-orbits with fraction 1/3",
+   "value": "36",
+   "unit": "orbits",
+   "out_of": "36"
+  },
+  {
+   "name": "K-orbits",
+   "value": "108",
+   "unit": "orbits"
+  },
+  {
+   "name": "K-orbits with fraction 1/3",
+   "value": "0",
+   "unit": "orbits",
+   "out_of": "108"
+  },
+  {
+   "name": "K-orbits equal to the pattern's single-copy fraction",
+   "value": "108",
+   "unit": "orbits",
+   "out_of": "108"
+  }
+ ],
+ "native": {
+  "id": "THREE-FAMILIES-1 read",
+  "label": "run text"
+ }
+}

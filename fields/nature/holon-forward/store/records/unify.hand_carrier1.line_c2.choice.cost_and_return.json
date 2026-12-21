@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.line_c2.choice.cost_and_return",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18T20:07:18-06:00",
+ "says": "The cost is about 3 hours a run by estimate, between 1.2 and 8, three runs 3.5 to 24 hours; a run passes one hour, so the run returns to the research lead before it is made. The instrument's first job, before run 1, times one double-double map and one decomposition on the third pair's block and reports the two times; they show singular values and no start, so no sign.",
+ "about": {
+  "what": "method",
+  "name": "LINE-C2's cost and its return to the research lead"
+ },
+ "when": "Draft 2 of the stake at 7989bd81 (a local commit on the study's branch, not pushed): not frozen, no instrument code written, no run made. Draft 1 (fc6a9da7) was attacked by two readers; the mended text has been read by no one but its author. Nothing of the new code is timed: lc2ref does not exist. Counted per run: 8 singular value decompositions and 2 symmetric eigen-decompositions of 4,096 by 4,096 (5 to 40 minutes each, unmeasured), 12 kernel maps (about 6 s each from read 1's TIMES.txt), 7 double-double maps, 6 Cholesky factorisations, about 8,000 map applications, 3 referee series of 1,024 beats.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 8, Cost, by estimate"
+    }
+   },
+   "how": "reading the draft stake"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0727a16633201e908ab9a5157c41113713a37f80",
+     "path": "conformance/unify/hand_carrier1_runs/read1/logs_a1/TIMES.txt"
+    }
+   },
+   "how": "the kernel's pace: a fread stage at most 1 s"
+  }
+ ],
+ "native": {
+  "id": "HAND_CARRIER1_LINEC2_STAKE.md",
+  "label": "section 8, Cost, by estimate"
+ }
+}

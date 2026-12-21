@@ -1,0 +1,86 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dial_line_c",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T11:47:22-06:00",
+ "harvested": "2026-12-18",
+ "says": "Line C fired C-FLAT and the prediction C-RISES is missed: the extra step's cost at 4, 8, 16, 32 and 64 cells a position is 0.807, 0.835, 0.784, 0.693 and 0.675, within 0.10 of its mean and falling with size from 8 on where a rise toward 1 was predicted.",
+ "about": {
+  "what": "world",
+  "name": "what the walk's drive costs in the chip's own cycles"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 8 (medium W2 with 2, 3 or 4 steps a tick, 4 to 64 cells a position, and a backward step) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09; frozen with no blind review, written and run by the lead session alone on the research lead's direction; every capture alone on the card at 63 to 71 C with the software power cap and thermal flags set (0x24); timing reads are ratios of medians of five captures taken in turn. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line C: arms none and k8m2 at 4, 8, 16, 32 and 64 cells a position, one build each.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 57"
+    }
+   },
+   "how": "the report says: **Line C: C-FLAT fires; the prediction C-RISES is missed.** The extra step's cost at 4, 8, 16, 32, 64 cells a position"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 58"
+    }
+   },
+   "how": "the report says: is `0.807`, `0.835`, `0.784`, `0.693`, `0.675`: within `0.10` of its mean, and falling with size from 8 on where a rise"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d1ece79e7668a9045f69053fc8b5f38095fb4eac75f4dd671adbc31304606cc8"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/a8/lineC.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 66a85d76"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "extra step, 4 cells a position",
+   "value": "0.807",
+   "unit": "plain ticks"
+  },
+  {
+   "name": "extra step, 8 cells a position",
+   "value": "0.835",
+   "unit": "plain ticks"
+  },
+  {
+   "name": "extra step, 16 cells a position",
+   "value": "0.784",
+   "unit": "plain ticks"
+  },
+  {
+   "name": "extra step, 32 cells a position",
+   "value": "0.693",
+   "unit": "plain ticks"
+  },
+  {
+   "name": "extra step, 64 cells a position",
+   "value": "0.675",
+   "unit": "plain ticks"
+  }
+ ],
+ "native": {
+  "id": "C-FLAT",
+  "label": "the prediction C-RISES is missed"
+ }
+}

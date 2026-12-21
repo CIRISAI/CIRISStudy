@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a7_p4.vs.ruling1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.dial_plants"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "e89158ea9ac83a4ceddc0f155785f25a4f107bcb",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND7_RULING1.md",
+   "at": "line 29"
+  }
+ },
+ "clause": "amendment 7 ruling 1: plant P4 as moved to outer tick 201",
+ "expected": "Plant P4, acting at outer tick 201 where the cell holds weight, must turn G-D-BITS red.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e89158ea9ac83a4ceddc0f155785f25a4f107bcb",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND7_RULING1.md",
+    "at": "the rule's commit, 2026-12-09T11:25:43-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). written after the result under the frozen plant, so sealed after"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "05d6998c619f5945a4e9559ad48ebedce296edd7",
+    "path": "conformance/omega/array_drive1/dial/step3.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T11:26:14-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Amended by the lead session (not the research lead, to whom it is reported) on 2026-12-09 after P4 was missed at tick 200, on the grounds that the walk's weight sits only on cells of one parity at a given tick, so the plant read a constant. Sealed after that result and before P4 was run again; the dial report says P4 was then caught. The ruling's first text (02dc8855) was refused by an audit and corrected 13 seconds later (e89158ea), the commit cited. A rule about the instrument."
+}

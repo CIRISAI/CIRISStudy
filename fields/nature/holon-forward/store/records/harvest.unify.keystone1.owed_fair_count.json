@@ -1,0 +1,62 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.owed_fair_count",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-06T21:09:03-06:00",
+ "harvested": "2026-12-18",
+ "says": "Left to the research lead by the stake: the fair count (finding A7). Option 1 leaves the score as it is; option 2 moves the row 'three families' from open to partly, 11.5 to 12.0 of 18.",
+ "about": {
+  "what": "record",
+  "name": "the fair-count score"
+ },
+ "when": "KEYSTONE-1's stake as frozen (eb0beede); it says the score is not moved there. Not found yet which option was ruled: the ruling of 2026-12-07 says the reading is scored as a hit under amendment 1 and names neither option; the search so far is the four KEYSTONE-1 files on origin/main (fd430a56).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "eb0beede0c27a3eddbc52445f35218ad0ea6298e",
+     "path": "conformance/unify/KEYSTONE1_STAKE.md",
+     "at": "line 626"
+    }
+   },
+   "how": "the report says: 2. **The fair count** (A7): option 1 or option 2 above."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "eb0beede0c27a3eddbc52445f35218ad0ea6298e",
+     "path": "conformance/unify/KEYSTONE1_STAKE.md",
+     "at": "line 564"
+    }
+   },
+   "how": "option 2: conditional result scores one half; `11.5` becomes `12.0` of 18. The argument: K is a candidate with a stated"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "fair-count score now",
+   "value": "11.5",
+   "unit": "of 18 rows",
+   "out_of": "18"
+  },
+  {
+   "name": "fair-count score under option 2",
+   "value": "12",
+   "unit": "of 18 rows",
+   "out_of": "18"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "stake"
+ }
+}

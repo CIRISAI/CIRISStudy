@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a13_p12_p13.vs.correction1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.dsb_plants_p12_p13"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "82f00442f03b2d5d4c7b0a52c61cd3e60d0c5ff7",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND13_CORRECTION1.md",
+   "at": "line 19"
+  }
+ },
+ "clause": "amendment 13 correction 1: plants P12 and P13 as built",
+ "expected": "P12 and P13 each turn G-D-BITS red and G-D-NORM, read on the card's record, red.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "82f00442f03b2d5d4c7b0a52c61cd3e60d0c5ff7",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND13_CORRECTION1.md",
+    "at": "the rule's commit, 2026-12-09T15:32:34-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f10d89d4449df14f887214f582b0c35315735e05",
+    "path": "conformance/omega/array_drive1/w3/a13/captures.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:56:47-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Both gates red under both plants, the norm 0.36 and 0.14 from 1. Correction 1 moved the two plants to walls that exist before anything was run. A rule about the instrument. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps."
+}

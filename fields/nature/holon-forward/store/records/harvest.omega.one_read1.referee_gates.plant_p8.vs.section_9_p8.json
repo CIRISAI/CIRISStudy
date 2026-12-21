@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.plant_p8.vs.section_9_p8",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.plant_p8"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+   "path": "conformance/omega/ONE_READ1_STAKE.md",
+   "at": "section 9, Plants, row P8"
+  }
+ },
+ "clause": "Section 9, plant P8 on G7",
+ "expected": "A plant on a gate must turn that gate red. P8, at p = 1 the read damps the population: the edge's net per decay reads -3.388e-5 (off the grid: K = 17, kappa = 0.7, 64 frames per Hubble time; clean 0) instead of 0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+    "path": "conformance/omega/ONE_READ1_STAKE.md",
+    "at": "the freeze commit, 2026-12-07T20:46:17-06:00, committed alone before any code"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "aa65b0958b0e471d52621d20900d28eb228dd640",
+    "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+    "at": "the result's first commit on any branch, 2026-12-07T21:10:27-06:00, on omega/one-read1-run; the freeze commit is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "P8 -3.3882e-5 (clean 0)",
+ "why": "The report gives the landing value and does not print the gate's colour."
+}

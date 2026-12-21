@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.t4",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "Both checks of row 4 hold: the partner scale at which M_U = 1.85e16 GeV is 522.05 GeV against the published 522, and at 1.25e16 GeV it is 1723.88 GeV against 1724.",
+ "about": {
+  "what": "record",
+  "name": "prediction 4, the partner-scale window, recomputed against its published edges"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Each figure is rounded half away from zero to the staked digits. RUNNING1 inputs, PDG 2024.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 35"
+    }
+   },
+   "how": "the report says: check 4 partner scale at M_U = 1.85e16         5.22053415e2 -> 5.22000000e2 (published 5.22000000e2, 3 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 36"
+    }
+   },
+   "how": "the report says: check 4 partner scale at M_U = 1.25e16         1.72388132e3 -> 1.72400000e3 (published 1.72400000e3, 4 digits): holds"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "partner scale at M_U = 1.85e16 GeV recomputed",
+   "value": "522.053415",
+   "unit": "GeV"
+  },
+  {
+   "name": "partner scale at M_U = 1.85e16 GeV published",
+   "value": "522",
+   "unit": "GeV"
+  },
+  {
+   "name": "partner scale at M_U = 1.25e16 GeV recomputed",
+   "value": "1723.88132",
+   "unit": "GeV"
+  },
+  {
+   "name": "partner scale at M_U = 1.25e16 GeV published",
+   "value": "1724",
+   "unit": "GeV"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "T4"
+ }
+}

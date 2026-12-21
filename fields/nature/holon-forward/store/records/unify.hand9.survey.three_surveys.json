@@ -1,0 +1,90 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.survey.three_surveys",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T18:55:00-06:00",
+ "says": "Three surveys of form 9 were put on record on 2026-12-18 and the search changed between them, with g_f = 0.03849 in each. The first, dropping minima in a ball's core after a whole-zone search, gave delta = 0.02488 and N = 736, 704, 672. The second, searching the exterior itself with every zero counted, gave delta = 0.00299 and N = 5920, 5888, 5856, 2.07e11 exterior points. The third, leaving a zero in a ball's core to the ball, gave delta = 0.02888 and N = 640, 608, 576.",
+ "about": {
+  "what": "instrument",
+  "name": "hand9_survey's search for the exterior's minima and strips"
+ },
+ "when": "SURVEY_K9.txt as committed at dcdd55f3, at dd0bba5d (the second search, 9bec479f, with the ridge clause printed as staked) and at 11dc70b8; lam = 1, form 9. The research lead ruled with the first two seen, knowing which way each moves the grid (amendment 2, 'Disclosure'). Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1ec0e3e98b27e700d0cfefe590b07c53f448f1cab4fe7bf3b0895b1e361689e6"
+    },
+    "at": "CIRISAI/CIRISHolon dcdd55f3c3c1d6ec7f05924732416b8e56ecb294 conformance/unify/hand9_runs/SURVEY_K9.txt"
+   },
+   "how": "the first survey"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2e02dcad39b1d44b48f7b684f913a5e10499c19a5b5f33568df502ba0d71e596"
+    },
+    "at": "CIRISAI/CIRISHolon dd0bba5d69a1b742011a535e8174bde737bf8b71 conformance/unify/hand9_runs/SURVEY_K9.txt"
+   },
+   "how": "the second survey"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ba3093f3624ff0f427a5c17024bc54f496d1ba230436ec9d8c1773f6e29753ac"
+    },
+    "at": "CIRISAI/CIRISHolon 11dc70b8c6101cbea2e009a40d0cb02d456a6794 conformance/unify/hand9_runs/SURVEY_K9.txt"
+   },
+   "how": "the third survey"
+  }
+ ],
+ "wrong_if": "The file at one of the three commits prints a delta or a grid other than the one given here.",
+ "numbers": [
+  {
+   "name": "delta, first survey",
+   "value": "0.02488",
+   "unit": "strip half-width"
+  },
+  {
+   "name": "N, first survey",
+   "value": "736",
+   "unit": "grid points a side"
+  },
+  {
+   "name": "delta, second survey",
+   "value": "0.00299",
+   "unit": "strip half-width"
+  },
+  {
+   "name": "N, second survey",
+   "value": "5920",
+   "unit": "grid points a side"
+  },
+  {
+   "name": "exterior points at N, second survey",
+   "value": "207470000000",
+   "unit": "points"
+  },
+  {
+   "name": "delta, third survey",
+   "value": "0.02888",
+   "unit": "strip half-width"
+  },
+  {
+   "name": "N, third survey",
+   "value": "640",
+   "unit": "grid points a side"
+  }
+ ]
+}

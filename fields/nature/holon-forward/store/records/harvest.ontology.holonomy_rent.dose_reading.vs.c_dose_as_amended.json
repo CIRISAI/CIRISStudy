@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.ontology.holonomy_rent.dose_reading.vs.c_dose_as_amended",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.ontology.holonomy_rent.dose_reading"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISOntology",
+   "commit": "6a65ecc961a3da6166e22fc128ae4ef96a07b589",
+   "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+   "at": "section 8, How prereg 6.6 is honored, lines 296-301"
+  }
+ },
+ "clause": "C-DOSE and 6.6 as amended in the report: deterministic schedules compared with no sampling floor",
+ "expected": "Continuous and cycle-averaged periodic dosing are both deterministic, so their difference is judged without the sampling floor; a difference means the plateau is schedule-dependent and each held gain names its schedule.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "8f04a32c065c4f187c99abe691ccda78e3dca86e",
+    "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+    "at": "the amended reading first appears in the report itself, 2026-07-27T21:15:04-05:00, beside the result it reads"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+    "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+    "at": "the rule as sealed, section 6 item 6, 2026-07-27T20:54:50-05:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "verdict": "The stricter reading is taken: the plateau is schedule-dependent",
+ "why": "Amended by the report's authors (the commit is Eric Moore's, co-authored by Claude Opus 5) in the report's section 8, after the result, on the ground that a sampling floor is the wrong instrument for a difference with no sampling in it. It makes the finding stronger than the sealed rule does. Tentative: no run has been made under the amended rule sealed first. The rule says what follows from each answer and favours none, so it is scored with no match. "
+}

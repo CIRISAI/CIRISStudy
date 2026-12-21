@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.2_20",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "In every frame, steps 1 and 4 sit at sites with one odd coordinate and steps 2 and 3 at sites with two: edge middles and face middles.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 2.20 (Interior strata)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 597, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 597, {#thm:2.20}"
+    }
+   },
+   "how": "the paper states it (Theorem 2.20, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/RelationalEndToEnd.lean",
+     "at": "interior_strata, line 45 (theorem)"
+    }
+   },
+   "how": "RelationalEndToEnd.interior_strata: proved, no sorry in its code; module CIRISHolon.RelationalEndToEnd in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_2"
+   },
+   "how": "the paper's marker: uses thm:2.2"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 2.20",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

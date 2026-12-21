@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3.a1_g2_frame_resolved",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T16:19:55-06:00",
+ "harvested": "2026-12-18",
+ "says": "The frame-resolved Ward residual is 6.8e-16 on one frame and 1.3e-15 on three frames; with the opposite link sign it is 2.0 and 2.6 (test T10).",
+ "about": {
+  "what": "instrument",
+  "name": "the frame-resolved Ward identity of the LORENTZ-3 vertices"
+ },
+ "when": "LORENTZ-3 (campaigns 44 and 79), stake frozen 2026-12-02. One loop, QED only, Feynman gauge, arm F: the photon on the frame clock, the electron on beat P (beat_list(), three frames with the axes cycled), the lower band of the beat matrix filled. Amendment 1 (2026-12-02): pointwise tests of tests/lorentz3.rs at fixed points on one frame and on three frames, no integral.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND1.md",
+     "at": "line 12"
+    }
+   },
+   "how": "the report says: | G2, frame-resolved | T10: one frame, three frames | `6.8e-16`, `1.3e-15`; opposite link sign `2.0`, `2.6` | (first on record at ddd84329, 2026-12-02T16:19:55-06:00)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "Ward residual, one frame",
+   "value": "0.00000000000000068",
+   "unit": "max-norm"
+  },
+  {
+   "name": "Ward residual, three frames",
+   "value": "0.0000000000000013",
+   "unit": "max-norm"
+  },
+  {
+   "name": "residual with the opposite link sign, one frame",
+   "value": "2.0",
+   "unit": "max-norm"
+  },
+  {
+   "name": "residual with the opposite link sign, three frames",
+   "value": "2.6",
+   "unit": "max-norm"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3",
+  "label": "report"
+ }
+}

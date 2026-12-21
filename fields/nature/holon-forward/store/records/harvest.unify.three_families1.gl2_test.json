@@ -1,0 +1,60 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.three_families1.gl2_test",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:45:27-06:00",
+ "harvested": "2026-12-18",
+ "says": "The instrument's test for GL2 on a node fibre is, in its own words, L^3 = eps on every sector with one eps, the dimension divisible by 3 and tr L = tr L^2 = 0; the flag 'equal multiplicity' is true only if both traces are exact zeros. Its real number fields are Q(x) with x^2 = 3 and, for the golden nodes, Q(x) with x^4 + x^2 - 1 = 0.",
+ "about": {
+  "what": "instrument",
+  "name": "how GL2's equal-multiplicity test is made, and in which number fields"
+ },
+ "when": "The instrument examples/three_families1.rs as committed at b282f0d1 (2026-12-07T01:45:27-06:00), an ancestor of the rerun's commit with no later change to the file; read by the harvester on 2026-12-18, not run. The run text names no number field for GL2 and prints the multiplicities as decimals (2.000); the source gives them as (dim + tr L conj(l) + tr L^2 conj(l)^2)/3, worked in f64 from the exact traces for display. The stake's rule names Q(sqrt 3, i) and NODES.md's closed forms; the source's comment names the real fields only.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b282f0d192329a45eea7e2059af3dc8a5d976860",
+     "path": "engine/crates/holon-unify/examples/three_families1.rs",
+     "at": "line 1208"
+    }
+   },
+   "how": "the report says: /// each with equal multiplicity\": `L^3 = eps 1` on every sector with one `eps`, `dim` divisible by 3 and `tr L = tr L^2 = 0`"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b282f0d192329a45eea7e2059af3dc8a5d976860",
+     "path": "engine/crates/holon-unify/examples/three_families1.rs",
+     "at": "line 1258"
+    }
+   },
+   "how": "the report says: let eq_mult = cube_ok && eps.is_some() && dim % 3 == 0 && tr1.is_zero() && tr2.is_zero();"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b282f0d192329a45eea7e2059af3dc8a5d976860",
+     "path": "engine/crates/holon-unify/examples/three_families1.rs",
+     "at": "line 141"
+    }
+   },
+   "how": "the report says: /// The real number fields: `S3 = Q(x)`, `x^2 = 3`; `G = Q(x)`, `x^4 + x^2 - 1 = 0` (`x = cos theta` of the golden nodes)."
+  }
+ ],
+ "native": {
+  "id": "three_families1.rs",
+  "label": "instrument source"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.g9_amend1_log.vs.g9_n4_bar_as_amended",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.g9_amend1_log"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "46ed5a3c70a62fa3dc10e21c5fedc9e474370749",
+   "path": "conformance/omega/ONE_READ1_AMEND1.md",
+   "at": "section 1, G9's N4: the bar"
+  }
+ },
+ "clause": "G9, the node law, with N4's bar as amended by amendment 1",
+ "expected": "Each of the two rates Gamma_walk(q e), q = 0.05 and 0.1, within max(1e-12 Gamma_exact, 16 u beta) of the exact cubic at every chi, node-law h and direction; and the walk's ratio within the sum of the two rates' relative bars of the exact ratio. The 35 nodes within 1e-12 relative, unchanged.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "aa65b0958b0e471d52621d20900d28eb228dd640",
+    "path": "conformance/omega/one_read1/g9.txt",
+    "at": "the red result under the frozen bar, 2026-12-07T21:10:27-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f5b144841e15a33dccb995830cee086c2027d301",
+    "path": "conformance/omega/one_read1/amend1_g9diag.txt",
+    "at": "the diagnostic read against the new bar, 2026-12-07T21:23:42-06:00, before the amendment was committed"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "46ed5a3c70a62fa3dc10e21c5fedc9e474370749",
+    "path": "conformance/omega/ONE_READ1_AMEND1.md",
+    "at": "the amendment's commit, 2026-12-07T21:40:47-06:00: \"Both bars below were set after those values were seen\""
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+    "path": "conformance/omega/one_read1/g9_amend1.txt",
+    "at": "the gate's output under the amended bar, 2026-12-07T23:57:05-06:00; the amendment is its ancestor. Counted here from its printed lines: 54 N4 cases, the largest rate over its bar 0.226 and the largest ratio difference over its bar 0.195 (1.73e-12 of 8.88e-12)"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "GATE G9: PASS",
+ "why": "Amendment 1 changed N4's bar after N4 had read RED under the frozen 1e-12. It is frozen 2026-12-07 and names nobody who ruled. Its grounds: the residual is the rounding of the read matrix's entries, a few u beta, so a relative bar of 1e-12 cannot hold near the origin; the new bar is derived from that rounding and checked against plant A1-P1. The report's row gives the per-rate half only (0.226 of the bar); the ratio's half is shown in the kept output alone, where every printed ratio difference is inside its bar. The diagnostic had read at most 0.23 of the new bar before the amendment was committed, so this result does not test the amended rule."
+}

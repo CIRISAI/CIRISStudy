@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paid.theorems.thm.paid5.cell_contact",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The pair generator with its charge dependence, at every occupancy. The pair generator `1 - X_i X_j - Y_i Y_j - Z_i Z_j + 4 q A_i A_j` (eight times the PAIR_B contact on the pair, with the cell's word charge `q`) summed over the cell is `ContactDensity.eightContact`, and so by `ContactDensity.collective_contact` it is the closed form in the collective spin and axis sums, at every occupancy `n`. Lean statement: theorem cell_contact {d : Type*} [Fintype d] [DecidableEq d] {n : ℕ} (x y z a : Fin n → Op d) (q : ℂ) (hx : ∀ i, x i * x i = 1) (hy : ∀ i, y i * y i = 1) (hz : ∀ i, z i * z i = 1) (ha : ∀ i, a i * a i = 1) (pos : Fin n → Λ) (hpos : ∀ i j, pos i = pos j) : encounter (fun i j => 1 - x i * x j - y i * y j - z i * z j + (4 * q) • (a i * a j)) pos = ((n : ℂ) * (n + 2)) • (1 : Op d) - (∑ i, x i) ^ 2 - (∑ i, y i) ^ 2 - (∑ i, z i) ^ 2 + (4 * q) • ((∑ i, a i) ^ 2 - (n : ℂ) • (1 : Op d))",
+ "about": {
+  "what": "record",
+  "name": "CIRISHolon.Paid5.cell_contact (Lean, unchecked)"
+ },
+ "when": "Unchecked: a Lean theorem at the commit named in its grounds, on which CI's Lean job (Object contract (Lean): lake build, then the axiom audit) has not run. It is not proved on the record until that job passes at that commit. Built on 2026-12-19 on one Mac at this commit with lake build of the whole root CIRISHolon (lean v4.14.0, the manifest's Mathlib), and the axiom audit run there (lake env lean Audit/AxiomAudit.lean: 6417 declarations, sorry-free, standard axioms only): a report, not the check. Written for owed item P01 (proved in part, second round). One thing or the set: the set: the cell's walkers together. The reader: does not enter. Not harvested; written by one agent from the file's docstrings and the reviewers' notes.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid5.lean",
+     "at": "cell_contact, line 272"
+    }
+   },
+   "how": "Lean proof in the file at this commit, no sorry and no new axiom; built locally with the whole library, not yet checked by CI's Lean job, which is the check"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid5.lean",
+     "at": "cell_contact, line 272"
+    }
+   },
+   "how": "the theorem's statement and docstring as written in the file at this commit"
+  }
+ ],
+ "wrong_if": "CI's Lean job fails on this theorem at this commit, or its axiom audit reports sorryAx or a non-standard axiom under it; or the Lean statement at the place named does not say what this record reports."
+}

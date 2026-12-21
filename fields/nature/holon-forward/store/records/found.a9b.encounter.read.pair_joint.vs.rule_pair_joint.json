@@ -1,0 +1,41 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "found.a9b.encounter.read.pair_joint.vs.rule_pair_joint",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "found.a9b.encounter.read.pair_joint"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "0b8194346062e55f405bee1e14f44e1060a8cf94",
+   "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+   "at": "the stake block, rule.PAIR-JOINT.expected and .answers"
+  }
+ },
+ "clause": "rule.PAIR-JOINT.answers: NOT-READ | CONTROL-BROKEN (C-FREE, C-PRODUCT-ENCOUNTER or C-COMMUTE broken) | INSTRUMENT-COULD-NOT-ANSWER (also when at some input J2 is NONZERO and J1 is Z2) | JOINT-WRITTEN (J2 NONZERO) | JOINT-IN-STATE-ONLY (J1 NONZERO, J2 Z2) | JOINT-NONE (J1 Z2)",
+ "expected": "JOINT-WRITTEN, on a paper argument (the meeting's A (x) A term acts on starts that are not colour eigenstates at coincident sites; the spin-turning hop, which does not commute with A, then lets the reads write the spins' correlation into the readers; with a hop that commutes with A, J2 is zero, C-COMMUTE); not computed",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane (the stake's chance line)"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0b8194346062e55f405bee1e14f44e1060a8cf94",
+    "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+    "at": "the freeze commit, committed alone, 2026-12-19T10:24:30-06:00; the runs were made 10:54 to 11:22 -06:00 and the read 11:33 -06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "JOINT-WRITTEN"
+}

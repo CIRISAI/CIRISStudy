@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.stance_current",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-02T15:07:51-06:00",
+ "harvested": "2026-12-18",
+ "says": "The current stance lists, as measured on exact finite models, the quantum ladder ahead of single-threaded stim, single shot on one core, at 7 of 7 sizes with worst ratio 0.76, and gives BAKEOFF_PREREG.md as its record.",
+ "about": {
+  "what": "record",
+  "name": "STANCE.md, 'Measured on exact finite models'"
+ },
+ "when": "STANCE.md as rewritten in the sweep of 2026-12-02 (6cf13d01), unchanged at fd430a56. The row names the prereg as its record; the result is the CI JSON of 2026-09-19 and two paragraphs of QASM_SUITE.md, and no results document is found yet (searched conformance/qasm at fd430a56).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6cf13d01d353a178024a9ff74ae34ed628b64a20",
+     "path": "STANCE.md",
+     "at": "line 65"
+    }
+   },
+   "how": "the report says: | the quantum ladder ahead of single-threaded stim, single-shot, one core | 7 of 7 sizes; worst ratio `0.76` | `qasm/BAKEOFF_PREREG.md` |"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.qasm.bakeoff.s1_ci"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "sizes ahead",
+   "value": "7",
+   "unit": "sizes",
+   "out_of": "7"
+  },
+  {
+   "name": "worst ratio",
+   "value": "0.76",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "stance_current"
+ }
+}

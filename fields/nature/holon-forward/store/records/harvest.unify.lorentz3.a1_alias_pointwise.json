@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3.a1_alias_pointwise",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T16:19:55-06:00",
+ "harvested": "2026-12-18",
+ "says": "At the (1,1,1) crossing of the aliased surface, |l| = 1.1023, the integrand is 3.51, and 3.22 beside it (test T15).",
+ "about": {
+  "what": "model",
+  "name": "the loop integrand on the aliased surface of beat P"
+ },
+ "when": "LORENTZ-3 (campaigns 44 and 79), stake frozen 2026-12-02. One loop, QED only, Feynman gauge, arm F: the photon on the frame clock, the electron on beat P (beat_list(), three frames with the axes cycled), the lower band of the beat matrix filled. Amendment 1 (2026-12-02): pointwise tests T9 to T15 of tests/lorentz3.rs at fixed points, no integral. On the three-frame lists these readings used the first closed form, which amendment 2 then found faulty there and ordered rerun; the rerun values are not found yet (searched 2026-12-18: the four LORENTZ3 documents and lorentz3_runs/ on every branch). T15 reads at Z = exp(-3 * 0.05), p = 0.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND1.md",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: | aliased surface | T15: the integrand at the `(1,1,1)` crossing, `|l| = 1.1023`, and beside it | `3.51`, `3.22` | (first on record at ddd84329, 2026-12-02T16:19:55-06:00)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "|l| of the (1,1,1) crossing",
+   "value": "1.1023",
+   "unit": "per cell"
+  },
+  {
+   "name": "integrand at the crossing",
+   "value": "3.51",
+   "unit": "norm"
+  },
+  {
+   "name": "integrand beside it",
+   "value": "3.22",
+   "unit": "norm"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3",
+  "label": "report"
+ }
+}

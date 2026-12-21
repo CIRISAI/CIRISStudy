@@ -1,0 +1,69 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "holon.local_state_computed",
+  "author": "CIRISStudy examples",
+  "held": "reported",
+  "kind": "fact",
+  "says": "The 31 statements registered for the local state of a cell hold as registered. Each is checked by the proof checker, each check was shown able to fail on a planted error, and a second program, written separately, agrees.",
+  "about": {
+    "what": "model",
+    "name": "Computation C.1 (The local state)"
+  },
+  "when": "Existence statements at pi/12 on a three-site ring model, each with one witness. Nothing is measured on the engine. The paper marks it computed. The second program was run forward and reversed, in two of its three planned orders.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+          "path": "papers/one_walk/one_walk.tex",
+          "at": "line 741, Computation C.1"
+        }
+      },
+      "how": "reading the source"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+          "path": "conformance/unify/A9A_LOCAL_STATE_RESULTS.md",
+          "at": "the results document"
+        }
+      },
+      "how": "the run's results"
+    },
+    {
+      "role": "replay",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISHolon",
+          "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+          "path": "conformance/unify/a9a_local_state/read/run3_second.log",
+          "at": "lines 2 to 5"
+        }
+      },
+      "how": "the second program's output, forward and reversed: one sha-256 for both, equal byte for byte by cmp, and equal to the first run's"
+    }
+  ],
+  "paper": {
+    "ref": {
+      "place": {
+        "repo": "CIRISAI/CIRISHolon",
+        "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+        "path": "papers/one_walk/one_walk.tex",
+        "at": "line 741"
+      }
+    },
+    "number": "Computation C.1",
+    "mark": "computed"
+  },
+  "native": {
+    "id": "paper.clean.comp.c_1",
+    "label": "computed; class: computed"
+  }
+}

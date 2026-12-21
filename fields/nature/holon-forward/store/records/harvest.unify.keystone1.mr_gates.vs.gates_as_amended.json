@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.keystone1.mr_gates.vs.gates_as_amended",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.keystone1.mr_gates"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "9af71d85309fc1e2ab6b59e6a8447e32e94ac36e",
+   "path": "conformance/omega/MOVING_READ1_AMEND1.md"
+  }
+ },
+ "clause": "Read from MOVING-READ-1: gates G0 to G5, under MOVING-READ-1's amendment 1 (G2's plane on the wrap pair; plants on the read's scale, bar > 0.1)",
+ "expected": "Gates G0 to G5 green, with their plants convicted.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9af71d85309fc1e2ab6b59e6a8447e32e94ac36e",
+    "path": "conformance/omega/MOVING_READ1_AMEND1.md",
+    "at": "MOVING-READ-1's amendment 1, 2026-12-07T01:41:27-06:00, committed after the first gates run was seen"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "47f581a63400d6ff21a372fe6955075b64abf745",
+    "path": "conformance/omega/moving_read1_runs/gates.txt",
+    "at": "the gates run under amendment 1, on record 2026-12-07T01:44:07-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "G0 to G5 green; plants convicted",
+ "why": "Sealed after: MOVING-READ-1's amendment 1 changed G2's plane and the scale of its plants after the first gates run printed G2 red; KEYSTONE-1's reading says the amendment was written after a run was seen, committed alone with what was seen disclosed. It is MOVING-READ-1's amendment, not KEYSTONE-1's. Tentative: only a run under the amended gate, sealed first, can test it."
+}

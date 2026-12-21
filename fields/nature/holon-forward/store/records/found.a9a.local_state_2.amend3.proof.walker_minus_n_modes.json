@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.amend3.proof.walker_minus_n_modes",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Per walker, still regime (no travel, A diagonal +1/-1 with both values, theta = pi/12), in the minus sector the kept reader leaves R different from the fresh channel wherever N <= card M (N = 1, 2, 3), not only where N + 1 <= card M as staked: at the fine cell (two modes, sigma_z) at N = 2 the sector's one state has coherence -1/2, which the kept beat takes to 0 and the fresh beat to -27/128. Proved in LocalState.lean (walker_kept_not_divisible_minus_two, walker_kept_not_divisible_minus_three, walker_kept_not_divisible_le, walker_minus_two_fine_sizes). Per site at N = 2 minus on the fine cell kept equals fresh, as staked.",
+ "about": {
+  "what": "model",
+  "name": "LocalState.walker_kept_not_divisible_le"
+ },
+ "when": "Written 2026-12-19 after amendment 3 of the stake LOCAL-STATE-2 (frozen at 2082dcf2), committed alone at 56e30dee before any proof; proved at local commit ae75d98e, not pushed; CI has not run; no person has reviewed it. Lean 4.14.0 with the pinned Mathlib on this machine, lake env lean: 0 errors, 0 sorry; axioms propext, Classical.choice, Quot.sound; G4 0 differences; plants P-A3-TWO, -THREE, -LE, -KEPT, -FRESH 5 of 5 convicted. The second instrument's observation (G5 run 3, computed blind to the amendment) is reproduced exactly from the closed forms at its turns T1 and T2; the Lean statements are at pi/12, where the instrument has no value. sigma_x is covered by the instrument only.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae75d98e09135962c1ebf6ecb15acc3b1beb7b15",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "section Amend3"
+    }
+   },
+   "how": "elaborated here with lake env lean; not in CI"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "56e30dee5cf568a3daed5e3617c8894feeaed044",
+     "path": "conformance/unify/A9A_LOCAL_STATE_AMEND3.md",
+     "at": "section 5"
+    }
+   },
+   "how": "the statements, written before their proofs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae75d98e09135962c1ebf6ecb15acc3b1beb7b15",
+     "path": "conformance/unify/a9a_local_state/plants_amend3/plants_amend3.log",
+     "at": "PLANTS line"
+    }
+   },
+   "how": "the five plants, each refused by an error in the theorem"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae75d98e09135962c1ebf6ecb15acc3b1beb7b15",
+     "path": "conformance/unify/a9a_local_state/plants_amend3/closed_form_check.log",
+     "at": "CHECK line"
+    }
+   },
+   "how": "G5's two printed values recomputed from keptW_still and freshW_still, exact"
+  }
+ ],
+ "native": {
+  "id": "LocalState.lean",
+  "label": "elaborated here, not in CI, unreviewed"
+ }
+}

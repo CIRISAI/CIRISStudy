@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.gward_amended.vs.g_ward_rerun",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.gward_amended"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+   "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+   "at": "section 4, G-WARD"
+  }
+ },
+ "clause": "G-WARD, on the rerun under amendment 1",
+ "expected": "At 200 points (seed 0x5741) and the three axes, psl_mats at field a + 1, q = 0: K1_0 = -d_a kappa 1 and K2 = d_a^2 kappa 1 within 1e-6 on every entry, kappa = 2 c from psl_pencil, central differences at h = 1e-4.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+    "at": "the freeze commit of line L's contract, 2026-12-18T15:21:27-06:00; an ancestor of both runs. Amendment 1 (cc69b485) does not touch this rule"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+    "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+    "at": "line 74, the gate's row in PARTNER-SPEED-1's frozen stake, 2026-12-15T00:44:32-06:00; it places line L's gates on the card, the contract runs them on the processor"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+    "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+    "at": "the same rule's first result, on record 2026-12-18T15:36:31-06:00, before this rerun"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "720ed6d581dffb4ece3f2facea966fde974d6e27",
+    "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel.txt",
+    "at": "the rerun, on record 2026-12-18T15:38:13-06:00; the one commit that first holds it is on land/all-2026-12-18, unify/partner-lineL"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Worst 1.430e-7 against 1e-6 over 1,200 checks, the first run's number. Amendment 1 changed the referee's atan2 and the 50 pencil pins alone; this gate takes kappa = 2 c from the kernel's psl_pencil, a word the amendment does not touch; kernel, host, seed and points are the first run's. The rule is the contract's as committed at 60041322, before either run, and so sealed before. Its result on this kernel and these points had been seen on the first run (e046dfc9), and the rerun was ordered by amendment 1 after that look: a repeat that prints the same line, not a second test, and not to be counted as a second met."
+}

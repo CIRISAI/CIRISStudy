@@ -1,0 +1,86 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.t8",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "All three checks of the epoch temperature hold: T is 1.2502e16 GeV at n = 5.56e4 and 1.8461e16 GeV at n = 2.55e4 (g* = 106.75), and T* is 1.8767e16 GeV at n = 1.68561e4 (g* = 228.75), against the published 1.25e16, 1.85e16 and 1.88e16.",
+ "about": {
+  "what": "record",
+  "name": "predictions 8 and 11, the epoch of matter, recomputed against its published figures"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Each figure is rounded half away from zero to the staked digits. T = M_Pl / sqrt(1.66 sqrt(g*) n); n is carried from the walk records, the walk is not rerun. The third check is printed under the label \"check 11\".",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 69"
+    }
+   },
+   "how": "the report says: check 8 T at n = 5.56e4, g* = 106.75           1.25023924e16 -> 1.25000000e16 (published 1.25000000e16, 3 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 70"
+    }
+   },
+   "how": "the report says: check 8 T at n = 2.55e4, g* = 106.75           1.84612214e16 -> 1.85000000e16 (published 1.85000000e16, 3 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 71"
+    }
+   },
+   "how": "the report says: check 11 T* at n = 1.68561e4, g* = 228.75      1.87673808e16 -> 1.88000000e16 (published 1.88000000e16, 3 digits): holds"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "T at n = 5.56e4, g* = 106.75 recomputed",
+   "value": "12502392400000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "T at n = 2.55e4, g* = 106.75 recomputed",
+   "value": "18461221400000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "T* at n = 1.68561e4, g* = 228.75 recomputed",
+   "value": "18767380800000000",
+   "unit": "GeV"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "T8"
+ }
+}

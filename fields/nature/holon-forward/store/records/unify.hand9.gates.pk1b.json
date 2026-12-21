@@ -1,0 +1,66 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.pk1b",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T18:55:00-06:00",
+ "says": "Under P-K1b, the cross terms between hops dropped from X_2, G-K1 read RED on the second order at the 200 pairs: m2_a left the lattice by 9.450e-1 along and 2.703 across, against the bar 3e-9. m1_a did not move. The dropped term's largest size over the pairs, 4.206, is printed beside.",
+ "about": {
+  "what": "instrument",
+  "name": "plant P-K1b on HAND-9's referee vertices"
+ },
+ "when": "2026-12-18, hand9_gk1 --plant-pk1b --pairs 200 --threads 2 at e51ae414's tree, the CIRISHolon Mac (Apple M4), under nice -n 19 with at most 2 threads, 615 s. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9640331725feb47b597f87ff3e8a41da8ffbcd27759573d22ae912ee9841ca8a"
+    },
+    "at": "CIRISAI/CIRISHolon be5dc3575e462d83a4138d45e48bc49a002b6a78 conformance/unify/hand9_runs/gk1_200/gk1_pk1b.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7d15b814e0e6623ff2eae88041c58148d4e505fc1ccb076aa895db18e485fdf2"
+    },
+    "at": "CIRISAI/CIRISHolon be5dc3575e462d83a4138d45e48bc49a002b6a78 conformance/unify/hand9_runs/gk1_200/gk1_pk1b.err"
+   },
+   "how": "one line a pair"
+  }
+ ],
+ "wrong_if": "A rerun of hand9_gk1 --plant-pk1b at the 200 pairs reads green.",
+ "numbers": [
+  {
+   "name": "m2_a, largest |lattice - referee| / (1 + |m2|), along",
+   "value": "0.9450",
+   "unit": "relative"
+  },
+  {
+   "name": "m2_a, the same, across",
+   "value": "2.703",
+   "unit": "relative"
+  },
+  {
+   "name": "bar on m2_a",
+   "value": "0.000000003",
+   "unit": "relative"
+  },
+  {
+   "name": "the dropped term, largest size over the 200 pairs",
+   "value": "4.206",
+   "unit": "dimensionless"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 P-K1b"
+ }
+}

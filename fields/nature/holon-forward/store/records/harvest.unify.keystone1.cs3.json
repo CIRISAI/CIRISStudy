@@ -1,0 +1,74 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.cs3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T03:45:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "CS3 holds: U(3k) has a group of order 324, 27 exact translations and 972 fine-zone nodes; its colour-blind subgroup is the diagonal Z_3, and the 27 fall into 3 fixed plus 8 triples under colour.",
+ "about": {
+  "what": "model",
+  "name": "the designed beat U(3k): its translations and their colour classes"
+ },
+ "when": "KEYSTONE-1 (campaign 129): no run of its own. It reads THREE-FAMILIES-1's records (conformance/unify/three_families1/GATES.txt and READ.txt at a00e0fe2) and MOVING-READ-1's (conformance/omega/moving_read1_runs/ at 0c74eddc) against a stake frozen at eb0beede, 2026-12-06T21:09:03-06:00. THREE-FAMILIES-1's run on the designed beat U(3k), gates and read rerun whole at a00e0fe2 after a print-only change to GA3's message; its first record is a3d102f6, 2026-12-07T01:37:02-06:00. ",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c4fd0be4d122526db9abc5143b849d4e737f02f6",
+     "path": "conformance/unify/KEYSTONE1_READ.md",
+     "at": "line 19"
+    }
+   },
+   "how": "the report says: | CS3 | `U(3k)`: group of order 324, 27 translations, 972 fine-zone nodes, colour-blind subgroup the diagonal `Z_3`, 3 fixed plus 8 triples | yes |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6f0e2f50925fd5779c8aa7a6bfbccd69b343a63e9bc9894759dd3ce24d9b2ecd"
+    },
+    "at": "conformance/unify/three_families1/READ.txt at a00e0fe2, line 122"
+   },
+   "how": "the kept read log prints: Staked 27, 972, the diagonal Z_3, 3 + 8. -> HOLDS"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "order of the group of U(3k)",
+   "value": "324",
+   "unit": "elements"
+  },
+  {
+   "name": "exact translations of U(3k) by (2 pi/3) n",
+   "value": "27",
+   "unit": "translations"
+  },
+  {
+   "name": "fine-zone nodes",
+   "value": "972",
+   "unit": "nodes"
+  },
+  {
+   "name": "translations fixed under colour",
+   "value": "3",
+   "unit": "translations"
+  },
+  {
+   "name": "colour triples of translations",
+   "value": "8",
+   "unit": "triples"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "reading"
+ }
+}

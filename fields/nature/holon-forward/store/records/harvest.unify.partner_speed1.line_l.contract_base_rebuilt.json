@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.contract_base_rebuilt",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:21:27-06:00",
+ "harvested": "2026-12-18",
+ "says": "The contract lists the base rebuilt by wat2wasm, its section 0, among what had been seen before it was written; its commit message says the fork is rebuilt by wat2wasm with every non-custom section of the base byte-equal.",
+ "about": {
+  "what": "record",
+  "name": "PARTNER-SPEED-1 line L on branch unify/partner-lineL"
+ },
+ "when": "SPEC_PARTNER_SPEED_L.md line 14 and the commit message of 60041322 (2026-12-18T15:21:27-06:00). So the outcome of section 0's rule for the base was known when the rule was written. The fork did not yet exist on record: the contract says it was committed before the kernel text, and psl/f0_psl.wat is first on record at ca95cba0. Not found yet: a record of that earlier rebuild; searched conformance/unify/partner_speed1_runs and engine/kernel/psl on the branch. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+     "at": "line 14"
+    }
+   },
+   "how": "the report says: `2.8e5` calls a second for the scalar, `6.7e4` to `7.2e4` for a link. The base rebuilt by `wat2wasm` (section 0). No"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8136dd892ffd9522eddf365e89b7587f43e1eaa411c5e36d08e518692577f765"
+    },
+    "at": "study/forward/harvest.unify.partner_speed1.line_l/evidence/line_l_commit_messages.txt line 3 (git log of unify/partner-lineL, the commits' own words)"
+   },
+   "how": "the report says: rebuilt by wat2wasm with every non-custom section of the base byte-equal"
+  }
+ ],
+ "native": {
+  "id": "SPEC_PARTNER_SPEED_L, What has been seen, the base rebuilt"
+ }
+}

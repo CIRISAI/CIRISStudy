@@ -1,0 +1,101 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_rule3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:39:04-06:00",
+ "harvested": "2026-12-18",
+ "says": "The v2 log gives rule 3 (kappa_peak within a factor 1.5 of banked on the 14 overshooting curves) as False: the n = 1 walk's kappa_peak is 266 to 1059 against banked 0.258 to 2.344.",
+ "about": {
+  "what": "model",
+  "name": "OVERSHOOT-1 predictor v2 against T5's banked peak positions"
+ },
+ "when": "OVERSHOOT-1 predictor v2, the third form tried: the symmetric walk round the evolve and read square at n = 1, one frame per Hubble time (tick edges at z = exp(k), one at z = 1, from 0.01 to 60: 10 ticks), no fitted parameter; one retrodiction run on T5's fifteen banked curves (K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15) of the two-flavour pure-reader leptogenesis toy; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr0, the peak over the unflavoured limit. V2_PLAN.md as frozen at 54c46dbc; its one later change (c9b6cc39, 'M-1' written 'M - 1') touches no rule. v2 was made at the research lead's instruction after the banked curves and two failures were seen, so this is a retrodiction and not a test on fresh points. Counted here by code from the log: none of the 14 is within a factor 1.5. The note says the reported kappa_peak is the grid edge of a plateau at large kappa, not an interior peak.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: rule 3 (kappa within 1.5): False"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 7"
+    }
+   },
+   "how": "the report says: K=    10 p=0.30 banked 2.7415 kp 2.344 | n=1 2.7240 kp 266.073"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 11"
+    }
+   },
+   "how": "the report says: K=  1000 p=0.30 banked 3.2482 kp 0.313 | n=1 8.3303 kp 1059.254"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 110"
+    }
+   },
+   "how": "the report says: The reported kappa_peak is the grid edge of that plateau."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e1119c51f3e404cd929d1b2500d5114add8a72f40073db8830d0e9072f249695"
+    },
+    "at": "line 17"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "curves within a factor 1.5",
+   "value": "0",
+   "unit": "curves",
+   "out_of": "14"
+  },
+  {
+   "name": "smallest n = 1 kappa_peak",
+   "value": "266.073",
+   "unit": "kappa"
+  },
+  {
+   "name": "largest n = 1 kappa_peak",
+   "value": "1059.254",
+   "unit": "kappa"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v2",
+  "label": "retrodiction of the n = 1 walk on T5's fifteen banked curves"
+ }
+}

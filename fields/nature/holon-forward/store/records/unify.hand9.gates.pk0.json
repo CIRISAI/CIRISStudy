@@ -1,0 +1,60 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.pk0",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:40:42-06:00",
+ "says": "Under P-K0, bit 0x100 of the form word set in the kernel alone, the kernel's bits left the referee's at lam = 0.25 and 1 on every form and set: light at 16,800 of 16,800 points for forms 9, 10, 11, 3 and 5; the electron's mass and sigma at 1,000 of 1,000 rows and its point at 261 or 262 of 263 rows. At lam = 0 no bit moved, the read's turn being 0 there.",
+ "about": {
+  "what": "instrument",
+  "name": "plant P-K0 on HAND-9's kernel forks"
+ },
+ "when": "2026-12-18, the CIRISHolon Mac (Apple M4), under nice -n 19 with at most 2 threads; kernel_h9.wasm caac018a and kernel_h9e.wasm e9f92e29 against the Rust referee kept9; lam in {0, 0.25, 1}. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "899921450506b3754f2d64d95e734c41fa6cc7dad32314b8f0e403dd736f570f"
+    },
+    "at": "CIRISAI/CIRISHolon d0e49452ba598c1af262a0cc9c7d773cb80e8ad3 conformance/unify/hand9_runs/gk0_wasm.txt"
+   },
+   "how": "the lines 'P-K0 (kernel word | 0x100)' and 'P-K0 mass', 'P-K0 sigma', 'P-K0 point'"
+  }
+ ],
+ "wrong_if": "A replay of gate_hand9_k0.sh on the same kernels shows a form at lam = 0.25 or 1 where the planted kernel equals the referee on every point.",
+ "numbers": [
+  {
+   "name": "light points differing under the plant, each form at lam 0.25 and 1",
+   "value": "16800",
+   "unit": "points",
+   "out_of": "16800"
+  },
+  {
+   "name": "light points differing under the plant at lam 0",
+   "value": "0",
+   "unit": "points",
+   "out_of": "16800"
+  },
+  {
+   "name": "electron mass rows differing under the plant at lam 0.25 and 1",
+   "value": "1000",
+   "unit": "rows",
+   "out_of": "1000"
+  },
+  {
+   "name": "electron point rows differing under the plant at lam 1, forms 9 to 11",
+   "value": "262",
+   "unit": "rows",
+   "out_of": "263"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 P-K0"
+ }
+}

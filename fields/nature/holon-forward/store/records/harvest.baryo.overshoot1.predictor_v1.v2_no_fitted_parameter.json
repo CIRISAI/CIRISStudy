@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_no_fitted_parameter",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-29T14:39:04-06:00",
+ "harvested": "2026-12-18",
+ "says": "The v2 script says of itself that it has no fitted parameter.",
+ "about": {
+  "what": "method",
+  "name": "whether v2 was tuned on the table"
+ },
+ "when": "OVERSHOOT-1 predictor v2, the third form tried: the symmetric walk round the evolve and read square at n = 1, one frame per Hubble time (tick edges at z = exp(k), one at z = 1, from 0.01 to 60: 10 ticks), no fitted parameter; one retrodiction run on T5's fifteen banked curves (K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15) of the two-flavour pure-reader leptogenesis toy; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr0, the peak over the unflavoured limit. V2_PLAN.md as frozen at 54c46dbc; its one later change (c9b6cc39, 'M-1' written 'M - 1') touches no rule. v2 was made at the research lead's instruction after the banked curves and two failures were seen, so this is a retrodiction and not a test on fresh points. The script's own first lines. No audit is kept and the script does not check it. The plan fixed the anchor of the tick grid (an edge at z = 1) and the script sets ANCHOR = 0.0 as planned; the run also reports a grid shifted by half a tick, as a diagnostic the plan named. Whether any other setting was tried is not something the kept files can show.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/predict_v2.py",
+     "at": "line 2"
+    }
+   },
+   "how": "the report says: numpy only, single-threaded, no fitted parameter."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/predict_v2.py",
+     "at": "line 6"
+    }
+   },
+   "how": "the report says: ANCHOR = 0.0"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v2",
+  "label": "retrodiction of the n = 1 walk on T5's fifteen banked curves"
+ }
+}

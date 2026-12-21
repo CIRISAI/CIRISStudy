@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.join_uncert1.measured_inputs_share",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "says": "The joint write-up ARITH1_RESULTS.md says the measured inputs (the matter excess, H0, Omega_Lambda) contribute 1 %, and that the spread is the model's.",
+ "about": {
+  "what": "model",
+  "name": "the share of the spread of r that the write-up gives to measured inputs"
+ },
+ "when": "JOIN-UNCERT-1 (campaign 56), run on record 2026-12-02 under JOIN_UNCERT1_STAKE.md as frozen that day; no amendment on any branch. The sampled model is the power law |A| ~ kappa^0.85 about the banked fixed point n0 = 1.68561e4 of FRAME-JOIN-1 (r0 = 1.92861); the walk is not re-run per draw. SplitMix64 seed 2026120201, 100000 draws. y_tau and d are each drawn at a placeholder 15 % (a bracket from FRAME_JOIN1_STAKE.md, not a measurement), eta at 0.6536 %, H0 at 0.80 % and Omega_Lambda at 1.07 %, independent Gaussians, Planck's correlation of about 0.9 not applied; c, the exponent p, K, v, g* and h are held fixed. One run. This is a sentence of the write-up shared with ARITH-1 and UNCERT-TABLE-1 (section 'The horizon ratio with its inputs drawn (campaign 56)'), not a figure of this campaign's run: the 1 % is not found yet in JOIN_UNCERT1_RUN.txt, which prints no share for the measured inputs, nor in the stake, which states none. The write-up does not say what the 1 % is a share of or how the three inputs are combined. What the records do give: the stake's hand arithmetic lists the terms of ln r as 0.0114 (eta), 0.0080 (H0) and 0.0053 (Omega_Lambda) beside a linear width of 0.5147 (line 40); UNCERT_TABLE1_RUN.txt line 102, another campaign's run, prints eta_B at a width of ln r of 0.0114 and N_meas at 0.96 % independent; the write-up's table gives '1.0 %' for prediction 11 (line 32). By this harvest's arithmetic, not the report's, either set combines in quadrature to 0.0149, about 1.5 % and not 1 %; no single term is 1 %. So the strength is open, not measured. Searched on 2026-12-18: the run text, the stake, ARITH1_RESULTS.md and UNCERT_TABLE1_RUN.txt at origin/main (fd430a56), and git log --all over every path matching join_uncert1 (one commit each for the stake, the instrument and the run text). Issues, pull requests and saved sessions were not searched.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/ARITH1_RESULTS.md",
+     "at": "line 16"
+    }
+   },
+   "how": "the joint write-up says: The measured inputs (the matter excess, `H0`, (first on record at ae08ebdd)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/ARITH1_RESULTS.md",
+     "at": "line 17"
+    }
+   },
+   "how": "the joint write-up says: `Omega_Lambda`) contribute `1 %`; the spread is the model's. (first on record at ae08ebdd)"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/JOIN_UNCERT1_STAKE.md",
+     "at": "line 40"
+    }
+   },
+   "how": "the stake says: The terms are `0.4435`, `0.2609`, `0.0114`, `0.0080`, `0.0053`. (first on record at a16a673a)"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 102"
+    }
+   },
+   "how": "UNCERT-TABLE-1's run text prints: eta_B (0.65 %): width of ln r 0.0114, a factor 1.011; N_meas (Planck 2018, SOURCES1.md; r goes as H0 Omega_Lambda^(1/2)) 0.96 % independent (first on record at ae08ebdd)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "share from measured inputs, as the write-up words it",
+   "value": "1",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "JOIN-UNCERT-1 report",
+  "label": "report"
+ }
+}

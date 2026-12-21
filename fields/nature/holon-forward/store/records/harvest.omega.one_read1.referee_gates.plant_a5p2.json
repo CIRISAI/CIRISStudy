@@ -1,0 +1,77 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.plant_a5p2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "Plant A5-P2 stops the TS host before any row. The kept output shows one return differing from the referee in one bit, at call 5 of one session, and the host stopped by its replay check with nothing printed as a row.",
+ "about": {
+  "what": "instrument",
+  "name": "plant A5-P2, a log with one bit differing"
+ },
+ "when": "CIRISHolon, ONE-READ-1 (campaign 75), read 2026-12-08 and 2026-12-09 under the stake and amendments 1 to 6, each tier on its own certified kernel bound by sha256 (amendment 5, item 3), every call replayed on that tier's Rust referee. On kernel 06805289 off the staked points, committed at d2f1dd52 (2026-12-09T11:22:20), before TS's staked read (201b67f0, 11:23:44).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b0631fef271b3bf059292ec496715efe68b258ff",
+     "path": "conformance/omega/ONE_READ1_RESULTS.md",
+     "at": "line 133"
+    }
+   },
+   "how": "the report says: A5-P1 refused on every host, A5-P2 stops the TS host before any row |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d2f1dd527b8ae7a7a2de713516379381d68f1edb",
+     "path": "conformance/omega/one_read1/host_ts_kernel_dry_A5P2_STOP.txt",
+     "at": "line 1"
+    }
+   },
+   "how": "the kept output prints: === ONE-READ-1 on TS: STOPPED by the replay check before any row was printed (ONE_READ1_AMEND5.md item 6); nothing computed is a row, plant A5P2"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d2f1dd527b8ae7a7a2de713516379381d68f1edb",
+     "path": "conformance/omega/one_read1/host_ts_kernel_dry_A5P2_STOP.txt",
+     "at": "line 3"
+    }
+   },
+   "how": "the kept output prints: 1 returns differ in any bit"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0a5137b72b7b524c48c103d8df2e54ea063a0d795c4d62c30dea33ab37e1ee76"
+    }
+   },
+   "how": "the kept stop file"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "returns differing in the planted log",
+   "value": "1",
+   "unit": "calls",
+   "out_of": "98"
+  }
+ ],
+ "found": "2026-12-09T11:25:44-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "A5-P2"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.f0_holds_lambda3",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The results conclude that carrier H-F0 holds at lambda_3 = 0.946455: line A (by derivation), line B (FOUND, by HAND-6's interpolated zero) and line C (MINUS under amendment 1) hold there together, and F0's locating stops at this first MINUS.",
+ "about": {
+  "what": "model",
+  "name": "carrier H-F0, the first-order carrier on a fresh reader after every hop, at lambda_3 = 0.946455"
+ },
+ "when": "By the stake's section 3 rule, under amendment 1. Line C is one read on one box at L = 16; line B's lambda_3 is a linear interpolate on a 0.05 bracket, its finer location owed; line A is by derivation. Unreviewed: the results file records no review of itself. The stake rules no carrier the hand's.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a78b44a6d328e3f1ab4bafb09b86747654c65d3ad2f8a3053d1a978ca5974c88"
+    },
+    "at": "conformance/unify/HAND_CARRIER1_RESULTS.md at 0727a166, the finding and the table's row F0"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.line_c_lambda3"
+   },
+   "how": "line C at lambda_3"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.lines_a_b_as_held"
+   },
+   "how": "lines A and B"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.line_c_stages_beside"
+   },
+   "how": "the stages agree, so no halving"
+  }
+ ],
+ "wrong_if": "Line C at a more finely located lambda_3 reads other than MINUS, or F0 has a massless thing other than light there, or d does not vanish in the bracket.",
+ "numbers": [
+  {
+   "name": "lambda_3",
+   "value": "0.946455",
+   "unit": "strength of the read"
+  },
+  {
+   "name": "|1 - lambda_3|",
+   "value": "0.0535",
+   "unit": "strength of the read"
+  }
+ ],
+ "native": {
+  "id": "HAND-CARRIER-1 read 1 under amendment 1",
+  "label": "F0 holds at lambda_3 = 0.946455"
+ }
+}

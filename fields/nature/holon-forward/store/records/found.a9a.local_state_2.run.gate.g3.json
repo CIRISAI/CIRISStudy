@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run.gate.g3",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "G3 is RED (not runnable in part). Convicted in the file, with both ways where both are written: P-A, P-B, P-C, P-D, P-J, P-P (negation theorems and guard blocks 1 to 4), P-H, P-H2, P-HS (negation theorems, now tied to the operator by walker_coherence_still, site_sector_record and site_fresh_record, proved), P-JT (negation theorem and guard block 5, tied by walker_spin_record_patterns, proved), and P-E, P-F, P-F2, P-G (written after the freeze as plant_E_convicted, plant_F_convicted, plant_F2_convicted, plant_G_convicted from the proved labelRead_not_relabel, labelCharge_not_relabel, labelPair_not_relabel, sectorProj_ne_one; one way only: the false claims are not decidable, so no guard block). Not runnable: P-HW and P-HSW, owed to G5, which is not run.",
+ "about": {
+  "what": "instrument",
+  "name": "A9a gate G3"
+ },
+ "when": "Written 2026-12-19 at steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, read the gates, take no read) from work no person has reviewed. Local commit 731cc355, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine. The file elaborates with 0 errors, so every guard block passed and every negation theorem checked (logs/g1_local.log).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "731cc355f410345e4732129a3f2768fd601c61a3",
+     "path": "conformance/unify/a9a_local_state/logs/g1_local.log",
+     "at": "whole log"
+    }
+   },
+   "how": "lake env lean"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "731cc355f410345e4732129a3f2768fd601c61a3",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "plant_* theorems and the five #guard_msgs blocks"
+    }
+   },
+   "how": "in the file"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 7, G3 plant table"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

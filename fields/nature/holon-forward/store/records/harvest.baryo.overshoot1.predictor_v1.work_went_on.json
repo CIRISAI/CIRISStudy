@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.work_went_on",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:39:04-06:00",
+ "harvested": "2026-12-18",
+ "says": "After v1 failed its rule the work did not stop: a third form, v2, was planned, run once and reported.",
+ "about": {
+  "what": "record",
+  "name": "whether work on the predictor stopped after v1"
+ },
+ "when": "On every branch (git log --all): V2_PLAN.md first appears at 54c46dbc (2026-11-29T14:37:33-06:00), 4 minutes 43 seconds after the v1 run's commit; predict_v2.py and retrodiction_v2.log at c905c7dd (2026-11-29T14:39:04-06:00); the note's section on v2 at 78b5286a, the same second. V2_PLAN.md says the research lead reopened the question by instruction (see the record lead_reopened); the time of that instruction is not found.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+     "path": "conformance/baryo/overshoot1/V2_PLAN.md",
+     "at": "line 5"
+    }
+   },
+   "how": "the report says: This is the **THIRD form tried**."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: PASS = False"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 86"
+    }
+   },
+   "how": "the report says: ## Third form (v2): the walk round the evolve and read square, at the lead's instruction"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e1119c51f3e404cd929d1b2500d5114add8a72f40073db8830d0e9072f249695"
+    },
+    "at": "line 17"
+   },
+   "how": "the kept log of the single v2 retrodiction run"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "what followed the v1 failure"
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.comp.c_2",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "At a frame's third of the bit the walk takes the third pattern that moves with the read. On one frame repeated with a fresh reader each frame, at the two strengths that make a frame's third of the bit (a third of the turn and a third of the weight), the difference of what the read takes from the two members of the third orbit of Proposition 2.17 is $\\Delta_3 = -1.5537 {\\times} 10^{-6}$ and \\mbox{$-5.5790 \\times 10^{-6}$}, against bars near $10^{-13}$; the registered computation, in its final revision, was read twice, byte for byte equal. The core's longer form carries these rows as computed numbers; no theorem grounds them beyond the carried rows.",
+ "about": {
+  "what": "model",
+  "name": "Computation C.2 (The third pattern takes with the read)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 751, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 751, {#comp:C.2}"
+    }
+   },
+   "how": "the paper states it (Computation C.2, mark ◇)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/ShortChain2.lean",
+     "at": "chain_measured, line 186 (theorem)"
+    }
+   },
+   "how": "ShortChain2.chain_measured: proved, no sorry in its code; module CIRISHolon.ShortChain2 in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/NuThirdRead.lean",
+     "at": "takes_with, line 62 (theorem)"
+    }
+   },
+   "how": "NuThirdRead.takes_with: proved, no sorry in its code; module CIRISHolon.NuThirdRead in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/NU_DOSE1_RESULTS_A8.md",
+     "at": "the results document"
+    }
+   },
+   "how": "the run's results, as the paper's Appendix C reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/nu_dose1_run/logs_a8/amend8_1.txt",
+     "at": "the whole file"
+    }
+   },
+   "how": "replay: the amendment 8 stage read, read 1"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/nu_dose1_run/logs_a8/amend8_2.txt",
+     "at": "the whole file"
+    }
+   },
+   "how": "replay: the amendment 8 stage read, read 2 (the stake compares the two logs byte for byte, scheduler lines removed)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e2b30e3e7bd9dbddc12feea6d8307d1365bc1575",
+     "path": "conformance/unify/NU_DOSE1_STAKE.md",
+     "at": "head: frozen 2026-12-14"
+    }
+   },
+   "how": "the stake, frozen 2026-12-14 at e2b30e3e; read by conformance/unify/NU_DOSE1_RESULTS.md, conformance/unify/NU_DOSE1_RESULTS_A4.md, conformance/unify/NU_DOSE1_RESULTS_A5.md, conformance/unify/NU_DOSE1_RESULTS_A7.md, conformance/unify/NU_DOSE1_RESULTS_A8.md"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_6"
+   },
+   "how": "the paper's marker: uses thm:2.6"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.line_c2.proof.takes_with_is_arithmetic"
+   },
+   "how": "holds the same checked declaration NuThirdRead.takes_with"
+  }
+ ],
+ "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",
+ "native": {
+  "id": "CLEAN_PAPER.md Computation C.2",
+  "label": "computed; class: computed"
+ }
+}

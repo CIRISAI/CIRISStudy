@@ -1,0 +1,52 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.pk4",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:40:42-06:00",
+ "says": "Under P-K4, the read placed once a frame, the seven corners' masses fell to between 1.6e-32 and 7.6e-32, the smallest 1.6435e-32, and G-K4 read RED against its bar of 1e-6.",
+ "about": {
+  "what": "instrument",
+  "name": "plant P-K4 on HAND-9's referee"
+ },
+ "when": "Taken on the old box on 2026-12-15 (705f9852) and replayed on the CIRISHolon Mac (Apple M4), under nice -n 19 with at most 2 threads on 2026-12-18 (d0e49452); the replay equals the old box's record in every byte with its scheduler lines set aside. lam = 1, form 9. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a4513912f56fe2cd2033c03c7ac21ff8570fddef1c9efb902b4a02ff40ad331a"
+    },
+    "at": "CIRISAI/CIRISHolon 705f9852ac2d6a975f8ef4b1d8d530fa138edb5d conformance/unify/hand9_runs/gk4_plantpk4.txt"
+   },
+   "how": "the old box"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8ec34915091568f534521a8bb4bd4c7c0ef81b1a282d48b65c03890ccd9e9b15"
+    },
+    "at": "CIRISAI/CIRISHolon d0e49452ba598c1af262a0cc9c7d773cb80e8ad3 conformance/unify/hand9_runs/replay_gk1_gk5.txt"
+   },
+   "how": "the replay on the Mac"
+  }
+ ],
+ "wrong_if": "A rerun of hand9_gates gk4 --plant-pk4 gives a corner mass above 1e-6.",
+ "numbers": [
+  {
+   "name": "smallest corner mass under the plant",
+   "value": "0.000000000000000000000000000000016435",
+   "unit": "mass"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 P-K4"
+ }
+}

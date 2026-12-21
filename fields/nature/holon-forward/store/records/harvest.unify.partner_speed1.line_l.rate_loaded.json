@@ -1,0 +1,111 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.rate_loaded",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:40:15-06:00",
+ "harvested": "2026-12-18",
+ "says": "Tier PSL's processor rate, measured under load 59 to 62: one worker made 32,782 and 33,420 calls a second on the two runs, and two workers at once 66,947 and 62,810 calls a second in all; a link call took 38.8 to 41.7 microseconds and a scalar call 2.3 to 3.1.",
+ "about": {
+  "what": "instrument",
+  "name": "tier PSL, kernel_psl.wasm 0732b654, line L's fork of HAND-8's F3 light tier"
+ },
+ "when": "kernel_psl.wasm 0732b654, host psl_rate.mjs at 720ed6d5, node v26.3.0, nice 19, Apple M4 with 10 cores (4 performance, 6 efficiency), 2026-12-18 15:38 to 15:39 local; the machine was shared, load average 59 to 62 from other sessions' jobs during every run; 10,000 modes a worker (half the zone at N = 128, half the ball), 52 calls a mode; two runs. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+     "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+     "at": "line 9"
+    }
+   },
+   "how": "the report says: 1 worker at once: 520000 calls in 15.86 s, 32782 calls/s in all; a worker's scalar call 2.39 us (417721/s), link call 39.86 us (25088/s); load 62.28"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+     "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+     "at": "line 10"
+    }
+   },
+   "how": "the report says: 2 workers at once: 1040000 calls in 15.53 s, 66947 calls/s in all; a worker's scalar call 2.45 us (408150/s), link call 38.88 us (25721/s); load 60.75"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+     "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+     "at": "line 16"
+    }
+   },
+   "how": "the report says: 1 worker at once: 520000 calls in 15.56 s, 33420 calls/s in all; a worker's scalar call 3.11 us (321706/s), link call 38.84 us (25748/s); load 58.81"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+     "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: 2 workers at once: 1040000 calls in 16.56 s, 62810 calls/s in all; a worker's scalar call 2.32 us (430915/s), link call 41.67 us (24000/s); load 58.79"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "47222514fa5210b2380c91db1825a2e2902f2484ecd6904672691ea71a720d31"
+    },
+    "at": "CIRISAI/CIRISHolon 9522f39c72c5879ccd97d7e15c50c781a42ac852 conformance/unify/partner_speed1_runs/L_RATE_kernel.txt"
+   },
+   "how": "the kept log"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "one worker, run 1",
+   "value": "32782",
+   "unit": "calls/s"
+  },
+  {
+   "name": "one worker, run 2",
+   "value": "33420",
+   "unit": "calls/s"
+  },
+  {
+   "name": "two workers in all, run 1",
+   "value": "66947",
+   "unit": "calls/s"
+  },
+  {
+   "name": "two workers in all, run 2",
+   "value": "62810",
+   "unit": "calls/s"
+  },
+  {
+   "name": "load average",
+   "value": "60",
+   "unit": "load",
+   "low": "58.79",
+   "high": "62.28"
+  }
+ ],
+ "native": {
+  "id": "L_RATE_kernel, runs 1 and 2"
+ }
+}

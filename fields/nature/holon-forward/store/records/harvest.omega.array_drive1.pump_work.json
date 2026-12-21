@@ -1,0 +1,83 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.pump_work",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:59:09-06:00",
+ "harvested": "2026-12-18",
+ "says": "At 7 to 16 Hz against 1 to 2.5 Hz the injectors do 11.1 % more work at 4.2 % more mean power, 6.8 % more work a joule; a shuffle of the two bands' steps does as well in 0 of 20,000 draws for the work and 0.0070 of them for the work a joule.",
+ "about": {
+  "what": "world",
+  "name": "the card's SM clock under a switched load"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 9's sweep D9, first band, on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: arm ALL (an injector at full strength on the odd SM of each of 36 pairs, a sensor on the even SM), square-wave drive from 1 to 64 Hz at 8 steps an octave, 49 driven steps and 5 with no drive, 6 s a step after a 2 s pre-settle; every step starts at 72 C, every step is a clock void (kept by amendment 9), the card's power limit enforced at 55 W with throttle bits 0x24 at each start; amendments 9 to 11 in force. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. The injectors' work counted in slices run in their on halves over the 8 s of a step; 9 steps at 7 to 16 Hz against 11 at 1 to 2.5 Hz.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 123"
+    }
+   },
+   "how": "the report says: At 7 to 16 Hz against 1 to 2.5 Hz the injectors do `11.1 %` more work at `4.2 %` more mean power: `6.8 %` more work a"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 124"
+    }
+   },
+   "how": "the report says: joule. A shuffle of the two bands' steps does as well in 0 of 20,000 draws for the work and `0.0070` of them for the"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "51564991892291a5dd197a2906ae4b11067e20461dead501e8db297225d837fd"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/pump/d9_all_b1/sensors_and_work.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 90565184"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "more work",
+   "value": "11.1",
+   "unit": "%"
+  },
+  {
+   "name": "more mean power",
+   "value": "4.2",
+   "unit": "%"
+  },
+  {
+   "name": "more work a joule",
+   "value": "6.8",
+   "unit": "%"
+  },
+  {
+   "name": "shuffles doing as well, the work",
+   "value": "0",
+   "unit": "draws",
+   "out_of": "20000"
+  },
+  {
+   "name": "share of shuffles doing as well, the work a joule",
+   "value": "0.0070",
+   "unit": "share"
+  }
+ ]
+}

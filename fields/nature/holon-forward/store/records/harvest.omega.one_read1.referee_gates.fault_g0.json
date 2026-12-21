@@ -1,0 +1,66 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.fault_g0",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "A harness fault was found and fixed before G0 was read: predict_persists was compared inside the quaternion rotation matrix, though it builds its own by Rodrigues, and read 2.7e-15. Compared inside its own rotation it reads 4.4e-16. The first output is kept.",
+ "about": {
+  "what": "instrument",
+  "name": "the referee's G0 harness"
+ },
+ "when": "CIRISHolon, ONE-READ-1 (campaign 75), the referee alone: Rust on the CPU through grace-sched, 2026-12-07, branch omega/one-read1-run. First read, under the stake as frozen (3b9c1faa); no amendment existed yet. No tier had run. The kept first output prints \"GATE G0 (ii) [this crate's copies]: RED\" against the 1e-15 bar; the fix and both outputs are in one commit.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 27"
+    }
+   },
+   "how": "the report says: - `g0_first_harness_fault.txt`: `predict_persists` was compared inside the quaternion rotation matrix, though it builds its own by"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 28"
+    }
+   },
+   "how": "the report says: Rodrigues (`2.7e-15`); compared inside its own rotation it reads `4.4e-16`."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5fdadc94a6f630e460bf81e8333f5873aa7f675f234278ef1f58944d52887c99"
+    }
+   },
+   "how": "the kept first output"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "predict_persists, first harness",
+   "value": "0.0000000000000027",
+   "unit": "absolute"
+  },
+  {
+   "name": "predict_persists, inside its own rotation",
+   "value": "0.00000000000000044",
+   "unit": "absolute"
+  }
+ ],
+ "found": "2026-12-07T21:10:27-06:00",
+ "harvested": "2026-12-18"
+}

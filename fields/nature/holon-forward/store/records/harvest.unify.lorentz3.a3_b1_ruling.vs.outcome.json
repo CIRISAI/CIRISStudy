@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a3_b1_ruling.vs.outcome",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a3_b1_ruling"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+   "path": "conformance/unify/LORENTZ3_STAKE.md",
+   "at": "section 7"
+  }
+ },
+ "clause": "Section 7, staked outcomes: exactly one branch of B1 to B5",
+ "expected": "Exactly one branch. B1: a gate fails, a plant is not detected, or A carries a 1/mu term; no reading. B2: D_P >= 0.9 D_1. B3: D_P <= 0.5 D_1 and |D_P| > N. B4: |D_P| <= N. B5: 0.5 D_1 < D_P < 0.9 D_1. \"No value of `D_P` is predicted.\"",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+    "path": "conformance/unify/LORENTZ3_STAKE.md",
+    "at": "the rule on record at 2026-12-02T16:06:08-06:00; this commit is an ancestor of every commit below on the one line of history that holds these files (481 of 680 refs hold it; the others hold neither rule nor result)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "277f542a240a839818d8b5c0af2df8e3dc9ed8c9",
+    "path": "conformance/unify/LORENTZ3_AMEND3.md",
+    "at": "the result, first on record 2026-12-02T19:09:28-06:00, with its logs in the same commit"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "unfinished",
+ "verdict": "B1: no reading",
+ "why": "B1 is the report's ruling under the stake's rule, not a scored result. The stake lists five branches and predicts none (\"No value of `D_P` is predicted\"), so no branch was favoured. B1 was taken on the clause \"`A` carries a `1/mu` term\". The stake set how that clause is decided: \"The term `1/mu` is added to the reported fits of `A` as a diagnostic\", and G6 has the instrument report \"the `1/mu` coefficient of `A`\", at the staked tolerances 1e-5 and 3e-6. That diagnostic was not produced (searched 2026-12-18: the four LORENTZ3 documents and lorentz3_runs/ on every branch by git log --all; issues, pull requests and saved sessions were not searched). What the report gives is four values of A at tolerance 1e-3, with about 121,000 boxes at the depth cap, growing 12.05 times while mu falls 8 times; mu A is not level (0.389 to 0.586), and no coefficient is fitted. B1 also reads \"Any of G1 to G8 fails\", and amendment 1 reports G8 as staked \"does not hold\" (a reading amendment 2 ordered rerun; no rerun on record): the report does not take B1 by that route. Whether cycling the axes changes the one-loop slowing was not read."
+}

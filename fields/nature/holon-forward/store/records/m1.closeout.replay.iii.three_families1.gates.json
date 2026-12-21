@@ -1,0 +1,75 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "m1.closeout.replay.iii.three_families1.gates",
+  "author": "CIRISHolon M1 close-out, Claude Opus 5.5",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T01:37:00-06:00",
+  "says": "III.THREE_FAMILIES1.gates (THREE-FAMILIES-1 gates (writes GATES.txt, B_VALUES.txt, GATES.marker)) was not run here: over an hour on this Mac: arm B of the gates (nine beats x G 64, 128, 256, single-threaded) reached 4 of its 27 grids in 25 min under nice -n 19 at load 4 to 5.",
+  "about": {
+    "what": "instrument",
+    "name": "engine/crates/holon-unify/examples/three_families1.rs (manifest line III.THREE_FAMILIES1.gates, tier C)"
+  },
+  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; rustc 1.95.0 release build of the engine tree as of 34ec4904 (binary digests in REPLAY_RESULTS.md); command `$EX/three_families1 gates --out . > stdout.txt && cat GATES.txt` in a fresh work folder, nice -n 19, passes 1 and 2 one after the other; pass 1 and pass 2 between 2026-12-18 23:53 and 2026-12-19 01:37 CST. Written by one agent from the files named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "74af850193af1c4c59f2a3bc2b002ecce585f96ecb369a415e1fb205bca8b7a2"
+        },
+        "at": "conformance/m1/replay_results.tsv"
+      },
+      "how": "replay.sh results: one row per line and pass (exit, seconds, log sha256, comparison with the record, quoted strings found)"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5ea510e86c61f85e25d26f4ab6f22c6a17c164724d895d7c7058035370d4f7b"
+        },
+        "at": "conformance/m1/REPLAY_RESULTS.md"
+      },
+      "how": "the results table and the plain list of what did not reproduce"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "17e9db871dc1357084a83b025385a7d3ab9ac84704f56cd6ec445e8891cd2b04"
+        },
+        "at": "conformance/m1/PASS_EQUALITY.tsv"
+      },
+      "how": "pass 1 against pass 2, byte for byte or apart from elapsed times"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6739f4b18279c9190ee97c50a2bfc69362183aeb183cc4659e7f6ec9148aa205"
+        },
+        "at": "conformance/unify/three_families1/GATES.txt"
+      },
+      "how": "the committed record the log is compared with"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e145500227899e37c8e80b982daffac3e816e2c90e950920315493238b6510ba"
+        },
+        "at": "conformance/m1/MANIFEST.tsv"
+      },
+      "how": "manifest line III.THREE_FAMILIES1.gates: what it computes, where the paper cites it (three_copies_one_read.tex (records three_families1/GATES.txt); KEYSTONE1_READ.md rows GC1 to F4), the command and the quoted strings"
+    }
+  ],
+  "wrong_if": "a run of the line on this Mac, as listed, finishes within the hour."
+}

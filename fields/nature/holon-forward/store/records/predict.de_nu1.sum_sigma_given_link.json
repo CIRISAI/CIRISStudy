@@ -1,0 +1,74 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "predict.de_nu1.sum_sigma_given_link",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Given the owed link m1 = rho_Lambda^(1/4), the sum is 27.3923 m1 and its one-sigma uncertainty from the measured dark energy (ln rho_Lambda to 0.0267) is 0.41 meV, inside the kill band.",
+ "about": {
+  "what": "model",
+  "name": "the frame's three-state neutrino sum"
+ },
+ "when": "Written 2026-12-19 by the C-DE-NU forward study from DE_NU1_STAKE.md draft 2 at fe89df52 on branch forward/predict-de-nu, a draft that no person and no second model has reviewed (three self-reviews by its author only); not frozen. Arithmetic on the record's numbers; the 0.0267 is COSMO-POINT-1's graded covariance, taken as generated, not re-checked. Holds only given the link (Owed.m1_link, campaign 118) and given that the row at 12 - 6 sqrt 3 is not a light state (Owed.weak_light).",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bc461703ab4c104ba8c487f2cc272775abede4affb566b94038c18cf1a9758fa"
+    },
+    "at": "CIRISAI/CIRISHolon 664868fe lean/CIRISHolon/NuMember.lean, masses_at_m1, lines 158-170"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cddb7e3b694b943f23bf5ed29123a6050b438fbbd73c504d1f90d600c95aafc9"
+    },
+    "at": "CIRISAI/CIRISHolon fe89df52 conformance/omega/DE_NU1_STAKE.md, section 3b, 61.37 x 0.0267 / 4 = 0.41 meV, computed 2026-12-19"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1bbcc24ed0a659572ccc9f503ab576a1067867b48e77d63077ac4defb9663be5"
+    },
+    "at": "CIRISAI/CIRISHolon 664868fe conformance/unify/COSMO_POINT1_RESULTS.md, the graded covariance paragraph"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cddb7e3b694b943f23bf5ed29123a6050b438fbbd73c504d1f90d600c95aafc9"
+    },
+    "at": "CIRISAI/CIRISHolon fe89df52 conformance/omega/DE_NU1_STAKE.md, section 3b"
+   }
+  }
+ ],
+ "strength": "measured",
+ "wrong_if": "ln rho_Lambda's published error differs from 0.0267, or the sum's coefficient differs from 1 + 4 + 12 + 6 sqrt 3.",
+ "numbers": [
+  {
+   "name": "sum at the identity value",
+   "value": "61.37",
+   "unit": "meV",
+   "low": "61.36",
+   "high": "61.38"
+  },
+  {
+   "name": "one sigma on the sum given the link",
+   "value": "0.41",
+   "unit": "meV"
+  }
+ ]
+}

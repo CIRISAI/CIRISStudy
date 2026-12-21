@@ -1,0 +1,104 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dial_front_ticks",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T11:47:22-06:00",
+ "harvested": "2026-12-18",
+ "says": "The hard front reaches the last cell at tick 574 with nothing driven and 8 ticks sooner for each driven position at two steps a tick (287 with the whole path driven), at tick 191 at three steps a tick and 143 at four; at every dial setting and on both axes the card's front is the SYNC twin's at every tick.",
+ "about": {
+  "what": "model",
+  "name": "the walk with a driven block (mTickEquiv), run on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 8 (medium W2 with 2, 3 or 4 steps a tick, 4 to 64 cells a position, and a backward step) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09; frozen with no blind review, written and run by the lead session alone on the research lead's direction; every capture alone on the card at 63 to 71 C with the software power cap and thermal flags set (0x24); timing reads are ratios of medians of five captures taken in turn. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 27"
+    }
+   },
+   "how": "the report says: The hard front reaches the last cell at tick 574 with nothing driven and 8 ticks sooner for each driven position at two"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 28"
+    }
+   },
+   "how": "the report says: steps a tick (510, 446, ..., 287 with the whole path driven); 191 at three steps a tick and 143 at four"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4b57a4432bc1bcb7548c8026c236ae917cab9774b2424b53d20b18bb5c7fe722"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/a8/lineAB.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 73e4fa2f"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d1ece79e7668a9045f69053fc8b5f38095fb4eac75f4dd671adbc31304606cc8"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/a8/lineC.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 66a85d76"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6ffc9412dbccdf9d751edef75ecf30bf7520b648c23535a0873835953164c3c6"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/a8/lineD.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 8e51224c"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "arrival, nothing driven",
+   "value": "574",
+   "unit": "tick"
+  },
+  {
+   "name": "arrival, whole path at two steps a tick",
+   "value": "287",
+   "unit": "tick"
+  },
+  {
+   "name": "arrival, whole path at three steps a tick",
+   "value": "191",
+   "unit": "tick"
+  },
+  {
+   "name": "arrival, whole path at four steps a tick",
+   "value": "143",
+   "unit": "tick"
+  },
+  {
+   "name": "ticks saved for each driven position",
+   "value": "8",
+   "unit": "ticks"
+  }
+ ]
+}

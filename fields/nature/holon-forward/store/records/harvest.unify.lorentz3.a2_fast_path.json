@@ -1,0 +1,82 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3.a2_fast_path",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T18:26:44-06:00",
+ "harvested": "2026-12-18",
+ "says": "The fast path gives A(0.2) = 0.1585553311486 on the single frame, the stored value, and equals the first path to 1.1e-15 at every test point (tests T16, T17).",
+ "about": {
+  "what": "instrument",
+  "name": "the fast path of the LORENTZ-3 integral layer"
+ },
+ "when": "LORENTZ-3 (campaigns 44 and 79), stake frozen 2026-12-02. One loop, QED only, Feynman gauge, arm F: the photon on the frame clock, the electron on beat P (beat_list(), three frames with the axes cycled), the lower band of the beat matrix filled. Amendment 2 (2026-12-02), written with the stake and amendment 1 in force, before any integral on the beat was read. Single frame, mu = 0.2, tolerance 1e-5; each sub-step computed once per point, cubature on threads with a fixed order of summation.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND2.md",
+     "at": "line 12"
+    }
+   },
+   "how": "the report says: threads with a fixed order of summation. It gives `A(0.2) = 0.1585553311486` on the single frame, (first on record at d26d88b3, 2026-12-02T18:26:44-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND2.md",
+     "at": "line 13"
+    }
+   },
+   "how": "the report says: the stored value, and equals the first path to `1.1e-15` at every test point (T16, T17). (first on record at d26d88b3, 2026-12-02T18:26:44-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8ae9a2eaf0526ba4a6050055c603ff4b9ef774dbec5163e435451f8075298fde"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/A_frame_mu0.2_t5_fast.txt"
+   },
+   "how": "the kept log of the run (first committed at 43a5b8cd, 2026-12-02T18:25:09-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3758cb3947b1a9dbae4cedfe4feeb6fd2f3e5da0c643ab7ccf1df8fda95ca1d8"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/A_frame_mu0.2_t5.txt"
+   },
+   "how": "the kept log of the run (first committed at 43a5b8cd, 2026-12-02T18:25:09-06:00)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "A at mu = 0.2, single frame, fast path",
+   "value": "0.1585553311486",
+   "unit": "per e^2"
+  },
+  {
+   "name": "fast path against first path, pointwise",
+   "value": "0.0000000000000011",
+   "unit": "absolute"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3",
+  "label": "report"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.scope",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T19:18:21-06:00",
+ "says": "The WGSL certificate at 06c7c0a2 covers one unit, S1X step 1's leaves, on one machine's GPU through two hosts. Owed as tasks by the results file: wgpu in Rust (Naga) and native-f64 mode on a Vulkan machine, Safari's compiler, lane M, the memory map (lanes R, C, D, W, TS), the instance units, the hand-written f64 units, the integer units and holon-draw. The machine record has no temperature line.",
+ "about": {
+  "what": "record",
+  "name": "the WGSL port's record on branch kernel/wgsl-port at 06c7c0a2"
+ },
+ "when": "Read on 2026-12-18 from WGSL_RESULTS.md. The contract had one adversarial review before its freeze; no review of the runs or of WGSL_RESULTS.md is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3e4c1186f055c990d678c9f2451198eb5c6ab8069a4bf8a548764967899df201"
+    },
+    "at": "CIRISAI/CIRISHolon c997f55493128441af833e6fa6228c602a626658 engine/kernel/WGSL_RESULTS.md"
+   },
+   "how": "'Owed, as tasks' and 'Departures from the letter'"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.wgsl.step1.unit"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.wgsl.step1.det"
+   }
+  }
+ ],
+ "wrong_if": "A committed record on the branch at or before 06c7c0a2 certifies another unit, or the same unit on another vendor's adapter."
+}

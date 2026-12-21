@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.s7.vs.g0_shared_path",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "conformance.omega.one_read1.s7"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+   "path": "conformance/omega/ONE_READ1_STAKE.md",
+   "at": "section 6, G0 the shared path"
+  }
+ },
+ "clause": "G0, the shared path",
+ "expected": "(i) bloch(n, e) equals read_matrix(n, e) within 1e-15 absolute on 10^4 random (n, e) off the grid; (ii) every inline copy of section 5 equals the shared path within 1e-15 on 10^3 random states each; (iii) Channel::A on a plane site equals kraus(P_on s_n, 2 exp(-h) - 1) within 1e-15. Any red: branch FAULT.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+    "path": "conformance/omega/ONE_READ1_STAKE.md",
+    "at": "the freeze commit, 2026-12-07T20:46:17-06:00, committed alone before any code"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "aa65b0958b0e471d52621d20900d28eb228dd640",
+    "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+    "at": "the result's first commit on any branch, 2026-12-07T21:10:27-06:00, on omega/one-read1-run; the freeze commit is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "verdict": "PASS in the report, in all three parts. The first kept output (g0_first_harness_fault.txt) printed \"GATE G0 (ii) [this crate's copies]: RED\", predict_persists 2.665e-15 against 1e-15; the report calls it a harness fault, changed the comparison and then read 4.4e-16. The harness was changed after a red reading and both outputs are in one commit, so the order of fix and read cannot be shown from git."
+}

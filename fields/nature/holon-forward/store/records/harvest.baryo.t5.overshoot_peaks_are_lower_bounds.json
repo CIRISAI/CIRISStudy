@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.overshoot_peaks_are_lower_bounds",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report says the overshoot peaks are grid maxima, so they are lower bounds on the peak.",
+ "about": {
+  "what": "instrument",
+  "name": "the grid the overshoot peaks were read from"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. Post hoc and not staked: read after the arms from the same 61-point grid; A4 had staked the opposite. The grid is 61 log points from 1e-4 to 1e4 in kappa. The report says Radau at rtol 1e-12 and LSODA agree to 4 digits at those grid points; that bears on the integrator, not on the spacing of the grid.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 54"
+    }
+   },
+   "how": "the report says:   2.7–3.3× the unflavoured value. Radau at rtol 1e-12 and LSODA agree to 4 digits. These are grid"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 55"
+    }
+   },
+   "how": "the report says:   maxima, so they are lower bounds on the peak. Mechanism, from the derivation already in"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

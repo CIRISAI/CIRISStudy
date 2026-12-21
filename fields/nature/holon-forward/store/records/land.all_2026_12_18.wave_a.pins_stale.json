@@ -1,0 +1,56 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.wave_a.pins_stale",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T17:31:08-06:00",
+  "says": "The kernel.wasm line of pins1r, pins2, pins3, pins3p, pins4 and pinsl1 names 35fa0825 on land/all-a, whose kernel.wasm is 9c0fd57e. On main the same six lines name fcb2b1be and the kernel is 3694277f. So the six pins named another kernel than the committed one before the landing and after it.",
+  "about": {
+    "what": "record",
+    "name": "the main kernel's pins files against the committed kernel.wasm"
+  },
+  "when": "Read from git on 2026-12-18 in the worktree /Users/macmini/CIRISHolon-wt/land-all-a, read-only; the commands' output is kept beside these records (landing_git_checks.txt). First eight hex digits of each sha256. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d694599fcb4e6ce54012bf54146413e801c413665a25c6eebea5d1398fda1be"
+        },
+        "at": "study/forward/land.all_2026_12_18.wave_a/evidence/landing_git_checks.txt"
+      },
+      "how": "git show of the six pins files and sha256 of kernel.wasm at origin/main, land/all-a and the tip"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f842050e1fc1ce26fc37a69f73f996d94e3c89f39fdd30e029468026eb98741d"
+        },
+        "at": "/Users/macmini/CIRISHolon-wt/land-all-a-NOTES.md, not committed; copied to study/forward/land.all_2026_12_18.wave_a/evidence/"
+      },
+      "how": "the notes: 'HEAD's kernel.wasm is 9c0fd57e... and the six files pin 35fa0825...'"
+    }
+  ],
+  "wrong_if": "one of the six files names the committed kernel's sha256 on main or on land/all-a.",
+  "numbers": [
+    {
+      "name": "pins files whose kernel.wasm line names another kernel, land/all-a",
+      "value": "6",
+      "unit": "files",
+      "out_of": "6"
+    },
+    {
+      "name": "pins files whose kernel.wasm line names another kernel, main",
+      "value": "6",
+      "unit": "files",
+      "out_of": "6"
+    }
+  ]
+}

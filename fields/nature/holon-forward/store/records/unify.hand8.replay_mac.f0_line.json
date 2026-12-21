@@ -1,0 +1,72 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "unify.hand8.replay_mac.f0_line",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-18T18:29:17-06:00",
+  "says": "On kernel_h8.wasm at form 0, the Mac's five lines at lam = 1 (N = 288, 256, 224) equal HAND-6's committed lines in every field but threads and secs: 5 of 5 lines, 468 of 468 compared fields, and the same sha256 once the card's threads and secs are put back.",
+  "about": {
+    "what": "instrument",
+    "name": "HAND-8's light kernel at form 0 on the processor path against HAND-6's lines from kernel_h5.wasm on the card"
+  },
+  "when": "Apple M4 with no card, 8 threads, nice -n 19, 2026-12-18 15:28 to 17:23; hand6_drive.mjs --form 0 --wasm kernel_h8.wasm. HAND-6's lines are conformance/unify/hand6_runs/read_l1/*_p1.txt as committed at 9c3689e4. One pass. The comparison was made again by code for these records. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8c0ff78724277013dd03ea26e1ab2e39e66e04822ea3292513a5e08687a694ad"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/replay_compare.txt"
+      },
+      "how": "the forward study's comparison of the Mac's five F0 lines with the committed lines"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4ba5f91c6a3c7bc07bd9343f56f6ccb0adeec790244bb92acbc4bdcfd6211c58"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/chain.log"
+      },
+      "how": "the chain's log of step f0_x1"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3a38583367fe455afc65a12e11940ffd700a14052f8419abde7203259ce11e33"
+        },
+        "at": "conformance/unify/hand8_runs/REPLAY_MAC.md at ccdae4f004844fa130437553fc4cffbf9c0d97ab; the same bytes at faf1da0d5be631b9c5f12fdc45b6834b8fb1981c under conformance/unify/hand_ladder1_runs/"
+      },
+      "how": "section HAND-6's first-order line, beside"
+    }
+  ],
+  "wrong_if": "one of the five lines differs from HAND-6's committed line in a field other than threads or secs.",
+  "numbers": [
+    {
+      "name": "lines equal to HAND-6's",
+      "value": "5",
+      "unit": "lines",
+      "out_of": "5"
+    },
+    {
+      "name": "compared fields that differ",
+      "value": "0",
+      "unit": "fields",
+      "out_of": "468"
+    },
+    {
+      "name": "seconds, main",
+      "value": "2366.639",
+      "unit": "s"
+    }
+  ]
+}

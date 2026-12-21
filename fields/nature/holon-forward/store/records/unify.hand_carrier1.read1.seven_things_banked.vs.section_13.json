@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand_carrier1.read1.seven_things_banked.vs.section_13",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand_carrier1.read1.seven_things_banked"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "6845c60957016405a0e3ff7605f80d8db3be1cd3",
+   "path": "conformance/unify/HAND_CARRIER1_STAKE.md"
+  }
+ },
+ "clause": "The seven things each read banks (section 13)",
+ "expected": "For every read the results bank: the plan frozen before the result with the freeze commit in full; the GANTT task; every outcome and its count of runs; each rule's whole result in one table; every number in a kept file with a SHA256SUMS; the full commit of the stake and of the instrument with the literal command; the start and end of every run in ISO 8601.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6845c60957016405a0e3ff7605f80d8db3be1cd3",
+    "path": "conformance/unify/HAND_CARRIER1_STAKE.md",
+    "at": "the freeze commit, 2026-12-18T16:04:50-06:00; an ancestor of 0727a166"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0727a16633201e908ab9a5157c41113713a37f80",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the rerun's results, committed 2026-12-18T18:19:11-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "six of seven in full",
+ "why": "Item 6 asks the full commit of the instrument; the results give 5cfc2160, 262655ca and 36de5adb as eight hex digits. The numbers of the development checks are in no kept file."
+}

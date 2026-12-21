@@ -1,0 +1,60 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.freeze_as_the_report_states_it",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report states that the prereg audit read ADMISSIBLE (exit 0), that the plan was frozen at 2026-11-16T03:38:53Z before run_arms.py existed, and that the hashes were re-checked after the run and are unchanged.",
+ "about": {
+  "what": "record",
+  "name": "the freeze of the T5 plan"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The report's own account. The audit's output is not found yet: it is not among the 24 files of conformance/baryo/t5 at origin/main, and git log --all shows one commit touching that folder; CIRISOntology, where the audit ran, has not been searched. The PREREG.md at ca2c8cba hashes to the value the report prints (recomputed for this harvest on 2026-12-18).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 6"
+    }
+   },
+   "how": "the report says: prereg_audit: ADMISSIBLE (exit 0), frozen 2026-11-16T03:38:53Z before run_arms.py existed."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 7"
+    }
+   },
+   "how": "the report says: Both hashes were re-checked after the run and are unchanged."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 3"
+    }
+   },
+   "how": "the report says: Freeze: PREREG.md sha256 eab24e7ee356492c91b9f9f558ac7ae7339e06239c7f827a1373174c46b1a19c"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

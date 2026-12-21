@@ -1,0 +1,50 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "cone.b16a.quantitative.result.zero.vs.zero",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "cone.b16a.quantitative.result.zero"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "530c4e2b68bf0939bb174e40479f2f66b2ca1097",
+   "path": "conformance/unify/B16A_CONE_THEOREM_STAKE.md",
+   "at": "the stake block, rule.ZERO, and section 4"
+  }
+ },
+ "clause": "rule ZERO",
+ "expected": "ZERO-RECOVERED",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "530c4e2b68bf0939bb174e40479f2f66b2ca1097",
+    "path": "conformance/unify/B16A_CONE_THEOREM_STAKE.md",
+    "at": "the freeze commit, committed alone, 2026-12-18T23:03:38-06:00; an ancestor of the run's commits"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "11c67d12fca1115a1c271fed068b087a5d21b76d",
+    "path": "conformance/unify/B16A_CONE_WITHIN_RESULTS.md",
+    "at": "the result, 2026-12-19T00:29:13-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "ZERO-RECOVERED (1 of 3)",
+ "why": "Read from run 2 alone, as the stake block says (\"the rules are read from the runs made, marked 1 of 3\"); runs 1 and 3 are CI's Lean job, owed until a push. Section 10's sentence written before run 2 had a machine (\"until then every rule reads NOT-DECIDED\") would read NOT-DECIDED instead; the stake block's later wording is followed. Section 11 lists the hand checks seen before the freeze; the stake seals these comparisons after for those, the freeze before for the run."
+}

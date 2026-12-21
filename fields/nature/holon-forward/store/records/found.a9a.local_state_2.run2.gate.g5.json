@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run2.gate.g5",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "G5 is NOT GREEN. The second instrument enumerate.mjs (written blind from section 8, copied unchanged) ran here once in order, 235 s; its output is byte-equal to its author's three runs (as written, reversed, second invocation). The comparator g5_compare.mjs finds all 99 of its comparisons hold (the walk's cell N = 3 one-word entries of section 5: 216/56/20, 1728/364/220, 160; both sector ranks on the box for N = 1 to 4; per-walker beat equal to the lone product for every class and state; the site-degenerate read's records blind), and 14 items of G5's box that the instrument does not compute: every fine-cell row and the site column of section 5, the still regime, the second rational turn, the controls c1 to c5 and the first part of c7, the walk regime at N = 1, 2, equality of the witnesses' pair marginals, and the entries amendment 1's plants name. Section 8, the instrument's whole brief, does not list G5's box, which section 7 gives.",
+ "about": {
+  "what": "instrument",
+  "name": "A9a gate G5"
+ },
+ "when": "Written 2026-12-19 at the second pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, read the gates, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "99bcd48bbd56a736337aeef1e3f284534e258160",
+     "path": "conformance/unify/a9a_local_state/logs/g5_compare_run1.log",
+     "at": "whole file"
+    }
+   },
+   "how": "node g5_compare.mjs logs/g5_enumerate_run1.json"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "99bcd48bbd56a736337aeef1e3f284534e258160",
+     "path": "conformance/unify/a9a_local_state/logs/g5_runs_sha256.log",
+     "at": "whole file"
+    }
+   },
+   "how": "shasum -a 256"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 7, G5; section 8"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

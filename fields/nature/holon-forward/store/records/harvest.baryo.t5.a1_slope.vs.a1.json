@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.t5.a1_slope.vs.a1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.t5.a1_slope"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+   "path": "conformance/baryo/t5/PREREG.md",
+   "at": "lines 60-65"
+  }
+ },
+ "clause": "A1, golden-rule first-order slope (12 rows)",
+ "expected": "On each of 12 rows (K in {10, 100, 1000} x p in {0.5, 0.15} x Delta-epsilon in {0, 0.3}) the Richardson slope over S1 is between 0.995 and 1.005. Every row must pass. Kill: the reader writes the trace through some channel other than the non-commuting golden-rule leak, or the derivation is wrong.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/PREREG.md",
+    "at": "the stake, first on record 2026-11-23T20:58:06-06:00 in the same commit as the result; git log --all shows this one commit touching conformance/baryo/t5, on every branch"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/RESULTS.md",
+    "at": "line 6: the report's own account, \"frozen 2026-11-16T03:38:53Z before run_arms.py existed\"; the result, first on record 2026-11-23T20:58:06-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/PROVENANCE.md",
+    "at": "lines 32-35: the hashes do NOT show the freeze came before the arms; that rests on the source's statement and file times, with no commit"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 12,
+  "finished": 12
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "PASS",
+ "why": "Sealed unknown: the stake and the result first appear in one commit (ca2c8cba), so git history shows no order. The report says the plan was frozen on 2026-11-16T03:38:53Z before the runner existed and the audit read ADMISSIBLE; the provenance note says no commit stands behind that. All 12 ratios are 0.9999997 to 0.9999999. No effect is given: stake and report both call this arm a calibration, a tolerance on the exact first-order consequence of the rule."
+}

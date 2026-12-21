@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.owed_gates",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-18T15:40:15-06:00",
+ "harvested": "2026-12-18",
+ "says": "Which run takes the frozen stake's other line L gates on tier PSL's kernel: G-W9, G-SYM, G-Z0, G-Z1, G-Z8, G-ORIGIN, G-LONG, G-MASSLESS and G-Z3, each with its plant? The contract's section 4 runs four of the stake's thirteen (G-BIT, G-K0, G-CHARGE, G-WARD), and the stake says a red gate means no staked read.",
+ "about": {
+  "what": "record",
+  "name": "PARTNER-SPEED-1 line L on branch unify/partner-lineL"
+ },
+ "when": "As of the branch tip 9522f39c. Not found yet: a kernel-tier record of the nine other gates. Searched: conformance/unify/partner_speed1_runs/L_*.txt and git log --all for engine/kernel/psl. The contract lists host records of G-SYM and G-W9 as seen (partner_scale/TIME_LINKS_40.txt); those are the derivations' hosts, not the kernel tier. The report itself does not say these nine are owed; that they are unrun on this tier is read from what the branch holds.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+     "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+     "at": "line 66"
+    }
+   },
+   "how": "the report says: ## Gates (a red gate means no staked read; each plant nonzero in its gate's observable)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+     "at": "line 100"
+    }
+   },
+   "how": "the report says: ## 4. Gates on the kernel, and their plants"
+  }
+ ],
+ "native": {
+  "id": "stake, Gates, Light (line L)"
+ }
+}

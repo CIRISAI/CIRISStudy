@@ -1,0 +1,148 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.pump_line_at_drive",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:12:44-06:00",
+ "harvested": "2026-12-18",
+ "says": "The clock's line at the drive is 28.97 % of the clock at 1.00 Hz, 14.99 % at 8.00 Hz, 8.41 % at 16.0 Hz, 2.16 % at 32.0 Hz and 0.44 % at 64.0 Hz; the clock rule's worst deviation in a step is 31 to 48 % below 5 Hz.",
+ "about": {
+  "what": "world",
+  "name": "the card's SM clock under a switched load"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 9's sweep D9, first band, on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: arm ALL (an injector at full strength on the odd SM of each of 36 pairs, a sensor on the even SM), square-wave drive from 1 to 64 Hz at 8 steps an octave, 49 driven steps and 5 with no drive, 6 s a step after a 2 s pre-settle; every step starts at 72 C, every step is a clock void (kept by amendment 9), the card's power limit enforced at 55 W with throttle bits 0x24 at each start; amendments 9 to 11 in force. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 48"
+    }
+   },
+   "how": "the report says: | 1.00 Hz | `28.97 %` |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 49"
+    }
+   },
+   "how": "the report says: | 8.00 Hz | `14.99 %` (42) |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 53"
+    }
+   },
+   "how": "the report says: | 16.0 Hz | `8.41 %` (51) |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 49"
+    }
+   },
+   "how": "the report says: | 32.0 Hz | `2.16 %` (23) |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 55"
+    }
+   },
+   "how": "the report says: | 64.0 Hz | `0.44 %` (21) |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 57"
+    }
+   },
+   "how": "the report says: The clock rule's worst deviation in a step is `31` to `48 %` below 5 Hz"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4abda23a98472852677d20fa979a86699f9284404c3b7aa69d69d8a5484b26d9"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/pump/d9_all_b1/sweep_read.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at d94a51b0"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "522b1ddc66f4c3189a70dcf539cc3ce3e72d15706ea06120bb7babe6e5da89f2"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/pump/d9_all_b1/lines.tsv"
+   },
+   "how": "a kept file of the run, by its digest; first on record at d94a51b0"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "line at the drive, 1.00 Hz",
+   "value": "28.97",
+   "unit": "% of the clock"
+  },
+  {
+   "name": "line at the drive, 8.00 Hz",
+   "value": "14.99",
+   "unit": "% of the clock"
+  },
+  {
+   "name": "line at the drive, 16.0 Hz",
+   "value": "8.41",
+   "unit": "% of the clock"
+  },
+  {
+   "name": "line at the drive, 32.0 Hz",
+   "value": "2.16",
+   "unit": "% of the clock"
+  },
+  {
+   "name": "line at the drive, 64.0 Hz",
+   "value": "0.44",
+   "unit": "% of the clock"
+  },
+  {
+   "name": "worst clock deviation in a step below 5 Hz",
+   "value": "31",
+   "unit": "%",
+   "low": "31",
+   "high": "48"
+  }
+ ]
+}

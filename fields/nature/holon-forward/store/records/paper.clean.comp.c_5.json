@@ -1,0 +1,105 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.comp.c_5",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "On the engine's reader the walk takes the third pattern that moves with the read by \\mbox{$1.12 \\times 10^{-3}$} a beat, against a bar of \\mbox{$2.9 \\times 10^{-12}$}, as registered beforehand; read twice, byte for byte equal. With one reader kept across the beat and turned once a frame, by $\\pi/12$, it takes the same member, by \\mbox{$1.59 \\times 10^{-4}$} a beat against a bar of \\mbox{$7.9 \\times 10^{-13}$}, against the side that computation's registration forecast; read twice, byte for byte equal, and replayed bit for bit in the run above.",
+ "about": {
+  "what": "model",
+  "name": "Computation C.5 (The take on the engine's reader)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 1258, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1258, {#comp:C.5}"
+    }
+   },
+   "how": "the paper states it (Computation C.5, mark ◇)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/HOP_READ1_RESULTS.md",
+     "at": "the results document"
+    }
+   },
+   "how": "the run's results, as the paper's Appendix C reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/KEPT_READ1_RESULTS.md",
+     "at": "the results document"
+    }
+   },
+   "how": "the run's results, as the paper's Appendix C reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/hop_read1/logs/hread_1.txt",
+     "at": "the whole file"
+    }
+   },
+   "how": "replay: the staked stage read, read 1"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/hop_read1/logs/hread_2.txt",
+     "at": "the whole file"
+    }
+   },
+   "how": "replay: the staked stage read, read 2 (the stake compares the two logs byte for byte, lines starting grace-sched removed)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_11"
+   },
+   "how": "the paper's marker: uses def:1.11"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_6"
+   },
+   "how": "the paper's marker: uses thm:2.6"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.prop.2_17"
+   },
+   "how": "the paper's marker: uses prop:2.17"
+  }
+ ],
+ "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",
+ "native": {
+  "id": "CLEAN_PAPER.md Computation C.5",
+  "label": "computed; class: computed"
+ }
+}

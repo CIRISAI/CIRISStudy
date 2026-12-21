@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.pk3",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:40:42-06:00",
+ "says": "Under P-K3, frames 1 and 2 swapped in the referee's beat, G-K3 read RED: the mass clause gave 7.580e-1 against 1e-14 and the light point 8.197 against 1e-13.",
+ "about": {
+  "what": "instrument",
+  "name": "plant P-K3 on HAND-9's referee"
+ },
+ "when": "Taken on the old box on 2026-12-15 (705f9852) and replayed on the CIRISHolon Mac (Apple M4), under nice -n 19 with at most 2 threads on 2026-12-18 (d0e49452); the replay equals the old box's record in every byte with its scheduler lines set aside. lam = 1, form 9. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bd55177aaa569748b2c105482a4fd6e86df9c539d41215f00b32a3e65f5ba280"
+    },
+    "at": "CIRISAI/CIRISHolon 705f9852ac2d6a975f8ef4b1d8d530fa138edb5d conformance/unify/hand9_runs/gk3_plantpk3.txt"
+   },
+   "how": "the old box"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8ec34915091568f534521a8bb4bd4c7c0ef81b1a282d48b65c03890ccd9e9b15"
+    },
+    "at": "CIRISAI/CIRISHolon d0e49452ba598c1af262a0cc9c7d773cb80e8ad3 conformance/unify/hand9_runs/replay_gk1_gk5.txt"
+   },
+   "how": "the replay on the Mac"
+  }
+ ],
+ "wrong_if": "A rerun of hand9_gates gk3 --plant-pk3 reads green.",
+ "numbers": [
+  {
+   "name": "m(T k) at start 0 against m(k) at start 1, largest |diff|",
+   "value": "0.7580",
+   "unit": "mass"
+  },
+  {
+   "name": "the light point, largest |diff|",
+   "value": "8.197",
+   "unit": "integrand"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 P-K3"
+ }
+}

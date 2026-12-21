@@ -1,0 +1,52 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.g8_not_printed",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The report says G8's worst difference is taken over the six grid angles, and that the values themselves are not printed.",
+ "about": {
+  "what": "instrument",
+  "name": "G8, what the referee's output holds"
+ },
+ "when": "CIRISHolon, ONE-READ-1 (campaign 75), the referee alone: Rust on the CPU through grace-sched, 2026-12-07, branch omega/one-read1-run. First read, under the stake as frozen (3b9c1faa); no amendment existed yet. No tier had run.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 16"
+    }
+   },
+   "how": "the report says: | G8 | PASS: worst `1.1e-14` relative over the six grid angles (bar `1e-13`); the values themselves are not printed | `g8.txt` |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "96fcc1f790131e0d04aeb64a37041c6a8923d725b74fbf7fc2519e4f276cacdc"
+    }
+   },
+   "how": "the kept output of G8"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "grid angles",
+   "value": "6",
+   "unit": "angles"
+  }
+ ],
+ "found": "2026-12-07T21:10:27-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "G8"
+ }
+}

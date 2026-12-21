@@ -1,0 +1,64 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "unify.hand8.land.branch",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T16:41:28-06:00",
+  "says": "Branch land/hand8 is 12 commits on main's fd430a56, tip a86ed51f, with 126 files changed. It holds 44 files under conformance/unify/hand8_runs, HAND8_RESULTS.md, and the kernels kernel_h8.wasm (91e5f2a6), kernel_h8e.wasm (46db2f11) and kernel_h8e2.wasm (2e0149ed). It changes no top-level file. No remote branch contains its tip, and it is not on main.",
+  "about": {
+    "what": "record",
+    "name": "branch land/hand8, HAND-8's landing"
+  },
+  "when": "Read from git on 2026-12-18 in the worktree /Users/macmini/CIRISHolon-wt/land-all-a, read-only; the commands' output is kept beside these records (landing_git_checks.txt). origin/main is fd430a56 as fetched. The electron's raw runs (498 files) are not on the branch: they are a release asset, with their manifest committed. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d694599fcb4e6ce54012bf54146413e801c413665a25c6eebea5d1398fda1be"
+        },
+        "at": "study/forward/unify.hand8.land/evidence/landing_git_checks.txt"
+      },
+      "how": "the forward study's git checks"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fe46f1eb9d884db414da015b3544748fec1d6705fd89b52299b268358b63f249"
+        },
+        "at": "study/forward/unify.hand8.land/evidence/land_hand8_commit_messages.txt"
+      },
+      "how": "the twelve commit messages, which name each file's source branch and commit"
+    }
+  ],
+  "wrong_if": "git gives another count of commits or files for fd430a56..a86ed51f, a kernel file with another sha256, or a remote branch that contains a86ed51f.",
+  "numbers": [
+    {
+      "name": "commits on fd430a56",
+      "value": "12",
+      "unit": "commits"
+    },
+    {
+      "name": "files changed against fd430a56",
+      "value": "126",
+      "unit": "files"
+    },
+    {
+      "name": "files under conformance/unify/hand8_runs",
+      "value": "44",
+      "unit": "files"
+    },
+    {
+      "name": "remote branches that contain the tip",
+      "value": "0",
+      "unit": "branches"
+    }
+  ]
+}

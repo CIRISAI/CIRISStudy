@@ -1,0 +1,70 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.mr_g2_first_run_red",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:44:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "In MOVING-READ-1's first gates run, before its amendment 1, G2 read red and neither of its plants was convicted: d = +3 at 2.565e-2 and d = -3 at 2.574e-2.",
+ "about": {
+  "what": "instrument",
+  "name": "MOVING-READ-1's gate G2, first gates run, before its amendment 1"
+ },
+ "when": "MOVING-READ-1's first gates run on the V-beat box L = 6, three starts, under its stake as frozen; kept at conformance/omega/moving_read1_runs/first_gates/gates.txt, first committed at 47f581a6 (2026-12-07T01:44:07-06:00). This is the kept log's own print, not a sentence of KEYSTONE-1's reading: the reading gives the gates only under MOVING-READ-1's amendment 1 and says that amendment was written after a run was seen.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "47f581a63400d6ff21a372fe6955075b64abf745",
+     "path": "conformance/omega/moving_read1_runs/first_gates/gates.txt",
+     "at": "line 16"
+    }
+   },
+   "how": "the report says: G2 RED; plant along e_1 NOT CONVICTED; plant spin e_1 NOT CONVICTED"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "43efdbfde72a735ee61281b4d3d9f12f7af16fe4526e4f1b67570f91a6fb7965"
+    },
+    "at": "conformance/omega/moving_read1_runs/first_gates/gates.txt at 47f581a6, line 11"
+   },
+   "how": "the kept log of the first gates run prints: d = +3: best over shift in {-2, 0, +2} half-cells along (1,1,1): 2.565e-2 at shift 2"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "43efdbfde72a735ee61281b4d3d9f12f7af16fe4526e4f1b67570f91a6fb7965"
+    },
+    "at": "conformance/omega/moving_read1_runs/first_gates/gates.txt at 47f581a6, line 13"
+   },
+   "how": "and: d = -3: best over shift in {-2, 0, +2} half-cells along (1,1,1): 2.574e-2 at shift 0"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "G2 residual at d = +3, first run",
+   "value": "0.02565",
+   "unit": "relative residual"
+  },
+  {
+   "name": "G2 residual at d = -3, first run",
+   "value": "0.02574",
+   "unit": "relative residual"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "kept log"
+ }
+}

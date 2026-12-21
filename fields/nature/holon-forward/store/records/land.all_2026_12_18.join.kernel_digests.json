@@ -1,0 +1,56 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.join.kernel_digests",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T18:47:05-06:00",
+  "says": "At the tip the committed kernels are kernel.wasm ce5ead1d, kernel_h8.wasm 91e5f2a6, kernel_h8e.wasm 46db2f11, kernel_h8e2.wasm 2e0149ed, kernel_h9.wasm caac018a, kernel_h9e.wasm e9f92e29 and kernel_dw.wasm 4134a5bc. The kernel.wasm line of pins1r, pins2, pins3, pins3p, pins4 and pinsl1 names 35fa0825, not ce5ead1d.",
+  "about": {
+    "what": "record",
+    "name": "the kernels and the main kernel's pins at the landing's tip"
+  },
+  "when": "Read from git on 2026-12-18 in the worktree /Users/macmini/CIRISHolon-wt/land-all-a, read-only; the commands' output is kept beside these records (landing_git_checks.txt). First eight hex digits; the log holds each sha256 in full. HAND-8's three kernels are the ones the replay and HAND8_RESULTS.md name. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d694599fcb4e6ce54012bf54146413e801c413665a25c6eebea5d1398fda1be"
+        },
+        "at": "study/forward/land.all_2026_12_18.join/evidence/landing_git_checks.txt"
+      },
+      "how": "sha256 of the seven committed kernel files and the kernel.wasm line of the six pins files at 9c3689e4"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f8c5ba8f4a4ff0a91f33e33631e7a699e06becca32511969ea57d4ed2ac06474"
+        },
+        "at": "study/forward/land.all_2026_12_18.join/evidence/landing_commit_messages.txt"
+      },
+      "how": "53e4faca: 'The pins*.sha256 kernel.wasm lines are not re-pinned (stale before this landing; owed through Linux CI).'"
+    }
+  ],
+  "wrong_if": "a kernel file at 9c3689e4 has another sha256, or one of the six pins files names ce5ead1d.",
+  "numbers": [
+    {
+      "name": "pins files whose kernel.wasm line names another kernel",
+      "value": "6",
+      "unit": "files",
+      "out_of": "6"
+    },
+    {
+      "name": "HAND-8 kernels with the sha256 the record names",
+      "value": "3",
+      "unit": "kernels",
+      "out_of": "3"
+    }
+  ]
+}

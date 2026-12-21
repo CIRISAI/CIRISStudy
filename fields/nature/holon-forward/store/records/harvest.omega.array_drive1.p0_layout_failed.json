@@ -1,0 +1,106 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.p0_layout_failed",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T12:11:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The clustering criterion for a coupling layout failed at 6 and at 7 clusters, so layout L1 stands with A-ORDER and A-FAR named as assumptions. Every cluster is far above its surrogates (z from 524 to 16,880) and the odd-block and even-block clusterings agree exactly (adjusted Rand index 1.000).",
+ "about": {
+  "what": "instrument",
+  "name": "ARRAY-DRIVE-1 layout rule (stake section 5 ii)"
+ },
+ "when": "ARRAY-DRIVE-1 pilot P0 on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven (arm C0): a free-running timing sensor on every one of 76 SMs, read on the wall timer on a 100 us grid; the source is one 100 ms load step on SMs 0 to 3. Ten kept blocks of 6 trials (60 kept trials), 15 blocks attempted. Stake frozen 2026-12-06 (V8); run 2026-12-07 under amendment 3 (the display server excepted, the power state read at the end of the pre-settle); amendments 1 and 2 were committed before the first block, and amendment 4 (a medium of its own, changing no line, arm, gate, floor or branch of the frozen stake) at 11:49:32, after block 8 was kept and before blocks 9 and 10 were retaken. The four void attempts of block 1 and blocks 1 to 9 were looked at before the commit, and that is disclosed; blocks 9 and 10 were retaken after the second look.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: **criterion failed at `k = 6` and `k = 7`: L1 stands**, A-ORDER and A-FAR named."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: (`z` from 524 to 16,880) and the odd-block and even-block clusterings agree exactly (adjusted Rand index `1.000`)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/p0/p0_commit.txt",
+     "at": "line 6"
+    }
+   },
+   "how": "the kept commit text prints: layout decision: criterion failed at k=6 and k=7: L1 stands, A-ORDER and A-FAR named"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ec0d813bb47a615d047e0d8be21a410ccf8792258212ace897eeed5d58bf409"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_commit.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8262e929674471b6e2c5d56e0e32580a2a115673344efa462f11814ef92114fc"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_commit.json"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "06424b22494cb3769b8266a3855cfbfbc9cde5300a18e5709c8d51f6d1d25aa9"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_blocks.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "lowest cluster z",
+   "value": "524",
+   "unit": "z"
+  },
+  {
+   "name": "highest cluster z",
+   "value": "16880",
+   "unit": "z"
+  },
+  {
+   "name": "adjusted Rand index, odd against even blocks",
+   "value": "1.000",
+   "unit": "pure number"
+  }
+ ]
+}

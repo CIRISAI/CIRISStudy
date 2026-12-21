@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a10_tongue_ladder.vs.amend10",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.owed_pump"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "1816fe5b673b2251a2a0b0e741e48005f7ed1b42",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND10.md",
+   "at": "line 33"
+  }
+ },
+ "clause": "amendment 10 section 3 with section 4: the tongue at 20 Hz, the ladder of locks, and plant P-S5",
+ "expected": "The tongue: drives from 18 to 22 Hz in steps of 0.2 Hz, 21 steps of 20 s and three with no drive; printed, the run of adjacent steps in which the largest line near f / 2 sits within 0.1 Hz of f / 2 at 5 times its floor or more. In kind, inside a tongue the answer stays at exactly f / 2 while f moves. The ladder of locks: nine drives and 1.03 times each. Then the pump on a candidate at 20 Hz against 23.8 Hz. Plant P-S5 must read its largest line within 0.1 Hz of 9.2 Hz and not of 10.2 Hz.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1816fe5b673b2251a2a0b0e741e48005f7ed1b42",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND10.md",
+    "at": "the rule's commit, 2026-12-09T14:50:04-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d94a51b063369d3871db04f7613e6c349cbbc016",
+    "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:12:44-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "amendment 10 plans 24 steps of the tongue, 20 of the ladder and the pump at 20 Hz, and correction 1 adds one capture of 120 s at 20.0 Hz; none has a record"
+ },
+ "state": "not_run",
+ "why": "Not found yet: any capture, kept file or report of it on any branch; the pump folder holds the first band of sweep D9, d9_show, the shakedown and limit_read.txt only (git log --all), and the first band's report lists it as owed. Whether a capture was made and not kept is not on record. Discovery: it would count as zero under amendment 2. Correction 1 says that when amendment 10 was committed its header's \"before any of its steps is read\" left out that seven steps of the first band had been printed to a log, and that the section 1 sentence its tongue rests on (\"a pattern that repeats every two drive periods\") does not fit the step's lines at multiples of 5 Hz."
+}

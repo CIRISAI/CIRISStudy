@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.base_sections.vs.s0_base",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.base_sections"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+   "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+   "at": "section 0, The base (lines 19 to 24)"
+  }
+ },
+ "clause": "Section 0: the base rebuilt by wat2wasm",
+ "expected": "The base's sources, taken from 2ecae604 by git archive and built with wat2wasm, give every section other than custom sections byte-equal to kernel_h8.wasm's at 2ecae604, whose sha256 91e5f2a6 the build checks.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+    "at": "line 14, the contract's own list of what had been seen: \"The base rebuilt by `wat2wasm` (section 0)\"; its commit message says \"rebuilt by wat2wasm with every non-custom section of the base byte-equal\". By the report's own word the outcome was known when the rule was committed, 2026-12-18T15:21:27-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca95cba01c94a86a4b7236e1ebbbdcf76f7ad751",
+    "path": "engine/kernel/psl/kernel_psl.wasm",
+    "at": "the commit that first reports the check by its byte counts, 2026-12-18T15:35:06-06:00; the contract is its ancestor. No earlier record of the rebuild is found"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "As the commit message of ca95cba0 reports: the seven non-custom sections equal (type 602 B, function 343, memory 6, global 1982, export 1398, code 58447, data 78531). Sealed after, because the contract lists the base's rebuild as already seen; nobody amended the rule. No build log is kept on the branch. Made again for this harvest on 2026-12-18 (evidence/recheck_build.txt, sha256 555c27a7012958ad7757de48cb1a65238a8442742e94fa170ab2d2d20e3bb286): build_psl.sh's steps by hand in a scratch folder, base from git archive 2ecae604, psl/ from ca95cba0, wat2wasm 1.0.41. There the seven sections came out equal with the same byte counts and kernel_h8.wasm's sha256 was 91e5f2a6."
+}

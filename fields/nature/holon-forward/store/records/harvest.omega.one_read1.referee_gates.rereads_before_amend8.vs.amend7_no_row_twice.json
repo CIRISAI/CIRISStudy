@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.rereads_before_amend8.vs.amend7_no_row_twice",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.rereads_before_amend8"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "79907863e16294084f2454e00a6ac0a7a322378f",
+   "path": "conformance/omega/ONE_READ1_AMEND7.md",
+   "at": "section 2.5, what stands of item 6"
+  }
+ },
+ "clause": "Amendment 7, section 2.5 (amendment 5, item 6): no row is read twice except under an amendment committed first",
+ "expected": "No row is read twice, except under an amendment committed alone that says what was seen.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "79907863e16294084f2454e00a6ac0a7a322378f",
+    "path": "conformance/omega/ONE_READ1_AMEND7.md",
+    "at": "frozen on main, 2026-12-09T10:01:16-06:00; the same words were in amendment 5 from 2026-12-08T08:05:55-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6195389b4341d982b5b8868665eba2d418c81b58",
+    "path": "conformance/omega/one_read1/TS_REREAD.md",
+    "at": "the rereads' commit, 2026-12-09T12:04:18-06:00, on omega/one-read1-hosts; amendment 7's commit is not its ancestor and is dated before it"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "\"No amendment was committed before them.\" The rows were read a second and a third time first; both replays equal the first read."
+}

@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.a2_ratio_drift_r2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report says the kappa-half ratios drift systematically from 1.0 at K = 10 to 0.81 at K = 1000.",
+ "about": {
+  "what": "model",
+  "name": "residual of the single-exponential closure"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. The same A2 rows, read by K. In the kept analyze.log the K = 10 ratios are 0.9701 (p = 0.5, a row seen before the freeze and not staked), 1.0309 (p = 0.3, staked) and 1.2101 (p = 0.15, staked): the report's \"1.0 (K=10)\" fits the first two and not p = 0.15, and the nearest to 1.0 below it is the unstaked row. The K = 1000 ratios are 0.811, 0.8136 and 0.8223, all staked. Within each p the ratio falls at every step of K. A2 passed inside its band of 0.5 to 2.0; the drift is inside the band.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 65"
+    }
+   },
+   "how": "the report says: - The κ½ ratios drift systematically from 1.0 (K=10) to 0.81 (K=1000). The single-exponential"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23671656641b4937614ccf3bb8f81bff179257693a3d016c1f34cc19cafb367c"
+    },
+    "at": "conformance/baryo/t5/analyze.log, lines 6-20"
+   },
+   "how": "the kept file analyze.log, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "ratio at K = 10, p = 0.5 (seen, not staked)",
+   "value": "0.9701",
+   "unit": "ratio"
+  },
+  {
+   "name": "ratio at K = 10, p = 0.3 (staked)",
+   "value": "1.0309",
+   "unit": "ratio"
+  },
+  {
+   "name": "ratio at K = 10, p = 0.15 (staked)",
+   "value": "1.2101",
+   "unit": "ratio"
+  },
+  {
+   "name": "ratio at K = 1000, p = 0.5",
+   "value": "0.811",
+   "unit": "ratio"
+  },
+  {
+   "name": "ratio at K = 1000, p = 0.3",
+   "value": "0.8136",
+   "unit": "ratio"
+  },
+  {
+   "name": "ratio at K = 1000, p = 0.15",
+   "value": "0.8223",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

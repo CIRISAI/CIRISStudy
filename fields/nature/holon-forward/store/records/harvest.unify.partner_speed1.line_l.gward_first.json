@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.gward_first",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:36:31-06:00",
+ "harvested": "2026-12-18",
+ "says": "On the first run G-WARD read GREEN: K1 = -d kappa 1 and K2 = d^2 kappa 1 at q = 0 over 200 points and 3 axes (1,200 checks), worst 1.430e-7 against the bar 1e-6.",
+ "about": {
+  "what": "instrument",
+  "name": "tier PSL, kernel_psl.wasm 0732b654, line L's fork of HAND-8's F3 light tier"
+ },
+ "when": "The first run, 2026-12-18T21:36Z, under the contract as committed (SPEC_PARTNER_SPEED_L at 60041322, no amendment in force): kernel_psl.wasm 0732b654 (ca95cba0), host psl_gates.mjs and pins_psl.json at 79c03f48, the referee's atan2 being bk_trig::atan2_k; form F3 at lambda = 1; node v26.3.0, nice 19, one thread, on the processor (the frozen stake places line L on the card). Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+     "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+     "at": "line 9"
+    }
+   },
+   "how": "the report says: G-WARD: K1 = -d kappa 1 and K2 = d^2 kappa 1 at q = 0, 200 points x 3 axes (1200 checks), worst 1.430e-7 against 1e-6: GREEN"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "harvest.unify.partner_speed1.line_l.pward_first"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f22d5eee39c573714d75c7447c3d081e3781a7a4b1cddd23306fb117f06e795b"
+    },
+    "at": "CIRISAI/CIRISHolon e046dfc90f8d97a0c91d2391b0b9126c0d157b4e conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt"
+   },
+   "how": "the kept log"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "worst entry",
+   "value": "0.000000143",
+   "unit": "entry"
+  },
+  {
+   "name": "bar",
+   "value": "0.000001",
+   "unit": "entry"
+  },
+  {
+   "name": "checks",
+   "value": "1200",
+   "unit": "checks"
+  }
+ ],
+ "native": {
+  "id": "G-WARD"
+ }
+}

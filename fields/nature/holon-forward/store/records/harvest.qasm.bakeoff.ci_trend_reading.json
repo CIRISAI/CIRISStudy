@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.ci_trend_reading",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-09-19T09:24:02-05:00",
+ "harvested": "2026-12-18",
+ "says": "The report concludes that a lead which widens with size while its scatter narrows is the algorithm's and not the draw's.",
+ "about": {
+  "what": "instrument",
+  "name": "holon flat-sampler Clifford path against stim, single shot"
+ },
+ "when": "The report's reading of the CI run's trend; no rule of the prereg stakes it and no run tests it. Random Clifford circuits of depth 20 n over {x, z, h, s, sdg, cx}, n in {64, 128, 256, 512, 1024, 2048, 4096}, every qubit measured; K = 5 circuits per size (seeds 1000 + n + 100 k), medians of 5 repetitions per circuit; engine-only timing, holon clifford-sample against stim.TableauSimulator.do, stim 1.16.0, single shot. BAKEOFF_PREREG.md as frozen at b8315002, no amendment in force. The prereg says it does not test correctness, the magic tier, or stim's absolute speed on other hardware. CI dispatch 35448424648 of bakeoff.yml (ubuntu-latest), the venue the prereg calls citable. Kept as the JSON artifact only; the run's printed log and its verdict line are not found yet in the repository (searched git log --all for conformance/qasm/bakeoff* and the tree at fd430a56; the Actions log itself was not read). The JSON records a one-minute load average of 1.57.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01095861a2c9eab24735ea86af6e125080e67e73",
+     "path": "conformance/qasm/QASM_SUITE.md",
+     "at": "line 50"
+    }
+   },
+   "how": "the report says: the signature of a lead that is the algorithm's and not the"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.qasm.bakeoff.ci_trend"
+   }
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "ci_trend_reading"
+ }
+}

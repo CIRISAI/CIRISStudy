@@ -1,0 +1,19 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "contact.f3a.g6.result.link.affl.corrects.forcedthree_docstring",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "contact.f3a.g6.result.affl"
+ },
+ "relation": "corrects",
+ "to": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+   "path": "lean/CIRISHolon/ForcedThree.lean",
+   "at": "lines 30-33, the docstring of kick_proportional_is_turn"
+  }
+ },
+ "because": "The docstring says the frame 'is the driven frame at setting m exactly when the kick is proportional to its own mode, d = (m - 1) k'; the new result, affine_kick_iff in the library, says on the walk an affine kick turns 'exactly when c is a sign kick and D is its sign pattern times m', so a non-proportional kick (D = (1,1,-1) m, c = (0,16,16)) is the turn. The walk's turns add angles, so the docstring's universal words cover it and fail there; the theorem (one direction) is not corrected. The docstring is unchanged at d392d0a4. The new record is written from the F3a read (d392d0a4, run 1 of the Lean rules; CI's run 2 owed), reviewed by no person; the old one is taken as generated, not re-checked."
+}

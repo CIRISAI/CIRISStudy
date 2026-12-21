@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a1_g2_frame_resolved.vs.g2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a1_g2_frame_resolved"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+   "path": "conformance/unify/LORENTZ3_STAKE.md",
+   "at": "section 5, G2"
+  }
+ },
+ "clause": "G2, Ward",
+ "expected": "The Ward residual at rounding, <= 1e-12, on frame_list() and beat_list(), and the frame-resolved residual with the gauge convention of section 3, <= 1e-12. Pure-gauge factorisation: the longitudinal part of a general covariant-gauge photon contributes to A - B_j nothing above 1e-6 at mu = 0.2 on the beat.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+    "path": "conformance/unify/LORENTZ3_STAKE.md",
+    "at": "the rule on record at 2026-12-02T16:06:08-06:00; this commit is an ancestor of every commit below on the one line of history that holds these files (481 of 680 refs hold it; the others hold neither rule nor result)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ddd84329f6c360cb6078978a040c32412cfb025f",
+    "path": "conformance/unify/LORENTZ3_AMEND1.md",
+    "at": "the reading, first on record 2026-12-02T16:19:55-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "unfinished",
+ "why": "Only the frame-resolved residual is reported (6.8e-16 and 1.3e-15, inside 1e-12). The plain residual on the frame and the beat is not reported in this run's documents, and the pure-gauge factorisation needs the beat integral, which gave no reading; no record of it was found on any branch on 2026-12-18."
+}

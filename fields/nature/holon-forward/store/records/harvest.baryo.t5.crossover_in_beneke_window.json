@@ -1,0 +1,82 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.crossover_in_beneke_window",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report says the crossover it measured is in the same window as Beneke et al.'s intermediate regime of 5e11 to 1e13 GeV.",
+ "about": {
+  "what": "world",
+  "name": "the crossover location against Beneke et al.'s intermediate regime"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. From the report's crossover section. kappa90 is 6 to 120 times below the BDR edge in 14 of 15 rows; the fifteenth killed A3. kappa is turned into M1 through kappa = 5.9e11 GeV / M1, which the report says has an O(1) prefactor uncertainty. The report's half-on M1 runs from about 1.5e12 GeV (K = 10, p = 0.15) to 2.5e13 GeV (K = 1000, p = 0.5), so its upper end lies above 1e13 GeV; \"the same window\" is the report's wording. arXiv:1007.4783.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 50"
+    }
+   },
+   "how": "the report says:   weaker\"). It is also in the same window as Beneke et al.'s (1007.4783) intermediate regime of"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 51"
+    }
+   },
+   "how": "the report says:   5×10¹¹–10¹³ GeV."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 47"
+    }
+   },
+   "how": "the report says:   M1 ≈ 1.5×10¹² (K=10, p=0.15) to 2.5×10¹³ GeV (K=1000, p=0.5). BDR's criterion puts the"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "Beneke et al.'s intermediate regime, low",
+   "value": "500000000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "Beneke et al.'s intermediate regime, high",
+   "value": "10000000000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "M1 where flavour effects are half on, lowest",
+   "value": "1500000000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "M1 where flavour effects are half on, highest",
+   "value": "25000000000000",
+   "unit": "GeV"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

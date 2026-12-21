@@ -1,0 +1,14 @@
+{
+  "spec": "ciris/study/0",
+  "type": "link",
+  "id": "land.all_2026_12_18.join.kernel_digests.qualifies.wc_s3_2",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "from": {
+    "record": "land.all_2026_12_18.join.kernel_digests"
+  },
+  "relation": "qualifies",
+  "to": {
+    "record": "engine.kernel.wc.s3_2"
+  },
+  "because": "The older record says 'Only the kernel.wasm lines of the pins*.sha256 files change.' The landing's commit 53e4faca says 'The pins*.sha256 kernel.wasm lines are not re-pinned (stale before this landing; owed through Linux CI)': on the landing the kernel changed and those lines did not."
+}

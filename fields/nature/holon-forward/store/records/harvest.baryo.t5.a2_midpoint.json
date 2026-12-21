@@ -1,0 +1,90 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.a2_midpoint",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "Arm A2: on the 13 staked rows the measured crossover midpoint kappa-half was 0.81 to 1.21 times the Zeno-leak closure prediction ln2*kappa0, inside the band 0.5 to 2.0. The two rows seen before the freeze, not staked, gave 0.97 and 0.84. The report scores it PASS.",
+ "about": {
+  "what": "model",
+  "name": "midpoint kappa-half of the flavour crossover"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. A2 rows: Delta-epsilon = 0, p in {0.5, 0.3, 0.15} x K in {10, 30, 100, 300, 1000}; the two rows p = 0.5 at K = 10 and 100 were seen before the freeze and are reported, not staked. kappa-half by a 61-point log grid from 1e-4 to 1e4 plus root finding on f = 0.5. Conjunctive rule. The report says the plan was frozen first; git cannot show it.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 32"
+    }
+   },
+   "how": "the report says: 0.5 ≤ ratio ≤ 2.0 | 0.81–1.21 (the 2 seen rows: 0.97, 0.84) | **PASS** |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23671656641b4937614ccf3bb8f81bff179257693a3d016c1f34cc19cafb367c"
+    },
+    "at": "conformance/baryo/t5/analyze.log, lines 2 and 6-20"
+   },
+   "how": "the kept file analyze.log, first on record in ca2c8cba"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "81f965999c306654aaa092c3fe3e210cde545921502753ce2beab8314039a17c"
+    },
+    "at": "conformance/baryo/t5/verdicts.json, key A2"
+   },
+   "how": "the kept file verdicts.json, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "kappa-half / prediction, smallest staked row (p = 0.5, K = 1000)",
+   "value": "0.811",
+   "unit": "ratio",
+   "low": "0.5",
+   "high": "2.0"
+  },
+  {
+   "name": "kappa-half / prediction, largest staked row (p = 0.15, K = 10)",
+   "value": "1.2101",
+   "unit": "ratio",
+   "low": "0.5",
+   "high": "2.0"
+  },
+  {
+   "name": "staked rows in band",
+   "value": "13",
+   "unit": "rows",
+   "out_of": "13"
+  },
+  {
+   "name": "seen row p = 0.5, K = 10",
+   "value": "0.9701",
+   "unit": "ratio"
+  },
+  {
+   "name": "seen row p = 0.5, K = 100",
+   "value": "0.8428",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

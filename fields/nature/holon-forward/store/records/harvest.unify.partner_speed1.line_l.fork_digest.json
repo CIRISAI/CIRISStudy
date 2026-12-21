@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.fork_digest",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:35:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The committed kernel fork of tier PSL, kernel_psl.wasm, has sha256 0732b654c678851bddff26b91c34c3cfac0b0be91421d6afbe9996dc6107df91 and is 144,141 bytes; both gate runs name this digest, and the blob is unchanged from ca95cba0 to the branch tip.",
+ "about": {
+  "what": "instrument",
+  "name": "tier PSL, kernel_psl.wasm 0732b654, line L's fork of HAND-8's F3 light tier"
+ },
+ "when": "Commit ca95cba0 (2026-12-18T15:35:06-06:00). The digest and size were read again from git for this record (git cat-file) and agree; the build was not made again. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8136dd892ffd9522eddf365e89b7587f43e1eaa411c5e36d08e518692577f765"
+    },
+    "at": "study/forward/harvest.unify.partner_speed1.line_l/evidence/line_l_commit_messages.txt line 17 (git log of unify/partner-lineL, the commits' own words)"
+   },
+   "how": "the report says: kernel_psl.wasm sha256 0732b654c678851bddff26b91c34c3cfac0b0be91421d6afbe9996dc6107df91, tier PSL"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+     "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+     "at": "line 1"
+    }
+   },
+   "how": "the report says: tier PSL gates, first run: kernel_psl.wasm 0732b654 (ca95cba0)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0732b654c678851bddff26b91c34c3cfac0b0be91421d6afbe9996dc6107df91"
+    },
+    "at": "CIRISAI/CIRISHolon ca95cba01c94a86a4b7236e1ebbbdcf76f7ad751 engine/kernel/psl/kernel_psl.wasm"
+   },
+   "how": "the kernel itself, its digest taken from the git blob"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "size",
+   "value": "144141",
+   "unit": "bytes"
+  }
+ ],
+ "native": {
+  "id": "kernel_psl.wasm"
+ }
+}

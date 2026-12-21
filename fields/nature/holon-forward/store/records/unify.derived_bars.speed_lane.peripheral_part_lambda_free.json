@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.derived_bars.speed_lane.peripheral_part_lambda_free",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The proposal states, and proves in prose only, that for 0 < lambda < 2 the beat channel's eigenvectors of modulus one are exactly those block-diagonal in every hop's sectors and carried by the beat's unitary, so they do not see lambda. Then F(t) is a lambda-free quasi-periodic part plus a remainder that decays, and the mean over beats of the beat-end fidelity, Fbar(k1), is the squared norm of the start's projection onto the fixed set: a closed form with no lambda, no window and no T.",
+ "about": {
+  "what": "model",
+  "name": "the beat channel Phi = D_15 Ad_15 ... D_1 Ad_1 on the fresh-reader schedule"
+ },
+ "when": "A proposal for the research lead on branch lean/derived-bars at af120c07 (from 1fff8951); it edits no stake. Sections 1 to 10 and the Lean carry one review's fixes (c8c1e396), section 11 another's (ac312b7a), and section 12 the review recorded in its Review part; the document names no reviewer. Not ruled by the research lead. DerivedBars.lean is unchecked: Lean is not on this machine. Inputs: (F1) a Schur multiplier with factors of modulus at most one does not expand the Hilbert-Schmidt norm, and (F2) a contraction and its adjoint have the same fixed points, both called standard and not proved in Lean; read_factors and crossing_lost in Lean, unchecked; the mean ergodic theorem. The Lean statement of this written at ac312b7a is withdrawn as not well formed; it stands in the markdown only.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "be8fc29759fd4c209898c6b9d334ae0ac32d83eefeeebe902d5132a7ac6a1ab1"
+    },
+    "at": "conformance/unify/DERIVED_BARS.md at af120c07, section 12, parts 1 and 2"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3bd12258a3435cdb2abe052dafdf804a0508b6166bc3101efd6abeece8cffa50"
+    },
+    "at": "lean/CIRISHolon/DerivedBars.lean at af120c07"
+   },
+   "how": "unchecked; no Lean on this machine"
+  }
+ ],
+ "wrong_if": "A matrix with a cross-sector entry at some hop is an eigenvector of modulus one, or C1's levels move with lambda beyond rounding.",
+ "native": {
+  "id": "DERIVED_BARS.md section 12, parts 1 and 2"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a2_g9.vs.g9",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a2_g9"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "d26d88b3a334abe077ec5285e6c16c1fff161660",
+   "path": "conformance/unify/LORENTZ3_AMEND2.md",
+   "at": "What replaces it: \"Gate added, **G9**\""
+  }
+ },
+ "clause": "G9, added by amendment 2: R1, R2 and R5 hold",
+ "expected": "The time-domain reference equals the single-frame code (R1), satisfies the aliasing identity for three equal frames (R2), and the closed form used equals the reference to 1e-10 on every list (R5).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d26d88b3a334abe077ec5285e6c16c1fff161660",
+    "path": "conformance/unify/LORENTZ3_AMEND2.md",
+    "at": "lines 21 to 23: R1 and R2 are reported in the commit that adds the gate, 2026-12-02T18:26:44-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "43a5b8cd74ca635bdb8e38cb3451e704855b92d4",
+    "path": "engine/crates/holon-unify/tests/lorentz3_ref.rs",
+    "at": "the reference and its tests R1 and R2 were committed 2026-12-02T18:25:09-06:00, before the gate was written"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Added by the stake's author (the amendment names no person) on 2026-12-02, after the three-equal-frames certificate failed, on the ground that only a closed form equal to the time-domain definition may be used. R1 is 7.6e-16 and R2 1.2e-14; R5 is given as asserted at 1e-10 with no value. The gate was written with R1 and R2 already read, so it is sealed after and tentative."
+}

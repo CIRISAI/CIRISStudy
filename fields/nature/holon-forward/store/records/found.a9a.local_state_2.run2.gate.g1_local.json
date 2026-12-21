@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run2.gate.g1_local",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "G1-local is RED: LocalState.lean elaborates with 0 errors and 5 sorry (41 s wall). Plant P-G1 is convicted: the draft reports 31 sorry.",
+ "about": {
+  "what": "instrument",
+  "name": "A9a gate G1-local"
+ },
+ "when": "Written 2026-12-19 at the second pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, read the gates, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fb6aedd9372bf6333c1088663db56c2b5bb602c9",
+     "path": "conformance/unify/a9a_local_state/logs/g1_local.log",
+     "at": "whole file"
+    }
+   },
+   "how": "run_gates.sh"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fb6aedd9372bf6333c1088663db56c2b5bb602c9",
+     "path": "conformance/unify/a9a_local_state/logs/pg1_draft.log",
+     "at": "whole file"
+    }
+   },
+   "how": "run_gates.sh"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 7, G1"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

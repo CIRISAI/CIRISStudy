@@ -1,0 +1,91 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.a5.omitted_bound.definition.thing",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The thing bounded is one real number per step j, hhat_j = sqrt(R̂_j Ĉ_j), an upper bound on the operator norm of the normalized nonnegative orbit majorant M_j from layer j to the new destinations of layer j+1 (pair_depth.mjs:54); it is the majorant, not the kernel's signed block. It is a bound on the SET (every unordered label pair, both edge kinds: tag (1+|Q|)/V and spectator |Q|/V), not on one pair alone: the lone pair gives h_0 = 0.090512 at n = 1 and the set gives 0.129987 at n = 2 (N = 3, L = 12); at the A4a boxes the set is the at most 20 sampled labels and the other N-20 walkers enter only through the binomial population tail. Everything is stated without a state (A11's state belongs to A6). The readers are sigma_x, sigma_y, sigma_z on the tag spin, each at derivative order r = 0, 1, 2, inserted once at the end of one beat outside the many-walker state; each of the nine components is c*(12 beats)^r with c = B + tail, as collective_boxes.mjs:72 forms it; the forced kept reader inside the state (ReadStack/KeptLeak) is named as dropped and unowed.",
+ "about": {
+  "what": "model",
+  "name": "hhat_j, the count bound on the pair-transfer orbit majorant, its set, its readers and its edges"
+ },
+ "when": "Written 2026-12-19 by the forward study from its own stake draft 2, conformance/unify/A5_OMITTED_BOUND_STAKE.md at commit 22ee86f9 (local, not pushed, not frozen). Three adversarial agents read draft 1; no person has reviewed the stake, draft 2 or this record, and draft 2 waits on the research lead's reading before freeze. Nothing has been run under the stake. The binomial tail is taken as generated, not re-checked. The numbers 0.090512 and 0.129987 are the stake's own enumerations at draft time, unreviewed. Relational misfits: what is bounded for one pair alone (the lone-pair h_0) and what for the set (the summed majorant) are kept apart; nothing here bounds the nine components jointly except the provenance gate G-JOINT and the readers' Euclidean joint, which is the author's unreviewed step.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "22ee86f9b41f606b171ac50cd37a6e7165d5fe8e",
+     "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+     "at": "lines 118-164, section 2, The thing studied, and its edges"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "22ee86f9b41f606b171ac50cd37a6e7165d5fe8e",
+     "path": "engine/kernel/pair_depth.mjs",
+     "at": "lines 22-79 (majorant, edge weights, six trials from x = 1)"
+    }
+   },
+   "how": "read as code"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "22ee86f9b41f606b171ac50cd37a6e7165d5fe8e",
+     "path": "engine/kernel/collective_boxes.mjs",
+     "at": "lines 58-72"
+    }
+   },
+   "how": "read as code: components formed as (error+trunc+tail)*(12 beats)^r"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "22ee86f9b41f606b171ac50cd37a6e7165d5fe8e",
+     "path": "engine/kernel/collective.mjs",
+     "at": "lines 19-21 (readers), 260-262 and 321-324 (stopping rule, trunc)"
+    }
+   },
+   "how": "read as code"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s2"
+   },
+   "how": "the majorant orbit matrix and the Duhamel product that hhat_j is fed into; the domination of the kernel's block by the majorant is s2's prose. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_collective1.s2"
+   },
+   "how": "the uniform tagged source, the only source the bound covers (the 'without a state' start). Taken as generated, not re-checked."
+  }
+ ],
+ "numbers": [
+  {
+   "name": "h_0 lone pair (n = 1)",
+   "value": "0.090512",
+   "unit": "1"
+  },
+  {
+   "name": "h_0 set (n = 2, N = 3, L = 12)",
+   "value": "0.129987",
+   "unit": "1"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "unify.hand8.land.kernels_rebuild",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "reported",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T16:41:28-06:00",
+  "says": "The commit messages of land/hand8 say HAND-8's three kernels rebuild byte for byte from the branch with wasm-tools 1.264.0: kernel_h8.wasm 91e5f2a6 by build_h8.sh, kernel_h8e2.wasm 2e0149ed by build_h5e.sh, and kernel_h8e.wasm 46db2f11 by build_h5e.sh with the earlier fragment, all from the frozen base src_fork499/.",
+  "about": {
+    "what": "instrument",
+    "name": "HAND-8's three kernels and their builders on land/hand8"
+  },
+  "when": "As the commits a86ed51f and 546bb73b say, on macOS with a stand-in for GNU realpath -m. No build log is committed, and the rebuild was not made again for these records. The committed kernels' sha256 were read from git and are the three named. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fe46f1eb9d884db414da015b3544748fec1d6705fd89b52299b268358b63f249"
+        },
+        "at": "study/forward/unify.hand8.land/evidence/land_hand8_commit_messages.txt"
+      },
+      "how": "a86ed51f: 'HAND-8's three kernels, rebuilt from this commit with wasm-tools 1.264.0 ..., each byte for byte'"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d694599fcb4e6ce54012bf54146413e801c413665a25c6eebea5d1398fda1be"
+        },
+        "at": "study/forward/unify.hand8.land/evidence/landing_git_checks.txt"
+      },
+      "how": "sha256 of the three committed kernel files at land/hand8 and at the landing's tip"
+    }
+  ],
+  "wrong_if": "a rebuild from a86ed51f with wasm-tools 1.264.0 gives a kernel with another sha256.",
+  "numbers": [
+    {
+      "name": "kernels said to rebuild byte for byte",
+      "value": "3",
+      "unit": "kernels",
+      "out_of": "3"
+    }
+  ]
+}

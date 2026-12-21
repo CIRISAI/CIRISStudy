@@ -1,0 +1,63 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.a5c_blind",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-07T13:52:42-06:00",
+ "harvested": "2026-12-18",
+ "says": "Amendment 5's correction concludes that every pair's period sits within 0.14 of a whole number of timer steps, the read's blind region by amendment 5's sampling arithmetic: the pilot's sensors were tuned, by accident, to where a wall-timer read responds least.",
+ "about": {
+  "what": "instrument",
+  "name": "ARRAY-DRIVE-1 placed timing array (holon-gpu, one sensor kernel per SM)"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 5's correction, 2026-12-07, on the corrected periods of 36 pairs in 27 kept pilot trials; the arithmetic is amendment 5 section 3 (a loop of period T read by a counter of step q is blind to small changes of T where T / q is near a whole number). No sweep has tested that arithmetic on the card.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND5_CORRECTION.md",
+     "at": "line 19"
+    }
+   },
+   "how": "the report says: every pair's period sits within `0.14` of a whole number of timer steps"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND5_CORRECTION.md",
+     "at": "line 20"
+    }
+   },
+   "how": "the report says: 3's arithmetic that is the read's blind region. The pilot's sensors were tuned, by accident, to where a wall-timer"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND5_CORRECTION.md",
+     "at": "line 21"
+    }
+   },
+   "how": "the report says: read responds least"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "distance of every period from a whole number of timer steps, at most",
+   "value": "0.14",
+   "unit": "wall-timer steps"
+  }
+ ]
+}

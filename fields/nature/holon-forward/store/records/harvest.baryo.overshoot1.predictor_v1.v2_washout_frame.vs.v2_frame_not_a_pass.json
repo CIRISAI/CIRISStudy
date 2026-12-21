@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_washout_frame.vs.v2_frame_not_a_pass",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.v2_washout_frame"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+   "path": "conformance/baryo/overshoot1/V2_PLAN.md",
+   "at": "line 62"
+  }
+ },
+ "clause": "if n = 1 fails and another fixed frame closes, that is not a pass",
+ "expected": "The alternative frames are run on the banked curves only, as a finding about what the frame is, never as a pass. If n = 1 fails and another fixed frame closes, that is NOT a pass: the finding is reported (which frame, by how much). [The rule's last words, 'and I stop', are compared apart.]",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+    "path": "conformance/baryo/overshoot1/V2_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+    "path": "conformance/baryo/OVERSHOOT1_NOTE.md"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "a rule about what is done after the run, not about a run"
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Sealed before by ancestry: the plan's commit 54c46dbc (2026-11-29T14:37:33-06:00) is an ancestor of 78b5286a (2026-11-29T14:39:04-06:00), the first commit on any branch that holds the note's section on v2; 91 seconds apart, so the history shows the order of the commits and no more. The note heads the part 'a finding, not a pass', says it was run on the banked curves only, names the frame (one tick per unit of integrated washout) and by how much (3.2 %, 0.99 to 1.47), and says 'this is not a prediction'. The stop that the same sentence promises is compared apart, to the record fourth_form_staked. A rule about how a result is reported, so no effect is given."
+}

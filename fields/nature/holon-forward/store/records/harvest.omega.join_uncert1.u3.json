@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.join_uncert1.u3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "says": "U3 holds: the sampled fraction 0.5085 differs from the nonlinear paper figure 0.505 by 0.0035, inside the bar of 0.02.",
+ "about": {
+  "what": "instrument",
+  "name": "join_uncert1: the sampled fraction against the nonlinear paper figure"
+ },
+ "when": "JOIN-UNCERT-1 (campaign 56), run on record 2026-12-02 under JOIN_UNCERT1_STAKE.md as frozen that day; no amendment on any branch. The sampled model is the power law |A| ~ kappa^0.85 about the banked fixed point n0 = 1.68561e4 of FRAME-JOIN-1 (r0 = 1.92861); the walk is not re-run per draw. SplitMix64 seed 2026120201, 100000 draws. y_tau and d are each drawn at a placeholder 15 % (a bracket from FRAME_JOIN1_STAKE.md, not a measurement), eta at 0.6536 %, H0 at 0.80 % and Omega_Lambda at 1.07 %, independent Gaussians, Planck's correlation of about 0.9 not applied; c, the exponent p, K, v, g* and h are held fixed. One run.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/JOIN_UNCERT1_RUN.txt",
+     "at": "line 21"
+    }
+   },
+   "how": "the run text says: U3: sampled fraction 0.5085, nonlinear paper figure 0.505, difference 0.0035 (bar 0.02): holds (first on record at ae08ebdd)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c259a84135bbe20508f2f8f31fda77daed404d329936d54749e371671b9efc3b"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/JOIN_UNCERT1_RUN.txt"
+   },
+   "how": "the kept run text, the only log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "sampled fraction",
+   "value": "0.5085",
+   "unit": "fraction of draws",
+   "low": "0.485",
+   "high": "0.525"
+  },
+  {
+   "name": "nonlinear paper figure",
+   "value": "0.505",
+   "unit": "fraction"
+  },
+  {
+   "name": "difference",
+   "value": "0.0035",
+   "unit": "fraction"
+  },
+  {
+   "name": "bar",
+   "value": "0.02",
+   "unit": "fraction"
+  }
+ ],
+ "native": {
+  "id": "JOIN-UNCERT-1 run text",
+  "label": "run text"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.prereg_order_claim",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-09-19T09:04:09-05:00",
+ "harvested": "2026-12-18",
+ "says": "The prereg says it was committed before the harness was changed and before any run under it.",
+ "about": {
+  "what": "record",
+  "name": "BAKEOFF_PREREG.md, its own account of the order of work"
+ },
+ "when": "Git shows the order of the commits: the freeze b8315002 (2026-09-19 09:04:09 -05:00, author and commit time the same) touches only BAKEOFF_PREREG.md and is the parent of 05aacdff (09:08:06), which holds the harness change (bakeoff.py, 54 lines), the log, the JSON, the QASM_SUITE.md paragraph and the STANCE.md edit together, 3 minutes 57 seconds later. When the harness was edited and when the local run started are not found yet: the log and the JSON carry no time, and git log --all for conformance/qasm/bakeoff* holds no earlier commit of the changed harness or of a five-circuit result. The kept JSON's timings sum to 50.3 s, so a run after the freeze fits in the interval; nothing on record shows that it was made there. The session the commit names (claude.ai/code/session_011FKZfyypAJ9btMFyrjrkxk) was not read. For the CI run the order is shown: GitHub Actions has it created 2026-09-19T14:20:17Z, sixteen minutes after the freeze.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b831500200687139bc3215ad2cf43ca783390483",
+     "path": "conformance/qasm/BAKEOFF_PREREG.md",
+     "at": "line 3"
+    }
+   },
+   "how": "the report says: *Written 2026-09-19, committed BEFORE the harness is changed and before any run under it."
+  }
+ ],
+ "numbers": [
+  {
+   "name": "time from the freeze commit to the local result commit",
+   "value": "237",
+   "unit": "s"
+  },
+  {
+   "name": "sum of the kept timings of the local run",
+   "value": "50.3",
+   "unit": "s"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "prereg_order_claim"
+ }
+}

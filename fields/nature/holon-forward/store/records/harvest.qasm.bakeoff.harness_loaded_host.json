@@ -1,0 +1,92 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.harness_loaded_host",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-09-19T09:08:06-05:00",
+ "harvested": "2026-12-18",
+ "says": "The harness prints, beside the load average, that a CI runner is about 0 and that a loaded host is not the citable venue. The local run's kept JSON records load averages of 0.08, 0.23 and 0.80 over one, five and fifteen minutes.",
+ "about": {
+  "what": "instrument",
+  "name": "bake-off harness bakeoff.py, local venue"
+ },
+ "when": "The harness reads os.getloadavg() once before the first circuit, prints the one-minute figure and keeps all three in the JSON. Neither the prereg nor the harness sets a number above which a host is 'loaded'; the prereg asks only that a local run's load average be printed. A fifteen-minute figure of 0.80 beside a one-minute figure of 0.08 says the host was busier in the quarter hour before the run than when it started; what was running is not found yet. The kept JSON's timings sum to 50.3 s (5 repetitions of each median, both engines), with no load read at the end. Random Clifford circuits of depth 20 n over {x, z, h, s, sdg, cx}, n in {64, 128, 256, 512, 1024, 2048, 4096}, every qubit measured; K = 5 circuits per size (seeds 1000 + n + 100 k), medians of 5 repetitions per circuit; engine-only timing, holon clifford-sample against stim.TableauSimulator.do, stim 1.16.0, single shot. BAKEOFF_PREREG.md as frozen at b8315002, no amendment in force. The prereg says it does not test correctness, the magic tier, or stim's absolute speed on other hardware.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "05aacdff2a519d306e3bb96bc04d0a4744426c9a",
+     "path": "conformance/qasm/bakeoff_local_2026-09-19.log",
+     "at": "line 1"
+    }
+   },
+   "how": "the report says: load average 0.08 (a CI runner is ~0; a loaded host is not the citable venue)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "05aacdff2a519d306e3bb96bc04d0a4744426c9a",
+     "path": "conformance/qasm/bakeoff_results.json",
+     "at": "line 8"
+    }
+   },
+   "how": "the report says: 0.8046875"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ae5900f580576f20333294eb7f25eb24cc107e201b2383254ec05fc89d8142e1"
+    },
+    "at": "conformance/qasm/bakeoff_local_2026-09-19.log"
+   },
+   "how": "the kept log of the local run; its seven size rows agree with bakeoff_results.json at the same commit to the three places printed (checked by code)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "154310c3c4e49faee85f41ba61badc890c228ca1612c5ce39683fe12a9cf1c94"
+    },
+    "at": "conformance/qasm/bakeoff_results.json"
+   },
+   "how": "the kept JSON of the local run: 35 circuits, seeds as staked; mean, worst and spread recomputed from the per-circuit ratios agree (checked by code)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "load average, one minute",
+   "value": "0.08",
+   "unit": "load"
+  },
+  {
+   "name": "load average, five minutes",
+   "value": "0.23",
+   "unit": "load"
+  },
+  {
+   "name": "load average, fifteen minutes",
+   "value": "0.80",
+   "unit": "load"
+  },
+  {
+   "name": "sum of the kept timings",
+   "value": "50.3",
+   "unit": "s"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "harness_loaded_host"
+ }
+}

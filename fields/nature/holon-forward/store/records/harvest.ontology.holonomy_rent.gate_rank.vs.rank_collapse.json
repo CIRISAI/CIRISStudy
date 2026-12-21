@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.ontology.holonomy_rent.gate_rank.vs.rank_collapse",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.ontology.holonomy_rent.gate_rank"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISOntology",
+   "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+   "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+   "at": "section 6 item 3, line 329"
+  }
+ },
+ "clause": "6.3: numerical rank collapse",
+ "expected": "Any cell with sv_min/sv_max below 1e-13 is dropped as ungauged and reported as dropped with its count, never silently.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+    "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+    "at": "the freeze commit, 2026-07-27T20:54:50-05:00; it holds this file alone and is an ancestor of the result's first commit on every branch that holds the result (git merge-base --is-ancestor; git log --all)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "8f04a32c065c4f187c99abe691ccda78e3dca86e",
+    "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+    "at": "the result's first commit on any branch, 2026-07-27T21:15:04-05:00, which also first holds the three scripts and the raw JSON"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "The rule asks for a count and the report gives one, 0. Coverage: the kept JSON carries the ratio for 1296 cells, the 72 deterministic series (arm, dosing and q) at 18 depths; the 28 stochastic series, 504 cells holding means over 64 realizations, carry none, so no realization of the stochastic arm was checked."
+}

@@ -1,0 +1,100 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.line_c2.choice.gates_and_plants",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18T20:07:18-06:00",
+ "says": "Ten gates, each with a planted fault it must convict: G-FORK (digest 3b92a917 exact; plant kernel 410c2a81); G-TURN (sectors 62, 1, 1 and phases 0, +-2 theta_h distinct at the three strengths; plant theta_h = pi/2); G-WORD (every word of every column, kernel against double-double, within b_w; plant hops 0 and 1 swapped); G-REPLAY-R1 (the map path's -ln F(171), Delta_L and least F against read 1's kept numbers for both pairs; plants: the shift left out, strength 0.90, the shift the wrong way); G-CONTR (a Cholesky factor of (1 + s_c) - M^T M at each of the five read maps; plant weights 2 and -1); G-RESID (A y and E y within bar; plant A^+ transposed); G-FIX0 (hops off, plane at place 6, no shift: p = 3,846 exact, Fbar and X in closed form; plants: reads at places 6 and 8, the zero class left out of A^+); G-SHIFT (every place moved by 2 leaves Fbar and tau unchanged; plant hop 12's place alone moved); G-PAIR (the starts are the pair; plant the other band); G-SECOND (plant placement (H) for (F)).",
+ "about": {
+  "what": "instrument",
+  "name": "LINE-C2's gates and planted faults"
+ },
+ "when": "Draft 2 of the stake at 7989bd81 (a local commit on the study's branch, not pushed): not frozen, no instrument code written, no run made. Draft 1 (fc6a9da7) was attacked by two readers; the mended text has been read by no one but its author. A red gate or a plant not convicted makes every rule NOT-READ. Replay targets from read 1's logs: L(171; +) 1.355412769, L(171; -) 1.355511017, Delta_L bits 3f19c149a6328000, least F 0.249302 and 0.257419; first pair 6.343618323e-2 and 1.329135931, least F 0.938477 and 0.264702; plant (b) is 1.2436e-5 away, 7.2 times the bar at e_M's ceiling. G-FIX0 does not gate the hops or the shift. G-SHIFT is the measured floor of Fbar and tau, and its plant's size, printed next to z_D and z_T, is the test of resolution. No gate has been run.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 6"
+    }
+   },
+   "how": "reading the draft stake"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0727a16633201e908ab9a5157c41113713a37f80",
+     "path": "conformance/unify/hand_carrier1_runs/read1/logs_a1/fread_0.946455_1.txt",
+     "at": "lines 3 to 7"
+    }
+   },
+   "how": "the replay targets, already seen"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0727a16633201e908ab9a5157c41113713a37f80",
+     "path": "conformance/unify/hand_carrier1_runs/read1/logs_a1/frange_0.946455.txt",
+     "at": "line 1"
+    }
+   },
+   "how": "the least F of each member, already seen"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_reset_f"
+   },
+   "how": "the per-read factors under G-FIX0's closed form and b_w"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_fork"
+   },
+   "how": "G-FORK's kernel digest 3b92a917 and plant kernel 410c2a81, unchanged from read 1"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.level_take_beside"
+   },
+   "how": "G-REPLAY-R1's targets: the kept L(171) values and Delta_L of both pairs"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_range_f_rerun"
+   },
+   "how": "G-REPLAY-R1's targets: each member's least F"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.line_c_stages_beside"
+   },
+   "how": "the 0.90 stage is G-REPLAY-R1's plant of a wrong strength"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.amend1_reset_closed_form"
+   },
+   "how": "the closed form under G-FIX0; a derivation with no Lean theorem under it"
+  }
+ ],
+ "native": {
+  "id": "HAND_CARRIER1_LINEC2_STAKE.md",
+  "label": "section 6"
+ }
+}

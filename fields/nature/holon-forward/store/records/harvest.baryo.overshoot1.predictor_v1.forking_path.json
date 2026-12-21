@@ -1,0 +1,60 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.forking_path",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note says v1 is a second form made after seeing v0's residuals, a forking path, and that its pass rule was fixed before it ran.",
+ "about": {
+  "what": "method",
+  "name": "the standing of the v1 retrodiction"
+ },
+ "when": "OVERSHOOT-1 predictor v1. The plan (e580caf9, 2026-11-29T14:31:52-06:00) says the same of itself and adds that only stakes on fresh points, typed before any run, can be a clean test. Git history bears out the order: the plan's commit is the parent of the commit that first holds predict_v1.py and the log (40204901, 58 seconds later).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 16"
+    }
+   },
+   "how": "the report says: v1 is a second form made after seeing v0's residuals (a forking path). Its pass rule was"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: fixed before it ran"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+     "path": "conformance/baryo/overshoot1/V1_PLAN.md",
+     "at": "line 9"
+    }
+   },
+   "how": "the report says: attempt made after seeing the banked curves and v0's residuals. That is a forking path."
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "status"
+ }
+}

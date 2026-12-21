@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "found.a5.omitted_bound.result.dstar.vs.stake",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "found.a5.omitted_bound.result.dstar"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "d8136186f04cc97e835750979fd012227ae15887",
+   "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+   "at": "stake block, rule.DSTAR (lines 47-48); read under amendment 3 (83484f90), which changed the instrument and no rule"
+  }
+ },
+ "clause": "rule.DSTAR: for each L in {12, 18, 24}, the smallest depth d with c(d) (12)^2 <= 1e-6, with enumerated h_j where the guard admits and the admitted candidate's hhat_j elsewhere; answers NOT-READ | UNEVALUABLE-AT-d | COMPLETE-ONLY | DSTAR-d",
+ "expected": "none favoured",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d8136186f04cc97e835750979fd012227ae15887",
+    "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+    "at": "the freeze commit, committed alone; the rule unchanged since"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "83484f9078b5e6d1db37a725026d87bd836c3e67",
+    "path": "conformance/unify/A5_OMITTED_BOUND_AMEND3.md",
+    "at": "section 2: the independent reader's recomputed first depths 15, 17, 17 seen before the instrument fix and the rerun"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 2
+ },
+ "state": "scored",
+ "verdict": "DSTAR-15 at L = 12, DSTAR-17 at L = 18, DSTAR-17 at L = 24",
+ "effect": "found",
+ "why": "The stake favoured none of NOT-READ, UNEVALUABLE-AT-d, COMPLETE-ONLY, DSTAR-d, so no match. Sealed after: the rule was frozen before any read, but the first read used a defective instrument, and the corrected depths 15, 17, 17 were seen by an independent reader and recorded in amendment 3 before the fixed instrument was run; this comparison is kept apart from the first (kernel.a5.omitted_bound.result.dstar.vs.stake), which it corrects. Run 3 waits for the old box (\"2 of 3\"). Effect found: a depth below the complete depth 19 meets release by this bound, set past depth 3 by the cap and the binomial weight (found.a5.omitted_bound.result.dstar_cap)."
+}

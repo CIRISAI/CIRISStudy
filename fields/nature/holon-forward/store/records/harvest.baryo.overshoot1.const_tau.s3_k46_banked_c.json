@@ -1,0 +1,106 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.s3_k46_banked_c",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "On the banked ladder at K = 46 the report's table gives c = 3.47108e-1, 3.23001e-1, 2.05154e-1 and 1.82361e-2 at kappa = 0.0889, 0.1581, 0.2812 and 0.5: all positive, the last near zero.",
+ "about": {
+  "what": "model",
+  "name": "the banked order coefficient c at K = 46"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Written 2026-12-18 after a second reader's objection was taken back to the report. banked = defect_coefficient on edges_geo, ladder 16 to 512, p = 0.5. The stake says these four are 'measured here for the first time on this ladder', and that a K = 46 cell whose recomputed banked c is not positive is reported and left out of S3a's opposite-sign clause; that clause covers kappa <= 0.2812, and c is positive at all three such cells, so none is left out. At kappa = 1 and 5 the table gives -1.46867e-1 and -2.86956e-2; the stake quoted -0.14687 at kappa = 1 from FRAME_COEFF table 4.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 36"
+    }
+   },
+   "how": "the report says:    46   0.5000 |  -2.13252e-1  -1.87954e-1  -1.75940e-1  -1.71872e-1  -1.70661e-1 |  -1.69451e-1   1.65e-3  1.022 |   1.82361e-2   opp  -1.70200e-1"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 33"
+    }
+   },
+   "how": "the report says:    46   0.0889 |  -3.14077e-1  -2.73730e-1  -2.54788e-1  -2.48388e-1  -2.46482e-1 |  -2.44577e-1   2.59e-3  1.024 |   3.47108e-1   opp  -2.45754e-1"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 34"
+    }
+   },
+   "how": "the report says:    46   0.1581 |  -3.38392e-1  -2.95763e-1  -2.75647e-1  -2.68839e-1  -2.66813e-1 |  -2.64786e-1   2.75e-3  1.023 |   3.23001e-1   opp  -2.66038e-1"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 35"
+    }
+   },
+   "how": "the report says:    46   0.2812 |  -3.06189e-1  -2.68557e-1  -2.50740e-1  -2.44708e-1  -2.42912e-1 |  -2.41117e-1   2.44e-3  1.023 |   2.05154e-1   opp  -2.42226e-1"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a087e648acf189303985781bd1052263a1c45b4e",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+     "at": "line 33"
+    }
+   },
+   "how": "the stake says: table 0), -0.03539; at K = 46, kappa = 1: -0.14687 (FRAME_COEFF table 4); K = 46 at the other kappa are measured here for the first time on"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "banked c, K = 46, kappa = 0.0889",
+   "value": "0.347108",
+   "unit": "ratio"
+  },
+  {
+   "name": "banked c, K = 46, kappa = 0.1581",
+   "value": "0.323001",
+   "unit": "ratio"
+  },
+  {
+   "name": "banked c, K = 46, kappa = 0.2812",
+   "value": "0.205154",
+   "unit": "ratio"
+  },
+  {
+   "name": "banked c, K = 46, kappa = 0.5",
+   "value": "0.0182361",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "S3 table"
+ }
+}

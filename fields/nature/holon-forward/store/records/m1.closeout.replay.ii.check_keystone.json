@@ -1,0 +1,83 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "m1.closeout.replay.ii.check_keystone",
+  "author": "CIRISHolon M1 close-out, Claude Opus 5.5",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T01:37:00-06:00",
+  "says": "II.check_keystone (the note's arithmetic: democratic matrix, subgroup counts, rank-one numbers) ran twice on this Mac; the two logs are byte-equal, sha256 93dedfa9c67fb20f; no record exists, so the digits the paper or its source quotes decide; all 8 quoted strings are in the output.",
+  "about": {
+    "what": "instrument",
+    "name": "archive/2026-12-15f/papers/7/checks/check_keystone.py (manifest line II.check_keystone, tier A)"
+  },
+  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; Python 3.12.13 (/Users/macmini/CIRISHolon-wt/venv-m1) with numpy 2.5.5, scipy 1.18.1, sympy 1.14.0, mpmath 1.3.0, -I (runpy with the copy first on sys.path for the five scripts that import a sibling), OMP_NUM_THREADS=1, the script run in a fresh copy of its archived checks/ folder; command `cp -R \"$R/archive/2026-12-15f/papers/7/checks/.\" . && $PY -I check_keystone.py` in a fresh work folder, nice -n 19, passes 1 and 2 one after the other; pass 1 and pass 2 between 2026-12-18 23:53 and 2026-12-19 01:37 CST. Written by one agent from the files named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "74af850193af1c4c59f2a3bc2b002ecce585f96ecb369a415e1fb205bca8b7a2"
+        },
+        "at": "conformance/m1/replay_results.tsv"
+      },
+      "how": "replay.sh results: one row per line and pass (exit, seconds, log sha256, comparison with the record, quoted strings found)"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5ea510e86c61f85e25d26f4ab6f22c6a17c164724d895d7c7058035370d4f7b"
+        },
+        "at": "conformance/m1/REPLAY_RESULTS.md"
+      },
+      "how": "the results table and the plain list of what did not reproduce"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "17e9db871dc1357084a83b025385a7d3ab9ac84704f56cd6ec445e8891cd2b04"
+        },
+        "at": "conformance/m1/PASS_EQUALITY.tsv"
+      },
+      "how": "pass 1 against pass 2, byte for byte or apart from elapsed times"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e145500227899e37c8e80b982daffac3e816e2c90e950920315493238b6510ba"
+        },
+        "at": "conformance/m1/MANIFEST.tsv"
+      },
+      "how": "manifest line II.check_keystone: what it computes, where the paper cites it (papers/II.md Checks (copies); three_copies_one_read.tex:231), the command and the quoted strings"
+    }
+  ],
+  "wrong_if": "a third pass on this Mac gives a log whose sha256 is not 93dedfa9c67fb20f..., or the comparison with the quoted strings comes out otherwise.",
+  "numbers": [
+    {
+      "name": "passes with a log byte-equal to pass 1",
+      "value": "2",
+      "unit": "passes",
+      "out_of": "2"
+    },
+    {
+      "name": "quoted strings found",
+      "value": "8",
+      "unit": "strings",
+      "out_of": "8"
+    },
+    {
+      "name": "seconds, pass 1",
+      "value": "1",
+      "unit": "s"
+    }
+  ]
+}

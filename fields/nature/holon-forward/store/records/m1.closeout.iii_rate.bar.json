@@ -1,0 +1,60 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "m1.closeout.iii_rate.bar",
+  "author": "CIRISHolon M1 close-out, Claude Opus 5.5",
+  "held": "asserted",
+  "kind": "conclusion",
+  "field": "method",
+  "found": "2026-12-19T01:10:00-06:00",
+  "says": "AS1 (iii)'s zero bar, 100 phi with phi the largest residual of G0's two- and three-component checks at L = 16 and 32 (MOVING_READ1_STAKE.md:318-319, ruling 2), does not bound the read's own rounding across platforms: the zero-class residues reach 6.9e-13 over four arithmetics and one ulp in one sine moves them by up to 4.8e-13, both above 3.543e-13; the main rate 0.1195 stands eleven orders above every residue.",
+  "about": {
+    "what": "method",
+    "name": "the zero bar of MOVING-READ-1 AS1 (iii), taken over by KEYSTONE-1"
+  },
+  "when": "Read from the stake, its rulings and KEYSTONE-1's stake and amendment 1, against the per-mode residues of arith.sh, 2026-12-19. Nothing amended. Written by one agent, no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "m1.closeout.iii_rate.sine"
+      },
+      "how": "the residues on four arithmetics"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a04274ef0512d0b61d44ca0599cbd1d0ab681f502b7d984a34ac36cb11f2d906"
+        },
+        "at": "conformance/omega/MOVING_READ1_STAKE.md"
+      },
+      "how": "lines 318-319: the floor and the bars"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ef41b75a8f4f91cad2d75742cb7a60d2eb9f37c1ed3e87760a64d273e9ebd7aa"
+        },
+        "at": "conformance/omega/MOVING_READ1_RULINGS.md"
+      },
+      "how": "ruling 2: the floor as implemented"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5ea510e86c61f85e25d26f4ab6f22c6a17c164724d895d7c7058035370d4f7b"
+        },
+        "at": "conformance/m1/REPLAY_RESULTS.md"
+      },
+      "how": "section III-rate does not reproduce on arm64 macOS"
+    }
+  ],
+  "wrong_if": "an IEEE-conforming arithmetic in which the read's zero classes stay under 100 phi on every mode is shown to be the only one the stake admits, or an error theorem for the read bounds them under 3.543e-13."
+}

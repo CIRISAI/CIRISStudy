@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run5.proof.site_walk_not_lone",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The staked statement site_walk_not_lone holds at every class (spin, walkOn, walkAll) for the ranges and signs the stake gives. Proved as stated: the theorem was moved, statement unchanged token for token (G4 green: 0 differences), to the end of LocalState.lean and closed by cases on the class from the pass-2/3 lemmas at spin and walkOn and the pass-5 lemma at walkAll.",
+ "about": {
+  "what": "model",
+  "name": "LocalState.site_walk_not_lone"
+ },
+ "when": "Written 2026-12-19 (shell clock 08:2x -0600; the task text gave 07:00) at the fifth pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, proofs only, class walkAll, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine. Numbers found first in scratch with exact arithmetic in Q(sqrt2, sqrt3, i) (pass5/*.mjs, not an instrument, not committed); the second instrument's output was not used.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8c80113673bf0ccd788c19d90c54d54e9d0403e1",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "site_walk_not_lone"
+    }
+   },
+   "how": "elaborated with lake env lean (logs/g1_local.log at 86c42624: 0 errors, 0 sorry); #print axioms gives propext, Classical.choice, Quot.sound only (logs/g2_axioms_LocalState.log); not in CI"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "86c42624a53bc1f3c660dcc4a67b9268a89cd5e6",
+     "path": "conformance/unify/a9a_local_state/logs/g4_sigcheck.log",
+     "at": "whole file"
+    }
+   },
+   "how": "sigcheck.mjs"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 3, site_walk_not_lone"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

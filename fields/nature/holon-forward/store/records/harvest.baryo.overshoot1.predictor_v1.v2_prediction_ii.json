@@ -1,0 +1,103 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_prediction_ii",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:39:04-06:00",
+ "harvested": "2026-12-18",
+ "says": "At fixed K the n = 1 walk's Tr_peak/Tr0 spreads over p by 28.6, 16.7, 7.8, 9.1 and 17.8 % at K = 10, 30, 100, 300 and 1000, against a predicted 5 % at most. The note calls prediction (ii) not borne out.",
+ "about": {
+  "what": "model",
+  "name": "prediction (ii) of the framing: Tr_peak/Tr0 independent of p"
+ },
+ "when": "OVERSHOOT-1 predictor v2, the third form tried: the symmetric walk round the evolve and read square at n = 1, one frame per Hubble time (tick edges at z = exp(k), one at z = 1, from 0.01 to 60: 10 ticks), no fitted parameter; one retrodiction run on T5's fifteen banked curves (K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15) of the two-flavour pure-reader leptogenesis toy; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr0, the peak over the unflavoured limit. V2_PLAN.md as frozen at 54c46dbc; its one later change (c9b6cc39, 'M-1' written 'M - 1') touches no rule. v2 was made at the research lead's instruction after the banked curves and two failures were seen, so this is a retrodiction and not a test on fresh points. Spread is maximum minus minimum over the mean, across p = 0.5, 0.3, 0.15. The plan stated this before the run as a prediction of the framing, not part of the pass rule.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 19"
+    }
+   },
+   "how": "the report says: p-independence K=10: v2 [2.93  2.724 2.182] spread 28.6% | banked spread 0.8%"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 21"
+    }
+   },
+   "how": "the report says: p-independence K=100: v2 [4.33  4.458 4.122] spread 7.8% | banked spread 4.2%"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 147"
+    }
+   },
+   "how": "the report says: - (ii) Tr_peak/Tr0 independent of p within 5 %: the n = 1 walk's spread at fixed K is 29/17/8/9/18% (K = 10, 30, 100, 300, 1000). Not borne out."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e1119c51f3e404cd929d1b2500d5114add8a72f40073db8830d0e9072f249695"
+    },
+    "at": "line 19"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "spread over p at K = 10",
+   "value": "28.6",
+   "unit": "%"
+  },
+  {
+   "name": "spread over p at K = 30",
+   "value": "16.7",
+   "unit": "%"
+  },
+  {
+   "name": "spread over p at K = 100",
+   "value": "7.8",
+   "unit": "%"
+  },
+  {
+   "name": "spread over p at K = 300",
+   "value": "9.1",
+   "unit": "%"
+  },
+  {
+   "name": "spread over p at K = 1000",
+   "value": "17.8",
+   "unit": "%"
+  },
+  {
+   "name": "bar on the spread",
+   "value": "5",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v2",
+  "label": "retrodiction of the n = 1 walk on T5's fifteen banked curves"
+ }
+}

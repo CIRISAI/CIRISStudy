@@ -1,0 +1,129 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.mf_q_two_state",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Run again with 20 captures each, taken in turn, 7 of 20 captures are in a slow state (every far position's tick 2 to 4 % longer from the first tick) with nothing driven and 7 of 20 with the block driven; the medians are 11,833 and 11,830 cycles, -0.029 % apart, and equal on the global timer. The staked mean reads +0.153 % on the cycle counter (the mark is 0.15 %) and +0.116 % on the global timer (the mark is 0.5 %).",
+ "about": {
+  "what": "world",
+  "name": "a slowdown crossing the walk's lockstep chain laid on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 14 (medium W3 with the global timer kept beside the cycle counter) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, source at cell 32, 35 fresh captures (five rounds of seven arms taken in turn) and 40 more (20 with nothing driven, 20 with a block of 8 at two steps a tick); every gate of amendment 13 green on every capture. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line Q read again on 40 more captures: 20 with nothing driven and 20 with a block of 8 at two steps a tick, taken in turn. This second read and its median were not staked in amendment 14.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 43"
+    }
+   },
+   "how": "the report says: 7 of 20 captures are in the slow state"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 44"
+    }
+   },
+   "how": "the report says: with nothing driven and 7 of 20 with the block driven; the medians are `11,833` and `11,830` cycles, `-0.029 %`"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 45"
+    }
+   },
+   "how": "the report says: apart, and equal on the global timer. The staked mean reads `+0.153 %` on the cycle counter (the mark is `0.15 %`)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 46"
+    }
+   },
+   "how": "the report says: and `+0.116 %` on the global timer (the mark is `0.5 %`)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "82bc140e017104e95eb7f42acef4d7bf2ea20cfb7680dadb7f18e9edc679bd4f"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a14_q/early.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e9e7c58288acf913b3b9c231e2525bc8094690c72a60231e9a4f415b4b732a25"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a14_q/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "captures in the slow state, nothing driven",
+   "value": "7",
+   "unit": "captures",
+   "out_of": "20"
+  },
+  {
+   "name": "captures in the slow state, the block driven",
+   "value": "7",
+   "unit": "captures",
+   "out_of": "20"
+  },
+  {
+   "name": "median tick, nothing driven",
+   "value": "11833",
+   "unit": "cycles"
+  },
+  {
+   "name": "median tick, the block driven",
+   "value": "11830",
+   "unit": "cycles"
+  },
+  {
+   "name": "difference of the medians",
+   "value": "-0.029",
+   "unit": "%"
+  },
+  {
+   "name": "staked mean, cycle counter",
+   "value": "0.153",
+   "unit": "% of a tick"
+  },
+  {
+   "name": "staked mean, global timer",
+   "value": "0.116",
+   "unit": "% of a tick"
+  }
+ ]
+}

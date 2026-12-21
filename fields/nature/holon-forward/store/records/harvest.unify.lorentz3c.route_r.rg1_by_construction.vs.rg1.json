@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3c.route_r.rg1_by_construction.vs.rg1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3c.route_r.rg1_by_construction"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "fca858ac205775f59f96e3238a2b53cf0fcbd01b",
+   "path": "conformance/unify/LORENTZ3C_AMEND3.md",
+   "at": "section 2, gate RG1"
+  }
+ },
+ "clause": "RG1, the integrand against the referee",
+ "expected": "The integrand by derivatives of a port of sigma_total_band that agrees with the Rust referee to 1e-12 at 100 fixed points.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fca858ac205775f59f96e3238a2b53cf0fcbd01b",
+    "path": "conformance/unify/LORENTZ3C_AMEND3.md",
+    "at": "the rule on record at 2026-12-03T19:50:57-06:00; an ancestor of the report. No result of the staked comparison is on any branch, so there is no order of rule and result to show"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a57d1a6c91f111afcff87c5a97eee175994de7fc",
+    "path": "conformance/unify/lorentz3c_runs/route_r/routeR_rg1.txt",
+    "at": "the kept file, first committed 2026-12-03T20:31:46-06:00: 100 points with the integrand's values and no residual against anything"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "not_run",
+ "why": "The comparison the rule stakes, a residual of a port against the referee at 100 points, was never computed: no number exists to set against the 1e-12 bar. The instrument was changed, the evaluator calling the referee itself, and the report rules that the gate 'holds by construction'. That ruling is not a run of the gate as staked."
+}

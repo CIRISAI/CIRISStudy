@@ -1,0 +1,94 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.ci_reference_range",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-09-19T09:08:06-05:00",
+ "harvested": "2026-12-18",
+ "says": "With only the local run on record, the report gave the CI runner's means as 0.50 to 0.68.",
+ "about": {
+  "what": "record",
+  "name": "QASM_SUITE.md, the bake-off paragraph, the CI figures it compares to"
+ },
+ "when": "QASM_SUITE.md at 05aacdff, written before the CI dispatch under the prereg. The report names no run for these figures. Searched: conformance/BENCHMARKS.md at 05aacdff, entries six, eight and ten (the 2026-08-27 quiet-runner runs), git log --all for conformance/qasm/bakeoff*, and the commit message of 05aacdff. Entry six gives ratios 0.437 to 0.694 and entry eight 0.431 to 0.685; entry ten (Born against Born, quiet CI runner) gives 0.498 to 0.677, which round to 0.50 and 0.68, the only run found that does. Entry ten times ONE circuit per size, so its figures are single ratios and not means of five. That entry ten is the report's source is by the match of the numbers only. The CI run under the prereg, on record sixteen minutes later, gives means of 0.444 to 0.733, outside 0.50 to 0.68 at both ends.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "05aacdff2a519d306e3bb96bc04d0a4744426c9a",
+     "path": "conformance/qasm/QASM_SUITE.md",
+     "at": "line 48"
+    }
+   },
+   "how": "the report says: against 0.50–0.68), which is why the venue is in the record; the CI dispatch under the"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "05aacdff2a519d306e3bb96bc04d0a4744426c9a",
+     "path": "conformance/BENCHMARKS.md",
+     "at": "line 264"
+    }
+   },
+   "how": "BENCHMARKS.md, tenth entry of 2026-08-27, the lowest ratio of its seven: | 512 | 2.340 ms | 4.695 ms | 0.498 |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "05aacdff2a519d306e3bb96bc04d0a4744426c9a",
+     "path": "conformance/BENCHMARKS.md",
+     "at": "line 261"
+    }
+   },
+   "how": "BENCHMARKS.md, tenth entry of 2026-08-27, the highest ratio of its seven: | 64 | 0.083 ms | 0.123 ms | 0.677 |"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "576d4607b46eda5565a25117d8995d6f51e19fff1fab8abf91a85be7868acc46"
+    },
+    "at": "conformance/qasm/bakeoff_results_ci_2026-09-19.json"
+   },
+   "how": "the later CI run under the prereg: means 0.607, 0.733, 0.525, 0.480, 0.483, 0.476, 0.444 (recomputed by code)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "CI-runner mean ratio across sizes, as the report gives it",
+   "value": "0.50",
+   "unit": "ratio",
+   "low": "0.50",
+   "high": "0.68"
+  },
+  {
+   "name": "single-circuit ratio across sizes, BENCHMARKS.md tenth entry",
+   "value": "0.498",
+   "unit": "ratio",
+   "low": "0.498",
+   "high": "0.677"
+  },
+  {
+   "name": "mean ratio across sizes, the CI run under the prereg (2026-09-19, later)",
+   "value": "0.444",
+   "unit": "ratio",
+   "low": "0.444",
+   "high": "0.733"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "ci_reference_range"
+ }
+}

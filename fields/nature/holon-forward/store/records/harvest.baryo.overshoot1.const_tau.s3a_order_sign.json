@@ -1,0 +1,98 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.s3a_order_sign",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "S3a is reported MET: on the constant-frame ladder the defect falls as n_M to the power -q with q = 1.003 to 1.004 at K = 10 and 1.02 at K = 46 for kappa <= 0.5 (1.003 and 1.021 at kappa = 1 in the table), no sign differs from the prediction's, and a_tau has the sign opposite to the banked c at every kappa <= 0.2812 cell at both K.",
+ "about": {
+  "what": "model",
+  "name": "order and sign of the order defect on the constant-frame ladder"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Cells: kappa = 0.0889, 0.1581, 0.2812, 0.5, 1.0 and 5.0 at K = 10 and at K = 46, twelve in all. Ladder edges_tau (frames of constant duration in cosmic time, ticks uniform in z^2, n_M frames per Hubble time at z = 1), z from 0.01 to 60, rungs n_M = 8, 16, 32, 64, 128 (14400 to 230400 frames); a_tau is Richardson's limit of n_M D on the last three rungs, D = (Tr_RE - Tr_ER)/Tr_sym. S3a applies where |a_pred| >= 0.02, which leaves out kappa = 5 at both K (ten cells). The table's q at those ten cells: 1.004, 1.004, 1.004, 1.003, 1.003 (K = 10) and 1.024, 1.023, 1.023, 1.022, 1.021 (K = 46); a_tau and the prediction are both negative at all ten. The two cells marked 'same' as the banked c (K = 10 kappa 5; K = 46 kappa 1) are outside the opposite-sign clause, which covers kappa <= 0.2812 only.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 11"
+    }
+   },
+   "how": "the report says: | S3a order and sign on `edges_tau` | MET | order q = 1.003 to 1.004 (K = 10), 1.02 (K = 46) for kappa <= 0.5, 1.000 at kappa 5; sign opposite to banked `c` at every kappa <= 0.2812 cell, K = 10 and 46 |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 41"
+    }
+   },
+   "how": "the report says: The same-sign cells (K = 10 kappa 5; K = 46 kappa 1) are cells where the prediction already has the banked sign; no sign was missed."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 37"
+    }
+   },
+   "how": "the report says:    46   1.0000 |  -7.24569e-2  -6.43552e-2  -6.04531e-2  -5.91278e-2  -5.87332e-2 |  -5.83386e-2   5.36e-4  1.021 |  -1.46867e-1  same  -5.85856e-2"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "order q, K = 10, kappa <= 0.5, low end",
+   "value": "1.003",
+   "unit": "exponent"
+  },
+  {
+   "name": "order q, K = 10, kappa <= 0.5, high end",
+   "value": "1.004",
+   "unit": "exponent"
+  },
+  {
+   "name": "order q, K = 46, kappa <= 0.5, low end",
+   "value": "1.022",
+   "unit": "exponent"
+  },
+  {
+   "name": "order q, K = 46, kappa <= 0.5, high end",
+   "value": "1.024",
+   "unit": "exponent"
+  },
+  {
+   "name": "order q, K = 10, kappa = 1",
+   "value": "1.003",
+   "unit": "exponent"
+  },
+  {
+   "name": "order q, K = 46, kappa = 1",
+   "value": "1.021",
+   "unit": "exponent"
+  },
+  {
+   "name": "cells with kappa <= 0.2812 where a_tau is opposite in sign to banked c",
+   "value": "6",
+   "unit": "cells",
+   "out_of": "6"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "S3a"
+ }
+}

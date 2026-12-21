@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a8_line_b.vs.amend8",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.dial_line_b"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "5ff47479349d29ed0b2b82483b6f1f66e3afd71b",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND8.md",
+   "at": "line 109"
+  }
+ },
+ "clause": "amendment 8 section 4, line B: more steps a tick",
+ "expected": "B-CONSTANT: the cost of an extra step at three and at four steps a tick, for both k8 and k36, lies in 0.66 to 0.86 of a plain tick; k36's ratio is near 0.88, 0.84, 0.82.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5ff47479349d29ed0b2b82483b6f1f66e3afd71b",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND8.md",
+    "at": "the rule's commit, 2026-12-09T11:39:17-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "73e4fa2fe336c73054f1cc6426563bbc58ae6de3",
+    "path": "conformance/omega/array_drive1/a8/lineAB.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T11:45:00-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "lines A and B share 75 captures (15 arms, five rounds); the report does not split them"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "why": "Each extra step costs 0.79 to 0.81, inside the band; k36's ratios read 0.9024, 0.8692 and 0.8521 against the predicted 0.88, 0.84, 0.82. The band was set from amendment 7's captures of the second step (0.67 to 0.76, widened by 0.10). No blind review. Discovery: counts as zero. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps."
+}

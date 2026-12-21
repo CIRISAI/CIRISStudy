@@ -1,0 +1,74 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.pump_kernel_unchanged",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:12:44-06:00",
+ "harvested": "2026-12-18",
+ "says": "The pump report says the device kernel kernels/array_drive.cu is unchanged from the pilot. Git shows one change to that file after its first commit: f9b005da, dated 12:07:37 on 2026-12-07, six seconds after the kept log stamps the pilot's last block as done (12:07:31) and before the pilot's commit (12:11:07). It adds a sensor sleep, \"zero as frozen\" by the commit's message, and came with a duty test run on the card.",
+ "about": {
+  "what": "record",
+  "name": "ARRAY-DRIVE-1, the device kernel array_drive.cu between the pilot and the pump sweep"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 9's sweep D9, first band, on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: arm ALL (an injector at full strength on the odd SM of each of 36 pairs, a sensor on the even SM), square-wave drive from 1 to 64 Hz at 8 steps an octave, 49 driven steps and 5 with no drive, 6 s a step after a 2 s pre-settle; every step starts at 72 C, every step is a clock void (kept by amendment 9), the card's power limit enforced at 55 W with throttle bits 0x24 at each start; amendments 9 to 11 in force. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 4"
+    }
+   },
+   "how": "the report says: device kernel `kernels/array_drive.cu` unchanged from the pilot"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/p0/p0_blocks.log",
+     "at": "line 373"
+    }
+   },
+   "how": "the kept log prints: 2026-12-07T12:07:31-06:00 p0 blocks 10..10 done; voided blocks 0"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "f9b005da74c23576690f6f9ebd68e36797b0aacb",
+     "path": "engine/crates/holon-gpu/kernels/array_drive.cu",
+     "at": "the file"
+    }
+   },
+   "how": "git log --all gives this file two commits: 7e5f5fe5 (2026-12-07T10:37:30-06:00, the instrument as written) and f9b005da (12:07:37), whose message reads \"ARRAY-DRIVE-1 instrument: a sensor sleep (zero as frozen) and a duty test; the test shows the card draws about 65 W in its top power state at every duty from 100 % to 3 %\". It adds a parameter sensor_sleep and two lines that sleep when it is nonzero, and rebuilds the PTX. The file is on the run branch and not on origin/main at fd430a56. So it is unchanged from the pilot's commit on, and changed once between the pilot's last block and its commit; the report's sentence is quoted as written"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "06424b22494cb3769b8266a3855cfbfbc9cde5300a18e5709c8d51f6d1d25aa9"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_blocks.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "changes to the kernel file after its first commit, on all branches",
+   "value": "1",
+   "unit": "commits"
+  }
+ ]
+}

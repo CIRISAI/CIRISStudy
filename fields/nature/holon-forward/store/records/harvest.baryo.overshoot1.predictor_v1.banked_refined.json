@@ -1,0 +1,83 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.banked_refined",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note says the banked values are the parabolic refinement of T5's grid maxima, and differ from the grid maxima by at most 0.5 % in ratio.",
+ "about": {
+  "what": "instrument",
+  "name": "the banked reference the predictors are scored against"
+ },
+ "when": "The reference of both retrodictions, v0 and v1 (V1_PLAN.md: 'the banked reference (banked curves, parabolic refinement on its 61-point grid)'). retrodiction.json holds both values for each curve; the largest difference, worked out here by code, is 0.38 % at K = 1000, p = 0.5 (grid 1.4997, refined 1.5054 in retrodiction.log line 5).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 25"
+    }
+   },
+   "how": "the report says: Banked values are the parabolic refinement of T5's grid maxima (they differ from the grid maxima by"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 26"
+    }
+   },
+   "how": "the report says: at most 0.5 % in ratio)."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a4fb61deeb2ce9fa65bfdcfe44975bdb8cbc19e7",
+     "path": "conformance/baryo/overshoot1/retrodiction.log",
+     "at": "line 5"
+    }
+   },
+   "how": "the report says: banked ratio 1.4997 (refined 1.5054)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b8fe905534e968cb0c57d583f3a4f2f2e837c4e4ee6c5f7d937274c6a400976e"
+    },
+    "at": "line 5"
+   },
+   "how": "the kept log of the v0 retrodiction run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "largest difference the note allows",
+   "value": "0.5",
+   "unit": "%"
+  },
+  {
+   "name": "largest difference in the kept file, K = 1000, p = 0.5",
+   "value": "0.38",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

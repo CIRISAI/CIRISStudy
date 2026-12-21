@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "harvest.unify.partner_speed1.line_l.fault_reading.qualifies.939d682f86",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "from": {
+  "record": "harvest.unify.partner_speed1.line_l.fault_reading"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "engine.kernel.landscape.s3"
+ },
+ "because": "This report says 'Section 3 names'; the other record says 'They differ by one ulp when k > 60 and x < 0'. Both first runs went red because a contract took bk_trig::atan2_k and $h1_atan2 for one routine. The older report gives their difference as one unit in the last place in one branch; line L's amendment adds that bk_trig::atan2_k is fdlibm on y >= +0 only, so for y < 0 the two differ in sign. LANDSCAPE_RESULTS.md was read at fd430a56 for this link."
+}

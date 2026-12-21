@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.g_nu_fork",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "NU-DOSE-1's G-FORK read green with its plant convicted: on six blocks (three at L = 12, three at L = 16) the fork is bit-equal to the certified kernel, the certified kernel's 363 function bodies are byte-equal to the first 363 of the fork's 366, and the plant (an entry of B_0 with its sign flipped) differs on all six.",
+ "about": {
+  "what": "instrument",
+  "name": "HAND-CARRIER-1 read 1's instrument: gate NU-DOSE-1 G-FORK"
+ },
+ "when": "HAND-CARRIER-1 read 1 (stake frozen at 6845c609, GANTT B4a, campaign 44): KEPT-READ-1's hand-written WebAssembly fork fork.wasm 3b92a917 with host hc1.mjs and Rust referee kr1ref, on one Mac mini (arm64, macOS 26.5.1, Node v26.3.0), each job under nice -n 19. Run twice, at 2026-12-18T16:22 -0600 on instrument 262655ca (host hc1.mjs 77130890) and at 18:15 -0600 on 36de5adb (host 0a1de8db); the two logs are byte-equal (one sha256). Unreviewed: the results file records no review of itself.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c0e9fd5b515efd8feb960b32fedbf89ccce7b56fe7d72ddec087a48a20f7703a"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/nu_fork.txt at 0727a166; the same bytes as conformance/unify/hand_carrier1_runs/read1/logs/nu_fork.txt at e5c77981"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c0e9fd5b515efd8feb960b32fedbf89ccce7b56fe7d72ddec087a48a20f7703a"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/nu_fork.txt at 0727a166"
+   },
+   "how": "the plant, an entry of B_0 with its sign flipped, differs on all 6 blocks"
+  }
+ ],
+ "wrong_if": "The committed log differs from this, or on a rerun at 36de5adb a block differs in a bit, a certified function body differs in the fork, or the plant passes.",
+ "numbers": [
+  {
+   "name": "blocks bit-equal",
+   "value": "6",
+   "unit": "blocks",
+   "out_of": "6"
+  },
+  {
+   "name": "certified function bodies byte-equal in the fork",
+   "value": "363",
+   "unit": "function bodies",
+   "out_of": "363"
+  },
+  {
+   "name": "blocks on which the plant differs",
+   "value": "6",
+   "unit": "blocks",
+   "out_of": "6"
+  }
+ ],
+ "native": {
+  "id": "HAND-CARRIER-1 read 1, NU-DOSE-1 G-FORK"
+ }
+}

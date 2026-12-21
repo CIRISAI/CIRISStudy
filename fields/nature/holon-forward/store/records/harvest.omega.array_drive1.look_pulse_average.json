@@ -1,0 +1,94 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.look_pulse_average",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T11:52:21-06:00",
+ "harvested": "2026-12-18",
+ "says": "Over 49 unvoided trials the pulse-locked all-sensor mean is -58 ppm during the pulse and -73 ppm after it, against a scatter of 122 ppm between 100 ms windows before it, with no dependence on SM number (rank correlation -0.08), on even against odd SMs, or on nearness to the source.",
+ "about": {
+  "what": "world",
+  "name": "the RTX 4090 Laptop GPU read as a medium"
+ },
+ "when": "ARRAY-DRIVE-1, a look (not a read) at trials outside or before the pilot's commit, on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven, the source's 100 ms pulse, sensors read on the wall timer; made 2026-12-07 on the research lead's request. It decides no line and sets no floor. Blocks 1 to 9, 49 unvoided trials, before P0's commit with blocks 9 and 10 still to rerun.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 27"
+    }
+   },
+   "how": "the report says: All-sensor mean during the pulse `-58 ppm`, after it"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 28"
+    }
+   },
+   "how": "the report says: `-73 ppm`, against a scatter of `122 ppm` between 100 ms windows before it. No dependence on SM number (rank"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 29"
+    }
+   },
+   "how": "the report says: correlation `-0.08`)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "032a91ea60adb9b7c37d40722cb63a8f3976660437e98322466479d83b417815"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/void_look/hints.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 9b5a6225"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "all-sensor mean during the pulse",
+   "value": "-58",
+   "unit": "ppm"
+  },
+  {
+   "name": "all-sensor mean after the pulse",
+   "value": "-73",
+   "unit": "ppm"
+  },
+  {
+   "name": "scatter between 100 ms windows before the pulse",
+   "value": "122",
+   "unit": "ppm"
+  },
+  {
+   "name": "rank correlation with SM number",
+   "value": "-0.08",
+   "unit": "Spearman rho"
+  },
+  {
+   "name": "unvoided trials",
+   "value": "49",
+   "unit": "trials"
+  }
+ ]
+}

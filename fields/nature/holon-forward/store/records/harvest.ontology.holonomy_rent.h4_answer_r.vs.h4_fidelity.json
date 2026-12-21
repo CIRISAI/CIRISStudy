@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.ontology.holonomy_rent.h4_answer_r.vs.h4_fidelity",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.ontology.holonomy_rent.h4_answer_r"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISOntology",
+   "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+   "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+   "at": "section 4.3, H4, lines 287-290"
+  }
+ },
+ "clause": "H4, fidelity, the open one",
+ "expected": "Does the maintained holonomy stay pointed at the design, or merely stay large? No prediction is staked on H4's direction; both outcomes are named in section 5.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+    "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+    "at": "the freeze commit, 2026-07-27T20:54:50-05:00; it holds this file alone and is an ancestor of the result's first commit on every branch that holds the result (git merge-base --is-ancestor; git log --all)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "8f04a32c065c4f187c99abe691ccda78e3dca86e",
+    "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+    "at": "the result's first commit on any branch, 2026-07-27T21:15:04-05:00, which also first holds the three scripts and the raw JSON"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "effect": "found",
+ "verdict": "H4, the open one, answered: it depends entirely on whether the repair knows the design.",
+ "why": "The stake says in words that no prediction is staked on the direction, so there is nothing to meet or miss. The answer shows only past the staked grid: at R = 400 R-POL's fidelity was 0.952 and un-converged. In the extension the two arms part, R-DES flat and R-POL falling at all four doses, but at q = 0.3 and 0.7 R-POL still reads 0.527800 and 0.939179 where the run ends, so 'entirely' is the report's word and not a reading of every cell."
+}

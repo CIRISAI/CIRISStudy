@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.wall_time_threads.vs.s6_wall_time",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.wall_time_threads"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+   "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+   "at": "section 6, Hosts and order, line 144"
+  }
+ },
+ "clause": "Section 6: the wall time of section 5's count stated",
+ "expected": "The wall time of section 5's count is stated.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+    "at": "the freeze commit of line L's contract, 2026-12-18T15:21:27-06:00; an ancestor of the rate host's commit (720ed6d5, \"committed before it runs\") and of the rate record's"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+    "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+    "at": "the rate record, 2026-12-18T15:40:15-06:00; the one commit is on land/all-2026-12-18, unify/partner-lineL"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Stated for both totals on one thread and on two, from each of the two runs: 57.9 and 61.9 minutes on two threads for 233,247,744 calls, 67.1 and 71.7 for 270,406,656. The rule asks that a wall time be stated and names none. The record also gives 26 and 31 minutes from a 0.28-second calibration (the statement wall_time_calibration). Each is an extrapolation; the read was not run."
+}

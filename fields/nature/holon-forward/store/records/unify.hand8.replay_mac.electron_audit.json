@@ -1,0 +1,136 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "unify.hand8.replay_mac.electron_audit",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-18T18:29:17-06:00",
+  "says": "The electron was not run again on the Mac. The card's four runs (levels 3 and 4 at F3 and F5) were combined and audited here: each record equals the card's in 25 of 25 fields other than gpu_digest and secs_total, and the audit is GREEN at two seeds, with 0 of 1,456 resampled directions and 0 of 734,400 volume terms differing.",
+  "about": {
+    "what": "record",
+    "name": "HAND-8's electron runs on the card, combined and audited on the Mac"
+  },
+  "when": "Apple M4 with no card, 2026-12-18. h5egpu_run.mjs --combine (hand1/h5-electron at ff9ade86) over the card's slice files from the release asset hand8-electron-runs.tar, F3 on kernel_h8e2.wasm (2e0149ed) and F5 on kernel_h8e.wasm (46db2f11), with --bin /dev/null. The audit recomputes on the processor only the sampled directions d = s + 1009 i (145 at level 3, 219 at level 4), at seeds s = 493 (the card's) and s = 498, with all 24 partials compared in bits; the volume terms were checked at seed 493. x_mean is 0.018721512169811442 and 0.018721512169800753 (F3, levels 3 and 4) and 0.02194874083926455 and 0.021948740839253907 (F5). The research lead ruled on 2026-12-18 that the electron is not run again; the chain's log shows an electron step that stopped at once on a parked script. The logs are kept in the run folder and copied beside these records; they are not committed. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cbec3657cf258b39807066cd48bd7cdc5d11b80365a83c46b8ad221dcefb5e3c"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/electron_check_compare.txt"
+      },
+      "how": "the four records against the card's, and the audit at seed 493"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5661798c69e36fa32904776c069641f7fccc3a40113451469e65d356fa05f40e"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/electron_check_seed2_compare.txt"
+      },
+      "how": "the audit at seed 498"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bbecd6cda2b132d2785d617ebbaffe21a6fa6d1985c694c26f9e9bc8e61a7a9a"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/electron_check.log"
+      },
+      "how": "the log of the combine at seed 493, with start and end times"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "939de76b7258bc491666da1b85d08827d4abe9a27f4c0a33c5924e82729fcbce"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/electron_check_seed2.log"
+      },
+      "how": "the log of the combine at seed 498"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4ba5f91c6a3c7bc07bd9343f56f6ccb0adeec790244bb92acbc4bdcfd6211c58"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/chain.log"
+      },
+      "how": "the chain's last step, e_F3_L3, FAILED at 17:23:05 on a missing module"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3a38583367fe455afc65a12e11940ffd700a14052f8419abde7203259ce11e33"
+        },
+        "at": "conformance/unify/hand8_runs/REPLAY_MAC.md at ccdae4f004844fa130437553fc4cffbf9c0d97ab; the same bytes at faf1da0d5be631b9c5f12fdc45b6834b8fb1981c under conformance/unify/hand_ladder1_runs/"
+      },
+      "how": "section Electron"
+    }
+  ],
+  "wrong_if": "a record combined here differs from the card's in a field other than gpu_digest and secs_total, a resampled direction differs in a partial, or the slice files combined are not the card's.",
+  "numbers": [
+    {
+      "name": "record fields equal to the card's, each of four runs",
+      "value": "25",
+      "unit": "fields",
+      "out_of": "25"
+    },
+    {
+      "name": "resampled directions that differ, two seeds",
+      "value": "0",
+      "unit": "directions",
+      "out_of": "1456"
+    },
+    {
+      "name": "volume terms that differ, seed 493",
+      "value": "0",
+      "unit": "terms",
+      "out_of": "734400"
+    },
+    {
+      "name": "x_mean, F3 level 3",
+      "value": "0.018721512169811442",
+      "unit": "1"
+    },
+    {
+      "name": "x_mean, F3 level 4",
+      "value": "0.018721512169800753",
+      "unit": "1"
+    },
+    {
+      "name": "x_mean, F5 level 3",
+      "value": "0.02194874083926455",
+      "unit": "1"
+    },
+    {
+      "name": "x_mean, F5 level 4",
+      "value": "0.021948740839253907",
+      "unit": "1"
+    },
+    {
+      "name": "level step, F3",
+      "value": "0.00000000000001069",
+      "unit": "1"
+    },
+    {
+      "name": "level step, F5",
+      "value": "0.00000000000001064",
+      "unit": "1"
+    }
+  ]
+}

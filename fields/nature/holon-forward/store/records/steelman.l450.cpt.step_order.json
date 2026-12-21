@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l450.cpt.step_order",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "Antimatter's step order follows from CPT within a frame: the conjugated inverse of travel-then-read is read-then-travel.",
+ "about": {
+  "what": "model",
+  "name": "the CPT-conjugated inverse of travel-then-read"
+ },
+ "when": "As STEELMAN.md states it at line 450 on origin/main (fd430a56); the evaluation of 2026-12-18 classes it 'derived, checked', load-bearing. It carries: hF and hU, discharged in WalkCPT for the read on colour's axis. Two identifications that are theory: that this map is physical CPT, and that an antiparticle's frame is the CPT-conjugated inverse (paper 6, premise (c), after Stueckelberg and Feynman). The theorem is the algebra given these. Evidence as the evaluation read it: lean/CIRISHolon/Locks.lean:242 antiparticle_frame (any group, any homomorphism theta; hF: theta F^-1 = F, hU: theta U^-1 = U). WalkCPT.lean:198 antiparticle_frame_walk. The audit on docs/f10-audit (END_TO_END_AUDIT_M4.md rows 18, 97, 98) classes hF and hU as carried and met by WalkCPT.cpt_travel (:164) and cpt_read (:181). On origin/main, imported (CIRISHolon.lean:41, :95), no sorry. archive/2026-12-15f/papers/6/read_order.tex:44 states it as premise (c): antilepton = lepton run backward, conjugated by CPT's antiunitary.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 472"
+    }
+   },
+   "how": "the steelman's sentence; the steelman calls it: checked"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Locks.lean",
+     "at": "line 242, antiparticle_frame"
+    }
+   },
+   "how": "the Lean theorem, read on origin/main; no proof was run in this step"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/WalkCPT.lean",
+     "at": "lines 164, 181, 198: cpt_travel, cpt_read, antiparticle_frame_walk"
+    }
+   },
+   "how": "the Lean theorem, read on origin/main; no proof was run in this step"
+  }
+ ]
+}

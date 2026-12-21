@@ -1,0 +1,125 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.s2_ci",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-09-19T09:24:02-05:00",
+ "harvested": "2026-12-18",
+ "says": "On the CI run the report gives S2 at 7 of 7 sizes. In the kept JSON the spread of the five ratios is below 1 - mean at every size: spreads 0.023 to 0.075 against leads 0.267 to 0.556.",
+ "about": {
+  "what": "instrument",
+  "name": "holon flat-sampler Clifford path against stim, single shot"
+ },
+ "when": "Random Clifford circuits of depth 20 n over {x, z, h, s, sdg, cx}, n in {64, 128, 256, 512, 1024, 2048, 4096}, every qubit measured; K = 5 circuits per size (seeds 1000 + n + 100 k), medians of 5 repetitions per circuit; engine-only timing, holon clifford-sample against stim.TableauSimulator.do, stim 1.16.0, single shot. BAKEOFF_PREREG.md as frozen at b8315002, no amendment in force. The prereg says it does not test correctness, the magic tier, or stim's absolute speed on other hardware. CI dispatch 35448424648 of bakeoff.yml (ubuntu-latest), the venue the prereg calls citable. Kept as the JSON artifact only; the run's printed log and its verdict line are not found yet in the repository (searched git log --all for conformance/qasm/bakeoff* and the tree at fd430a56; the Actions log itself was not read). The JSON records a one-minute load average of 1.57.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01095861a2c9eab24735ea86af6e125080e67e73",
+     "path": "conformance/qasm/QASM_SUITE.md",
+     "at": "line 48"
+    }
+   },
+   "how": "the report says: S1 7/7, worst ratio anywhere 0.758; S2 7/7.**"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "576d4607b46eda5565a25117d8995d6f51e19fff1fab8abf91a85be7868acc46"
+    },
+    "at": "conformance/qasm/bakeoff_results_ci_2026-09-19.json"
+   },
+   "how": "the kept JSON of the CI run: 35 circuits, seeds as staked; mean, worst and spread recomputed from the per-circuit ratios agree; per-size numbers here are rounded to three places from it (checked by code)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "sizes with spread below 1 - mean",
+   "value": "7",
+   "unit": "sizes",
+   "out_of": "7"
+  },
+  {
+   "name": "mean of five ratios ours/stim, n = 64",
+   "value": "0.607",
+   "unit": "ratio"
+  },
+  {
+   "name": "spread (max - min) of five ratios, n = 64",
+   "value": "0.071",
+   "unit": "ratio"
+  },
+  {
+   "name": "mean of five ratios ours/stim, n = 128",
+   "value": "0.733",
+   "unit": "ratio"
+  },
+  {
+   "name": "spread (max - min) of five ratios, n = 128",
+   "value": "0.052",
+   "unit": "ratio"
+  },
+  {
+   "name": "mean of five ratios ours/stim, n = 256",
+   "value": "0.525",
+   "unit": "ratio"
+  },
+  {
+   "name": "spread (max - min) of five ratios, n = 256",
+   "value": "0.068",
+   "unit": "ratio"
+  },
+  {
+   "name": "mean of five ratios ours/stim, n = 512",
+   "value": "0.480",
+   "unit": "ratio"
+  },
+  {
+   "name": "spread (max - min) of five ratios, n = 512",
+   "value": "0.075",
+   "unit": "ratio"
+  },
+  {
+   "name": "mean of five ratios ours/stim, n = 1024",
+   "value": "0.483",
+   "unit": "ratio"
+  },
+  {
+   "name": "spread (max - min) of five ratios, n = 1024",
+   "value": "0.029",
+   "unit": "ratio"
+  },
+  {
+   "name": "mean of five ratios ours/stim, n = 2048",
+   "value": "0.476",
+   "unit": "ratio"
+  },
+  {
+   "name": "spread (max - min) of five ratios, n = 2048",
+   "value": "0.023",
+   "unit": "ratio"
+  },
+  {
+   "name": "mean of five ratios ours/stim, n = 4096",
+   "value": "0.444",
+   "unit": "ratio"
+  },
+  {
+   "name": "spread (max - min) of five ratios, n = 4096",
+   "value": "0.034",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "S2, CI run"
+ }
+}

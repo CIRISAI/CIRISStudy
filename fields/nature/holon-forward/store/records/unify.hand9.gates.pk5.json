@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.pk5",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:40:42-06:00",
+ "says": "Under P-K5, the selector set to F3, the fresh reader after every hop, the largest mass at the six points (pi/3) e_a was 0.758873 and G-K5 read RED against its bar of 0.5.",
+ "about": {
+  "what": "instrument",
+  "name": "plant P-K5 on HAND-9's referee"
+ },
+ "when": "Taken on the old box on 2026-12-15 (705f9852) and replayed on the CIRISHolon Mac (Apple M4), under nice -n 19 with at most 2 threads on 2026-12-18 (d0e49452); the replay equals the old box's record in every byte with its scheduler lines set aside. lam = 1, form 9. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "199b641a89042e753154e9be5bbb51e21058fa5378f813da0a57071e1b6051f8"
+    },
+    "at": "CIRISAI/CIRISHolon 705f9852ac2d6a975f8ef4b1d8d530fa138edb5d conformance/unify/hand9_runs/gk5_plantpk5.txt"
+   },
+   "how": "the old box"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8ec34915091568f534521a8bb4bd4c7c0ef81b1a282d48b65c03890ccd9e9b15"
+    },
+    "at": "CIRISAI/CIRISHolon d0e49452ba598c1af262a0cc9c7d773cb80e8ad3 conformance/unify/hand9_runs/replay_gk1_gk5.txt"
+   },
+   "how": "the replay on the Mac"
+  }
+ ],
+ "wrong_if": "A rerun of hand9_gates gk5 --plant-pk5 gives a largest mass below 0.5.",
+ "numbers": [
+  {
+   "name": "largest mass at (pi/3) e_a under F3",
+   "value": "0.758873",
+   "unit": "mass"
+  },
+  {
+   "name": "bar",
+   "value": "0.5",
+   "unit": "mass"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 P-K5"
+ }
+}

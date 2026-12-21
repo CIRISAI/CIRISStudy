@@ -1,0 +1,54 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.owed_join_gstar",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "says": "The stake lists g* with the reader's coefficient c, the exponent 0.85 and K among the inputs of row 11 whose uncertainty is in no record. The run's row 11 marks c, the exponent and K to be opened and does not list g*. What uncertainty does g* carry into the horizon ratio?",
+ "about": {
+  "what": "model",
+  "name": "g* among the unopened inputs of the joining relation"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. The run prints \"to be opened\" where no record gives the uncertainty; the stake says the run does not open any of them. In the run text g* appears for row 11 only as a value (g* = 228.75, line 101). Not found yet: any line of the run text that opens g* or says why it left the list. Searched: the run text lines 99 to 104 and the campaign 93 section of ARITH1_RESULTS.md.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+     "path": "conformance/UNCERT_TABLE1_STAKE.md",
+     "at": "line 29"
+    }
+   },
+   "how": "the report says: Row `11`: the reader's coefficient `c`, the exponent `0.85`, `K`, `g*`"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 102"
+    }
+   },
+   "how": "the report says: c, the exponent, K: to be opened"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

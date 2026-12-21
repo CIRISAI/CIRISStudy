@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.speed.vs.amend1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.p0_speed_nowave"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "9fde10ae4609ceca9bdb56b2c06e3f7544727061",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND1.md",
+   "at": "line 23"
+  }
+ },
+ "clause": "amendment 1 section 2, line SPEED: the research lead's expectation, the stake's stated expectation from 2026-12-07",
+ "expected": "The chip shows a response front ordered by distance (G-WAVE green on P0), and the driven block changes how that front crosses it in the walk's kind: SPEED-SLAB-ONLY+ or SPEED-INTERIOR+.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9fde10ae4609ceca9bdb56b2c06e3f7544727061",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND1.md",
+    "at": "the rule's commit, 2026-12-07T10:31:12-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). amendment 1 was committed alone before any code or run"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1451b980ec099ba1dd6f77fd9b97d876051d4634",
+    "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T12:11:07-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 10,
+  "finished": 10
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "why": "SPEED-NOWAVE fired: no front on the pilot, so MAIN was not run and no driven arm was read. The stated expectation named two other branches. Amendment 1 itself says NOT READ says nothing either way about the frame; the expectation of which branch would fire is still missed. G-WAVE red, SPEED-NOWAVE and REFLECT-NOWAVE are one event on the pilot; the stake reads it under a gate and two lines, and amendment 1 put a second expectation beside the first, so it has six comparisons. They are not six results. The pilot's report says only that no sensor's step was resolved and that G-WAVE read red on the wall timer; it gives no reason. Reads made later (MAP.md, amendment 5 and its correction) are discovery and count as zero, and the sweep amendment 5 staked to test its sampling arithmetic, D8, has no run on record, so they are not used here to say why."
+}

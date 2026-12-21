@@ -1,0 +1,72 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.order_k400.owed_lead",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-02T15:27:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "Is the walk's lead over the closed form past K = 125 the formula's next order or the 8000-point grid's error? The stake says this run does not say; the grid refined to 16,000 and 32,000 points at K = 261 and 400 is owed.",
+ "about": {
+  "what": "model",
+  "name": "the walk's lead over the closed form past K = 125"
+ },
+ "when": "ORDER_K400 (campaign 39): one run of engine/crates/holon-baryo/examples/order_k261.rs with the argument 400, the two-sector walk of the two-flavour toy at washout strength K = 400, on the 8000-point grid, the 121-point kappa grid and the frame ladder 16..512 with parabolic refinement, at flavour mixes p = 0.5 and p = 0.3. Read on the bars of ORDER_K400_STAKE.md as frozen at 9a08a3ab (2026-12-02T15:25:20-06:00); no amendment is on any branch. The run text is first on record at fbc54286 (2026-12-02T15:27:07-06:00) and carries no start or end time. It names the stake's G1 to G7 as H1 to H7 and G8 as 'sign'. Not found yet: a refined-grid run. Searched git log --all for files under conformance/baryo/overshoot1 and for 16,000 or 32,000 beside order_k261; CAMPAIGNS.md at origin/main fd430a56 still lists the deliverable under campaign 39.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9a08a3abbece8baa2b7cf0248eb9a7047b2b35a2",
+     "path": "conformance/baryo/overshoot1/ORDER_K400_STAKE.md",
+     "at": "line 53"
+    }
+   },
+   "how": "the stake says: Whether the walk's lead over the formula past `K = 125` is the formula's next order or the 8000-point"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9a08a3abbece8baa2b7cf0248eb9a7047b2b35a2",
+     "path": "conformance/baryo/overshoot1/ORDER_K400_STAKE.md",
+     "at": "line 54"
+    }
+   },
+   "how": "the stake says: grid's error. That needs the grid refined, and is the next deliverable of campaign 39."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fbc54286c5494f86c97b2b7d46a880fec6580cbf",
+     "path": "conformance/baryo/overshoot1/ORDER_K261_RESULTS.md",
+     "at": "line 43"
+    }
+   },
+   "how": "the report says: The grid refined to 16,000 and 32,000 points at `K = 261` and `400`, to say whether the walk's lead"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fbc54286c5494f86c97b2b7d46a880fec6580cbf",
+     "path": "CAMPAIGNS.md",
+     "at": "line 92"
+    }
+   },
+   "how": "CAMPAIGNS.md says: Deliverable: the grid refined to 16,000 and 32,000 points at `K = 261` and `400`, to say whether the lead is the"
+  }
+ ],
+ "native": {
+  "id": "ORDER_K400 (campaign 39)",
+  "label": "stake"
+ }
+}

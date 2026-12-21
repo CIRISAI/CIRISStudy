@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.plant_p1.vs.section_9_p1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.plant_p1"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+   "path": "conformance/omega/ONE_READ1_STAKE.md",
+   "at": "section 9, Plants, row P1"
+  }
+ },
+ "clause": "Section 9, plant P1 on G6 (c) and G3",
+ "expected": "A plant on a gate must turn that gate red. P1, a T-odd generator, t = 0.3 on sigma_y: the identity reads 0.10 to 0.41 instead of 0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+    "path": "conformance/omega/ONE_READ1_STAKE.md",
+    "at": "the freeze commit, 2026-12-07T20:46:17-06:00, committed alone before any code"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "aa65b0958b0e471d52621d20900d28eb228dd640",
+    "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+    "at": "the result's first commit on any branch, 2026-12-07T21:10:27-06:00, on omega/one-read1-run; the freeze commit is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "the identity 0.097 to 0.406 over the 18 cases (clean 0)",
+ "why": "The gate is EXACT 0 and the plant reads nonzero in all 18 cases. The low end, 0.097, is below the row's 0.10 as written and equals it at the row's two decimals; the kept output prints the record's 0.10 to 0.41 beside it. The report gives the landing value and does not print the gate's colour."
+}

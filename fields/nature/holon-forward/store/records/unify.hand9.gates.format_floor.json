@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.format_floor",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18T16:47:16-06:00",
+ "says": "Amendment 1 derives that the staked clause at starts 1 and 2, |m - r| within 1e-14 of a text printed at 13 significant digits, read the print's rounding and not the referee: in [0.1, 1) the bar is a fifth of the print's half unit 5e-14, and the record's own generator fails the clause at 8 of its 72 values (largest 3.722e-14) while printing equal at all 72.",
+ "about": {
+  "what": "method",
+  "name": "G-K2's twelve-digit clause in HAND-9's stake"
+ },
+ "when": "Amendment 1 (a823b253), drafted on the research lead's word after G-K2 read RED as staked. The generator's check was 'computed for this amendment' and no log of it is committed. Unreviewed: no review of amendment 1 is on record in the sources read.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "17954a8464c894b88f810c25f537f1eb3dbfb64bb62a729736a1c5539f661579"
+    },
+    "at": "CIRISAI/CIRISHolon a823b2534d0fce72c3335c7e2e9352269c7affd8 conformance/unify/HAND9_AMEND1.md"
+   },
+   "how": "sections 1 and 3"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand9.gates.gk2_staked"
+   }
+  }
+ ],
+ "wrong_if": "kept_nodes.mjs's leak at full precision lies within 1e-14 of its own printed text at all 72 values, or a referee value in error by more than the print's half unit prints equal to the record.",
+ "numbers": [
+  {
+   "name": "generator values outside 1e-14 of their own print",
+   "value": "8",
+   "unit": "values",
+   "out_of": "72"
+  },
+  {
+   "name": "largest such difference",
+   "value": "0.00000000000003722",
+   "unit": "mass"
+  },
+  {
+   "name": "print's half unit in [0.1, 1)",
+   "value": "0.00000000000005",
+   "unit": "mass"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 amendment 1, M-FORMAT-FLOOR"
+ }
+}

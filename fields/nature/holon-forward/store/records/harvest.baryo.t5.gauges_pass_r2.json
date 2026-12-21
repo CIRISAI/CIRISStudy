@@ -1,0 +1,129 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.gauges_pass_r2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The gauges passed: kappa = 0 matches the unflavoured Boltzmann equation to 5e-14, kappa = 1e6 matches the fully flavoured one to 5e-7, the efficiency is 0.93 to 0.98 of BDR eq. (12), and tolerances 1e-12 and 1e-10 agree to 2e-13.",
+ "about": {
+  "what": "instrument",
+  "name": "lepto.py, the Radau integrator of the density-matrix equation"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. Gauges G1, G2, G4 and G5, at K = 10 and 100 (G1, G2), K = 10, 30, 100 (G4) and K = 10, 300 (G5). The gauge log's own header says the gauges and plants were \"all run before the freeze\", and the plan lists them under \"Gauges (before freeze)\". That order is the source's account and not a finding: one commit (ca2c8cba) first holds every file, so git shows no order, and the provenance note says the freeze order rests on the source's statement and on file times, with no commit behind either. ",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 43"
+    }
+   },
+   "how": "the report says: - **Gauges.** κ=0 matches the unflavoured Boltzmann equation to 5e-14. κ=10⁶ matches the fully"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 44"
+    }
+   },
+   "how": "the report says:   flavoured Boltzmann equation to 5e-7. Efficiency vs BDR eq. (12) is 0.93–0.98, and tolerance"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/gauge_summary.log",
+     "at": "line 1"
+    }
+   },
+   "how": "the report says: T5 gauge summary (all run before the freeze). Instrument: lepto.py (Radau, rtol 1e-10)."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PREREG.md",
+     "at": "line 48"
+    }
+   },
+   "how": "the report says: Gauges (before freeze): κ=0 equals the unflavoured BE to 5e-14; κ=1e6 equals the fully"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PROVENANCE.md",
+     "at": "line 33"
+    }
+   },
+   "how": "the report says: NOT show that they were frozen before the arms ran; that rests on the source's own statement"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "71f395c1938b579d83c40ce8ff5f1bfb7b35639ab7787d6fa4ca691d38957286"
+    },
+    "at": "conformance/baryo/t5/gauge_summary.log, lines 2-25"
+   },
+   "how": "the kept file gauge_summary.log, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "kappa = 0 against the unflavoured Boltzmann equation, worst",
+   "value": "0.00000000000005",
+   "unit": "relative",
+   "high": "0.0000001"
+  },
+  {
+   "name": "kappa = 1e6 against the fully flavoured Boltzmann equation, worst",
+   "value": "0.0000005",
+   "unit": "relative",
+   "high": "0.001"
+  },
+  {
+   "name": "efficiency over BDR eq. (12), lowest (K = 100)",
+   "value": "0.9282",
+   "unit": "ratio",
+   "low": "0.6",
+   "high": "1.6"
+  },
+  {
+   "name": "efficiency over BDR eq. (12), highest (K = 10)",
+   "value": "0.9803",
+   "unit": "ratio",
+   "low": "0.6",
+   "high": "1.6"
+  },
+  {
+   "name": "tolerance 1e-12 against 1e-10, worst",
+   "value": "0.0000000000002",
+   "unit": "relative",
+   "high": "0.000001"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

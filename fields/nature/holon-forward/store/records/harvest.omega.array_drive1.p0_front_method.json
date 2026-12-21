@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.p0_front_method",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T12:11:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The front-timing method chosen on the pilot is the fallback: no sensor's step was resolved, 0 outside-left and 0 inside.",
+ "about": {
+  "what": "instrument",
+  "name": "ARRAY-DRIVE-1 front timing (stake section 8, R-FRONT)"
+ },
+ "when": "ARRAY-DRIVE-1 pilot P0 on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven (arm C0): a free-running timing sensor on every one of 76 SMs, read on the wall timer on a 100 us grid; the source is one 100 ms load step on SMs 0 to 3. Ten kept blocks of 6 trials (60 kept trials), 15 blocks attempted. Stake frozen 2026-12-06 (V8); run 2026-12-07 under amendment 3 (the display server excepted, the power state read at the end of the pre-settle), with amendments 1 and 2 in force. The four void attempts of block 1 and blocks 1 to 9 were looked at before the commit, and that is disclosed. Later discovery reads (MAP.md and amendment 5 with its correction) say the two SMs of a pair are one sensor (38, not 76) and that every pair's loop period sits within 0.14 of a whole number of wall-timer steps, where a wall-timer read responds least.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 25"
+    }
+   },
+   "how": "the report says: fallback: no sensor's step was resolved (0 outside-left, 0 inside)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ec0d813bb47a615d047e0d8be21a410ccf8792258212ace897eeed5d58bf409"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_commit.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8262e929674471b6e2c5d56e0e32580a2a115673344efa462f11814ef92114fc"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_commit.json"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "06424b22494cb3769b8266a3855cfbfbc9cde5300a18e5709c8d51f6d1d25aa9"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_blocks.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "outside-left sensors with a resolved step",
+   "value": "0",
+   "unit": "sensors",
+   "out_of": "20"
+  },
+  {
+   "name": "inside sensors with a resolved step",
+   "value": "0",
+   "unit": "sensors",
+   "out_of": "16"
+  }
+ ]
+}

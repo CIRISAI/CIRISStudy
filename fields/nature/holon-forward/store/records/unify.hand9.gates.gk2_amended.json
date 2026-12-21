@@ -1,0 +1,68 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.gk2_amended",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T18:24:22-06:00",
+ "says": "G-K2 rerun under amendment 1 read GREEN: at starts 1 and 2 the referee's mass printed by toExponential(12) equalled the record's text at 72 of 72; start 0 against the 64-bit record gave 4.441e-16 and the 1,000 modes 2.109e-15, bar 1e-14. Beside, deciding nothing: the staked number is still 3.705e-14, 0.9694 of the print's half unit; form 10's columns print equal at 105 of 108, the three differing all at the origin (1.027e-33 against 1.541e-33).",
+ "about": {
+  "what": "instrument",
+  "name": "HAND-9's Rust referee mass against the record KEPT_NODES.txt, G-K2 as amended by amendment 1"
+ },
+ "when": "2026-12-18, hand9_gates gk2 at amendment 1 (a823b253), this Mac (Apple M4), nice -n 19; the print es_exp12 was checked equal to node's at 299,904 values with exact ties. lam = 1, form 9, starts 0, 1, 2. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ac65f06e5d3744091f67fb88741917f4bf533b6c3fac1139c2d792e8a661e5ad"
+    },
+    "at": "CIRISAI/CIRISHolon e51ae4141ab689d388afef767ea0a1a6d567f66c conformance/unify/hand9_runs/gk2_amend1.txt"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand9.gates.pk2_amended"
+   }
+  }
+ ],
+ "wrong_if": "A rerun under the amended clause prints one of the 72 values differently from KEPT_NODES.txt, or start 0 or a mode leaves 1e-14.",
+ "numbers": [
+  {
+   "name": "values printed equal to the record's text, starts 1 and 2",
+   "value": "72",
+   "unit": "values",
+   "out_of": "72"
+  },
+  {
+   "name": "start 0 against the 64-bit record, largest |diff|",
+   "value": "0.0000000000000004441",
+   "unit": "mass"
+  },
+  {
+   "name": "1,000 modes, largest |diff|",
+   "value": "0.000000000000002109",
+   "unit": "mass"
+  },
+  {
+   "name": "largest |m - r| over the print's half unit",
+   "value": "0.9694",
+   "unit": "ratio"
+  },
+  {
+   "name": "form 10 values printed equal, beside",
+   "value": "105",
+   "unit": "values",
+   "out_of": "108"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 G-K2 under amendment 1"
+ }
+}

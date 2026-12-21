@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.pward_first.vs.p_ward",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.pward_first"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+   "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+   "at": "section 4, G-WARD, P-WARD"
+  }
+ },
+ "clause": "P-WARD, G-WARD's plant",
+ "expected": "With plants 0x01 (HAND-5's P-W2, the mass undressed) the deviation is above 1e-6.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+    "at": "the freeze commit of line L's contract, 2026-12-18T15:21:27-06:00, on unify/partner-lineL; an ancestor of the result's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+    "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+    "at": "line 74, the same gate in PARTNER-SPEED-1's frozen stake, 2026-12-15T00:44:32-06:00; an ancestor of the contract and of the result. It places line L's gates on the card; the contract runs them on the processor"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+    "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+    "at": "the result, on record 2026-12-18T15:36:31-06:00; the one commit that first holds it is on land/all-2026-12-18, unify/partner-lineL (git log --all, git branch -a --contains)"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Worst 3.351 against 1e-6."
+}

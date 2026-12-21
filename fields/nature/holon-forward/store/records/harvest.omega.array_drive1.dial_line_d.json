@@ -1,0 +1,94 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dial_line_d",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T11:47:22-06:00",
+ "harvested": "2026-12-18",
+ "says": "Line D fired D-OTHER and the prediction D-FALLS is missed: with the chip's half-turns the returned weight falls steeply over the first three settings in every arm and axis, but between the two most open settings it rises in three of the four, and the fired share is not steady there (0.805, 0.430 and 0.137 of the exchanges in three captures at N = 200, Z).",
+ "about": {
+  "what": "world",
+  "name": "the walk's echo under half-turns fired by the chip's waits"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 8 (medium W2 with 2, 3 or 4 steps a tick, 4 to 64 cells a position, and a backward step) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09; frozen with no blind review, written and run by the lead session alone on the research lead's direction; every capture alone on the card at 63 to 71 C with the software power cap and thermal flags set (0x24); timing reads are ratios of medians of five captures taken in turn. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line D: arms e100 and e200, the DIAL settings of amendment 7, both axes, three captures each; the waits are quantised by the polling.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 80"
+    }
+   },
+   "how": "the report says: **D-OTHER fires; the prediction D-FALLS is missed.** The returned weight falls steeply over the first three"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 81"
+    }
+   },
+   "how": "the report says: settings in every arm and axis. Between the two most open settings it rises in three of the four, and the fired"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 82"
+    }
+   },
+   "how": "the report says: share itself is not steady there (at `N = 200`, Z, the three captures of the most open setting fired on `0.805`,"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6ffc9412dbccdf9d751edef75ecf30bf7520b648c23535a0873835953164c3c6"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/a8/lineD.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 8e51224c"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "fired share, most open setting, capture 1",
+   "value": "0.805",
+   "unit": "share"
+  },
+  {
+   "name": "fired share, most open setting, capture 2",
+   "value": "0.430",
+   "unit": "share"
+  },
+  {
+   "name": "fired share, most open setting, capture 3",
+   "value": "0.137",
+   "unit": "share"
+  },
+  {
+   "name": "arm-and-axis cases that rise between the two most open settings",
+   "value": "3",
+   "unit": "cases",
+   "out_of": "4"
+  }
+ ],
+ "native": {
+  "id": "D-OTHER",
+  "label": "the prediction D-FALLS is missed"
+ }
+}

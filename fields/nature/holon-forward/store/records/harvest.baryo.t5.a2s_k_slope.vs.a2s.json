@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.t5.a2s_k_slope.vs.a2s",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.t5.a2s_k_slope"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+   "path": "conformance/baryo/t5/PREREG.md",
+   "at": "lines 88-94"
+  }
+ },
+ "clause": "A2s, K-dependence of the midpoint (three p values)",
+ "expected": "The slope of ln kappa-half against ln K over the five K values, all rows including the seen ones, lies in -0.4929 to -0.1929 at p = 0.5, -0.5053 to -0.2053 at p = 0.3 and -0.5131 to -0.2131 at p = 0.15. Kill: slope at or above -0.19 (in particular at or above 0, the BDR and Hubble readings) or below band.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/PREREG.md",
+    "at": "the stake, first on record 2026-11-23T20:58:06-06:00 in the same commit as the result; git log --all shows this one commit touching conformance/baryo/t5, on every branch"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/RESULTS.md",
+    "at": "line 6: the report's own account, \"frozen 2026-11-16T03:38:53Z before run_arms.py existed\"; the result, first on record 2026-11-23T20:58:06-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/PROVENANCE.md",
+    "at": "lines 32-35: the hashes do NOT show the freeze came before the arms; that rests on the source's statement and file times, with no commit"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "PASS",
+ "why": "Sealed unknown: the stake and the result first appear in one commit (ca2c8cba), so git history shows no order. The report says the plan was frozen on 2026-11-16T03:38:53Z before the runner existed and the audit read ADMISSIBLE; the provenance note says no commit stands behind that. The slopes are -0.379, -0.403 and -0.443, each in its band and each more negative than predicted. At p = 0.5 two of the five fitted points had been seen before the freeze, by the stake's own disclosure."
+}

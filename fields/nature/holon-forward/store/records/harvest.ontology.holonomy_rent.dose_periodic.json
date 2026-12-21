@@ -1,0 +1,73 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.ontology.holonomy_rent.dose_periodic",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-07-27T21:15:04-05:00",
+ "harvested": "2026-12-18",
+ "says": "Averaged over one repair period, periodic full-strength repair held more than continuous repair at the same mean effort: 0.560132 against 0.434945 at q = 0.0345 (period 29), with the periodic closed form giving 0.597584. Read at one depth the periodic arm is aliased, returning exactly 1.000000 when a repair step lands on the checkpoint.",
+ "about": {
+  "what": "model",
+  "name": "periodic full-strength repair against continuous repair at the same mean effort"
+ },
+ "when": "CIRISOntology, maintained-holonomy campaign (HOLONOMY-RENT), stake frozen at 3ae9c9b on 2026-07-27, report on record 2026-07-27. One model connection: the predecessor's homogeneous emergence-map connection, d = 64, seed 20260522, complex128; dephasing at full framework strength every rung, a separate repair of weight q after every step. R-POL, the report's post-hoc analysis S3. The cycle-averaged values are not found yet in a kept file. The report's column headed R=400 (aliased) reads 0.341216, 0.687299, 1.000000, 0.954071 for q = 0.0345, 0.069, 0.1, 0.3; the kept JSON's periodic cells at R = 400 read 0.357456, 0.720247, 0.655921, 1.000000, and holonomy_rent_supp.py walks to 401. The two were not reconciled by this harvest.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISOntology",
+     "commit": "6a65ecc961a3da6166e22fc128ae4ef96a07b589",
+     "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+     "at": "line 281, 287, 292"
+    }
+   },
+   "how": "The report was first on record at 8f04a32c065c4f187c99abe691ccda78e3dca86e (2026-07-27T21:15:04-05:00); it is read here at 6a65ecc961a3da6166e22fc128ae4ef96a07b589, which changed only the C-NORM paragraph."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "42b0610d9b6f276e356f8f5d56bb20f95edc1af27499c7a93fab74efd0cedaa8"
+    },
+    "at": "CIRISAI/CIRISOntology 8f04a32c065c4f187c99abe691ccda78e3dca86e scratchpad/holonomy_rent_results.json arms['R-POL|per|q=0.0345']['400']"
+   },
+   "how": "gain 0.3574556716349077 at R = 400, not the 0.341216 of the report's column"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "periodic gain, cycle-averaged, q = 0.0345",
+   "value": "0.560132",
+   "unit": "of design transport"
+  },
+  {
+   "name": "continuous gain, q = 0.0345",
+   "value": "0.434945",
+   "unit": "of design transport"
+  },
+  {
+   "name": "periodic closed form, q = 0.0345",
+   "value": "0.597584",
+   "unit": "of design transport"
+  },
+  {
+   "name": "repair period at q = 0.0345",
+   "value": "29",
+   "unit": "rungs"
+  },
+  {
+   "name": "periodic gain at one depth, as the report's column gives it, q = 0.0345",
+   "value": "0.341216",
+   "unit": "of design transport"
+  }
+ ],
+ "native": {
+  "id": "S3"
+ }
+}

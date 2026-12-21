@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.join_uncert1.u1.vs.u1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.join_uncert1.u1"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+   "path": "conformance/omega/JOIN_UNCERT1_STAKE.md",
+   "at": "line 46"
+  }
+ },
+ "clause": "U1, the exponents (instrument check)",
+ "expected": "The numerical log-derivatives of r in y, d, eta and c, by central differences of +-1 % about a bisected fixed point, lie within 1e-3 of -2.956522, -1.739130, +1.739130 and -1.478261.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+    "path": "conformance/omega/JOIN_UNCERT1_STAKE.md",
+    "at": "the stake's only commit on any branch (git log --all), 2026-12-02T15:35:56-06:00; it is an ancestor (the grandparent) of the result's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+    "path": "conformance/omega/JOIN_UNCERT1_RUN.txt",
+    "at": "the result's first and only commit on any branch (git log --all), 2026-12-02T15:37:18-06:00; a single line of history, so the same on each of the 484 refs that hold it"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "All four agree with the paper values to the six decimals printed. A rule about the instrument, so no effect. Ancestry shows the stake on record first, by 82 seconds; the instrument was committed between them. Git shows the order of record, not when the run was made."
+}

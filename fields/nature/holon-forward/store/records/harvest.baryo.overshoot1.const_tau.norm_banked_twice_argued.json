@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.norm_banked_twice_argued",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report concludes, as an answer from the code and not a stake, that the banked A_max of TWO_SECTOR_WALK table 3, with the n_obs and T* derived from it, is twice the per-decay value, and that the physical net per decay is c/(2n) times the efficiency.",
+ "about": {
+  "what": "record",
+  "name": "the banked two-sector A_max"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Written 2026-12-18 after a second reader's objection was taken back to the report. Not a stake: the report calls it an answer from the code. The banked record is TWO_SECTOR_WALK.md (first on record at c559b344, 2026-11-29T18:37:56-06:00) and src/two_sector.rs. The factor of two is not measured. It comes from a reading of two_sector.rs together with a premise the report argues and does not test: one heavy-neutrino decay feeds the lepton or the antilepton sector, with weight 1/2 each at epsilon = 0. The split run's ratio of 0.500000 shows that halving the source halves the net (the walk is linear in its source); it does not test the premise. The banked record chose the full source on purpose (its modelling choice 1). No ruling of the research lead on the premise is found yet (searched on origin/main at fd430a56: every file naming CONST_TAU; CAMPAIGNS.md campaign 11; DISCOVERY_FOR_SCIENTISTS.md line 44, which repeats the 0.500000; the later commits of TWO_SECTOR_WALK.md, of which 30bd6665 prints the per-decay value beside the banked one). The report leaves the banked record unchanged and uses A_phys = A_banked/2 in everything after.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 59"
+    }
+   },
+   "how": "the report says: Result: the banked A_max (TWO_SECTOR_WALK table 3, and the n_obs and T* derived from it) is TWICE the per-decay value as it stands; the physical net per decay is `c/(2n)` times the efficiency."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 45"
+    }
+   },
+   "how": "the report says: One heavy-neutrino decay feeds the lepton OR the antilepton sector, with weight 1/2 each at epsilon = 0, so the physical sector source is `g/2` and the denominator stays `Sum g`."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 43"
+    }
+   },
+   "how": "the report says: ## Per-decay normalisation (answer from the code; not a stake)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "banked A over per-decay A, on the premise",
+   "value": "2",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "normalisation finding"
+ }
+}

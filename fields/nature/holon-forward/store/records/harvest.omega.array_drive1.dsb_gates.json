@@ -1,0 +1,108 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dsb_gates",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Before any capture, a referee written on one array of 608 cells from Drive.lean's site maps agrees with the twin in 18 arms (0 weights, 0 amplitudes and 0 end sums differ). On the card, 30 unplanted captures each have G-D-BITS, G-D-NORM, G-D-PLACED, G-D-CONE and G-D-FRONT green, and G-E-RETURN on the echo arms.",
+ "about": {
+  "what": "instrument",
+  "name": "medium W3 (drive and skip, forward and backward) on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 13 with its corrections 1 and 2 (medium W3: drive and skip, forward and backward) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, 38 positions of 16 cells, 800 ticks, coin 45 degrees, every capture alone on the card at 64 to 73 C. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 15"
+    }
+   },
+   "how": "the report says: arms: 0 weights, 0 amplitudes and 0 end sums differ, the norm within `3.8e-14` of `1`"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: 30 unplanted captures (10 of lines F, H and J in the first take, 15 of line G, 1 reference, 4 of"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 18"
+    }
+   },
+   "how": "the report says: line H again), every one with G-D-BITS, G-D-NORM, G-D-PLACED, G-D-CONE and G-D-FRONT green, and G-E-RETURN on the"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3836ded3f07c39a24f67539d9bdcb23128d5a342949786091c8de608e8892fb3"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a13/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "42f56e0cbf49475af9ce1c1cd260163095f2b73962cb792b5f45851312a35dd5"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a13_h/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "87206697866e3974edde8b34223e6225497516d48af20afad7ade6bfd99890fa"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/spec.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 6fefc97a"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "unplanted captures with every gate green",
+   "value": "30",
+   "unit": "captures",
+   "out_of": "30"
+  },
+  {
+   "name": "arms in which the referee agrees with the twin",
+   "value": "18",
+   "unit": "arms",
+   "out_of": "18"
+  },
+  {
+   "name": "norm, departure from 1, at most",
+   "value": "0.000000000000038",
+   "unit": "pure number"
+  }
+ ]
+}

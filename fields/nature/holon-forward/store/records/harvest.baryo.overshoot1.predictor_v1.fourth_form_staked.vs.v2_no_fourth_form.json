@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.predictor_v1.fourth_form_staked.vs.v2_no_fourth_form",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.fourth_form_staked"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+   "path": "conformance/baryo/overshoot1/V2_PLAN.md",
+   "at": "line 9"
+  }
+ },
+ "clause": "status: there will be no fourth form; on failure, I stop",
+ "expected": "There will be no fourth form. If n = 1 fails and another fixed frame closes, that is NOT a pass: the finding is reported (which frame, by how much) and I stop.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+    "path": "conformance/baryo/overshoot1/V2_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dddd87b0a55a0c4fb58857a49066cd8b49206d42",
+    "path": "conformance/baryo/OVERSHOOT1_PREREG_DRAFT.md"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "a rule about what is done after the run, not about a run"
+ },
+ "state": "scored",
+ "match": "missed",
+ "why": "Sealed before by ancestry: 54c46dbc is an ancestor of dddd87b0 (2026-11-29T14:50:16-06:00), the first commit on any branch that holds the draft preregistration. The note written after v2 still says 'No fourth form'. Eleven minutes after the v2 run's commit the draft staked the washout-clock walk, the frame found after the run, and calls it itself 'the fourth form tried on this question'. It was not done silently, and it was staked on fresh points, which is what the plan says a clean test needs. Who ruled that the work go on, and when, is not found. No run was planned under this rule, so no count of runs is given. A rule about the conduct of the work, so no effect is given."
+}

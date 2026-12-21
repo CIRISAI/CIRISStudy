@@ -1,0 +1,111 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.p0_a4_after_block8",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T12:11:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The pilot's report says amendment 4 was committed before any block was kept. The record does not bear that out: the kept log stamps block 8 as ended with exit 0 at 11:46:14 on 2026-12-07, and git dates amendment 4's first commit on any branch 11:49:32 that day. Amendment 4 itself says only that it was committed before any block of its own medium had run and before P0's commit.",
+ "about": {
+  "what": "record",
+  "name": "ARRAY-DRIVE-1 pilot P0, when amendment 4 was committed"
+ },
+ "when": "ARRAY-DRIVE-1 pilot P0 on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven (arm C0): a free-running timing sensor on every one of 76 SMs, read on the wall timer on a 100 us grid; the source is one 100 ms load step on SMs 0 to 3. Ten kept blocks of 6 trials (60 kept trials), 15 blocks attempted. Stake frozen 2026-12-06 (V8); run 2026-12-07 under amendment 3 (the display server excepted, the power state read at the end of the pre-settle); amendments 1 and 2 were committed before the first block, and amendment 4 (a medium of its own, changing no line, arm, gate, floor or branch of the frozen stake) at 11:49:32, after block 8 was kept and before blocks 9 and 10 were retaken. The four void attempts of block 1 and blocks 1 to 9 were looked at before the commit, and that is disclosed; blocks 9 and 10 were retaken after the second look.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 3"
+    }
+   },
+   "how": "the report says: Run under amendment 3; amendments 2 and 4"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 4"
+    }
+   },
+   "how": "the report says: were committed before any block was kept"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/p0/p0_blocks.log",
+     "at": "line 287"
+    }
+   },
+   "how": "the kept log prints: 2026-12-07T11:46:14-06:00 p0 block 8 attempt 1: exit 0 (reserve exit 0)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND4.md",
+     "at": "line 3"
+    }
+   },
+   "how": "amendment 4 says: Committed alone, before any block of the medium"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND4.md",
+     "at": "line 4"
+    }
+   },
+   "how": "amendment 4 says: it defines has run and before P0's commit"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5acea00dfffeaedec3602006b81ba0173297969b",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND4.md",
+     "at": "the file"
+    }
+   },
+   "how": "git log --all gives this file's first commit as 5acea00d, 2026-12-07T11:49:32-06:00; the kept log stamps blocks 1 to 8 as ended with exit 0 between 11:35:32 and 11:46:14, block 9's second attempt as started at 12:02:32 and block 10 at 12:06:01. A commit time says when a thing was put on record, so the writing came before it; the report's sentence is quoted as written"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "06424b22494cb3769b8266a3855cfbfbc9cde5300a18e5709c8d51f6d1d25aa9"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_blocks.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "blocks kept when amendment 4 was committed",
+   "value": "8",
+   "unit": "blocks",
+   "out_of": "10"
+  }
+ ]
+}

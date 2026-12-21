@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l195.read_self_adjoint",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "says": "A read is its own adjoint, so for every travel T with adjoint T', the adjoint of travel-then-read is T' after the same read.",
+ "about": {
+  "what": "model",
+  "name": "the read R_n(e) on the flavour vector"
+ },
+ "when": "T has an adjoint T' in the real inner product on Fin 3 -> R.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 200"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Read.lean",
+     "at": "read_symm, line 109; read_order_adj, line 118; read_order, line 126"
+    }
+   },
+   "how": "Lean theorem, read at this commit, not rebuilt here"
+  }
+ ]
+}

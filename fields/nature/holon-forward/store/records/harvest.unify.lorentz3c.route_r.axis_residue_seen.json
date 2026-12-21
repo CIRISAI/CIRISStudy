@@ -1,0 +1,94 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.axis_residue_seen",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T17:59:23-06:00",
+ "harvested": "2026-12-18",
+ "says": "Before the stake was frozen, the exploration's sphere measurement under photon W gave at each of the six axis points G_delta = -(0.10568, 1.26572, 1.80322), the first on the point's own axis and the other two cycled, with a sum of -6.349 on each axis.",
+ "about": {
+  "what": "instrument",
+  "name": "LORENTZ-1R's sphere measurement under photon W at the six axis points, in the exploration before the freeze"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. Section 0 of the stake, 'Seen before this stake (exploration on a GPU lane in scratch)'; 64 x 128 sphere. The three values are in the stake's first version (db26d802, 17:59:23); these words are in it from 67cee59a (18:17:50) and stand in the frozen stake (96175350, 18:26:43). They are the values the report later gives as what gate CG6 measured. In the kept cg6_sphere.txt the six axis points are marked 'axis point: record', not gated. No log of the exploration is kept: not found yet.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_STAKE.md",
+     "at": "line 26"
+    }
+   },
+   "how": "the stake says: - LORENTZ-1R's sphere measurement (`64 x 128`) under photon W at the photon's soft points in the zone: (first on record at 67cee59a, 2026-12-03T18:17:50-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_STAKE.md",
+     "at": "line 27"
+    }
+   },
+   "how": "the stake says: at each of the six axis points (first on record at db26d802, 2026-12-03T17:59:23-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_STAKE.md",
+     "at": "line 28"
+    }
+   },
+   "how": "the stake says: `(+-2 pi / 3, 0, 0)` and permutations `G_delta = -(0.10568, 1.26572, 1.80322)`, the first on the point's (first on record at 67cee59a, 2026-12-03T18:17:50-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_STAKE.md",
+     "at": "line 29"
+    }
+   },
+   "how": "the stake says: own axis and the other two cycled; the sum is `-6.349` on each axis. (first on record at 67cee59a, 2026-12-03T18:17:50-06:00)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "G_delta, own axis",
+   "value": "-0.10568",
+   "unit": "1/(16 pi^2)"
+  },
+  {
+   "name": "G_delta, second",
+   "value": "-1.26572",
+   "unit": "1/(16 pi^2)"
+  },
+  {
+   "name": "G_delta, third",
+   "value": "-1.80322",
+   "unit": "1/(16 pi^2)"
+  },
+  {
+   "name": "sum on each axis",
+   "value": "-6.349",
+   "unit": "1/(16 pi^2)"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C stake, section 0",
+  "label": "report"
+ }
+}

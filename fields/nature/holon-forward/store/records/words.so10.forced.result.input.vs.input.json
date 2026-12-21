@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "words.so10.forced.result.input.vs.input",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "words.so10.forced.result.input"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "7c4b7330d43687e7a51b32f2f1f8db4d73230e8e",
+   "path": "conformance/unify/SO10_FORCED_STAKE.md",
+   "at": "the stake block, rule INPUT, and section 5"
+  }
+ },
+ "clause": "rule INPUT",
+ "expected": "INPUT-AS-SORTED (section 2's table)",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7c4b7330d43687e7a51b32f2f1f8db4d73230e8e",
+    "path": "conformance/unify/SO10_FORCED_STAKE.md",
+    "at": "the freeze commit, committed alone, 2026-12-19; an ancestor of every run commit; section 10 'Seen when this was written'"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f69f8f6ff3b36033cc18f5e2569bcafbccd5e5bd",
+    "path": "conformance/unify/so10_forced_runs/read/reads.txt",
+    "at": "the read, 2026-12-19T06:07:17-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "INPUT-AS-SORTED",
+ "why": "Sealed after, following the stake's own words: section 10 says every rule's answer was known before the freeze and 'Every comparison it bears on is sealed after'. The freeze commit 7c4b7330 precedes the runs (the owed proofs and the second instrument were made after it), and the answer was seen before it. A proof check, not forward evidence (M-RETRODICTION-AS-PREDICTION). Runs 3 of 3; every gate green, every plant convicted; the three differences of the final Lean file from draft plus owed await the research lead's ruling. parityL_is_quasi_energy, named in the same row's 'where' column, has wordOf in its closure; the row's deciding column names input_parity_is_quasi_energy and the rule reads that one."
+}

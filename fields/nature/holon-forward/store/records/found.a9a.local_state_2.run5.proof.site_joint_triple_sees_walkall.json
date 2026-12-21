@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run5.proof.site_joint_triple_sees_walkall",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "At the class walkAll, for both signs, the same two states (rhoJ5, c = +1, -1) have equal pair marginals and different per-site reader records after the kept beat. Proved, as a separate lemma (section Pass5: site_joint_triple_sees_walkAll). The per-site record determines, through the functional weighted by the characters of the all-plus and all-minus sign patterns, the same three-body expectation Lfun5 (readersS_fun5, from LES_walkBeatS), so the per-walker contradiction applies unchanged (Lfun5_ne).",
+ "about": {
+  "what": "model",
+  "name": "LocalState.site_joint_triple_sees_walkAll"
+ },
+ "when": "Written 2026-12-19 (shell clock 08:2x -0600; the task text gave 07:00) at the fifth pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, proofs only, class walkAll, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine. Numbers found first in scratch with exact arithmetic in Q(sqrt2, sqrt3, i) (pass5/*.mjs, not an instrument, not committed); the second instrument's output was not used.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8c80113673bf0ccd788c19d90c54d54e9d0403e1",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "site_joint_triple_sees_walkAll"
+    }
+   },
+   "how": "elaborated with lake env lean (logs/g1_local.log at 86c42624: 0 errors, 0 sorry); #print axioms gives propext, Classical.choice, Quot.sound only (logs/g2_axioms_LocalState.log); not in CI"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 3, site_joint_triple_sees"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

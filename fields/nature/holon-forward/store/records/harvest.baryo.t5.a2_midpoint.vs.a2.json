@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.t5.a2_midpoint.vs.a2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.t5.a2_midpoint"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+   "path": "conformance/baryo/t5/PREREG.md",
+   "at": "lines 67-86"
+  }
+ },
+ "clause": "A2, crossover midpoint from the limits (13 staked rows)",
+ "expected": "On each of the 13 staked rows at Delta-epsilon = 0, kappa-half over the prediction ln2*kappa0 is between 0.5 and 2.0. The rows p = 0.5 at K = 10 and K = 100 were seen before the freeze and are reported, not staked. Kill: any staked row out of band.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/PREREG.md",
+    "at": "the stake, first on record 2026-11-23T20:58:06-06:00 in the same commit as the result; git log --all shows this one commit touching conformance/baryo/t5, on every branch"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/RESULTS.md",
+    "at": "line 6: the report's own account, \"frozen 2026-11-16T03:38:53Z before run_arms.py existed\"; the result, first on record 2026-11-23T20:58:06-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/PROVENANCE.md",
+    "at": "lines 32-35: the hashes do NOT show the freeze came before the arms; that rests on the source's statement and file times, with no commit"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 13,
+  "finished": 13
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "PASS",
+ "why": "Sealed unknown: the stake and the result first appear in one commit (ca2c8cba), so git history shows no order. The report says the plan was frozen on 2026-11-16T03:38:53Z before the runner existed and the audit read ADMISSIBLE; the provenance note says no commit stands behind that. The 13 staked ratios are 0.811 to 1.2101, all in band. The report itself notes a systematic drift inside the band, which it gives as from 1.0 at K = 10 to 0.81 at K = 1000 (the staked K = 10 rows are 1.03 at p = 0.3 and 1.21 at p = 0.15), and says the closure is not exact."
+}

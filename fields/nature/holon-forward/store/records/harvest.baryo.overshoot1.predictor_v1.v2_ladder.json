@@ -1,0 +1,88 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_ladder",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-29T14:39:04-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note says the walk converges to the model's solution as the number of frames per Hubble time grows, but only at first order, and that the peak first appears between n = 4 and n = 8.",
+ "about": {
+  "what": "instrument",
+  "name": "the n-ladder of the walk on two banked curves"
+ },
+ "when": "OVERSHOOT-1 predictor v2's walk at n = 1, 2, 4, 8, 16, 32, 64 and 128 frames per Hubble time, on two of T5's banked curves only (K = 100, p = 0.30 and K = 1000, p = 0.15), a retrodiction as the plan said. At K = 100, p = 0.30 the peak goes from 4.4580 at n = 1 to 2.9607 at n = 128 against banked 2.9658, and the largest error over the banked grid from 2.22 to 0.0147 of Tr0. The note says the error halves per doubling from n = 16. In the log an interior kappa_peak first shows at n = 4 on the first curve and at n = 8 on the second.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 142"
+    }
+   },
+   "how": "the report says: The walk converges to the model's solution as n grows, but only at FIRST order (the error halves per doubling from n = 16, for the symmetric order too), and the peak first appears between n = 4 and n = 8."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 25"
+    }
+   },
+   "how": "the report says: ladder K=100 p=0.30 n=  1 ticks   10  peak/Tr0 4.4580 kp 595.662 | max err over banked grid /Tr0: sym 2.22e+00"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 32"
+    }
+   },
+   "how": "the report says: ladder K=100 p=0.30 n=128 ticks 1115  peak/Tr0 2.9607 kp 0.519 | max err over banked grid /Tr0: sym 1.47e-02"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e1119c51f3e404cd929d1b2500d5114add8a72f40073db8830d0e9072f249695"
+    },
+    "at": "line 25"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "peak/Tr0 at n = 1, K = 100, p = 0.30",
+   "value": "4.4580",
+   "unit": "ratio"
+  },
+  {
+   "name": "peak/Tr0 at n = 128, K = 100, p = 0.30",
+   "value": "2.9607",
+   "unit": "ratio"
+  },
+  {
+   "name": "largest error over the banked grid at n = 128, in Tr0",
+   "value": "0.0147",
+   "unit": "fraction"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v2",
+  "label": "the n-ladder, a retrodiction on two banked curves"
+ }
+}

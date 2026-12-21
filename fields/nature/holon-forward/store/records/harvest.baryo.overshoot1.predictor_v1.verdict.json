@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.verdict",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:32:50-06:00",
+ "harvested": "2026-12-18",
+ "says": "The run's own last line is that v1 fails its rule.",
+ "about": {
+  "what": "model",
+  "name": "OVERSHOOT-1 predictor v1, the whole pass rule"
+ },
+ "when": "OVERSHOOT-1 predictor v1 (sudden approximation at the end of the adiabatic era, eps = 1e-3, no fitted parameter), one retrodiction run on T5's fifteen banked curves of the two-flavour pure-reader leptogenesis toy: K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr_flavoured; residual in (ratio minus one), predicted over banked. V1_PLAN.md as frozen at e580caf9, no amendment. v1 was made after the banked curves and v0's residuals were seen, so this is a retrodiction and not a test on fresh points. The script prints this line when any curve fails, or the continuity difference is above 0.05, or the eps difference is above 0.01 (predict_v1.py lines 86 to 87); here the curves fail and the other two pass. retrodiction_v1.json holds passed = false. The fifth part of the rule, no fitted parameter, is not checked by the script.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4020490154d46781975c629bb069727bba2cd46a",
+     "path": "conformance/baryo/overshoot1/retrodiction_v1.log",
+     "at": "line 20"
+    }
+   },
+   "how": "the report says: V1 FAILS ITS RULE"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "56994c1e46f68c22ed939bdf1fce439b6b27e080883b09253e3c74ca93a67c1d"
+    },
+    "at": "line 20"
+   },
+   "how": "the kept log of the single v1 retrodiction run"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2110338a8680318d7d4aa64b750d6504205370b2ce129549590d711d33759149"
+    }
+   },
+   "how": "retrodiction_v1.json: \"passed\": false"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

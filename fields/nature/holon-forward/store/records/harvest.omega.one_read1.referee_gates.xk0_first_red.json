@@ -1,0 +1,78 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.xk0_first_red",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "TSG6's first run printed XK0 RED through one line, L1's speed line LG5, at 1,128 ns against 1,000 ns under load. The quiet rerun reads 768 and 819 ns. By the research lead's ruling of 2026-12-07 a speed line is reported and decides nothing.",
+ "about": {
+  "what": "instrument",
+  "name": "TSG6's XK0 on TS's kernel, a gate that read red"
+ },
+ "when": "CIRISHolon, TS's build (TS_RESULTS.md on kernel/ts-build at 64ac624b), as amendment 7 saw it on 2026-12-09 before any TS row was read. TSG6's line carried no word GREEN. XK0 is a step 3 gate on the kernel. The results say XK0 was read again on kernel 06805289 after TS's staked read and was GREEN.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "79907863e16294084f2454e00a6ac0a7a322378f",
+     "path": "conformance/omega/ONE_READ1_AMEND7.md",
+     "at": "line 37"
+    }
+   },
+   "how": "the report says:     first run printed `XK0 RED` through one line, L1's speed line LG5 at 1,128 ns against 1,000 ns under load; the quiet"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "79907863e16294084f2454e00a6ac0a7a322378f",
+     "path": "conformance/omega/ONE_READ1_AMEND7.md",
+     "at": "line 38"
+    }
+   },
+   "how": "the report says:     rerun reads 768 and 819 ns, and by the research lead's ruling of 2026-12-07 a speed line is reported and decides"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b0631fef271b3bf059292ec496715efe68b258ff",
+     "path": "conformance/omega/ONE_READ1_RESULTS.md",
+     "at": "line 169"
+    }
+   },
+   "how": "the report says:   earlier pin byte-identical. The first XK0 had read RED through L1's speed line alone."
+  }
+ ],
+ "numbers": [
+  {
+   "name": "LG5 under load",
+   "value": "1128",
+   "unit": "ns"
+  },
+  {
+   "name": "LG5 bar",
+   "value": "1000",
+   "unit": "ns"
+  },
+  {
+   "name": "LG5, quiet rerun, first",
+   "value": "768",
+   "unit": "ns"
+  },
+  {
+   "name": "LG5, quiet rerun, second",
+   "value": "819",
+   "unit": "ns"
+  }
+ ],
+ "found": "2026-12-09T10:01:16-06:00",
+ "harvested": "2026-12-18"
+}

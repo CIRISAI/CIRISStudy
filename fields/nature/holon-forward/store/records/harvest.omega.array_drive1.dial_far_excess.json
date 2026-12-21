@@ -1,0 +1,102 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dial_far_excess",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T11:47:22-06:00",
+ "harvested": "2026-12-18",
+ "says": "Under amendment 7's dial, the weight past the block's far side at the last tick is above both surrogates' ranges in 32 of 144 captures and below both in 6. In the far-block arm at the half setting the card passes 0.039 to 0.057 against 0.011 to 0.034; a twin-only check added after the captures, with the events rotated in time, raises the control's range to 0.008 to 0.043, so runs of half-turns explain part of the excess.",
+ "about": {
+  "what": "world",
+  "name": "the walk under half-turns fired by the chip's waits"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 7 (medium W2, mode DIAL) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: 38 positions of 16 cells, coin 45 degrees; every capture alone on the card at 63 to 71 C with the software power cap and thermal flags set (0x24), the CPU package near 96 C. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. 144 DIAL captures: six arms, two axes, four settings, three captures each, against two surrogates; the rotated control was added after the captures and is outside the amendment's reads.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 96"
+    }
+   },
+   "how": "the report says: The weight past the block's far side at the last tick is above both surrogates' ranges in 32 of 144 captures and"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 98"
+    }
+   },
+   "how": "the report says: card passes `0.039` to `0.057` against `0.011` to `0.034`. A twin-only check added after the captures and outside the"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 100"
+    }
+   },
+   "how": "the report says: `0.008` to `0.043`: runs of half-turns explain part of the excess"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4c49c097487f3c4ee4a8b336633e89fa05ddf7ad672284fc10847f8307348543"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/dial/step5.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at b80d37d9"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "captures above both surrogates",
+   "value": "32",
+   "unit": "captures",
+   "out_of": "144"
+  },
+  {
+   "name": "captures below both surrogates",
+   "value": "6",
+   "unit": "captures",
+   "out_of": "144"
+  },
+  {
+   "name": "card, far-block arm at the half setting",
+   "value": "0.039",
+   "unit": "weight",
+   "low": "0.039",
+   "high": "0.057"
+  },
+  {
+   "name": "surrogates",
+   "value": "0.011",
+   "unit": "weight",
+   "low": "0.011",
+   "high": "0.034"
+  },
+  {
+   "name": "rotated control",
+   "value": "0.008",
+   "unit": "weight",
+   "low": "0.008",
+   "high": "0.043"
+  }
+ ]
+}

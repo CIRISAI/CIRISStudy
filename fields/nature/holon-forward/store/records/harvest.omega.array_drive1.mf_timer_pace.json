@@ -1,0 +1,94 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.mf_timer_pace",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "On the global timer the slowdown shows the same order and pace: rank correlation 0.998 to 1.000 and 1.04 to 1.08 ticks a site. A plain tick is 8,192 ns there, so a pace of 1.03 to 1.11 ticks a site is about 110,000 to 118,000 sites a second, whatever the block's own pace.",
+ "about": {
+  "what": "world",
+  "name": "a slowdown crossing the walk's lockstep chain laid on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 14 (medium W3 with the global timer kept beside the cycle counter) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, source at cell 32, 35 fresh captures (five rounds of seven arms taken in turn) and 40 more (20 with nothing driven, 20 with a block of 8 at two steps a tick); every gate of amendment 13 green on every capture. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. The SM clock held at 1,455 MHz within a capture.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 27"
+    }
+   },
+   "how": "the report says: **On the global timer** the same order and pace: rank correlation `0.998` to `1.000`, pace `1.04` to `1.08` ticks a"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 29"
+    }
+   },
+   "how": "the report says: `122,070` sites a second, and a pace of `1.03` to `1.11` ticks a site is about `110,000` to `118,000` sites a second,"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "55b3a3d071f44ec5997d7b14a8d002c216e1518d73ef0a50a9ecf9b00ff48d4f"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a14/front.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1d61e62b99ba128ca2d571b732a674c08f1313fdf5f53be048eb9bb27986cea0"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a14/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "rank correlation on the global timer",
+   "value": "0.998",
+   "unit": "Spearman rho",
+   "low": "0.998",
+   "high": "1.000"
+  },
+  {
+   "name": "pace on the global timer",
+   "value": "1.04",
+   "unit": "ticks a site",
+   "low": "1.04",
+   "high": "1.08"
+  },
+  {
+   "name": "a plain tick",
+   "value": "8192",
+   "unit": "ns"
+  },
+  {
+   "name": "pace in sites a second, about",
+   "value": "110000",
+   "unit": "sites a second",
+   "low": "110000",
+   "high": "118000"
+  }
+ ]
+}

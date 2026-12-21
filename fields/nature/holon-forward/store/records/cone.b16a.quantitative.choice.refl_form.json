@@ -1,0 +1,40 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "cone.b16a.quantitative.choice.refl_form",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The reflection residual is stated on the quadratic form of D_s itself (quad, all nine entries), for every k and scaled by |k|^2, with one reflection and the cyclic turn as in cone_iff_cross.",
+ "about": {
+  "what": "method",
+  "name": "CONE-WITHIN's reflection hypothesis"
+ },
+ "when": "Written 2026-12-18 from draft 2 of the stake (commit a44d861b, local, not pushed), mended after three reader reports on draft 1. The draft is not frozen and no person has reviewed it; draft 2 has been read by no one but its author. No Lean is written, nothing is built or run, and every rule reads NOT-DECIDED. The exact refl of cone_iff_cross is on cyclicQuad of two entries, a form that presupposes exact symm and cyc. quad sees only the symmetric part (D + D^T)/2, so symm is the only binder that reads the antisymmetric part, and delta_symm cannot be read from a dispersion: symm is by construction or not at all. Other candidates named: refl on the two vectors (1,1,0) and (1,0,1) only; reflections of all three axes (kind K4).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a44d861bcff4e8825a47fdacf2321cbddb3b2e81",
+     "path": "conformance/unify/B16A_CONE_THEOREM_STAKE.md",
+     "at": "section 3.1 and section 3.4 items 2 and 3"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.proof.cyclic_reflection_forces_isotropy"
+   },
+   "how": "the vector (1,1,0) the pencil reuses"
+  }
+ ],
+ "native": {
+  "id": "B16A_CONE_THEOREM_STAKE.md",
+  "label": "DRAFT 2, not frozen"
+ }
+}

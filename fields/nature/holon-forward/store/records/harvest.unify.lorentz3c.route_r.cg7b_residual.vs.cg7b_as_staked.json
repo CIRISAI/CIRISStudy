@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3c.route_r.cg7b_residual.vs.cg7b_as_staked",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3c.route_r.cg7b_residual"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "96175350a169db78f609af661076bfa8b346d832",
+   "path": "conformance/unify/LORENTZ3C_STAKE.md",
+   "at": "section 2, CG7b"
+  }
+ },
+ "clause": "CG7b, reversal pointwise, as staked",
+ "expected": "LORENTZ-3's G8 residual with photon W of each list, at 20 fixed (z, p, l): <= 1e-12. It decides S4's bar.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "96175350a169db78f609af661076bfa8b346d832",
+    "path": "conformance/unify/LORENTZ3C_STAKE.md",
+    "at": "the rule on record at 2026-12-03T18:26:43-06:00; this commit is an ancestor of both commits below"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f1fa11ad977f475fbdbc301649015f9991b0b78d",
+    "path": "conformance/unify/LORENTZ3C_AMEND1.md",
+    "at": "the result first on record, in amendment 1's table, 2026-12-03T18:32:50-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a57d1a6c91f111afcff87c5a97eee175994de7fc",
+    "path": "conformance/unify/lorentz3c_runs/gates/gates_pointwise.txt",
+    "at": "the kept log, first committed 2026-12-03T20:31:46-06:00; one line of history, so the same on every branch that holds it"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "why": "The residual is 1.67 against a bar of 1e-12; amendment 1 says it 'does not pass' and the kept log prints 'CG7b FAIL'. The stake lists CG7b among its gates."
+}

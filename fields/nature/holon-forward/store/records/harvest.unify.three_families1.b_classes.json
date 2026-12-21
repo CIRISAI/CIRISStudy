@@ -1,0 +1,135 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.three_families1.b_classes",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:37:02-06:00",
+ "harvested": "2026-12-18",
+ "says": "The nine cut entropies E(s, a) take three values, one for each d = a - s mod 3. The three members of a class print the same six decimals at each of G = 64, 128 and 256.",
+ "about": {
+  "what": "model",
+  "name": "the nine cut entropies of the beat by start s and cut axis a"
+ },
+ "when": "THREE-FAMILIES-1 (campaign 36), run record first committed 2026-12-07T01:37:02-06:00, read under the stake frozen 2026-12-06 with amendment 1 in force (three_families_prefreeze/STAKE_PASS3.md governs where it differs) and the rulings on the instrument's twelve points, all three committed before the instrument and before any result. Exact arithmetic for arms L, A and C; f64 for arm B and the node census. Gates and read were run again whole at 2026-12-07T03:45:00-06:00 after a print-only change to GA3's message; the version cited is that second one, and the two differ only in the source digest lines and GA3's message. Arm B, f64, the class d = 0 quoted: (s, a) = (0, 0), (1, 2), (2, 1). B_VALUES.txt keeps the values to 18 digits, where the members of a class differ from the 14th decimal on.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/READ.txt",
+     "at": "line 127"
+    }
+   },
+   "how": "the report says: E(s=0, a=0) = 0.731104 0.730929 0.731001 at G = 64, 128, 256"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/READ.txt",
+     "at": "line 132"
+    }
+   },
+   "how": "the report says: E(s=1, a=2) = 0.731104 0.730929 0.731001 at G = 64, 128, 256"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/READ.txt",
+     "at": "line 134"
+    }
+   },
+   "how": "the report says: E(s=2, a=1) = 0.731104 0.730929 0.731001 at G = 64, 128, 256"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/B_VALUES.txt",
+     "at": "line 2"
+    }
+   },
+   "how": "the report says: E 0 0 7.31103567858144898e-1 7.30929054714369197e-1 7.31001145904172867e-1"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/B_VALUES.txt",
+     "at": "line 7"
+    }
+   },
+   "how": "the report says: E 1 2 7.31103567858139902e-1 7.30929054714362314e-1 7.31001145904178418e-1"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/B_VALUES.txt",
+     "at": "line 9"
+    }
+   },
+   "how": "the report says: E 2 1 7.31103567858150338e-1 7.30929054714384852e-1 7.31001145904176419e-1"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6f0e2f50925fd5779c8aa7a6bfbccd69b343a63e9bc9894759dd3ce24d9b2ecd"
+    },
+    "at": "CIRISAI/CIRISHolon a00e0fe21d135e7351bf150fb42af96d8d70af24 conformance/unify/three_families1/READ.txt"
+   },
+   "how": "the kept run text, by its digest"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9e25cfa5ab29db5b025f6a802fbf581caa846f64e32b91fa0dc042b51fbb0b3f"
+    },
+    "at": "CIRISAI/CIRISHolon a00e0fe21d135e7351bf150fb42af96d8d70af24 conformance/unify/three_families1/B_VALUES.txt"
+   },
+   "how": "the kept run text, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "E(0,0) at G = 64",
+   "value": "0.731104",
+   "unit": "nat per boundary cell"
+  },
+  {
+   "name": "E(0,0) at G = 128",
+   "value": "0.730929",
+   "unit": "nat per boundary cell"
+  },
+  {
+   "name": "E(0,0) at G = 256",
+   "value": "0.731001",
+   "unit": "nat per boundary cell"
+  }
+ ],
+ "native": {
+  "id": "THREE-FAMILIES-1 read",
+  "label": "run text"
+ }
+}

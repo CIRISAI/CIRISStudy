@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.choice.reader_in_state",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The plan puts the reader in the state as a listed choice of two placements, perWalker (Carried .perWalker M = M x Bool, so N occupants carry 2^N reader values) and perSite (SiteReaders .perSite V = V -> Bool, 2^|V| values), and treats the outside fresh reader as a description refuted, not as a placement.",
+ "about": {
+  "what": "method",
+  "name": "LOCAL-STATE-2: where the reader is"
+ },
+ "when": "Written 2026-12-19 from draft 2 of the stake LOCAL-STATE-2 at commit 77a0d760 (local, not pushed, not frozen), which no person has reviewed. The two placements are both closed on paper; which the walk takes is not decided by this stake. The Lean draft is not imported by lean/CIRISHolon.lean, so CI's Lean job and Audit/AxiomAudit.lean do not see it; it elaborated on this machine with lake env lean CIRISHolon/LocalStateDraft.lean (Lean 4.14.0, the pinned Mathlib): exit 0, 0 errors, 11 sorry warnings, all on the theorems the stake lists as owed; #print axioms of the proved declarations gave propext, Classical.choice, Quot.sound only.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "77a0d760bec96c78f2d22fc1a318586aef2a2db7",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 0 row 1, section 2"
+    }
+   },
+   "how": "read in this step; written by this study; the commit is local, not pushed"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "77a0d760bec96c78f2d22fc1a318586aef2a2db7",
+     "path": "lean/CIRISHolon/LocalStateDraft.lean",
+     "at": "lines 84-92 (Carried, SiteReaders), theorems card_carried_perWalker and card_siteReaders_perSite"
+    }
+   },
+   "how": "elaborated here with lake env lean; not imported by the root; not in CI"
+  }
+ ]
+}

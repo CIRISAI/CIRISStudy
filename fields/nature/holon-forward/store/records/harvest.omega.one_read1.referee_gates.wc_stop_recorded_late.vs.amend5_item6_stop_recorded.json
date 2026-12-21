@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.wc_stop_recorded_late.vs.amend5_item6_stop_recorded",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.wc_stop_recorded_late"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cb3d429a019514b22b6481adbf58966c0c68b18c",
+   "path": "conformance/omega/ONE_READ1_AMEND5.md",
+   "at": "item 6, a host stopped by its replay check"
+  }
+ },
+ "clause": "Amendment 5, item 6: a stopped host has not read, and its stop is recorded",
+ "expected": "A host stopped by its replay check (a return differing from the referee, or a refusal) before its rows are printed has not read. Its stop is recorded, and nothing it computed is a row.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7c2d7bd25f6747b44e9897b9e188e09cf216800f",
+    "path": "conformance/omega/ONE_READ1_AMEND5.md",
+    "at": "the same blob on omega/one-read1-hosts, 2026-12-08T08:06:36-06:00; an ancestor of every tier read (08204c7e, fadc5bf9, 9c461d56, 90931bb1, 201b67f0) and of the results at c365fa37"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a1cfef5046bb04df7eae8300d3b9eeb66406f4b8",
+    "path": "conformance/omega/one_read1/WC_KIND0_STOP.md",
+    "at": "the stop's record, committed alone 2026-12-09T11:26:39-06:00; 7c2d7bd2 is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "verdict": "recorded, and no row printed; \"It should have been committed alone before the second job's first session. That is a slip in order.\"",
+ "why": "The stop was recorded and nothing the first job computed is a row. Two things keep it from a plain met. The rule is written for a stop by the replay check, and this stop was a missing file, 'not a replay difference and not a refusal'; amendment 7 says recording it was owed under this item all the same. The rule names no time, and the record itself says it came late: after the second job, its outputs and the operator pass."
+}

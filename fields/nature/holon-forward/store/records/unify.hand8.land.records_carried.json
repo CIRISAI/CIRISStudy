@@ -1,0 +1,49 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "unify.hand8.land.records_carried",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T16:41:28-06:00",
+  "says": "Between land/hand8 and the landing's tip, the HAND-8 records are the same bytes: of the paths under conformance/unify/hand8_runs and HAND8_RESULTS.md, HAND8_STAKE.md and the two amendments, the only difference is the added REPLAY_MAC.md. Its sha256 3a385833... is the same in the run folder, at ccdae4f0, at the tip and in the copy at faf1da0d.",
+  "about": {
+    "what": "record",
+    "name": "HAND-8's records on the landing"
+  },
+  "when": "Read from git on 2026-12-18 in the worktree /Users/macmini/CIRISHolon-wt/land-all-a, read-only; the commands' output is kept beside these records (landing_git_checks.txt). The copy at faf1da0d is under conformance/unify/hand_ladder1_runs/ on hand1/hand9-spec-forms35. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d694599fcb4e6ce54012bf54146413e801c413665a25c6eebea5d1398fda1be"
+        },
+        "at": "study/forward/unify.hand8.land/evidence/landing_git_checks.txt"
+      },
+      "how": "git diff --name-status land/hand8 against the tip over those paths, and four sha256 of REPLAY_MAC.md"
+    }
+  ],
+  "wrong_if": "git shows another path that differs, or one of the four copies of REPLAY_MAC.md has another sha256.",
+  "numbers": [
+    {
+      "name": "paths that differ",
+      "value": "1",
+      "unit": "paths"
+    },
+    {
+      "name": "files under hand8_runs at the tip",
+      "value": "45",
+      "unit": "files"
+    },
+    {
+      "name": "copies of REPLAY_MAC.md with one sha256",
+      "value": "4",
+      "unit": "copies",
+      "out_of": "4"
+    }
+  ]
+}

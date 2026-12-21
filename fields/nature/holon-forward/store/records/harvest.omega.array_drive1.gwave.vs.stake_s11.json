@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.gwave.vs.stake_s11",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.p0_gwave"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+   "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+   "at": "line 275"
+  }
+ },
+ "clause": "stake section 11, gate G-WAVE (line-level, read on P0)",
+ "expected": "G-WAVE is green only if the Spearman correlation of onset against distance exceeds the 99th percentile of the same statistic over 1000 position permutations, a regression keeps the distance coefficient at p < 0.01, and at least 12 of the 20 outside-left sensors have a defined time. Red: lines SPEED and REFLECT fire NOWAVE.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+    "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+    "at": "the rule's commit, 2026-12-06T18:16:44-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). the pilot ran under amendment 3, committed after block 1's four void attempts were seen (housekeeping fields only) and before any block was kept; this rule was not changed by it"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1451b980ec099ba1dd6f77fd9b97d876051d4634",
+    "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T12:11:07-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 10,
+  "finished": 10
+ },
+ "state": "scored",
+ "effect": "none",
+ "why": "The gate names both outcomes and favours neither, so there is no match here. Which outcome was expected is said elsewhere in the plan, in section 12 (the drafter's) and in amendment 1 (the research lead's), and each is compared on its own line. All three conditions fail: -0.12 against 0.66, p = 0.28, 6 of 12 defined. No front was seen. G-WAVE red, SPEED-NOWAVE and REFLECT-NOWAVE are one event on the pilot; the stake reads it under a gate and two lines, and amendment 1 put a second expectation beside the first, so it has six comparisons. They are not six results. The pilot's report says only that no sensor's step was resolved and that G-WAVE read red on the wall timer; it gives no reason. Reads made later (MAP.md, amendment 5 and its correction) are discovery and count as zero, and the sweep amendment 5 staked to test its sampling arithmetic, D8, has no run on record, so they are not used here to say why. Gate G-ALG, arm NOISE and the plants that test G-WAVE's own pipeline (P-SNR, P-ORDER, P-RISE, P-DIFFUSE, P-ALG) have no run on any branch, so the red was read with its pipeline never planted.",
+ "verdict": "**RED**: rank correlation of onset against position `-0.12` against the shuffles' 99th percentile `0.66`"
+}

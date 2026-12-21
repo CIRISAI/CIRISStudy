@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.count.vs.stake_count_recomputed",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.count"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+   "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+   "at": "line 107, Kernel tiers and counts (F7), Line L"
+  }
+ },
+ "clause": "Line L's count, recomputed on HAND8_AMEND2's layout",
+ "expected": "Line L is a fork of HAND-8's F3 light tier on HAND8_AMEND2's layout, its count recomputed there (HAND-6's 3.6e9 was N = 288).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+    "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+    "at": "line 107, the freeze commit 2026-12-15T00:44:32-06:00; an ancestor of the contract"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+    "at": "section 5, where the count is first on record, 2026-12-18T15:21:27-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+    "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+    "at": "the rate record that states it again, 2026-12-18T15:40:15-06:00; the one commit is on land/all-2026-12-18, unify/partner-lineL"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "The count is recomputed on HAND8_AMEND2's layout: 5,200,128 points and 233,247,744 calls in HAND-6's form, or 270,406,656 in the driver's, against 3,627,160,576 at N = 288. The rule asks that the count be made again and names no number, so met says only that it was made. Two totals are given, by how the step-halved line is counted (24 or 52 calls a point); which the read will make is not said. The table's arithmetic was checked for this comparison (points times 52, the line at 24 and at 52, the sums) and agrees. A count, not a run."
+}

@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.walk_plants",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T15:21:23-06:00",
+ "harvested": "2026-12-18",
+ "says": "The three plants of amendment 6 were each caught against the unplanted twin: a coin changed by 1e-12 in one position turns G-W-BITS red (157,146 weights differ), a two-cell shift turns G-W-CONE red on the card (2,200 entries) and G-W-BITS, and one skipped boundary exchange turns G-W-BITS red. A first pass planted the twin as well, which hid two plants.",
+ "about": {
+  "what": "instrument",
+  "name": "medium W (amendment 6), its gates"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 6's medium W: the walk on one NVIDIA GeForce RTX 4090 Laptop GPU, 38 positions of 16 cells (608 cells), coin 45 degrees, source at cell 32, 800 outer ticks, block at positions 14 to 21, far block 30 to 37; kernel built with no fused multiply-add; 2026-12-07. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Amendment 7 later says medium W's wall is not a bijection and that its total departs from 1 by up to 0.17 in the driven arms.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/WALK_FIRST.md",
+     "at": "line 18"
+    }
+   },
+   "how": "the report says: position turns G-W-BITS red (157,146 weights differ, the first at tick 48, largest `4.6e-12`); a two-cell shift in one"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/WALK_FIRST.md",
+     "at": "line 19"
+    }
+   },
+   "how": "the report says: position turns G-W-CONE red on the card (2,200 entries) and G-W-BITS; one boundary exchange skipped turns G-W-BITS red"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/WALK_FIRST.md",
+     "at": "line 20"
+    }
+   },
+   "how": "the report says: (A first pass planted the twin as well, which hid two plants; the twin is never planted.)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3de9b683409d918197a252cbe01029db3c572e5ff165408c0b030e083adca549"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/discover/walk/batch.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 8140f0f7"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "weights differing under the coin plant",
+   "value": "157146",
+   "unit": "weights"
+  },
+  {
+   "name": "cone entries under the shift plant",
+   "value": "2200",
+   "unit": "entries"
+  }
+ ]
+}

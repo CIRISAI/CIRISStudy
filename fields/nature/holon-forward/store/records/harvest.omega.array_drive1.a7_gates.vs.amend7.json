@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a7_gates.vs.amend7",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.dial_gates"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "b9e5fce439596b747af4dfd8995bd902c7afee66",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND7.md",
+   "at": "line 131"
+  }
+ },
+ "clause": "amendments 7 and 8, the gates on every capture (G-D-SPEC, G-D-BITS, G-D-FIRED, G-D-NORM, G-D-CONE, G-D-FRONT, G-D-PLACED, G-E-RETURN)",
+ "expected": "Every capture has its gates green: the card bit-equal to the twin's replay, the fired bits as recorded, the weight within 1e-12 of 1, nothing beyond the cone, the hard front at the SYNC twin's cell, 38 of 38 positions placed, and on the echo's SYNC captures the weight back within 1e-12 of 1.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b9e5fce439596b747af4dfd8995bd902c7afee66",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND7.md",
+    "at": "the rule's commit, 2026-12-09T11:19:49-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b80d37d9c649dd3be2a41a8744c12e2e6bea0cbd",
+    "path": "conformance/omega/array_drive1/dial/step5.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T11:30:25-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 378,
+  "finished": 378
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "378 unplanted captures, every gate green, and 0 of 144 referee cases differing on the CPU. A rule about the instrument. 197 of the captures are amendment 8's, under gates amendment 8 extends. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps."
+}

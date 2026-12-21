@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.run",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The referee's gates were run on 2026-12-07 on the CPU through grace-sched. The instrument for G0 (iii), moving_read.rs, was brought unchanged from omega/moving-read1-run at 06285766 so that the gate reads channel (a) as it stands.",
+ "about": {
+  "what": "instrument",
+  "name": "ONE-READ-1 referee (holon-closure one_read)"
+ },
+ "when": "CIRISHolon, ONE-READ-1 (campaign 75), the referee alone: Rust on the CPU through grace-sched, 2026-12-07, branch omega/one-read1-run. Code: one_read.rs (kraus, bloch, bloch_minus_identity, apply_flavour, apply_sector, dilation, reduce), examples/one_read1.rs and holon-baryo/examples/one_read1_baryo.rs.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 3"
+    }
+   },
+   "how": "the report says: Run 2026-12-07 on the CPU, through `grace-sched`."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 5"
+    }
+   },
+   "how": "the report says: `src/moving_read.rs` is MOVING-READ-1's instrument brought unchanged from `omega/moving-read1-run` (06285766) so that G0 (iii)"
+  }
+ ],
+ "found": "2026-12-07T21:10:27-06:00",
+ "harvested": "2026-12-18"
+}

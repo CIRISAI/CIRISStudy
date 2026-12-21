@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand_carrier1.read1.g_place_h.vs.g_place_h",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand_carrier1.read1.g_place_h"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "6845c60957016405a0e3ff7605f80d8db3be1cd3",
+   "path": "conformance/unify/HAND_CARRIER1_STAKE.md"
+  }
+ },
+ "clause": "HOP-READ-1's G-PLACE-H with its plant (section 9, read 1)",
+ "expected": "EXACT: the stored places of placements (F) and (H) as staked; the plant convicted.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6845c60957016405a0e3ff7605f80d8db3be1cd3",
+    "path": "conformance/unify/HAND_CARRIER1_STAKE.md",
+    "at": "the freeze commit, 2026-12-18T16:04:50-06:00; an ancestor of e5c77981 and of 0727a166 (git merge-base --is-ancestor)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5c7798157f00a1b89de0549d78c9f7e79e6e507",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the first run's results, committed 2026-12-18T16:25:26-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "GREEN; plant CONVICTED"
+}

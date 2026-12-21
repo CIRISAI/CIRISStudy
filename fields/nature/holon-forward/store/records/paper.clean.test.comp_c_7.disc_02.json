@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.test.comp_c_7.disc_02",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Owed: DISC-02 for general L, the period set's exclusion and the count of periods on every grid, in Lean.",
+ "about": {
+  "what": "model",
+  "name": "the test of Computation C.7 (Replay)"
+ },
+ "when": "WHAT: the exclusion (no first return time but the divisors of L, and 3 and 6 when 8 divides L) and the count of periods for general L, in Lean. CONFIRMS: both proved for every L. KILLS: a grid with a first return time outside that set, or a count that differs. DECIDED BY: a Lean proof (the paper's own proof is by hand: cyclotomic valuations and the referee's axis argument). REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 1293; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1293, {#comp:C.7}"
+    }
+   },
+   "how": "Computation C.7 says: \"Owed: the period set's exclusion and the count of periods for general L\""
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/PeriodsAllL.lean",
+     "at": "divisor_occurs, three_six_occur, period_set_32, table_32"
+    }
+   },
+   "how": "done: every divisor occurs and 3, 6 occur when 8 divides L, for every L; the exclusion and the table at L = 32 (PeriodsAllL)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/PeriodsExclusion.lean",
+     "at": "exclusion_two_pow, period_set_two_pow"
+    }
+   },
+   "how": "done: the exclusion for L a power of two (PeriodsExclusion)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/m1/M1_STANDING.md",
+     "at": "lines 75-80"
+    }
+   },
+   "how": "M1's standing: DISC-02 and DISC-02-count NARROWER, the exclusion and the count for general L owed"
+  }
+ ],
+ "native": {
+  "id": "one_walk.tex Computation C.7, its test",
+  "label": "owed test; group: math; state: open"
+ }
+}

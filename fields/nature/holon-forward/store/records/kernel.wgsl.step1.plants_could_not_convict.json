@@ -1,0 +1,39 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.plants_could_not_convict",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18T19:11:46-06:00",
+ "says": "Amendment 1 derives that two plants as first staked could not convict where named. PA-STICKY, dropping the sticky bit when add aligns the smaller operand, is an equivalent mutant in this library, since both operands carry 73 zero bits below a 53-bit significand; the deciding sticky bit is round_wide's jam. PA-SHIFT cannot reach add, which never calls a 64-bit shift with a count of zero. It also strikes PA-CMP's note for G-W-UNIT and expects XP26-W to turn the source gate red.",
+ "about": {
+  "what": "method",
+  "name": "G-W-ARITH's plants PA-STICKY and PA-SHIFT, and two expected outcomes of SPEC_WGSL"
+ },
+ "when": "SPEC_WGSL_AMEND1.md (90f469e5), committed alone after a run at 1/64 scale and before the certified runs; no bar moved. Unreviewed: no review of the amendment is on record in the sources read.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0904ab0a720bfa0b0eec5cda9cf36151b6c583b8f1909f4b38e788f44198b5c3"
+    },
+    "at": "CIRISAI/CIRISHolon 90f469e545c91623c931f74ecc1a052d5bca376a engine/kernel/SPEC_WGSL_AMEND1.md"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.wgsl.step1.arith_trial"
+   }
+  }
+ ],
+ "wrong_if": "An input is found on which dropping the alignment's sticky bit changes add's or sub's result in f64e.wgsl, or on which the planted shift changes add's.",
+ "native": {
+  "id": "SPEC_WGSL amendment 1"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.discover_order.vs.amend2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.pump_regime"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "407327f4f64a6ad7ac5a8583d462423fd01ce670",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND2.md",
+   "at": "line 30"
+  }
+ },
+ "clause": "amendment 2 section 3: where the phase DISCOVER sits, and the rules its blocks run under",
+ "expected": "The phase DISCOVER comes after P0 and NULL and before INJ-CAL, and every block of it runs under the stake's GPU-idle rule and its voids.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "407327f4f64a6ad7ac5a8583d462423fd01ce670",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND2.md",
+    "at": "the rule's commit, 2026-12-07T10:55:32-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d94a51b063369d3871db04f7613e6c349cbbc016",
+    "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:12:44-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "amendment 2 plans sweeps D1 to D7; none of them ran as written, and one band of the later sweep D9 has a report"
+ },
+ "state": "scored",
+ "match": "missed",
+ "why": "A rule about the record. Discovery captures were made on the card with no NULL on record: the map was read on P0's data on 2026-12-07, the media of amendments 4 to 14 were captured from 2026-12-07 to 2026-12-09, and sweep D9, which amendment 9 adds \"to the discovery phase of amendment 2\", ran its first band of 54 steps on 2026-12-09. Searched git log --all over conformance/omega/ARRAY_DRIVE1* and conformance/omega/array_drive1/ (217 paths on all branches): the folders are p0, void_look, discover, dial, a8, pump and w3, and none holds a file of NULL, REF, INJ-CAL, MAIN, CHAR, BUILD, BUSY or arm NOISE. No amendment found moves DISCOVER ahead of NULL. On the second half: every one of D9's 54 steps is a clock void and is kept, which amendment 9, written on the research lead's word before that band was read, allows for that sweep (\"The clock rule's void is recorded and does not remove a step here\"). Sweeps D1 to D7 as amendment 2 wrote them have no run on record, and its section 6 gate (the line and growth reads gated by G-ALG on synthetic series) has none either."
+}

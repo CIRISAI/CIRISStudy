@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3c.route_r.cg7b_residual.vs.outcome_z1_as_frozen",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3c.route_r.cg7b_residual"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "96175350a169db78f609af661076bfa8b346d832",
+   "path": "conformance/unify/LORENTZ3C_STAKE.md",
+   "at": "section 5, Z1"
+  }
+ },
+ "clause": "Outcome Z1 as frozen, on CG7b's result",
+ "expected": "Exactly one outcome, taken in this order. Z1 no reading: a gate (S1 included) fails, a plant does not return as stated, or arm K or arm V is not read.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "96175350a169db78f609af661076bfa8b346d832",
+    "path": "conformance/unify/LORENTZ3C_STAKE.md",
+    "at": "the rule on record at 2026-12-03T18:26:43-06:00; this commit is an ancestor of both commits below"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f1fa11ad977f475fbdbc301649015f9991b0b78d",
+    "path": "conformance/unify/LORENTZ3C_AMEND1.md",
+    "at": "CG7b's result first on record, 2026-12-03T18:32:50-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a57d1a6c91f111afcff87c5a97eee175994de7fc",
+    "path": "conformance/unify/lorentz3c_runs/gates/gates_pointwise.txt",
+    "at": "the kept log, first committed 2026-12-03T20:31:46-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "verdict": "Read to the letter, a failed CG7b would end the reading",
+ "why": "The rule names its outcomes and favours none, so there is no match. The verdict is amendment 1's own sentence on the frozen words; the report never calls the outcome Z1. The stake's author ruled in amendment 1, after the result, that CG7b is not a gate whose failure ends the reading, and the reading goes on under that ruling alone. The amended reading of the outcome is the comparison not_run.vs.outcome_z."
+}

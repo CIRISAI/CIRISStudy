@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.ontology.holonomy_rent.outcome.vs.outcomes",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.ontology.holonomy_rent.outcome"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISOntology",
+   "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+   "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+   "at": "section 5, the outcome table, lines 307-313"
+  }
+ },
+ "clause": "Section 5: which of the five named outcomes came",
+ "expected": "One of: maintained, faithfully; maintained in size, lost in structure; not maintainable; threshold; uninterpretable. The stake names what each would mean and expects none.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+    "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+    "at": "the freeze commit, 2026-07-27T20:54:50-05:00; it holds this file alone and is an ancestor of the result's first commit on every branch that holds the result (git merge-base --is-ancestor; git log --all)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "8f04a32c065c4f187c99abe691ccda78e3dca86e",
+    "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+    "at": "the result's first commit on any branch, 2026-07-27T21:15:04-05:00, which also first holds the three scripts and the raw JSON"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "effect": "found",
+ "verdict": "MAINTAINED IN SIZE, LOST IN STRUCTURE: THIS ONE, for R-POL. MAINTAINED, faithfully: partially, for R-DES only.",
+ "why": "The table names its outcomes and favours none. The row the stake wrote for size without structure asks that H1, H2 and H3 hold and that R-POL's fidelity decay to the C-RAND floor while R-DES's stays high; in the run R-POL's fidelity reached 0.061457 at R = 4001 against a measured floor of 0.0155, and the report reaches the floor by carrying a single power-law fit forward. That fit does not describe the report's own rows, whose slope between successive depths at q = 0.0345 runs from about -0.03 to -3.3, and at q = 0.3 and 0.7 the fidelity is still 0.527800 and 0.939179 at R = 4001. On the staked grid alone the fidelity was un-converged and no outcome could be read. The report's 'every gate passed' beside UNINTERPRETABLE stands with the stake's rule 6.7 unlisted, though its numbers meet that rule's condition over R up to 50, and with three q failing rule 6.5."
+}

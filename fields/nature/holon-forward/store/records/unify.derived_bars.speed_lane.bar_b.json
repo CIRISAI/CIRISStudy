@@ -1,0 +1,90 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.derived_bars.speed_lane.bar_b",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The proposal derives the agreement bar on d as B = (16/3) nu / (2 x 21480) = 6.367e-5, 3.18 times HAND-6's hand-set b = 2e-5: (3/16) |d| <= nu / (2 t) at every frame t the ripples' window allows exactly when |d| <= B. Its inputs: light's share 3/16, proved in Lean (EndToEnd.light_above); nu = 0.5129, measured on the kernel (PLACE-MOVE-1); 21480, the window's upper edge, from RipplesEpoch.epoch_window on the ripples' measured 2.099e-9; and, chosen, the hand model (the hand is a turn of the size of the price difference), which the record states and owes. It says b = 2e-5 was set from the instrument, with no derivation.",
+ "about": {
+  "what": "value",
+  "name": "the agreement bar on d = delta_gamma - delta_f (b in HAND-6, HAND-8, HAND-9, HAND-CARRIER-1 line B and B1b)"
+ },
+ "when": "A proposal for the research lead on branch lean/derived-bars at af120c07 (from 1fff8951); it edits no stake. Sections 1 to 10 and the Lean carry one review's fixes (c8c1e396), section 11 another's (ac312b7a), and section 12 the review recorded in its Review part; the document names no reviewer. Not ruled by the research lead. DerivedBars.lean is unchecked: Lean is not on this machine. On the hand model only; at light's share 3/16 at and above the breaking scale; the last move's window 21330 < t < 21480. The Lean theorems barB_num, hand_meets, hand_fails_edge, bar_from_spine and b_inside are written and unchecked. The proposal says the record converts no laboratory bound on c_e - c_gamma into a bound on d.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "be8fc29759fd4c209898c6b9d334ae0ac32d83eefeeebe902d5132a7ac6a1ab1"
+    },
+    "at": "conformance/unify/DERIVED_BARS.md at af120c07, section 1"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3bd12258a3435cdb2abe052dafdf804a0508b6166bc3101efd6abeece8cffa50"
+    },
+    "at": "lean/CIRISHolon/DerivedBars.lean at af120c07"
+   },
+   "how": "unchecked; no Lean on this machine"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.place_move1.s1_2"
+   },
+   "how": "nu: 'n eps = 0.5129 exactly at X_0/2 and X_0'"
+  }
+ ],
+ "wrong_if": "lake env lean CIRISHolon/DerivedBars.lean reports an error in barB_num, hand_meets or bar_from_spine; or the hand is not (3/16) d; or nu or the window moves.",
+ "numbers": [
+  {
+   "name": "B, the derived bar",
+   "value": "0.0000636747",
+   "unit": "price difference d",
+   "low": "0.00006367",
+   "high": "0.00006368"
+  },
+  {
+   "name": "b, HAND-6's bar",
+   "value": "0.00002",
+   "unit": "price difference d"
+  },
+  {
+   "name": "B over b",
+   "value": "3.18",
+   "unit": "ratio"
+  },
+  {
+   "name": "nu (PLACE-MOVE-1)",
+   "value": "0.5129",
+   "unit": "frames times hand"
+  },
+  {
+   "name": "upper edge of the last move's window",
+   "value": "21480",
+   "unit": "frames"
+  },
+  {
+   "name": "light's share",
+   "value": "0.1875",
+   "unit": "coupling squared"
+  },
+  {
+   "name": "the error gate B/2",
+   "value": "0.0000318",
+   "unit": "price difference d"
+  }
+ ],
+ "native": {
+  "id": "DERIVED_BARS.md section 1"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.g_reset_f",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "G-RESET-F read green with its plant convicted at lambda* = 0.946455, place 6: thirty fresh reads against the closed form the instrument composed (the off-plane block kept, the plane-with-rest coherence times (1 - lambda/2)^15 = 6.673389e-5, the coherence between the plane's halves times (1 - lambda)^30 = 7.270557e-39) differ by at most 5.551e-16 a word against (30 n + 30) eps = 4.330e-13; the plant (the reader kept across the beat) gives 4.348e-3.",
+ "about": {
+  "what": "instrument",
+  "name": "HAND-CARRIER-1 read 1's instrument: gate G-RESET-F"
+ },
+ "when": "HAND-CARRIER-1 read 1 (stake frozen at 6845c609, GANTT B4a, campaign 44): KEPT-READ-1's hand-written WebAssembly fork fork.wasm 3b92a917 with host hc1.mjs and Rust referee kr1ref, on one Mac mini (arm64, macOS 26.5.1, Node v26.3.0), each job under nice -n 19. Run twice, at 2026-12-18T16:22 -0600 on instrument 262655ca (host hc1.mjs 77130890) and at 18:15 -0600 on 36de5adb (host 0a1de8db); the two logs are byte-equal (one sha256). Unreviewed: the results file records no review of itself.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ea3e96fc9da7a362168ed6e402791a1d0d66790596523646608d69a068c0f901"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/freset.txt at 0727a166; the same bytes as conformance/unify/hand_carrier1_runs/read1/logs/freset.txt at e5c77981"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ea3e96fc9da7a362168ed6e402791a1d0d66790596523646608d69a068c0f901"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/freset.txt at 0727a166"
+   },
+   "how": "the reader kept across the beat gives 4.348e-3, over the bar"
+  }
+ ],
+ "wrong_if": "The committed log differs from this, or on a rerun at 36de5adb the word difference exceeds 4.330e-13 against the channel's closed form, or the kept reader stays within it.",
+ "numbers": [
+  {
+   "name": "largest word difference, thirty fresh reads against the closed form",
+   "value": "0.0000000000000005551",
+   "unit": "absolute",
+   "high": "0.000000000000433"
+  },
+  {
+   "name": "the same with the reader kept across the beat (plant)",
+   "value": "0.004348",
+   "unit": "absolute"
+  },
+  {
+   "name": "plane-with-rest coherence factor over two beats, (1 - lambda/2)^15",
+   "value": "0.00006673389",
+   "unit": "factor"
+  },
+  {
+   "name": "coherence factor between the plane's halves, (1 - lambda)^30",
+   "value": "0.000000000000000000000000000000000000007270557",
+   "unit": "factor"
+  }
+ ],
+ "native": {
+  "id": "HAND-CARRIER-1 read 1, G-RESET-F"
+ }
+}

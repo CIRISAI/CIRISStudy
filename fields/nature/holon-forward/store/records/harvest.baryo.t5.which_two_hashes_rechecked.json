@@ -1,0 +1,96 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.which_two_hashes_rechecked",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report prints three sha256 values at its head and then says \"Both hashes\" were re-checked after the run. Which two were re-checked, or whether all three were, is not stated.",
+ "about": {
+  "what": "record",
+  "name": "the after-run re-check of the T5 freeze hashes"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. Searched: the 24 files of conformance/baryo/t5 at ca2c8cba; no other line says which hashes the source re-checked after its run. The provenance note recomputed all three on the copies at the vendoring (2026-11-23) and all three match the values printed; that is a check of the copies against the report, made a week later, and not the source's own after-run re-check. Not found yet: the source's re-check itself; CIRISOntology has not been searched.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 7"
+    }
+   },
+   "how": "the report says: Both hashes were re-checked after the run and are unchanged."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 3"
+    }
+   },
+   "how": "the report says: Freeze: PREREG.md sha256 eab24e7ee356492c91b9f9f558ac7ae7339e06239c7f827a1373174c46b1a19c"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 4"
+    }
+   },
+   "how": "the report says: predictions.json sha256 46fbbf52a5132c298a14357a633ecc20591b930ba0cf72e523608f1bd79ec7d2"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 5"
+    }
+   },
+   "how": "the report says: gauge_summary.log sha256 71f395c1938b579d83c40ce8ff5f1bfb7b35639ab7787d6fa4ca691d38957286"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PROVENANCE.md",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: `RESULTS.md` quotes three sha256 values at its head. Each was recomputed on the copied file:"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "hashes printed at the head of the report",
+   "value": "3",
+   "unit": "hashes"
+  },
+  {
+   "name": "hashes the report says were re-checked (\"Both\")",
+   "value": "2",
+   "unit": "hashes"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

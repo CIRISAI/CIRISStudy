@@ -1,0 +1,111 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.control_nodes",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T19:35:34-06:00",
+ "harvested": "2026-12-18",
+ "says": "An exact solution of the node equations finds that control_list() has 16 isolated nodes and two curves in the plane k_0 = 0 (cos k_1 cos k_2 = +-1/2); node_list returns 66 points because it samples the curves.",
+ "about": {
+  "what": "instrument",
+  "name": "the node set of control_list(), the list of plant CP4 and of gates CG7 and CG9"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. Amendment 2, section 4, 'Two findings recorded, changing no rule', first on record at 8bb7fa5f (19:35:34); geometry/NODES.md, which marks it PROVED by Singular, was first committed at a57d1a6c (20:31:46), and Singular's control.out is not kept: not found yet. The kept gate log reads 'CG9 control: 66 nodes': gate CG9 on the control list tested the 66 sampled points.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_AMEND2.md",
+     "at": "line 67"
+    }
+   },
+   "how": "amendment 2 says: - **The control list's nodes.** An exact solution of the node equations finds that `control_list()` has (first on record at 8bb7fa5f, 2026-12-03T19:35:34-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_AMEND2.md",
+     "at": "line 68"
+    }
+   },
+   "how": "amendment 2 says: 16 isolated nodes and two curves in the plane `k_0 = 0` (`cos k_1 cos k_2 = +-1/2`); `node_list` returns (first on record at 8bb7fa5f, 2026-12-03T19:35:34-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_AMEND2.md",
+     "at": "line 69"
+    }
+   },
+   "how": "amendment 2 says: 66 points because it samples the curves. (first on record at 8bb7fa5f, 2026-12-03T19:35:34-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/lorentz3c_runs/geometry/NODES.md",
+     "at": "line 34"
+    }
+   },
+   "how": "geometry/NODES.md says: 8. CONTROL (control_list): the node set is NOT discrete. PROVED (Singular, `control.out`): zero set = 16 isolated points plus two real CURVES. (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "01008625382817a68e77c6ddcc161a94ba91f0466d9dcc960ff92adbfc02297e"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/geometry/NODES.md"
+   },
+   "how": "the kept file"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "704be8a2238d300fd88ff6ca266010d8ece47dc93bf23c7510861b5ce0f535dd"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/gates/gates_pointwise.txt"
+   },
+   "how": "the kept file"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "isolated nodes of control_list()",
+   "value": "16",
+   "unit": "nodes"
+  },
+  {
+   "name": "curves of nodes",
+   "value": "2",
+   "unit": "curves"
+  },
+  {
+   "name": "points node_list returns",
+   "value": "66",
+   "unit": "points"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C amendment 2, section 4",
+  "label": "report"
+ }
+}

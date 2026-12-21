@@ -1,0 +1,97 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.curves_20pct",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:32:50-06:00",
+ "harvested": "2026-12-18",
+ "says": "The kept log marks 7 of the 14 overshooting banked curves FAIL, with a residual beyond 20 % in (ratio minus one), and 7 ok. The worst is -56.8 % at K = 30, p = 0.30.",
+ "about": {
+  "what": "model",
+  "name": "OVERSHOOT-1 predictor v1 against T5's banked peak ratios"
+ },
+ "when": "OVERSHOOT-1 predictor v1 (sudden approximation at the end of the adiabatic era, eps = 1e-3, no fitted parameter), one retrodiction run on T5's fifteen banked curves of the two-flavour pure-reader leptogenesis toy: K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr_flavoured; residual in (ratio minus one), predicted over banked. V1_PLAN.md as frozen at e580caf9, no amendment. v1 was made after the banked curves and v0's residuals were seen, so this is a retrodiction and not a test on fresh points. The FAIL lines are (K, p) = (10, 0.5), (30, 0.5), (100, 0.5), (30, 0.3), (100, 0.3), (300, 0.15), (1000, 0.15), log lines 1, 2, 3, 7, 8, 14, 15; counted by code from the log and from the `passes` flags of retrodiction_v1.json, which agree. The note written from this run says 6 of 14 (see the record note_six_of_14); both counts are kept.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4020490154d46781975c629bb069727bba2cd46a",
+     "path": "conformance/baryo/overshoot1/retrodiction_v1.log",
+     "at": "line 7"
+    }
+   },
+   "how": "the report says: K=    30 p=0.30 banked 1.2018 kp 0.835 | v1 1.0872 kp 1.328 | resid -56.8% FAIL"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4020490154d46781975c629bb069727bba2cd46a",
+     "path": "conformance/baryo/overshoot1/retrodiction_v1.log",
+     "at": "line 15"
+    }
+   },
+   "how": "the report says: K=  1000 p=0.15 banked 1.4744 kp 0.558 | v1 1.3612 kp 0.637 | resid -23.9% FAIL"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "56994c1e46f68c22ed939bdf1fce439b6b27e080883b09253e3c74ca93a67c1d"
+    },
+    "at": "line 7"
+   },
+   "how": "the kept log of the single v1 retrodiction run"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2110338a8680318d7d4aa64b750d6504205370b2ce129549590d711d33759149"
+    }
+   },
+   "how": "retrodiction_v1.json: 7 of the 14 curves with a residual have passes = false"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "overshooting curves marked FAIL",
+   "value": "7",
+   "unit": "curves",
+   "out_of": "14"
+  },
+  {
+   "name": "worst residual in (ratio minus one), K = 30, p = 0.30",
+   "value": "-56.8",
+   "unit": "%"
+  },
+  {
+   "name": "pass bar on |residual|",
+   "value": "20",
+   "unit": "%"
+  },
+  {
+   "name": "smallest residual among FAIL lines, K = 300, p = 0.15",
+   "value": "-21.5",
+   "unit": "%"
+  },
+  {
+   "name": "largest |residual| among ok lines, K = 300, p = 0.50",
+   "value": "-19.9",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.keystone1.cs2.vs.cs2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.keystone1.cs2"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "eb0beede0c27a3eddbc52445f35218ad0ea6298e",
+   "path": "conformance/unify/KEYSTONE1_STAKE.md"
+  }
+ },
+ "clause": "Read from THREE-FAMILIES-1: CS2",
+ "expected": "The record's beat has 0 exact translations by (2 pi/3) n, n != 0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "eb0beede0c27a3eddbc52445f35218ad0ea6298e",
+    "path": "conformance/unify/KEYSTONE1_STAKE.md",
+    "at": "the freeze commit, 2026-12-06T21:09:03-06:00; an ancestor of the reading's first commit 89b52dec (git merge-base --is-ancestor). It is not an ancestor of the run records, which sit on other branches, but is dated before each of them"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a3d102f67ba527e838ce83725fc7ea21e91a3981",
+    "path": "conformance/unify/three_families1/GATES.txt",
+    "at": "THREE-FAMILIES-1's first run record, 2026-12-07T01:37:02-06:00 (git log --all); the rerun a00e0fe2 is 03:45:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "89b52decd75e9996f7755e7c4c847b9c6a953076",
+    "path": "conformance/unify/KEYSTONE1_READ.md",
+    "at": "the reading's first commit, 2026-12-07T03:45:47-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "HOLDS",
+ "why": "The rule says an effect will be absent, an exact translation of the record's beat by (2 pi/3) n: met, with none found."
+}

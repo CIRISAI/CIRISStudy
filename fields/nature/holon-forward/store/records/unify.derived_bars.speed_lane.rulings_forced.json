@@ -1,0 +1,39 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.derived_bars.speed_lane.rulings_forced",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The proposal's section 11 finds two of HAND-CARRIER-1 amendment 1's rulings forced: dropping G-RANGE-F's 0.25, because the bar's rounding bound holds at any F_min > 0, and reducing the gate to F_min > 0, because ln F is taken and the bar divides by F_min. It says the ruling turned a NOT-READ into a read and could select neither MINUS nor PLUS, since no Delta existed.",
+ "about": {
+  "what": "method",
+  "name": "HAND-CARRIER-1 amendment 1's rulings on G-RANGE-F, questioned"
+ },
+ "when": "A proposal for the research lead on branch lean/derived-bars at af120c07 (from 1fff8951); it edits no stake. Sections 1 to 10 and the Lean carry one review's fixes (c8c1e396), section 11 another's (ac312b7a), and section 12 the review recorded in its Review part; the document names no reviewer. Not ruled by the research lead. DerivedBars.lean is unchecked: Lean is not on this machine. Inputs: the bar's form z_G = c_T (30 n + 15) eps / F_min and NU_DOSE1_AMEND5.md's rounding bound, from the record; that no Delta had been seen, from amendment 1.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "be8fc29759fd4c209898c6b9d334ae0ac32d83eefeeebe902d5132a7ac6a1ab1"
+    },
+    "at": "conformance/unify/DERIVED_BARS.md at af120c07, section 11, A1 and A3"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.amend1_rulings"
+   }
+  }
+ ],
+ "wrong_if": "The rounding bound needs F_min above some value greater than zero.",
+ "native": {
+  "id": "DERIVED_BARS.md section 11, A1 and A3"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.overshoot_peak_location",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "Post hoc and not staked: the overshoot peak sits at kappa of about 0.3 to 2.5, which the report gives as M1 of about 2e11 to 2e12 GeV.",
+ "about": {
+  "what": "model",
+  "name": "where the overshoot peak sits in the reading rate"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. Post hoc and not staked: read after the arms from the same 61-point grid; A4 had staked the opposite. In the kept posthoc_overshoot.json, 14 of the 15 rows peak at kappa from 0.293 to 2.512 (M1 from 2.01e12 down to 2.35e11 GeV); the row p = 0.15, K = 10 has no interior peak and its maximum is the grid end, kappa = 1e4. M1 is from kappa = 5.9e11 GeV / M1, with an O(1) prefactor uncertainty by the report's account.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 52"
+    }
+   },
+   "how": "the report says: - **Overshoot (POST-HOC, not staked; posthoc_overshoot.json).** The peak sits at κ ≈ 0.3–2.5"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 53"
+    }
+   },
+   "how": "the report says:   (M1 ≈ 2×10¹¹–2×10¹² GeV). Tr_peak/Tr_flavoured = 1.04 (K=10) rising to 1.50 (K=1000), which is"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "39f613c88708a1638a1b63d2f12f3886d9f360793da9e8a3f3a67f0ec863f5aa"
+    },
+    "at": "conformance/baryo/t5/posthoc_overshoot.json, keys kappa_peak and M1_peak_GeV, 15 rows"
+   },
+   "how": "the kept file posthoc_overshoot.json, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "kappa at the peak, lowest of the 14 rows with an interior peak",
+   "value": "0.29286445646252374",
+   "unit": "kappa"
+  },
+  {
+   "name": "kappa at the peak, highest of those 14",
+   "value": "2.5118864315095824",
+   "unit": "kappa"
+  },
+  {
+   "name": "M1 at the peak, lowest of those 14",
+   "value": "234883230626.56317",
+   "unit": "GeV"
+  },
+  {
+   "name": "M1 at the peak, highest of those 14",
+   "value": "2014583835561.8245",
+   "unit": "GeV"
+  },
+  {
+   "name": "rows with an interior peak",
+   "value": "14",
+   "unit": "rows",
+   "out_of": "15"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

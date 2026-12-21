@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l360.beat_turn",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "says": "Turning the axes one place carries the beat to itself (fifteen sub-steps, three frames; each axis gets four unit hops and one double hop on the beat, unlike on one frame).",
+ "about": {
+  "what": "model",
+  "name": "the beat of fifteen sub-steps under the turn of the axes"
+ },
+ "when": "Carries: Frame as five sub-steps a b c b a of sizes 1,1,2,1,1 (definition from walk3.rs). 'To itself' means up to a cyclic shift of frames.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 372"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "beat_turn, frame_not_turned, beat_axes_alike, step2_three_frames_one_beat"
+    }
+   }
+  }
+ ],
+ "field": "nature",
+ "native": {
+  "id": "STEELMAN.md:372",
+  "label": "derived, checked"
+ }
+}

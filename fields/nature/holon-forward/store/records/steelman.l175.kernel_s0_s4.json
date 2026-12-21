@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l175.kernel_s0_s4",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The kernel, tiers S0 to S4, is a hand-written WebAssembly module refereed bit for bit against pins taken at kernel 35fa0825; kernel.wasm has been rebuilt since (a16d6d74 and after) and is not re-pinned.",
+ "about": {
+  "what": "instrument",
+  "name": "the kernel's tiers S0 to S4"
+ },
+ "when": "Class in the evaluation of 2026-12-18: measured, tentative. The steelman calls it: measured (refereed). It carries: The referee's independence. The original host. Against the label: Downgraded from measured. The bit-for-bit record is against pins that predate main's kernel.wasm, and it does not replay on this machine. It holds as recorded on the old box only until F9 refreshes the pins. Checked by: engine/kernel/S0, S1, S1P, S1R, S2, S3 and S4_RESULTS.md are on main (ls). Per the session's memory and GANTT_REEVALUATION F9, the pins*.sha256 files predate main's kernel.wasm, and pin1r/pin3p fail on this machine at main (libm). Reworded on 2026-12-19 to the sentence of STEELMAN.md at c6420b9a; the text before this sentence was written against the earlier sentence at fd430a56 and is kept as it was.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 180"
+    }
+   },
+   "how": "the claim as the steelman states it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s0.s1"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s1.s1"
+   }
+  }
+ ]
+}

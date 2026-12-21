@@ -1,0 +1,68 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.s3_cell_k10_kappa0p0889",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "At K = 10, kappa = 0.0889 the Richardson value from the rungs up to n_M = 128 is a_tau = -8.24271e-2 with error 1.57e-4 and order 1.004; the table's pred column reads -8.24927e-2, and the banked ladder's c there is 2.82597e-1 (opposite in sign to a_tau).",
+ "about": {
+  "what": "model",
+  "name": "a_tau at K = 10, kappa = 0.0889"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Written 2026-12-18 after a second reader's objection was taken back to the report. Ladder edges_tau (frames of constant duration in cosmic time, ticks uniform in z^2, n_M frames per Hubble time at z = 1), z from 0.01 to 60, rungs n_M = 8, 16, 32, 64, 128 (14400 to 230400 frames); a_tau is Richardson's limit of n_M D on the last three rungs, D = (Tr_RE - Tr_ER)/Tr_sym. One cell of the S3 table. err is |R(128) - R(64)|. The pred column is the a_pred(512) column of CONST_TAU_PRED.md, not the staked n_ref = 1024 column (check_numbers.py).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 27"
+    }
+   },
+   "how": "the report says:    10   0.0889 |  -8.79382e-2  -8.42122e-2  -8.29939e-2  -8.26318e-2  -8.25295e-2 |  -8.24271e-2   1.57e-4  1.004 |   2.82597e-1   opp  -8.24927e-2"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "a_tau",
+   "value": "-0.0824271",
+   "unit": "ratio"
+  },
+  {
+   "name": "Richardson error",
+   "value": "0.000157",
+   "unit": "ratio"
+  },
+  {
+   "name": "order q",
+   "value": "1.004",
+   "unit": "exponent"
+  },
+  {
+   "name": "banked c",
+   "value": "0.282597",
+   "unit": "ratio"
+  },
+  {
+   "name": "pred as the table prints it (a_pred(512))",
+   "value": "-0.0824927",
+   "unit": "ratio"
+  },
+  {
+   "name": "n_M D at n_M = 128",
+   "value": "-0.0825295",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "S3 table"
+ }
+}

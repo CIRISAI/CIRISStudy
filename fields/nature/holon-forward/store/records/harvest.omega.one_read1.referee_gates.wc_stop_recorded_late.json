@@ -1,0 +1,73 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.wc_stop_recorded_late",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The record of that stop says it was committed after the second job started and after it finished, and after the operator pass. It says it should have been committed alone before the second job's first session, and calls that a slip in order. A one-line note of the stop had gone into the tiers log inside the operator pass's commit, not alone. The 62 call logs the first job left were overwritten by the second job's.",
+ "about": {
+  "what": "record",
+  "name": "the record of the WC kind 0 stop"
+ },
+ "when": "CIRISHolon, ONE-READ-1, WC_KIND0_STOP.md, a record of the tiers line committed alone at a1cfef50 (2026-12-09T11:26:39), after fadc5bf9 (10:02), 9c461d56 (10:05) and the results (c365fa37, 11:25). It says the stop was a missing file, not a replay difference and not a refusal.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a1cfef5046bb04df7eae8300d3b9eeb66406f4b8",
+     "path": "conformance/omega/one_read1/WC_KIND0_STOP.md",
+     "at": "line 6"
+    }
+   },
+   "how": "the report says: **The order, plainly: this record is committed after the second job started, and after it finished** (`fadc5bf9`, its outputs) and"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a1cfef5046bb04df7eae8300d3b9eeb66406f4b8",
+     "path": "conformance/omega/one_read1/WC_KIND0_STOP.md",
+     "at": "line 7"
+    }
+   },
+   "how": "the report says: after the operator pass (`9c461d56`). It should have been committed alone before the second job's first session. That is a slip in"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a1cfef5046bb04df7eae8300d3b9eeb66406f4b8",
+     "path": "conformance/omega/one_read1/WC_KIND0_STOP.md",
+     "at": "line 15"
+    }
+   },
+   "how": "the report says: row and wrote no `tier_WC` file; the 62 call logs it left were overwritten by the second job's."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "98ef5f127e083bae6107ad8f3cb6f74ec84f340a9a84a0110335b825e3c9a29a"
+    }
+   },
+   "how": "the stop's record"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "call logs of the first job overwritten",
+   "value": "62",
+   "unit": "logs"
+  }
+ ],
+ "found": "2026-12-09T11:26:39-06:00",
+ "harvested": "2026-12-18"
+}

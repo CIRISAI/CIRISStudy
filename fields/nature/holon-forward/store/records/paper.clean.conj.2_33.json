@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.conj.2_33",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The price of Computation C.3 is \\[\\frac{16\\ln 3 - 3}{72\\pi^2} = 0.0205144,\\] the coefficient $32/9$ of Lemma 2.15 with $\\ln 3$. The computed \\mbox{$0.0205139$} lies within the sixth resolution's error of it. A registered computation decides it at $10^{-6}$; it fails if the coefficient read there lies more than twice its error from $32/9$.",
+ "about": {
+  "what": "model",
+  "name": "Conjecture 2.33 (The price's closed form)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 769, draft for the research lead of 2026-12-19, not posted. The test that decides it: the registered computation of the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 769, {#conj:2.33}"
+    }
+   },
+   "how": "the paper states it (Conjecture 2.33, mark ○)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78fc675b7bedb41ce9ce1bc97e7f2a60e50aea90",
+     "path": "conformance/unify/PRICE_FORM2_STAKE.md",
+     "at": "head: frozen 2026-12-07"
+    }
+   },
+   "how": "the stake, frozen 2026-12-07 at 78fc675b; not read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.lemma.2_15"
+   },
+   "how": "the paper's marker: uses lemma:2.15"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.comp.c_3"
+   },
+   "how": "the paper's marker: uses comp:C.3"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.id.3_12"
+   },
+   "how": "the paper's marker: uses id:3.12"
+  }
+ ],
+ "wrong_if": "The measurement or run that decides it falls outside the stated value or branch (the registered computation of the price at 1e-6).",
+ "native": {
+  "id": "CLEAN_PAPER.md Conjecture 2.33",
+  "label": "open; class: conjecture"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.excess_low_masses",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:48:17-06:00",
+ "harvested": "2026-12-18",
+ "says": "At M = 1e13 and 1e15 GeV the excess is 1e-7 and 1e-3 of the observed or less on either ladder at every rate, so low masses do not reach it.",
+ "about": {
+  "what": "model",
+  "name": "the excess at M = 1e13 and 1e15 GeV"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Added at 82d23b70. Excess eta = 0.0096 A_phys / n as a fraction of 6.1e-10, A_phys per decay, n = M_Pl^2/(17.1511 M^2) for a frame of one Planck time (g* = 106.75); the fixed-duration walk uses n = n_M at z = 1, the banked ladder uses n at every T; sign of the net with lepton = ER; K = 10 and 46, p = 0.5. Run const_tau excess. By the table the largest magnitudes are 1.79e-6 at 1e13 GeV and 1.79e-2 at 1e15 GeV (banked ladder, K = 10, at its maximum); the report's '1e-7 and 1e-3 ... or less' is its own rounding and stands as written.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "82d23b7075f44f50c45b3356d1266dc0d451c493",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 156"
+    }
+   },
+   "how": "the report says: Reading: at M = 1e13 and 1e15 GeV the excess is 1e-7 and 1e-3 of the observed or less on either ladder, at every rate, so low masses do not reach it."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "82d23b7075f44f50c45b3356d1266dc0d451c493",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 141"
+    }
+   },
+   "how": "the report says:    10 max 0.252     geo   -9.88980e-3 |  -1.7909e-6  -1.7909e-2   -1.0618e0   -2.0122e0"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "excess over observed at M = 1e13 GeV, as the report rounds it",
+   "value": "0.0000001",
+   "unit": "ratio"
+  },
+  {
+   "name": "excess over observed at M = 1e15 GeV, as the report rounds it",
+   "value": "0.001",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "excess"
+ }
+}

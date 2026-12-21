@@ -1,0 +1,94 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.ontology.holonomy_rent.h4_pol_law",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-07-27T21:15:04-05:00",
+ "harvested": "2026-12-18",
+ "says": "The report reads R-POL's fall in fidelity as a power law, with slopes d log f / d log R of -1.5540, -1.1084, -0.2758 and -0.0270 at q = 0.0345, 0.1, 0.3 and 0.7, and puts the depth at which the fidelity reaches the 1/d floor at about 9.7e3, 1.6e4, 1.4e9 and 3e69.",
+ "about": {
+  "what": "model",
+  "name": "the report's power-law reading of R-POL's loss of fidelity"
+ },
+ "when": "CIRISOntology, maintained-holonomy campaign (HOLONOMY-RENT), stake frozen at 3ae9c9b on 2026-07-27, report on record 2026-07-27. One model connection: the predecessor's homogeneous emergence-map connection, d = 64, seed 20260522, complex128; dephasing at full framework strength every rung, a separate repair of weight q after every step. R-POL, continuous dosing, post-hoc extension S1. Each slope is one fitted number for its dose; the report does not say over which depths. Every floor depth lies past the run's last depth, R = 4001, so each is the fit carried forward and none was reached: at R = 4001 the fidelity is 0.061457, 0.071326, 0.527800 and 0.939179 against a measured floor of 0.0155. Between the report's own rows the slope at q = 0.0345 runs -0.03 (R 101 to 401), -0.23 (R 401 to 1001), -1.18 (R 1001 to 2001), -3.34 (R 2001 to 3001), -1.24 (R 3001 to 4001), so one power law does not describe them. Not found yet in a kept file: the numbers past R = 400 and the bisection are printed by holonomy_rent_supp.py and no output of it is committed; the search has been the three commits that touch the campaign's files on every branch of CIRISOntology, and holonomy_rent_results.json, which stops at R = 400.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISOntology",
+     "commit": "6a65ecc961a3da6166e22fc128ae4ef96a07b589",
+     "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+     "at": "line 210, 212, 214, 215, 216, 217"
+    }
+   },
+   "how": "The report was first on record at 8f04a32c065c4f187c99abe691ccda78e3dca86e (2026-07-27T21:15:04-05:00); it is read here at 6a65ecc961a3da6166e22fc128ae4ef96a07b589, which changed only the C-NORM paragraph."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISOntology",
+     "commit": "8f04a32c065c4f187c99abe691ccda78e3dca86e",
+     "path": "scratchpad/holonomy_rent_supp.py",
+     "at": "line 118-126"
+    }
+   },
+   "how": "the kept script fits one slope by least squares over R in [400, 4000] and carries it from the last depth to 1/d; its printed output is not kept"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "slope at q = 0.0345",
+   "value": "-1.554",
+   "unit": "d log f / d log R"
+  },
+  {
+   "name": "slope at q = 0.1",
+   "value": "-1.1084",
+   "unit": "d log f / d log R"
+  },
+  {
+   "name": "slope at q = 0.3",
+   "value": "-0.2758",
+   "unit": "d log f / d log R"
+  },
+  {
+   "name": "slope at q = 0.7",
+   "value": "-0.027",
+   "unit": "d log f / d log R"
+  },
+  {
+   "name": "R at which the fit reaches the floor, q = 0.0345",
+   "value": "9700",
+   "unit": "rungs"
+  },
+  {
+   "name": "R at which the fit reaches the floor, q = 0.1",
+   "value": "16000",
+   "unit": "rungs"
+  },
+  {
+   "name": "R at which the fit reaches the floor, q = 0.3",
+   "value": "1400000000",
+   "unit": "rungs"
+  },
+  {
+   "name": "R at which the fit reaches the floor, q = 0.7",
+   "value": "3000000000000000000000000000000000000000000000000000000000000000000000",
+   "unit": "rungs"
+  },
+  {
+   "name": "deepest R run",
+   "value": "4001",
+   "unit": "rungs"
+  }
+ ],
+ "native": {
+  "id": "H4, R-POL"
+ }
+}

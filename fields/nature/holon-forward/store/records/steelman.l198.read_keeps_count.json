@@ -1,0 +1,41 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l198.read_keeps_count",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "says": "A read keeps the count.",
+ "about": {
+  "what": "model",
+  "name": "the read R_n(e) on the flavour vector"
+ },
+ "when": "True by the definition readState n e s = (s.1, read n e s.2), which leaves the count untouched; count_kept is rfl. It carries the modelling choice that a state is (count, vector) and the read acts on the vector only.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 203"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Read.lean",
+     "at": "def readState, line 294; count_kept, line 297"
+    }
+   },
+   "how": "a definitional unfolding"
+  }
+ ]
+}

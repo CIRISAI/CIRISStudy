@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.three_families1.ls1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:37:02-06:00",
+ "harvested": "2026-12-18",
+ "says": "At start 0 the screw L has 6 orbits of size 1 and 10 of size 3 on the beat's 36 nodes. F5 (no fixed copy, equal multiplicity) holds on 10 of 10 triples and on 0 of 6 fixed nodes; the read marks the staked counts as holding.",
+ "about": {
+  "what": "model",
+  "name": "the screw L's orbits on the beat's 36 nodes"
+ },
+ "when": "THREE-FAMILIES-1 (campaign 36), run record first committed 2026-12-07T01:37:02-06:00, read under the stake frozen 2026-12-06 with amendment 1 in force (three_families_prefreeze/STAKE_PASS3.md governs where it differs) and the rulings on the instrument's twelve points, all three committed before the instrument and before any result. Exact arithmetic for arms L, A and C; f64 for arm B and the node census. Gates and read were run again whole at 2026-12-07T03:45:00-06:00 after a print-only change to GA3's message; the version cited is that second one, and the two differ only in the source digest lines and GA3's message. Arm L, stake LS1. Each triple's fibre prints multiplicities 2.000, 2.000, 2.000; each fixed node's fibre has dimension 2.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/READ.txt",
+     "at": "line 6"
+    }
+   },
+   "how": "the report says: LS1 (count): L-orbits on the 36 nodes at start 0: 6 of size 1, 10 of size 3; F5 holds on 10 of 10 triples and on 0 of 6 fixed nodes. Staked: 6, 10; 10 and 0. -> HOLDS"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6f0e2f50925fd5779c8aa7a6bfbccd69b343a63e9bc9894759dd3ce24d9b2ecd"
+    },
+    "at": "CIRISAI/CIRISHolon a00e0fe21d135e7351bf150fb42af96d8d70af24 conformance/unify/three_families1/READ.txt"
+   },
+   "how": "the kept run text, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "L-orbits of size 1",
+   "value": "6",
+   "unit": "orbits"
+  },
+  {
+   "name": "L-orbits of size 3",
+   "value": "10",
+   "unit": "orbits"
+  },
+  {
+   "name": "triples on which F5 holds",
+   "value": "10",
+   "unit": "triples",
+   "out_of": "10"
+  },
+  {
+   "name": "fixed nodes on which F5 holds",
+   "value": "0",
+   "unit": "nodes",
+   "out_of": "6"
+  }
+ ],
+ "native": {
+  "id": "THREE-FAMILIES-1 read",
+  "label": "run text"
+ }
+}

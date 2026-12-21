@@ -1,0 +1,54 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.same_certificate",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18T19:18:21-06:00",
+ "says": "The results file concludes that the WGSL lane and the CUDA lane are certified on the same functions, with the same scripts and the same plants: the reached kernel text is the same, each input script's digest equals the CUDA run's, and XP22-W and XP26-W are the WGSL forms of CUDA's XP22 and XP26.",
+ "about": {
+  "what": "record",
+  "name": "the WGSL certificate of S1X step 1 beside the CUDA certificate"
+ },
+ "when": "WGSL_RESULTS.md at c997f554. It rests on the CUDA run's record (s1x_runs/step1_record.json, S1X_RESULTS.md), which was not read for this record; XP22-W fuses 19 multiply-add sites where CUDA's plant also fused multiply-subtract (22 instructions, 40,043 differ). Unreviewed: no review of the results is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3e4c1186f055c990d678c9f2451198eb5c6ab8069a4bf8a548764967899df201"
+    },
+    "at": "CIRISAI/CIRISHolon c997f55493128441af833e6fa6228c602a626658 engine/kernel/WGSL_RESULTS.md"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.wgsl.step1.kernel_same"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.wgsl.step1.unit"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.wgsl.step1.xp22"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.wgsl.step1.xp26"
+   }
+  }
+ ],
+ "wrong_if": "The CUDA run's recorded input digests or gate build differ from those the WGSL record names, or a reached function's text differs."
+}

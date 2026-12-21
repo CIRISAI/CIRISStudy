@@ -1,0 +1,36 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.pred_before_walk",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report says the prediction was committed, at 8c0632a, before the constant-frame walk ran, and that every run went through grace-sched.",
+ "about": {
+  "what": "record",
+  "name": "the order of the prediction and the constant-frame walk"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Git shows the order of the commits, not of the runs: stake a087e648 19:39:28, tests c25906c2 19:42:34, code and example 8b2a8ddc 20:19:30, prediction 8c0632ac 20:24:51, report 7224fcf1 22:41:12 (all 2026-11-29, -06:00), each an ancestor of the next. The example's tau mode was already in the code commit, 5 minutes before the prediction commit; when the walk first ran is not on record (no scheduler log is kept).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 3"
+    }
+   },
+   "how": "the report says: prediction `CONST_TAU_PRED.md` (8c0632a, committed before the constant-frame walk ran). Every run went through `grace-sched`."
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "header"
+ }
+}

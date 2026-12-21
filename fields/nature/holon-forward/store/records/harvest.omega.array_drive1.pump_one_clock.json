@@ -1,0 +1,100 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.pump_one_clock",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:59:09-06:00",
+ "harvested": "2026-12-18",
+ "says": "At the 43 drives whose line at the drive is 1 % of the clock or more, the 36 sensors' lines agree in size to 0.018 to 1.68 % and in phase to 0.0001 to 0.0069 rad, which is 7 to 269 microseconds at 100 microsecond bins.",
+ "about": {
+  "what": "world",
+  "name": "the card's SM clock under a switched load"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 9's sweep D9, first band, on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: arm ALL (an injector at full strength on the odd SM of each of 36 pairs, a sensor on the even SM), square-wave drive from 1 to 64 Hz at 8 steps an octave, 49 driven steps and 5 with no drive, 6 s a step after a 2 s pre-settle; every step starts at 72 C, every step is a clock void (kept by amendment 9), the card's power limit enforced at 55 W with throttle bits 0x24 at each start; amendments 9 to 11 in force. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 38"
+    }
+   },
+   "how": "the report says: At the 43 drives whose line at the drive is `1 %` of the clock or more, the 36 sensors' lines agree"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 39"
+    }
+   },
+   "how": "the report says: in size to `0.018` to `1.68 %` (their standard deviation over their median) and in phase to `0.0001` to `0.0069 rad`"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 40"
+    }
+   },
+   "how": "the report says: (the circular standard deviation), which is `7` to `269` microseconds, at 100 microsecond bins"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "51564991892291a5dd197a2906ae4b11067e20461dead501e8db297225d837fd"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/pump/d9_all_b1/sensors_and_work.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 90565184"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "drives read",
+   "value": "43",
+   "unit": "drives"
+  },
+  {
+   "name": "sensors",
+   "value": "36",
+   "unit": "sensors"
+  },
+  {
+   "name": "spread of the lines in size",
+   "value": "0.018",
+   "unit": "% of their median",
+   "low": "0.018",
+   "high": "1.68"
+  },
+  {
+   "name": "spread of the lines in phase",
+   "value": "0.0001",
+   "unit": "rad",
+   "low": "0.0001",
+   "high": "0.0069"
+  },
+  {
+   "name": "the same in time",
+   "value": "7",
+   "unit": "microseconds",
+   "low": "7",
+   "high": "269"
+  }
+ ]
+}

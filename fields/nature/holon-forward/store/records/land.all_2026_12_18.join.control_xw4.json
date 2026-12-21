@@ -1,0 +1,49 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.join.control_xw4",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T18:47:05-06:00",
+  "says": "The same regenerators and XW4 were run on a scratch worktree of 44ebb6c8, before any commit of the joined landing: XW4 exits 1 there too, and the run modifies the same ten tracked files (pins2, pins4, pinsd, pinsrk, pinsts, pinsw, pinsx, the two table files and w-solve.calls).",
+  "about": {
+    "what": "instrument",
+    "name": "XW4 on wave A's tree as a control for the landing's red gates"
+  },
+  "when": "Apple M4, macOS, 2026-12-18. The control's output is copied beside these records. The draft notes add that every regenerated file is byte-equal to the landed tree's and XW4's red lines are the same line for line; that comparison is not in the copied output. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "94233d37adfeff0dba770b545106c760eb129113706287876ea49e12df805685"
+        },
+        "at": "study/forward/land.all_2026_12_18.join/evidence/control_44ebb6c8.out.txt"
+      },
+      "how": "the control run's exit codes and the files it left modified"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0bec9955ced384e75125d47446bdbd051f27244bc70f4d65350d0ef837b91b0c"
+        },
+        "at": "/Users/macmini/CIRISHolon-wt/land-all-NOTES.md as it stood when read, not committed; copied to study/forward/land.all_2026_12_18.join/evidence/"
+      },
+      "how": "section The kernel's gates, 'Control'"
+    }
+  ],
+  "wrong_if": "the control's output shows XW4 green at 44ebb6c8, or another set of modified files.",
+  "numbers": [
+    {
+      "name": "tracked files the control run modified",
+      "value": "10",
+      "unit": "files"
+    }
+  ]
+}

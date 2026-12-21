@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9b.encounter.thing",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The thing studied is the box model in EncounterDraft.lean: walkers on Z_3^3 (periodic), spin one half, one word, labelled, each with its own reader bit; the beat is the fifteen hops of OrderBlind.subs in time order, each the spin-conditioned shift (hop) followed by the read exp(-i theta A (x) sigma_x), A the spin along (1,1,1)/sqrt3, theta = pi/60, kept across the beat (loneBeat, keptR), with fresh-per-hop (freshR) and once-a-frame (frameBeat) as the comparisons; two walkers PR with MEET-READ (meet: exp(-i kappa A (x) A) where both are at one site after a hop, the identity elsewhere, kappa = pi/60), pairBeat and out; the staked starts pw, loneStart and pairInputs (17 inputs, index 16 generic); the alternatives meetCross and pairStepSeq; the control hopBlind and pairBeatBlind.",
+ "about": {
+  "what": "model",
+  "name": "ENCOUNTER-1 box model: hop, read, loneBeat, keptR, freshR, frameBeat, PR, meet, pairBeat, out, pw, loneStart, pairInputs, meetCross, pairStepSeq, hopBlind, pairBeatBlind"
+ },
+ "when": "Written 2026-12-19 from draft 2 (mend 1, step 4) of the stake A9B_ENCOUNTER1_STAKE.md at commit a5fd6225 (stake sha256 3a6bc969..., local, not pushed, not frozen). No one has read the mend and no person has reviewed it. Edges: the box is L = 3 only (where CROSS is the whole hop line), theta = pi/60 only, the 54 lone starts and 17 pair inputs only; PR has no one-walker sector (the lone restriction is A9b-2's); only the charge-axis contact at one word (the full contact, its exchange term and q are A9b-2's); no occupancy three, no density, no CP. The box model is not the engine and its pair numbers belong to no engine tier; G4 ties only the lone beat to kept9.rs. The model is in an unchecked draft: EncounterDraft.lean is not imported by lean/CIRISHolon.lean, so CI's Lean job and Audit/AxiomAudit.lean do not see it. It elaborated on this machine 2026-12-19 09:46 -0600 with lake env lean CIRISHolon/EncounterDraft.lean (Lean 4.14.0, the pinned Mathlib): exit 0, 0 errors, 8 sorry, all on the owed statements; #print axioms on a scratch copy prints only propext, Classical.choice, Quot.sound for product_keeps_product, meet_offsite, plant_L1_false, plant_L2_false and plant_L3_false (log /private/tmp/claude-501/s/948155736116/scratchpad/study-fwd/found.a9b.encounter/build-mend1.log, scratch, not kept). ",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a5fd6225d409aa0da17216745837fcf8a9ad09a2",
+     "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+     "at": "the stake block (model, meeting_rule, inputs); section 2"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a5fd6225d409aa0da17216745837fcf8a9ad09a2",
+     "path": "lean/CIRISHolon/EncounterDraft.lean",
+     "at": "lines 39-224 (Site, Mode, hop, theHops, read, step, loneBeat, stepF, frameBeat, traceR, chan, keptR, freshR, PR, meet, pairStep, pairBeat, out, IsProduct, readersOf, pw, loneStart, pairInputs, meetCross, pairStepSeq, hopBlind, pairBeatBlind)"
+    }
+   },
+   "how": "elaborated here with lake env lean; not imported by the root; not in CI"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run2.proof.walker_walk_is_lone"
+   },
+   "how": "the product control the pair statement must beat; taken as generated, not re-checked"
+  }
+ ],
+ "native": {
+  "id": "A9B_ENCOUNTER1_STAKE.md section 2",
+  "label": "draft 2, mend unread"
+ }
+}

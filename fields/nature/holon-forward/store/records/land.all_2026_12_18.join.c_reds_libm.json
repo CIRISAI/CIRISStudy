@@ -1,0 +1,43 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.join.c_reds_libm",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "keeping",
+  "found": "2026-12-18T18:47:05-06:00",
+  "says": "The landing's draft notes read XW4's and XG0's reds, gate3p's Q5 and the failing pin1r and pin3p as this Mac's libm and not the landing, and name the Linux run as owed.",
+  "about": {
+    "what": "instrument",
+    "name": "the cause of the red gates on the landing"
+  },
+  "when": "The notes' reading. It rests on the control at 44ebb6c8, which shows the reds are not new with the joined landing, and on wave A's note that pin1r and pin3p fail at main on this Mac. That the cause is libm is not shown by a run here: no Linux run of the landed tree is on record. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "land.all_2026_12_18.join.kernel_gates"
+      }
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "land.all_2026_12_18.join.control_xw4"
+      }
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0bec9955ced384e75125d47446bdbd051f27244bc70f4d65350d0ef837b91b0c"
+        },
+        "at": "/Users/macmini/CIRISHolon-wt/land-all-NOTES.md as it stood when read, not committed; copied to study/forward/land.all_2026_12_18.join/evidence/"
+      },
+      "how": "'So the reds are this Mac's (macOS libm), not the landing. The Linux run is owed.'"
+    }
+  ],
+  "wrong_if": "XW4, XG0 or pin1r is red on Linux at 9c3689e4; or green on this Mac at a commit before the landing."
+}

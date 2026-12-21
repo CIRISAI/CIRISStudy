@@ -1,0 +1,86 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.ontology.holonomy_rent.specrad_unflagged",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-07-27T21:15:04-05:00",
+ "harvested": "2026-12-18",
+ "says": "The report gives the two q = 0 per-rung rates as differing by about 1.1 percentage points at small R and converging at depth, heads its gate table 'all pre-registered gates passed', and lists six gates there, none of them the stake's rule on the spectral-radius instrument. It nowhere calls the spectral radius instrument-limited.",
+ "about": {
+  "what": "record",
+  "name": "HOLONOMY-RENT's reading of the stake's rule on the spectral-radius instrument"
+ },
+ "when": "CIRISOntology, maintained-holonomy campaign (HOLONOMY-RENT), stake frozen at 3ae9c9b on 2026-07-27, report on record 2026-07-27. One model connection: the predecessor's homogeneous emergence-map connection, d = 64, seed 20260522, complex128; dephasing at full framework strength every rung, a separate repair of weight q after every step. q = 0. The stake's rule 6.7 asks for the flag if the two rates differ by more than 1 %, and names no depth. The report's ranges over R up to 50 are 0.9651 to 0.9674 and 0.9540 to 0.9547; at R = 400 its rates are 0.963487 and 0.959907, 0.37 % apart. The report's Correction 1 argues from the spectral-radius rate against the predecessor's table, and the 2.01e-3 that fired the stake's void is 0.9655 less the spectral-radius rate at R = 400; neither carries a flag. Searched for the flag: every line of the report at 6a65ecc for 'instrument-limited' and 'instrument limited', by check_quotes.py; neither is there.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISOntology",
+     "commit": "6a65ecc961a3da6166e22fc128ae4ef96a07b589",
+     "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+     "at": "line 28, 30, 78"
+    }
+   },
+   "how": "The report was first on record at 8f04a32c065c4f187c99abe691ccda78e3dca86e (2026-07-27T21:15:04-05:00); it is read here at 6a65ecc961a3da6166e22fc128ae4ef96a07b589, which changed only the C-NORM paragraph."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISOntology",
+     "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+     "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+     "at": "line 342, 343, 344"
+    }
+   },
+   "how": "the stake, frozen 2026-07-27T20:54:50-05:00"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "42b0610d9b6f276e356f8f5d56bb20f95edc1af27499c7a93fab74efd0cedaa8"
+    },
+    "at": "CIRISAI/CIRISOntology 8f04a32c065c4f187c99abe691ccda78e3dca86e scratchpad/holonomy_rent_results.json arms['R-POL|cont|q=0.0']"
+   },
+   "how": "the (R-1)th roots of specrad and gain differ by 1.21, 1.39, 1.20, 1.19, 1.19, 1.19, 1.18, 1.18, 1.16, 1.16, 1.14, 1.09 and 1.01 % of the gain rate at R = 3, 4, 5, 6, 7, 8, 9, 11, 13, 20, 30, 50 and 75, and by 0.90, 0.73, 0.60, 0.47 and 0.37 % at R = 100, 150, 200, 300 and 400"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "difference of the two rates at small R, as the report gives it",
+   "value": "1.1",
+   "unit": "percentage points"
+  },
+  {
+   "name": "gates in the report's table",
+   "value": "6",
+   "unit": "gates"
+  },
+  {
+   "name": "staked depths at which the kept rates differ by more than 1 % relative",
+   "value": "13",
+   "unit": "depths",
+   "out_of": "18"
+  },
+  {
+   "name": "spectral-radius rate at R = 400",
+   "value": "0.963487",
+   "unit": "per rung"
+  },
+  {
+   "name": "gain rate at R = 400",
+   "value": "0.959907",
+   "unit": "per rung"
+  }
+ ],
+ "native": {
+  "id": "prereg 6.7"
+ }
+}

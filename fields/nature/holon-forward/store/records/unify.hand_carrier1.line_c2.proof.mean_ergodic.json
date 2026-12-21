@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.line_c2.proof.mean_ergodic",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-18T20:07:18-06:00",
+ "says": "For a map Psi with ||Psi|| <= 1 on a finite-dimensional space, (1/T) sum over t < T of Psi^t tends to E, the orthogonal projection onto the fixed set; so the mean of F(t) over all beats is Fbar = <rho_0, E rho_0>.",
+ "about": {
+  "what": "model",
+  "name": "the Cesaro mean of the beat's map"
+ },
+ "when": "Not in Lean. Draft 2 of the stake at 7989bd81 (a local commit on the study's branch, not pushed): not frozen, no instrument code written, no run made. Draft 1 (fc6a9da7) was attacked by two readers; the mended text has been read by no one but its author. A standard result, cited by the stake as von Neumann's mean ergodic statement, with no reference opened in this step. The stake adds, by summation by parts, that when F(t) settles to Fbar the sum of F(t) - Fbar over all beats is X = <rho_0, A^+ rho_0> and tau = X / (1 - Fbar) is the centroid of the signed take; that step is the draft's own and unreviewed.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 3, result 3 and the quantities"
+    }
+   },
+   "how": "names the theorem; the summation by parts is the draft's"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.line_c2.proof.mixture_of_unitaries"
+   },
+   "how": "gives the hypothesis ||Psi|| <= 1"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.line_c2.proof.contraction_fixed_set"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 3, The four results under them, none in Lean; section 5"
+    }
+   },
+   "how": "the draft stake says so; the result is cited there, not proved in Lean"
+  }
+ ]
+}

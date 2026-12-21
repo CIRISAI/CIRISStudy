@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.three_families1.bs1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:37:02-06:00",
+ "harvested": "2026-12-18",
+ "says": "At G = 256 the three classes of cut entropy are E_0 = 0.731001, E_1 = 1.088167 and E_2 = 0.751481. The least difference between two classes is 2.048e-2, against ten times the grid error, 7.209e-4; staked distinct, marked as holding.",
+ "about": {
+  "what": "model",
+  "name": "the Floquet vacuum's cut entropy in the three classes d = a - s"
+ },
+ "when": "THREE-FAMILIES-1 (campaign 36), run record first committed 2026-12-07T01:37:02-06:00, read under the stake frozen 2026-12-06 with amendment 1 in force (three_families_prefreeze/STAKE_PASS3.md governs where it differs) and the rulings on the instrument's twelve points, all three committed before the instrument and before any result. Exact arithmetic for arms L, A and C; f64 for arm B and the node census. Gates and read were run again whole at 2026-12-07T03:45:00-06:00 after a print-only change to GA3's message; the version cited is that second one, and the two differ only in the source digest lines and GA3's message. Arm B, stake BS1, f64, as ruling 12 fixed it: E_d taken at s = 0, a = d, G = 256, and the grid error the largest |E(256) - E(128)| over the nine pairs. CELL1's correlation-matrix instrument on the beat's filled band, Lfac 16, Lcap 96. Nats per boundary cell. None of the values is read as a mass ratio.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/READ.txt",
+     "at": "line 126"
+    }
+   },
+   "how": "the report says: BS1: classes d = a - s: E_0 0.731001, E_1 1.088167, E_2 0.751481 (G = 256); min |E_d - E_d'| = 2.048e-2 against 10 x grid error 7.209e-4. Staked distinct. -> HOLDS"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6f0e2f50925fd5779c8aa7a6bfbccd69b343a63e9bc9894759dd3ce24d9b2ecd"
+    },
+    "at": "CIRISAI/CIRISHolon a00e0fe21d135e7351bf150fb42af96d8d70af24 conformance/unify/three_families1/READ.txt"
+   },
+   "how": "the kept run text, by its digest"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9e25cfa5ab29db5b025f6a802fbf581caa846f64e32b91fa0dc042b51fbb0b3f"
+    },
+    "at": "CIRISAI/CIRISHolon a00e0fe21d135e7351bf150fb42af96d8d70af24 conformance/unify/three_families1/B_VALUES.txt"
+   },
+   "how": "the kept run text, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "E_0",
+   "value": "0.731001",
+   "unit": "nat per boundary cell"
+  },
+  {
+   "name": "E_1",
+   "value": "1.088167",
+   "unit": "nat per boundary cell"
+  },
+  {
+   "name": "E_2",
+   "value": "0.751481",
+   "unit": "nat per boundary cell"
+  },
+  {
+   "name": "least difference between classes",
+   "value": "0.02048",
+   "unit": "nat per boundary cell"
+  },
+  {
+   "name": "ten times the grid error",
+   "value": "0.0007209",
+   "unit": "nat per boundary cell"
+  }
+ ],
+ "native": {
+  "id": "THREE-FAMILIES-1 read",
+  "label": "run text"
+ }
+}

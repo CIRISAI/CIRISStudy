@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run.rules_not_read",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Every rule reads NOT-READ, because gates G1-local, G2, G3 (in part) and G5 are red or not runnable and a red gate means no rule is read: READER-W at spin, walkOn and walkAll; READER-S at spin, walkOn and walkAll; JOINT at spin, walkOn and walkAll; CONTENT; OCC3 under Q1 reading (a) and reading (b) (its counts stay SEEN on record, not read). Apart from the gates, by the cover table of section 7 the following parts lack a staked plant, and an amendment that only ADDS plants must add one for each: walker_kept_not_divisible_walk at walkOn and at walkAll (READER-W); site_walk_not_lone at spin, walkOn and walkAll (READER-S, the sharing); site_kept_not_divisible_walk at spin, walkOn and walkAll unless that amendment rules that P-HSW, written at the control aDeg, covers them (READER-S, the question section 7 leaves to it); site_joint_triple_sees at spin, walkOn and walkAll (JOINT per site); walker_joint_triple_sees at walkOn and walkAll (JOINT per walker). With those plants convicted and G1-local, G2, G3 and G5 green, READER-W at spin is the first part the stake lets be read.",
+ "about": {
+  "what": "record",
+  "name": "A9a rules READER-W, READER-S, JOINT, CONTENT, OCC3"
+ },
+ "when": "Written 2026-12-19 at steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, read the gates, take no read) from work no person has reviewed. Local commit 731cc355, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine. Read off section 5 and section 7 of the frozen stake against the gate records of this step; no rule was scored on any owed statement.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 5 (rules) and section 7 (which plant covers which instance)"
+    }
+   },
+   "how": "the frozen text"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "731cc355f410345e4732129a3f2768fd601c61a3",
+     "path": "conformance/unify/a9a_local_state/logs/summary.txt",
+     "at": "whole file"
+    }
+   },
+   "how": "the gate summary"
+  }
+ ]
+}

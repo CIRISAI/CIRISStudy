@@ -1,0 +1,55 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "contact.f3a.g6.result.deloc",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T02:42:13-06:00",
+  "says": "delocal_frame_turn_iff, with frameZ_axis1_re, frameZ_three_distinct and frame_undriven_iff: take a contact that, when it is zero, reaches only mode k from k, and, when it is not zero, reaches every mode but at most one from every k. It turns the walk at setting m at every mode exactly when it is zero and m = (1,1,1) mod 32. All 4 declarations are built, read SAME and are pinned. Rule DELOC reads PROVED-AS-STATED, 1 of 2 runs.",
+  "about": {
+    "what": "model",
+    "name": "the delocalisation fact for one walker's frame"
+  },
+  "when": "As for contact.f3a.g6.result.closed; unreviewed.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b097ba4c6eb6614ee978b6e3b23ad7466e6c821a4e1145e4717929d8e6401e2b"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/read/READS.txt"
+      }
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3d22a12b88f1438b20330a0fc62f5512a81aa5915743ca27f028aba9071e339f"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/G1_refutations.log"
+      }
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "contact.f3a.g6.stake2.proof.driven_frame_scaled_mode"
+      },
+      "how": "the rule's turn is read against drivenZ, which drivenZ_eq (lean/CIRISHolon/ContactTurn.lean:510-514) rewrites by Drive.driven_frame_scaled_mode (lean/CIRISHolon/DriveProgram.lean:110), imported, not proved again in this run; the stake marks it settled, not tested again; taken as generated, not re-checked"
+    }
+  ],
+  "wrong_if": "Run 2 fails, or a checked Reach, z and m against it is found.",
+  "numbers": [
+    {
+      "name": "staked declarations in the library, SAME and pinned",
+      "value": "4",
+      "unit": "declarations",
+      "out_of": "4"
+    }
+  ]
+}

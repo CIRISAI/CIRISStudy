@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.caveat_frame_count_varies",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "T = M is read at z = 1 on the fixed-duration walk; the frame count at the washout freeze-out, z about 8, is 60 times larger, and at z = 0.1 it is 100 times smaller.",
+ "about": {
+  "what": "model",
+  "name": "where on the fixed-duration walk T = M is read"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. n = 0.0096 |A_phys| / 6.1e-10 with A_phys the per-decay value (half the banked normalisation), 0.0096 the banked dilution factor and 6.1e-10 the observed excess; T = M = M_Pl/sqrt(17.1511 n), M_Pl = 1.2209e19 GeV, one frame = one Planck time; lepton = ER, antilepton = RE; p = 0.5. Follows from n(z) = n_M z^2 on edges_tau.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 102"
+    }
+   },
+   "how": "the report says: (ii) T = M is read at z = 1 on the fixed-duration walk; the frame count at the washout freeze-out (z about 8) is 60 times larger, and at z = 0.1 it is 100 times smaller."
+  }
+ ],
+ "numbers": [
+  {
+   "name": "frame count at z about 8 over that at z = 1",
+   "value": "60",
+   "unit": "ratio"
+  },
+  {
+   "name": "frame count at z = 1 over that at z = 0.1",
+   "value": "100",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "caveat (ii)"
+ }
+}

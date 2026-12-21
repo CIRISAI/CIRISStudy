@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run4.proof.walker_kept_not_divisible_walk",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The owed statement walker_kept_not_divisible_walk is proved as stated: for every class c of read operator (spin, walkOn, walkAll), every N = 1, 2, 3 and both exchange signs, some sector state's R under the per-walker kept beat on the walk's cell differs from the fresh channel's. The proof is by cases on c from the three class lemmas (walker_kept_not_divisible_walk_spin, _walkOn, _walkAll). The theorem was moved, statement unchanged, from section 7b to the end of LocalState.lean so that its proof can use them; G4 finds 0 differences and counts it among 27 sorry proofs replaced. What it does not say: which class is the walk's (the stake's Q3, the lead's ruling); per walker the set's kept beat is the lone walker's carried to each occupant (walker_walk_is_lone), so the N = 2, 3 instances add nothing about the set.",
+ "about": {
+  "what": "model",
+  "name": "LocalState.walker_kept_not_divisible_walk"
+ },
+ "when": "Written 2026-12-19 (shell clock 06:5x -0600; the task text gave 14:30) at the fourth pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, proofs only, class walkAll, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5daebdec7b6d3c7d0f5a1f0a472341f53916f854",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "walker_kept_not_divisible_walk"
+    }
+   },
+   "how": "elaborated with lake env lean (logs/g1_local.log at 4a60c636); #print axioms: propext, Classical.choice, Quot.sound (logs/g2_axioms_LocalState.log); G4 green (logs/g4_sigcheck.log); not in CI"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 3, walker_kept_not_divisible_walk"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.no_speed_read_2.vs.sub_branch",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.no_speed_read_2"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+   "path": "conformance/unify/LORENTZ3_STAKE.md",
+   "at": "section 7, sub-branch"
+  }
+ },
+ "clause": "Section 7, sub-branch s, a or b for the sector-odd part",
+ "expected": "Given B2, B3, B4 or B5: s if G8 passes; a if G8 fails and max_j |odd_j| <= N; b if G8 fails and max_j |odd_j| > N. d_fwd, d_rev, even and odd are reported beside the letter.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+    "path": "conformance/unify/LORENTZ3_STAKE.md",
+    "at": "the rule on record at 2026-12-02T16:06:08-06:00; no result is on any branch, so the order of rule and result cannot be shown yet"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "not_run",
+ "why": "The sub-branch applies only given B2 to B5, and the report ruled B1. No odd_j, and no d_fwd, d_rev, even or odd, is on record on any branch (searched 2026-12-18). The kept SIG logs hold the raw s0, s1, s2 components of Sigma(Z,0) on the forward beat at four mu at tolerance 1e-3, from which the stake builds the node shift; they were not fitted, and the reversed beat has none."
+}

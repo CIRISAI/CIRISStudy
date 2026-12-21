@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paid.theorems.thm.paid4.beat_axis_and_inverse",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "DISC-03, on an axis and under inversion (paper 3, t:beat (b), (c)). On an axis, `k = x e_a`, the beat's half-trace is `cos 3x`. Inverting every momentum gives the inverse of the product of the frames in reversed order: `P(-k) = (Λ₀₁₂ Λ₁₂₀ Λ₂₀₁)*`, and that product times `P(-k)` is `1`. Lean statement: theorem beat_axis_and_inverse : (∀ (a : Fin 3) (x : ℝ), (OrderBlind.beat (fun j => if j = a then x else 0)).re = cos (3 * x)) ∧ (∀ k : Fin 3 → ℝ, OrderBlind.beat (-k) = star (F blk0 k * F blk1 k * F blk2 k) ∧ (F blk0 k * F blk1 k * F blk2 k) * OrderBlind.beat (-k) = 1)",
+ "about": {
+  "what": "record",
+  "name": "CIRISHolon.Paid4.Q.beat_axis_and_inverse (Lean, unchecked)"
+ },
+ "when": "Unchecked: a Lean theorem at the commit named in its grounds, on which CI's Lean job (Object contract (Lean): lake build, then the axiom audit) has not run. It is not proved on the record until that job passes at that commit. Built on 2026-12-19 on one Mac at this commit with lake build of the whole root CIRISHolon (lean v4.14.0, the manifest's Mathlib), and the axiom audit run there (lake env lean Audit/AxiomAudit.lean: 6417 declarations, sorry-free, standard axioms only): a report, not the check. Written for owed item DISC-03 (proved as stated, second round). One thing or the set: ONE beat of one walker. The reader: does not enter. Not harvested; written by one agent from the file's docstrings and the reviewers' notes.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid4.lean",
+     "at": "Q.beat_axis_and_inverse, line 445"
+    }
+   },
+   "how": "Lean proof in the file at this commit, no sorry and no new axiom; built locally with the whole library, not yet checked by CI's Lean job, which is the check"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid4.lean",
+     "at": "Q.beat_axis_and_inverse, line 445"
+    }
+   },
+   "how": "the theorem's statement and docstring as written in the file at this commit"
+  }
+ ],
+ "wrong_if": "CI's Lean job fails on this theorem at this commit, or its axiom audit reports sorryAx or a non-standard axiom under it; or the Lean statement at the place named does not say what this record reports."
+}

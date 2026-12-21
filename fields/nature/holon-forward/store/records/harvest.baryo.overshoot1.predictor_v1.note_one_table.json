@@ -1,0 +1,72 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.note_one_table",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note written after the failure carries one table of the fifteen curves: v0's ratio and residual beside v1's ratio, residual and kappa_peak. It has no column for v0's kappa_peak.",
+ "about": {
+  "what": "record",
+  "name": "OVERSHOOT1_NOTE.md as first committed"
+ },
+ "when": "OVERSHOOT1_NOTE.md as first committed (521c71a4, 2026-11-29T14:33:07-06:00), 17 seconds after the v1 run's commit. The plan asked for 'both tables'. v0's own table, with its kappa_peak and its slow-only column, is lines 1 to 15 of retrodiction.log, a file the note names under Files and does not reproduce.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 28"
+    }
+   },
+   "how": "the report says: | p | K | banked ratio | banked kappa_peak | v0 ratio (resid) | v1 ratio (resid) | v1 kappa_peak |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 82"
+    }
+   },
+   "how": "the report says: `conformance/baryo/overshoot1/`: `predict.py`, `retrodiction.json`, `retrodiction.log`,"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a4fb61deeb2ce9fa65bfdcfe44975bdb8cbc19e7",
+     "path": "conformance/baryo/overshoot1/retrodiction.log",
+     "at": "line 5"
+    }
+   },
+   "how": "the report says: pred ratio 1.4412 kp 0.241 mono=False | slow-only 1.4412"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "tables in the note",
+   "value": "1",
+   "unit": "tables"
+  },
+  {
+   "name": "curves in the table",
+   "value": "15",
+   "unit": "curves"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

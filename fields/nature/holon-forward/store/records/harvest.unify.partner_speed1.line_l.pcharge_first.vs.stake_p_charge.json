@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.pcharge_first.vs.stake_p_charge",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.pcharge_first"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+   "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+   "at": "line 73, Gates, Light (line L, on the card), G-CHARGE's plant; line 66, each plant nonzero in its gate's observable"
+  }
+ },
+ "clause": "P-CHARGE in the frozen stake's words",
+ "expected": "With the time link at c = 1 (zeros at omega +- phi) the plant is nonzero in G-CHARGE's observable, the zeros at omega +- 3 phi to 1e-12.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+    "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+    "at": "line 73, the freeze commit of PARTNER-SPEED-1's stake, 2026-12-15T00:44:32-06:00; an ancestor of the contract (60041322) and of the result on every branch that holds it"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+    "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+    "at": "the result, on record 2026-12-18T15:36:31-06:00; the one commit that first holds it is on land/all-2026-12-18, unify/partner-lineL"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "unclear",
+ "why": "The plant read 0.4999 against 1e-12 in the contract's observable, the distance of theta_+- from +-omega + 3 phi; phi runs to 0.25, so the plant's shift of 2 phi runs to 0.5. The stake words both the gate's zeros and the plant's otherwise (omega +- 3 phi, omega +- phi), and the gate's own comparison to those words is unclear, so the plant's is too. On the processor; the stake places the gate on the card."
+}

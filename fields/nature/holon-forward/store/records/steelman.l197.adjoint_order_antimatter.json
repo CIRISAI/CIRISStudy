@@ -1,0 +1,66 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l197.adjoint_order_antimatter",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "says": "The adjoint of travel-then-read reverses the order, (R T)' = T' R; taking that reversed order for the step order of antimatter is the identification.",
+ "about": {
+  "what": "model",
+  "name": "the antiparticle's frame"
+ },
+ "when": "read_order_adj proves the operator identity only and does not mention antimatter. The identification of the reversed frame with the antiparticle's is carried by other work: Locks.antiparticle_frame for every group and CPT map, WalkCPT.lean for the walk's own map, and the ANTIPARTICLE-FRAME-1 run (two-sector walk to 1.6e-9). Reworded on 2026-12-19 to the sentence of STEELMAN.md at c6420b9a; the text before this sentence was written against the earlier sentence at fd430a56 and is kept as it was.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 202"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Read.lean",
+     "at": "read_order_adj, line 118"
+    }
+   },
+   "how": "proves the adjoint identity, not the identification"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/WalkCPT.lean",
+     "at": "cpt_travel, line 164; cpt_read, line 181; antiparticle_frame_walk, line 198"
+    }
+   },
+   "how": "the walk's CPT map gives the opposite order; this is what the clause should cite"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Locks.lean",
+     "at": "antiparticle_frame, line 242"
+    }
+   },
+   "how": "the group form"
+  }
+ ]
+}

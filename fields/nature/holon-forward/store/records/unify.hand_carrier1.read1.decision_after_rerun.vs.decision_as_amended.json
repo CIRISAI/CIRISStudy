@@ -1,0 +1,54 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand_carrier1.read1.decision_after_rerun.vs.decision_as_amended",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand_carrier1.read1.decision_after_rerun"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "1fff8951543ad43fc224e5580bccbf650382d5a0",
+   "path": "conformance/unify/HAND_CARRIER1_AMEND1.md"
+  }
+ },
+ "clause": "The decision (stake section 8), after read 1 under amendment 1",
+ "expected": "Exactly one outcome in order: WAITING; ONE (exactly one carrier holds); NONE (no carrier holds); MANY (two or more hold). The stake favours none.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fff8951543ad43fc224e5580bccbf650382d5a0",
+    "path": "conformance/unify/HAND_CARRIER1_AMEND1.md",
+    "at": "amendment 1's last commit, 2026-12-18T18:13:12-06:00; an ancestor of the instrument commit 36de5adb (18:15:10) and of the results 0727a166; the rerun's jobs start at 18:15:14 (logs_a1/TIMES.txt)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5c7798157f00a1b89de0549d78c9f7e79e6e507",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the first run's results, 16:25:26, which the amendment's section 6 says were opened before its rulings"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0727a16633201e908ab9a5157c41113713a37f80",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the rerun's results, 18:19:11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the decision takes no run of its own; it is read from the lines of sections 5 and 6"
+ },
+ "state": "unfinished",
+ "verdict": "ONE or MANY; not NONE, not WAITING",
+ "why": "Reads 2, 4 and 5 are owed: F5, F3 and K15 each have a line unread, so the outcome between ONE and MANY is not taken."
+}

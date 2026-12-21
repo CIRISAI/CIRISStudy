@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run2.gate.amend1_plants",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Amendment 1's plants, run as it says: 0 of its 21 numeric plants are convicted, because G5 cannot compute any of their entries (the amendment counts that as the plant failing). Its three Lean plants (plant_HSW_spin_convicted, plant_SWL_spin_convicted, plant_JTS_spin_convicted) check, exit 0, no message; by the amendment they cover no instance while their numeric twins are not convicted.",
+ "about": {
+  "what": "instrument",
+  "name": "A9a amendment 1 plants"
+ },
+ "when": "Written 2026-12-19 at the second pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, read the gates, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "99bcd48bbd56a736337aeef1e3f284534e258160",
+     "path": "conformance/unify/a9a_local_state/logs/amend1_plants.log",
+     "at": "whole file"
+    }
+   },
+   "how": "read against enumerate.mjs's output"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "99bcd48bbd56a736337aeef1e3f284534e258160",
+     "path": "conformance/unify/a9a_local_state/logs/amend1_lean_plants.log",
+     "at": "whole file"
+    }
+   },
+   "how": "lake env lean plants_amend1/PlantsAmend1.lean"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "18811d81601333bd44d0c2c4eeba526fb40c544e",
+     "path": "conformance/unify/A9A_LOCAL_STATE_AMEND1.md",
+     "at": "section 2"
+    }
+   },
+   "how": "the amendment's rule for its plants"
+  }
+ ]
+}

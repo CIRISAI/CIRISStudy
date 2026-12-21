@@ -1,0 +1,76 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.4_9",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The forced reading gives the sixteen exactly one Standard Model generation's weak isospins and hypercharges, with multiplicity.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 4.9 (One generation)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 1157, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1157, {#thm:4.9}"
+    }
+   },
+   "how": "the paper states it (Theorem 4.9, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/Forced.lean",
+     "at": "forced_is_generation, line 435 (theorem)"
+    }
+   },
+   "how": "Forced.forced_is_generation: proved, no sorry in its code; module CIRISHolon.Forced in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (printed, LEAN_NAMES.tsv)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_11"
+   },
+   "how": "the paper's marker: uses thm:2.11"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_13"
+   },
+   "how": "the paper's marker: uses def:1.13"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "weak.reties.thm.forced.forced_is_generation"
+   },
+   "how": "holds the same checked declaration Forced.forced_is_generation"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.so10.forced.proof.forced_is_generation"
+   },
+   "how": "holds the same checked declaration Forced.forced_is_generation"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 4.9",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

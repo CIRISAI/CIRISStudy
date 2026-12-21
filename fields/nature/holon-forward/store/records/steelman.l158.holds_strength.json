@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l158.holds_strength",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "Owed: what holds the read's strength at the one-price strength from the last move on, where the ripples ask a hand under 1.21e-5 (campaigns 117, 44).",
+ "about": {
+  "what": "model",
+  "name": "what holds the read's strength after the last move"
+ },
+ "when": "Class in the evaluation of 2026-12-18: owed. The steelman calls it: owed. It carries: The epoch window (line 156) and PLACE-MOVE-1's nu. Checked by: The bound itself is checked: RipplesEpoch.hand_at_epoch_number (:154), eps < 1.21e-5 given t > 21330, nu = 0.5129 and hwhole. hwhole is Owed.last_write_whole (EndToEnd.lean:481); audit rows 59 and 63: owed (B4 with E1). GANTT_REEVALUATION.md row B4a: one read of five taken, tentative.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 163"
+    }
+   },
+   "how": "the claim as the steelman states it"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/RipplesEpoch.lean",
+     "at": "hand_at_epoch_number, line 154, given hwhole"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/EndToEnd.lean",
+     "at": "Owed.last_write_whole, line 481"
+    }
+   }
+  }
+ ]
+}

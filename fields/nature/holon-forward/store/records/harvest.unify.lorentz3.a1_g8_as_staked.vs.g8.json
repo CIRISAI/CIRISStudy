@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a1_g8_as_staked.vs.g8",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a1_g8_as_staked"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+   "path": "conformance/unify/LORENTZ3_STAKE.md",
+   "at": "section 5, G8"
+  }
+ },
+ "clause": "G8, reversal covariance, pointwise, as staked",
+ "expected": "The Rv integrand equals the image of the P integrand under k -> -k with inversion and sigma_y conjugation, at 20 fixed (l, p), to 1e-12. If G8 passes, the sector-odd part of the speed shift is zero by symmetry and the reversed arm measures the node shift alone. If G8 fails, the sector-odd speed part is measured and sub-branches a and b apply.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+    "path": "conformance/unify/LORENTZ3_STAKE.md",
+    "at": "the rule on record at 2026-12-02T16:06:08-06:00; this commit is an ancestor of every commit below on the one line of history that holds these files (481 of 680 refs hold it; the others hold neither rule nor result)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ddd84329f6c360cb6078978a040c32412cfb025f",
+    "path": "conformance/unify/LORENTZ3_AMEND1.md",
+    "at": "the reading, first on record 2026-12-02T16:19:55-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "unfinished",
+ "verdict": "does not hold",
+ "why": "The one reading, 0.10 to 2.0 (T13), was made with the closed form amendment 2 then found faulty on three-frame lists. Amendment 2 puts T13 among the readings \"rerun with the corrected form before any integral is read\", and no rerun is on record (searched 2026-12-18: the four LORENTZ3 documents and lorentz3_runs/ on every branch by git log --all; issues, pull requests and saved sessions were not searched), so the reading does not score the rule. The rule names both outcomes and says what the reversed arm measures under each, and section 4 says \"Nothing is staked about the sign or size\", so neither was favoured. The stake's branch B1 reads \"Any of G1 to G8 fails\": by those words a failed G8 is B1, a second route to B1 beside the 1/mu clause. The stake's sub-branches a and b (\"G8 fails and ...\", given B2 to B5) read the other way, and neither amendment 1 nor amendment 3 takes B1 on G8."
+}

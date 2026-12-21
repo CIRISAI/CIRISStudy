@@ -1,0 +1,117 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.2_30",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "At each class of read operator and in each sector, three occupants of a cell have two states, positive and of trace one, whose marginals on every pair are equal and whose readers, kept across the beat, hold different records. The same holds for site readers. For the read on the spin and on the walk at one place, the two states are the even and the odd parity mixtures of the three occupants' bits: they differ only in the parity of all three. For the read on the walk at every place, they are the two GHZ-like states $|f\\rangle \\pm |h\\rangle$, which differ only in the sign of their three-body coherence.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 2.30 (Three see what pairs do not)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 713, draft for the research lead of 2026-12-19, not posted. 5 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Convergent declarations in another repository, cited by name and not checked here: CIRISOntology:Core.Third.pairwise_blind_to_parity, CIRISOntology:Core.Third.third_sees_parity. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 713, {#thm:2.30}"
+    }
+   },
+   "how": "the paper states it (Theorem 2.30, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "walker_joint_triple_sees, line 8264 (theorem)"
+    }
+   },
+   "how": "LocalState.walker_joint_triple_sees: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "site_joint_triple_sees, line 8272 (theorem)"
+    }
+   },
+   "how": "LocalState.site_joint_triple_sees: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "JointSeesW, line 3301 (def)"
+    }
+   },
+   "how": "LocalState.JointSeesW: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "rhoPar, line 4270 (def)"
+    }
+   },
+   "how": "LocalState.rhoPar: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "rhoJ5, line 7953 (def)"
+    }
+   },
+   "how": "LocalState.rhoJ5: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_10"
+   },
+   "how": "the paper's marker: uses def:1.10"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.proof.walker_joint_triple_sees"
+   },
+   "how": "holds the same checked declaration LocalState.walker_joint_triple_sees"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.proof.site_joint_triple_sees"
+   },
+   "how": "holds the same checked declaration LocalState.site_joint_triple_sees"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 2.30",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

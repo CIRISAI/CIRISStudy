@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.amend5_order",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "says": "Amendment 5, item 6, fixes the order of the read: one tier at a time, each output committed with its sha256 before the next tier's first staked call; the branches read once; no row read twice except under an amendment committed alone that says what was seen. A host stopped by its replay check has not read. The lead session ruled it on 2026-12-08.",
+ "about": {
+  "what": "method",
+  "name": "the order of ONE-READ-1's read"
+ },
+ "when": "ONE-READ-1, amendment 5, committed alone on 2026-12-08 before any tier read. Amendment 7 later replaced the clauses on when TS's rows and the branches are read, and kept the rest.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cb3d429a019514b22b6481adbf58966c0c68b18c",
+     "path": "conformance/omega/ONE_READ1_AMEND5.md",
+     "at": "line 155"
+    }
+   },
+   "how": "the report says: - **No row is read twice,** except under an amendment committed alone that says what was seen."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cb3d429a019514b22b6481adbf58966c0c68b18c",
+     "path": "conformance/omega/ONE_READ1_AMEND5.md",
+     "at": "line 156"
+    }
+   },
+   "how": "the report says: - **A host stopped by its replay check** (a return differing from the referee, or a refusal) before its rows are printed has not"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cb3d429a019514b22b6481adbf58966c0c68b18c",
+     "path": "conformance/omega/ONE_READ1_AMEND5.md",
+     "at": "line 199"
+    }
+   },
+   "how": "the report says: item 6 with them, and item 7 on reading both records. None is a ruling of the research lead."
+  }
+ ],
+ "found": "2026-12-08T08:05:57-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "amendment 5, item 6"
+ }
+}

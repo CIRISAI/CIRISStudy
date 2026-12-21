@@ -1,0 +1,136 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dsb_line_g",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Line G fired G-HALF, as predicted: the whole path skipped crosses in 0.523 to 0.550 (median 0.550) of the undriven chip cycles, where the drive at two steps a tick crosses in 0.834 to 0.910 (median 0.877); a skip tick costs 1.07 to 1.12 plain ticks and a drive tick 1.69 to 1.83. The global timer's records give the same two ratios, read with a script that is not in the repository.",
+ "about": {
+  "what": "world",
+  "name": "what skip and drive cost in the chip's own cycles"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 13 with its corrections 1 and 2 (medium W3: drive and skip, forward and backward) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, 38 positions of 16 cells, 800 ticks, coin 45 degrees, every capture alone on the card at 64 to 73 C. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line G: arms z36, k36m2 and nothing driven, five captures each taken in turn; the SM clock held at 1,455 MHz within a capture; the staked edge for G-HALF is 0.65.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 32"
+    }
+   },
+   "how": "the report says: **Line G, what skip costs in the chip's own time: G-HALF, as predicted.**"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 38"
+    }
+   },
+   "how": "the report says: | the whole path skipped | 286 | `1.07` to `1.12` | `0.523` to `0.550`, median `0.550` |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 37"
+    }
+   },
+   "how": "the report says: | the whole path at two steps a tick (drive) | 286 | `1.69` to `1.83` | `0.834` to `0.910`, median `0.877` |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 43"
+    }
+   },
+   "how": "the report says: read from the kept timer files with a script"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 44"
+    }
+   },
+   "how": "the report says: that is not in the repository"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3836ded3f07c39a24f67539d9bdcb23128d5a342949786091c8de608e8892fb3"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a13/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5dc4ca69a33982b159536194e4cb09110688e8baf91397697ea2eae34eb61290"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/COUNTERS_SHA256SUMS"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "cycles to arrival, whole path skipped, against nothing driven",
+   "value": "0.550",
+   "unit": "ratio",
+   "low": "0.523",
+   "high": "0.550"
+  },
+  {
+   "name": "cycles to arrival, whole path driven at two steps a tick, against nothing driven",
+   "value": "0.877",
+   "unit": "ratio",
+   "low": "0.834",
+   "high": "0.910"
+  },
+  {
+   "name": "a skip tick against a plain tick",
+   "value": "1.07",
+   "unit": "ratio",
+   "low": "1.07",
+   "high": "1.12"
+  },
+  {
+   "name": "a drive tick against a plain tick",
+   "value": "1.69",
+   "unit": "ratio",
+   "low": "1.69",
+   "high": "1.83"
+  }
+ ],
+ "native": {
+  "id": "G-HALF",
+  "label": "as predicted"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.det",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T19:18:21-06:00",
+ "says": "G-W-DET read GREEN: for each of the five functions the sha256 of the whole output was one digest over 6 runs at three shapes, the same with the records split over 1, 2 and 5 dispatches, and the same from headless Chrome 159 given the identical shader text as from Dawn in Node.",
+ "about": {
+  "what": "instrument",
+  "name": "the WGSL step 1 shader's determinism across repeats, splits and two hosts"
+ },
+ "when": "2026-12-18, one Apple M4 (10-core GPU, Metal, macOS 26.5.1), Dawn in Node (npm webgpu 0.6.2, Node v26.3.0); binary64 emulated in u32 arithmetic (f64e.wgsl d4e377e4). Two hosts, Dawn in Node and Chrome 159.0.8154.108, both on this one M4's Metal; Chrome reports its adapter's device and description as empty strings. The contract had one adversarial review before its freeze; no review of the runs or of WGSL_RESULTS.md is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "eaf1981956b65eb1521fb99cda74dca7d7d57c338b2209d69f79354fbdbdc181"
+    },
+    "at": "CIRISAI/CIRISHolon c997f55493128441af833e6fa6228c602a626658 engine/kernel/wgsl/runs/det/det_record.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4c437acde6499057a92fab740c2370a06ebade2f9816daec1636e16abdba9b70"
+    },
+    "at": "CIRISAI/CIRISHolon c997f55493128441af833e6fa6228c602a626658 engine/kernel/wgsl/runs/det/det_record.json"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.wgsl.step1.det_plants"
+   }
+  }
+ ],
+ "wrong_if": "A replay shows two digests for one function on this machine, or another adapter given the same shader text returns a different digest.",
+ "numbers": [
+  {
+   "name": "functions with one digest over all checks",
+   "value": "5",
+   "unit": "functions",
+   "out_of": "5"
+  },
+  {
+   "name": "runs a function, check (a)",
+   "value": "6",
+   "unit": "runs"
+  },
+  {
+   "name": "hosts",
+   "value": "2",
+   "unit": "hosts"
+  }
+ ],
+ "native": {
+  "id": "G-W-DET"
+ }
+}

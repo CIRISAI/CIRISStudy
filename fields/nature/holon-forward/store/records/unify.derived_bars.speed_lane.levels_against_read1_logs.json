@@ -1,0 +1,88 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.derived_bars.speed_lane.levels_against_read1_logs",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "Read 1's committed logs agree with the statement that C1's levels do not move with the strength: L(T; +pi/8) is 6.343618322e-2 to 6.343618325e-2, a spread of 3e-11, and L(T; -pi/8) is 1.329135931 at lambda = 0.90, 0.9457, 0.946455 and 0.95. The third pair's L(T; +pi/4) runs from 1.355400333 at 0.90 to 1.355413685 at 0.95, a spread of 1.3e-5, and L(-) - L(+) at T = 171 is 9.74e-5 to 1.093e-4.",
+ "about": {
+  "what": "model",
+  "name": "the level L = -ln F at beat 171 on the fresh-reader schedule, across four strengths"
+ },
+ "when": "Checked on 2026-12-18 by this record's author against the four fread logs of the rerun (instrument 36de5adb), after the proposal's section 12.3 made the same comparison. Four strengths within 0.05 of each other, one T. A spread of 3e-11 over that range is what the statement allows; it is no proof of it. Unreviewed.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1a5ee12e6cad3e97c2e76405f38f69c0b2e21513efc4386168197bef6cbfa718"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/fread_0.946455_1.txt at 0727a166"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3f04729cdae4963c88f6c173d1baec50c11a815c9c69644e539aa310b5618a5a"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/fread_0.90_1.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "50e32b418fc4e93d58142be1187519aaf12a8e0011543dbff2bdd98babc5cede"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/fread_0.95_1.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "45c81d3ba3ad1eef8e5a97b70c02176a98a7b2cfe0d2e8f7ab2318f248b1bcd8"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/fread_0.9457_1.txt"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.level_take_beside"
+   }
+  }
+ ],
+ "wrong_if": "A committed log gives L(T; +pi/8) outside 6.343618322e-2 to 6.343618325e-2 at one of the four strengths.",
+ "numbers": [
+  {
+   "name": "spread of L(T; +pi/8) over the four strengths",
+   "value": "0.00000000003",
+   "unit": "-ln F(171)"
+  },
+  {
+   "name": "spread of L(T; +pi/4) over the four strengths",
+   "value": "0.000013352",
+   "unit": "-ln F(171)"
+  },
+  {
+   "name": "least L(-) - L(+) on the third pair",
+   "value": "0.00009743352784",
+   "unit": "difference of -ln F(171)"
+  },
+  {
+   "name": "greatest L(-) - L(+) on the third pair",
+   "value": "0.0001092906433",
+   "unit": "difference of -ln F(171)"
+  }
+ ]
+}

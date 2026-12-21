@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run2.rules_not_read",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "No rule is read. Every part is NOT-READ: G1-local and G2 are red (5 owed statements), G5 is not green (the instrument does not cover its box), P-HW, P-HSW and amendment 1's 21 numeric plants are not convicted, and G6 is not run. READER-W, READER-S and JOINT wait at every class on the five owed statements, on a G5 that computes its box and the plants' entries, and on those plants convicting; CONTENT and OCC3 wait on G1-local, G2, G5 and G6 only (their statements are all proved).",
+ "about": {
+  "what": "model",
+  "name": "A9a rules READER-W, READER-S, CONTENT, JOINT, OCC3"
+ },
+ "when": "Written 2026-12-19 at the second pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, read the gates, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fb6aedd9372bf6333c1088663db56c2b5bb602c9",
+     "path": "conformance/unify/a9a_local_state/logs/summary.txt",
+     "at": "whole file"
+    }
+   },
+   "how": "run_gates.sh"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "99bcd48bbd56a736337aeef1e3f284534e258160",
+     "path": "conformance/unify/a9a_local_state/logs/g5_compare_run1.log",
+     "at": "last lines"
+    }
+   },
+   "how": "node g5_compare.mjs"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 5, NOT-READ conditions; section 7"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.line_c_replays",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "Every stage of line C was read twice and the two logs are byte-equal. The staked stage was read a third time from a fresh detached worktree at 36de5adb, with kr1ref rebuilt into an empty target with one build job (binary cda3d293 against the first build's 5366db06) and run with one worker thread against three: byte-equal to runs 1 and 2.",
+ "about": {
+  "what": "instrument",
+  "name": "HAND-CARRIER-1 read 1's replays of line C under amendment 1"
+ },
+ "when": "HAND-CARRIER-1 read 1 (stake frozen at 6845c609, GANTT B4a, campaign 44): KEPT-READ-1's hand-written WebAssembly fork fork.wasm 3b92a917 with host hc1.mjs and Rust referee kr1ref, on one Mac mini (arm64, macOS 26.5.1, Node v26.3.0), each job under nice -n 19. The rerun, 2026-12-18T18:15:27 to 18:15:31 and 18:17:26 to 18:17:27 -0600. The results note that fread calls no referee, so the rebuilt referee binary is not exercised by the third run. Unreviewed: the results file records no review of itself.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1a5ee12e6cad3e97c2e76405f38f69c0b2e21513efc4386168197bef6cbfa718"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/fread_0.946455_1.txt, _2.txt and _3.txt at 0727a166: one digest for the three"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3f04729cdae4963c88f6c173d1baec50c11a815c9c69644e539aa310b5618a5a"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/fread_0.90_1.txt and _2.txt: one digest"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "50e32b418fc4e93d58142be1187519aaf12a8e0011543dbff2bdd98babc5cede"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/fread_0.95_1.txt and _2.txt: one digest"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "45c81d3ba3ad1eef8e5a97b70c02176a98a7b2cfe0d2e8f7ab2318f248b1bcd8"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/fread_0.9457_1.txt and _2.txt: one digest"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "29c86af56f5562ef86814927b3d831e13112364fc1067f63fadf2d228e6aae2f"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/run_third_a1.out at 0727a166"
+   },
+   "how": "POOL 1; kr1ref cda3d293; byte-equal to runs 1 and 2"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0a1c793c16a23052d5b3a3a16c001e7b02055896ac3f7938a2e773257149e9e2"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/TIMES.txt at 0727a166"
+   },
+   "how": "the literal command, start and end of each of 19 gate jobs and 9 read runs"
+  }
+ ],
+ "wrong_if": "Two committed logs of one stage differ in a byte (their sha256 in SHA256SUMS differ).",
+ "numbers": [
+  {
+   "name": "read runs",
+   "value": "9",
+   "unit": "runs"
+  },
+  {
+   "name": "gate jobs",
+   "value": "19",
+   "unit": "jobs"
+  },
+  {
+   "name": "runs of the staked stage byte-equal",
+   "value": "3",
+   "unit": "runs",
+   "out_of": "3"
+  }
+ ],
+ "native": {
+  "id": "HAND-CARRIER-1 read 1 under amendment 1, replays"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.ontology.holonomy_rent.unconverged",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-07-27T21:15:04-05:00",
+ "harvested": "2026-12-18",
+ "says": "At q = 0.001, 0.003 and 0.01 the staked convergence test, less than 1 % relative change across the top quartile of the R grid, failed; the report excludes those cells from its H3 verdict and does not quote them as plateau values there.",
+ "about": {
+  "what": "instrument",
+  "name": "HOLONOMY-RENT's convergence test on the plateau cells"
+ },
+ "when": "CIRISOntology, maintained-holonomy campaign (HOLONOMY-RENT), stake frozen at 3ae9c9b on 2026-07-27, report on record 2026-07-27. One model connection: the predecessor's homogeneous emergence-map connection, d = 64, seed 20260522, complex128; dephasing at full framework strength every rung, a separate repair of weight q after every step. Gain, R grid up to 400.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISOntology",
+     "commit": "6a65ecc961a3da6166e22fc128ae4ef96a07b589",
+     "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+     "at": "line 168, 169"
+    }
+   },
+   "how": "The report was first on record at 8f04a32c065c4f187c99abe691ccda78e3dca86e (2026-07-27T21:15:04-05:00); it is read here at 6a65ecc961a3da6166e22fc128ae4ef96a07b589, which changed only the C-NORM paragraph."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "42b0610d9b6f276e356f8f5d56bb20f95edc1af27499c7a93fab74efd0cedaa8"
+    },
+    "at": "CIRISAI/CIRISOntology 8f04a32c065c4f187c99abe691ccda78e3dca86e scratchpad/holonomy_rent_results.json arms['R-POL|cont|q=0.001'], ['...q=0.003'], ['...q=0.01']"
+   },
+   "how": "gain over R = 100, 150, 200, 300, 400 reads 0.030445 to 0.021215, 0.068153 to 0.061136 and 0.182113 to 0.179148"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "values of q that failed the convergence test",
+   "value": "3",
+   "unit": "values of q",
+   "out_of": "15"
+  },
+  {
+   "name": "convergence bar",
+   "value": "1",
+   "unit": "% relative change"
+  }
+ ]
+}

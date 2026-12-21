@@ -1,0 +1,37 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.holon_draw_plan",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18T19:19:53-06:00",
+ "says": "The migration note concludes that no part of holon-draw can move to the WGSL kernel yet: every kernel path it loads reads and writes the kernel's memory, which the translator refuses until the memory map is bound by its own amendment, and the marks need f32.demote_f64, which is not in the certified library. Nothing was rewritten; the note names what moves (the kernel tiers' init and frame and the marks), what stays (the f32 drawing shaders), the WebGL fallback and four gates G-D-MARKS, G-D-SAME, G-D-PARITY and G-D-FALLBACK, none run.",
+ "about": {
+  "what": "method",
+  "name": "holon-draw's move to the WGSL kernel"
+ },
+ "when": "WGSL_MIGRATION.md at 06c7c0a2, a plan; nothing in it has been built or run. Unreviewed: no review of it is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b12b701281109c75dfb2d89ef64e83f38d2db104da952a890eb5cc675c470074"
+    },
+    "at": "CIRISAI/CIRISHolon 06c7c0a26812b31adca302f7cba0b67d082cf8dd engine/crates/holon-draw/WGSL_MIGRATION.md"
+   },
+   "how": "sections 2, 5 and 7"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.wgsl.step1.scope"
+   }
+  }
+ ],
+ "wrong_if": "A kernel path holon-draw loads is found that uses no memory and no f32.demote_f64, so it could move under the contract as frozen."
+}

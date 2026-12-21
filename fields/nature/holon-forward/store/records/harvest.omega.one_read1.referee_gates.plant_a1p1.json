@@ -1,0 +1,62 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.plant_a1p1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "Plant A1-P1, the axis mis-normalised by 1e-9, reads 2.252e6 times amendment 1's N4 bar, where the clean run reads at most 0.135 of it (chi = 60 degrees). kraus refuses the plant's axis.",
+ "about": {
+  "what": "instrument",
+  "name": "plant A1-P1 on G9's N4"
+ },
+ "when": "CIRISHolon, ONE-READ-1 (campaign 75), the referee alone: Rust on the CPU through grace-sched, 2026-12-07, branch omega/one-read1-run. Read after amendments 1 to 4 were committed, at most 4 threads. No tier had run.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 50"
+    }
+   },
+   "how": "the report says: plant A1-P1 (axis mis-normalised by `1e-9`) at `2.252e6` times the bar, clean at most `0.135` (`chi = 60°`), `kraus` refuses the plant's axis | `g9_amend1.txt` |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d655844f82a9d3d2f33cf8194478bb612f8f3d26e407569649a2867d8331dfe"
+    }
+   },
+   "how": "the kept output that holds the plant's line"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "A1-P1 over the bar",
+   "value": "2252000",
+   "unit": "times the bar"
+  },
+  {
+   "name": "clean, largest over the bar at 60 degrees",
+   "value": "0.135",
+   "unit": "of the bar"
+  },
+  {
+   "name": "axis mis-normalisation",
+   "value": "0.000000001",
+   "unit": "relative"
+  }
+ ],
+ "found": "2026-12-07T23:57:05-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "A1-P1"
+ }
+}

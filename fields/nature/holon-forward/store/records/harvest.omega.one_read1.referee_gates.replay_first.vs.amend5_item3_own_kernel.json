@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.replay_first.vs.amend5_item3_own_kernel",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.replay_first"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cb3d429a019514b22b6481adbf58966c0c68b18c",
+   "path": "conformance/omega/ONE_READ1_AMEND5.md",
+   "at": "item 3, each tier's rows on that tier's own certified kernel, bound by digest"
+  }
+ },
+ "clause": "Amendment 5, item 3: each tier's rows on that tier's own certified kernel, bound by digest",
+ "expected": "Each tier's rows are read on that tier's own certified kernel.wasm. The host binds the kernel by its sha256, and every stage prints the digest. A host refuses any other digest. No row is read on a joined kernel. No row compares one tier's bits with another tier's: each tier is held to its own referee.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5c8a3bebf9f183ce8b26e6ea1247804af23a94c1",
+    "path": "conformance/omega/ONE_READ1_AMEND5.md",
+    "at": "amendment 5's first commit on any branch, 2026-12-08T08:05:55-06:00, on omega/one-read1-run; committed alone, the hosts' dry runs off every staked point disclosed"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7c2d7bd25f6747b44e9897b9e188e09cf216800f",
+    "path": "conformance/omega/ONE_READ1_AMEND5.md",
+    "at": "the same blob on omega/one-read1-hosts, 2026-12-08T08:06:36-06:00; an ancestor of every tier read (08204c7e, fadc5bf9, 9c461d56, 90931bb1, 201b67f0) and of the results at c365fa37"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "08204c7e5baff9d8cf98d9905508007710a14ce2",
+    "path": "conformance/omega/one_read1/tier_R.txt",
+    "at": "the first tier read on record, lane R, 2026-12-08T17:13:01-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c365fa3711bd400f2bdbc641df1d142902933bbf",
+    "path": "conformance/omega/ONE_READ1_RESULTS.md",
+    "at": "the results' first commit on any branch, 2026-12-09T11:25:44-06:00, on omega/one-read1-hosts; the freeze commit is not its ancestor and is dated before it"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "verdict": "each tier on its own certified kernel, every call replayed bit for bit on that tier's Rust referee before any row printed",
+ "why": "The report says so for all five kernels. One condition is not settled: TS's kernel counts as certified only through letter (c), which the results call 'written on a void plant, pending a ruling'. Amendment 7 then replaced the TS row of this item's table by 'the kernel bound in 2.2', a binding first on record after TS's read. The digest is the same, 06805289."
+}

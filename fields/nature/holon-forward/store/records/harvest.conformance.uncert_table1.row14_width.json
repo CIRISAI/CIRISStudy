@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.row14_width",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The cell length carries 2.0e-5 relative from the precision of k1 (4e-5 relative), and a half-range of 0.233 Planck lengths from the species rule's low and high counts.",
+ "about": {
+  "what": "model",
+  "name": "prediction 14, the uncertainty of the cell width"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Linear propagation, central differences at one sigma, inputs taken as independent. ",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 132"
+    }
+   },
+   "how": "the report says: k1 precision 4e-5 relative (CELL1_RESULTS.md): 2.0e-5 relative on l"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 133"
+    }
+   },
+   "how": "the report says: model uncertainty: the species rule's low and high counts: half-range 0.233 Planck lengths"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "relative uncertainty of l from k1",
+   "value": "0.00002",
+   "unit": "relative"
+  },
+  {
+   "name": "k1 precision",
+   "value": "0.00004",
+   "unit": "relative"
+  },
+  {
+   "name": "half-range from the species rule",
+   "value": "0.233",
+   "unit": "Planck lengths"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

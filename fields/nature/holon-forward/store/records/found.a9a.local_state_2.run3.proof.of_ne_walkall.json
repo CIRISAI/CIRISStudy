@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run3.proof.of_ne_walkall",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Each of the five owed walk statements holds at every class but walkAll: walker_kept_not_divisible_walk_of_ne_walkAll, site_kept_not_divisible_walk_of_ne_walkAll, site_walk_not_lone_of_ne_walkAll, walker_joint_triple_sees_of_ne_walkAll, site_joint_triple_sees_of_ne_walkAll, each stated as the owed statement with the added hypothesis c != walkAll and proved from the spin and walkOn lemmas (the spin reader lemmas from the second pass, taken as generated, not re-checked here beyond elaboration).",
+ "about": {
+  "what": "model",
+  "name": "LocalState.*_of_ne_walkAll"
+ },
+ "when": "Written 2026-12-19 at the third pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, proofs only, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine. A lemma added after the freeze; it is not a staked statement and does not decide one.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2415432270e6e64140d7f93bbd612c3f79c5ba44",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "section Pass3, *_of_ne_walkAll"
+    }
+   },
+   "how": "elaborated here with lake env lean (logs/g1_local.log at 6822c9c6, 0 errors); #print axioms gives propext, Classical.choice, Quot.sound only (logs/g2_axioms_LocalState.log); not in CI"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 3, the walk statements"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

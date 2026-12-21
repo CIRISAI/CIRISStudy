@@ -1,0 +1,60 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3.a3_image_mean",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T19:30:39-06:00",
+ "harvested": "2026-12-18",
+ "says": "The mean of the integrand over its eight 2 pi images repeats on 2 pi to 1e-14, on the frame and on the beat.",
+ "about": {
+  "what": "model",
+  "name": "the eight-image mean of the one-loop integrand"
+ },
+ "when": "LORENTZ-3 (campaigns 44 and 79), stake frozen 2026-12-02. One loop, QED only, Feynman gauge, arm F: the photon on the frame clock, the electron on beat P (beat_list(), three frames with the axes cycled), the lower band of the beat matrix filled. Amendment 3 (2026-12-02), with the stake and amendments 1 and 2 in force; the integral layer as corrected under amendment 2. Pointwise, single frame and beat. No kept log of this was found (searched 2026-12-18: lorentz3_runs/ over every branch by git log --all, 35 paths; issues, pull requests and saved sessions were not searched).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND3.md",
+     "at": "line 85"
+    }
+   },
+   "how": "the report says: The mean of the integrand over its eight `2 pi` (first on record at 302dfdca, 2026-12-02T19:30:39-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND3.md",
+     "at": "line 86"
+    }
+   },
+   "how": "the report says: images repeats on `2 pi` to `1e-14` on the frame and on the beat. (first on record at 302dfdca, 2026-12-02T19:30:39-06:00)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "period residual of the eight-image mean",
+   "value": "0.00000000000001",
+   "unit": "absolute"
+  },
+  {
+   "name": "images",
+   "value": "8",
+   "unit": "images"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3",
+  "label": "report"
+ }
+}

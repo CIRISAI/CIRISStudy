@@ -1,0 +1,59 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.as1_i",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T03:45:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "AS1 (i) holds at L = 12, place 0, d = +3: walk plus read is covariant under F_d to 1.555e-18, against the zero bar 3.543e-13.",
+ "about": {
+  "what": "model",
+  "name": "walk plus read on V-C: covariance under the map F_d between the copies"
+ },
+ "when": "KEYSTONE-1 (campaign 129): no run of its own. It reads THREE-FAMILIES-1's records (conformance/unify/three_families1/GATES.txt and READ.txt at a00e0fe2) and MOVING-READ-1's (conformance/omega/moving_read1_runs/ at 0c74eddc) against a stake frozen at eb0beede, 2026-12-06T21:09:03-06:00. Read under KEYSTONE-1's amendment 1 (deciding point L = 12, place 0, d = +3; F4 from the j printed by the rerun), committed at 0f7f4bd5, 2026-12-07T03:45:20-06:00, after both runs had been seen. MOVING-READ-1, line A1, test (a): one read with a place (assumption A1, choices C1 to C4) on the V-C box. Zero bar and distinct bar 100 phi = 3.543e-13, from G0's floor. Read under MOVING-READ-1's amendments 1 and 2 and KEYSTONE-1's amendment 1, each written after a run was seen. One printed point with modes off the cone: L = 12, place 0, d = +3.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c4fd0be4d122526db9abc5143b849d4e737f02f6",
+     "path": "conformance/unify/KEYSTONE1_READ.md",
+     "at": "line 22"
+    }
+   },
+   "how": "the report says: | AS1 (i), `L = 12`, place 0, `d = +3` | `1.555e-18` against the zero bar `3.543e-13` | yes |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6a82814301f115169ca21e465f01006df3687402c573c118d15e74155752c908"
+    },
+    "at": "conformance/omega/moving_read1_runs/read-a_L12.txt at 0c74eddc, line 3"
+   },
+   "how": "the kept log prints: AS1 (i): max ||R(F rho F^dag) - F R(rho) F^dag|| / ||rho|| = 1.555e-18 (zero bar 3.543e-13) -> true"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "AS1 (i) covariance residual",
+   "value": "0.000000000000000001555",
+   "unit": "relative norm"
+  },
+  {
+   "name": "zero bar, 100 phi",
+   "value": "0.0000000000003543",
+   "unit": "relative norm"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "reading"
+ }
+}

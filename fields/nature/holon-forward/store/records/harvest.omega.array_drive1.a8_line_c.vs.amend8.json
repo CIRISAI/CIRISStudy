@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a8_line_c.vs.amend8",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.dial_line_c"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "5ff47479349d29ed0b2b82483b6f1f66e3afd71b",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND8.md",
+   "at": "line 121"
+  }
+ },
+ "clause": "amendment 8 section 4, line C: the work a position does",
+ "expected": "C-RISES: the extra step's cost rises with the cells a position toward 1: e(4) < e(8) < e(16) < e(32) < e(64) < 1.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5ff47479349d29ed0b2b82483b6f1f66e3afd71b",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND8.md",
+    "at": "the rule's commit, 2026-12-09T11:39:17-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "66a85d767244e0a81122343bdb2b47fdee1ca1c7",
+    "path": "conformance/omega/array_drive1/a8/lineC.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T11:45:56-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 50,
+  "finished": 50
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "why": "C-FLAT fired: 0.807, 0.835, 0.784, 0.693, 0.675, falling from 8 cells on. The report says the derivation left out that the record is written once an outer tick, not once a step. Discovery: counts as zero. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps."
+}

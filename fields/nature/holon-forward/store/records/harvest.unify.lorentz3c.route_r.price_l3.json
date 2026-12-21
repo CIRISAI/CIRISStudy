@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.price_l3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T20:31:46-06:00",
+ "harvested": "2026-12-18",
+ "says": "At the third resolution (60,450,624 points) route R gives the band price on the three axes as 0.0205132497, 0.0205132448 and 0.0205132440.",
+ "about": {
+  "what": "world",
+  "name": "one-loop electron speed shift on the beat, photon W in its first band, by route R"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. Level 3 of the rule.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: | level 3 | 60,450,624 | `0.0205132497` | `0.0205132448` | `0.0205132440` | (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f60b037721fe466e0ee1f6b367e63fa01403798268a6c5ab7d8a53f5d8ebe8f"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/route_r/routeR_L3.txt"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "X_0, level 3",
+   "value": "0.0205132497",
+   "unit": "per unit of the coupling"
+  },
+  {
+   "name": "X_1, level 3",
+   "value": "0.0205132448",
+   "unit": "per unit of the coupling"
+  },
+  {
+   "name": "X_2, level 3",
+   "value": "0.0205132440",
+   "unit": "per unit of the coupling"
+  },
+  {
+   "name": "points",
+   "value": "60450624",
+   "unit": "points"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C route R read",
+  "label": "report"
+ }
+}

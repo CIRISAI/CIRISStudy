@@ -1,0 +1,209 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.read.occ3",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19T08:30:49-06:00",
+ "says": "OCC3 reads OCC3-SPLIT-BOTH under Q1 reading (a) and OCC3-SPLIT-BY-CELL-ONLY under reading (b), from the proved N = 3 one-word entries: at the fine cell under exclusion none 0, site 0, walker (a) 4 and walker (b) 0; at the walk's cell 20, 160, 220 and 160.",
+ "about": {
+  "what": "model",
+  "name": "OCC3, the joint table of section 5 at N = 3 in A9a LOCAL-STATE-2"
+ },
+ "when": "Read 2026-12-19 08:24 to 08:30 -0600 on this Mac (Lean 4.14.0, Node v26.3.0), at commit 7ae40dc3, from the frozen stake (2082dcf2) and amendments 1 and 2. Run 2 (CI, needs a push) was not made, and run 3 was made in 2 of its 3 orders (one Node major here). Q3 (ii), which class counts for A9b, is not ruled; Q3 (i), one A for every occupant, is taken as generated, not re-checked (ONE_READ1_STAKE.md, ReaderWalks.lean). The walkAll proofs (pass 5, 8c801136) and this read are unreviewed by any person or independent reader.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e7f3f383c466591da87100b8fe70f25bb23222990d9e6729a34b3c200c308c13"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/read/reads.txt"
+   },
+   "how": "the read: each theorem's standing and each rule's answer, in the stake's order (read.mjs)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "baaac46b1ebb8a70057bcbeaa3a921369c637f88c7debc03e08a5df12c63ee42"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/read/run1_lean.log"
+   },
+   "how": "run 1: lake env lean on the frozen LocalState.lean, 0 errors, 0 sorry, 206 s"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "178bdc8ef1f62b0ecb9c617cfb04c73d448c5b5f61a042bab2685d90f2a30bda"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/read/run3_second.log"
+   },
+   "how": "run 3: the second instrument forward and reversed, byte-equal to G5 run 3"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6395a67cede7efd976569dbf7c2f085cc74c82d407d320d6314f53d939e8af25"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/A9A_LOCAL_STATE_RESULTS.md"
+   },
+   "how": "the results file, its block and tables"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aa14c1685ef4c3510cf9fe11a816543d05a35182632aad909fce23b3ef60f593"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/logs/g2_axioms_LocalState.log"
+   },
+   "how": "G2: 736 declarations on propext, Classical.choice, Quot.sound only"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "10853cb4cda0e0fac86717eae9513820e379830d61d89c42c9064e106c0cbc5b"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/read/g3_plants_amend1.log"
+   },
+   "how": "G3: amendment 1's Lean plants check"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "203a51428c9fbeb2a737759601bb777bf9c525fffcac75450efd1183a97455f8"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/logs/g4_sigcheck.log"
+   },
+   "how": "G4: 0 differences against the draft at 2082dcf2, 31 sorry replaced"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "59fd3e215b9864526a314103e2b6e36f1a1a536166eb809eb104da5a95a65500"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/logs/g5_run3_gate.log"
+   },
+   "how": "G5 run 3: green, 23 of 23 numeric plants and P-M convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a947dd7794c01e7713c48b5208960ac32cb44aa571adfc8f07994856a900c017"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/read/g6_plant_PN.log"
+   },
+   "how": "G6 plant P-N refused"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.mend1.proof.joint_table_b"
+   },
+   "how": "the N = 3 one-word entries read; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.freeze_check"
+   },
+   "how": "the frozen stake unchanged since 2082dcf2; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.owed_left"
+   },
+   "how": "none of the 31 owed statements left with sorry; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.gate.g1_local"
+   },
+   "how": "G1-local green; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.gate.g2"
+   },
+   "how": "G2 green; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.gate.g4"
+   },
+   "how": "G4 green; taken as generated, not re-checked"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6b865fb7ddbeb912fea0b69d85f3090d638689897470e3c5d0779b29bb6977e2"
+    },
+    "at": "CIRISAI/CIRISHolon 2082dcf2bc2f38e44e1b41c191664f66943bdc08 conformance/unify/A9A_LOCAL_STATE_STAKE_2.md, the stake block, rule.OCC3"
+   },
+   "how": "the rule's answers and order, frozen"
+  }
+ ],
+ "wrong_if": "table_fine, table_walk or table_readingB fails to check by decide at the frozen file, or the report's table differs from them (G6).",
+ "numbers": [
+  {
+   "name": "fine cell, exclusion, walker (a)",
+   "value": "4",
+   "unit": "states"
+  },
+  {
+   "name": "fine cell, exclusion, walker (b)",
+   "value": "0",
+   "unit": "states"
+  },
+  {
+   "name": "walk's cell, exclusion, none",
+   "value": "20",
+   "unit": "states"
+  },
+  {
+   "name": "walk's cell, exclusion, site",
+   "value": "160",
+   "unit": "states"
+  },
+  {
+   "name": "walk's cell, exclusion, walker (a)",
+   "value": "220",
+   "unit": "states"
+  },
+  {
+   "name": "walk's cell, exclusion, walker (b)",
+   "value": "160",
+   "unit": "states"
+  },
+  {
+   "name": "fine cell, exclusion, none",
+   "value": "0",
+   "unit": "states"
+  }
+ ]
+}

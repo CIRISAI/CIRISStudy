@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "harvest.baryo.overshoot1.predictor_v1.verdict.tests.baryo_t5_overshoot_mechanism",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "from": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.verdict"
+ },
+ "relation": "tests",
+ "to": {
+  "record": "harvest.baryo.t5.overshoot_mechanism"
+ },
+ "because": "OVERSHOOT-1 turned T5's mechanism sentence into a predictor and scored it against T5's own curves; v1 failed its rule. It is a retrodiction on curves already seen, not a test on fresh points, as the plan says itself. OVERSHOOT1_NOTE.md lines 9 to 10: \"The idea of OVERSHOOT-1 was to turn that sentence into a forward,\" \"parameter-free predictor and test it blind.\" retrodiction_v1.log line 20: \"V1 FAILS ITS RULE\". T5 RESULTS.md lines 57 to 58: \"An asymmetry parked there therefore survives\" \"better than in either limit.\""
+}

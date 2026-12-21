@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dsb_plants_p18_p19",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "The replacement plants P18 and P19, backward ticks at one step where the forward ticks took two, turned G-E-RETURN red (the weight at the source 0.0053) and G-D-BITS red.",
+ "about": {
+  "what": "instrument",
+  "name": "medium W3 (drive and skip, forward and backward) on the card, its return gate"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 13 with its corrections 1 and 2 (medium W3: drive and skip, forward and backward) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, 38 positions of 16 cells, 800 ticks, coin 45 degrees, every capture alone on the card at 64 to 73 C. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Plants as amendment 13's correction 2 builds them, written after P14 and P15 were seen to leave the return gate green.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: Their replacements P18 and P19, backward ticks at one step where the forward ticks"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DRIVE_SKIP_BACK.md",
+     "at": "line 25"
+    }
+   },
+   "how": "the report says: took two: G-E-RETURN red (the weight at the source `0.0053`) and G-D-BITS red, in-sector count 120 each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "42f56e0cbf49475af9ce1c1cd260163095f2b73962cb792b5f45851312a35dd5"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a13_h/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "weight at the source under the plants",
+   "value": "0.0053",
+   "unit": "weight"
+  },
+  {
+   "name": "in-sector count, each plant",
+   "value": "120",
+   "unit": "backward ticks"
+  }
+ ]
+}

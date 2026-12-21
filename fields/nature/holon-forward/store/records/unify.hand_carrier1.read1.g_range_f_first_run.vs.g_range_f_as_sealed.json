@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand_carrier1.read1.g_range_f_first_run.vs.g_range_f_as_sealed",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand_carrier1.read1.g_range_f_first_run"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "6845c60957016405a0e3ff7605f80d8db3be1cd3",
+   "path": "conformance/unify/HAND_CARRIER1_STAKE.md"
+  }
+ },
+ "clause": "G-RANGE-F as frozen (F >= 0.25, T >= 2) (section 9, read 1)",
+ "expected": "Before the third pair is read, T is set from C1's series: the last beat, at most 171, with F >= 0.25 on both C1 members, and T >= 2. It reads F >= 0.25 on every staked series over beats 1 to T; T < 2 or a failed pre-check makes line C NOT-READ until an amendment. Plant: T doubled, pre-checked to fire.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6845c60957016405a0e3ff7605f80d8db3be1cd3",
+    "path": "conformance/unify/HAND_CARRIER1_STAKE.md",
+    "at": "the freeze commit, 2026-12-18T16:04:50-06:00; an ancestor of e5c77981 and of 0727a166 (git merge-base --is-ancestor)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5c7798157f00a1b89de0549d78c9f7e79e6e507",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the first run's results, committed 2026-12-18T16:25:26-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "RED; plant CONVICTED",
+ "why": "A gate that has to pass read red: one staked series, the third pair's k1 = +pi/4 member, has least F 0.249302 < 0.25 at T = 171."
+}

@@ -1,0 +1,51 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.join.kernel_gates",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T18:47:05-06:00",
+  "says": "On the joined kernel ce5ead1d the gates gatel1, gate, gate3, gate2, gate3n, gate4, gate1r, gate_hand1, gate_hand1_read, gatel2, gatel2j, gatex, gater, gatec, gated, gatex2 and gatew exit 0; GW4 and gategw are EXACT, plantsgw catches every plant and plantsx2 convicts 7 of 7. gate3p exits 1 with Q5 false. XW4 and XG0 are RED.",
+  "about": {
+    "what": "instrument",
+    "name": "the joined kernel's gates on the landing"
+  },
+  "when": "Apple M4, macOS, 2026-12-18, run from engine/kernel after the kernel was rebuilt (build rc 0, sha256 ce5ead1d...). The summary is copied beside these records; the full logs are in the session's scratchpad. XW4 and XG0 left tracked pins and table files modified, restored after. The pins step's sha256sum checks are not in this summary. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ba1ec0ffcbfbd96a13853de88b93e78ad9afc8860ae481adb206298593228575"
+        },
+        "at": "study/forward/land.all_2026_12_18.join/evidence/landing_gates_summary.txt"
+      },
+      "how": "the gates' summary: one line a gate with its exit code and last line"
+    }
+  ],
+  "wrong_if": "the summary shows another exit code or last line for a named gate.",
+  "numbers": [
+    {
+      "name": "gates and plant runs that exit 0",
+      "value": "25",
+      "unit": "runs",
+      "out_of": "28"
+    },
+    {
+      "name": "gates that exit 1",
+      "value": "3",
+      "unit": "runs",
+      "out_of": "28"
+    },
+    {
+      "name": "B2X plants convicted",
+      "value": "7",
+      "unit": "plants",
+      "out_of": "7"
+    }
+  ]
+}

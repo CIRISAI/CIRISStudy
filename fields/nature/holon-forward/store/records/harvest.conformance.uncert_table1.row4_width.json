@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.row4_width",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "From the three PDG 2024 inputs the lower edge of the partner window carries a factor 1.02991 and the upper edge a factor 1.03016; in each the largest part is sin^2 theta_W.",
+ "about": {
+  "what": "model",
+  "name": "prediction 4, the measurement uncertainty of the partner-scale edges"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Linear propagation, central differences at one sigma, inputs taken as independent. Widths in the logarithm, printed as factors. The PDG correlations are not applied.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 40"
+    }
+   },
+   "how": "the report says: lower edge a factor 1.02991 (ln-width parts alpha_em 7.06e-3, sin^2 2.83e-2, alpha_s 3.95e-3); upper edge a factor 1.03016"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "lower edge width",
+   "value": "1.02991",
+   "unit": "factor"
+  },
+  {
+   "name": "upper edge width",
+   "value": "1.03016",
+   "unit": "factor"
+  },
+  {
+   "name": "lower edge ln-width part from sin^2 theta_W",
+   "value": "0.0283",
+   "unit": "natural log"
+  },
+  {
+   "name": "upper edge ln-width part from sin^2 theta_W",
+   "value": "0.0286",
+   "unit": "natural log"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

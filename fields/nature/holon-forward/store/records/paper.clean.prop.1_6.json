@@ -1,0 +1,127 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.prop.1_6",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "At every momentum $k$ the real part of each frame $U$, its half-trace as a matrix of SU(2), is $\\cos k_1 \\cos k_2 \\cos k_3$, the same for frames $0$, $1$ and $2$. So the frame turns a wave by $\\omega \\in [0, \\pi]$ with the dispersion \\[\\cos\\omega = \\cos k_1 \\cos k_2 \\cos k_3 .\\] A mode is first back after $P$ frames exactly when $\\cos k_1 \\cos k_2 \\cos k_3 = \\cos(2\\pi a/P)$ with $a$ prime to $P$ and $2a \\le P$. On the grid $k_a = 2\\pi t_a/32$ the first return times are exactly $1, 2, 3, 4, 6, 8, 16, 32$, taken by $4, 4, 48, 5768, 48, 48, 96, 192$ modes; no other mode of the grid returns.",
+ "about": {
+  "what": "model",
+  "name": "Proposition 1.6 (The frame's dispersion and its returns)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 174, draft for the research lead of 2026-12-19, not posted. 7 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 174, {#prop:1.6}"
+    }
+   },
+   "how": "the paper states it (Proposition 1.6, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "wave_frame_zero, line 1266 (theorem)"
+    }
+   },
+   "how": "StraightLine.wave_frame_zero: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "wave_frame_re, line 1286 (theorem)"
+    }
+   },
+   "how": "StraightLine.wave_frame_re: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "phase, line 1293 (def)"
+    }
+   },
+   "how": "StraightLine.phase: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/OffsetRigidity.lean",
+     "at": "innerFrame_re, line 53 (theorem)"
+    }
+   },
+   "how": "OffsetRigidity.innerFrame_re: proved, no sorry in its code; module CIRISHolon.OffsetRigidity in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/Periods.lean",
+     "at": "phase_period_iff, line 119 (theorem)"
+    }
+   },
+   "how": "Periods.phase_period_iff: proved, no sorry in its code; module CIRISHolon.Periods in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/Periods.lean",
+     "at": "periods_32, line 889 (theorem)"
+    }
+   },
+   "how": "Periods.periods_32: proved, no sorry in its code; module CIRISHolon.Periods in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/PeriodsAllL.lean",
+     "at": "period_set_32, line 112 (theorem)"
+    }
+   },
+   "how": "PeriodsAllL.period_set_32: proved, no sorry in its code; module CIRISHolon.PeriodsAllL in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_5"
+   },
+   "how": "the paper's marker: uses def:1.5"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Proposition 1.6",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

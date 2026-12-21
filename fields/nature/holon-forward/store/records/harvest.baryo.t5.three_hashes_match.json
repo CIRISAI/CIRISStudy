@@ -1,0 +1,68 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.three_hashes_match",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The three sha256 values that the report quotes at its head (PREREG.md, predictions.json, gauge_summary.log) were recomputed on the copied files and all three match.",
+ "about": {
+  "what": "record",
+  "name": "the freeze hashes of T5"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. From the provenance note, at the vendoring. Recomputed again for this harvest on the blobs at ca2c8cba: all three match.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PROVENANCE.md",
+     "at": "line 28"
+    }
+   },
+   "how": "the report says: | `PREREG.md` | `eab24e7ee356492c91b9f9f558ac7ae7339e06239c7f827a1373174c46b1a19c` | the same | MATCH |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PROVENANCE.md",
+     "at": "line 29"
+    }
+   },
+   "how": "the report says: | `predictions.json` | `46fbbf52a5132c298a14357a633ecc20591b930ba0cf72e523608f1bd79ec7d2` | the same | MATCH |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PROVENANCE.md",
+     "at": "line 30"
+    }
+   },
+   "how": "the report says: | `gauge_summary.log` | `71f395c1938b579d83c40ce8ff5f1bfb7b35639ab7787d6fa4ca691d38957286` | the same | MATCH |"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "hashes that match",
+   "value": "3",
+   "unit": "files",
+   "out_of": "3"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.t12",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The closed form gives c_max = 0.350838 at washout 50 and 0.352311 at 55, which round to the published 0.3508 and 0.3523. At washout 60 it gives 0.353646, which rounds to 0.3536 against the published 0.3537: the run marks this check FAILS. The run says all three are within 0.0005 of the measured 0.35040, 0.35195 and 0.35335.",
+ "about": {
+  "what": "record",
+  "name": "prediction 12, the order coefficient at washout 50, 55 and 60, recomputed against its published figures"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Each figure is rounded half away from zero to the staked digits. Closed form order_limit.rs c_max at p = 0.5, 4 digits. The row then prints its value as 0.3508, 0.3523, 0.3536.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 106"
+    }
+   },
+   "how": "the report says: check 12 c_max(50)                             3.50838373e-1 -> 3.50800000e-1 (published 3.50800000e-1, 4 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 107"
+    }
+   },
+   "how": "the report says: check 12 c_max(55)                             3.52311296e-1 -> 3.52300000e-1 (published 3.52300000e-1, 4 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 108"
+    }
+   },
+   "how": "the report says: check 12 c_max(60)                             3.53645591e-1 -> 3.53600000e-1 (published 3.53700000e-1, 4 digits): FAILS"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 109"
+    }
+   },
+   "how": "the report says: check 12 formula within 0.0005 of the measured 0.35040, 0.35195, 0.35335: holds"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "c_max at washout 50 recomputed",
+   "value": "0.350838373",
+   "unit": "coefficient"
+  },
+  {
+   "name": "c_max at washout 55 recomputed",
+   "value": "0.352311296",
+   "unit": "coefficient"
+  },
+  {
+   "name": "c_max at washout 60 recomputed",
+   "value": "0.353645591",
+   "unit": "coefficient"
+  },
+  {
+   "name": "c_max at washout 60 rounded",
+   "value": "0.3536",
+   "unit": "coefficient"
+  },
+  {
+   "name": "c_max at washout 60 published",
+   "value": "0.3537",
+   "unit": "coefficient"
+  },
+  {
+   "name": "bar to the measured values",
+   "value": "0.0005",
+   "unit": "coefficient"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "T12"
+ }
+}

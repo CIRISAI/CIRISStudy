@@ -1,0 +1,59 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.row2_width",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The final Hubble rate H0 sqrt(Omega_Lambda) carries 0.96 % from the Planck 2018 uncertainties: H0 0.80 % and Omega_Lambda 1.07 % through the square root, taken as independent. The run says the correlation is not applied.",
+ "about": {
+  "what": "model",
+  "name": "prediction 2, the measurement uncertainty of the final Hubble rate"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Linear propagation, central differences at one sigma, inputs taken as independent. The times to a share of 0.81 and 0.98 are not propagated (to be opened).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 18"
+    }
+   },
+   "how": "the report says: final H = H0 sqrt(Omega_Lambda): 0.96 % (Planck 2018, SOURCES1.md; H0 0.80 %, Omega_Lambda 1.07 % through the square root, independent; correlation not applied)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "final Hubble rate relative uncertainty",
+   "value": "0.96",
+   "unit": "percent"
+  },
+  {
+   "name": "H0 relative uncertainty",
+   "value": "0.8",
+   "unit": "percent"
+  },
+  {
+   "name": "Omega_Lambda relative uncertainty",
+   "value": "1.07",
+   "unit": "percent"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

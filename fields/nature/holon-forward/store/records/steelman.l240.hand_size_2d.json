@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l240.hand_size_2d",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "says": "The added term has a hand, of size 2 d at leading order.",
+ "about": {
+  "what": "model",
+  "name": "the offset family of walks"
+ },
+ "when": "The 32-grid; P4 exact, P5 in f64 at three offsets (0.097055, 0.396919, 0.996149 against 2d). The leading-order statement for general d is offset_walk.tex's, unchecked.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 250"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.offset1.s1"
+   },
+   "how": "P4, the sign of the offset is a mirror"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.offset1.s1_2"
+   },
+   "how": "P5, the leading unevenness in f64"
+  }
+ ]
+}

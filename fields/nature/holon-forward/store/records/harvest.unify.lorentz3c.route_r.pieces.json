@@ -1,0 +1,87 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.pieces",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T20:31:46-06:00",
+ "harvested": "2026-12-18",
+ "says": "In X = -[(2 pi)^-3 PV Int_F g d^3 l + 1/(24 pi^2)] the PV integral is -6.13551, the origin's constant 1/(24 pi^2) is 0.0042217 and the volume of F is 4.959683181.",
+ "about": {
+  "what": "world",
+  "name": "the parts of the band price formula over the first band F"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. The integral quoted is the third resolution's.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 19"
+    }
+   },
+   "how": "the report says: the PV integral is `-6.13551`, the origin's constant (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 20"
+    }
+   },
+   "how": "the report says: `1 / (24 pi^2) = 0.0042217`, the volume of `F` `4.959683181`. (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f60b037721fe466e0ee1f6b367e63fa01403798268a6c5ab7d8a53f5d8ebe8f"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/route_r/routeR_L3.txt"
+   },
+   "how": "the kept log of the run"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0a1424fd7655b61424fb686096cceef58ee0e1b0e489692df00f7db7037bc619"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/route_r/routeR_test.txt"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "PV integral",
+   "value": "-6.13551",
+   "unit": "integral over F"
+  },
+  {
+   "name": "origin constant 1/(24 pi^2)",
+   "value": "0.0042217",
+   "unit": "per unit of the coupling"
+  },
+  {
+   "name": "volume of F",
+   "value": "4.959683181",
+   "unit": "volume"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C route R read",
+  "label": "report"
+ }
+}

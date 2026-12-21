@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.conformance.uncert_table1.b3_figure_checked.vs.b3_figure_checked",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.conformance.uncert_table1.b3_figure_checked"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+   "path": "conformance/UNCERT_TABLE1_STAKE.md",
+   "at": "Branches, B3, line 70, second duty: the published figure is checked against its record"
+  }
+ },
+ "clause": "Branches, B3, line 70, second duty: the published figure is checked against its record",
+ "expected": "B3. Any of T1 to T14 or TL fails: the published figure is checked against its record.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+    "path": "conformance/UNCERT_TABLE1_STAKE.md",
+    "at": "the freeze commit, 2026-12-02T15:35:56-06:00; the stake has this one commit on any branch (git log --all), and it is an ancestor of the result's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+    "path": "conformance/UNCERT_TABLE1_RUN.txt",
+    "at": "the result's first and only commit on any branch (git log --all), 2026-12-02T15:37:18-06:00, 82 seconds after the freeze commit; the instrument was committed between them (65d566e5, 2026-12-02T15:36:06-06:00). The order is the commits' order: git cannot show when the run itself was made"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "verdict": "not in the run text; the results file of the same commit lists 0.3537 corrected to 0.3536 (0.353646), \"prediction 12; rounded twice\"",
+ "why": "The run text prints no check of the published figure against its record. The correction is in ARITH1_RESULTS.md and in PREDICTIONS.md item 12, both in the commit that landed the run, so the published figure was looked at and changed. No line says it was checked against its record, and the record PREDICTIONS.md cites for item 12, ORDER_LIMIT1_RESULTS.md, still prints 0.3537 at origin/main (fd430a56). A rule about the record, so no effect is given."
+}

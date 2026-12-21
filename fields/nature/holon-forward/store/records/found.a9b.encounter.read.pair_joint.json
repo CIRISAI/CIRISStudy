@@ -1,0 +1,355 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9b.encounter.read.pair_joint",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19T11:33:06-06:00",
+ "says": "PAIR-JOINT reads JOINT-WRITTEN: under MEET-READ (exp(-i kappa A (x) A) at a shared site after each hop, kappa = pi/60), one beat of two walkers with their kept readers from the seventeen staked product starts gives J1 = HS2(rho_12 - rho_1 (x) rho_2) NONZERO at 17 of 17 inputs and J2 = HS2(rho_readers - rho_reader1 (x) rho_reader2) NONZERO at 17 of 17. Exact at the witnesses: J1 = 1.52418135833546504030e-2 at input 5 (both walkers k = 0, spin -z) and J2 = 5.46785637931058549809e-5 at input 10 (both k = (1,0,0), spin +z). At the generic input 16, J2 lies in [1.72561966657264e-7, 1.72581950671707e-7]. C-FREE, C-PRODUCT-ENCOUNTER and C-COMMUTE hold; with the spin-blind hop, J2 is Z2 at 17 of 17 while J1 is NONZERO at 17 of 17. Lean: pair_meet_not_product, pair_readers_see_meeting not decided; the certificate decides.",
+ "about": {
+  "what": "model",
+  "name": "PAIR-JOINT: what one beat under MEET-READ leaves two walkers and their two readers holding together, A9b-1 ENCOUNTER-1"
+ },
+ "when": "Read 2026-12-19 11:33 -0600 on this Mac (Node v26.3.0 darwin arm64; Lean 4.14.0 with the pinned Mathlib) from the stake ENCOUNTER-1 frozen at 0b819434 (the text draft 4), no amendment; runs 1 and 2 of encounter1.mjs 10:54:48 to 11:14:34 -0600, run 3 (the blind second instrument) 11:20:36 to 11:21:41 -0600; read at commit 9d9d7d07, results at 40c516bd; local commits, not pushed, CI not run. On the box model Z_3^3 (L = 3), theta = kappa = pi/60, lambda = 1, n = (1,1,1)/sqrt 3, one word, labelled walkers, the fifteen hops of OrderBlind.subs; the box model, not the engine. Written from work no person or independent reader has reviewed; the first pass's gates (3f34b6cb) were not rerun, their inputs unchanged by hash.",
+ "strength": "measured",
+ "numbers": [
+  {
+   "name": "J1 at input 5 (witness), exact",
+   "value": "0.015241813583354650403",
+   "unit": "dimensionless (HS2)"
+  },
+  {
+   "name": "J2 at input 10 (witness), exact",
+   "value": "0.0000546785637931058549809",
+   "unit": "dimensionless (HS2)"
+  },
+  {
+   "name": "J2 at input 5, exact",
+   "value": "0.00000126308752796768107179",
+   "unit": "dimensionless (HS2)"
+  },
+  {
+   "name": "J2 at input 16 (generic input), double",
+   "value": "0.000000172571958664485196",
+   "unit": "dimensionless (HS2)",
+   "low": "0.000000172561966657264",
+   "high": "0.000000172581950671707"
+  },
+  {
+   "name": "J1 at input 16, double",
+   "value": "0.00383913991478953805",
+   "unit": "dimensionless (HS2)"
+  },
+  {
+   "name": "inputs with J1 NONZERO",
+   "value": "17",
+   "unit": "inputs",
+   "out_of": "17"
+  },
+  {
+   "name": "inputs with J2 NONZERO",
+   "value": "17",
+   "unit": "inputs",
+   "out_of": "17"
+  },
+  {
+   "name": "C-COMMUTE inputs with J2 Z2 (spin-blind hop)",
+   "value": "17",
+   "unit": "inputs",
+   "out_of": "17"
+  }
+ ],
+ "wrong_if": "Wrong if the two readers' record after the beat is the product of their own records at every one of the seventeen staked inputs on this box (J2 exactly 0 at all seventeen), for example by a Lean proof of the negation of pair_readers_see_meeting, or if a residue printed nonzero for J2 is shown to be a fault of the ring map or of the instrument's marginals; or if the exact witness values differ from those given.",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a60dc895b314097bd11a339c8f3858190f0018a253a1e97e9ca67be56f6a4b9b"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/logs/reads.txt"
+   },
+   "how": "the read: read_rules.mjs on the run 1 and run 2 certificates, the exact lone sizes and the exact PAIR-JOINT witnesses; each rule by the precedence line"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "196c3c78b93d486cf8782b38faea6075e0df5b5fe010698f3ae4b20d7242bb06"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/run1/cert.csv"
+   },
+   "how": "run 1 (encounter1.mjs, staked order): every quantity's double and its residues at both primes"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "66f0ae16262cdcc79268bab9c0d41e0a3db253a266e2d01f85f3f1f896969cf1"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/run2/cert.csv"
+   },
+   "how": "run 2 (reversed order, sums right to left): residues identical to run 1 on 726 of 726 rows"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2e7c0e323d06106a1e7f4ff81834046caf34762ef3d3077f946c246b05f0675d"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/second/rows.csv"
+   },
+   "how": "run 3: the blind second instrument's 607 rows, as delivered"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e9246c1e835578bf80a8fba077629d4906402ce1f9223e02998a6803993a8bbe"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/exact_witness.csv"
+   },
+   "how": "the exact recomputation in Q(zeta_120) at the PAIR-JOINT witnesses"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a4c2aed30ed8e9f9cba562978e09518f8116db43beb9dbc55f2f11c612bcf797"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/logs/exact_witness.txt"
+   },
+   "how": "its log: 23,328 of 23,328 amplitudes agree with the residue passes, <Phi|Phi> = 1 exactly, residues equal the certificate"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1a6f017ec9f0b2196c1b4b81d75e906e6a9132e04e91ec0370dbb5b07765a297"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/A9B_ENCOUNTER1_RESULTS.md"
+   },
+   "how": "the results file: each answer, its sizes, the gate table, what this does not show"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8fa730618eb643145b8fbca50a2f6f011c3a0d86527a62ad0f952d033c3c5134"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/logs/g1.txt"
+   },
+   "how": "G1 LEAN-LOCAL green, P-G1 convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ea816e24253d6a58e39382c628a9f76b52253af4f663b450a9e45a52a311db79"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/logs/g2.txt"
+   },
+   "how": "G2 AXIOM green, P-G2 convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "18d4628bb6a815e23170bcb066da4989a35c10b66bd6dd26a76409172605e780"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/logs/g3.txt"
+   },
+   "how": "G3 LEAN-PLANTS green, P-L1, P-L2, P-L3 convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3eabe1f7b655fefd0f233c5e673562cdaad674cce375cbe99b04aef1325df5a3"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/run1/g4.txt"
+   },
+   "how": "G4 HOP-REF green (run 1), P-DIR, P-WT, P-ORD convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "fa87c65b608947aa32dede5caf8e7e451035750105e571a19494348912037218"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/logs/g5.txt"
+   },
+   "how": "G5 SECOND INSTRUMENT green: 607 of 607 within 2 eps, both edges, P-SI convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ab8b55c894c76c8c2c12603ac4b8768232e5450ff4760b1437a4a74db966af70"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/run1/g6.txt"
+   },
+   "how": "G6 CONTROLS green (count 261), P-SWAP, P-RR, P-DROP, P-WHEN convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cdf57c29068e6665edaad3038f6af1a0fadad6d3cfe14f23002a820cde574c06"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/run1/g7.txt"
+   },
+   "how": "G7 OFFSITE green (168,480, 0 differing), P-CROSS convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "60e19a6240ab8c42705e1e3f460eb671e2d1dd27db65373ce5f0634bddf1b5c8"
+    },
+    "at": "CIRISAI/CIRISHolon 40c516bd323b2d3e8e7bbe9bab9cc24202b12957 conformance/unify/a9b_encounter/run1/g8.txt"
+   },
+   "how": "G8 WORK green (20 of 20 unitary, counts as named)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c02b9be44c75ce1071091f332d3d32119c1be7e8362cc1c18c2d3742f2c9fcf2"
+    },
+    "at": "CIRISAI/CIRISHolon 0b8194346062e55f405bee1e14f44e1060a8cf94 conformance/unify/A9B_ENCOUNTER1_STAKE.md, the stake block, rule.PAIR-JOINT; sections 5 and 6"
+   },
+   "how": "the frozen text (unchanged since the freeze)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.model_read"
+   },
+   "how": "the read: one kept reader per walker at pi/60 a hop"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.starts"
+   },
+   "how": "the starts the rule is read over"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.class_rule"
+   },
+   "how": "NONZERO and Z2 as read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.bars"
+   },
+   "how": "the eps each class uses"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.controls"
+   },
+   "how": "the controls that must hold before the rule is read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g1"
+   },
+   "how": "gate G1 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g2"
+   },
+   "how": "gate G2 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g3"
+   },
+   "how": "gate G3 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g4"
+   },
+   "how": "gate G4 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g6"
+   },
+   "how": "gate G6 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g7"
+   },
+   "how": "gate G7 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.gate.g8"
+   },
+   "how": "gate G8 green in the first pass (3f34b6cb), not rerun, inputs unchanged by hash"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.meet_rule"
+   },
+   "how": "MEET-READ, the meeting read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.choice.meet_when"
+   },
+   "how": "what meeting is"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.proof.product_keeps_product"
+   },
+   "how": "J1 and J2 are zero for every product description"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9b.encounter.run.proof.pair_free_is_lone"
+   },
+   "how": "C-FREE agrees with this proof"
+  }
+ ]
+}

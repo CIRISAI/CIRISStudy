@@ -1,0 +1,81 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.row5_width",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "From the three PDG 2024 inputs 1/alpha_U at 3 TeV carries +-0.0080 (alpha_em 0.0017, sin^2 theta_W 0.0069, alpha_s 0.0038) and M_U at 3 TeV carries +-1.011e14 GeV.",
+ "about": {
+  "what": "model",
+  "name": "prediction 5, the measurement uncertainty of the unified coupling and scale"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Linear propagation, central differences at one sigma, inputs taken as independent. The PDG correlations are not applied. With the PDG 2026 uncertainty of sin^2 theta_W (+-0.00006) its part is 1.0280e-2 in place of 6.8534e-3.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 49"
+    }
+   },
+   "how": "the report says: 1/alpha_U at 3 TeV +-0.0080 (alpha_em 0.0017, sin^2 0.0069, alpha_s 0.0038)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 52"
+    }
+   },
+   "how": "the report says: 1/alpha_U at 3 TeV: sin^2 part 1.0280e-2 (PDG 2024 6.8534e-3), alpha_s part 3.8056e-3 unchanged"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "1/alpha_U at 3 TeV uncertainty",
+   "value": "0.008",
+   "unit": "dimensionless"
+  },
+  {
+   "name": "M_U at 3 TeV uncertainty",
+   "value": "101100000000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "sin^2 theta_W part, PDG 2024",
+   "value": "0.0068534",
+   "unit": "dimensionless"
+  },
+  {
+   "name": "sin^2 theta_W part, PDG 2026",
+   "value": "0.01028",
+   "unit": "dimensionless"
+  },
+  {
+   "name": "alpha_s part",
+   "value": "0.0038056",
+   "unit": "dimensionless"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

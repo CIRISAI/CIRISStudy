@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a9_plants.vs.amend9",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.a9_plants_in_shakedown"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "29ec84e090892893eec615217cc3cf49c6febf44",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND9.md",
+   "at": "line 77"
+  }
+ },
+ "clause": "amendment 9 section 4: the reader's plants P-S1 to P-S4",
+ "expected": "P-S1: a line planted at half the drive frequency at a twentieth of a bin's noise comes back within 5 % in amplitude and 0.05 rad in phase. P-S2: nothing planted reads below a fifth of P-S1's line. P-S3: a planted doubling across the capture reads between 1.8 and 2.2. P-S4: the spectrum's peak reads a planted amplitude within 10 %.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "29ec84e090892893eec615217cc3cf49c6febf44",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND9.md",
+    "at": "the rule's commit, 2026-12-09T14:47:55-06:00. The result is reported in the same file at the same commit, among what was seen before the amendment was written, so the rule was not on record before its result."
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "29ec84e090892893eec615217cc3cf49c6febf44",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND9.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T14:47:55-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Sealed after: the only result on record is in the amendment that states the rule, in its list of what was seen before it was written (\"the reader's four plants each read as stated (0 missed)\"). No figure of any plant is printed there, the first band's report does not mention the plants, and no kept file of them was found on any branch. Correction 1 says the plants' \"strengthening is the reader's own correction\", so they were found too weak by the review of 2026-12-09. Met as the amendment reports it, and tentative. A rule about the instrument."
+}

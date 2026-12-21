@@ -1,0 +1,90 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.three_families1.gates_summary",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:37:02-06:00",
+ "harvested": "2026-12-18",
+ "says": "The gates of G0, arm L and arm A are green, arm C's and arm B's are green, none is red and all 13 plants are convicted; the marker was written.",
+ "about": {
+  "what": "instrument",
+  "name": "the gates and plants of THREE-FAMILIES-1 as a whole"
+ },
+ "when": "THREE-FAMILIES-1 (campaign 36), run record first committed 2026-12-07T01:37:02-06:00, read under the stake frozen 2026-12-06 with amendment 1 in force (three_families_prefreeze/STAKE_PASS3.md governs where it differs) and the rulings on the instrument's twelve points, all three committed before the instrument and before any result. Exact arithmetic for arms L, A and C; f64 for arm B and the node census. Gates and read were run again whole at 2026-12-07T03:45:00-06:00 after a print-only change to GA3's message; the version cited is that second one, and the two differ only in the source digest lines and GA3's message. Gates run of the instrument examples/three_families1.rs (source fnv64 7aecdb1dc092d2f0). The marker condition is ruling 8's: G0, every gate of arms L and A, and all 13 plants.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/GATES.txt",
+     "at": "line 28"
+    }
+   },
+   "how": "the report says: SUMMARY gates I/L/A GREEN; C GREEN; B GREEN; red: []; plants all convicted"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/GATES.txt",
+     "at": "line 29"
+    }
+   },
+   "how": "the report says: MARKER written: GATES.marker"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/READ.txt",
+     "at": "line 2"
+    }
+   },
+   "how": "the report says: gates of G0/L/A GREEN, C GREEN, B GREEN, plants 13/13"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6739f4b18279c9190ee97c50a2bfc69362183aeb183cc4659e7f6ec9148aa205"
+    },
+    "at": "CIRISAI/CIRISHolon a00e0fe21d135e7351bf150fb42af96d8d70af24 conformance/unify/three_families1/GATES.txt"
+   },
+   "how": "the kept run text, by its digest"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6f0e2f50925fd5779c8aa7a6bfbccd69b343a63e9bc9894759dd3ce24d9b2ecd"
+    },
+    "at": "CIRISAI/CIRISHolon a00e0fe21d135e7351bf150fb42af96d8d70af24 conformance/unify/three_families1/READ.txt"
+   },
+   "how": "the kept run text, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "plants convicted",
+   "value": "13",
+   "unit": "plants",
+   "out_of": "13"
+  }
+ ],
+ "native": {
+  "id": "THREE-FAMILIES-1 gates",
+  "label": "run text"
+ }
+}

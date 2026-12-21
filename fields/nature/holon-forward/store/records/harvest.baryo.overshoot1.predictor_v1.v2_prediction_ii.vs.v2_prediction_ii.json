@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_prediction_ii.vs.v2_prediction_ii",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.v2_prediction_ii"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+   "path": "conformance/baryo/overshoot1/V2_PLAN.md",
+   "at": "line 66"
+  }
+ },
+ "clause": "prediction of the framing (ii), not part of the pass rule",
+ "expected": "Tr_peak/Tr0 from the n = 1 walk is independent of p to within 5 % (max minus min over mean) at fixed K in {10, 30, 100, 300, 1000}.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+    "path": "conformance/baryo/overshoot1/V2_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+    "path": "conformance/baryo/overshoot1/retrodiction_v2.log"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "why": "Sealed before by ancestry: the plan's commit 54c46dbc (2026-11-29T14:37:33-06:00) is the parent of c905c7dd (2026-11-29T14:39:04-06:00), the only commit on any branch (git log --all) that first holds predict_v2.py, retrodiction_v2.log and retrodiction_v2.json. The gap is 91 seconds for a 163-line script and its run, so the history shows the order of the commits and not when the plan was written, the code written or the run made; that the plan came before any v2 code is the plan's own word. The plan says itself that v2 was made after the banked curves and both failures were seen. Spreads of 28.6, 16.7, 7.8, 9.1 and 17.8 %, all above 5 %. The note: 'Not borne out'. The note also finds the bar badly set, since the banked data themselves spread 5.2 % at K = 30; nobody amended the rule, so no second comparison is made. Independence of p was not seen in the walk, so the effect is none."
+}

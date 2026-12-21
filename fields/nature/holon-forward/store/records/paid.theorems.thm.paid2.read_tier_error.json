@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paid.theorems.thm.paid2.read_tier_error",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The shared read's tier against `ReadAny.readMat`, with rounding. The floating-point error theorem for the read `R_n(e) = e I + (1 - e) n nᵀ` in the kernel's order: if the computed quotient `dh` is within `εd` of `(a · v) / (a · a)` and each of the four entry operations is within `η` of its exact result, the computed entry is within `|a i| εd + 3 η` of the spec's.",
+ "about": {
+  "what": "model",
+  "name": "CIRISHolon.Paid2.read_tier_error (Lean, unchecked)"
+ },
+ "when": "Unchecked: a Lean theorem at the commit named in its grounds, on which CI's Lean job (Object contract (Lean): lake build, then the axiom audit) has not run. It is not proved on the record until that job passes at that commit. Compiled on 2026-12-18 on one Mac with lean v4.14.0 against the manifest's Mathlib, outside lake, with no error and standard axioms only: a report, not the check. Written for owed item P02 (proved with an added hypothesis). Hypotheses the item's theorems take beyond the item as asked: The rounding model as named hypotheses (hpt, hadd, hd, h1 to h4; equalities in tier_diagram_exact). Nothing derives the error sizes from the tier's f32 or f64 operations, so these do not bind the kernel's bytes. 'Light' in light_read_error is a label: the summand is any function. One thing or the set: one thing, one kernel tier's read at one entry; nothing of two tiers together. The reader: does not enter: one application of the read, one axis and one keep in `[0, 1]`, as `gw_read` admits; nothing across frames, so no statement about a kept or a fresh reader. Not harvested; written by one agent from the file's docstrings and the reviewers' notes.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "71192ea1939a3e81c76b4242889449bf4e3a5fa3",
+     "path": "lean/CIRISHolon/Paid2.lean",
+     "at": "read_tier_error, line 140"
+    }
+   },
+   "how": "Lean proof in the file at this commit, no sorry and no new axiom; not yet checked by CI's Lean job, which is the check"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "71192ea1939a3e81c76b4242889449bf4e3a5fa3",
+     "path": "lean/CIRISHolon/Paid2.lean",
+     "at": "read_tier_error, line 140"
+    }
+   },
+   "how": "the theorem's statement and docstring as written in the file at this commit"
+  }
+ ],
+ "wrong_if": "CI's Lean job fails on this theorem at this commit, or its axiom audit reports sorryAx or a non-standard axiom under it; or the Lean statement at the place named does not say what this record reports."
+}

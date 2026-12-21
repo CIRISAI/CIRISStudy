@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.line_c2.proof.weyl_wedin",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-18T20:07:18-06:00",
+ "says": "Weyl's inequality bounds the change of each singular value of a matrix by the norm of the perturbation, and Wedin's bound limits the turn of a null space under a perturbation of norm s_0 by s_0 over the gap; with gap sigma_g - s_0 >= sigma_g / 2 the stake takes z_F = 2 s_0 / sigma_g on Fbar.",
+ "about": {
+  "what": "model",
+  "name": "perturbation bounds for singular values and null spaces"
+ },
+ "when": "Not in Lean. Draft 2 of the stake at 7989bd81 (a local commit on the study's branch, not pushed): not frozen, no instrument code written, no run made. Draft 1 (fc6a9da7) was attacked by two readers; the mended text has been read by no one but its author. Standard results named by the stake with no reference given for either; none was opened in this step. The stake's bars built on them (s_0, z_F, z_S = 6 s_0 / sigma_g^2, z_tau) are its own derivations from these bounds with measured residuals, rederived in draft 2 and unreviewed. Wedin's hypothesis sigma_g >= 2 s_0 is a branch condition: where it fails every rule reads NOT-READ.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 5, rows s_0, z_F, z_S"
+    }
+   },
+   "how": "names the two bounds and applies them; no machine proof"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 3, The four results under them, none in Lean; section 5"
+    }
+   },
+   "how": "the draft stake says so; the result is cited there, not proved in Lean"
+  }
+ ]
+}

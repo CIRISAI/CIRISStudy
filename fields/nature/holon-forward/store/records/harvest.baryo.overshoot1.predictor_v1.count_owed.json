@@ -1,0 +1,74 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.count_owed",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "Does v1 miss on 6 or on 7 of the 14 overshooting curves? The note and the run's commit message say 6; the kept log and json mark 7. Not found yet: which count the note meant, or a correction.",
+ "about": {
+  "what": "record",
+  "name": "the count of v1 misses in OVERSHOOT1_NOTE.md"
+ },
+ "when": "Searched on 2026-12-18 in every branch of CIRISAI/CIRISHolon (git log --all): the three versions of OVERSHOOT1_NOTE.md (521c71a4, 78b5286a, 0091f871) all say 6; retrodiction_v1.log and retrodiction_v1.json exist in one version only (40204901) and mark 7. No later file was found that corrects either. Issues, pull requests and saved sessions were not searched. Either count fails the rule.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 48"
+    }
+   },
+   "how": "the report says: 6 of 14 overshooting curves miss by more than 20 % under"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4020490154d46781975c629bb069727bba2cd46a",
+     "path": "conformance/baryo/overshoot1/retrodiction_v1.log",
+     "at": "line 14"
+    }
+   },
+   "how": "the report says: K=   300 p=0.15 banked 1.3762 kp 0.728 | v1 1.2954 kp 0.834 | resid -21.5% FAIL"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.baryo.overshoot1.predictor_v1.curves_20pct"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.baryo.overshoot1.predictor_v1.note_six_of_14"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "misses in the note",
+   "value": "6",
+   "unit": "curves",
+   "out_of": "14"
+  },
+  {
+   "name": "FAIL lines in the log",
+   "value": "7",
+   "unit": "curves",
+   "out_of": "14"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "owed: a count that differs between note and log"
+ }
+}

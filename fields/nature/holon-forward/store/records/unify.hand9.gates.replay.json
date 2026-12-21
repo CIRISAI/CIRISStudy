@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.replay",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:40:42-06:00",
+ "says": "The replay on the Mac of G-K2 to G-K5 with their plants gave the old box's committed records again: gk2, gk3, gk3_plantpk3, gk4, gk4_plantpk4, gk5 and gk5_plantpk5 equal it in every byte once the scheduler's lines are set aside, and gk2_plantpk2 equals it in every number and lacks one beside line.",
+ "about": {
+  "what": "record",
+  "name": "HAND-9's referee gate records across two machines"
+ },
+ "when": "The old box's records are of 2026-12-15 (705f9852, x86 host under grace-sched); the replay is of 2026-12-18 on an Apple M4, hand9_gates built from the branch base 753a9637. Eight of the stake's gate and plant runs; G-K1 was replayed there at 2 pairs only. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8ec34915091568f534521a8bb4bd4c7c0ef81b1a282d48b65c03890ccd9e9b15"
+    },
+    "at": "CIRISAI/CIRISHolon d0e49452ba598c1af262a0cc9c7d773cb80e8ad3 conformance/unify/hand9_runs/replay_gk1_gk5.txt"
+   }
+  }
+ ],
+ "wrong_if": "A byte comparison of the replay's gate lines with the eight records at 705f9852 shows a differing number.",
+ "numbers": [
+  {
+   "name": "records equal in every byte, scheduler lines aside",
+   "value": "7",
+   "unit": "records",
+   "out_of": "8"
+  },
+  {
+   "name": "records equal in every number",
+   "value": "8",
+   "unit": "records",
+   "out_of": "8"
+  }
+ ]
+}

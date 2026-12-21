@@ -1,0 +1,80 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.a1_slope",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "Arm A1: on all 12 rows the measured first-order slope dTrN/dkappa at kappa = 0, divided by the predicted S1, was 0.9999997 to 0.9999999, inside the band 0.995 to 1.005. The report scores it PASS and calls it a calibration.",
+ "about": {
+  "what": "model",
+  "name": "first-order slope of the final asymmetry in the reading rate"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. A1 rows: K in {10, 100, 1000} x p in {0.5, 0.15} x Delta-epsilon in {0, 0.3}; Richardson slope with h = 1e-4. The stake's rule is conjunctive: every row must pass. The report says the plan was frozen before the arms ran; git cannot show it (plan and result share one commit).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 31"
+    }
+   },
+   "how": "the report says: 0.9999997–0.9999999 | **PASS** (calibration: exact first-order consequence of the reader rule) |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23671656641b4937614ccf3bb8f81bff179257693a3d016c1f34cc19cafb367c"
+    },
+    "at": "conformance/baryo/t5/analyze.log, line 1"
+   },
+   "how": "the kept file analyze.log, first on record in ca2c8cba"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8b3c3145c3468fd256a414633a88aef6ae998ea40212eda4add68ac24805e74a"
+    },
+    "at": "conformance/baryo/t5/arms.log, lines 1-12"
+   },
+   "how": "the kept file arms.log, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "slope/S1, smallest of 12 rows",
+   "value": "0.9999996873623445",
+   "unit": "ratio",
+   "low": "0.995",
+   "high": "1.005"
+  },
+  {
+   "name": "slope/S1, largest of 12 rows",
+   "value": "0.999999927292502",
+   "unit": "ratio",
+   "low": "0.995",
+   "high": "1.005"
+  },
+  {
+   "name": "rows in band",
+   "value": "12",
+   "unit": "rows",
+   "out_of": "12"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.conformance.uncert_table1.tl.vs.tl_symmetric_propagation",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.conformance.uncert_table1.tl"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+   "path": "conformance/UNCERT_TABLE1_STAKE.md",
+   "at": "Staked, TL (propagation is symmetric), line 57"
+  }
+ },
+ "clause": "Staked, TL (propagation is symmetric), line 57",
+ "expected": "For each propagated quantity (the two partner-scale edges, 1/alpha_U, M_U at 3 TeV, the proton lifetime at 3 TeV) and each of the three PDG inputs, the responses to +sigma and to -sigma (in the logarithm for the edges and the lifetime) have sums of magnitudes within 10 % of each other, |up + down| <= 0.1 (|up| + |down|), or both are below 1e-6 of the central value.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+    "path": "conformance/UNCERT_TABLE1_STAKE.md",
+    "at": "the freeze commit, 2026-12-02T15:35:56-06:00; the stake has this one commit on any branch (git log --all), and it is an ancestor of the result's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+    "path": "conformance/UNCERT_TABLE1_RUN.txt",
+    "at": "the result's first and only commit on any branch (git log --all), 2026-12-02T15:37:18-06:00, 82 seconds after the freeze commit; the instrument was committed between them (65d566e5, 2026-12-02T15:36:06-06:00). The order is the commits' order: git cannot show when the run itself was made"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "holds, five times",
+ "why": "The run prints one verdict for each of the five quantities and all read holds. The rule is for each quantity and each input, fifteen tests; the fifteen responses are not printed, and the reading that each verdict covers its three inputs rests on the instrument's code, not on the run text."
+}

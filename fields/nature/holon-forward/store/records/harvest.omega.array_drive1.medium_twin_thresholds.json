@@ -1,0 +1,109 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.medium_twin_thresholds",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T15:14:22-06:00",
+ "harvested": "2026-12-18",
+ "says": "At the report's other two thresholds the slab in twin 0 crosses the block in 225 +- 11 samples against 290 +- 15 with none (at 1e-6) and in 317 +- 31 against 412 +- 32 (at 1e-1). The report gives its factor of two, 1.99, at 1e-3 only.",
+ "about": {
+  "what": "model",
+  "name": "twin 0 of medium M: a chain of Lorenz ossicles with a region that ticks twice"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 4's medium M (one ossicle of three coupled Lorenz oscillators per sensor, rho_0 = 28, dt = 0.025, eps = 0.003), first reads on 2026-12-07. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Twin 0 on the CPU: kappa = 0.05, noise 0.001, twist 1.1 degrees, 40 seeds an arm, block at positions 14 to 21; mean and standard error in samples.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FIRST.md",
+     "at": "line 34"
+    }
+   },
+   "how": "the report says: At `1e-6` the slab crosses in `225 +- 11` against `290 +- 15`; at `1e-1`, `317 +- 31` against `412 +- 32`."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FIRST.md",
+     "at": "line 36"
+    }
+   },
+   "how": "the report says: carries a disturbance across it **twice as fast** (`1.99`, at"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FIRST.md",
+     "at": "line 37"
+    }
+   },
+   "how": "the report says: `1e-3`), as"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FIRST.md",
+     "at": "line 34"
+    }
+   },
+   "how": "the report prints no ratio at these two thresholds; by the harvest's division 290 / 225 = 1.29 and 412 / 317 = 1.30, against 1.99 at 1e-3. The factor of two holds at one of the three thresholds"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ec2d53d053672588ba56d36ff1649a0e79449c79dd3ce881a92dc94fd2e58202"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/discover/twin0/ens.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 0ea8caa1"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "crossing the block at 1e-6, the slab",
+   "value": "225",
+   "unit": "samples",
+   "low": "214",
+   "high": "236"
+  },
+  {
+   "name": "crossing the block at 1e-6, none",
+   "value": "290",
+   "unit": "samples",
+   "low": "275",
+   "high": "305"
+  },
+  {
+   "name": "crossing the block at 1e-1, the slab",
+   "value": "317",
+   "unit": "samples",
+   "low": "286",
+   "high": "348"
+  },
+  {
+   "name": "crossing the block at 1e-1, none",
+   "value": "412",
+   "unit": "samples",
+   "low": "380",
+   "high": "444"
+  }
+ ]
+}

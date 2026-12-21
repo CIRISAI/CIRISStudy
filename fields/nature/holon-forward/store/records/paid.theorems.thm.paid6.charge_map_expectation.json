@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paid.theorems.thm.paid6.charge_map_expectation",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "`⟨Q⟩_phys = ⟨ι(Q)⟩_RCA` in any state whose support meets A14's condition. For every finite weight `ρ` on (momentum, word) pairs, the weighted charge equals the weighted read, provided the read holds the frame thirds at every momentum in the support. The state stands for A11's; nothing about it is used. Lean statement: theorem charge_map_expectation (R : (Axis → ℝ) → ℕ → ℝ) (S : Finset ((Axis → ℝ) × Word)) (ρ : (Axis → ℝ) × Word → ℝ) (hA14 : ∀ x ∈ S, A14FrameThirds R x.1) : ∑ x ∈ S, ρ x * chargeQ x.2 = ∑ x ∈ S, ρ x * iota R x.1 x.2",
+ "about": {
+  "what": "record",
+  "name": "CIRISHolon.Paid6.charge_map_expectation (Lean, unchecked)"
+ },
+ "when": "Unchecked: a Lean theorem at the commit named in its grounds, on which CI's Lean job (Object contract (Lean): lake build, then the axiom audit) has not run. It is not proved on the record until that job passes at that commit. Built on 2026-12-19 on one Mac at this commit with lake build of the whole root CIRISHolon (lean v4.14.0, the manifest's Mathlib), and the axiom audit run there (lake env lean Audit/AxiomAudit.lean: 6417 declarations, sorry-free, standard axioms only): a report, not the check. Written for owed item P39 (proved in part, second round). One thing or the set: the set: the state's whole support, every (momentum, word) pair weighted together; the equation is between two expectations, not a lone read offered for the joint. The reader: enters as each word's read place; what reads is left to `R`. Refused as a reader-bearing claim (M-READER-LEFT-OUT): what reads is left to R, so this is cited only as the algebra of the hypothesis A14FrameThirds, which iota_exact_iff shows is equivalent to exactness on the sixteen. Not harvested; written by one agent from the file's docstrings and the reviewers' notes.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid6.lean",
+     "at": "charge_map_expectation, line 128"
+    }
+   },
+   "how": "Lean proof in the file at this commit, no sorry and no new axiom; built locally with the whole library, not yet checked by CI's Lean job, which is the check"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid6.lean",
+     "at": "charge_map_expectation, line 128"
+    }
+   },
+   "how": "the theorem's statement and docstring as written in the file at this commit"
+  }
+ ],
+ "wrong_if": "CI's Lean job fails on this theorem at this commit, or its axiom audit reports sorryAx or a non-standard axiom under it; or the Lean statement at the place named does not say what this record reports."
+}

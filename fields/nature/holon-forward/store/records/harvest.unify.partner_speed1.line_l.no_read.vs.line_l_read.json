@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.no_read.vs.line_l_read",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.no_read"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+   "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+   "at": "The lines, Line L; Forecast"
+  }
+ },
+ "clause": "Line L, light's selectron part: the read",
+ "expected": "delta_gamma^phi, the mean of delta_plus^sel and delta_minus^sel from D0^sel = (2 pi)^-3 PV_O int S^sel + C_O^sel, read on the card with every line L gate green and every plant caught; the forecast is delta_gamma^phi near +0.017.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+    "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+    "at": "line 53, the freeze commit 2026-12-15T00:44:32-06:00; no result of the read exists on any branch, so nothing could have been seen"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+    "at": "line 6: no staked read is taken under the contract"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "not_run",
+ "why": "The read waits on the research lead's amendment for the processor path (the stake places line L on the card and this machine has none), and nine of the stake's thirteen line L gates have no kernel-tier record. Line D then reads NOT READ by the stake's own order."
+}

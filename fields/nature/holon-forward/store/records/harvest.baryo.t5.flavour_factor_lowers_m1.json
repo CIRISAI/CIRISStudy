@@ -1,0 +1,98 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.flavour_factor_lowers_m1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report says the flavour factor measured in this run, which it prints as \"≤ 2.7× fully flavoured, ≤ 3.3× at the intermediate peak\", lowers the M1 needed for eta_B by about 3 times, with no change of order.",
+ "about": {
+  "what": "world",
+  "name": "what the flavour factor does to the M1 that eta_B needs"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. The report's words are taken down as printed. In the kept posthoc_overshoot.json both factors are ratios to the unflavoured value, not to the fully flavoured one: fully flavoured over unflavoured runs from 2.15 (p = 0.5, K = 1000) to 2.72 (p = 0.15, K = 10), and peak over unflavoured from 2.72 to 3.32 (p = 0.15, K = 1000). The 3.3 is the post-hoc overshoot, which no rule staked, and whose size the same report says is not licensed as physics (line 125). So \"about 3 times\" holds in the pure-reader toy only, and the part of it above 2.7 rests on the post-hoc feature. The lowered M1 is from the Davidson-Ibarra arithmetic, with epsilon1 an input.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 116"
+    }
+   },
+   "how": "the report says: measured here (≤ 2.7× fully flavoured, ≤ 3.3× at the intermediate peak) lowers that by about"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 117"
+    }
+   },
+   "how": "the report says: 3×, with no change of order. Whether ε1 has the right sign and size comes from the seesaw's CP"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 125"
+    }
+   },
+   "how": "the report says: - The overshoot's size as physics. It holds in a pure-reader two-flavour toy. Re Λ_τ"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "39f613c88708a1638a1b63d2f12f3886d9f360793da9e8a3f3a67f0ec863f5aa"
+    },
+    "at": "conformance/baryo/t5/posthoc_overshoot.json, keys Tr_peak_over_Tr0 and Tr_peak_over_Tr_inf, 15 rows"
+   },
+   "how": "the kept file posthoc_overshoot.json, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "flavour factor, as the report prints it, fully flavoured, at most",
+   "value": "2.7",
+   "unit": "ratio"
+  },
+  {
+   "name": "flavour factor, as the report prints it, at the intermediate peak, at most",
+   "value": "3.3",
+   "unit": "ratio"
+  },
+  {
+   "name": "fully flavoured over unflavoured, largest (p = 0.15, K = 10), from the kept file",
+   "value": "2.719471077928684",
+   "unit": "ratio"
+  },
+  {
+   "name": "peak over unflavoured, largest (p = 0.15, K = 1000), from the kept file",
+   "value": "3.3153334598414754",
+   "unit": "ratio"
+  },
+  {
+   "name": "lowering of the M1 needed, as the report gives it",
+   "value": "3",
+   "unit": "times"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

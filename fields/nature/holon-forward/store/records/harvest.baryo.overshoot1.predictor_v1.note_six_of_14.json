@@ -1,0 +1,72 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.note_six_of_14",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note says 6 of 14 overshooting curves miss by more than 20 % under v1, the worst -57 % at p = 0.3, K = 30, and that v1 fails its own rule, as does v0.",
+ "about": {
+  "what": "record",
+  "name": "the note's count of v1 misses"
+ },
+ "when": "OVERSHOOT-1 predictor v1 (sudden approximation at the end of the adiabatic era, eps = 1e-3, no fitted parameter), one retrodiction run on T5's fifteen banked curves of the two-flavour pure-reader leptogenesis toy: K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr_flavoured; residual in (ratio minus one), predicted over banked. V1_PLAN.md as frozen at e580caf9, no amendment. v1 was made after the banked curves and v0's residuals were seen, so this is a retrodiction and not a test on fresh points. This is the note's sentence. The log it was written from marks 7 FAIL, and the note's own table shows 7 v1 residuals beyond 20 % as rounded (-44, -40, -29, -57, -32, -21, -24) and two more shown as -20 % (-19.9 % and -19.7 % in the log, marked ok). The commit message of the run also says 6 of 14.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 48"
+    }
+   },
+   "how": "the report says: **v1 fails its own rule, and so does v0.** 6 of 14 overshooting curves miss by more than 20 % under"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 49"
+    }
+   },
+   "how": "the report says: v1 (worst -57 %, p = 0.3, K = 30; 9 of 14 under v0, worst -64 %)."
+  }
+ ],
+ "numbers": [
+  {
+   "name": "curves the note says miss under v1",
+   "value": "6",
+   "unit": "curves",
+   "out_of": "14"
+  },
+  {
+   "name": "worst v1 residual as the note gives it",
+   "value": "-57",
+   "unit": "%"
+  },
+  {
+   "name": "curves the note says miss under v0",
+   "value": "9",
+   "unit": "curves",
+   "out_of": "14"
+  },
+  {
+   "name": "worst v0 residual as the note gives it",
+   "value": "-64",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

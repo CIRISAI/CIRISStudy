@@ -1,0 +1,60 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.hashes_do_not_show_order",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The provenance note says the matching hashes do not show that the files were frozen before the arms ran: that rests on the source's own statement and on file times, with no commit behind either.",
+ "about": {
+  "what": "record",
+  "name": "whether the T5 plan came before its result"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. From the provenance note. In CIRISHolon the plan and the result first appear in the same commit, so git gives no order here either.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PROVENANCE.md",
+     "at": "line 32"
+    }
+   },
+   "how": "the report says: What that does and does not show: the three files are the ones `RESULTS.md` names. It does"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PROVENANCE.md",
+     "at": "line 33"
+    }
+   },
+   "how": "the report says: NOT show that they were frozen before the arms ran; that rests on the source's own statement"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PROVENANCE.md",
+     "at": "line 35"
+    }
+   },
+   "how": "the report says: behind either."
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

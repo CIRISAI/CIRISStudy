@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "harvest.baryo.overshoot1.order_k400.p4.supports.order_limit1_s3_3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "from": {
+  "record": "harvest.baryo.overshoot1.order_k400.p4"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "conformance.unify.order_limit1.s3_3"
+ },
+ "because": "ORDER-LIMIT-1's report, at K <= 46: 'P2 (`lambda = 2 kappa` in place of `2 kappa p (1 - p)`) leaves `c_max` unchanged to 1e-8'. This run text, at K = 400: 'P4 (weight 2 kappa): c_max 0.38083864 against 0.38083864, difference 1.1102230246251565e-16 (<= 1e-6)  (pass)'. The same plant on the same formula at a larger K."
+}

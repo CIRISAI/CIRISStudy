@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.build.vs.amend1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.pump_build_not_run"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "1fa98119e846936b0ac891f332d405fffa078789",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND1.md",
+   "at": "line 25"
+  }
+ },
+ "clause": "amendment 1 section 2, line BUILD: the research lead's expectation",
+ "expected": "BUILD-RES where a candidate passes CHAR: growth and lock in S-RES, and S-OFF not both.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fa98119e846936b0ac891f332d405fffa078789",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND1.md",
+    "at": "the rule's commit, 2026-12-07T10:31:24-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d94a51b063369d3871db04f7613e6c349cbbc016",
+    "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:12:44-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 30,
+  "finished": 0
+ },
+ "state": "not_run",
+ "why": "Phases NULL, CHAR and BUILD have no record on any branch; the pump report says line BUILD's own protocol has not been run. Amendment 1's first commit (9fde10ae) named the branch BUILD-GROWS; twelve seconds later 1fa98119 named it BUILD-RES, the stake's branch, and that commit is cited. That second commit is not the amendment alone: it also changes Cargo.toml, build.rs, src/lib.rs and four PTX files of the holon-gpu crate, where amendment 1 says it was written \"before any code or run\" and \"Committed alone\". Nothing of BUILD had run by either commit."
+}

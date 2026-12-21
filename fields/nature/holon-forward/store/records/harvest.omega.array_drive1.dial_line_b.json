@@ -1,0 +1,87 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dial_line_b",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T11:47:22-06:00",
+ "harvested": "2026-12-18",
+ "says": "Line B fired B-CONSTANT, as predicted: each extra step costs 0.79 to 0.81 of a plain tick, the same at two, three and four steps (0.810 each with the whole path driven). With the whole path at four steps a tick the front arrives in 0.852 of the undriven chip time (0.8502 to 0.8540).",
+ "about": {
+  "what": "world",
+  "name": "what the walk's drive costs in the chip's own cycles"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 8 (medium W2 with 2, 3 or 4 steps a tick, 4 to 64 cells a position, and a backward step) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09; frozen with no blind review, written and run by the lead session alone on the research lead's direction; every capture alone on the card at 63 to 71 C with the software power cap and thermal flags set (0x24); timing reads are ratios of medians of five captures taken in turn. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line B: arms k36m2, k36m3, k36m4, k8m3, k8m4, 16 cells a position, five captures an arm taken in turn; the staked band for an extra step is 0.66 to 0.86 of a plain tick.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 54"
+    }
+   },
+   "how": "the report says: **Line B: B-CONSTANT fires, as predicted.** Each extra step costs `0.79` to `0.81` of a plain tick, the same at two,"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 55"
+    }
+   },
+   "how": "the report says: three and four steps (`0.810`, `0.810`, `0.810` with the whole path driven). With the whole path at four steps a tick"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 56"
+    }
+   },
+   "how": "the report says: the front arrives in `0.852` of the undriven chip time (`0.8502` to `0.8540`)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4b57a4432bc1bcb7548c8026c236ae917cab9774b2424b53d20b18bb5c7fe722"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/a8/lineAB.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 73e4fa2f"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "cost of an extra step",
+   "value": "0.81",
+   "unit": "plain ticks",
+   "low": "0.79",
+   "high": "0.81"
+  },
+  {
+   "name": "chip time to arrival, whole path at four steps a tick, against nothing driven",
+   "value": "0.852",
+   "unit": "ratio",
+   "low": "0.8502",
+   "high": "0.8540"
+  }
+ ],
+ "native": {
+  "id": "B-CONSTANT",
+  "label": "as predicted"
+ }
+}

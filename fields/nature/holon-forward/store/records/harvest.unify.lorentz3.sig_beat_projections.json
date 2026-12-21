@@ -1,0 +1,262 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3.sig_beat_projections",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T19:09:28-06:00",
+ "harvested": "2026-12-18",
+ "says": "The four kept SIG logs of the forward beat print, beside the trace, the s0, s1 and s2 components of Sigma(Z,0) at p = 0: at mu = 0.2, 0.1, 0.05 and 0.025 their real parts are at most 2.5e-22 in size and their imaginary parts at most 7.6e-16.",
+ "about": {
+  "what": "model",
+  "name": "the s_j components of the one-loop self-energy at rest on beat P"
+ },
+ "when": "LORENTZ-3 (campaigns 44 and 79), stake frozen 2026-12-02. One loop, QED only, Feynman gauge, arm F: the photon on the frame clock, the electron on beat P (beat_list(), three frames with the axes cycled), the lower band of the beat matrix filled. Amendment 3 (2026-12-02), with the stake and amendments 1 and 2 in force; the integral layer as corrected under amendment 2. Forward beat, principal branch, fast path, cubature tolerance 1e-3 (the stake set 1e-5 and 3e-6), rho = 1, mu in {0.2, 0.1, 0.05, 0.025}. Z = exp(-3 mu), p = 0, 532 to 948 boxes at the depth cap. Read from the kept logs, which amendment 3 names as its records; the amendment prints only the trace from them (0.8778 to 1.6946) and does not cite these components. The stake's section 4 builds the node shift from them, p*_j = -i (1/2) tr(s_j Sigma(Z, 0)) / 3 at mu -> 0 by the four-term fit; the log does not say whether its s_j carries the factor 1/2. No fit of them, no d, and no SIG log of the reversed beat was found (searched 2026-12-18: the four LORENTZ3 documents and lorentz3_runs/ on every branch by git log --all; issues, pull requests and saved sessions were not searched).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/lorentz3_runs/SIG_beat_mu0.2_t1e-3_fast.txt",
+     "at": "line 1"
+    }
+   },
+   "how": "the kept log says: s0=2.446414288079e-22,-3.134664e-17 s1=-9.457253463435e-23,-2.013383e-17 s2=7.227976533873e-23,-3.245269e-17 (first on record at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/lorentz3_runs/SIG_beat_mu0.1_t1e-3_fast.txt",
+     "at": "line 1"
+    }
+   },
+   "how": "the kept log says: s0=-1.679017952029e-23,-1.602413e-16 s1=1.490161872118e-22,1.159286e-16 s2=2.986193476149e-23,1.374128e-16 (first on record at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/lorentz3_runs/SIG_beat_mu0.05_t1e-3_fast.txt",
+     "at": "line 1"
+    }
+   },
+   "how": "the kept log says: s0=8.965463210675e-23,-8.549212e-17 s1=-2.193236993243e-23,-2.134926e-16 s2=6.654308160109e-23,-9.085591e-17 (first on record at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/lorentz3_runs/SIG_beat_mu0.025_t1e-3_fast.txt",
+     "at": "line 1"
+    }
+   },
+   "how": "the kept log says: s0=3.845980263711e-23,7.564076e-16 s1=-8.045250759001e-23,1.074374e-17 s2=-1.017036575124e-23,-3.338959e-16 (first on record at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND3.md",
+     "at": "line 5"
+    }
+   },
+   "how": "the report says: Records: `lorentz3_runs/`. (first on record at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_STAKE.md",
+     "at": "line 166"
+    }
+   },
+   "how": "the stake says: - the position shift of the origin node: `p*_j = -i (1/2) tr(s_j Sigma(Z, 0)) / 3` at `mu -> 0` (first on record at cbfaf91a, 2026-12-02T16:06:08-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1d9e090def0c497367a468dc133b853bc78ebaaf13873156cf51125df2bf4005"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/SIG_beat_mu0.2_t1e-3_fast.txt"
+   },
+   "how": "the kept log of the run (first committed at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d56adb0dcc146cead40d1f8ddea353d521f168dd7864e41ff6fef4123c364835"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/SIG_beat_mu0.1_t1e-3_fast.txt"
+   },
+   "how": "the kept log of the run (first committed at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d23aa77b56e546b13f9ad1d8608461af6bfb32b0733d6e5e3cdb33078e309ef3"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/SIG_beat_mu0.05_t1e-3_fast.txt"
+   },
+   "how": "the kept log of the run (first committed at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3c7df73b041d2c95a91c15bfd5e76fd730cda463e1fed58528a1d9a04358cd8b"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/SIG_beat_mu0.025_t1e-3_fast.txt"
+   },
+   "how": "the kept log of the run (first committed at 277f542a, 2026-12-02T19:09:28-06:00)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "s0 of Sigma(Z,0), real part, mu = 0.2",
+   "value": "0.0000000000000000000002446414288079",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s0 of Sigma(Z,0), imaginary part, mu = 0.2",
+   "value": "-0.00000000000000003134664",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s1 of Sigma(Z,0), real part, mu = 0.2",
+   "value": "-0.00000000000000000000009457253463435",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s1 of Sigma(Z,0), imaginary part, mu = 0.2",
+   "value": "-0.00000000000000002013383",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s2 of Sigma(Z,0), real part, mu = 0.2",
+   "value": "0.00000000000000000000007227976533873",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s2 of Sigma(Z,0), imaginary part, mu = 0.2",
+   "value": "-0.00000000000000003245269",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s0 of Sigma(Z,0), real part, mu = 0.1",
+   "value": "-0.00000000000000000000001679017952029",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s0 of Sigma(Z,0), imaginary part, mu = 0.1",
+   "value": "-0.0000000000000001602413",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s1 of Sigma(Z,0), real part, mu = 0.1",
+   "value": "0.0000000000000000000001490161872118",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s1 of Sigma(Z,0), imaginary part, mu = 0.1",
+   "value": "0.0000000000000001159286",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s2 of Sigma(Z,0), real part, mu = 0.1",
+   "value": "0.00000000000000000000002986193476149",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s2 of Sigma(Z,0), imaginary part, mu = 0.1",
+   "value": "0.0000000000000001374128",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s0 of Sigma(Z,0), real part, mu = 0.05",
+   "value": "0.00000000000000000000008965463210675",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s0 of Sigma(Z,0), imaginary part, mu = 0.05",
+   "value": "-0.00000000000000008549212",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s1 of Sigma(Z,0), real part, mu = 0.05",
+   "value": "-0.00000000000000000000002193236993243",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s1 of Sigma(Z,0), imaginary part, mu = 0.05",
+   "value": "-0.0000000000000002134926",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s2 of Sigma(Z,0), real part, mu = 0.05",
+   "value": "0.00000000000000000000006654308160109",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s2 of Sigma(Z,0), imaginary part, mu = 0.05",
+   "value": "-0.00000000000000009085591",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s0 of Sigma(Z,0), real part, mu = 0.025",
+   "value": "0.00000000000000000000003845980263711",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s0 of Sigma(Z,0), imaginary part, mu = 0.025",
+   "value": "0.0000000000000007564076",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s1 of Sigma(Z,0), real part, mu = 0.025",
+   "value": "-0.00000000000000000000008045250759001",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s1 of Sigma(Z,0), imaginary part, mu = 0.025",
+   "value": "0.00000000000000001074374",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s2 of Sigma(Z,0), real part, mu = 0.025",
+   "value": "-0.00000000000000000000001017036575124",
+   "unit": "per e^2"
+  },
+  {
+   "name": "s2 of Sigma(Z,0), imaginary part, mu = 0.025",
+   "value": "-0.0000000000000003338959",
+   "unit": "per e^2"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3",
+  "label": "kept logs SIG_beat_mu*_t1e-3_fast.txt"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.ontology.holonomy_rent.specrad_unflagged.vs.specrad_instrument",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.ontology.holonomy_rent.specrad_unflagged"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISOntology",
+   "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+   "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+   "at": "section 6 item 7, lines 342-344; section 2.1, lines 104-106"
+  }
+ },
+ "clause": "6.7: the spectral-radius instrument",
+ "expected": "If the per-rung rates by spectral radius and by gain differ by more than 1 % at q = 0, the spectral radius is declared instrument-limited, the campaign reports on the singular-value reading only, and every statement based on the spectral radius, the comparison with the predecessor's law included, carries that flag.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+    "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+    "at": "the freeze commit, 2026-07-27T20:54:50-05:00; it holds this file alone and is an ancestor of the result's first commit on every branch that holds the result (git merge-base --is-ancestor; git log --all)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "8f04a32c065c4f187c99abe691ccda78e3dca86e",
+    "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+    "at": "the result's first commit on any branch, 2026-07-27T21:15:04-05:00, which also first holds the three scripts and the raw JSON"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "why": "Re-judged on 2026-12-18 after a second reader's objection; it was first scored with no match. The rule has a condition and a duty, and the report's numbers meet the condition: over R up to 50 its rates are 0.9651 to 0.9674 against 0.9540 to 0.9547, the '~1.1 percentage points' it states, which is 1.1 to 1.4 % of the gain rate, and the kept JSON puts the difference above 1 % at 13 of the 18 staked depths (R = 3 to 75). The duty was not done: the report does not declare the spectral radius instrument-limited, has no row for this rule in its gate table, says all pre-registered gates passed, and argues from the spectral-radius rate against the predecessor (Correction 1) and to fire the void with no flag. It did report on the gain from there on. The stake names no depth; only at R = 100 and deeper is the difference under 1 % (0.37 % at R = 400), and the report does not say it read the rule there."
+}

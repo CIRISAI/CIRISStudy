@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a2_g1_holds.vs.g1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a2_g1_holds"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+   "path": "conformance/unify/LORENTZ3_STAKE.md",
+   "at": "section 5, G1"
+  }
+ },
+ "clause": "G1, the single frame through the new path",
+ "expected": "frame_list() through the integral layer, arm F, reproduces LORENTZ1's stored pieces A, B_0, B_1, B_2 at the four mu to 1e-7, and the intercepts 0.0775832 (axis mean) and 0.0708, 0.0896, 0.0723 (per axis) to 1e-6, and kappa = -3.063. No new integral is quoted before this passes.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+    "path": "conformance/unify/LORENTZ3_STAKE.md",
+    "at": "the rule on record at 2026-12-02T16:06:08-06:00; this commit is an ancestor of every commit below on the one line of history that holds these files (481 of 680 refs hold it; the others hold neither rule nor result)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "43a5b8cd74ca635bdb8e38cb3451e704855b92d4",
+    "path": "conformance/unify/lorentz3_runs/A_frame_mu0.2_t5.txt",
+    "at": "the sixteen single-frame logs, first committed 2026-12-02T18:25:09-06:00; the report of them is amendment 2, 2026-12-02T18:26:44-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "unfinished",
+ "why": "Only the pieces part of the rule is reported: the report says G1 holds and gives sixteen of sixteen pieces within 1e-14 of the stored values, against a bar of 1e-7. The intercepts 0.0775832 and per axis, and kappa = -3.063, which the rule also names, are not reported through the new path. Amendment 2 also says \"G1 is rerun through\" the corrected closed form, and no record of that rerun was found (searched 2026-12-18: the four LORENTZ3 documents and lorentz3_runs/ on every branch by git log --all; issues, pull requests and saved sessions were not searched). No statement of the report gives the rule's whole result, so it is not scored."
+}

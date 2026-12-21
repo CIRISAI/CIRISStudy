@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "cone.b16a.quantitative.choice.instrument",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The instrument is the Lean proof checker (leanprover/lean4:v4.14.0 with the pinned Mathlib) on a new file lean/CIRISHolon/ConeQuant.lean, run through CI's job 'Object contract (Lean)' and the axiom audit with added lines only, beside statement_check.mjs and work_count.mjs.",
+ "about": {
+  "what": "method",
+  "name": "CONE-WITHIN's instrument: CI's Lean job, the axiom audit, the statement comparator and the work count"
+ },
+ "when": "Written 2026-12-18 from draft 2 of the stake (commit a44d861b, local, not pushed), mended after three reader reports on draft 1. The draft is not frozen and no person has reviewed it; draft 2 has been read by no one but its author. No Lean is written, nothing is built or run, and every rule reads NOT-DECIDED. The audit gets named pins for 35 listed declarations and a new meta command assert_not_uses that walks a proof's transitive CIRISHolon constants. statement_check.mjs compares cone_within's signature and the four definitions with the stake and reports a class SAME, ONE-K, OTHER or ABSENT. None of these files exists yet. On this Mac the toolchain is under ~/.elan off the PATH, no worktree holds a built Mathlib and the disk has 4 GB free, under the 5 GB floor, so the checker is CI's until a machine is named. Gates G0 to G5 and G7 are checks on this instrument, each with a planted fault it must convict.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a44d861bcff4e8825a47fdacf2321cbddb3b2e81",
+     "path": "conformance/unify/B16A_CONE_THEOREM_STAKE.md",
+     "at": "the opening paragraph, section 3 and section 8 (gates G0 to G5, G7)"
+    }
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/Audit/AxiomAudit.lean",
+     "at": "lines 34 to 79 and 194"
+    }
+   },
+   "how": "collectAxioms users, assert_namespace_clean, planted_gap: the pattern the gates extend; exists as cited, taken as generated"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": ".github/workflows/verify.yml",
+     "at": "line 75 and lines 83 to 84"
+    }
+   },
+   "how": "the Lean job's 60 minute cap and its caches switched on"
+  }
+ ],
+ "native": {
+  "id": "B16A_CONE_THEOREM_STAKE.md",
+  "label": "DRAFT 2, not frozen"
+ }
+}

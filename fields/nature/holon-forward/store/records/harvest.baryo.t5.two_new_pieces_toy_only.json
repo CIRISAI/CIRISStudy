@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.two_new_pieces_toy_only",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report names two new quantitative pieces, the W-independent leak law and the size of the overshoot, and says both hold only in a pure-reader toy that is less complete than Beneke et al.'s CTP equations, which show a bump of about 4%.",
+ "about": {
+  "what": "model",
+  "name": "what T5 adds beyond the prior art"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The report's own judgement. The leak law is tested by A1 and, through the closure, by A2 and A2s; the overshoot size is post hoc and not staked. The 4% is the published calculation's figure, not a number of this run.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 25"
+    }
+   },
+   "how": "the report says: The two new quantitative pieces are the W-independent leak law and the overshoot size. Both"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 27"
+    }
+   },
+   "how": "the report says: than Beneke et al.'s CTP equations, which show only a ~4% bump."
+  }
+ ],
+ "numbers": [
+  {
+   "name": "bump above fully flavoured in the published CTP calculation, as the report cites it",
+   "value": "4",
+   "unit": "percent"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

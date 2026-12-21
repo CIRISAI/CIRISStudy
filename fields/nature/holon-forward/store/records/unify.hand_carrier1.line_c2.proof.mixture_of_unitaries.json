@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.line_c2.proof.mixture_of_unitaries",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-18T20:07:18-06:00",
+ "says": "A map that is a mixture of unitary conjugations X -> K X K^-1 is unital and does not expand the Hilbert-Schmidt norm; the beat's map Psi is such a mixture of 2^15 conjugations, one for each choice of the fifteen signs, so ||Psi|| <= 1.",
+ "about": {
+  "what": "model",
+  "name": "the beat's map Psi as a mixture of unitary conjugations"
+ },
+ "when": "Not in Lean. Draft 2 of the stake at 7989bd81 (a local commit on the study's branch, not pushed): not frozen, no instrument code written, no run made. Draft 1 (fc6a9da7) was attacked by two readers; the mended text has been read by no one but its author. The step is the triangle inequality, written in the stake; it holds for the exact map. That the built map does not expand is measured by gate G-CONTR, not yet run; the theorem is not re-tested.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 3, result 1"
+    }
+   },
+   "how": "the derivation, a few lines; checked by reading, no machine proof"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "36de5adbdcb16cbfe7422b8b27fb1a113d2ab0e6",
+     "path": "conformance/unify/hand_carrier1_runs/read1/hc1.mjs",
+     "at": "lines 219-220"
+    }
+   },
+   "how": "the fresh read as the average of two unitary turns"
+  }
+ ]
+}

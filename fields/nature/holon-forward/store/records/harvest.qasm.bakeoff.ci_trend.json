@@ -1,0 +1,81 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.ci_trend",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-09-19T09:24:02-05:00",
+ "harvested": "2026-12-18",
+ "says": "The report says that on the CI run the lead widens with size, means going from 0.61 at n = 64 to 0.44 at n = 4096, while the circuit-to-circuit scatter narrows from 0.07 to 0.03.",
+ "about": {
+  "what": "instrument",
+  "name": "holon flat-sampler Clifford path against stim, single shot"
+ },
+ "when": "Random Clifford circuits of depth 20 n over {x, z, h, s, sdg, cx}, n in {64, 128, 256, 512, 1024, 2048, 4096}, every qubit measured; K = 5 circuits per size (seeds 1000 + n + 100 k), medians of 5 repetitions per circuit; engine-only timing, holon clifford-sample against stim.TableauSimulator.do, stim 1.16.0, single shot. BAKEOFF_PREREG.md as frozen at b8315002, no amendment in force. The prereg says it does not test correctness, the magic tier, or stim's absolute speed on other hardware. CI dispatch 35448424648 of bakeoff.yml (ubuntu-latest), the venue the prereg calls citable. Kept as the JSON artifact only; the run's printed log and its verdict line are not found yet in the repository (searched git log --all for conformance/qasm/bakeoff* and the tree at fd430a56; the Actions log itself was not read). The JSON records a one-minute load average of 1.57. The report gives the two end sizes. In the kept JSON the seven means in order of size are 0.607, 0.733, 0.525, 0.480, 0.483, 0.476, 0.444 and the seven spreads are 0.071, 0.052, 0.068, 0.075, 0.029, 0.023, 0.034: neither sequence is monotone.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01095861a2c9eab24735ea86af6e125080e67e73",
+     "path": "conformance/qasm/QASM_SUITE.md",
+     "at": "line 49"
+    }
+   },
+   "how": "the report says: lead WIDENS with size (means 0.61 → 0.44 from n = 64 to 4096) while the circuit-to-circuit"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01095861a2c9eab24735ea86af6e125080e67e73",
+     "path": "conformance/qasm/QASM_SUITE.md",
+     "at": "line 50"
+    }
+   },
+   "how": "the report says: scatter NARROWS (0.07 → 0.03)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "576d4607b46eda5565a25117d8995d6f51e19fff1fab8abf91a85be7868acc46"
+    },
+    "at": "conformance/qasm/bakeoff_results_ci_2026-09-19.json"
+   },
+   "how": "the kept JSON of the CI run: 35 circuits, seeds as staked; mean, worst and spread recomputed from the per-circuit ratios agree; per-size numbers here are rounded to three places from it (checked by code)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "mean ratio, n = 64",
+   "value": "0.61",
+   "unit": "ratio"
+  },
+  {
+   "name": "mean ratio, n = 4096",
+   "value": "0.44",
+   "unit": "ratio"
+  },
+  {
+   "name": "spread, n = 64",
+   "value": "0.07",
+   "unit": "ratio"
+  },
+  {
+   "name": "spread, n = 4096",
+   "value": "0.03",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "ci_trend"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand_carrier1.read1.line_c_lambda3.vs.line_c_as_amended",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand_carrier1.read1.line_c_lambda3"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "1fff8951543ad43fc224e5580bccbf650382d5a0",
+   "path": "conformance/unify/HAND_CARRIER1_AMEND1.md"
+  }
+ },
+ "clause": "Line C at lambda_3 = 0.946455, the F carriers' reader, under amendment 1 (stake section 6; amendment sections 1, 2 and 5)",
+ "expected": "Exactly one branch in order: NOT-READ; PLUS (Delta < -2 z_G); MINUS (Delta > 2 z_G: the walk takes more from the k1 = -pi/4 member, line C holds); TIE (|Delta| <= 2 z_G). T = 171, the window beats 22 to 171, c_T = 1.930086, z_G = c_T (30 n + 15) eps / F_min, with G-RANGE-F reading F_min > 0. The stake favours no branch.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fff8951543ad43fc224e5580bccbf650382d5a0",
+    "path": "conformance/unify/HAND_CARRIER1_AMEND1.md",
+    "at": "amendment 1's last commit, 2026-12-18T18:13:12-06:00; an ancestor of the instrument commit 36de5adb (18:15:10) and of the results 0727a166; the rerun's jobs start at 18:15:14 (logs_a1/TIMES.txt)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5c7798157f00a1b89de0549d78c9f7e79e6e507",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the first run's results, 16:25:26, which the amendment's section 6 says were opened before its rulings"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0727a16633201e908ab9a5157c41113713a37f80",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the rerun's results, 18:19:11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "effect": "found",
+ "verdict": "MINUS",
+ "why": "The stake names four branches and favours none: its chances were removed at the freeze, and it says the F carriers' own reader has no read. Sealed before by git history: amendment 1 (1fff8951, 18:13:12) is an ancestor of the instrument (36de5adb) and the results (0727a166), and the reads start at 18:15:27. What had been seen when it was amended: the first run's G-RANGE-F numbers at lambda_3 (0.249302, C1's levels, T = 171), that every series on the fresh schedule levels off, and after 36de5adb two development checks off the staked points (frange at lambda = 0.5; fread at lambda = 0, TIE). The amendment says no Delta at a strength in (0, 1] had been computed or seen. The frozen stake's section 11 says it was written with NU-DOSE-1's amendments 4 to 8 and KEPT-READ-1's beside lines in view."
+}

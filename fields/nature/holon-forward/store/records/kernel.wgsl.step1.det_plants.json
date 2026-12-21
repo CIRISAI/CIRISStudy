@@ -1,0 +1,63 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.det_plants",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T19:18:21-06:00",
+ "says": "G-W-DET's three plants were each convicted by its own check: PD1 (lowest bit flipped at local_invocation_id.x == 0) gave 3 distinct digests across shapes and splits while repeats of one shape stayed equal; PD2 (slots from atomicAdd) made a repeat differ on all 5 functions; PD3 (L1_S1 one bit off in the page's shader) made Chrome differ from Node on l1_sin and l1_cos.",
+ "about": {
+  "what": "instrument",
+  "name": "G-W-DET's plants"
+ },
+ "when": "2026-12-18, one Apple M4 (10-core GPU, Metal, macOS 26.5.1), Dawn in Node (npm webgpu 0.6.2, Node v26.3.0); binary64 emulated in u32 arithmetic (f64e.wgsl d4e377e4). Chrome 159.0.8154.108 headless on the same machine. The contract had one adversarial review before its freeze; no review of the runs or of WGSL_RESULTS.md is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "eaf1981956b65eb1521fb99cda74dca7d7d57c338b2209d69f79354fbdbdc181"
+    },
+    "at": "CIRISAI/CIRISHolon c997f55493128441af833e6fa6228c602a626658 engine/kernel/wgsl/runs/det/det_record.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4c437acde6499057a92fab740c2370a06ebade2f9816daec1636e16abdba9b70"
+    },
+    "at": "CIRISAI/CIRISHolon c997f55493128441af833e6fa6228c602a626658 engine/kernel/wgsl/runs/det/det_record.json"
+   }
+  }
+ ],
+ "wrong_if": "A replay of gate_det.mjs shows a plant that leaves its check's digests equal.",
+ "numbers": [
+  {
+   "name": "plants convicted",
+   "value": "3",
+   "unit": "plants",
+   "out_of": "3"
+  },
+  {
+   "name": "functions whose repeat differs under PD2",
+   "value": "5",
+   "unit": "functions",
+   "out_of": "5"
+  },
+  {
+   "name": "functions differing across adapters under PD3",
+   "value": "2",
+   "unit": "functions",
+   "out_of": "5"
+  }
+ ],
+ "native": {
+  "id": "G-W-DET plants"
+ }
+}

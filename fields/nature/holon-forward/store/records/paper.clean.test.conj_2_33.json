@@ -1,0 +1,61 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.test.conj_2_33",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Owed: the registered computation of the price at 1e-6, the test that decides Conjecture 2.33 (The price's closed form).",
+ "about": {
+  "what": "model",
+  "name": "the test of Conjecture 2.33 (The price's closed form)"
+ },
+ "when": "WHAT: the registered computation of the price at 1e-6. CONFIRMS: the coefficient read at 1e-6 within twice its error of 32/9. KILLS: the coefficient read at 1e-6 more than twice its error from 32/9. DECIDED BY: the registered computation of the price at 1e-6. REGISTERED: PRICE_FORM2_STAKE (frozen 2026-12-07 at 78fc675b, not read). Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 769; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 769, {#conj:2.33}"
+    }
+   },
+   "how": "the paper states the result and the test that decides it (Conjecture 2.33)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78fc675b7bedb41ce9ce1bc97e7f2a60e50aea90",
+     "path": "conformance/unify/PRICE_FORM2_STAKE.md",
+     "at": "head: frozen 2026-12-07"
+    }
+   },
+   "how": "registered: PRICE_FORM2_STAKE, frozen 2026-12-07 at 78fc675b; not read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.comp.c_3"
+   },
+   "how": "done: Computation C.3, the price computed, 0.0205139, within the sixth resolution's error of 0.0205144"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.lemma.2_15"
+   },
+   "how": "done: Lemma 2.15, the corners' weight -32/9 and its arithmetic to the closed form, proved"
+  }
+ ],
+ "native": {
+  "id": "one_walk.tex Conjecture 2.33, its test",
+  "label": "owed test; group: computation; state: registered"
+ }
+}

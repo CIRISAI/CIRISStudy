@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.limits_digits_owed",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "To how many digits do the predictors' limits Tr0 and Tinf agree with T5's banked values? The note says 5; the kept retrodiction.json shows differences up to 0.67 %. Not found yet: the comparison the note's figure came from.",
+ "about": {
+  "what": "record",
+  "name": "the note's figure for the agreement of the limits"
+ },
+ "when": "Searched on 2026-12-18 in every branch of CIRISAI/CIRISHolon (git log --all): retrodiction.json, retrodiction.log, pscan_K1000.json, retrodiction_v1.json, retrodiction_v1.log and the three versions of OVERSHOOT1_NOTE.md. Issues, pull requests and saved sessions were not searched. The pass rule does not turn on it: the ratios scored are each predictor's own Tr_peak over its own Tinf.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 21"
+    }
+   },
+   "how": "the report says: quadratures and agree with T5's banked values to 5 digits."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.baryo.overshoot1.predictor_v1.limits_five_digits"
+   }
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "owed: a figure in the note that the kept file does not show"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "harvest.baryo.overshoot1.predictor_v1.size_factor_about_two.corrects.direction_not_size",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "from": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.size_factor_about_two"
+ },
+ "relation": "corrects",
+ "to": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.direction_not_size"
+ },
+ "because": "The earlier record gave the number as 'factor by which the overshoot is under-predicted, at most: 2', which turns the note round. The note gives a floor on the error, not a ceiling: \"It does not give the **size** to better than a factor that grows to about two in the overshoot itself\". The kept logs go past two: v1's worst residual is \"resid -56.8% FAIL\" (a factor 2.3) and v0's \"resid(ratio-1) -63.5%\" (2.7). The earlier record also held two claims; the new one keeps the size, and direction_and_place the rest."
+}

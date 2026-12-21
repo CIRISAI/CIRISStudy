@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.p0_disclosed_look",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T12:11:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "Before the pilot's commit the four void attempts of block 1 and blocks 1 to 9 were looked at on the research lead's request; the report says its numbers come from the frozen rule on the kept blocks and were not changed by those looks.",
+ "about": {
+  "what": "record",
+  "name": "ARRAY-DRIVE-1 pilot P0, what was seen before its commit"
+ },
+ "when": "ARRAY-DRIVE-1 pilot P0 on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven (arm C0): a free-running timing sensor on every one of 76 SMs, read on the wall timer on a 100 us grid; the source is one 100 ms load step on SMs 0 to 3. Ten kept blocks of 6 trials (60 kept trials), 15 blocks attempted. Stake frozen 2026-12-06 (V8); run 2026-12-07 under amendment 3 (the display server excepted, the power state read at the end of the pre-settle), with amendments 1 and 2 in force. The four void attempts of block 1 and blocks 1 to 9 were looked at before the commit, and that is disclosed. Later discovery reads (MAP.md and amendment 5 with its correction) say the two SMs of a pair are one sensor (38, not 76) and that every pair's loop period sits within 0.14 of a whole number of wall-timer steps, where a wall-timer read responds least.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 7"
+    }
+   },
+   "how": "the report says: the four void attempts of block 1 and blocks 1 to 9"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 9"
+    }
+   },
+   "how": "the report says: were not changed by those looks"
+  }
+ ]
+}

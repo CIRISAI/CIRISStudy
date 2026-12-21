@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.p5_ladder_shape",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "Plant P5, the shape of the two new ladders, is reported as passing; the report gives no number for it.",
+ "about": {
+  "what": "instrument",
+  "name": "plant P5: the shape of edges_tau and edges_lin"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. A plant of the stake: all five must hold or the run is not read. The rule has five parts (first edge, last edge, strictly increasing, interior spacing constant to 1e-12, frame count within 1 of the formula). The report's numbers cell is empty. Elsewhere it gives frames per rung of 14400 to 230400 at n_M = 8 to 128, which is 1800 n_M as the stake's formula has it. The test in tests/const_tau.rs (c25906c2) checks the spacing to 1e-9, not 1e-12.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: | P5 ladder shape | pass | |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 21"
+    }
+   },
+   "how": "the report says: ## S3 table (`const_tau tau`; frames per rung 14400, 28800, 57600, 115200, 230400 at n_M = 8..128)"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "P5"
+ }
+}

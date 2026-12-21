@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "cone.b14a.species.proof.extension",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "For any map i : S -> T, a common cone (exact or within bounds f) over T gives it over S with the same c and each member's own bound; over a sum S + P the cone, the bound form and the cross binder each hold exactly when they hold over S and over P, with no Nonempty P. So a pole identified later enters as generation S + P, every theorem over an earlier generation stands unedited and transports, and the new pole adds only its own conjuncts.",
+ "about": {
+  "what": "model",
+  "name": "SpeciesDraft.cone_restrict, within_restrict, cone_sum_iff, within_sum_iff, cross_sum_iff"
+ },
+ "when": "Written 2026-12-19 by the B14a forward study from a draft that no person has reviewed. lean/CIRISHolon/SpeciesDraft.lean at commit 34d65b46 (local, not pushed) is not imported by the root. It was built alone on this Mac (lake env lean, Lean 4.14.0, pinned Mathlib) against the built library of the fwd-base worktree, whose lean/CIRISHolon differs from this tree only by four untracked drafts it does not import; zero errors, zero warnings, no sorry; #print axioms on five of its theorems gives propext, Classical.choice, Quot.sound only. CI has not run it. The bound form uses a copy of EffectiveConeWithin from the frozen stake's section 3.1, character for character by this study's reading (not by a comparator); it is to be replaced by the import of ConeQuant when that lands. The converse direction says a common cone over the larger set is a new test: restriction never gives it. This differs from the audit's proposal (a new constructor added to Species), which edits the type and reopens every proof by cases.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "34d65b46966997e7df735332de50ae5d959a8e17",
+     "path": "lean/CIRISHolon/SpeciesDraft.lean",
+     "at": "cone_restrict line 142, within_restrict line 147, cone_sum_iff line 154, within_sum_iff line 166, cross_sum_iff"
+    }
+   },
+   "how": "Lean theorems, built alone here, unreviewed"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "530c4e2b68bf0939bb174e40479f2f66b2ca1097",
+     "path": "conformance/unify/B16A_CONE_THEOREM_STAKE.md",
+     "at": "section 3.1, EffectiveConeWithin"
+    }
+   },
+   "how": "the definition copied"
+  }
+ ],
+ "native": {
+  "id": "CIRISHolon.SpeciesDraft.cone_sum_iff"
+ }
+}

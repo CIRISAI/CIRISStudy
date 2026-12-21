@@ -1,0 +1,86 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_banked_spread",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:39:04-06:00",
+ "harvested": "2026-12-18",
+ "says": "The banked Tr_peak/Tr0 spreads over p by 0.8, 5.2, 4.2, 3.3 and 2.6 % at K = 10, 30, 100, 300 and 1000; the note says the regularity holds in the banked data, and that the plan's 5 % threshold would not have passed the banked data at K = 30.",
+ "about": {
+  "what": "model",
+  "name": "how far T5's banked Tr_peak/Tr0 depends on p"
+ },
+ "when": "T5's fifteen banked curves, read in the v2 retrodiction run; spread is maximum minus minimum over the mean, across p = 0.5, 0.3, 0.15. A fact about the banked curves, not about a predictor: the note says it is 'a banked fact, not a prediction of any form tried here'.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 147"
+    }
+   },
+   "how": "the report says: **The banked regularity itself holds**: spread 0.8/5.2/4.2/3.3/2.6%, and note that its K = 30 spread is 5.2 %, so the 5 % threshold written in the plan would not have passed the banked data at K = 30."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+     "path": "conformance/baryo/overshoot1/retrodiction_v2.log",
+     "at": "line 20"
+    }
+   },
+   "how": "the report says: p-independence K=30: v2 [3.922 3.856 3.307] spread 16.7% | banked spread 5.2%"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e1119c51f3e404cd929d1b2500d5114add8a72f40073db8830d0e9072f249695"
+    },
+    "at": "line 20"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "banked spread over p at K = 10",
+   "value": "0.8",
+   "unit": "%"
+  },
+  {
+   "name": "banked spread over p at K = 30",
+   "value": "5.2",
+   "unit": "%"
+  },
+  {
+   "name": "banked spread over p at K = 100",
+   "value": "4.2",
+   "unit": "%"
+  },
+  {
+   "name": "banked spread over p at K = 300",
+   "value": "3.3",
+   "unit": "%"
+  },
+  {
+   "name": "banked spread over p at K = 1000",
+   "value": "2.6",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v2",
+  "label": "retrodiction of the n = 1 walk on T5's fifteen banked curves"
+ }
+}

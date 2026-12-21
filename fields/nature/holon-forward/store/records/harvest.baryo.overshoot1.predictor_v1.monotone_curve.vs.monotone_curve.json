@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.predictor_v1.monotone_curve.vs.monotone_curve",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.monotone_curve"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+   "path": "conformance/baryo/overshoot1/V1_PLAN.md",
+   "at": "line 57"
+  }
+ },
+ "clause": "pass rule, part 2: the monotone curve",
+ "expected": "The monotone banked curve (K = 10, p = 0.15) has predicted R_peak - 1 < 0.005 (called monotone).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+    "path": "conformance/baryo/overshoot1/V1_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4020490154d46781975c629bb069727bba2cd46a",
+    "path": "conformance/baryo/overshoot1/retrodiction_v1.log"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "why": "Sealed before by ancestry: the plan's commit e580caf9 (2026-11-29T14:31:52-06:00) is the parent of 40204901 (2026-11-29T14:32:50-06:00), the only commit on any branch (git log --all) that first holds predict_v1.py, retrodiction_v1.log and retrodiction_v1.json. The gap is 58 seconds for an 89-line script, its run and two kept files, so the history shows the order of the commits and not when the plan was written, the code written or the run made; that the plan came before any v1 code is the plan's own word. The plan says itself that v1 was written after the banked curves and v0's residuals were seen. The rule says an overshoot will be absent on this curve, and none was predicted: 1.0000, maximum at the grid edge."
+}

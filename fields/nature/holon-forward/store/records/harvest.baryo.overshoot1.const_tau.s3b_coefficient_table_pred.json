@@ -1,0 +1,150 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.s3b_coefficient_table_pred",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "S3b is reported MET: the verdict row puts a_tau within 0.1 to 0.5 % of the predicted coefficient at K = 10 (kappa 0.09 to 5) and 0.5 to 1.0 % at K = 46 (kappa 0.09 to 1), against a tolerance of 10 %. The table it rests on sets a_tau beside a column 'pred = committed prediction', which at K = 46, kappa = 5 reads 8.00806e-4 beside a_tau = 8.00811e-4.",
+ "about": {
+  "what": "model",
+  "name": "the constant-frame coefficient a_tau against the report's pred column"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Written 2026-12-18 after a second reader's objection was taken back to the report. Cells: kappa = 0.0889, 0.1581, 0.2812, 0.5, 1.0 and 5.0 at K = 10 and at K = 46, twelve in all. Ladder edges_tau (frames of constant duration in cosmic time, ticks uniform in z^2, n_M frames per Hubble time at z = 1), z from 0.01 to 60, rungs n_M = 8, 16, 32, 64, 128 (14400 to 230400 frames); a_tau is Richardson's limit of n_M D on the last three rungs, D = (Tr_RE - Tr_ER)/Tr_sym. The rule is 10 % where |a_pred| >= 0.02 and 2e-3 absolute elsewhere (kappa = 5 at both K). The report's pred column is not the staked column. CONST_TAU_PRED.md (8c0632ac) says 'The staked value is the n_ref = 1024 column'; the values the report prints are that file's a_pred(512) column to six figures at all 12 cells, and agree with the 1024 column at only 5 of them (check_numbers.py). At K = 46, kappa = 5 the file gives a_pred(512) = 8.008058e-4 and a_pred(1024) = 8.008190e-4. The example that printed the table computes pred with pred_at(..., 512.0). The report calls the column 'committed prediction' and does not say which column it is. By this harvest's arithmetic on the report's a_tau: against the printed (512) column the differences are 0.06 to 0.08 % at K = 10 and 0.42 to 0.48 % at K = 46 for kappa <= 1; against the staked 1024 column 0.056 to 0.080 % and 0.418 to 0.479 %, and 1.9e-8 and 8.0e-9 absolute at the two kappa = 5 cells. Both are smaller than the verdict row's figures and inside the tolerance.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 12"
+    }
+   },
+   "how": "the report says: | S3b coefficient `-Int rho z^-2` | MET | within 0.1 to 0.5 % (K = 10, kappa 0.09 to 5) and 0.5 to 1.0 % (K = 46, kappa 0.09 to 1), tolerance 10 % |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 38"
+    }
+   },
+   "how": "the report says:    46   5.0000 |   7.99352e-4   7.99911e-4   8.00502e-4   8.00722e-4   8.00766e-4 |   8.00811e-4   1.32e-7  1.000 |  -2.86956e-2   opp   8.00806e-4"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 23"
+    }
+   },
+   "how": "the report says: q = order, banked = `defect_coefficient` on `edges_geo`, pred = committed prediction."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8c0632ac26bd0e714ac811f5d95406ae944ed3cd",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
+     "at": "line 22"
+    }
+   },
+   "how": "the prediction file says:    46   5.0000    8.008058e-4    8.008190e-4   -2.867761e-2   -2.868098e-2"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8c0632ac26bd0e714ac811f5d95406ae944ed3cd",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
+     "at": "line 5"
+    }
+   },
+   "how": "the prediction file says: The staked value is the n_ref = 1024 column"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "engine/crates/holon-baryo/examples/const_tau.rs",
+     "at": "line 70"
+    }
+   },
+   "how": "the example that printed the table has: let (pr, _) = pred_at(&s, 0.5, kap, 512.0);"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "difference from prediction, K = 10, as the verdict row gives it, low end",
+   "value": "0.1",
+   "unit": "percent"
+  },
+  {
+   "name": "difference from prediction, K = 10, as the verdict row gives it, high end",
+   "value": "0.5",
+   "unit": "percent"
+  },
+  {
+   "name": "difference from prediction, K = 46, as the verdict row gives it, low end",
+   "value": "0.5",
+   "unit": "percent"
+  },
+  {
+   "name": "difference from prediction, K = 46, as the verdict row gives it, high end",
+   "value": "1",
+   "unit": "percent"
+  },
+  {
+   "name": "tolerance",
+   "value": "10",
+   "unit": "percent"
+  },
+  {
+   "name": "a_tau at K = 46, kappa = 5",
+   "value": "0.000800811",
+   "unit": "ratio"
+  },
+  {
+   "name": "pred as the report's table prints it at K = 46, kappa = 5 (the a_pred(512) figure)",
+   "value": "0.000800806",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred(1024) at K = 46, kappa = 5, the staked column of CONST_TAU_PRED.md",
+   "value": "0.000800819",
+   "unit": "ratio"
+  },
+  {
+   "name": "cells where the printed pred agrees with the 512 column",
+   "value": "12",
+   "unit": "cells",
+   "out_of": "12"
+  },
+  {
+   "name": "cells where the printed pred agrees with the 1024 column",
+   "value": "5",
+   "unit": "cells",
+   "out_of": "12"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "S3b"
+ }
+}

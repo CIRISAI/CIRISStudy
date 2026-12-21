@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.a7_w_wall",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T11:19:49-06:00",
+ "harvested": "2026-12-18",
+ "says": "Amendment 7's review found from the code and a serial copy of the twin that medium W's wall is not a bijection: one amplitude enters twice and one is dropped. The serial copy's total stays at 1 to 1.5e-14 with nothing driven and departs from 1 by up to 0.17 in the driven arms (1.0207 at the last tick for the slab, 1.1411 for the far block). Amendment 6's front times stand; its word \"lossless\" holds for the arm with nothing driven.",
+ "about": {
+  "what": "instrument",
+  "name": "medium W (amendment 6), its wall exchange"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 7, section 1 (what was seen), frozen 2026-12-09 after one blind review: an audit of amendment 6's medium W from its code and a serial copy of its twin on the CPU, with the weight that leaves the open ends counted; not a capture on the card.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND7.md",
+     "at": "line 41"
+    }
+   },
+   "how": "the report says: **Medium W's wall is not a bijection** (this amendment's review, M1, from the code and a serial copy of the twin)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND7.md",
+     "at": "line 45"
+    }
+   },
+   "how": "the report says: at `1` to `1.5e-14` with nothing driven and departs from `1` by up to `0.17` in the driven arms (`1.0207` at the last"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND7.md",
+     "at": "line 47"
+    }
+   },
+   "how": "the report says: Amendment 6's front times stand; its word"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND7_REVIEW.md",
+     "at": "line 25"
+    }
+   },
+   "how": "the review's finding M1: the wall exchange duplicates one amplitude and drops another"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "departure of the total from 1 in the driven arms, at most",
+   "value": "0.17",
+   "unit": "pure number"
+  },
+  {
+   "name": "total at the last tick, the slab",
+   "value": "1.0207",
+   "unit": "pure number"
+  },
+  {
+   "name": "total at the last tick, the far block",
+   "value": "1.1411",
+   "unit": "pure number"
+  }
+ ]
+}

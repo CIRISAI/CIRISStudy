@@ -1,0 +1,68 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l237.only_d0_one_speed",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "says": "Only at d = 0 is the top speed the same in every direction: every nonzero inner offset loses the unit bound (the palindrome is the one round, even-handed walk).",
+ "about": {
+  "what": "model",
+  "name": "the offset family of walks"
+ },
+ "when": "A written proof with no machine check: papers/I.md (DISC-01) and offset_walk.tex Prop p:cone; CLAIMS.tsv marks DISC-01 as Lean ABSENT. Lean holds only d = 0 (speed_bound) and d = 1/2 (three_cylinders). OFFSET-1 read three nonzero offsets, reported and not staked.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 247"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "papers/I.md",
+     "at": "lines 22 to 33, DISC-01"
+    }
+   },
+   "how": "the hand proof"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "papers/CLAIMS.tsv",
+     "at": "line 19, DISC-01"
+    }
+   },
+   "how": "Lean ABSENT; candidate inner_offset_rigidity"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.offset1.s3"
+   },
+   "how": "the report's statement, read at four offsets only"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.offset1.s2_2"
+   },
+   "how": "the three offsets' largest speeds"
+  }
+ ]
+}

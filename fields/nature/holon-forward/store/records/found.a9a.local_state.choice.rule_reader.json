@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state.choice.rule_reader",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "Rule READER reads C, the set of reader placements under which the cell's state is closed over a beat of 3 frames and the placement fits a surviving statistics, with answers NOT-READ, NOT-DECIDED, READER-NONE-CLOSED, READER-FRESH-CLOSED, READER-KEPT-FACTOR, READER-OCCUPANT, READER-KEPT-OPEN; draft 1 expected READER-KEPT-OPEN.",
+ "about": {
+  "what": "method",
+  "name": "LOCAL-STATE-1 draft 1: rule READER"
+ },
+ "when": "Draft 1 of the stake LOCAL-STATE-1 at commit 658e11b1 (local, not pushed, not frozen): no Lean written, no run made, reviewed by no person. Three readers who had not seen the plan each said redraft (step 4 of this run) and the author agrees; the draft is recorded here as it stands, not mended. No chances: the research lead rules none on this lane. Holes: no staked theorem decides factorKept or occupant; the occupant reader is not in the type; T-READER is one walker, one reader bit, one read turn, with nothing on N = 2, 3 occupants or on 3 frames; closure for the kept placements is vacuous at P = 1 (M-VACUOUS-SUCCESS, M-LONE-READ-FOR-A-JOINT). So the expected answer could only be read in by hand or fall to NOT-DECIDED. read_exchange cannot decide the occupant placement because the walk's A is not fixed (ReadStack.lean:5 says only A^2 = 1; taken as generated, not re-checked); meet_exchange cannot fail. The redraft owes T-READER on CellIndex over 3 frames at N = 1, 2, 3 with a P that is not the identity.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "658e11b1246e586cfb3daf6af6f92e2fe00d2fc8",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE.md",
+     "at": "stake block, lines 23-26; section 3, lines 194-205; section 5, lines 264-268"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l50.closure_iff"
+   },
+   "how": "closure over a beat is read by this theorem (W5); taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l75.thirds_whole_kept_reader"
+   },
+   "how": "the beat of 3 frames on a kept or a fresh reader; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.choice.reader_types"
+   },
+   "how": "the placements the rule reads"
+  }
+ ],
+ "native": {
+  "id": "A9A_LOCAL_STATE_STAKE.md",
+  "label": "DRAFT 1, not frozen, readers say redraft"
+ }
+}

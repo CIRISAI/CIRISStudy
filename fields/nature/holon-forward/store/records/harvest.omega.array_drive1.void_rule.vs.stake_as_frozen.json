@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.void_rule.vs.stake_as_frozen",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.p0_b0_stop_logged"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+   "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+   "at": "line 140"
+  }
+ },
+ "clause": "stake section 6 with sections 4 (item 6) and 11 (G-GPU-IDLE), as frozen: the void rules and the cap of one third",
+ "expected": "A trial with any process other than the capture binary holding the device voids its block (G-GPU-IDLE), and a trial whose performance state differs before and after is a clock void, rerun inside its block. If the voided blocks of a phase exceed one third of its kept blocks, counted when the phase ends or earlier as soon as the count passes one third of the phase's planned blocks, the phase stops and the lines it feeds fire B0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+    "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+    "at": "the rule's commit, 2026-12-06T18:16:44-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1451b980ec099ba1dd6f77fd9b97d876051d4634",
+    "path": "conformance/omega/array_drive1/p0/p0_blocks.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T12:11:07-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "ten blocks were planned; four attempts at block 1 ran, each of one trial and each void, and none was kept"
+ },
+ "state": "scored",
+ "why": "The rule names its outcomes and favours none: sections 4 (item 6), 6 and 11 set the void rules and the cap and predict neither a kept block nor a void one, so there is no match. Under the clauses as frozen, block 1 voided on all four attempts (the display server listed on the device; the power state 3 before the pre-settle and 0 after) and the kept log records the phase stop, B0 for its lines, with no block kept. A rule about the instrument. The research lead then amended the two clauses (amendment 3) and the pilot restarted at block 1; the pilot's report reads SPEED and REFLECT as NOWAVE, not B0.",
+ "verdict": "p0: 4 voided blocks pass one third of 10 planned: phase stops (B0 for its lines)"
+}

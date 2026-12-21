@@ -1,0 +1,65 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.phantom_unstaked",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "Unstaked: with the phantom term (Delta-epsilon = 0.3) at p = 0.15 the fully flavoured limit lies below the unflavoured one and the intermediate curve dips below both, with f up to 1.30 at K = 300.",
+ "about": {
+  "what": "model",
+  "name": "the phantom-term curves"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. Exploratory curves at Delta-epsilon = 0.3, p in {0.15, 0.5}, K in {30, 300}; the stake gave them no band. The report concludes the intermediate extremum appears with phantom terms too.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 60"
+    }
+   },
+   "how": "the report says: one, and the intermediate curve dips below both (f up to 1.30 at K=300). The intermediate"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8b3c3145c3468fd256a414633a88aef6ae998ea40212eda4add68ac24805e74a"
+    },
+    "at": "conformance/baryo/t5/arms.log, lines 28-31"
+   },
+   "how": "the kept file arms.log, first on record in ca2c8cba"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "81f965999c306654aaa092c3fe3e210cde545921502753ce2beab8314039a17c"
+    },
+    "at": "conformance/baryo/t5/verdicts.json, key phantom"
+   },
+   "how": "the kept file verdicts.json, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "largest f at p = 0.15, K = 300, Delta-epsilon = 0.3",
+   "value": "1.3021054102266507",
+   "unit": "f"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.three_families1.plant_gc2_substep",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:37:02-06:00",
+ "harvested": "2026-12-18",
+ "says": "Plant gc2-substep is convicted: with one sub-step left at its original size the designed frames no longer equal the record's at 3k, and 9 of 27 translations stay exact.",
+ "about": {
+  "what": "instrument",
+  "name": "GC2's plant"
+ },
+ "when": "THREE-FAMILIES-1 (campaign 36), run record first committed 2026-12-07T01:37:02-06:00, read under the stake frozen 2026-12-06 with amendment 1 in force (three_families_prefreeze/STAKE_PASS3.md governs where it differs) and the rulings on the instrument's twelve points, all three committed before the instrument and before any result. Exact arithmetic for arms L, A and C; f64 for arm B and the node census. Gates and read were run again whole at 2026-12-07T03:45:00-06:00 after a print-only change to GA3's message; the version cited is that second one, and the two differ only in the source digest lines and GA3's message. Gates run of the instrument examples/three_families1.rs (source fnv64 7aecdb1dc092d2f0). A planted fault; CONVICTED means the gate turned red under it.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/GATES.txt",
+     "at": "line 25"
+    }
+   },
+   "how": "the report says: PLANT gc2-substep   gate GC2     CONVICTED (gate red)  (one sub-step left at its original size must break the 27 translations): designed frames = record frames at 3k on 40 points: false; exact translations by (2pi/3)n: 9 of 27"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6739f4b18279c9190ee97c50a2bfc69362183aeb183cc4659e7f6ec9148aa205"
+    },
+    "at": "CIRISAI/CIRISHolon a00e0fe21d135e7351bf150fb42af96d8d70af24 conformance/unify/three_families1/GATES.txt"
+   },
+   "how": "the kept run text, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "translations still exact under the plant",
+   "value": "9",
+   "unit": "translations",
+   "out_of": "27"
+  }
+ ],
+ "native": {
+  "id": "THREE-FAMILIES-1 gates",
+  "label": "run text"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.gc1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T03:45:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Gate GC1 is green and its plant gc1-rho2 is convicted: |O_h| = 48 with 8 elements of order 3, and |D_6h| = 24 with 2 of order 3.",
+ "about": {
+  "what": "instrument",
+  "name": "THREE-FAMILIES-1's gate GC1, as KEYSTONE-1 reads it"
+ },
+ "when": "KEYSTONE-1 (campaign 129): no run of its own. It reads THREE-FAMILIES-1's records (conformance/unify/three_families1/GATES.txt and READ.txt at a00e0fe2) and MOVING-READ-1's (conformance/omega/moving_read1_runs/ at 0c74eddc) against a stake frozen at eb0beede, 2026-12-06T21:09:03-06:00. THREE-FAMILIES-1's run on the designed beat U(3k), gates and read rerun whole at a00e0fe2 after a print-only change to GA3's message; its first record is a3d102f6, 2026-12-07T01:37:02-06:00. ",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c4fd0be4d122526db9abc5143b849d4e737f02f6",
+     "path": "conformance/unify/KEYSTONE1_READ.md",
+     "at": "line 15"
+    }
+   },
+   "how": "the report says: | GC1 green, plant convicted | `|O_h| = 48` (8 of order 3), `|D_6h| = 24` (2 of order 3); plant gc1-rho2 convicted | yes |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6739f4b18279c9190ee97c50a2bfc69362183aeb183cc4659e7f6ec9148aa205"
+    },
+    "at": "conformance/unify/three_families1/GATES.txt at a00e0fe2, line 11"
+   },
+   "how": "the kept gates log prints: GATE GC1   [C] GREEN  |O_h| = 48 (8 of order 3); |D_6h| = 24 (2 of order 3)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "order of O_h",
+   "value": "48",
+   "unit": "elements"
+  },
+  {
+   "name": "elements of order 3 in O_h",
+   "value": "8",
+   "unit": "elements"
+  },
+  {
+   "name": "order of D_6h",
+   "value": "24",
+   "unit": "elements"
+  },
+  {
+   "name": "elements of order 3 in D_6h",
+   "value": "2",
+   "unit": "elements"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "reading"
+ }
+}

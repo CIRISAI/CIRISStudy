@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.rereads_before_amend8.vs.ruling_order_no_reread",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.rereads_before_amend8"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "dba4015cf0e04b112da04db693aadbebe126264f",
+   "path": "conformance/omega/ONE_READ1_RULING_ORDER.md",
+   "at": "The ruling"
+  }
+ },
+ "clause": "The lead session's ruling on the order: no reread",
+ "expected": "No reread. Complete what amendment 7 asked for now, disclose the order, and the reads count only if every one of those checks comes out as required.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "dba4015cf0e04b112da04db693aadbebe126264f",
+    "path": "conformance/omega/ONE_READ1_RULING_ORDER.md",
+    "at": "the ruling, committed alone 2026-12-09T11:32:42-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6195389b4341d982b5b8868665eba2d418c81b58",
+    "path": "conformance/omega/one_read1/TS_REREAD.md",
+    "at": "the rereads' commit, 2026-12-09T12:04:18-06:00; the ruling's commit is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "verdict": "TS's rows were read a second and a third time",
+ "why": "The ruling stood when the rows were read again. Amendment 8 says the rereads were made on the research lead's question 'Why no reread?', and replaced the ruling's sentence afterwards (item 3). The ruling is the lead session's and says the research lead may overrule it; no overruling is on record before the rereads."
+}

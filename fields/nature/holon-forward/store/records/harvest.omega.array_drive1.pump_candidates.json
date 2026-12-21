@@ -1,0 +1,82 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.pump_candidates",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:59:09-06:00",
+ "harvested": "2026-12-18",
+ "says": "On the reader's statistic (the clock's mean series, the line at half the drive over its floor) two steps stand above the candidate mark of 3.52: 6.73 Hz at 4.1 floors and 8.00 Hz at 3.7. The reader does not yet compute amendment 9's own statistic, the median over sensors.",
+ "about": {
+  "what": "world",
+  "name": "the card's SM clock under a switched load"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 9's sweep D9, first band, on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: arm ALL (an injector at full strength on the odd SM of each of 36 pairs, a sensor on the even SM), square-wave drive from 1 to 64 Hz at 8 steps an octave, 49 driven steps and 5 with no drive, 6 s a step after a 2 s pre-settle; every step starts at 72 C, every step is a clock void (kept by amendment 9), the card's power limit enforced at 55 W with throttle bits 0x24 at each start; amendments 9 to 11 in force. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. The statistic has median 0.83 and median absolute deviation 0.54 over the 30 driven steps from 5.19 Hz up that have a floor at half the drive.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 87"
+    }
+   },
+   "how": "the report says: the drive (those from `5.19 Hz` up), and two steps stand above `3.52`: `6.73 Hz` (4.1 floors) and `8.00 Hz` (3.7)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 88"
+    }
+   },
+   "how": "the report says: Amendment 9's own statistic is the median over sensors on any series; the reader does not compute it yet"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4abda23a98472852677d20fa979a86699f9284404c3b7aa69d69d8a5484b26d9"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/pump/d9_all_b1/sweep_read.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at d94a51b0"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "candidate mark",
+   "value": "3.52",
+   "unit": "floors"
+  },
+  {
+   "name": "half line at the 6.73 Hz drive",
+   "value": "4.1",
+   "unit": "floors"
+  },
+  {
+   "name": "half line at the 8.00 Hz drive",
+   "value": "3.7",
+   "unit": "floors"
+  },
+  {
+   "name": "median of the statistic",
+   "value": "0.83",
+   "unit": "floors"
+  },
+  {
+   "name": "its median absolute deviation",
+   "value": "0.54",
+   "unit": "floors"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.plan_reading_if_a3_kill",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The plan said that a kill of A2s by a slope at or above zero, or of A3 by kappa90 above a third of the BDR edge, means the BDR \"κ ≈ W\" reading is right and the framework's reading is wrong.",
+ "about": {
+  "what": "record",
+  "name": "what the T5 plan said each answer would mean"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. From the plan's section \"What each answer means\", as vendored. The report says the plan was frozen before the arms ran; git cannot show that order, since one commit first holds the plan and the result. The A3 arm's own kill line says the same in other words: kappa90 above the BDR/3 line fires, that is kills, the \"crossover far below κ≈W\" reading. A3 was killed in that way, on one row of fifteen (p = 0.15, K = 10). A2s was not: its slopes were negative and in band.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PREREG.md",
+     "at": "line 128"
+    }
+   },
+   "how": "the report says:   scale, falling slowly with K. KILL (A2s slope ≥ 0 or A3 above BDR/3): the BDR \"κ ≈ W\" reading"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PREREG.md",
+     "at": "line 129"
+    }
+   },
+   "how": "the report says:   is right and ours is wrong."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PREREG.md",
+     "at": "line 114"
+    }
+   },
+   "how": "the report says: Kill: any row out of band; κ90 above the BDR/3 line fires the \"crossover far below κ≈W\" reading."
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.g_nu_ref",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "NU-DOSE-1's G-REF read green with its plant convicted: 32 of 32 B_m are bit-equal to the referee on each of three blocks, and the plant a = (1, 1, 0) differs at 31 of 32 on each.",
+ "about": {
+  "what": "instrument",
+  "name": "HAND-CARRIER-1 read 1's instrument: gate NU-DOSE-1 G-REF"
+ },
+ "when": "HAND-CARRIER-1 read 1 (stake frozen at 6845c609, GANTT B4a, campaign 44): KEPT-READ-1's hand-written WebAssembly fork fork.wasm 3b92a917 with host hc1.mjs and Rust referee kr1ref, on one Mac mini (arm64, macOS 26.5.1, Node v26.3.0), each job under nice -n 19. Run twice, at 2026-12-18T16:22 -0600 on instrument 262655ca (host hc1.mjs 77130890) and at 18:15 -0600 on 36de5adb (host 0a1de8db); the two logs are byte-equal (one sha256). Unreviewed: the results file records no review of itself.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5587c3464c033390bba1f221781a7956c372f7616cd8356aed81d0628d808108"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/nu_ref.txt at 0727a166; the same bytes as conformance/unify/hand_carrier1_runs/read1/logs/nu_ref.txt at e5c77981"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5587c3464c033390bba1f221781a7956c372f7616cd8356aed81d0628d808108"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/nu_ref.txt at 0727a166"
+   },
+   "how": "the plant a = (1, 1, 0) differs at 31 of 32 on each block"
+  }
+ ],
+ "wrong_if": "The committed log differs from this, or on a rerun at 36de5adb a B_m differs from the referee in a bit, or the plant passes.",
+ "numbers": [
+  {
+   "name": "B_m bit-equal on each of three blocks",
+   "value": "32",
+   "unit": "matrices",
+   "out_of": "32"
+  },
+  {
+   "name": "B_m at which the plant differs",
+   "value": "31",
+   "unit": "matrices",
+   "out_of": "32"
+  }
+ ],
+ "native": {
+  "id": "HAND-CARRIER-1 read 1, NU-DOSE-1 G-REF"
+ }
+}

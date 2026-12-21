@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.t5.a3_upper_edge.vs.a3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.t5.a3_upper_edge"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+   "path": "conformance/baryo/t5/PREREG.md",
+   "at": "lines 96-114, and lines 126-129 for what the plan said the answer would mean"
+  }
+ },
+ "clause": "A3, upper edge against the BDR criterion (15 rows)",
+ "expected": "On each of 15 rows at Delta-epsilon = 0, kappa90 over the prediction ln10*kappa0 is between 0.4 and 2.5, and kappa90 is at or below a third of the BDR edge 2W(z_B(pK)). Kill: any row out of band; kappa90 above the BDR/3 line fires the \"crossover far below κ≈W\" reading. The plan's meaning of that kill, stated in advance: the BDR \"κ ≈ W\" reading is right and the framework's is wrong.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/PREREG.md",
+    "at": "the stake, first on record 2026-11-23T20:58:06-06:00 in the same commit as the result; git log --all shows this one commit touching conformance/baryo/t5, on every branch"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/RESULTS.md",
+    "at": "line 6: the report's own account, \"frozen 2026-11-16T03:38:53Z before run_arms.py existed\"; the result, first on record 2026-11-23T20:58:06-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/PROVENANCE.md",
+    "at": "lines 32-35: the hashes do NOT show the freeze came before the arms; that rests on the source's statement and file times, with no commit"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 15,
+  "finished": 15
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "unclear",
+ "verdict": "KILL",
+ "why": "Sealed unknown: the stake and the result first appear in one commit (ca2c8cba), so git history shows no order. The report says the plan was frozen on 2026-11-16T03:38:53Z before the runner existed and the audit read ADMISSIBLE; the provenance note says no commit stands behind that. The row p = 0.15, K = 10 has kappa90 = 2.13 above its limit 1.87 (ratio 1.97, inside the ratio band); the other 14 rows pass both parts. The rule is conjunctive, so the arm is missed, and the report scores it KILL. Effect unclear, re-judged on 2026-12-18 after a second reader's objection to 'found': kappa90 was below the BDR edge itself on all 15 rows (at most 0.38 of it) and below a third of it on 14, but the plan drew the line at a third and said in advance that a row above it fires the \"crossover far below κ≈W\" reading and means the BDR reading is right and the framework's wrong. By the plan's own terms the kill takes the effect away; by the 14 rows it was seen. The report does not apply the plan's meaning: it puts the row down to weak washout (pK = 1.5), an explanation written after the result, and elsewhere says A3 'beat' the BDR criterion in 14/15 rows. A killed conjunctive arm is not a partial finding."
+}

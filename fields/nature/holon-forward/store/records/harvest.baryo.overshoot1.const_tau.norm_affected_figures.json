@@ -1,0 +1,122 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.norm_affected_figures",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-29T22:48:17-06:00",
+ "harvested": "2026-12-18",
+ "says": "Halved to the per-decay value, the banked ranges become A_max 0.002 to 0.0125 (banked 0.004 to 0.025), n_obs 2.9e4 to 2.0e5 (banked 5.8e4 to 4.0e5) and T* 6.6e15 to 1.73e16 GeV (banked 4.7e15 to 1.22e16 GeV); the T* range is scaled, not rerun.",
+ "about": {
+  "what": "record",
+  "name": "the banked figures that double"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Not a stake: the report calls it an answer from the code. The banked record is TWO_SECTOR_WALK.md (first on record at c559b344, 2026-11-29T18:37:56-06:00) and src/two_sector.rs. Ranges over the 9 (K, p) rows of the banked table 3. A and n scale as 2 to 1 and T by the square root of 2. Added to the report at 82d23b70, seven minutes after its first commit.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "82d23b7075f44f50c45b3356d1266dc0d451c493",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 67"
+    }
+   },
+   "how": "the report says: | T* | 4.7e15 to 1.22e16 GeV | 6.6e15 to 1.73e16 GeV (scaled, not rerun) |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "82d23b7075f44f50c45b3356d1266dc0d451c493",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 65"
+    }
+   },
+   "how": "the report says: | A_max, range over the 9 (K, p) rows | 0.004 to 0.025 | 0.002 to 0.0125 |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "82d23b7075f44f50c45b3356d1266dc0d451c493",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 66"
+    }
+   },
+   "how": "the report says: | n_obs | 5.8e4 to 4.0e5 | 2.9e4 to 2.0e5 |"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "A_max per decay, low end",
+   "value": "0.002",
+   "unit": "net per decay times n"
+  },
+  {
+   "name": "A_max per decay, high end",
+   "value": "0.0125",
+   "unit": "net per decay times n"
+  },
+  {
+   "name": "A_max as banked, low end",
+   "value": "0.004",
+   "unit": "net per decay times n"
+  },
+  {
+   "name": "A_max as banked, high end",
+   "value": "0.025",
+   "unit": "net per decay times n"
+  },
+  {
+   "name": "n_obs per decay, low end",
+   "value": "29000",
+   "unit": "frames"
+  },
+  {
+   "name": "n_obs per decay, high end",
+   "value": "200000",
+   "unit": "frames"
+  },
+  {
+   "name": "n_obs as banked, low end",
+   "value": "58000",
+   "unit": "frames"
+  },
+  {
+   "name": "n_obs as banked, high end",
+   "value": "400000",
+   "unit": "frames"
+  },
+  {
+   "name": "T* per decay, low end",
+   "value": "6600000000000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "T* per decay, high end",
+   "value": "17300000000000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "T* as banked, low end",
+   "value": "4700000000000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "T* as banked, high end",
+   "value": "12200000000000000",
+   "unit": "GeV"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "normalisation finding"
+ }
+}

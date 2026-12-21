@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a13_line_g.vs.amend13",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.dsb_line_g"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cd4e87bb05196063779bc56e05060af2fb38590f",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND13.md",
+   "at": "line 60"
+  }
+ },
+ "clause": "amendment 13 section 4, line G: what skip costs in the chip's own time",
+ "expected": "G-HALF: the whole path skipped is crossed in 0.65 or less of the undriven cycles (derived: 0.50 to 0.65).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cd4e87bb05196063779bc56e05060af2fb38590f",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND13.md",
+    "at": "the rule's commit, 2026-12-09T15:29:41-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f10d89d4449df14f887214f582b0c35315735e05",
+    "path": "conformance/omega/array_drive1/w3/a13/captures.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:56:47-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 15,
+  "finished": 15
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "why": "0.523 to 0.550, median 0.550. The edges 0.65 and 0.90 came from amendment 8's cost record. The same ratios on the global timer were read with a script that is not in the repository. Discovery: counts as zero. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps."
+}

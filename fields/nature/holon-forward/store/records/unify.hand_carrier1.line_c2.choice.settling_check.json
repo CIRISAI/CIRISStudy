@@ -1,0 +1,41 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.line_c2.choice.settling_check",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18T20:07:18-06:00",
+ "says": "Whether F(t) settles to Fbar is checked through B = 1 - M^T M: its null space C_1, then the chain C_(k+1) = the part of C_k that M carries into C_k, down to U, the fixed set with the lasting oscillations. The fixed part of U must have dimension p exactly, and w_per = ||P_U rho_0||^2 - Fbar is printed for each member; where w_per > z_per SOONER reads NOT-READ. It is done by the symmetric eigen-solver and the chain, not by the eigenvalues of Psi, and at 0.946455 only.",
+ "about": {
+  "what": "instrument",
+  "name": "LINE-C2's settling check"
+ },
+ "when": "Draft 2 of the stake at 7989bd81 (a local commit on the study's branch, not pushed): not frozen, no instrument code written, no run made. Draft 1 (fc6a9da7) was attacked by two readers; the mended text has been read by no one but its author. The stake's reason: a non-symmetric eigen-solver of 4,096 is more new code. z_per is derived for the first step of the chain only (Weyl's 2 e_M + r_B and Wedin with the printed gap); later steps are underived, their gaps printed. Settling at 1/3 and 1 is carried by result 4, not measured. The check is new in draft 2 and unreviewed.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 3, Whether F(t) settles; section 5, The settling check; section 13, hole 1.9"
+    }
+   },
+   "how": "reading the draft stake"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.line_c2.proof.level_free_of_strength"
+   },
+   "how": "carries U from 0.946455 to 1/3 and 1"
+  }
+ ],
+ "native": {
+  "id": "HAND_CARRIER1_LINEC2_STAKE.md",
+  "label": "section 3, Whether F(t) settles; section 5, The settling check; section 13, hole 1.9"
+ }
+}

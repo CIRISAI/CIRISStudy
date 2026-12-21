@@ -1,0 +1,72 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.epoch_normalisation_after_stake",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report computes the epoch as n_M = 0.0096 |A_phys| / 6.1e-10 with A_phys the banked-normalisation A halved, a normalisation it adopts in the same report.",
+ "about": {
+  "what": "record",
+  "name": "the normalisation of the epoch against the stake's"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Written 2026-12-18 after a second reader's objection was taken back to the report. This departs from the stake's stated normalisation. The stake's section 'Consequence to be computed (and how)' asks for n_M = 0.0096 |A_tau| / 6.1e-10 with A_tau the limit of n_M times the net per decay from the two-sector walk, 'maximised over a 61-point kappa grid (0.05 to 50) at each (K, p) as the banked TABLE 3 did', reported next to the banked 5.8e4 to 4.0e5 and 4.7e15 to 1.22e16 GeV, which are in the full-source normalisation. The halving was adopted after the stake, in the report's normalisation finding, and the stake was not amended (git log --all shows one commit for it). The report says it halves but not that this departs from the stake. In the stake's normalisation the fixed-duration maxima would be n = 1.11e5 and T = 8.8e15 GeV at K = 10 and n = 5.1e4 and T = 1.31e16 GeV at K = 46 (this harvest's arithmetic, check_numbers.py: n doubles, T falls by the square root of 2); the report prints 5.56e4, 1.25e16, 2.55e4 and 1.85e16.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 63"
+    }
+   },
+   "how": "the report says: `n_M = 0.0096 |A_phys| / 6.1e-10`, `n_M` = frames per Hubble time at z = 1, i.e. at `T = M`, the heavy neutrino"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 65"
+    }
+   },
+   "how": "the report says: banked-normalisation A halved here"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 59"
+    }
+   },
+   "how": "the report says: The banked record is unchanged; everything below uses the halved (physical) normalisation, `A_phys = A_banked/2`."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a087e648acf189303985781bd1052263a1c45b4e",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+     "at": "line 98"
+    }
+   },
+   "how": "the stake says: TABLE 3 did (magnitude, sign printed), `n_M = 0.0096 |A_tau| / 6.1e-10`."
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "epoch"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a6_cross.vs.amend6",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.walk_sync_cross"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "04f8f23ff28e37c96ed0785d2104a2058b0e77b0",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND6.md",
+   "at": "line 48"
+  }
+ },
+ "clause": "amendment 6 section 3: the slab's crossing time, predicted in the twin",
+ "expected": "The front moves one cell a tick outside and two a tick across a block that ticks twice, so the crossing time halves for S; the wall reflects a part of the weight (DRIFT-2's plain wall: about the square of the turn; for S2T the record's figures); N and W alone do not give the full factor.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "04f8f23ff28e37c96ed0785d2104a2058b0e77b0",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND6.md",
+    "at": "the rule's commit, 2026-12-07T15:18:51-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8140f0f716a6476113c4408bb04bcf70bb0e46aa",
+    "path": "conformance/omega/array_drive1/discover/walk/batch.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T15:21:23-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 5,
+  "finished": 5
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "why": "The rule's number missed: it says the crossing time halves for S, and the one crossing time reported, on the front past 1e-12, is 128 ticks against 176, a factor of 1.375. Two other parts agree: the hard front moves one cell a tick outside and two inside, and the interior alone (156) and the walls alone (157) fall short of the slab (128). The fourth part has no reading: the rule says the wall reflects a part of the weight, and section 3 lists a reflection read by arm, but WALK_FIRST.md reports no reflected weight; not found yet in walk/batch.log's report or in any other file of this medium. A slab effect on the crossing was seen, so the effect is found. Amendment 7 later says medium W's wall is not a bijection (the total departs from 1 by up to 0.17 in the driven arms) and that its front times stand. Discovery: counts as zero under amendment 2. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps. Here the order of record is tight: amendment 6's commit (04f8f23f, 15:18:51) comes 2 min 32 s before the commit that first holds the result (8140f0f7, 15:21:23), and that same commit is the first to hold the kernel array_walk.cu, the program array-walk1 with its twin, the five SYNC arms, the plants and this report. So the plan was on record first, which is what \"before\" says here; history cannot show that the runs were made after the plan was written."
+}

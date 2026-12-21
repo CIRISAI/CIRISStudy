@@ -1,0 +1,61 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.pk1a",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T18:55:00-06:00",
+ "says": "Under P-K1a, the one-sided routing, G-K1 read RED at the 200 pairs: m1_a left the lattice by 3.165e-1 along the axis and 6.960e-1 across it, against the bar 1e-9. m2_a did not move (6.552e-11 along, 2.035e-11 across).",
+ "about": {
+  "what": "instrument",
+  "name": "plant P-K1a on HAND-9's referee vertices"
+ },
+ "when": "2026-12-18, hand9_gk1 --plant-pk1a --pairs 200 --threads 2 at e51ae414's tree, the CIRISHolon Mac (Apple M4), under nice -n 19 with at most 2 threads, 530 s. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "eefebce128d4730a7ba5a6cea30797fcc764baf01e81b396b5305e9d0354f3c6"
+    },
+    "at": "CIRISAI/CIRISHolon be5dc3575e462d83a4138d45e48bc49a002b6a78 conformance/unify/hand9_runs/gk1_200/gk1_pk1a.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3b5de5975d89cf504176ab56029caf1838e817f789c0ea7a38923d9c134d5c97"
+    },
+    "at": "CIRISAI/CIRISHolon be5dc3575e462d83a4138d45e48bc49a002b6a78 conformance/unify/hand9_runs/gk1_200/gk1_pk1a.err"
+   },
+   "how": "one line a pair"
+  }
+ ],
+ "wrong_if": "A rerun of hand9_gk1 --plant-pk1a at the 200 pairs reads green.",
+ "numbers": [
+  {
+   "name": "m1_a, largest |lattice - referee| / (1 + |m1|), along",
+   "value": "0.3165",
+   "unit": "relative"
+  },
+  {
+   "name": "m1_a, the same, across",
+   "value": "0.6960",
+   "unit": "relative"
+  },
+  {
+   "name": "bar on m1_a",
+   "value": "0.000000001",
+   "unit": "relative"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 P-K1a"
+ }
+}

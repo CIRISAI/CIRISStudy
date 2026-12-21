@@ -1,0 +1,81 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.derived_bars.speed_lane.window_w",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The proposal says HAND-CARRIER-1's line R window w and line B's inner cell are one set on F0: |d| <= B exactly when |lambda - lambda*| <= B / slope, w = 1.932e-4 (1.96e-4 with the rounded 1.21e-5). That holds on the linear model of d between 0.90 and 0.95 alone: with the curvature the ladder shows (d'' = -4.22) the linear lambda* lies up to 4.0e-3 from the true zero, 21 w. Moving the frozen w from 1.96e-4 to 1.932e-4 needs an amendment of HAND-CARRIER-1. A read r within e of d reads ONE-SPEED when |r| + e <= B, a sign when |r| > e, and the error gate is e <= B/2.",
+ "about": {
+  "what": "value",
+  "name": "line R's window w on F0, and the cells of d carried with the read's error"
+ },
+ "when": "A proposal for the research lead on branch lean/derived-bars at af120c07 (from 1fff8951); it edits no stake. Sections 1 to 10 and the Lean carry one review's fixes (c8c1e396), section 11 another's (ac312b7a), and section 12 the review recorded in its Review part; the document names no reviewer. Not ruled by the research lead. DerivedBars.lean is unchecked: Lean is not on this machine. On F0, on dLin between HAND-6's rungs 0.90 and 0.95. Inputs: B (the first conclusion); the slope from HAND-6's two rungs, measured; d'' = -4.22 from three rungs, an estimate and no bound. Lean: window_F0, one_speed_cell, sign_cell, apart_cell, unchecked.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "be8fc29759fd4c209898c6b9d334ae0ac32d83eefeeebe902d5132a7ac6a1ab1"
+    },
+    "at": "conformance/unify/DERIVED_BARS.md at af120c07, section 1, 'The stake already carries B' and 'The cells'"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3bd12258a3435cdb2abe052dafdf804a0508b6166bc3101efd6abeece8cffa50"
+    },
+    "at": "lean/CIRISHolon/DerivedBars.lean at af120c07"
+   },
+   "how": "unchecked; no Lean on this machine"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.derived_bars.speed_lane.bar_b"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.hand6.s0_3"
+   },
+   "how": "lambda* = 0.946455 by linear interpolation between 0.90 and 0.95"
+  }
+ ],
+ "wrong_if": "The Lean check fails on window_F0, or d on F0 is not close to linear between 0.90 and 0.95 as HAND-6's rungs give it.",
+ "numbers": [
+  {
+   "name": "w on F0 with t_hi",
+   "value": "0.0001932",
+   "unit": "strength of the read",
+   "low": "0.0001931",
+   "high": "0.0001934"
+  },
+  {
+   "name": "w on F0 as frozen",
+   "value": "0.000196",
+   "unit": "strength of the read"
+  },
+  {
+   "name": "distance of the linear lambda* from the true zero, at most",
+   "value": "0.004",
+   "unit": "strength of the read"
+  },
+  {
+   "name": "d'' on 0.86 to 0.95",
+   "value": "-4.22",
+   "unit": "price difference per strength squared"
+  }
+ ],
+ "native": {
+  "id": "DERIVED_BARS.md section 1, 'The stake already carries B' and 'The cells'"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.walk_free_race",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T15:21:23-06:00",
+ "harvested": "2026-12-18",
+ "says": "In mode FREE, reading a neighbour's latest publication without waiting breaks the walk from the first tick: 317,671 to 350,499 of 486,400 weights differ from the twin. Over twenty FREE runs an arm, 65.3 % of the weights are wrong with nothing ticking twice (317,714 +- 107) and 72.1 % for the slab (350,543 +- 79).",
+ "about": {
+  "what": "instrument",
+  "name": "medium W (amendment 6) on the card, mode FREE"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 6's medium W: the walk on one NVIDIA GeForce RTX 4090 Laptop GPU, 38 positions of 16 cells (608 cells), coin 45 degrees, source at cell 32, 800 outer ticks, block at positions 14 to 21, far block 30 to 37; kernel built with no fused multiply-add; 2026-12-07. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Amendment 7 later says medium W's wall is not a bijection and that its total departs from 1 by up to 0.17 in the driven arms. Mode FREE: a position reads whatever its neighbour has published without waiting; twenty runs of each arm.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/WALK_FIRST.md",
+     "at": "line 31"
+    }
+   },
+   "how": "the report says: at tick 1, the largest `0.5`); 317,671 to 350,499 of 486,400 weights differ"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/WALK_FIRST.md",
+     "at": "line 42"
+    }
+   },
+   "how": "the report says: | none | 0 | `317,714 +- 107` | 65.3 % |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/WALK_FIRST.md",
+     "at": "line 46"
+    }
+   },
+   "how": "the report says: | the slab | 8 | `350,543 +- 79` | 72.1 % |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f7e4926a96317fa3787f96e2a240e3b34980961cf30ac4eac2b3bc1092200570"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/discover/walk/race_rep.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 514001ca"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3de9b683409d918197a252cbe01029db3c572e5ff165408c0b030e083adca549"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/discover/walk/batch.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 8140f0f7"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "weights wrong, nothing ticking twice",
+   "value": "317714",
+   "unit": "weights",
+   "out_of": "486400",
+   "low": "317607",
+   "high": "317821"
+  },
+  {
+   "name": "share wrong, nothing ticking twice",
+   "value": "65.3",
+   "unit": "%"
+  },
+  {
+   "name": "weights wrong, the slab",
+   "value": "350543",
+   "unit": "weights",
+   "out_of": "486400",
+   "low": "350464",
+   "high": "350622"
+  },
+  {
+   "name": "share wrong, the slab",
+   "value": "72.1",
+   "unit": "%"
+  },
+  {
+   "name": "runs an arm",
+   "value": "20",
+   "unit": "runs"
+  }
+ ]
+}

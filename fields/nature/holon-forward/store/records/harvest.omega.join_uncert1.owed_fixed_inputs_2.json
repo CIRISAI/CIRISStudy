@@ -1,0 +1,95 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.join_uncert1.owed_fixed_inputs_2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "says": "Owed: the uncertainty of the reader's coefficient c, of the exponent p, and of K, v, g*, h and the walk's coefficient, each held fixed in the draws and marked to be opened. Not found yet.",
+ "about": {
+  "what": "record",
+  "name": "the input uncertainties JOIN-UNCERT-1 holds fixed and marks to be opened"
+ },
+ "when": "JOIN-UNCERT-1 (campaign 56), run on record 2026-12-02 under JOIN_UNCERT1_STAKE.md as frozen that day; no amendment on any branch. The sampled model is the power law |A| ~ kappa^0.85 about the banked fixed point n0 = 1.68561e4 of FRAME-JOIN-1 (r0 = 1.92861); the walk is not re-run per draw. SplitMix64 seed 2026120201, 100000 draws. y_tau and d are each drawn at a placeholder 15 % (a bracket from FRAME_JOIN1_STAKE.md, not a measurement), eta at 0.6536 %, H0 at 0.80 % and Omega_Lambda at 1.07 %, independent Gaussians, Planck's correlation of about 0.9 not applied; c, the exponent p, K, v, g* and h are held fixed. One run. The stake's table marks c (line 26), the exponent p (line 28) and K, v, g*, h and the walk's coefficient (line 29) as held fixed with uncertainty to be opened. Its last section says 'It does not open `c`, `H0`, `Omega_Lambda`, the exponent or the walk's own coefficient, and it does not re-run the walk per draw.' That sentence names H0 and Omega_Lambda as not opened, while the same stake's table (line 27) and sampler (line 35) draw them at 0.80 % and 1.07 % and its opening paragraph says they enter the draws; the run printed H0 and Omega_Lambda in no line of their own. This record lists as owed only the inputs the table marks 'to be opened'; H0 and Omega_Lambda are left out of 'says' for that reason, and the stake's two passages are given here as they stand. Planck's correlation of H0 and Omega_Lambda (about 0.9) is not applied in the draws; the stake states that as a condition (line 27) and does not mark it to be opened. Not found yet. Searched on 2026-12-18: git log --all over every path matching join_uncert1, and every mention of JOIN_UNCERT1 at origin/main (fd430a56); THIRD_JOIN1_AMEND2.md cites this stake's table of the reader's inputs, and what that campaign found about c was not read for this harvest. Issues, pull requests and saved sessions were not searched.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/JOIN_UNCERT1_RUN.txt",
+     "at": "line 10"
+    }
+   },
+   "how": "the run text says: c, the exponent, K, v held fixed (first on record at ae08ebdd)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/JOIN_UNCERT1_STAKE.md",
+     "at": "line 26"
+    }
+   },
+   "how": "the stake says: uncertainty to be opened at its source (Garbrecht, Glowna, Schwaller, arXiv:1303.5498); held fixed (first on record at a16a673a)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/JOIN_UNCERT1_STAKE.md",
+     "at": "line 28"
+    }
+   },
+   "how": "the stake says: uncertainty to be opened (unmeasured at washout 2.864); held fixed (first on record at a16a673a)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/JOIN_UNCERT1_STAKE.md",
+     "at": "line 29"
+    }
+   },
+   "how": "the stake says: | `K`, `v`, `g*`, `h`, the walk's coefficient | `2.864`, `174`, `228.75`, `25.1067` | uncertainty to be opened at its source; held fixed | (first on record at a16a673a)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/JOIN_UNCERT1_STAKE.md",
+     "at": "line 63"
+    }
+   },
+   "how": "the stake says: It does not open `c`, `H0`, `Omega_Lambda`, the exponent or the walk's own coefficient, and it does not re-run the walk per draw. (first on record at a16a673a)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c259a84135bbe20508f2f8f31fda77daed404d329936d54749e371671b9efc3b"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/JOIN_UNCERT1_RUN.txt"
+   },
+   "how": "the kept run text, the only log of the run"
+  }
+ ],
+ "native": {
+  "id": "JOIN-UNCERT-1 run text",
+  "label": "run text"
+ }
+}

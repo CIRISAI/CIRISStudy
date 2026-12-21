@@ -1,0 +1,87 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.pred_columns_gap",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T20:24:51-06:00",
+ "harvested": "2026-12-18",
+ "says": "The prediction file's table gives a_pred(512) = -1.702001e-1 and a_pred(1024) = -1.701993e-1 at K = 46, kappa = 0.5, and -8.544983e-2 and -8.544972e-2 at K = 10, kappa = 0.5.",
+ "about": {
+  "what": "record",
+  "name": "the two columns of the prediction file"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Written 2026-12-18 after a second reader's objection was taken back to the report. The same file says, above its table, that the 1024 column 'differs from 512 by at most 5e-7 of its size at kappa <= 0.5'. By this harvest's arithmetic on the table (check_numbers.py) the relative gap at the eight cells with kappa <= 0.5 runs from 1.0e-7 to 4.7e-6: 4.7e-6 at K = 46, kappa = 0.5 and 1.3e-6 at K = 10, kappa = 0.5, and above 5e-7 at six of the eight. The file's sentence and its table disagree by up to a factor of nine; the file does not explain it. At kappa = 1 and 5 the gap is 5.0e-6 to 2.2e-4. All of it is far inside S3b's bars.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8c0632ac26bd0e714ac811f5d95406ae944ed3cd",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
+     "at": "line 20"
+    }
+   },
+   "how": "the prediction file says:    46   0.5000   -1.702001e-1   -1.701993e-1    1.824871e-2    1.824587e-2"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8c0632ac26bd0e714ac811f5d95406ae944ed3cd",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
+     "at": "line 14"
+    }
+   },
+   "how": "the prediction file says:    10   0.5000   -8.544983e-2   -8.544972e-2    1.924487e-1    1.924483e-1"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8c0632ac26bd0e714ac811f5d95406ae944ed3cd",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
+     "at": "line 5"
+    }
+   },
+   "how": "the prediction file says: run. The staked value is the n_ref = 1024 column (it differs from 512 by at most 5e-7 of its size at kappa <= 0.5;"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "a_pred(512), K = 46, kappa = 0.5",
+   "value": "-0.1702001",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred(1024), K = 46, kappa = 0.5",
+   "value": "-0.1701993",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred(512), K = 10, kappa = 0.5",
+   "value": "-0.08544983",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred(1024), K = 10, kappa = 0.5",
+   "value": "-0.08544972",
+   "unit": "ratio"
+  },
+  {
+   "name": "gap the file states for kappa <= 0.5, upper limit",
+   "value": "0.0000005",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "prediction"
+ }
+}

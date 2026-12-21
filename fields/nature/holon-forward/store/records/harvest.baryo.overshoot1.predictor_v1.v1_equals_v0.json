@@ -1,0 +1,72 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v1_equals_v0",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note says v1 equals v0 at p = 0.5 and p = 0.15, where the sudden step never triggered, and changes only the p = 0.3 curves.",
+ "about": {
+  "what": "model",
+  "name": "where v1 differs from v0"
+ },
+ "when": "OVERSHOOT-1 predictor v1 (sudden approximation at the end of the adiabatic era, eps = 1e-3, no fitted parameter), one retrodiction run on T5's fifteen banked curves of the two-flavour pure-reader leptogenesis toy: K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr_flavoured; residual in (ratio minus one), predicted over banked. V1_PLAN.md as frozen at e580caf9, no amendment. v1 was made after the banked curves and v0's residuals were seen, so this is a retrodiction and not a test on fresh points. The note's own table shows one exception at p = 0.5: K = 1000, v0 1.4412 against v1 1.4525 (line 34); the other nine p = 0.5 and p = 0.15 rows agree to 0.0003 or better. Whether the sudden step triggered is not in a kept file: predict_v1.py can collect it (the `info` list, line 46) but the run did not save it. Not found yet; searched retrodiction_v1.json and retrodiction_v1.log.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 51"
+    }
+   },
+   "how": "the report says: v1 equals v0"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 52"
+    }
+   },
+   "how": "the report says: at p = 0.5 and p = 0.15, where the sudden step never triggered; it changes only the p = 0.3 curves."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 34"
+    }
+   },
+   "how": "the report says: | 0.50 | 1000 | 1.5054 | 0.258 | 1.4412 (-13%) | 1.4525 (-10%) | 0.157 |"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "v0 ratio at p = 0.5, K = 1000",
+   "value": "1.4412",
+   "unit": "ratio"
+  },
+  {
+   "name": "v1 ratio at p = 0.5, K = 1000",
+   "value": "1.4525",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

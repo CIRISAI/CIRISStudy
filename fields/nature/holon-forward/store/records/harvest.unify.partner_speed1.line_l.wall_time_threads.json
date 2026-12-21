@@ -1,0 +1,136 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.wall_time_threads",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18T15:40:15-06:00",
+ "harvested": "2026-12-18",
+ "says": "The rate record states the count's wall time on one thread and on two: for 233,247,744 calls 118.5 and 116.3 minutes on one thread and 57.9 and 61.9 on two, and for 270,406,656 calls 137.4 and 134.8 minutes on one thread and 67.1 and 71.7 on two, over its two runs.",
+ "about": {
+  "what": "instrument",
+  "name": "tier PSL, kernel_psl.wasm 0732b654, line L's fork of HAND-8's F3 light tier"
+ },
+ "when": "An extrapolation by the rate host from each 16-second run to the whole count, the scalar's and the links' calls apart; the read itself was not run. kernel_psl.wasm 0732b654, host psl_rate.mjs at 720ed6d5, node v26.3.0, nice 19, Apple M4 with 10 cores (4 performance, 6 efficiency), 2026-12-18 15:38 to 15:39 local; the machine was shared, load average 59 to 62 from other sessions' jobs during every run; 10,000 modes a worker (half the zone at N = 128, half the ball), 52 calls a mode; two runs. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+     "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+     "at": "line 11"
+    }
+   },
+   "how": "the report says: count 233247744 (HAND-6 form (the step-halved line 24 calls a point)): 118.5 min on one thread; 57.9 min on two threads"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+     "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+     "at": "line 12"
+    }
+   },
+   "how": "the report says: count 270406656 (the driver's form (52 calls a point everywhere)): 137.4 min on one thread; 67.1 min on two threads"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+     "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+     "at": "line 18"
+    }
+   },
+   "how": "the report says: count 233247744 (HAND-6 form (the step-halved line 24 calls a point)): 116.3 min on one thread; 61.9 min on two threads"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+     "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+     "at": "line 19"
+    }
+   },
+   "how": "the report says: count 270406656 (the driver's form (52 calls a point everywhere)): 134.8 min on one thread; 71.7 min on two threads"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "47222514fa5210b2380c91db1825a2e2902f2484ecd6904672691ea71a720d31"
+    },
+    "at": "CIRISAI/CIRISHolon 9522f39c72c5879ccd97d7e15c50c781a42ac852 conformance/unify/partner_speed1_runs/L_RATE_kernel.txt"
+   },
+   "how": "the kept log"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.unify.partner_speed1.line_l.rate_loaded"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.unify.partner_speed1.line_l.count"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "one thread, HAND-6's form, run 1",
+   "value": "118.5",
+   "unit": "min"
+  },
+  {
+   "name": "two threads, HAND-6's form, run 1",
+   "value": "57.9",
+   "unit": "min"
+  },
+  {
+   "name": "one thread, the driver's form, run 1",
+   "value": "137.4",
+   "unit": "min"
+  },
+  {
+   "name": "two threads, the driver's form, run 1",
+   "value": "67.1",
+   "unit": "min"
+  },
+  {
+   "name": "one thread, HAND-6's form, run 2",
+   "value": "116.3",
+   "unit": "min"
+  },
+  {
+   "name": "two threads, HAND-6's form, run 2",
+   "value": "61.9",
+   "unit": "min"
+  },
+  {
+   "name": "one thread, the driver's form, run 2",
+   "value": "134.8",
+   "unit": "min"
+  },
+  {
+   "name": "two threads, the driver's form, run 2",
+   "value": "71.7",
+   "unit": "min"
+  }
+ ],
+ "native": {
+  "id": "L_RATE_kernel, the count lines"
+ }
+}

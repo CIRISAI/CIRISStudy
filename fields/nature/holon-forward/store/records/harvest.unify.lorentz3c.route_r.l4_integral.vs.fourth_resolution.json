@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3c.route_r.l4_integral.vs.fourth_resolution",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3c.route_r.l4_integral"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "ac0e4385c4b193e10d1101f5518eee4f0f1d8970",
+   "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+   "at": "The price as counts of the beat: \"It stands or falls on the fourth resolution\""
+  }
+ },
+ "clause": "The counts reading's test at the fourth resolution",
+ "expected": "The reading (a band integral of -(16/9) pi ln 3 = -6.135808) stands or falls on the fourth resolution: the integral between -6.1360 and -6.1356.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ac0e4385c4b193e10d1101f5518eee4f0f1d8970",
+    "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+    "at": "the interval on record at 2026-12-03T21:26:56-06:00; this commit is an ancestor of the result's. Only the order of the two commits is shown"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+    "path": "conformance/unify/lorentz3c_runs/route_r/routeR_L4.txt",
+    "at": "the result's first commit on any branch, 2026-12-03T22:15:21-06:00. The log carries no start or finish time; it prints 'level 4: 95551488 points, 2549 s'. The commits are 2905 s apart, so the run began no later than 356 s after the interval was committed and may have begun before it; the log cannot show whether the integral had been read when the interval was written"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "unclear",
+ "why": "The integral fell inside the interval set. The interval is 4e-4 wide and was set with levels 2 and 3 seen (the third was -6.13551, 9e-5 outside it); the report itself says the result 'does not yet pin the coefficient to 1e-5', so whether the closed form is there is unclear. Sealed 'before' by commit order alone. The rule is the report author's own test, written into the report after levels 2 and 3 were seen; it is not a rule of campaign 44's stake or of its three amendments."
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3.a1_g7",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T16:19:55-06:00",
+ "harvested": "2026-12-18",
+ "says": "The reversal identity Rv(k) = P(-k)^-1 holds to 4.7e-16 at 20 momenta (test T12).",
+ "about": {
+  "what": "model",
+  "name": "the reversed beat as the inverse of the forward beat at -k"
+ },
+ "when": "LORENTZ-3 (campaigns 44 and 79), stake frozen 2026-12-02. One loop, QED only, Feynman gauge, arm F: the photon on the frame clock, the electron on beat P (beat_list(), three frames with the axes cycled), the lower band of the beat matrix filled. Amendment 1 (2026-12-02): test T12, the walk matrices of beat_list() and beat_rev_list() at 20 fixed k; no loop, so the closed form amendment 2 faulted is not in it. The test also asserts that omega_of of the two lists agrees to 1e-13; the report prints no value for that.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND1.md",
+     "at": "line 14"
+    }
+   },
+   "how": "the report says: | G7 | T12: `Rv(k) = P(-k)^{-1}` at 20 `k` | `4.7e-16` | (first on record at ddd84329, 2026-12-02T16:19:55-06:00)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "largest |Rv(k) - P(-k)^-1|",
+   "value": "0.00000000000000047",
+   "unit": "max-norm"
+  },
+  {
+   "name": "momenta tested",
+   "value": "20",
+   "unit": "points"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3",
+  "label": "report"
+ }
+}

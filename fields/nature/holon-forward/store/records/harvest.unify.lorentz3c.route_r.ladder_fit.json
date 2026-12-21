@@ -1,0 +1,76 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.ladder_fit",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T20:31:46-06:00",
+ "harvested": "2026-12-18",
+ "says": "A fit X + a mu ln(1/mu) + c mu to the off-stake ladder gives X = 0.02049 from the first three points and 0.02094 from the last three, with a = -0.16.",
+ "about": {
+  "what": "world",
+  "name": "the off-stake ladder's extrapolation to mu = 0"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. Three-point exact fits on four off-stake regulators; the report gives one value of a for both.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 73"
+    }
+   },
+   "how": "the report says: A fit `X + a mu ln(1 / mu) + c mu` gives `X = 0.02049` from the first three and `0.02094` from the last three (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 75"
+    }
+   },
+   "how": "the report says: with `a = -0.16`. Amendment 3's S12 wrote the coefficient as `+0.60`; it stands as staked and is read on (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8392117a4f4e4e9b53579914cf02990df8367cd83bc732810905ceae247186ff"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/route_r/routeR_ladder_check.txt"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "X, first three points",
+   "value": "0.02049",
+   "unit": "per unit of the coupling"
+  },
+  {
+   "name": "X, last three points",
+   "value": "0.02094",
+   "unit": "per unit of the coupling"
+  },
+  {
+   "name": "a",
+   "value": "-0.16",
+   "unit": "coefficient of mu ln(1/mu)"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C route R read",
+  "label": "report"
+ }
+}

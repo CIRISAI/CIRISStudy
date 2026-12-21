@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3.a1_alias_reading",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-02T16:19:55-06:00",
+ "harvested": "2026-12-18",
+ "says": "Amendment 1 reads the aliased surface as showing no growth in the integrand at mu = 0.05.",
+ "about": {
+  "what": "model",
+  "name": "the loop integrand on the aliased surface of beat P"
+ },
+ "when": "LORENTZ-3 (campaigns 44 and 79), stake frozen 2026-12-02. One loop, QED only, Feynman gauge, arm F: the photon on the frame clock, the electron on beat P (beat_list(), three frames with the axes cycled), the lower band of the beat matrix filled. Amendment 1 (2026-12-02): pointwise tests T9 to T15 of tests/lorentz3.rs at fixed points, no integral. On the three-frame lists these readings used the first closed form, which amendment 2 then found faulty there and ordered rerun; the rerun values are not found yet (searched 2026-12-18: the four LORENTZ3 documents and lorentz3_runs/ on every branch). One regulator, mu = 0.05, and two points on one direction (T15: 3.51 at the crossing, 3.22 beside it); no second mu was read. T15 is among the readings amendment 2 orders rerun. Amendment 3 later reports the surface mean doubling as mu halves.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND1.md",
+     "at": "line 38"
+    }
+   },
+   "how": "the report says: The aliased surface shows no growth in the integrand at `mu = 0.05` (first on record at ddd84329, 2026-12-02T16:19:55-06:00)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.unify.lorentz3.a1_alias_pointwise"
+   }
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3",
+  "label": "report"
+ }
+}

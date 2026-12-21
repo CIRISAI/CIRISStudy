@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.local_host_reading",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-09-19T09:24:02-05:00",
+ "harvested": "2026-12-18",
+ "says": "The report concludes that the local run's narrower lead (means 0.56 to 0.77) is the host's doing, and gives that as the reason the venue is in the record.",
+ "about": {
+  "what": "instrument",
+  "name": "bake-off venue, local host against CI runner"
+ },
+ "when": "Written with both runs on record. The report compares two hosts on the same circuits and seeds; no run separates the host from other differences between the two runs (the build, the CPU).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01095861a2c9eab24735ea86af6e125080e67e73",
+     "path": "conformance/qasm/QASM_SUITE.md",
+     "at": "line 51"
+    }
+   },
+   "how": "the report says: draw's. The local host's narrower lead (0.56–0.77) is the host, which is why the venue is"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.qasm.bakeoff.s1_local"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.qasm.bakeoff.s1_ci"
+   }
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "local_host_reading"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.join_uncert1.bracket_factor",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report gives the inputs' bracket as a factor 1.67.",
+ "about": {
+  "what": "model",
+  "name": "the one-sigma factor on r from the placeholder bracket"
+ },
+ "when": "JOIN-UNCERT-1 (campaign 56), run on record 2026-12-02 under JOIN_UNCERT1_STAKE.md as frozen that day; no amendment on any branch. The sampled model is the power law |A| ~ kappa^0.85 about the banked fixed point n0 = 1.68561e4 of FRAME-JOIN-1 (r0 = 1.92861); the walk is not re-run per draw. SplitMix64 seed 2026120201, 100000 draws. y_tau and d are each drawn at a placeholder 15 % (a bracket from FRAME_JOIN1_STAKE.md, not a measurement), eta at 0.6536 %, H0 at 0.80 % and Omega_Lambda at 1.07 %, independent Gaussians, Planck's correlation of about 0.9 not applied; c, the exponent p, K, v, g* and h are held fixed. One run. The report is ARITH1_RESULTS.md, shared with ARITH-1 and UNCERT-TABLE-1. Not found yet in this run's text, which prints widths of ln r (sampled 0.5190, linear 0.5147) and no factor. UNCERT_TABLE1_RUN.txt line 103 prints 'a factor 1.673 at one sigma' for a width of ln r of 0.5145. The figure is not in JOIN_UNCERT1_RUN.txt. Searched on 2026-12-18: that run text, the stake, ARITH1_RESULTS.md and UNCERT_TABLE1_RUN.txt at origin/main, and git log --all over every path matching join_uncert1 (one commit each for the stake, the instrument and the run text). Issues, pull requests and saved sessions were not searched.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/ARITH1_RESULTS.md",
+     "at": "line 16"
+    }
+   },
+   "how": "the report says: and the inputs' bracket is a factor `1.67`. (first on record at ae08ebdd)"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 103"
+    }
+   },
+   "how": "UNCERT-TABLE-1's run text prints: width of ln r 0.5145, a factor 1.673 at one sigma (total 0.5146); sampled in JOIN_UNCERT1"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "the inputs' bracket",
+   "value": "1.67",
+   "unit": "factor on r at one sigma"
+  }
+ ],
+ "native": {
+  "id": "JOIN-UNCERT-1 report",
+  "label": "report"
+ }
+}

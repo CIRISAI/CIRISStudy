@@ -23,6 +23,16 @@
       "type": "object", "additionalProperties": false, "required": ["alg", "value"],
       "properties": {"alg": {"const": "sha-256"}, "value": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
     },
+    "place": {
+      "type": "object", "additionalProperties": false, "required": ["place"],
+      "properties": {"place": {
+        "type": "object", "additionalProperties": false, "required": ["repo", "commit", "path"],
+        "properties": {
+          "repo": {"$ref": "#/$defs/text"},
+          "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "path": {"$ref": "#/$defs/text"},
+          "at": {"$ref": "#/$defs/text"}}}}
+    },
     "ref": {
       "oneOf": [
         {"type": "object", "additionalProperties": false, "required": ["record"],
@@ -31,20 +41,13 @@
          "properties": {"row": {"$ref": "#/$defs/digest"}}},
         {"type": "object", "additionalProperties": false, "required": ["file"],
          "properties": {"file": {"$ref": "#/$defs/digest"}, "at": {"$ref": "#/$defs/text"}}},
-        {"type": "object", "additionalProperties": false, "required": ["place"],
-         "properties": {"place": {
-           "type": "object", "additionalProperties": false, "required": ["repo", "commit", "path"],
-           "properties": {
-             "repo": {"$ref": "#/$defs/text"},
-             "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-             "path": {"$ref": "#/$defs/text"},
-             "at": {"$ref": "#/$defs/text"}}}}}
+        {"$ref": "#/$defs/place"}
       ]
     },
     "ground": {
       "type": "object", "additionalProperties": false, "required": ["role", "ref"],
       "properties": {
-        "role": {"enum": ["proof", "run", "source", "control", "rests_on", "case_of", "mentions"]},
+        "role": {"enum": ["proof", "run", "replay", "source", "control", "rests_on", "case_of", "mentions"]},
         "ref": {"$ref": "#/$defs/ref"},
         "how": {"$ref": "#/$defs/text"}
       }
@@ -67,6 +70,50 @@
         "joint": {"enum": ["single", "held", "nothing", "not_measured"]},
         "shown": {"$ref": "#/$defs/text"},
         "kept_from": {"$ref": "#/$defs/text"}
+      }
+    },
+    "owed": {
+      "type": "object", "additionalProperties": false,
+      "required": ["what", "confirms", "kills", "group", "registered", "state"],
+      "properties": {
+        "what": {"$ref": "#/$defs/text"},
+        "confirms": {"$ref": "#/$defs/text"},
+        "kills": {"$ref": "#/$defs/text"},
+        "group": {"type": "array", "minItems": 1, "uniqueItems": true,
+                  "items": {"enum": ["math", "computation", "measurement"]}},
+        "registered": {"oneOf": [
+          {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ref"}},
+          {"$ref": "#/$defs/missing"}]},
+        "state": {"enum": ["open", "registered", "read"]}
+      }
+    },
+    "paper": {
+      "type": "object", "additionalProperties": false, "required": ["ref", "number", "mark"],
+      "properties": {
+        "ref": {"$ref": "#/$defs/ref"},
+        "number": {"$ref": "#/$defs/text"},
+        "mark": {"oneOf": [
+          {"enum": ["proved", "computed", "replayed", "paper", "ruled", "open"]},
+          {"$ref": "#/$defs/missing"}]}
+      }
+    },
+    "reading": {
+      "type": "object", "additionalProperties": false, "required": ["by", "model", "verdict", "ref"],
+      "properties": {
+        "by": {"$ref": "#/$defs/text"},
+        "model": {"oneOf": [{"$ref": "#/$defs/text"}, {"$ref": "#/$defs/missing"}]},
+        "verdict": {"enum": ["freeze", "fix_first", "redraft", "do_not_run"]},
+        "ref": {"oneOf": [{"$ref": "#/$defs/ref"}, {"$ref": "#/$defs/missing"}]}
+      }
+    },
+    "freeze": {
+      "type": "object", "additionalProperties": false, "required": ["freeze", "audit", "reads"],
+      "properties": {
+        "freeze": {"$ref": "#/$defs/place"},
+        "audit": {"oneOf": [{"$ref": "#/$defs/ref"}, {"$ref": "#/$defs/missing"}]},
+        "reads": {"oneOf": [
+          {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/reading"}},
+          {"$ref": "#/$defs/missing"}]}
       }
     },
     "statement": {
@@ -92,6 +139,9 @@
         "strength": {"enum": ["proved", "measured", "open", "wager"]},
         "grounds": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ground"}},
         "wrong_if": {"$ref": "#/$defs/text"},
+        "decided_by": {"$ref": "#/$defs/text"},
+        "owed": {"$ref": "#/$defs/owed"},
+        "paper": {"$ref": "#/$defs/paper"},
         "numbers": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/number"}},
         "reads": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/read"}},
         "lesson": {
@@ -119,7 +169,9 @@
         "expected": {"$ref": "#/$defs/text"},
         "chance": {"oneOf": [{"$ref": "#/$defs/chance"}, {"$ref": "#/$defs/missing"}]},
         "sealed": {"enum": ["before", "after", "unknown"]},
-        "sealed_by": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ref"}},
+        "sealed_by": {"oneOf": [
+          {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ref"}},
+          {"$ref": "#/$defs/freeze"}]},
         "runs": {"oneOf": [
           {"type": "object", "additionalProperties": false, "required": ["planned", "finished"],
            "properties": {"planned": {"type": "integer", "minimum": 1}, "finished": {"type": "integer", "minimum": 0}}},
@@ -140,7 +192,7 @@
         "id": {"$ref": "#/$defs/id"},
         "author": {"$ref": "#/$defs/text"},
         "from": {"$ref": "#/$defs/ref"},
-        "relation": {"enum": ["tests", "supports", "contradicts", "qualifies", "corrects", "repeats", "same_evidence", "led_to", "part_of", "spoils", "credits", "related"]},
+        "relation": {"enum": ["tests", "supports", "contradicts", "qualifies", "corrects", "repeats", "same_evidence", "led_to", "part_of", "spoils", "credits", "replaces", "related"]},
         "to": {"$ref": "#/$defs/ref"},
         "because": {"$ref": "#/$defs/text"},
         "native": {"$ref": "#/$defs/text"}

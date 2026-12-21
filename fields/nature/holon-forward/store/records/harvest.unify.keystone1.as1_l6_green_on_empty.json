@@ -1,0 +1,80 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.as1_l6_green_on_empty",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:44:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "At L = 6, place 0, d = +3 the kept log counts 0 modes off the cone and still prints AS1 (i) as 0.000e0 with '-> true' and AS1 (ii) as inf with '-> true'.",
+ "about": {
+  "what": "instrument",
+  "name": "AS1 (i) and (ii) at L = 6, place 0, d = +3, on a box with no mode off the cone"
+ },
+ "when": "MOVING-READ-1, test (a), AS1 on V-C at L = 6, place 0, d = +3; kept at conformance/omega/moving_read1_runs/read-a.txt, first committed at 47f581a6 (2026-12-07T01:44:07-06:00). This is the kept log's own print, not a sentence of KEYSTONE-1's reading: the reading and amendment 1 say only that the point is printed but empty and decides nothing. The log prints (iii) as 0 of 0, with no verdict word.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "47f581a63400d6ff21a372fe6955075b64abf745",
+     "path": "conformance/omega/moving_read1_runs/read-a.txt",
+     "at": "line 2"
+    }
+   },
+   "how": "the report says: modes off the cone: 0; the plane's class 2 sigma mod 3 = 0"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0671601244280f54327c1ec81468d4442b9346e1649fd7490ad42a1959c31589"
+    },
+    "at": "conformance/omega/moving_read1_runs/read-a.txt at 47f581a6, line 3"
+   },
+   "how": "the kept log prints: AS1 (i): max ||R(F rho F^dag) - F R(rho) F^dag|| / ||rho|| = 0.000e0 (zero bar 3.543e-13) -> true"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0671601244280f54327c1ec81468d4442b9346e1649fd7490ad42a1959c31589"
+    },
+    "at": "conformance/omega/moving_read1_runs/read-a.txt at 47f581a6, line 4"
+   },
+   "how": "and: AS1 (ii): smallest copy-basis off-diagonal |<copy|P_on|copy'>| = inf (f = 8.333333e-2; distinct bar 3.543e-13) -> true"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "modes off the cone at L = 6",
+   "value": "0",
+   "unit": "modes"
+  },
+  {
+   "name": "AS1 (i) residual printed at L = 6",
+   "value": "0",
+   "unit": "relative norm"
+  },
+  {
+   "name": "zero bar and distinct bar",
+   "value": "0.0000000000003543",
+   "unit": "relative norm"
+  },
+  {
+   "name": "f at L = 6",
+   "value": "0.08333333",
+   "unit": "occupancy"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "kept log"
+ }
+}

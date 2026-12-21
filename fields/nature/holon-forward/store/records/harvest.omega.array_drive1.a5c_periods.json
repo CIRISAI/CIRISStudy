@@ -1,0 +1,76 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.a5c_periods",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T13:52:42-06:00",
+ "harvested": "2026-12-18",
+ "says": "Measured on 27 kept trials and 36 pairs, the sensor loop's period is 12.067 wall-timer steps in 22 pairs, 12.092 in 10 pairs and 12.140 in 4 pairs, and the period's spread across the chip is 0.60 % from lowest to highest, not the \"up to about 1.6 %\" amendment 5 wrote from one trial's histogram of bins.",
+ "about": {
+  "what": "instrument",
+  "name": "ARRAY-DRIVE-1 placed timing array (holon-gpu, one sensor kernel per SM)"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 5's correction, 2026-12-07: 27 kept trials of the pilot and 36 pairs, the first 2 s of each capture, the mean sample time of each pair on the wall timer (step 1,024 ns); nothing driven; one NVIDIA GeForce RTX 4090 Laptop GPU.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND5_CORRECTION.md",
+     "at": "line 10"
+    }
+   },
+   "how": "the report says: **`12.067`** (22 pairs, `12,357` to `12,360 ns`), **`12.092`** (10 pairs, `12,382` to `12,386 ns`), **`12.140`** (4 pairs, `12,431 ns`)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND5_CORRECTION.md",
+     "at": "line 12"
+    }
+   },
+   "how": "the report says: **`0.60 %`** from lowest to highest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "loop period, 22 pairs",
+   "value": "12.067",
+   "unit": "wall-timer steps"
+  },
+  {
+   "name": "loop period, 10 pairs",
+   "value": "12.092",
+   "unit": "wall-timer steps"
+  },
+  {
+   "name": "loop period, 4 pairs",
+   "value": "12.140",
+   "unit": "wall-timer steps"
+  },
+  {
+   "name": "spread of the period across the chip",
+   "value": "0.60",
+   "unit": "%"
+  },
+  {
+   "name": "kept trials measured",
+   "value": "27",
+   "unit": "trials"
+  },
+  {
+   "name": "pairs measured",
+   "value": "36",
+   "unit": "pairs"
+  }
+ ]
+}

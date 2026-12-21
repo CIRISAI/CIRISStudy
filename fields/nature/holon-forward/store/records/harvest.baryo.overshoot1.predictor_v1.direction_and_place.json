@@ -1,0 +1,66 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.direction_and_place",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note concludes that the mechanism sentence names the direction of the effect and where it sits.",
+ "about": {
+  "what": "model",
+  "name": "what T5's mechanism sentence gives as a predictor"
+ },
+ "when": "OVERSHOOT-1 predictor v1 (sudden approximation at the end of the adiabatic era, eps = 1e-3, no fitted parameter), one retrodiction run on T5's fifteen banked curves of the two-flavour pure-reader leptogenesis toy: K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr_flavoured; residual in (ratio minus one), predicted over banked. V1_PLAN.md as frozen at e580caf9, no amendment. v1 was made after the banked curves and v0's residuals were seen, so this is a retrodiction and not a test on fresh points. Drawn by the note from v0 and v1 together, after both failed their rule. The plan staked no bar on this: the pass rule (V1_PLAN.md lines 54 to 60) has no clause on it. It is a reading made after the run. It rests on the note's readings of the sign, the K trend and the peak position, each in its own record. About this toy's own curves.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 67"
+    }
+   },
+   "how": "the report says: So the sentence names the direction of the effect and"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 68"
+    }
+   },
+   "how": "the report says: where it sits"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.baryo.overshoot1.predictor_v1.sign_all_14"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.baryo.overshoot1.predictor_v1.k_trend"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.baryo.overshoot1.predictor_v1.peak_position"
+   }
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

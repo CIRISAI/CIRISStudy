@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.predictor_v1.no_flavour_block.vs.blinding",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.no_flavour_block"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+   "path": "conformance/baryo/overshoot1/V1_PLAN.md",
+   "at": "line 67"
+  }
+ },
+ "clause": "the blinding rule, unchanged",
+ "expected": "The blinding rule is unchanged: no flavour-block integration at any staked point or bracketing grid.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+    "path": "conformance/baryo/overshoot1/V1_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+    "path": "conformance/baryo/OVERSHOOT1_NOTE.md"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Sealed before by ancestry: the plan's commit e580caf9 (2026-11-29T14:31:52-06:00) is an ancestor of 521c71a4 (2026-11-29T14:33:07-06:00), the first commit on any branch that holds the note; 75 seconds apart, so the history shows the order of the commits and no more. The note says neither form integrates the flavour block, and that no fresh points were chosen and no staked point was integrated (line 3). The kept scripts hold no integrator call, and no file of fresh points exists on any branch before 2026-11-29T14:47:09-06:00, after the note. So the rule had no staked point to bite on under v1: it is met because nothing was staked, not because a staked point was kept from the integrator. It rests on the note's word for anything run outside the kept files. A rule about the method, so no effect is given."
+}

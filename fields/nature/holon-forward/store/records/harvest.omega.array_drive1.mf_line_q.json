@@ -1,0 +1,121 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.mf_line_q",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Line Q fired Q-EARLY by the staked statistic where Q-NOTHING was predicted: the mean over 5 captures of the far positions' tick before the cone's earliest arrival, the arm less c0, is +0.84 %, +1.03 %, +1.12 % and +1.41 % on the cycle counter against a mark of 0.15 %, and +1.48 to +1.97 % on the global timer against 0.5 %.",
+ "about": {
+  "what": "world",
+  "name": "a slowdown crossing the walk's lockstep chain laid on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 14 (medium W3 with the global timer kept beside the cycle counter) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, source at cell 32, 35 fresh captures (five rounds of seven arms taken in turn) and 40 more (20 with nothing driven, 20 with a block of 8 at two steps a tick); every gate of amendment 13 green on every capture. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line Q: arms k8m2, k8m3, k8m4 and k8m-1 against c0, positions 0 to 19, five captures an arm.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 25"
+    }
+   },
+   "how": "the report says: | **Q, anything ahead of the front** | **Q-EARLY** by the staked statistic; Q-NOTHING was predicted | below |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 38"
+    }
+   },
+   "how": "the report says: `c0`): `+0.84 %` (two steps a tick), `+1.03 %` (three), `+1.12 %` (four) and `+1.41 %` (`-1`) on the cycle counter,"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 39"
+    }
+   },
+   "how": "the report says: against a mark of `0.15 %`; `+1.48` to `+1.97 %` on the global timer, against `0.5 %`. Q-EARLY fires."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "44305f65be210a6c5cae8c3ddaff41b3462dc44a6b1e231db3c5b3e7c910f0cd"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a14/early.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1d61e62b99ba128ca2d571b732a674c08f1313fdf5f53be048eb9bb27986cea0"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a14/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "mean difference, two steps a tick, cycle counter",
+   "value": "0.84",
+   "unit": "% of a tick"
+  },
+  {
+   "name": "mean difference, three steps a tick, cycle counter",
+   "value": "1.03",
+   "unit": "% of a tick"
+  },
+  {
+   "name": "mean difference, four steps a tick, cycle counter",
+   "value": "1.12",
+   "unit": "% of a tick"
+  },
+  {
+   "name": "mean difference, the block at -1, cycle counter",
+   "value": "1.41",
+   "unit": "% of a tick"
+  },
+  {
+   "name": "mark on the cycle counter",
+   "value": "0.15",
+   "unit": "% of a tick"
+  },
+  {
+   "name": "mean difference on the global timer",
+   "value": "1.48",
+   "unit": "% of a tick",
+   "low": "1.48",
+   "high": "1.97"
+  },
+  {
+   "name": "mark on the global timer",
+   "value": "0.5",
+   "unit": "% of a tick"
+  }
+ ],
+ "native": {
+  "id": "Q-EARLY",
+  "label": "by the staked statistic; Q-NOTHING was predicted"
+ }
+}

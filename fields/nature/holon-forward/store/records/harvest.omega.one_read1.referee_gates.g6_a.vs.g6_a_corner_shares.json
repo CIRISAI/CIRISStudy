@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.g6_a.vs.g6_a_corner_shares",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.g6_a"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+   "path": "conformance/omega/ONE_READ1_STAKE.md",
+   "at": "section 6, G6 the spine, checked once"
+  }
+ },
+ "clause": "G6 (a), the corner orbit shares",
+ "expected": "The corner orbit shares from cum in exact Q(sqrt 2) arithmetic are 1/3 and 2/3 at the seven turning corners, EXACT. The row involves no read and is checked once; a red row is an instrument fault.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+    "path": "conformance/omega/ONE_READ1_STAKE.md",
+    "at": "the freeze commit, 2026-12-07T20:46:17-06:00, committed alone before any code"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "aa65b0958b0e471d52621d20900d28eb228dd640",
+    "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+    "at": "the result's first commit on any branch, 2026-12-07T21:10:27-06:00, on omega/one-read1-run; the freeze commit is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "PASS, EXACT"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kernel.wgsl.step1.throughput.vs.throughput",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "kernel.wgsl.step1.throughput"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "2d070881efc2626922f4586a813a10977697806d",
+   "path": "engine/kernel/SPEC_WGSL.md",
+   "at": "section 5, 'Measured beside the gates, deciding nothing'"
+  }
+ },
+ "clause": "Throughput, measured beside the gates",
+ "expected": "Points a second on the GPU with emulated f64, per function, with and without the readback, and the WebAssembly kernel on 1 and 8 threads; no value is staked.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2d070881efc2626922f4586a813a10977697806d",
+    "path": "engine/kernel/SPEC_WGSL.md",
+    "at": "the freeze commit, 2026-12-18T19:01:39-06:00; an ancestor of the run's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "48236d99ce66ab1ee5b8e1b2ea1f164329f30db7",
+    "path": "engine/kernel/wgsl/runs/unit/unit_record.txt",
+    "at": "the result, on record 2026-12-18T19:17:22-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "verdict": "1.91 to 4.79 times one WebAssembly thread; 0.76 to 3.49 times eight",
+ "why": "The contract names the measurement and favours no answer: it 'decides nothing'."
+}

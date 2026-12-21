@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run5.proof.site_walk_not_lone_walkall",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "At the class walkAll, for N = 2 and N = 3 and both signs, the set's kept per-site beat on the walk's cell leaves R different from the lone walker's kept per-site beat carried to each occupant with private readers, on a sector state. Proved, as separate lemmas (section Pass5: site_walk_not_lone_walkAll2, site_walk_not_lone_walkAll3, site_walk_not_lone_walkAll). Route: in the readers' x basis every walkAll read is diagonal (LES_siteReadOne, LES_siteLift), so the kept per-site map is the average over the 8 reader sign patterns chi of uS5(chi)^(xN) rho uS5(chi)^(xN)dagger (keptS_walkBeatS5) and the lone map is the product of one-occupant averages CL5 (loneCarriedS_eq5); the 36 entries of uS5 are computed exactly (u5_s_t). N = 2 witness: P E(f, g) P with f = ((0,0),(0,1)), g = ((1,0),(1,1)), read at x = ((1,1),(2,0)), y = ((0,0),(2,1)); kept minus lone at that entry is 1477/746496 - (71/20736)/sqrt3 (plus) and -4871/248832 + (703/20736)/sqrt3 (minus), nonzero (lin_p_ne: 3a^2 != b^2). N = 3: the same witness with a spectator (2,0) in occupant 0, read after tracing occupant 0 (the one-walker maps are unitary: colU5_uS5, CL5_tr; tr05_KP5, tr05_SP), which scales both sides by 1/9 (sum_tr05_PEP3).",
+ "about": {
+  "what": "model",
+  "name": "LocalState.site_walk_not_lone_walkAll"
+ },
+ "when": "Written 2026-12-19 (shell clock 08:2x -0600; the task text gave 07:00) at the fifth pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, proofs only, class walkAll, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine. Numbers found first in scratch with exact arithmetic in Q(sqrt2, sqrt3, i) (pass5/*.mjs, not an instrument, not committed); the second instrument's output was not used.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8c80113673bf0ccd788c19d90c54d54e9d0403e1",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "site_walk_not_lone_walkAll"
+    }
+   },
+   "how": "elaborated with lake env lean (logs/g1_local.log at 86c42624: 0 errors, 0 sorry); #print axioms gives propext, Classical.choice, Quot.sound only (logs/g2_axioms_LocalState.log); not in CI"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 3, site_walk_not_lone"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

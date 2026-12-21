@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kernel.a5.omitted_bound.result.dstar.vs.stake",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "kernel.a5.omitted_bound.result.dstar"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "d8136186f04cc97e835750979fd012227ae15887",
+   "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+   "at": "stake block, rule.DSTAR; amendment 2 items 3 and 4"
+  }
+ },
+ "clause": "rule.DSTAR: for each L in {12, 18, 24}, the smallest depth d with c(d) (12)^2 <= 1e-6, with enumerated h_j where the guard admits and the admitted candidate's hhat_j elsewhere",
+ "expected": "none favoured",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d8136186f04cc97e835750979fd012227ae15887",
+    "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+    "at": "the freeze commit, 2026-12-19T00:28:01-06:00, committed alone; an ancestor of the run commit 70262ce0"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "203a88c2a8f21f4e402acd2ae2c9f89ab745160d",
+    "path": "conformance/unify/A5_OMITTED_BOUND_AMEND1.md",
+    "at": "amendment 1, committed alone 2026-12-19T00:37:59-06:00, before any read"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ad4f6462d93780f9ef7a526dc1f14880095e4774",
+    "path": "conformance/unify/A5_OMITTED_BOUND_AMEND2.md",
+    "at": "amendment 2, committed alone 2026-12-19T00:52:53-06:00, before any read"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 2
+ },
+ "state": "scored",
+ "verdict": "COMPLETE-ONLY at L = 12, 18 and 24 (no d below the complete depth 19 meets 1e-6)",
+ "effect": "none",
+ "why": "The stake favoured none of NOT-READ, UNEVALUABLE-AT-d, COMPLETE-ONLY, DSTAR-d. No profile past depth 1 had been run before this read, so DSTAR's numbers were first seen here and the comparison is sealed before; the depth-1 row it starts from is the record's (stake section 11). Effect none: no depth below 19 that meets release was found under K2."
+}

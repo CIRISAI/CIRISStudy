@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3c.route_r.not_run.vs.s9",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3c.route_r.not_run"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "d000d9934187a882068c248104238223a7111569",
+   "path": "conformance/unify/LORENTZ3C_AMEND2.md",
+   "at": "section 3, S9"
+  }
+ },
+ "clause": "S9, alike",
+ "expected": "Its three x_j(Wb) are alike.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d000d9934187a882068c248104238223a7111569",
+    "path": "conformance/unify/LORENTZ3C_AMEND2.md",
+    "at": "the rule on record at 2026-12-03T19:42:40-06:00; no result is on any branch, so the order of rule and result cannot be shown yet"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a57d1a6c91f111afcff87c5a97eee175994de7fc",
+    "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+    "at": "arm F's value by route R (line 12) and an off-stake ladder on F (lines 66 to 76) are on record in the report from 2026-12-03T20:31:46-06:00: after the rule, which is an ancestor, and before any ladder result. The rule is ahead of what was seen; its reading is no longer blind"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "not_run",
+ "why": "The regulator ladder on the GPU lane was not run when this report was read, and no ladder result was found on any branch on 2026-12-18. Route R's value is not the ladder's reading, which is what this rule is about. Blindness is lost. Since the rule was staked this report has seen arm F: route R gave X_F = 0.02051 with the three axes equal to 6e-9, and a CPU ladder on F at mu = 0.1, 0.05, 0.025 and 0.0125, off the staked regulators, gave delta_j on the three axes, fitted X = 0.02049 and 0.02094, and a = -0.16. Whenever the lane's ladder is run, this rule can no longer be read blind. The report does not say so. Amendment 3 fixed S11's bar for either route finishing first ('Either route may finish first; this bar is fixed before either is seen'); this rule has no such clause. The rule was staked '(alike; blind)'."
+}

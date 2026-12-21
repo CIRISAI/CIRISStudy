@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.no_stance_edit_r2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report says the result licenses no Stance edit: it is a credited calibration plus one model-scoped post-hoc feature, and none of it was rule-6 support except A2 and A2s, which it calls confirmed advance predictions on a model.",
+ "about": {
+  "what": "record",
+  "name": "what T5 does not license"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The third item of the report's section \"What this does not license\". \"Rule-6 support\" is the report's own category and the exception for A2 and A2s is made under it; the T5 folder does not state rule 6 (searched: the 24 files at ca2c8cba, where line 130 of RESULTS.md is the only mention). \"Advance\" rests on the report's own account of the freeze; git cannot show the order.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 129"
+    }
+   },
+   "how": "the report says: - A Stance edit. This is a credited calibration plus one model-scoped post-hoc feature, and"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 130"
+    }
+   },
+   "how": "the report says:   none of it was rule-6 support except A2/A2s, which are confirmed advance predictions on a"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.arith_plants",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T19:13:17-06:00",
+ "says": "Each of G-W-ARITH's 12 plants turned the gate red on the operations it names, in the certified run: PA-TIE (add 43,436, sub 43,170, mul 952, div 41, fma 5,206, convert_i64_s 4,767 cases differ), PA-FTZ (add 49,271, mul 101,086, div 101,188, fma 95,195), PA-STICKY at round_wide's jam (add 349, sub 368, mul 846, fma 1,011), PA-DIV 232,486, PA-SQRT 183,280, PA-ZERO (add 8,651, sub 8,719), PA-NEAR 7,912, PA-FMA 347,385, PA-TRUNC 2, PA-I64 1,238,550, PA-SHIFT (shl 21,900, shr_u 21,841, shr_s 21,633) and PA-CMP 1.",
+ "about": {
+  "what": "instrument",
+  "name": "G-W-ARITH's plants in copies of f64e.wgsl"
+ },
+ "when": "2026-12-18, one Apple M4 (10-core GPU, Metal, macOS 26.5.1), Dawn in Node (npm webgpu 0.6.2, Node v26.3.0); binary64 emulated in u32 arithmetic (f64e.wgsl d4e377e4). Plants as amendment 1 left them: PA-STICKY moved to round_wide's jam and PA-SHIFT named on the three shifts only. Full set sizes (scale 1). The contract had one adversarial review before its freeze; no review of the runs or of WGSL_RESULTS.md is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0b214c933491950ac73b78e0eadc6d98b5f97fa5b34b97c5388905587f446b91"
+    },
+    "at": "CIRISAI/CIRISHolon db6de6a4839aed8aa67766384671293bb175b97f engine/kernel/wgsl/runs/arith/arith_record.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7088b091acbf4273abb1ed1f4f62da6df417c1bd9966b1adb8fef5dd04ba855a"
+    },
+    "at": "CIRISAI/CIRISHolon db6de6a4839aed8aa67766384671293bb175b97f engine/kernel/wgsl/runs/arith/arith_record.json"
+   }
+  }
+ ],
+ "wrong_if": "A replay of gate_arith.mjs --plants shows a plant with 0 differing cases on an operation it names.",
+ "numbers": [
+  {
+   "name": "plants convicted",
+   "value": "12",
+   "unit": "plants",
+   "out_of": "12"
+  },
+  {
+   "name": "PA-STICKY, add",
+   "value": "349",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-STICKY, sub",
+   "value": "368",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-STICKY, mul",
+   "value": "846",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-STICKY, fma",
+   "value": "1011",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-SHIFT, i64.shl",
+   "value": "21900",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-CMP, f64.lt",
+   "value": "1",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-TRUNC, i32.trunc_f64_s",
+   "value": "2",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-DIV, f64.div",
+   "value": "232486",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-SQRT, f64.sqrt",
+   "value": "183280",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-NEAR, f64.nearest",
+   "value": "7912",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-FMA, fma",
+   "value": "347385",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-I64, i64.mul",
+   "value": "1238550",
+   "unit": "cases"
+  }
+ ],
+ "native": {
+  "id": "G-W-ARITH plants"
+ }
+}

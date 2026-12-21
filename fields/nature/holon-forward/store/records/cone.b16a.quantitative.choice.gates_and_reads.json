@@ -1,0 +1,33 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "cone.b16a.quantitative.choice.gates_and_reads",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "Gates are on the instrument and reads are on the outcome: a red gate G0 to G7 makes every rule read NOT-DECIDED, and a gate never turns red because the staked statement fails. Five rules are staked (MAIN, ZERO, JOINT, NEED, TIGHT), each with exactly one answer and an expected one, and no chances.",
+ "about": {
+  "what": "method",
+  "name": "CONE-WITHIN's rules: how gates and reads are kept apart"
+ },
+ "when": "Written 2026-12-18 from draft 2 of the stake (commit a44d861b, local, not pushed), mended after three reader reports on draft 1. The draft is not frozen and no person has reviewed it; draft 2 has been read by no one but its author. No Lean is written, nothing is built or run, and every rule reads NOT-DECIDED. Expected: MAIN PROVED-AS-STATED, ZERO ZERO-RECOVERED, JOINT JOINT-AS-STATED, NEED ALL-NEEDED, TIGHT TIGHT-BUT-REFL. Chance is missing on every answer: the research lead rules no chances on this lane. MAIN reads REFUTED before PROVED-ADDED; the added kinds are K2 to K5 (K1 retired). The expected answers of MAIN, NEED and TIGHT are not blind: three readers and the author worked them by hand before any run.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a44d861bcff4e8825a47fdacf2321cbddb3b2e81",
+     "path": "conformance/unify/B16A_CONE_THEOREM_STAKE.md",
+     "at": "section 4 and the stake block"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "B16A_CONE_THEOREM_STAKE.md",
+  "label": "DRAFT 2, not frozen"
+ }
+}

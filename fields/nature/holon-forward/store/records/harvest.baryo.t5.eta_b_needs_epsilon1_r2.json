@@ -1,0 +1,87 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.eta_b_needs_epsilon1_r2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "To reach eta_B = 6.1e-10 at K = 10 the model needs epsilon1 of about 2.0e-6, which by the Davidson-Ibarra bound needs M1 of at least about 2e10 GeV.",
+ "about": {
+  "what": "world",
+  "name": "what eta_B would require of the inputs"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. Arithmetic in the report from eta_B = 0.96e-2 * epsilon1 * kappa_f (BDR eq. 14), with kappa_f = 0.032 at K = 10 unflavoured from this model and the Planck anchor 6.12 +/- 0.04 e-10. epsilon1 is an input: nothing here predicts it. Before any flavour factor, which is recorded apart.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 113"
+    }
+   },
+   "how": "the report says: η_B ≈ 0.96×10⁻² ε1 κ_f (BDR eq. 14). In this model κ_f = Tr N_f, which is 0.032 at K=10 and"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 114"
+    }
+   },
+   "how": "the report says: 0.0020 at K=100 unflavoured. At K=10, η_B needs ε1 ≈ 2.0×10⁻⁶. The Davidson–Ibarra bound"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 115"
+    }
+   },
+   "how": "the report says: ε1 ≤ 3M1 m_atm/(16π v²) ≈ 9.9×10⁻¹⁷ M1/GeV then needs M1 ≳ 2×10¹⁰ GeV. The flavour factor"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "epsilon1 needed at K = 10",
+   "value": "0.000002",
+   "unit": "CP asymmetry"
+  },
+  {
+   "name": "M1 needed, lower bound",
+   "value": "20000000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "kappa_f at K = 10, unflavoured",
+   "value": "0.032",
+   "unit": "efficiency"
+  },
+  {
+   "name": "kappa_f at K = 100, unflavoured",
+   "value": "0.0020",
+   "unit": "efficiency"
+  },
+  {
+   "name": "eta_B anchor (Planck)",
+   "value": "0.000000000612",
+   "unit": "baryon-to-photon ratio"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

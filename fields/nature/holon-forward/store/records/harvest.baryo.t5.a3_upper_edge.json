@@ -1,0 +1,103 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.a3_upper_edge",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "Arm A3: kappa90 over its prediction ln10*kappa0 was 0.49 to 1.97 on the 15 rows, inside 0.4 to 2.5. kappa90 over the BDR edge was 0.008 to 0.16 on 14 rows, but 0.38 at p = 0.15, K = 10, where kappa90 = 2.13 is above the staked limit 1.87 (a third of the edge). The report scores the arm KILL on that one row.",
+ "about": {
+  "what": "model",
+  "name": "upper edge kappa90 of the flavour crossover against the Blanchet-Di Bari-Raffelt criterion"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. A3 rows: Delta-epsilon = 0, p in {0.5, 0.3, 0.15} x K in {10, 30, 100, 300, 1000}; each row needs both the ratio band and kappa90 at or below 2W(z_B(pK))/3. Conjunctive rule: one row out kills the arm. The failing row has the tau flavour in weak washout (pK = 1.5). The report says the plan was frozen first; git cannot show it.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 34"
+    }
+   },
+   "how": "the report says: ratios 0.49–1.97; κ90/BDR edge 0.008–0.16, except p=0.15, K=10: 0.38 (κ90 = 2.13 > 1.87) | **KILL** (one row; weak-flavour pK = 1.5) |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23671656641b4937614ccf3bb8f81bff179257693a3d016c1f34cc19cafb367c"
+    },
+    "at": "conformance/baryo/t5/analyze.log, lines 4 and 21-35"
+   },
+   "how": "the kept file analyze.log, first on record in ca2c8cba"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "81f965999c306654aaa092c3fe3e210cde545921502753ce2beab8314039a17c"
+    },
+    "at": "conformance/baryo/t5/verdicts.json, key A3"
+   },
+   "how": "the kept file verdicts.json, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "kappa90 / prediction, smallest of 15 rows",
+   "value": "0.4943",
+   "unit": "ratio",
+   "low": "0.4",
+   "high": "2.5"
+  },
+  {
+   "name": "kappa90 / prediction, largest of 15 rows (p = 0.15, K = 10)",
+   "value": "1.9672",
+   "unit": "ratio",
+   "low": "0.4",
+   "high": "2.5"
+  },
+  {
+   "name": "kappa90 at p = 0.15, K = 10",
+   "value": "2.1258263496412986",
+   "unit": "kappa",
+   "high": "1.8710041002969298"
+  },
+  {
+   "name": "kappa90 / BDR edge at p = 0.15, K = 10",
+   "value": "0.3787",
+   "unit": "ratio",
+   "high": "0.3333"
+  },
+  {
+   "name": "kappa90 / BDR edge, largest of the other 14 rows",
+   "value": "0.1555",
+   "unit": "ratio",
+   "high": "0.3333"
+  },
+  {
+   "name": "kappa90 / BDR edge, smallest row",
+   "value": "0.0081",
+   "unit": "ratio"
+  },
+  {
+   "name": "rows in band",
+   "value": "14",
+   "unit": "rows",
+   "out_of": "15"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

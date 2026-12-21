@@ -1,0 +1,31 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "credits.2026_12.mathlib_pin",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The repository pins Mathlib at rev 4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84 (lean/lakefile.toml; lake-manifest.json gives inputRev v4.14.0, toolchain leanprover/lean4:v4.14.0). No Mathlib checkout is on disk: no lean/.lake under any CIRISHolon checkout or worktree on this Mac, so whether the pinned revision holds a trapezoidal-rule file was not searched.",
+ "about": {
+  "what": "instrument",
+  "name": "Mathlib pin of CIRISHolon's Lean project, and its checkout on this Mac"
+ },
+ "when": "Read by code on 2026-12-18 at commit c31d4eb3444a86db10d7e6a80ffaa52f8aea7600 of branch study/forward-b4a on this Mac (the new box). Nothing downloaded.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d0b5c26f5674c5e116c155b8990fac63370cdd2922bd5c885f419ef929dee0ee"
+    },
+    "at": "study/forward/credits.2026_12/sources/mathlib_pin_check.txt, committed with this record on branch study/forward-b4a"
+   },
+   "how": "the commands and their output"
+  }
+ ],
+ "wrong_if": "lean/lakefile.toml or lean/lake-manifest.json at that commit names another Mathlib rev, or a lean/.lake/packages/mathlib checkout exists in a CIRISHolon worktree on this Mac."
+}

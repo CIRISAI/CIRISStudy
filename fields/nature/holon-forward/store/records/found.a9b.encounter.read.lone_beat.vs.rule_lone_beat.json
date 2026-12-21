@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "found.a9b.encounter.read.lone_beat.vs.rule_lone_beat",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "found.a9b.encounter.read.lone_beat"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "0b8194346062e55f405bee1e14f44e1060a8cf94",
+   "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+   "at": "the stake block, rule.LONE-BEAT.expected and .answers"
+  }
+ },
+ "clause": "rule.LONE-BEAT.answers: NOT-READ | CONTROL-BROKEN (C-INERT broken) | INSTRUMENT-COULD-NOT-ANSWER | KEPT-NEEDED-BOTH (F NONZERO and K NONZERO) | KEPT-NEEDED-FRESH-ONLY (F NONZERO, K Z2) | KEPT-NEEDED-FRAME-ONLY (F Z2, K NONZERO) | KEPT-NOT-NEEDED (F Z2 and K Z2)",
+ "expected": "KEPT-NEEDED-BOTH, from values SEEN before the draft (HAND-9's gates on the momentum carrier: gk4 3.6036e-5 to 8.489e-2 at the per-hop read, pk4 1.6e-32 to 7.6e-32 once a frame, gk5 plant 0.758873 fresh per hop); not a prediction; every comparison of this rule is sealed after",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane (the stake's chance line)"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0b8194346062e55f405bee1e14f44e1060a8cf94",
+    "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+    "at": "the freeze commit, committed alone, 2026-12-19T10:24:30-06:00; the runs were made 10:54 to 11:22 -06:00 and the read 11:33 -06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "KEPT-NEEDED-BOTH",
+ "why": "Sealed after by the stake's own words: the expectation was formed from values seen before the freeze (HAND-9's gates), so the stake declares every comparison of this rule sealed after, though the freeze commit precedes the runs."
+}

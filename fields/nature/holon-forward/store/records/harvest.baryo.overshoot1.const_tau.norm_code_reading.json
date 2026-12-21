@@ -1,0 +1,36 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.norm_code_reading",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "Reading src/two_sector.rs, the report finds that each sector is driven by the full source g, while net_per_decay divides the difference of the two sectors by the total decays Sum g with the washout off.",
+ "about": {
+  "what": "instrument",
+  "name": "how two_sector.rs sources the two sectors and divides the net"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Not a stake: the report calls it an answer from the code. The banked record is TWO_SECTOR_WALK.md (first on record at c559b344, 2026-11-29T18:37:56-06:00) and src/two_sector.rs. An audit of the code by its line numbers at the time of the report (7224fcf1).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 45"
+    }
+   },
+   "how": "the report says: In `src/two_sector.rs`, `sector_walk` adds `t.sv[k]` to each sector (lines 115 to 118): each sector is driven by the FULL source `g` (modelling choice 1, lines 35 to 36). `net_per_decay` (line 168) divides `Tr n_L - Tr n_Lbar` by `t.decays`"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "normalisation finding"
+ }
+}

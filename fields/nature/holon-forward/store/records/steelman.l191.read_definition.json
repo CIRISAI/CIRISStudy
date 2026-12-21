@@ -1,0 +1,41 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l191.read_definition",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "says": "The read is R_n(e) = e I + (1 - e) n n^T on the flavour vector, keeping the part along n and the share e across; the class is every such read over all axes and strengths.",
+ "about": {
+  "what": "model",
+  "name": "the read R_n(e) on the flavour vector"
+ },
+ "when": "The along-axis part is kept exactly for a unit axis (dot n n = 1).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 196"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Read.lean",
+     "at": "def read, line 67"
+    }
+   },
+   "how": "Lean definition; read_across (79) and dot_read (85) give the two parts"
+  }
+ ]
+}

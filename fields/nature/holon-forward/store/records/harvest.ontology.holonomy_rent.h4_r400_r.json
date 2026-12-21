@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.ontology.holonomy_rent.h4_r400_r",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-07-27T21:15:04-05:00",
+ "harvested": "2026-12-18",
+ "says": "At R = 400, the top of the staked grid, R-POL's fidelity read 0.952. The report says the pre-registered convergence test caught it: fidelity failed the less-than-1 % test there and so could not be quoted as a plateau, which it gives as the only reason the depth extension was run; it calls the 0.952 a transient.",
+ "about": {
+  "what": "instrument",
+  "name": "R-POL's fidelity at the top of HOLONOMY-RENT's staked grid"
+ },
+ "when": "CIRISOntology, maintained-holonomy campaign (HOLONOMY-RENT), stake frozen at 3ae9c9b on 2026-07-27, report on record 2026-07-27. One model connection: the predecessor's homogeneous emergence-map connection, d = 64, seed 20260522, complex128; dephasing at full framework strength every rung, a separate repair of weight q after every step. R-POL, continuous dosing, q = 0.0345. The stake writes its convergence test (6.5) for the gain G(R,q) only; putting the same bar on fidelity is the report's own step and no staked gate.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISOntology",
+     "commit": "6a65ecc961a3da6166e22fc128ae4ef96a07b589",
+     "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+     "at": "line 220, 221, 222, 223"
+    }
+   },
+   "how": "The report was first on record at 8f04a32c065c4f187c99abe691ccda78e3dca86e (2026-07-27T21:15:04-05:00); it is read here at 6a65ecc961a3da6166e22fc128ae4ef96a07b589, which changed only the C-NORM paragraph."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISOntology",
+     "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+     "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+     "at": "line 335"
+    }
+   },
+   "how": "the stake, frozen 2026-07-27T20:54:50-05:00"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "42b0610d9b6f276e356f8f5d56bb20f95edc1af27499c7a93fab74efd0cedaa8"
+    },
+    "at": "CIRISAI/CIRISOntology 8f04a32c065c4f187c99abe691ccda78e3dca86e scratchpad/holonomy_rent_results.json arms['R-POL|cont|q=0.0345']"
+   },
+   "how": "fidelity 0.987958, 0.985132, 0.980897, 0.968668, 0.952121 at R = 100, 150, 200, 300, 400"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "R-POL fidelity at R = 400, q = 0.0345",
+   "value": "0.952",
+   "unit": "fidelity"
+  },
+  {
+   "name": "convergence bar",
+   "value": "1",
+   "unit": "% relative change"
+  }
+ ]
+}

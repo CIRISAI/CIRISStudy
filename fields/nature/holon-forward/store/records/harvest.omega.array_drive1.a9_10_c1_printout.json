@@ -1,0 +1,63 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.a9_10_c1_printout",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "method",
+ "found": "2026-12-09T15:51:23-06:00",
+ "harvested": "2026-12-18",
+ "says": "Amendment 10's header says it was committed before any of its steps is read, but the capture was printing each step's summary to its log as it ran: when amendment 10 was committed, steps 0 to 6 had been printed, among them the 6.727 Hz step (its half line at 4.2 floors) and the 20.749 Hz step (0.2 floors). The author says the log had not been opened and that the amendment should have said the printout was running.",
+ "about": {
+  "what": "record",
+  "name": "ARRAY_DRIVE1_AMEND10.md, what was on disk at its commit"
+ },
+ "when": "ARRAY-DRIVE-1 amendments 9 and 10, correction 1, committed alone on 2026-12-09 after an independent review of the pump sweep (five reviewers, each checked by a second) read amendments 9 to 11 against the code, the capture logs and the data.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND9_10_CORRECTION1.md",
+     "at": "line 21"
+    }
+   },
+   "how": "the report says: Its header says it was committed \"before any of its steps is read\". The capture was printing each step's summary"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND9_10_CORRECTION1.md",
+     "at": "line 22"
+    }
+   },
+   "how": "the report says: When amendment 10 was committed, steps 0 to 6 had been printed, among them the `6.727 Hz`"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND9_10_CORRECTION1.md",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: log; the amendment should have said the printout was running"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "steps printed when amendment 10 was committed",
+   "value": "7",
+   "unit": "steps"
+  }
+ ]
+}

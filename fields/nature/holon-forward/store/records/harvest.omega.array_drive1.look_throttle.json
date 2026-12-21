@@ -1,0 +1,88 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.look_throttle",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T11:52:21-06:00",
+ "harvested": "2026-12-18",
+ "says": "In the throttled trials the common mode carries a line at 1 to 1.5 Hz, 18 to 24 times the median line: the thermal slowdown switching on and off. It set at 87 C, after the temperature rose from 74 to 87 C in twelve minutes of back-to-back blocks.",
+ "about": {
+  "what": "instrument",
+  "name": "the card's thermal slowdown under the 76 sensor loops"
+ },
+ "when": "ARRAY-DRIVE-1, a look (not a read) at trials outside or before the pilot's commit, on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven, the source's 100 ms pulse, sensors read on the wall timer; made 2026-12-07 on the research lead's request. It decides no line and sets no floor. Blocks 1 to 9; the card at 70 C idle before the first block, the 76 sensor loops drawing 63 to 73 W.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 32"
+    }
+   },
+   "how": "the report says: In the throttled trials the common mode carries a line at 1 to 1.5 Hz, 18 to 24 times"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: the temperature rose from 74 to 87 C in twelve minutes"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 25"
+    }
+   },
+   "how": "the report says: At 87 C the thermal slowdown flag set"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f8aa7b87f0006286a97fe2a07c6f7785ec81b6a5711320b195ef987131a4fae9"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/void_look/throttle.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 9b5a6225"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "line frequency",
+   "value": "1",
+   "unit": "Hz",
+   "low": "1",
+   "high": "1.5"
+  },
+  {
+   "name": "line over the median line",
+   "value": "18",
+   "unit": "times",
+   "low": "18",
+   "high": "24"
+  },
+  {
+   "name": "temperature at which the slowdown set",
+   "value": "87",
+   "unit": "C"
+  }
+ ]
+}

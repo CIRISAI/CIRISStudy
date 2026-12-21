@@ -1,0 +1,74 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state.choice.reader_types",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The plan places the reader by ReaderPlace with three values, and gives it bits in the state only for factorKept (V -> Bool, one kept bit per site); for outsideFresh and for occupant the reader's type is PUnit, and Mode has no reader slot.",
+ "about": {
+  "what": "method",
+  "name": "LOCAL-STATE-1 draft 1: ReaderPlace and ReaderBits"
+ },
+ "when": "Draft 1 of the stake LOCAL-STATE-1 at commit 658e11b1 (local, not pushed, not frozen): no Lean written, no run made, reviewed by no person. Three readers who had not seen the plan each said redraft (step 4 of this run) and the author agrees; the draft is recorded here as it stands, not mended. Not forced by a proof. Hole, checked against stake lines 132-135: under 'occupant' the reader has the fresh reader's type, so it is absent from the state while gate G4 and plant P9 pass it; M-READER-LEFT-OUT is repeated under the name of its fix and is not discharged. One kept bit per site, not one per walker, was chosen silently: ReadStack's kept reader is one reader across the beat (ReadStack.lean:1-17, taken as generated, not re-checked), and whether a bit shared by 2 or 3 occupants is whole after 3 frames is stated nowhere. The redraft owes a typed occupant reader counted in N, and per-site against per-walker kept reader as a listed choice.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "658e11b1246e586cfb3daf6af6f92e2fe00d2fc8",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE.md",
+     "at": "section 3, lines 113-118 (ReaderPlace), 132-139 (ReaderBits, CellIndex)"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4f08990aca462485506c3e68cf65df383f55367b",
+     "path": "conformance/gravity/MISFITS.md",
+     "at": "line 97, M-READER-LEFT-OUT"
+    }
+   },
+   "how": "the misfit row; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l75.thirds_whole_kept_reader"
+   },
+   "how": "the source of the placement factorKept; one reader bit against one walker; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.fresh_reader_kraus"
+   },
+   "how": "cited by the draft for the placement outsideFresh"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.reader_walks_span"
+   },
+   "how": "cited by the draft for the placement occupant"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state.proof.meeting_pair"
+   },
+   "how": "cited by the draft for the placement occupant"
+  }
+ ],
+ "native": {
+  "id": "A9A_LOCAL_STATE_STAKE.md",
+  "label": "DRAFT 1, not frozen, readers say redraft"
+ }
+}

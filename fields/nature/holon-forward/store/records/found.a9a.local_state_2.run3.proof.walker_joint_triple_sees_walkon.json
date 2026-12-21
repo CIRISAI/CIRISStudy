@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run3.proof.walker_joint_triple_sees_walkon",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "At the class walkOn (both signs) JointSeesW holds, with the same two states. Proved, as a separate lemma. The per-walker record is a product form (readersW_piT) whose one-walker coefficient keeps blocks, so on P E_ww P only the diagonal relabellings contribute (readers_PEP); at the entry (false,false,false) to (true,true,true) the record is (1/4) kappa^3 times +1 against -1, kappa = i cos(pi/12) sin(pi/12)/sqrt 3 (Gr_kW_wb).",
+ "about": {
+  "what": "model",
+  "name": "LocalState.walker_joint_triple_sees_walkOn"
+ },
+ "when": "Written 2026-12-19 at the third pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, proofs only, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine. A lemma added after the freeze; it is not a staked statement and does not decide one.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2415432270e6e64140d7f93bbd612c3f79c5ba44",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "walker_joint_triple_sees_walkOn"
+    }
+   },
+   "how": "elaborated here with lake env lean (logs/g1_local.log at 6822c9c6, 0 errors); #print axioms gives propext, Classical.choice, Quot.sound only (logs/g2_axioms_LocalState.log); not in CI"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 3, walker_joint_triple_sees"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

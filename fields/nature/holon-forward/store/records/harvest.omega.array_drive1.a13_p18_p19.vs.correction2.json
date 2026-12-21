@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a13_p18_p19.vs.correction2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.dsb_plants_p18_p19"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a8844fe76e69be627281b2dd88a95dc29d305bcd",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND13_CORRECTION2.md",
+   "at": "line 23"
+  }
+ },
+ "clause": "amendment 13 correction 2: plants P18 and P19, which replace P14 and P15",
+ "expected": "Under P18 (the backward ticks leave out the block's steps) and P19 (the backward ticks hop one cell where the forward ticks hopped two), G-E-RETURN must fail and G-D-BITS must fail.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a8844fe76e69be627281b2dd88a95dc29d305bcd",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND13_CORRECTION2.md",
+    "at": "the rule's commit, 2026-12-09T15:55:09-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). written after the result under the plants as first staked, so sealed after"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f10d89d4449df14f887214f582b0c35315735e05",
+    "path": "conformance/omega/array_drive1/w3/a13_h/captures.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:56:47-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Amended by the session that wrote amendment 13 (correction 2, 2026-12-09; no ruling of the research lead is named) after P14 and P15 were seen to leave G-E-RETURN green, on the grounds that they were derived for the bit gate's sector and not the return gate's. Sealed after that result and before the replacements were built or run; under them the return gate goes red (the weight at the source 0.0053). A rule about the instrument."
+}

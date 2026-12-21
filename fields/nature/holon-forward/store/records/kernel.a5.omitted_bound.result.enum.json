@@ -1,0 +1,200 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.a5.omitted_bound.result.enum",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "For K2, the candidate CLOSED admits, on the 55 (box, j) pairs of the boxes N = 2..7, side 4, 6, 8, 12 under the guard: no hhat_j below lam_lo_j - 1e-9 (55 compared), none below h_j - 1e-9 (54 compared; N = 7 L = 4 j = 4 not compared, pairBasis refuses its preflight), smallest hhat_j - h_j 1.503585096418907, the same in runs 1 and 2: rule ENUM reads ABOVE-ALL.",
+ "about": {
+  "what": "model",
+  "name": "the K2 count bound hhat_j against the enumerated norm h_j on the boxes of stake section 5.1"
+ },
+ "when": "2026-12-19, this Mac (arm64 macOS, Node v26.3.0, Lean 4.14.0 with the pinned Mathlib), kernel_collective_simd.wasm 5c09dbb3; instruments at 70262ce0 (amendment 2 carried at 8b72148a; run flags added at 70262ce0 before any read); stake frozen at d8136186 with amendment 1 (203a88c2) and amendment 2 (ad4f6462). Read runs 1 (forward, reference sample() on 4 workers) and 2 (reversed, 1 worker); run 3 not made, so read \"2 of 3\". Regime: theta = pi/24, Q = -1/3, one beat; held-out boxes N = 3 L = 4, N = 3 L = 8, N = 4 L = 6 at source 0.013, axis N mod 3; A4a at side 12 (S = 6, V = 216), density 1/72, at most 20 labels with the binomial tail. Written by the forward study from its own runs; no person has reviewed the runs, the results file or this record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2a3a65876699a0790a6f64488084de8b097b1c2814f06e6c4183af4a7f1dde5d"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_a5_gates.log"
+   },
+   "how": "G-ENUM rows for K2, run 1"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e54d45308daba9849b0baa18a1101ee0ed9ee01179564dc06321974e9f15a231"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_a5_gates.log"
+   },
+   "how": "G-ENUM rows for K2, run 2 (boxes and rows reversed)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "833a12f05ba78b39c18ef84fc72fe7113b6316de9ec4cbb98b19449b28edbb8c"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/read_answers.log"
+   },
+   "how": "read_answers.mjs over the run 1 and run 2 logs: gates, the rules' quantities, and the agreement of the two runs"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2a3a65876699a0790a6f64488084de8b097b1c2814f06e6c4183af4a7f1dde5d"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_a5_gates.log"
+   },
+   "how": "G-COPY, G-ENUM plants, G-COST, G-SET19, run 1: green, plants convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e54d45308daba9849b0baa18a1101ee0ed9ee01179564dc06321974e9f15a231"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_a5_gates.log"
+   },
+   "how": "the same gates, run 2 (reversed): green, plants convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "29388e981845d4cbd480e8a380bd32a1b6b5087e13d6790ca8bd42dc49cd8429"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_gnorm.log"
+   },
+   "how": "G-NORM on the second instrument labelled_norm.mjs, run 1: (a) 12 of 12, plant convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6a78a7d39466cd11088c5bbecd64a7215df49195fa11d68ee89dd22188fdbaba"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_gnorm.log"
+   },
+   "how": "G-NORM, run 2"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6654d5b84f51e3ab7e179c4a57ec02a31ee685ac0dca0f7144139a9940e07ec8"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_a5_heldout.log"
+   },
+   "how": "G-HELD and G-JOINT, run 1: green, plants convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "574f7d866af416240392a95c1dc33971fd4c1d1fd829d12f80fcb7dc36677512"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_a5_heldout.log"
+   },
+   "how": "G-HELD and G-JOINT, run 2"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3999fa1639feff36d28a777e2cd324463feaefa3cfbaaf6f0c5a796dd31cf20f"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_a4a_profile.log"
+   },
+   "how": "G-REPRO and G-COPY-A4A, run 1: green, plant convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "30d7aa1052eaa822854b86815ea13546d6b2061f7baf78135918c0e38b9f5665"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_a4a_profile.log"
+   },
+   "how": "G-REPRO and G-COPY-A4A, run 2"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6c99656ce99645277d4eacc58b5b747439979eaaf9eca60408ec4267c077ae6a"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_G0.log"
+   },
+   "how": "G0, run 1: twin exit 0, plant exit 1 at RowColHalved.lean:16:60"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f3b6d5be78b49e39d1b71d951f3a4ea39c07bc15ea9417894639a87dff388488"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_G0.log"
+   },
+   "how": "G0, run 2"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s2"
+   },
+   "how": "the enumerated h_j (pairBasis) that hhat_j is compared against are the majorant norms of this bound. Named, not relied on: this fact reports what the runs gave, and a measured fact may not rest on this open record; the tie that carries a change to it here is the rests_on on kernel.a5.omitted_bound.definition.thing, which rests on it. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.definition.thing"
+   },
+   "how": "what hhat_j is, the thing compared."
+  }
+ ],
+ "wrong_if": "A replay at 70262ce0 finds a (box, j) of section 5.1 where K2's hhat_j is below h_j - 1e-9 or below lam_lo_j - 1e-9.",
+ "numbers": [
+  {
+   "name": "(box, j) pairs compared with lam_lo_j",
+   "value": "55",
+   "unit": "pairs"
+  },
+  {
+   "name": "(box, j) pairs compared with h_j",
+   "value": "54",
+   "unit": "pairs",
+   "out_of": "55"
+  },
+  {
+   "name": "pairs with hhat_j below h_j - 1e-9 or lam_lo_j - 1e-9",
+   "value": "0",
+   "unit": "pairs"
+  },
+  {
+   "name": "smallest hhat_j - h_j, K2",
+   "value": "1.503585096418907",
+   "unit": "dimensionless"
+  }
+ ]
+}

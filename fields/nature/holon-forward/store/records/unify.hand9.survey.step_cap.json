@@ -1,0 +1,59 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.survey.step_cap",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18T18:58:09-06:00",
+ "says": "Because the stencil bound at h_max = 2^-10 is 1.065e-3, above the series branch at 1e-3 that no stencil may straddle, the instrument's step cap on forms 9, 10 and 11 is set to 2^-11 in the exterior and in the balls, giving 5.327e-4 and 7.815e-4, margins 1.88 against the polished maximum and 1.28 against the continuum bound. Forms 0, 3 and 5 keep 2^-10. The driver's amendment 5 carries it for the exterior; the balls' step belongs to the node-ball specification, not yet written.",
+ "about": {
+  "what": "method",
+  "name": "the second difference's step on HAND-9's kept forms"
+ },
+ "when": "Amendment 2, section 4, item 6, and SPEC_HAND6_DRIVE_AMEND5 (391ef513), committed alone before its code (5c0c40d2). No line of the driver at forms 9 to 11 is on record; G-ZT at those forms is in untracked logs only. The first draft of amendment 2 had one review, whose fixes are in 1a06cb50; no review of the text as ruled (995854d7) is on record. This harvest's brief called amendment 2 a draft ruled in part and not final; the committed file is titled 'as ruled by the research lead'.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9c4c41f3b3df9d11ced948def4aff5be852b6fcc3b4dae45dbce5b31b8eb0abc"
+    },
+    "at": "CIRISAI/CIRISHolon 995854d75aab1890ddbefb8736e64f696641efd1 conformance/unify/HAND9_AMEND2.md"
+   },
+   "how": "section 4, item 6"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2affd17ccec27788372c5344f89fd82eec73a4b1420dfddf5d5001a15848768d"
+    },
+    "at": "CIRISAI/CIRISHolon 391ef51350f80921f910ee51adc3a930c39d79fb engine/kernel/SPEC_HAND6_DRIVE_AMEND5.md"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand9.survey.stencil"
+   }
+  }
+ ],
+ "wrong_if": "A stencil point of a read at forms 9 to 11 with h_max = 2^-11 has |z| at or above 1e-3, or the continuum bound 3.2010 is exceeded somewhere in the zone.",
+ "numbers": [
+  {
+   "name": "margin against the polished maximum",
+   "value": "1.88",
+   "unit": "ratio"
+  },
+  {
+   "name": "margin against the continuum bound",
+   "value": "1.28",
+   "unit": "ratio"
+  }
+ ]
+}

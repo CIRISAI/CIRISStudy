@@ -1,0 +1,80 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.mr_gates",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T03:45:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Gates G0 to G5 are green with their plants convicted: G0's floor is phi = 3.543173e-15, G1 to G5 are true, and G2's plants read r' = 0.393 and 0.410 against the bar > 0.1 set by MOVING-READ-1's amendment 1.",
+ "about": {
+  "what": "instrument",
+  "name": "MOVING-READ-1's gates G0 to G5, as KEYSTONE-1 reads them"
+ },
+ "when": "KEYSTONE-1 (campaign 129): no run of its own. It reads THREE-FAMILIES-1's records (conformance/unify/three_families1/GATES.txt and READ.txt at a00e0fe2) and MOVING-READ-1's (conformance/omega/moving_read1_runs/ at 0c74eddc) against a stake frozen at eb0beede, 2026-12-06T21:09:03-06:00. Under MOVING-READ-1's amendment 1 (the wrap pair's plane; the plant scale), committed at 9af71d85 (2026-12-07T01:41:27-06:00) after the first gates run, in which G2 was red. KEYSTONE-1's stake says the bars are the frozen stakes' own.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c4fd0be4d122526db9abc5143b849d4e737f02f6",
+     "path": "conformance/unify/KEYSTONE1_READ.md",
+     "at": "line 21"
+    }
+   },
+   "how": "the report says: | G0 to G5 green, plants convicted | G0 floor `phi = 3.543173e-15`; G1 to G5 true; G2's plants at `r' = 0.393` and `0.410` (bar `> 0.1`, MOVING-READ-1 amendment 1) | yes |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2f392afb1a29c469d08c6e32c7f91e1ec73895b156b966df7c26bb419d940303"
+    },
+    "at": "conformance/omega/moving_read1_runs/gates.txt at 47f581a6, line 44"
+   },
+   "how": "the kept gates log under amendment 1 prints: == GATES (with plants): G1 true G2 true G3 true G4 true G5 true"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "16c10156818b49a8dbd99b678a929cb9a55d7f36a9a0e41eda98332116f65704"
+    },
+    "at": "conformance/omega/moving_read1_runs/g0.txt at 47f581a6, line 13"
+   },
+   "how": "the kept G0 log prints: FLOOR phi = 3.543173e-15 (the largest residual of G0"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "G0 floor phi",
+   "value": "0.000000000000003543173",
+   "unit": "relative residual"
+  },
+  {
+   "name": "G2 plant along e_1, r'",
+   "value": "0.393",
+   "unit": "ratio on the read's scale"
+  },
+  {
+   "name": "G2 plant spin e_1, r'",
+   "value": "0.41",
+   "unit": "ratio on the read's scale"
+  },
+  {
+   "name": "bar for G2's plants (above)",
+   "value": "0.1",
+   "unit": "ratio on the read's scale"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "reading"
+ }
+}

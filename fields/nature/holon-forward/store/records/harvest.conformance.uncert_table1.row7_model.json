@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.row7_model",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The model column of row 7 gives the proton lifetime at 3 TeV as 2.429e35 to 2.074e35 yr over tan beta 45 to 55, and 9.054e35 to 2.305e35 yr from a partner scale of 1 TeV to 3 TeV.",
+ "about": {
+  "what": "model",
+  "name": "prediction 7, the model spread of the proton lifetime"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. The spread a record already gives; not a propagated measurement uncertainty. Bare formula k = 1; the prefactor and the hadronic matrix element are not in it. The run prints this column beside the measurement column and does not compare the two.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 59"
+    }
+   },
+   "how": "the report says: model uncertainty: tan beta 45 to 55 at 3 TeV: 2.429e35 to 2.074e35 yr; 1 TeV to 3 TeV: 9.054e35 to 2.305e35 yr"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "lifetime at tan beta 45",
+   "value": "242900000000000000000000000000000000",
+   "unit": "yr"
+  },
+  {
+   "name": "lifetime at tan beta 55",
+   "value": "207400000000000000000000000000000000",
+   "unit": "yr"
+  },
+  {
+   "name": "lifetime at 1 TeV",
+   "value": "905400000000000000000000000000000000",
+   "unit": "yr"
+  },
+  {
+   "name": "lifetime at 3 TeV",
+   "value": "230500000000000000000000000000000000",
+   "unit": "yr"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

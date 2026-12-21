@@ -1,0 +1,240 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.read.joint",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19T08:30:49-06:00",
+ "says": "JOINT reads JOINT-TRIPLE-SEES-BOTH at each of the classes spin, walkOn and walkAll: walker_joint_triple_sees and site_joint_triple_sees are proved as stated for both sectors at every class, and both controls (joint_noread_blind, joint_siteOnly_blind) are proved: for three occupants there are two sector states with equal pair marginals whose kept reader records differ, per walker and per site. At spin per walker this is a control-like reading of the spin patterns' classical record.",
+ "about": {
+  "what": "model",
+  "name": "JOINT, the triple's kept reader record against its pair marginals on the walk's cell in A9a LOCAL-STATE-2"
+ },
+ "when": "Read 2026-12-19 08:24 to 08:30 -0600 on this Mac (Lean 4.14.0, Node v26.3.0), at commit 7ae40dc3, from the frozen stake (2082dcf2) and amendments 1 and 2. Run 2 (CI, needs a push) was not made, and run 3 was made in 2 of its 3 orders (one Node major here). Q3 (ii), which class counts for A9b, is not ruled; Q3 (i), one A for every occupant, is taken as generated, not re-checked (ONE_READ1_STAKE.md, ReaderWalks.lean). The walkAll proofs (pass 5, 8c801136) and this read are unreviewed by any person or independent reader.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e7f3f383c466591da87100b8fe70f25bb23222990d9e6729a34b3c200c308c13"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/read/reads.txt"
+   },
+   "how": "the read: each theorem's standing and each rule's answer, in the stake's order (read.mjs)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "baaac46b1ebb8a70057bcbeaa3a921369c637f88c7debc03e08a5df12c63ee42"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/read/run1_lean.log"
+   },
+   "how": "run 1: lake env lean on the frozen LocalState.lean, 0 errors, 0 sorry, 206 s"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "178bdc8ef1f62b0ecb9c617cfb04c73d448c5b5f61a042bab2685d90f2a30bda"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/read/run3_second.log"
+   },
+   "how": "run 3: the second instrument forward and reversed, byte-equal to G5 run 3"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6395a67cede7efd976569dbf7c2f085cc74c82d407d320d6314f53d939e8af25"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/A9A_LOCAL_STATE_RESULTS.md"
+   },
+   "how": "the results file, its block and tables"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aa14c1685ef4c3510cf9fe11a816543d05a35182632aad909fce23b3ef60f593"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/logs/g2_axioms_LocalState.log"
+   },
+   "how": "G2: 736 declarations on propext, Classical.choice, Quot.sound only"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "10853cb4cda0e0fac86717eae9513820e379830d61d89c42c9064e106c0cbc5b"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/read/g3_plants_amend1.log"
+   },
+   "how": "G3: amendment 1's Lean plants check"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "203a51428c9fbeb2a737759601bb777bf9c525fffcac75450efd1183a97455f8"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/logs/g4_sigcheck.log"
+   },
+   "how": "G4: 0 differences against the draft at 2082dcf2, 31 sorry replaced"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "59fd3e215b9864526a314103e2b6e36f1a1a536166eb809eb104da5a95a65500"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/logs/g5_run3_gate.log"
+   },
+   "how": "G5 run 3: green, 23 of 23 numeric plants and P-M convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a947dd7794c01e7713c48b5208960ac32cb44aa571adfc8f07994856a900c017"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/unify/a9a_local_state/read/g6_plant_PN.log"
+   },
+   "how": "G6 plant P-N refused"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.proof.walker_joint_triple_sees"
+   },
+   "how": "instances per walker, all three classes; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.proof.site_joint_triple_sees"
+   },
+   "how": "instances per site, all three classes; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run.proof.joint_noread_blind"
+   },
+   "how": "control; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run.proof.joint_siteonly_blind"
+   },
+   "how": "control; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run.proof.walker_spin_record_patterns"
+   },
+   "how": "the control-like reading at spin per walker; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.freeze_check"
+   },
+   "how": "the frozen stake unchanged since 2082dcf2; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.owed_left"
+   },
+   "how": "none of the 31 owed statements left with sorry; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.gate.g1_local"
+   },
+   "how": "G1-local green; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.gate.g2"
+   },
+   "how": "G2 green; taken as generated, not re-checked"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.run5.gate.g4"
+   },
+   "how": "G4 green; taken as generated, not re-checked"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6b865fb7ddbeb912fea0b69d85f3090d638689897470e3c5d0779b29bb6977e2"
+    },
+    "at": "CIRISAI/CIRISHolon 2082dcf2bc2f38e44e1b41c191664f66943bdc08 conformance/unify/A9A_LOCAL_STATE_STAKE_2.md, the stake block, rule.JOINT"
+   },
+   "how": "the rule's answers and order, frozen"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "55bf02927c8e5ae58ead24b79b1736eb031509c4e45bf5378f53758d5b0d612c"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b conformance/omega/ONE_READ1_STAKE.md, lines 92 and 124 (A^2 = 1, A^2 = P_on)"
+   },
+   "how": "Q3 (i), one A for every occupant, and the classes walkAll and walkOn; taken as generated, not re-checked"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "40b2aa040c7995ea0ce9825326addd10d14c5bc889a9cace1ff407d6453ef1b5"
+    },
+    "at": "CIRISAI/CIRISHolon 7ae40dc3941d61a8800f5e6c55be742dc730dc3b lean/CIRISHolon/ReaderWalks.lean, whole file (A^2 = P)"
+   },
+   "how": "the class walkOn's A; taken as generated, not re-checked"
+  }
+ ],
+ "wrong_if": "Any of the 4 instances at a class is refuted or rests on an added hypothesis, a JOINT control is refuted, or a gate is red on rerun.",
+ "numbers": [
+  {
+   "name": "JOINT instances proved, each class",
+   "value": "4",
+   "unit": "instances",
+   "out_of": "4"
+  },
+  {
+   "name": "classes read",
+   "value": "3",
+   "unit": "classes"
+  },
+  {
+   "name": "instances refuted",
+   "value": "0",
+   "unit": "instances"
+  }
+ ]
+}

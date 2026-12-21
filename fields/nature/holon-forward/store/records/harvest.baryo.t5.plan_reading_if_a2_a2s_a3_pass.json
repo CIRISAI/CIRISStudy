@@ -1,0 +1,82 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.plan_reading_if_a2_a2s_a3_pass",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The plan said that if A2, A2s and A3 all pass, the flavour crossover in strong washout is set by the W-independent Zeno leak 2κC²S², at kappa of about 0.03 to 0.3 (M1 of about 2e12 to 2e13 GeV), an order of magnitude above the BDR mass scale, falling slowly with K.",
+ "about": {
+  "what": "record",
+  "name": "what the T5 plan said each answer would mean"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. From the plan's section \"What each answer means\", as vendored. The report says the plan was frozen before the arms ran; git cannot show that order, since one commit first holds the plan and the result. The reading is tied to all three arms passing together.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PREREG.md",
+     "at": "line 126"
+    }
+   },
+   "how": "the report says: - A2/A2s/A3 PASS: the flavour crossover in strong washout is set by the W-independent Zeno leak"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PREREG.md",
+     "at": "line 127"
+    }
+   },
+   "how": "the report says:   2κC²S², at κ ~ 0.03–0.3 (M1 ~ 2×10¹²–2×10¹³ GeV), an order of magnitude above the BDR mass"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/PREREG.md",
+     "at": "line 128"
+    }
+   },
+   "how": "the report says:   scale, falling slowly with K. KILL (A2s slope ≥ 0 or A3 above BDR/3): the BDR \"κ ≈ W\" reading"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "kappa of the crossover under this reading, low",
+   "value": "0.03",
+   "unit": "kappa"
+  },
+  {
+   "name": "kappa of the crossover under this reading, high",
+   "value": "0.3",
+   "unit": "kappa"
+  },
+  {
+   "name": "M1 under this reading, low",
+   "value": "2000000000000",
+   "unit": "GeV"
+  },
+  {
+   "name": "M1 under this reading, high",
+   "value": "20000000000000",
+   "unit": "GeV"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

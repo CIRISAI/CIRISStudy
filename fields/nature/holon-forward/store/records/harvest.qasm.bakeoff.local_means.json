@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.local_means",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-09-19T09:08:06-05:00",
+ "harvested": "2026-12-18",
+ "says": "The report gives the local run's means as 0.56 to 0.77.",
+ "about": {
+  "what": "instrument",
+  "name": "holon flat-sampler Clifford path against stim, single shot"
+ },
+ "when": "Random Clifford circuits of depth 20 n over {x, z, h, s, sdg, cx}, n in {64, 128, 256, 512, 1024, 2048, 4096}, every qubit measured; K = 5 circuits per size (seeds 1000 + n + 100 k), medians of 5 repetitions per circuit; engine-only timing, holon clifford-sample against stim.TableauSimulator.do, stim 1.16.0, single shot. BAKEOFF_PREREG.md as frozen at b8315002, no amendment in force. The prereg says it does not test correctness, the magic tier, or stim's absolute speed on other hardware. Local run on the author's host, load average 0.08 printed; the prereg admits a local run only with its load average in the record and names the CI runner as the citable venue. When the run started is not found yet: the log and JSON carry no time, searched git log --all for conformance/qasm/bakeoff*. In the kept JSON the seven means run from 0.561 (n = 256) to 0.768 (n = 1024 and 2048).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "05aacdff2a519d306e3bb96bc04d0a4744426c9a",
+     "path": "conformance/qasm/QASM_SUITE.md",
+     "at": "line 47"
+    }
+   },
+   "how": "the report says: (means 0.56–0.77"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "154310c3c4e49faee85f41ba61badc890c228ca1612c5ce39683fe12a9cf1c94"
+    },
+    "at": "conformance/qasm/bakeoff_results.json"
+   },
+   "how": "the kept JSON of the local run: 35 circuits, seeds as staked; mean, worst and spread recomputed from the per-circuit ratios agree (checked by code)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "local mean ratio across sizes",
+   "value": "0.56",
+   "unit": "ratio",
+   "low": "0.56",
+   "high": "0.77"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "local_means"
+ }
+}

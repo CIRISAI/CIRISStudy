@@ -1,0 +1,54 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l235.one_cell_per_frame_bound",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "says": "On the frame stepping the three directions in the order 1, 2, 3, 2, 1, nothing moves faster than one cell per frame, in any direction.",
+ "about": {
+  "what": "model",
+  "name": "the walk of the palindromic frame"
+ },
+ "when": "A group-velocity bound away from (c1 c2 c3)^2 = 1. The link from the clock to the velocity is assembled one axis at a time; the support bound alone is per axis. Credited to Cedzich, Joye, Werner and Werner.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 245"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/OffsetWalk.lean",
+     "at": "speed_bound, line 139; speed_eq_one_iff, line 154"
+    }
+   },
+   "how": "Lean theorem, read at this commit, not rebuilt here"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Tower.lean",
+     "at": "never_faster_than_one, line 112"
+    }
+   },
+   "how": "the tower's statement of the same bound"
+  }
+ ]
+}

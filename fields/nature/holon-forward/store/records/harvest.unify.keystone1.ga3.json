@@ -1,0 +1,59 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.ga3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T03:45:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Gate GA3 is green: on U(3k) the finder returns 6 colour-commuting elements of order 3 outside <K>, the diagonal translation among them.",
+ "about": {
+  "what": "instrument",
+  "name": "THREE-FAMILIES-1's gate GA3, as KEYSTONE-1 reads it"
+ },
+ "when": "KEYSTONE-1 (campaign 129): no run of its own. It reads THREE-FAMILIES-1's records (conformance/unify/three_families1/GATES.txt and READ.txt at a00e0fe2) and MOVING-READ-1's (conformance/omega/moving_read1_runs/ at 0c74eddc) against a stake frozen at eb0beede, 2026-12-06T21:09:03-06:00. THREE-FAMILIES-1's run on the designed beat U(3k), gates and read rerun whole at a00e0fe2 after a print-only change to GA3's message; its first record is a3d102f6, 2026-12-07T01:37:02-06:00. The gate was green on the first run too (amendment 1: 'gates green, plants 13 of 13'); the rerun changed only what GA3's message prints.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c4fd0be4d122526db9abc5143b849d4e737f02f6",
+     "path": "conformance/unify/KEYSTONE1_READ.md",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: | GA3 green | 6 order-3 colour-commuting elements outside `<K>`; the diagonal translation among them | yes |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6739f4b18279c9190ee97c50a2bfc69362183aeb183cc4659e7f6ec9148aa205"
+    },
+    "at": "conformance/unify/three_families1/GATES.txt at a00e0fe2, line 8"
+   },
+   "how": "the kept gates log prints: U(3k): group of order 324, 6 order-3 colour-commuting elements outside <K>, the diagonal translation among them (matched as the element with start shift j = 0): true"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "order-3 colour-commuting elements outside <K>",
+   "value": "6",
+   "unit": "elements"
+  },
+  {
+   "name": "order of the group of U(3k)",
+   "value": "324",
+   "unit": "elements"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "reading"
+ }
+}

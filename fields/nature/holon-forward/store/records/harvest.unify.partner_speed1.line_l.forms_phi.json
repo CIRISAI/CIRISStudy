@@ -1,0 +1,63 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.forms_phi",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:38:13-06:00",
+ "harvested": "2026-12-18",
+ "says": "The referee's closed form of I^sel_phi (the pair form in c and sn) agrees with the stake's item-4 formula, -18 [cot w - (1/2) sum cot((w + w')/2)], to 7.992e-15 relative at worst, the largest |I| being 2.969.",
+ "about": {
+  "what": "instrument",
+  "name": "holon_kernel_ref::psl, the bit referee of tier PSL"
+ },
+ "when": "Beside, deciding nothing (no gate): examples/psl_pins.rs \"forms\" in std's arithmetic, the referee at 37ba23f5 (after amendment 1, which touches psl_pencil only); 100 zone modes times q = 0.3, 0.05, 0.01 along e_0, form F3, lambda = 1. The measure is the worst |diff| / (1 + |I|). Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "720ed6d581dffb4ece3f2facea966fde974d6e27",
+     "path": "conformance/unify/partner_speed1_runs/L_FORMS_referee.txt",
+     "at": "line 3"
+    }
+   },
+   "how": "the report says: I^sel_phi (pair form, c/sn) against -18 [cot w - (1/2) sum cot((w + w')/2)], w = atan2(sn, c): worst |diff| / (1 + |I|) 7.992e-15 (largest |I| 2.969e0)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0b19fc91ff7ccf698d2dbd45b04b93ca4e50a0d692ef78ded5314788c5772df3"
+    },
+    "at": "CIRISAI/CIRISHolon 720ed6d581dffb4ece3f2facea966fde974d6e27 conformance/unify/partner_speed1_runs/L_FORMS_referee.txt"
+   },
+   "how": "the kept log"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "worst |diff| / (1 + |I|)",
+   "value": "0.000000000000007992",
+   "unit": "relative"
+  },
+  {
+   "name": "largest |I|",
+   "value": "2.969",
+   "unit": "integrand"
+  },
+  {
+   "name": "zone modes",
+   "value": "100",
+   "unit": "modes"
+  }
+ ],
+ "native": {
+  "id": "L_FORMS_referee, I^sel_phi"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.steep_near_half",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:32:50-06:00",
+ "harvested": "2026-12-18",
+ "says": "At K = 1000 the v1 continuity check gives a peak ratio of 1.5056 at p = 0.49, against 1.4663 at p = 0.4999 and 1.4459 at p = 0.5.",
+ "about": {
+  "what": "instrument",
+  "name": "how the v1 read-out moves with p just below p = 1/2"
+ },
+ "when": "OVERSHOOT-1 predictor v1 (sudden approximation at the end of the adiabatic era, eps = 1e-3, no fitted parameter), one retrodiction run on T5's fifteen banked curves of the two-flavour pure-reader leptogenesis toy: K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr_flavoured; residual in (ratio minus one), predicted over banked. V1_PLAN.md as frozen at e580caf9, no amendment. v1 was made after the banked curves and v0's residuals were seen, so this is a retrodiction and not a test on fresh points. On the check's own kappa grid, 49 points from 0.1 to 3.0 (predict_v1.py line 77). In (ratio minus one) the three are 0.5056, 0.4663 and 0.4459, so the value at p = 0.49 is 13 % above the value at p = 0.5, a step of 0.01 in p. The 13 % is worked out here; the log and the note give no figure for it and the plan staked no bar on it. The plan says the banked value is 'flat near 1.5' there; banked at p = 0.5, K = 1000 is 1.5054.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4020490154d46781975c629bb069727bba2cd46a",
+     "path": "conformance/baryo/overshoot1/retrodiction_v1.log",
+     "at": "line 16"
+    }
+   },
+   "how": "the report says: continuity K=1000 p=0.49 peak ratio 1.5056"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4020490154d46781975c629bb069727bba2cd46a",
+     "path": "conformance/baryo/overshoot1/retrodiction_v1.log",
+     "at": "line 18"
+    }
+   },
+   "how": "the report says: continuity K=1000 p=0.5 peak ratio 1.4459"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "56994c1e46f68c22ed939bdf1fce439b6b27e080883b09253e3c74ca93a67c1d"
+    },
+    "at": "line 16"
+   },
+   "how": "the kept log of the single v1 retrodiction run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "peak ratio at p = 0.49, K = 1000",
+   "value": "1.5056",
+   "unit": "ratio"
+  },
+  {
+   "name": "peak ratio at p = 0.4999, K = 1000",
+   "value": "1.4663",
+   "unit": "ratio"
+  },
+  {
+   "name": "peak ratio at p = 0.5, K = 1000",
+   "value": "1.4459",
+   "unit": "ratio"
+  },
+  {
+   "name": "(ratio minus one) at p = 0.49 over that at p = 0.5, less one; worked out here",
+   "value": "13",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

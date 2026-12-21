@@ -1,0 +1,41 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "found.a9b.encounter.read.meet_when.vs.rule_meet_when",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "found.a9b.encounter.read.meet_when"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "0b8194346062e55f405bee1e14f44e1060a8cf94",
+   "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+   "at": "the stake block, rule.MEET-WHEN.expected and .answers"
+  }
+ },
+ "clause": "rule.MEET-WHEN.answers: NOT-READ | CONTROL-BROKEN (C-FREE or C-WHEN broken) | INSTRUMENT-COULD-NOT-ANSWER | WHEN-SEEN-ALL (all four D_X NONZERO) | WHEN-SEEN-SOME (one to three D_X NONZERO; the report names which) | WHEN-INVISIBLE (all four D_X Z2 on this box)",
+ "expected": "none favoured",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane (the stake's chance line)"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0b8194346062e55f405bee1e14f44e1060a8cf94",
+    "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+    "at": "the freeze commit, committed alone, 2026-12-19T10:24:30-06:00; the runs were made 10:54 to 11:22 -06:00 and the read 11:33 -06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "effect": "found",
+ "verdict": "WHEN-SEEN-ALL",
+ "why": "The stake favoured no answer (rule.MEET-WHEN.expected: none favoured), so no match is scored; its section 14 adds that WHEN-SEEN-ALL is expected by form."
+}

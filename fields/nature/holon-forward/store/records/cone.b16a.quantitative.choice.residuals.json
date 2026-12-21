@@ -1,0 +1,61 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "cone.b16a.quantitative.choice.residuals",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The residuals are functions of the species s; eps is relative (a bound on the dimensionless R_s) and the four delta are absolute in the units of D; axis is taken within da and not exact. The bound f is coneBound(c^2, eps, da, ds, dc, dr) = max(c^2 eps + da + dc, (dr + ds)/2 + dc), with the dr coefficient 1/2.",
+ "about": {
+  "what": "method",
+  "name": "CONE-WITHIN's residual definitions and the form of f"
+ },
+ "when": "Written 2026-12-18 from draft 2 of the stake (commit a44d861b, local, not pushed), mended after three reader reports on draft 1. The draft is not frozen and no person has reviewed it; draft 2 has been read by no one but its author. No Lean is written, nothing is built or run, and every rule reads NOT-DECIDED. f depends on c^2, which 'f(eps, delta)' in the GANTT row leaves out. No residual is assumed small or nonnegative by a binder. cone_within_uniform gives one number F for the set. A reader derived a sharper off-diagonal value (dr/sqrt2 + ds)/2 + dc; it is not staked, so coneBound stays rational, and on the pencil the dr coefficient is loose by 1/sqrt2. coneBound is by hand, unchecked by a machine: it is the thing under test.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a44d861bcff4e8825a47fdacf2321cbddb3b2e81",
+     "path": "conformance/unify/B16A_CONE_THEOREM_STAKE.md",
+     "at": "section 3.1 (the residual table), section 3.2 and section 3.4 items 4 to 7"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.hand6.s2"
+   },
+   "how": "light's price differs across the axes by 2.19e-2 and the electron's by 7.12e-4 at lambda = 1 (its sealed rule G-Z6 missed): the reason the residuals are functions of s. A price, not D_s. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.generations1.s4"
+   },
+   "how": "one frame's exact group has only the identity permutation: with the next two, the reason no residual is taken as zero or small. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "papers.ii.s2"
+   },
+   "how": "an open conclusion, analytic, for the half-trace only: on the beat one reflection is not a symmetry. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_gauge_cone1.s2_3"
+   },
+   "how": "an open conclusion: the turn of the three directions is not a symmetry of that operator, which is not B16's. Taken as generated, not re-checked."
+  }
+ ],
+ "native": {
+  "id": "B16A_CONE_THEOREM_STAKE.md",
+  "label": "DRAFT 2, not frozen"
+ }
+}

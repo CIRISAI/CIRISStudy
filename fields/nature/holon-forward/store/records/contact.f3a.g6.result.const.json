@@ -1,0 +1,80 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "contact.f3a.g6.result.const",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T02:42:13-06:00",
+  "says": "constant_kick_iff, with frame_eq_one_iff, kick_c1, kick_c2 and kick_c3: a kick that is the same at every mode turns the walk at setting m at every mode exactly when (s, m) mod 32 is one of the four pairs of signKicks. All 5 staked declarations are built, read SAME and pinned. Rule CONST reads PROVED-AS-STATED, 1 of 2 runs.",
+  "about": {
+    "what": "model",
+    "name": "the kicks the same at every mode that turn the walk (constant_kick_iff)"
+  },
+  "when": "As for contact.f3a.g6.result.closed: run 1 of the Lean runs, 2026-12-19 02:41:40 to 02:42:13 -0600; run 2 owed; unreviewed; gate logs taken as generated, not re-checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b097ba4c6eb6614ee978b6e3b23ad7466e6c821a4e1145e4717929d8e6401e2b"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/read/READS.txt"
+      }
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "59c84daafe24cf18c0262a556c6710b0f8fce38984619b7b2727e5aea7769f63"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/READ_lean_run1.log"
+      }
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6fbb7d620e042e9d6f383029a87595cf4838bfaef67d027de1d343ed4edbc8b4"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/GATES_SUMMARY.log"
+      }
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ba1ee8123d3a4427e36a3769035d3603ed36d0bf39e34bce6cb080fd861aeae9"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/G3_plant.log"
+      }
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "contact.f3a.g6.stake2.proof.driven_frame_scaled_mode"
+      },
+      "how": "the rule's turn is read against drivenZ, which drivenZ_eq (lean/CIRISHolon/ContactTurn.lean:510-514) rewrites by Drive.driven_frame_scaled_mode (lean/CIRISHolon/DriveProgram.lean:110), imported, not proved again in this run; the stake marks it settled, not tested again; taken as generated, not re-checked"
+    }
+  ],
+  "wrong_if": "Run 2 fails, or a checked fifth pair (or one of the four failing) is found.",
+  "numbers": [
+    {
+      "name": "staked declarations in the library, SAME and pinned",
+      "value": "5",
+      "unit": "declarations",
+      "out_of": "5"
+    },
+    {
+      "name": "G3 walk of constant_kick_iff",
+      "value": "45",
+      "unit": "declarations"
+    }
+  ]
+}

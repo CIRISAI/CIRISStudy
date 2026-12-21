@@ -1,0 +1,267 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.a5.omitted_bound.result.dstar",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "With K2's hhat_j past the enumerated depths (h_0, h_1 enumerated and compared equal to pairBasis, labelled enum), no depth d from 1 to 18 brings the r = 2 component c(d) 144 within 1e-6 at any of L = 12, 18, 24 (N = 24, 81, 192): it is smallest at d = 1 (0.1109380733810278, 0.1212104793848354, 0.12379050334364994), rises to 2.0920823068196874, 2.65292693248038, 2.8030576173574775 at d = 2, peaks at d = 8 (79.48513212339472, 85.90749267826659, 87.3768216996992) and is 43.63783925514457, 50.47461221205123, 52.06352267831548 at d = 19; runs 1 and 2 agree to 6.3e-16 relative. Rule DSTAR reads COMPLETE-ONLY at each L.",
+ "about": {
+  "what": "model",
+  "name": "the A4a depth profile c(d) of the omitted pair-transfer bound at L = 12, 18, 24, side 12"
+ },
+ "when": "2026-12-19, this Mac (arm64 macOS, Node v26.3.0, Lean 4.14.0 with the pinned Mathlib), kernel_collective_simd.wasm 5c09dbb3; instruments at 70262ce0 (amendment 2 carried at 8b72148a; run flags added at 70262ce0 before any read); stake frozen at d8136186 with amendment 1 (203a88c2) and amendment 2 (ad4f6462). Read runs 1 (forward, reference sample() on 4 workers) and 2 (reversed, 1 worker); run 3 not made, so read \"2 of 3\". Regime: theta = pi/24, Q = -1/3, one beat; held-out boxes N = 3 L = 4, N = 3 L = 8, N = 4 L = 6 at source 0.013, axis N mod 3; A4a at side 12 (S = 6, V = 216), density 1/72, at most 20 labels with the binomial tail. Written by the forward study from its own runs; no person has reviewed the runs, the results file or this record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3999fa1639feff36d28a777e2cd324463feaefa3cfbaaf6f0c5a796dd31cf20f"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_a4a_profile.log"
+   },
+   "how": "the profile with --candidate K2, run 1, 01:41:43-01:42:01 -0600"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "30d7aa1052eaa822854b86815ea13546d6b2061f7baf78135918c0e38b9f5665"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_a4a_profile.log"
+   },
+   "how": "the profile with --reverse --candidate K2, run 2"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "15e5ec6bd949489e88a59f0a6ac1cd366215102972349a96d7e4e16367357da1"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_a4a_profile_stopped.log"
+   },
+   "how": "first try of run 1 with --passing, stopped at 01:41:28 -0600 before L = 18; its staked L = 12 rows equal the rerun's"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "833a12f05ba78b39c18ef84fc72fe7113b6316de9ec4cbb98b19449b28edbb8c"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/read_answers.log"
+   },
+   "how": "read_answers.mjs over the run 1 and run 2 logs: gates, the rules' quantities, and the agreement of the two runs"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2a3a65876699a0790a6f64488084de8b097b1c2814f06e6c4183af4a7f1dde5d"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_a5_gates.log"
+   },
+   "how": "G-COPY, G-ENUM plants, G-COST, G-SET19, run 1: green, plants convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e54d45308daba9849b0baa18a1101ee0ed9ee01179564dc06321974e9f15a231"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_a5_gates.log"
+   },
+   "how": "the same gates, run 2 (reversed): green, plants convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "29388e981845d4cbd480e8a380bd32a1b6b5087e13d6790ca8bd42dc49cd8429"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_gnorm.log"
+   },
+   "how": "G-NORM on the second instrument labelled_norm.mjs, run 1: (a) 12 of 12, plant convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6a78a7d39466cd11088c5bbecd64a7215df49195fa11d68ee89dd22188fdbaba"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_gnorm.log"
+   },
+   "how": "G-NORM, run 2"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6654d5b84f51e3ab7e179c4a57ec02a31ee685ac0dca0f7144139a9940e07ec8"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_a5_heldout.log"
+   },
+   "how": "G-HELD and G-JOINT, run 1: green, plants convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "574f7d866af416240392a95c1dc33971fd4c1d1fd829d12f80fcb7dc36677512"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_a5_heldout.log"
+   },
+   "how": "G-HELD and G-JOINT, run 2"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3999fa1639feff36d28a777e2cd324463feaefa3cfbaaf6f0c5a796dd31cf20f"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_a4a_profile.log"
+   },
+   "how": "G-REPRO and G-COPY-A4A, run 1: green, plant convicted"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "30d7aa1052eaa822854b86815ea13546d6b2061f7baf78135918c0e38b9f5665"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_a4a_profile.log"
+   },
+   "how": "G-REPRO and G-COPY-A4A, run 2"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6c99656ce99645277d4eacc58b5b747439979eaaf9eca60408ec4267c077ae6a"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run1_G0.log"
+   },
+   "how": "G0, run 1: twin exit 0, plant exit 1 at RowColHalved.lean:16:60"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f3b6d5be78b49e39d1b71d951f3a4ea39c07bc15ea9417894639a87dff388488"
+    },
+    "at": "CIRISAI/CIRISHolon d82481884eec05d2f6a3b53bfb7c8b90bb1398b7 conformance/unify/a5_runs/logs/run2_G0.log"
+   },
+   "how": "G0, run 2"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s2"
+   },
+   "how": "c(d) is this bound's component with h_j enumerated where the guard admits and K2's hhat_j past it. Named, not relied on: this fact reports what the runs gave, and a measured fact may not rest on this open record; the tie that carries a change to it here is the rests_on on kernel.a5.omitted_bound.definition.thing, which rests on it. Taken as generated, not re-checked."
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.rca_collective1_check.s0_2"
+   },
+   "how": "the per-component 1e-6 release that d* is read against. Named, not relied on: this fact reports what the runs gave, and a measured fact may not rest on this open record; the tie that carries a change to it here is the rests_on on kernel.a5.omitted_bound.choice.a4a_profile, which rests on it. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.definition.thing"
+   },
+   "how": "what hhat_j is."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.choice.a4a_profile"
+   },
+   "how": "the A4a profile: L = 12, 18, 24, side 12, density 1/72, at most 20 labels with the binomial tail taken as generated."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.proof.return_bound_mono"
+   },
+   "how": "that the depth-d bound with hhat_j is at least the bound with h_j, which makes c(d) past the enumerated depths an upper bound."
+  }
+ ],
+ "wrong_if": "A replay of a4a_profile.mjs --candidate K2 at 70262ce0 finds a depth d < 19 at some L in {12, 18, 24} with c(d) 144 <= 1e-6.",
+ "numbers": [
+  {
+   "name": "r = 2 component at d = 1, L = 12",
+   "value": "0.1109380733810278",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 1, L = 18",
+   "value": "0.1212104793848354",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 1, L = 24",
+   "value": "0.12379050334364994",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 2, L = 12",
+   "value": "2.0920823068196874",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 8 (largest), L = 24",
+   "value": "87.3768216996992",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 19, L = 12",
+   "value": "43.63783925514457",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 19, L = 18",
+   "value": "50.47461221205123",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "r = 2 component at d = 19, L = 24",
+   "value": "52.06352267831548",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "depths below 19 meeting 1e-6, any L",
+   "value": "0",
+   "unit": "depths",
+   "out_of": "54"
+  },
+  {
+   "name": "largest relative difference, run 1 against run 2",
+   "value": "0.0000000000000006293064658641652",
+   "unit": "relative"
+  },
+  {
+   "name": "release bar",
+   "value": "0.000001",
+   "unit": "bound per component"
+  }
+ ]
+}

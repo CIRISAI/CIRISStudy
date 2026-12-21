@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kernel.wgsl.step1.arith_trial.vs.pa_shift_as_staked",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "kernel.wgsl.step1.arith_trial"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "2d070881efc2626922f4586a813a10977697806d",
+   "path": "engine/kernel/SPEC_WGSL.md",
+   "at": "section 5, G-W-ARITH, Plants, PA-SHIFT"
+  }
+ },
+ "clause": "Plant PA-SHIFT as staked",
+ "expected": "Turns G-W-ARITH red on i64.shl, shr_u, shr_s and, through the library's own alignment, add.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2d070881efc2626922f4586a813a10977697806d",
+    "path": "engine/kernel/SPEC_WGSL.md",
+    "at": "the freeze commit, 2026-12-18T19:01:39-06:00, 'committed alone, before any code'"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "90f469e545c91623c931f74ecc1a052d5bca376a",
+    "path": "engine/kernel/SPEC_WGSL_AMEND1.md",
+    "at": "the amendment that reports the trial run, 2026-12-18T19:11:46-06:00; the run's log is not committed, so git does not show its time"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "why": "The result is the trial run's at 1/64 scale, as amendment 1 reports it: convicted on the three shifts, 0 cases differ on add."
+}

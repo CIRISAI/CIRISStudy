@@ -1,0 +1,333 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.4_5",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Let $V$ be an inner product space over $\\mathbb R$ or $\\mathbb C$, with a spin rule whose $U_a, D_a$ are complementary orthogonal projections, and $\\psi : \\mathbb Z^3 \\to V$ a field on the half-cell grid. For the step along direction $a$ of $n$ half-cells (Definition 1.3), with the density $\\rho(x) = |\\psi(x)|^2$ and the current on the link from $x$ to $x + e_a$ \\[J_a(x) = \\sum_{k < n} \\Big( |U_a \\psi(x - k e_a)|^2 - |D_a \\psi(x + (k+1) e_a)|^2 \\Big),\\] the density after the step obeys, at every site and exactly, \\[\\rho_{\\text{after}}(x) - \\rho_{\\text{before}}(x) = -\\big(J_a(x) - J_a(x - e_a)\\big).\\] Over any list of steps, and so over a frame and over the beat, the change at $x$ is minus the sum of the steps' divergences, each taken on the field before its step; on a finitely supported field the total $\\sum_x \\rho(x)$ is conserved by a step, a frame and the beat. The same holds with $\\rho(x) = \\langle \\psi(x), Q\\psi(x) \\rangle$ for every additive $Q$ that commutes with every $U_a$ and $D_a$. It survives the read: for an on-site read that preserves the inner product and commutes with $Q$, the local law holds with no source for the frames run as travel then read and as read then travel, and the total is conserved. The hypotheses are met: on $\\mathbb C^2$ with the first component riding forward and the second back, the projections are orthogonal and the forward component's number commutes with them.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 4.5 (The walk's conserved current)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 1080, draft for the research lead of 2026-12-19, not posted. 23 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1080, {#thm:4.5}"
+    }
+   },
+   "how": "the paper states it (Theorem 4.5, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "current, line 76 (def)"
+    }
+   },
+   "how": "WalkCurrent.current: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "divergence, line 81 (def)"
+    }
+   },
+   "how": "WalkCurrent.divergence: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "rho_after, line 91 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.rho_after: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "local_law, line 133 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.local_law: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "run_local_law, line 144 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.run_local_law: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "frame_local_law, line 155 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.frame_local_law: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "beat_local_law, line 160 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.beat_local_law: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "total_hop, line 215 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.total_hop: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "total_beat, line 250 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.total_beat: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "splits_normSq, line 341 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.splits_normSq: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "splits_charge, line 348 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.splits_charge: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "normSq_local_law, line 359 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.normSq_local_law: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "normSq_total_beat, line 370 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.normSq_total_beat: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "charge_local_law, line 375 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.charge_local_law: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "charge_beat_local_law, line 382 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.charge_beat_local_law: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "charge_total_beat, line 389 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.charge_total_beat: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "keeps_charge, line 395 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.keeps_charge: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "keeps_normSq, line 403 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.keeps_normSq: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "matterRun_local_law, line 265 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.matterRun_local_law: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "antiRun_local_law, line 280 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.antiRun_local_law: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "matterRun_total, line 304 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.matterRun_total: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "orth_twoComp, line 441 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.orth_twoComp: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCurrent.lean",
+     "at": "commutes_upCount, line 452 (theorem)"
+    }
+   },
+   "how": "WalkCurrent.commutes_upCount: proved, no sorry in its code; module CIRISHolon.WalkCurrent in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_3"
+   },
+   "how": "the paper's marker: uses def:1.3"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_5"
+   },
+   "how": "the paper's marker: uses def:1.5"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_7"
+   },
+   "how": "the paper's marker: uses def:1.7"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 4.5",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

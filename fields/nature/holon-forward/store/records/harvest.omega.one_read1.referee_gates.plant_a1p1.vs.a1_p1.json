@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.plant_a1p1.vs.a1_p1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.plant_a1p1"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "46ed5a3c70a62fa3dc10e21c5fedc9e474370749",
+   "path": "conformance/omega/ONE_READ1_AMEND1.md",
+   "at": "section 4, Four plants, row A1-P1"
+  }
+ },
+ "clause": "A1-P1, the axis mis-normalised by 1e-9, must turn G9's N4 red",
+ "expected": "The largest |Gamma_walk - Gamma_exact| reads 2.25e6 times the amended bar at chi = 15 and 60 degrees, h = 2/512 (clean: 0.055 and 0.135 of it); kraus refuses the axis.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f5b144841e15a33dccb995830cee086c2027d301",
+    "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+    "at": "the commit that first ran plant A1-P1, 2026-12-07T21:23:42-06:00, before the amendment"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "46ed5a3c70a62fa3dc10e21c5fedc9e474370749",
+    "path": "conformance/omega/ONE_READ1_AMEND1.md",
+    "at": "the amendment's commit, 2026-12-07T21:40:47-06:00: \"Every number below was known before this amendment was drafted\""
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+    "path": "conformance/omega/one_read1/g9_amend1.txt",
+    "at": "the output the report cites, 2026-12-07T23:57:05-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "at 2.252e6 times the bar; kraus refuses the plant's axis",
+ "why": "The plant's landing value was read before amendment 1, which states it, was committed; the amendment says so. The amendment names nobody who ruled."
+}

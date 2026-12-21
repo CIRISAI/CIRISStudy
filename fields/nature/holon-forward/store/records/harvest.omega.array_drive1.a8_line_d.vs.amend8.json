@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a8_line_d.vs.amend8",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.dial_line_d"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "5ff47479349d29ed0b2b82483b6f1f66e3afd71b",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND8.md",
+   "at": "line 134"
+  }
+ },
+ "clause": "amendment 8 section 4, line D: the echo",
+ "expected": "D-FALLS: for both arms and both axes, the median returned weight does not rise from one dial setting to the next more open one, and is below 0.99 at the most open.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5ff47479349d29ed0b2b82483b6f1f66e3afd71b",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND8.md",
+    "at": "the rule's commit, 2026-12-09T11:39:17-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8e51224c825bd744f1e42e13208f452f34c55329",
+    "path": "conformance/omega/array_drive1/a8/lineD.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T11:47:22-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 54,
+  "finished": 54
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "why": "D-OTHER fired: the returned weight falls over the first three settings but rises between the two most open settings in three of four cases, where the fired share is itself not steady. The echo is lost under the half-turns; the staked monotone fall is not what came. Discovery: counts as zero. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps."
+}

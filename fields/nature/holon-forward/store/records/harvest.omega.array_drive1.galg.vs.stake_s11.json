@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.galg.vs.stake_s11",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.owed_galg_plants"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+   "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+   "at": "line 273"
+  }
+ },
+ "clause": "stake section 11, gate G-ALG, with section 7 (arm NOISE) and section 13 (the plants and their floors)",
+ "expected": "Arm NOISE: every read returns its null on all three synthetic inputs, and every gate-feeding plant of section 13 returns its committed branch in at least one of its two disjoint draws. The plant floors are always computed, also when G-WAVE is red on the real P0, so every plant runs under the expected outcome.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+    "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+    "at": "the rule's commit, 2026-12-06T18:16:44-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). the pilot ran under amendment 3, committed after block 1's four void attempts were seen (housekeeping fields only) and before any block was kept; this rule was not changed by it"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1451b980ec099ba1dd6f77fd9b97d876051d4634",
+    "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T12:11:07-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the stake plans three synthetic inputs and thirteen plants, the gate-feeding ones on two disjoint draws; none has a record"
+ },
+ "state": "not_run",
+ "why": "Not found yet: any run of arm NOISE, of G-ALG or of a plant of section 13. Searched git log --all over conformance/omega/ARRAY_DRIVE1* and conformance/omega/array_drive1/ (217 paths on all branches): the folders are p0, void_look, discover, dial, a8, pump and w3, and none holds a file of NULL, REF, INJ-CAL, MAIN, CHAR, BUILD, BUSY or arm NOISE. The plants are built on NULL's pieces, and NULL has no record. So G-WAVE's red on the pilot stands with the pipeline that read it never planted: P-SNR, P-ORDER, P-RISE, P-DIFFUSE and P-ALG are the plants that test that gate. A rule about the instrument."
+}

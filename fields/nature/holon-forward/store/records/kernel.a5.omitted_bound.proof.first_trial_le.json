@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.a5.omitted_bound.proof.first_trial_le",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "For nonnegative M with row sums at most R >= 0 and column sums at most C, (M^T M 1)_i <= R C at every i. With pair_depth's first trial at x = 1 (a code fact read, not proved), every Schur candidate whose counts bound the sums has hhat_j >= h_j at every j, so 'at least h_d' is a theorem for K1 and K2 and only checked for K3.",
+ "about": {
+  "what": "model",
+  "name": "A5OmittedBound.first_trial_le"
+ },
+ "when": "In the forward study's draft lean/CIRISHolon/A5OmittedBoundDraft.lean at commit 22ee86f9 (local, not pushed, NOT imported by the root, so CI has not checked it). Checked at the stake step 2026-12-19 by the forward study alone with lake env lean, exit 0, #print axioms propext, Classical.choice, Quot.sound only; not re-run for this record; taken as generated, not re-checked. No person has reviewed it. New in draft 2. The step from the code's first trial at x = 1 (pair_depth.mjs:58-66) to the matrix in the theorem is read, not formally verified.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "22ee86f9b41f606b171ac50cd37a6e7165d5fe8e",
+     "path": "lean/CIRISHolon/A5OmittedBoundDraft.lean",
+     "at": "first_trial_le, line 118"
+    }
+   },
+   "how": "lake env lean at the stake step, not re-run here"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "22ee86f9b41f606b171ac50cd37a6e7165d5fe8e",
+     "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+     "at": "lines 167-232, section 3.1"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "A5OmittedBound.first_trial_le"
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3.a2_g9",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T18:26:44-06:00",
+ "harvested": "2026-12-18",
+ "says": "The time-domain reference equals the single-frame code to 7.6e-16 (R1) and satisfies the aliasing identity for three equal frames to 1.2e-14 (R2); the closed form used equals the reference to 1e-10 on every list, asserted by test R5.",
+ "about": {
+  "what": "instrument",
+  "name": "the time-domain reference lorentz3_ref.rs and the corrected closed form"
+ },
+ "when": "LORENTZ-3 (campaigns 44 and 79), stake frozen 2026-12-02. One loop, QED only, Feynman gauge, arm F: the photon on the frame clock, the electron on beat P (beat_list(), three frames with the axes cycled), the lower band of the beat matrix filled. Amendment 2 (2026-12-02), written with the stake and amendment 1 in force, before any integral on the beat was read. Pointwise. R2 is asserted where the frame's eigenphase is below pi/3. The amendment prints no value for R5; the message of the next commit, 10abf383 (2026-12-02T18:29:05-06:00), gives \"R5: 1.5e-14 on every list\".",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND2.md",
+     "at": "line 21"
+    }
+   },
+   "how": "the report says: equals the single-frame code to `7.6e-16` (R1) and satisfies the aliasing identity for three (first on record at d26d88b3, 2026-12-02T18:26:44-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND2.md",
+     "at": "line 23"
+    }
+   },
+   "how": "the report says: `1.2e-14` (R2). (first on record at d26d88b3, 2026-12-02T18:26:44-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND2.md",
+     "at": "line 29"
+    }
+   },
+   "how": "the report says: The integrals are computed with a closed form that equals the reference to `1e-10` on every list (first on record at d26d88b3, 2026-12-02T18:26:44-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND2.md",
+     "at": "line 30"
+    }
+   },
+   "how": "the report says: (test R5, asserted) (first on record at d26d88b3, 2026-12-02T18:26:44-06:00)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "R1, reference against the single-frame code",
+   "value": "0.00000000000000076",
+   "unit": "absolute"
+  },
+  {
+   "name": "R2, aliasing identity on three equal frames",
+   "value": "0.000000000000012",
+   "unit": "absolute"
+  },
+  {
+   "name": "R5 bar, closed form against the reference",
+   "value": "0.0000000001",
+   "unit": "absolute"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3",
+  "label": "report"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.order_k400.formula",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T15:27:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The closed form gives c_max(400) = 0.38084 at p = 0.5 and the same at p = 0.3, with kappa@max 0.0632 at p = 0.5; it is 5.84e-3 from 3/8.",
+ "about": {
+  "what": "model",
+  "name": "the closed form's order coefficient at K = 400"
+ },
+ "when": "ORDER_K400 (campaign 39): one run of engine/crates/holon-baryo/examples/order_k261.rs with the argument 400, the two-sector walk of the two-flavour toy at washout strength K = 400, on the 8000-point grid, the 121-point kappa grid and the frame ladder 16..512 with parabolic refinement, at flavour mixes p = 0.5 and p = 0.3. Read on the bars of ORDER_K400_STAKE.md as frozen at 9a08a3ab (2026-12-02T15:25:20-06:00); no amendment is on any branch. The run text is first on record at fbc54286 (2026-12-02T15:27:07-06:00) and carries no start or end time. It names the stake's G1 to G7 as H1 to H7 and G8 as 'sign'. F is the value printed by the instrument from holon-unify's order_limit.rs.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fbc54286c5494f86c97b2b7d46a880fec6580cbf",
+     "path": "conformance/baryo/overshoot1/ORDER_K400_RUN.txt",
+     "at": "line 6"
+    }
+   },
+   "how": "the run text says: === formula: c_max(400, 0.5) = 0.38084, c_max(400, 0.3) = 0.38084 (same at this order), kappa@max(p = 0.5) = 0.0632; |F - 3/8| = 5.84e-3"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5305826321b95292980910fcfa3a7289629cec1dcc056055d628287b7b75273f"
+    },
+    "at": "conformance/baryo/overshoot1/ORDER_K400_RUN.txt at fbc54286, line 6"
+   },
+   "how": "the run text is the kept output of the instrument; no other log of this run is on any branch"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "F = closed-form c_max(400, 0.5)",
+   "value": "0.38084",
+   "unit": "order coefficient"
+  },
+  {
+   "name": "closed-form c_max(400, 0.3)",
+   "value": "0.38084",
+   "unit": "order coefficient"
+  },
+  {
+   "name": "closed-form kappa@max at p = 0.5",
+   "value": "0.0632",
+   "unit": "reader rate"
+  },
+  {
+   "name": "|F - 3/8|",
+   "value": "0.00584",
+   "unit": "order coefficient"
+  }
+ ],
+ "native": {
+  "id": "ORDER_K400 (campaign 39)",
+  "label": "run text"
+ }
+}

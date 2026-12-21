@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.band_origin_only",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-03T20:31:46-06:00",
+ "harvested": "2026-12-18",
+ "says": "The first band holds only the origin.",
+ "about": {
+  "what": "model",
+  "name": "which of the points that can carry a logarithm lie in the photon's first band F"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. The report's heading for the fourth of its reasons why the price is one number: of the points where a logarithm can come from (the origin and the six axis points +-(2 pi / 3) e_a), F holds the origin alone. The review REPORT4.md checked it pointwise on the walk matrix (400 rays and the nodes' distances), with no integral; not rerun here.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 40"
+    }
+   },
+   "how": "the report says: **The first band holds only the origin.** (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_AMEND2.md",
+     "at": "line 28"
+    }
+   },
+   "how": "amendment 2 says: It holds the soft point `l = 0` and no other; the six points `+-(pi / 3) e_a` lie on its boundary. (first on record at 8bb7fa5f, 2026-12-03T19:35:34-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/lorentz3c_runs/REPORT4.md",
+     "at": "line 10"
+    }
+   },
+   "how": "the review REPORT4.md says: - Contents: soft point `0` only. (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "11a0986a920eeddce6fa5a45e57b657af5a9cdfb5cbc042fe5401702b299daf2"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/REPORT4.md"
+   },
+   "how": "the kept file"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C route R read",
+  "label": "report"
+ }
+}

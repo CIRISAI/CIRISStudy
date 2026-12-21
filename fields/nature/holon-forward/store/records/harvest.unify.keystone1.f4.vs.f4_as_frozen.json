@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.keystone1.f4.vs.f4_as_frozen",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.keystone1.f4"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "eb0beede0c27a3eddbc52445f35218ad0ea6298e",
+   "path": "conformance/unify/KEYSTONE1_STAKE.md"
+  }
+ },
+ "clause": "Read from THREE-FAMILIES-1: F4 for the copies; as frozen",
+ "expected": "GA3's in-class control returns the diagonal translation (2 pi/3)(1,1,1) on the three-start carrier as a commuting element of order three with start shift j = 0. If j is not printed for the control, F4 is read from MOVING-READ-1's AS2; if neither exists, NOT READ.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "eb0beede0c27a3eddbc52445f35218ad0ea6298e",
+    "path": "conformance/unify/KEYSTONE1_STAKE.md",
+    "at": "the freeze commit, 2026-12-06T21:09:03-06:00; an ancestor of the reading's first commit 89b52dec (git merge-base --is-ancestor). It is not an ancestor of the run records, which sit on other branches, but is dated before each of them"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a3d102f67ba527e838ce83725fc7ea21e91a3981",
+    "path": "conformance/unify/three_families1/GATES.txt",
+    "at": "THREE-FAMILIES-1's first run record, 2026-12-07T01:37:02-06:00 (git log --all); the rerun a00e0fe2 is 03:45:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "89b52decd75e9996f7755e7c4c847b9c6a953076",
+    "path": "conformance/unify/KEYSTONE1_READ.md",
+    "at": "the reading's first commit, 2026-12-07T03:45:47-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "unclear",
+ "verdict": "j = 0, printed by the rerun only",
+ "why": "The first run did not print j, and AS2 was not printed. The j = 0 was printed by a rerun (a00e0fe2, 03:45:00) made after a print-only change, with the first output seen, and before both the amendment and the reading; the amendment says the match was already made on j = 0 in the code and that nothing else moved. The frozen text says only 'If j is not printed for the control', and does not say whether a rerun's print counts. Neither the reading nor the amendment says how F4 reads as frozen: under 'What would have fired without this amendment' the amendment gives one cause only, AS1 at L = 6. So neither met nor missed is taken."
+}

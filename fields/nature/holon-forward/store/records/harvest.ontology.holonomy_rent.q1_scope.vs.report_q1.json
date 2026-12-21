@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.ontology.holonomy_rent.q1_scope.vs.report_q1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.ontology.holonomy_rent.q1_scope"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISOntology",
+   "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+   "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+   "at": "section 9 item 2, line 393; section 2.2, lines 130-132"
+  }
+ },
+ "clause": "9.2: the q = 1 endpoint carries its caveat every time it is quoted",
+ "expected": "The q = 1 endpoint is reported with its section 2.2 caveat attached every time it is quoted.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+    "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+    "at": "the freeze commit, 2026-07-27T20:54:50-05:00; it holds this file alone and is an ancestor of the result's first commit on every branch that holds the result (git merge-base --is-ancestor; git log --all)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "8f04a32c065c4f187c99abe691ccda78e3dca86e",
+    "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+    "at": "the result's first commit on any branch, 2026-07-27T21:15:04-05:00, which also first holds the three scripts and the raw JSON"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "unclear",
+ "why": "Written on 2026-12-18 after a second reader found the rule had no comparison. The report quotes no q = 1 value of either genuine arm, and gives the caveat once, in its section 11. Its one q = 1.0 column, in the C-RAND table (gain 1.000000, fidelity 0.033074), has no caveat beside it. The 2.2 caveat is about the maintained loop being the design loop at q = 1; at q = 1 C-RAND deposits a random unitary, and whether the rule covers a control's endpoint the stake does not say."
+}

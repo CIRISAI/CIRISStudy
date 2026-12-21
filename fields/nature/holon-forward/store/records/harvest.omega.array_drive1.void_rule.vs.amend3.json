@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.void_rule.vs.amend3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.p0_ran"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "f17c7abb1d28f58c604f628dcf868d328b8944d5",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND3.md",
+   "at": "line 25"
+  }
+ },
+ "clause": "amendment 3: the void rules as amended (the display server excepted; the power state read at the end of the pre-settle)",
+ "expected": "A process of type G whose name ends in /Xorg may be listed and voids nothing by being listed; any other listed process voids the block, and a sample from any other PID, the display server's included, voids the block. A trial whose performance state read at the end of the pre-settle differs from the state read after the capture is a clock void. Every gate other than these two clauses stands as frozen, the cap of one third among them, and P0 restarts at block 1 with the next attempt number.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f17c7abb1d28f58c604f628dcf868d328b8944d5",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND3.md",
+    "at": "the rule's commit, 2026-12-07T11:33:30-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). it is an ancestor of the pilot's commit, but it was written after the result that the frozen rule gave (the four voids of block 1), so it is sealed after"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1451b980ec099ba1dd6f77fd9b97d876051d4634",
+    "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T12:11:07-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 10,
+  "finished": 10
+ },
+ "state": "scored",
+ "why": "Amendment 3 changes two clauses and states no outcome it expects, so there is no match. Amended by the research lead on 2026-12-07 after block 1 voided four times under the frozen clauses, on the grounds that the display server is on the device for the whole campaign in every arm alike, and that the card idles in state 3 and steps to state 0 when the sensors start, so the frozen clauses voided every trial and tested nothing. Sealed after that result and before any block was kept. Under it ten blocks were kept of eleven further attempts; block 9's first attempt was killed at its 180 s timeout. One rule that amendment 3 left standing is not read by the report: the cap of one third, counted against kept blocks when the phase ends. The pilot's own tally is 5 blocks void against 10 kept; that has its own comparison and an owed question. A rule about the instrument.",
+ "verdict": "Ten kept blocks, 60 kept trials, a sensor on every one of 76 SMs. Fifteen blocks attempted"
+}

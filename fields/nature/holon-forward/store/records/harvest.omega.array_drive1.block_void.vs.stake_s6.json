@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.block_void.vs.stake_s6",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.p0_block_void"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+   "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+   "at": "line 143"
+  }
+ },
+ "clause": "stake section 6: P0's block-void rate b and the projection for MAIN",
+ "expected": "P0 measures its per-trial block-void rate b and projects MAIN's voided blocks as 30 (1/(1 - b)^7 - 1). If the projection exceeds the cap of 10, the void rule returns to the research lead before INJ-CAL.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+    "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+    "at": "the rule's commit, 2026-12-06T18:16:44-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). the pilot ran under amendment 3, committed after block 1's four void attempts were seen (housekeeping fields only) and before any block was kept; this rule was not changed by it"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1451b980ec099ba1dd6f77fd9b97d876051d4634",
+    "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T12:11:07-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 10,
+  "finished": 10
+ },
+ "state": "scored",
+ "verdict": "projected MAIN voided blocks `18` against a cap of 10",
+ "why": "The rule names both outcomes and favours neither, so there is no match. A rule about the instrument. The kept commit text prints \"returns to the research lead: true\". The five block voids counted are the four of block 1 under the clauses amendment 3 then changed and block 9's first attempt, which the kept log shows killed at its 180 s timeout with exit 124: a block that ran past its reservation, the kind b counts. Heat (87 C and the clock switching by 5 %) is the report's account of why it ran over."
+}

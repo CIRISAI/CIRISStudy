@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand9.survey.pz0_precheck.vs.p_z0_as_staked",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand9.survey.pz0_precheck"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a8826ed86fe3f46301ff7d5cf1da62f46d0b1b86",
+   "path": "conformance/unify/HAND9_STAKE.md",
+   "at": "section 3, Gates by reference: P-Z0 restated"
+  }
+ },
+ "clause": "P-Z0 restated, as staked",
+ "expected": "At lam = 1 with the ball at (pi, pi, pi) removed, G-Z0 must read NOT READ (half-gap 3.604e-5 < 0.05) and the exterior's G-Z8 (i) must fail (the bound 1.4e4).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a8826ed86fe3f46301ff7d5cf1da62f46d0b1b86",
+    "path": "conformance/unify/HAND9_STAKE.md",
+    "at": "the freeze commit, 2026-12-15T10:22:25-06:00, on unify/one-speed; it is not an ancestor of the run's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d48ddc24a253704c70a2da7f5cdd66875df7cf18",
+    "path": "conformance/unify/HAND9_STAKE.md",
+    "at": "the same blob (2c858127) brought byte for byte, 2026-12-15T10:24:40-06:00; an ancestor of the run's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8b9cd52157fba27f833f14d1479559118ee3a6be",
+    "path": "conformance/unify/hand9_runs/PZ0_PRECHECK_K9.txt",
+    "at": "the result, on record 2026-12-18T18:56:48-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "unfinished",
+ "why": "Only the G-Z8 (i) half was pre-checked, on the grid's points near the node and outside any read; it is red, with a smallest half-gap of 8.2e-3 to 9.1e-3 on the grid and a bound near 55 to 61, not the node's own 3.604e-5 and 1.4e4. The G-Z0 half went with G-Z0 under amendment 2."
+}

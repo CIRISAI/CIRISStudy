@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.conformance.uncert_table1.t5.vs.t5_unified_coupling",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.conformance.uncert_table1.t5"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+   "path": "conformance/UNCERT_TABLE1_STAKE.md",
+   "at": "Staked, T5 (row 5), line 50"
+  }
+ },
+ "clause": "Staked, T5 (row 5), line 50",
+ "expected": "Each recomputed value, rounded half away from zero to the stated digits, equals the published figure. 1/alpha_U = 26.025 at 3 TeV (5 digits) and 25.18 at 1 TeV (4); the mismatch |D| / (1/alpha_U) at 3 TeV is 0.49 % (2).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+    "path": "conformance/UNCERT_TABLE1_STAKE.md",
+    "at": "the freeze commit, 2026-12-02T15:35:56-06:00; the stake has this one commit on any branch (git log --all), and it is an ancestor of the result's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+    "path": "conformance/UNCERT_TABLE1_RUN.txt",
+    "at": "the result's first and only commit on any branch (git log --all), 2026-12-02T15:37:18-06:00, 82 seconds after the freeze commit; the instrument was committed between them (65d566e5, 2026-12-02T15:36:06-06:00). The order is the commits' order: git cannot show when the run itself was made"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "holds, three times"
+}

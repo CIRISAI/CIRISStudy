@@ -1,0 +1,107 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "unify.hand8.replay_mac.outcome",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-18T18:29:17-06:00",
+  "says": "On the Mac's lines the outcome is LIGHT-FASTER at both forms and both passes: d = -5.972778996e-2 at F3 and -1.150757298e-1 at F5, with b = 2e-5. Outcome 2's test does not fire (1.212e-11 and 1.276e-11 against b / 3), and |delta_plus - delta_minus| is 2e-11 at F3 and 0 as printed at F5, so TWO does not hold.",
+  "about": {
+    "what": "world",
+    "name": "light's one-loop price against the electron's at lam = 1 on the compounded forms F3 and F5"
+  },
+  "when": "Apple M4 with no card, macOS 26.5.1, node v26.3.0; kernel_h8.wasm (sha256 91e5f2a6...) run by hand6_drive.mjs on worker threads under nice -n 19, forms 3 and 5 at lam = 1, on 2026-12-18. The reader is hand6_read built from hand1/hand8-recert at 5d040e5d, run on the Mac's five lines of each pass (m1 and m2) with the electron's values the card's read was given (--delta-f and --e-f), not recomputed here. Both passes of a form give the same bytes. The read record is kept in the run folder and copied beside these records; only REPLAY_MAC.md is committed. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader. delta_gamma is -4.100627779e-2 (F3) and -9.312698901e-2 (F5); delta_f is the card's electron value, 1.8721512169801e-2 (F3) and 2.1948740839254e-2 (F5). The beat of beat_list(), HAND-5's four-band carrier read once a beat, zero external momentum.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "39872df922b0218acf206c68b7226da0cf84b3c3ce6bf1d593fb6104b110e16a"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/READ_F3_m1.txt"
+      },
+      "how": "the Mac's read record at F3, pass m1; pass m2 has the same sha256"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ef7fd2e3b7e9bc4264f2987bf9d8a3afaf0df6aa1b04f6646e82799cec6b083b"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/READ_F5_m1.txt"
+      },
+      "how": "the Mac's read record at F5, pass m1; pass m2 has the same sha256"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3a38583367fe455afc65a12e11940ffd700a14052f8419abde7203259ce11e33"
+        },
+        "at": "conformance/unify/hand8_runs/REPLAY_MAC.md at ccdae4f004844fa130437553fc4cffbf9c0d97ab; the same bytes at faf1da0d5be631b9c5f12fdc45b6834b8fb1981c under conformance/unify/hand_ladder1_runs/"
+      },
+      "how": "the committed report of the replay"
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "unify.hand8.replay_mac.electron_audit"
+      },
+      "how": "delta_f is the card's electron value, combined and audited here and not run again"
+    }
+  ],
+  "wrong_if": "the reader on these lines prints another outcome, or a d inside [-2e-5, 2e-5], at either form; or the electron's delta_f passed to it is not the card's level-4 axis mean.",
+  "numbers": [
+    {
+      "name": "d, F3",
+      "value": "-0.05972778996",
+      "unit": "1"
+    },
+    {
+      "name": "d, F5",
+      "value": "-0.1150757298",
+      "unit": "1"
+    },
+    {
+      "name": "b",
+      "value": "0.00002",
+      "unit": "1"
+    },
+    {
+      "name": "delta_gamma, F3",
+      "value": "-0.04100627779",
+      "unit": "1"
+    },
+    {
+      "name": "delta_gamma, F5",
+      "value": "-0.09312698901",
+      "unit": "1"
+    },
+    {
+      "name": "delta_f passed in, F3",
+      "value": "0.018721512169801",
+      "unit": "1"
+    },
+    {
+      "name": "delta_f passed in, F5",
+      "value": "0.021948740839254",
+      "unit": "1"
+    },
+    {
+      "name": "outcome 2's test, F3",
+      "value": "0.00000000001212",
+      "unit": "1"
+    },
+    {
+      "name": "outcome 2's test, F5",
+      "value": "0.00000000001276",
+      "unit": "1"
+    }
+  ]
+}

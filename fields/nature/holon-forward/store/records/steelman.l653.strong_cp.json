@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l653.strong_cp",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "says": "Strong CP: the mass form is Hermitian non-negative for every walk, so arg det(M_u M_d) = 0, proved (StrongCP.lean).",
+ "about": {
+  "what": "model",
+  "name": "the mass form's determinant"
+ },
+ "when": "Carries: hu, hd: the physical quark mass matrices are identified with PSD forms K^H K. The bare theta term is not addressed.. Evidence as the evaluation found it: StrongCP.lean:125 form_det_arg (h : M.PosSemidef), statement confirmed; :129 two_sectors. On main, imported. The latest main CI skipped Lean. DISC-15 says the physical sectors are to be identified separately. Where the label and the evidence part: I reclassed it to theory. Lean checks only that a PSD determinant has argument 0, and the physical claim is that identification (owed per DISC-15). The steelman calls it: proved. Read at origin/main fd430a56; Lean was not built in this session.",
+ "strength": "wager",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 679"
+    }
+   },
+   "how": "reading the steelman"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/StrongCP.lean",
+     "at": "form_det_arg (:125), two_sectors (:129)"
+    }
+   },
+   "how": "the theorem's statement read; not built here"
+  }
+ ],
+ "native": {
+  "id": "STEELMAN.md",
+  "label": "line 653; evaluation class: theory"
+ }
+}

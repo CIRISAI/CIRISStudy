@@ -1,0 +1,54 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "unify.hand8.land.merge",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "reported",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T16:41:28-06:00",
+  "says": "The landing merged land/hand8 as 4514928e: 25 files against the first parent, with seven conflicts. HAND8_RESULTS.md and build_h8.sh took the branch's text; hand5.rs, h5e.rs, hand6.rs and hand6_jet.rs took the first parent's, which is HAND-8's file extended by HAND-9; hand6_checks.rs was combined. The message reports cargo check of holon-kernel-ref and holon-unify clean.",
+  "about": {
+    "what": "record",
+    "name": "the merge of land/hand8 into land/all-2026-12-18"
+  },
+  "when": "As the merge commit's message says; the cargo check was not made again for these records. The branch's earlier texts of the four referee files stay at land/hand8:<path>. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "13522ed30ee3e62d89c2d91ecfc17a85e795aacdbf4ae189df44609759505d93"
+        },
+        "at": "study/forward/unify.hand8.land/evidence/merge_4514928e_message.txt"
+      },
+      "how": "the merge commit's message"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d694599fcb4e6ce54012bf54146413e801c413665a25c6eebea5d1398fda1be"
+        },
+        "at": "study/forward/unify.hand8.land/evidence/landing_git_checks.txt"
+      },
+      "how": "between land/hand8 and the tip, the only path that differs under hand8_runs and HAND8_*.md is the added REPLAY_MAC.md"
+    }
+  ],
+  "wrong_if": "git shows another resolution for one of the seven paths, or the first parent's hand5.rs, h5e.rs, hand6.rs or hand6_jet.rs lacks something the branch's holds.",
+  "numbers": [
+    {
+      "name": "files against the first parent",
+      "value": "25",
+      "unit": "files"
+    },
+    {
+      "name": "conflicts",
+      "value": "7",
+      "unit": "paths"
+    }
+  ]
+}

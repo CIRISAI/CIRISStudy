@@ -1,0 +1,94 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "m1.closeout.replay.iii.rate",
+  "author": "CIRISHolon M1 close-out, Claude Opus 5.5",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T01:37:00-06:00",
+  "says": "III.rate (MOVING-READ-1 test (a), AS1 on V-C at L = 12, place 0, d = +3: class rates of the read in the copy basis) ran twice on this Mac; the two logs are byte-equal, sha256 29c4c7556bee4f39; the log differs from the committed record conformance/omega/moving_read1_runs/read-a_L12.txt; 2 of 3 quoted strings are in the output, missing: modes with class rates (Gamma, 0, 0): 1296 of 1296. NOT REPRODUCED on arm64 macOS. Line 5 differs: 1184 of 1296 modes with class rates (Gamma, 0, 0), the other two classes up to 6.863e-13 against the zero bar 3.543e-13, where the record has 1296 of 1296 and 3.248e-13; every other number is the record's. The difference is the sine: macOS libm and the libm crate differ by one ulp at sin(2.75 pi) and sin(6.25 pi), and that alone moves 105 modes; musl (the libm crate, wasm32-wasip1) and a correctly rounded sine each give a third answer, 1289 of 1296 (conformance/m1/iii_rate/ARITH.txt).",
+  "about": {
+    "what": "instrument",
+    "name": "engine/crates/holon-closure/src/bin/moving_read1.rs engine/crates/holon-closure/src/moving_read.rs engine/crates/holon-closure/src/held_reads.rs (manifest line III.rate, tier A)"
+  },
+  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; rustc 1.95.0 release build of the engine tree as of 34ec4904 (binary digests in REPLAY_RESULTS.md); command `MR1_PHI=3.543173e-15 $MR1 read-a 4 12` in a fresh work folder, nice -n 19, passes 1 and 2 one after the other; pass 1 and pass 2 between 2026-12-18 23:53 and 2026-12-19 01:37 CST. Written by one agent from the files named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "74af850193af1c4c59f2a3bc2b002ecce585f96ecb369a415e1fb205bca8b7a2"
+        },
+        "at": "conformance/m1/replay_results.tsv"
+      },
+      "how": "replay.sh results: one row per line and pass (exit, seconds, log sha256, comparison with the record, quoted strings found)"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5ea510e86c61f85e25d26f4ab6f22c6a17c164724d895d7c7058035370d4f7b"
+        },
+        "at": "conformance/m1/REPLAY_RESULTS.md"
+      },
+      "how": "the results table and the plain list of what did not reproduce"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "17e9db871dc1357084a83b025385a7d3ab9ac84704f56cd6ec445e8891cd2b04"
+        },
+        "at": "conformance/m1/PASS_EQUALITY.tsv"
+      },
+      "how": "pass 1 against pass 2, byte for byte or apart from elapsed times"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6a82814301f115169ca21e465f01006df3687402c573c118d15e74155752c908"
+        },
+        "at": "conformance/omega/moving_read1_runs/read-a_L12.txt"
+      },
+      "how": "the committed record the log is compared with"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e145500227899e37c8e80b982daffac3e816e2c90e950920315493238b6510ba"
+        },
+        "at": "conformance/m1/MANIFEST.tsv"
+      },
+      "how": "manifest line III.rate: what it computes, where the paper cites it (papers/III.md:48 (manuscript order 3) and CLAIMS.tsv III-rate: \"1,296 of 1,296 modes at L=12 gives rates (Gamma,0,0)\"), the command and the quoted strings"
+    }
+  ],
+  "wrong_if": "a third pass on this Mac gives a log whose sha256 is not 29c4c7556bee4f39..., or the comparison with conformance/omega/moving_read1_runs/read-a_L12.txt comes out otherwise.",
+  "numbers": [
+    {
+      "name": "passes with a log byte-equal to pass 1",
+      "value": "2",
+      "unit": "passes",
+      "out_of": "2"
+    },
+    {
+      "name": "quoted strings found",
+      "value": "2",
+      "unit": "strings",
+      "out_of": "3"
+    },
+    {
+      "name": "seconds, pass 1",
+      "value": "15",
+      "unit": "s"
+    }
+  ]
+}

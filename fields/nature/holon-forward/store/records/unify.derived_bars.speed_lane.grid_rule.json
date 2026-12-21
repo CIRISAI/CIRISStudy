@@ -1,0 +1,70 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.derived_bars.speed_lane.grid_rule",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The proposal replaces the grid constant 17.5 by a rule: N'' = 32 ceil(x* / (32 delta)), N = N'' + 64, with x* solving 2.4 x^(1/2) e^(-x) = (2/3) of light's exterior budget; x* = 14.54 at b with no balls, 14.84 at b with 27 balls, 12.93 at B with no balls, 13.13 at B with 27 balls. For HAND-9, unread, it gives N = 608 at b or 544 at B against the staked 640. It says 17.5 ties the wrong grid and equals the rule only at delta = 0.0925.",
+ "about": {
+  "what": "value",
+  "name": "the grid constant 17.5 in N' = 32 ceil(17.5 / (32 delta)) (HAND-6 line 127)"
+ },
+ "when": "A proposal for the research lead on branch lean/derived-bars at af120c07 (from 1fff8951); it edits no stake. Sections 1 to 10 and the Lean carry one review's fixes (c8c1e396), section 11 another's (ac312b7a), and section 12 the review recorded in its Review part; the document names no reviewer. Not ruled by the research lead. DerivedBars.lean is unchecked: Lean is not on this machine. Inputs: the forecast law E(x) = 3 x 2P x^(1/2) e^(-x) with P = 0.4, whose scale the proposal calls underived (A8), chosen; the electron's forecast e_f = 6e-7 (HAND-5), measured; the balls' share B/12, chosen; delta from each survey, measured. The numbers are from double arithmetic; the bound on exp is stated and not proved in Lean.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "be8fc29759fd4c209898c6b9d334ae0ac32d83eefeeebe902d5132a7ac6a1ab1"
+    },
+    "at": "conformance/unify/DERIVED_BARS.md at af120c07, section 2"
+   }
+  }
+ ],
+ "wrong_if": "The trapezoid error on these integrands does not fall as the forecast law says, or P = 0.4 understates it so that G-Z3 reads red on the rule's grid.",
+ "numbers": [
+  {
+   "name": "x* at b, no balls",
+   "value": "14.54",
+   "unit": "delta times N"
+  },
+  {
+   "name": "x* at b, 27 balls",
+   "value": "14.84",
+   "unit": "delta times N"
+  },
+  {
+   "name": "x* at B, no balls",
+   "value": "12.93",
+   "unit": "delta times N"
+  },
+  {
+   "name": "x* at B, 27 balls",
+   "value": "13.13",
+   "unit": "delta times N"
+  },
+  {
+   "name": "HAND-9's N as staked",
+   "value": "640",
+   "unit": "grid points a direction"
+  },
+  {
+   "name": "HAND-9's N by the rule at b",
+   "value": "608",
+   "unit": "grid points a direction"
+  },
+  {
+   "name": "HAND-9's N by the rule at B",
+   "value": "544",
+   "unit": "grid points a direction"
+  }
+ ],
+ "native": {
+  "id": "DERIVED_BARS.md section 2"
+ }
+}

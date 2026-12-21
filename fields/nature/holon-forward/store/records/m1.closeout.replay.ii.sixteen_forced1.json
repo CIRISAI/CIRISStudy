@@ -1,0 +1,94 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "m1.closeout.replay.ii.sixteen_forced1",
+  "author": "CIRISHolon M1 close-out, Claude Opus 5.5",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T01:37:00-06:00",
+  "says": "II.SIXTEEN_FORCED1 (SIXTEEN-FORCED-1: of 65,536 assignments of the second weak bit, the one that gives a generation) ran twice on this Mac; the two logs are byte-equal, sha256 068b8a74274d2f0e; the log equals the committed record conformance/omega/sixteen_forced1/run.txt byte for byte; all 1 quoted strings are in the output.",
+  "about": {
+    "what": "instrument",
+    "name": "engine/crates/holon-unify/examples/sixteen_forced.rs (manifest line II.SIXTEEN_FORCED1, tier C)"
+  },
+  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; rustc 1.95.0 release build of the engine tree as of 34ec4904 (binary digests in REPLAY_RESULTS.md); command `$EX/sixteen_forced` in a fresh work folder, nice -n 19, passes 1 and 2 one after the other; pass 1 and pass 2 between 2026-12-18 23:53 and 2026-12-19 01:37 CST. Written by one agent from the files named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "74af850193af1c4c59f2a3bc2b002ecce585f96ecb369a415e1fb205bca8b7a2"
+        },
+        "at": "conformance/m1/replay_results.tsv"
+      },
+      "how": "replay.sh results: one row per line and pass (exit, seconds, log sha256, comparison with the record, quoted strings found)"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5ea510e86c61f85e25d26f4ab6f22c6a17c164724d895d7c7058035370d4f7b"
+        },
+        "at": "conformance/m1/REPLAY_RESULTS.md"
+      },
+      "how": "the results table and the plain list of what did not reproduce"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "17e9db871dc1357084a83b025385a7d3ab9ac84704f56cd6ec445e8891cd2b04"
+        },
+        "at": "conformance/m1/PASS_EQUALITY.tsv"
+      },
+      "how": "pass 1 against pass 2, byte for byte or apart from elapsed times"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "068b8a74274d2f0ed2a16b64abaf9832d3a0537d6d992b81e90b67d9abf8a38d"
+        },
+        "at": "conformance/omega/sixteen_forced1/run.txt"
+      },
+      "how": "the committed record the log is compared with"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e145500227899e37c8e80b982daffac3e816e2c90e950920315493238b6510ba"
+        },
+        "at": "conformance/m1/MANIFEST.tsv"
+      },
+      "how": "manifest line II.SIXTEEN_FORCED1: what it computes, where the paper cites it (papers/II.md DISC-05 (\"one of 65,536\"); SIXTEEN_FORCED1_RESULTS.md, named by beat_thirds.tex and sixteen.tex), the command and the quoted strings"
+    }
+  ],
+  "wrong_if": "a third pass on this Mac gives a log whose sha256 is not 068b8a74274d2f0e..., or the comparison with conformance/omega/sixteen_forced1/run.txt comes out otherwise.",
+  "numbers": [
+    {
+      "name": "passes with a log byte-equal to pass 1",
+      "value": "2",
+      "unit": "passes",
+      "out_of": "2"
+    },
+    {
+      "name": "quoted strings found",
+      "value": "1",
+      "unit": "strings",
+      "out_of": "1"
+    },
+    {
+      "name": "seconds, pass 1",
+      "value": "0",
+      "unit": "s"
+    }
+  ]
+}

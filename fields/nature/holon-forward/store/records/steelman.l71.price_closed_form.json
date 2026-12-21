@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l71.price_closed_form",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "says": "The price's closed form is (16 ln 3 - 3)/(72 pi^2) = 0.0205144, decided at 1e-6 by PRICE-FORM-2.",
+ "about": {
+  "what": "model",
+  "name": "the price's closed form (16 ln 3 - 3)/(72 pi^2)"
+ },
+ "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: owed). It carries: A new staked design for PRICE-FORM-2 and its run. Evidence as the evaluation read it: CAMPAIGNS.md:449-469: the closed form 'is the hypothesis under test'; PRICE-FORM-1 read NOT-PINNED; PRICE-FORM-2's grid stopped at 75 records on 2026-12-09 and 'deciding 32/9 at 1e-6 takes a new staked design'. lean/CIRISHolon/EndToEndShort.lean:36 price_form is an arithmetic identity between two expressions, not a statement about the price. Computed 0.0205139 and the form 0.0205144 differ by 5e-7.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 74"
+    }
+   },
+   "how": "the steelman says so; its own label: owed (a campaign, line 83), worded 'is decided'"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "CAMPAIGNS.md",
+     "at": "campaign 128, lines 449-469"
+    }
+   },
+   "how": "the document the evaluation cites"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.price_form1.s0_6"
+   },
+   "how": "the harvested statement the evaluation names as its evidence"
+  }
+ ],
+ "native": {
+  "id": "STEELMAN.md line 74",
+  "label": "owed (a campaign, line 83), worded 'is decided'"
+ }
+}

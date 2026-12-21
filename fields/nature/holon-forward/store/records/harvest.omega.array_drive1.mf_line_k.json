@@ -1,0 +1,99 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.mf_line_k",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Line K fired K-FRONT, as predicted: in 15 of 15 captures the rank correlation of onset against distance is 0.9999 or 1.0000 (the shuffles' 99th percentile 0.44); the pace is 1.071 to 1.075 ticks a site at two steps a tick, 1.049 to 1.050 at three and 1.034 to 1.038 at four, with worst residual 0.49 to 0.67 ticks, and no pace is below 1.00.",
+ "about": {
+  "what": "world",
+  "name": "a slowdown crossing the walk's lockstep chain laid on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 14 (medium W3 with the global timer kept beside the cycle counter) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, source at cell 32, 35 fresh captures (five rounds of seven arms taken in turn) and 40 more (20 with nothing driven, 20 with a block of 8 at two steps a tick); every gate of amendment 13 green on every capture. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line K: arms k8m2, k8m3, k8m4, read on the cycle counter; the bars 0.99 and 1.00 to 1.15 were set after 25 stored captures were read and hold those captures.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 20"
+    }
+   },
+   "how": "the report says: | **K, the slowdown's pace** | **K-FRONT**, as predicted | in 15 of 15 captures the rank correlation of onset against distance is `0.9999` or `1.0000` (the shuffles' 99th percentile `0.44`); the pace is `1.071` to `1.075` ticks a site at two steps a tick, `1.049` to `1.050` at three, `1.034` to `1.038` at four; worst residual `0.49` to `0.67` ticks. No pace is below `1.00` |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "55b3a3d071f44ec5997d7b14a8d002c216e1518d73ef0a50a9ecf9b00ff48d4f"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a14/front.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1d61e62b99ba128ca2d571b732a674c08f1313fdf5f53be048eb9bb27986cea0"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a14/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "captures with rank correlation 0.9999 or 1.0000",
+   "value": "15",
+   "unit": "captures",
+   "out_of": "15"
+  },
+  {
+   "name": "shuffles' 99th percentile",
+   "value": "0.44",
+   "unit": "Spearman rho"
+  },
+  {
+   "name": "pace at two steps a tick",
+   "value": "1.071",
+   "unit": "ticks a site",
+   "low": "1.071",
+   "high": "1.075"
+  },
+  {
+   "name": "pace at three steps a tick",
+   "value": "1.049",
+   "unit": "ticks a site",
+   "low": "1.049",
+   "high": "1.050"
+  },
+  {
+   "name": "pace at four steps a tick",
+   "value": "1.034",
+   "unit": "ticks a site",
+   "low": "1.034",
+   "high": "1.038"
+  },
+  {
+   "name": "worst residual",
+   "value": "0.49",
+   "unit": "ticks",
+   "low": "0.49",
+   "high": "0.67"
+  }
+ ],
+ "native": {
+  "id": "K-FRONT",
+  "label": "as predicted"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.ci_loadavg",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-09-19T09:24:02-05:00",
+ "harvested": "2026-12-18",
+ "says": "The CI run's kept JSON records load averages of 1.57 (one minute), 0.46 (five minutes) and 0.16 (fifteen minutes), read once when the harness started.",
+ "about": {
+  "what": "instrument",
+  "name": "bake-off harness bakeoff.py, CI venue"
+ },
+ "when": "CI dispatch 35448424648; bakeoff.py reads os.getloadavg() once before the first circuit. The harness's own header line says a CI runner is about 0, and the report calls this runner quiet; the prereg sets a load condition only for a local run. The local run's JSON records 0.08.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01095861a2c9eab24735ea86af6e125080e67e73",
+     "path": "conformance/qasm/bakeoff_results_ci_2026-09-19.json",
+     "at": "line 6"
+    }
+   },
+   "how": "the report says: 1.56640625"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "576d4607b46eda5565a25117d8995d6f51e19fff1fab8abf91a85be7868acc46"
+    },
+    "at": "conformance/qasm/bakeoff_results_ci_2026-09-19.json"
+   },
+   "how": "the kept JSON of the CI run: 35 circuits, seeds as staked; mean, worst and spread recomputed from the per-circuit ratios agree; per-size numbers here are rounded to three places from it (checked by code)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "load average, one minute",
+   "value": "1.57",
+   "unit": "load"
+  },
+  {
+   "name": "load average, five minutes",
+   "value": "0.46",
+   "unit": "load"
+  },
+  {
+   "name": "load average, fifteen minutes",
+   "value": "0.16",
+   "unit": "load"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "ci_loadavg"
+ }
+}

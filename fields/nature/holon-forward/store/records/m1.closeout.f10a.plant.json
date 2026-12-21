@@ -1,0 +1,50 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "m1.closeout.f10a.plant",
+  "author": "CIRISHolon M1 close-out, Claude Opus 5.5",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "method",
+  "found": "2026-12-19T00:00:00-06:00",
+  "says": "The ledger generator convicts its plants: with a binder (hplant : (7 : ℕ) = 7) added to end_to_end and a field planted_field added to Owed, in memory, both show as differences and end_to_end's count goes from 33 to 35.",
+  "about": {
+    "what": "instrument",
+    "name": "tools/ledger/ledger.mjs --self-test"
+  },
+  "when": "2026-12-19T00:00:00-06:00; node, the tree at the commit that adds the generator.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "acb04d66b72c91df85399326f028d53fbbe8f0d3fa65646f2238be6f354c1b58"
+        },
+        "at": "conformance/m1/CHAIN_LEDGER.md"
+      },
+      "how": "section Self-test: the output of node tools/ledger/ledger.mjs --self-test and its exit 0"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "08576a04da2a74d6ea7814ee0d4eae8251630a041cc0613505f5a9c261a701f1"
+        },
+        "at": "tools/ledger/ledger.mjs"
+      },
+      "how": "selfTest()"
+    }
+  ],
+  "wrong_if": "node tools/ledger/ledger.mjs --self-test exits other than 0.",
+  "numbers": [
+    {
+      "name": "plants convicted",
+      "value": "2",
+      "unit": "plants",
+      "out_of": "2"
+    }
+  ]
+}

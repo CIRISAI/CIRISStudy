@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.still_run.vs.stake_s6",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.p0_follows"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+   "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+   "at": "line 158"
+  }
+ },
+ "clause": "stake section 6: what still runs when G-WAVE is red on P0",
+ "expected": "If G-WAVE is red on P0, lines SPEED and REFLECT fire NOWAVE, their floors are not computed and MAIN is not run; NULL, REF, INJ-CAL (for S's power in BUILD), CHAR and BUILD still run.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "28f36192a7d66d5dc3bdd39d5b735154312f1c44",
+    "path": "conformance/omega/ARRAY_DRIVE1_STAKE.md",
+    "at": "the rule's commit, 2026-12-06T18:16:44-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). the pilot ran under amendment 3, committed after block 1's four void attempts were seen (housekeeping fields only) and before any block was kept; this rule was not changed by it"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1451b980ec099ba1dd6f77fd9b97d876051d4634",
+    "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T12:11:07-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the stake plans 233 NULL trials, a referee run, INJ-CAL, CHAR and 30 BUILD blocks; none has a record"
+ },
+ "state": "not_run",
+ "why": "The pilot's report repeats the rule (\"NULL, REF, INJ-CAL, CHAR and BUILD still run under the stake\"). Not found yet: any run of them. Searched git log --all over conformance/omega/ARRAY_DRIVE1* and conformance/omega/array_drive1/ (217 paths on all branches): the folders are p0, void_look, discover, dial, a8, pump and w3, and none holds a file of NULL, REF, INJ-CAL, MAIN, CHAR, BUILD, BUSY or arm NOISE. The pump report of 2026-12-09 says line BUILD's own protocol has not been run; no record says REF or INJ-CAL ran or why the phases were put off. The first half of the rule is met by the pilot (NOWAVE, no floors, MAIN not run) and is compared on the lines SPEED and REFLECT."
+}

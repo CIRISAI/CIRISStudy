@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.cor.2_26.restates",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Corollary 2.26 (The core), its last clause: A second checked form takes the four computed rows of Computation C.2 and the three values of Section 2.4 as named hypotheses and gives the longer statement that adds them.",
+ "about": {
+  "what": "model",
+  "name": "Corollary 2.26 (The core), restates"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 672, as the last clause of Corollary 2.26. the earlier chain's statement uses the four measured rows of NU-DOSE-1 amendment 8 and three rulings; ChainPremised.short_chain_of_measured states it as an implication from them taken as named premises, and short_chain_of_2 and short_chain (which take NuThirdRead.Rows and EndToEnd.Ruled) are its instances (ChainPremised.short_chain_of_2_recovered, short_chain_recovered), while the core, chain_core and CoreProp, takes none. Written 2026-12-19 by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 672, {#cor:2.26}"
+    }
+   },
+   "how": "the paper states it (Corollary 2.26, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/ChainPremised.lean",
+     "at": "short_chain_of_measured, line 93 (theorem)"
+    }
+   },
+   "how": "ChainPremised.short_chain_of_measured: proved, no sorry in its code; module CIRISHolon.ChainPremised in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.cor.2_26"
+   },
+   "how": "the core it restates (Corollary 2.26)"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Corollary 2.26",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

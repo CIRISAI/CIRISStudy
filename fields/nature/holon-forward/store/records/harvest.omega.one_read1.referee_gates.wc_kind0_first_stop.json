@@ -1,0 +1,73 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.wc_kind0_first_stop",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "WC's kind 0 read was started twice. The first job, 094133-914a8c, started at 09:41 on 2026-12-09, ran 62 sessions with each replay equal, and stopped after 61 s on a file missing from the host's working copy, exit 1. It printed no row and wrote no tier_WC file.",
+ "about": {
+  "what": "instrument",
+  "name": "the first attempt at WC's kind 0 pass, a run that died"
+ },
+ "when": "CIRISHolon, ONE-READ-1, WC's kind 0 pass on kernel 539bbb3a, 2026-12-09, under amendments 1 to 6. The missing file was conformance/omega/NODES_READ1_RUN.txt (ENOENT). The second job, 095254-5a4e9c, read the pass from the first session. Amendment 7 saw the stop before it was frozen and says recording it was owed.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "79907863e16294084f2454e00a6ac0a7a322378f",
+     "path": "conformance/omega/ONE_READ1_AMEND7.md",
+     "at": "line 22"
+    }
+   },
+   "how": "the report says: - **WC's kind 0 read has been started twice.** Scheduler job `094133-914a8c` started at 09:41 on 2026-12-09, ran 62"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "79907863e16294084f2454e00a6ac0a7a322378f",
+     "path": "conformance/omega/ONE_READ1_AMEND7.md",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: `conformance/omega/NODES_READ1_RUN.txt`), exit 1. It printed no row and wrote no `tier_WC` file. Job `095254-5a4e9c`"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b0631fef271b3bf059292ec496715efe68b258ff",
+     "path": "conformance/omega/ONE_READ1_RESULTS.md",
+     "at": "line 146"
+    }
+   },
+   "how": "the report says: - **Stops before any row:** the WC kind 0 pass's first attempt stopped after 62 sessions on a record file missing from the host's"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "sessions run before the stop",
+   "value": "62",
+   "unit": "sessions"
+  },
+  {
+   "name": "seconds run before the stop",
+   "value": "61",
+   "unit": "seconds"
+  },
+  {
+   "name": "exit code",
+   "value": "1",
+   "unit": "code"
+  }
+ ],
+ "found": "2026-12-09T10:01:16-06:00",
+ "harvested": "2026-12-18"
+}

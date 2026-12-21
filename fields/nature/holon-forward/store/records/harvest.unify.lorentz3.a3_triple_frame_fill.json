@@ -1,0 +1,178 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3.a3_triple_frame_fill",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T19:09:28-06:00",
+ "harvested": "2026-12-18",
+ "says": "With the diagnostic switch LORENTZ3_FILL=frame, three equal frames give A = 0.1491499, 0.1589996, 0.1684262 and 0.1774216 at mu = 0.2, 0.1, 0.05 and 0.025, below the single frame's A by 0.0094, 0.0050, 0.0024 and 0.0012.",
+ "about": {
+  "what": "instrument",
+  "name": "the three-equal-frames certificate under the frame-referred filling"
+ },
+ "when": "LORENTZ-3 (campaigns 44 and 79), stake frozen 2026-12-02. One loop, QED only, Feynman gauge, arm F: the photon on the frame clock, the electron on beat P (beat_list(), three frames with the axes cycled), the lower band of the beat matrix filled. Amendment 3 (2026-12-02), with the stake and amendments 1 and 2 in force; the integral layer as corrected under amendment 2. triple_list() with LORENTZ3_FILL=frame, which fills at each k the beat eigenvector closer to each frame's own lower band; a diagnostic, not an arm of the stake. The tolerance of these runs is not stated. No kept log of this was found (searched 2026-12-18: lorentz3_runs/ over every branch by git log --all, 35 paths; issues, pull requests and saved sessions were not searched). The single frame's four values are in kept logs.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND3.md",
+     "at": "line 43"
+    }
+   },
+   "how": "the report says: | 0.2 | 0.1491499 | 0.1585553 | 0.0094 | (first on record at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND3.md",
+     "at": "line 44"
+    }
+   },
+   "how": "the report says: | 0.1 | 0.1589996 | 0.1639787 | 0.0050 | (first on record at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND3.md",
+     "at": "line 45"
+    }
+   },
+   "how": "the report says: | 0.05 | 0.1684262 | 0.1707919 | 0.0024 | (first on record at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND3.md",
+     "at": "line 46"
+    }
+   },
+   "how": "the report says: | 0.025 | 0.1774216 | 0.1786648 | 0.0012 | (first on record at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3758cb3947b1a9dbae4cedfe4feeb6fd2f3e5da0c643ab7ccf1df8fda95ca1d8"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/A_frame_mu0.2_t5.txt"
+   },
+   "how": "the kept log of the run (first committed at 43a5b8cd, 2026-12-02T18:25:09-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2202a88a4d7820d4118f33445d42b53b3798dae4d694cfe083e0c2c1c9fa564b"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/A_frame_mu0.1_t5.txt"
+   },
+   "how": "the kept log of the run (first committed at 43a5b8cd, 2026-12-02T18:25:09-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "046628ef02c548837da5b26c1cc2dad037161fff77ad0b10f37038f0dc260f0e"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/A_frame_mu0.05_t5.txt"
+   },
+   "how": "the kept log of the run (first committed at 43a5b8cd, 2026-12-02T18:25:09-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b72b08a3d5d9ee81f9a360cb952e18405213d02a12db8eae3e86501bf6fbf547"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/A_frame_mu0.025_t5.txt"
+   },
+   "how": "the kept log of the run (first committed at 43a5b8cd, 2026-12-02T18:25:09-06:00)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "A, three equal frames, mu = 0.2",
+   "value": "0.1491499",
+   "unit": "per e^2"
+  },
+  {
+   "name": "A, three equal frames, mu = 0.1",
+   "value": "0.1589996",
+   "unit": "per e^2"
+  },
+  {
+   "name": "A, three equal frames, mu = 0.05",
+   "value": "0.1684262",
+   "unit": "per e^2"
+  },
+  {
+   "name": "A, three equal frames, mu = 0.025",
+   "value": "0.1774216",
+   "unit": "per e^2"
+  },
+  {
+   "name": "A, single frame, mu = 0.2",
+   "value": "0.1585553",
+   "unit": "per e^2"
+  },
+  {
+   "name": "A, single frame, mu = 0.1",
+   "value": "0.1639787",
+   "unit": "per e^2"
+  },
+  {
+   "name": "A, single frame, mu = 0.05",
+   "value": "0.1707919",
+   "unit": "per e^2"
+  },
+  {
+   "name": "A, single frame, mu = 0.025",
+   "value": "0.1786648",
+   "unit": "per e^2"
+  },
+  {
+   "name": "difference, mu = 0.2",
+   "value": "0.0094",
+   "unit": "per e^2"
+  },
+  {
+   "name": "difference, mu = 0.1",
+   "value": "0.0050",
+   "unit": "per e^2"
+  },
+  {
+   "name": "difference, mu = 0.05",
+   "value": "0.0024",
+   "unit": "per e^2"
+  },
+  {
+   "name": "difference, mu = 0.025",
+   "value": "0.0012",
+   "unit": "per e^2"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3",
+  "label": "report"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand_carrier1.read1.level_take_beside.vs.level_take",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand_carrier1.read1.level_take_beside"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "1fff8951543ad43fc224e5580bccbf650382d5a0",
+   "path": "conformance/unify/HAND_CARRIER1_AMEND1.md"
+  }
+ },
+ "clause": "The level take printed beside (amendment 1, section 5)",
+ "expected": "Delta_L = L(T; k1 = -pi/4) - L(T; k1 = +pi/4) and Delta_1L are printed beside every stage on the F carriers with 2 z_L, z_L = (30 n + 15) eps T / F_min, deciding nothing.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fff8951543ad43fc224e5580bccbf650382d5a0",
+    "path": "conformance/unify/HAND_CARRIER1_AMEND1.md",
+    "at": "amendment 1's last commit, 2026-12-18T18:13:12-06:00; an ancestor of the instrument commit 36de5adb (18:15:10) and of the results 0727a166; the rerun's jobs start at 18:15:14 (logs_a1/TIMES.txt)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5c7798157f00a1b89de0549d78c9f7e79e6e507",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the first run's results, 16:25:26, which the amendment's section 6 says were opened before its rulings"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0727a16633201e908ab9a5157c41113713a37f80",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the rerun's results, 18:19:11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 9
+ },
+ "state": "scored",
+ "effect": "found",
+ "verdict": "printed: the same sign as Delta at every strength, far over 2 z_L",
+ "why": "The amendment prints the level take and stakes no branch on it, so there is no match. Before the rerun one development check at lambda = 0 had read Delta_L = -2.89e-14 against 2 z_L = 1.47e-10, off the staked points."
+}

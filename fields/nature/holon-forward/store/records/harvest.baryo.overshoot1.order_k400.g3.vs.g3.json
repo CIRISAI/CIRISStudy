@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.order_k400.g3.vs.g3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.order_k400.g3"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "9a08a3abbece8baa2b7cf0248eb9a7047b2b35a2",
+   "path": "conformance/baryo/overshoot1/ORDER_K400_STAKE.md"
+  }
+ },
+ "clause": "G3",
+ "expected": "At K = 400: |c_max(0.5) - c_max(0.3)| < 0.0002.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "9a08a3abbece8baa2b7cf0248eb9a7047b2b35a2",
+    "path": "conformance/baryo/overshoot1/ORDER_K400_STAKE.md",
+    "at": "the freeze commit, 2026-12-02T15:25:20-06:00; an ancestor of fbc54286 (git merge-base --is-ancestor) and 107 s before it. git log --all gives this one commit for the stake: no later version on any branch"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fbc54286c5494f86c97b2b7d46a880fec6580cbf",
+    "path": "conformance/baryo/overshoot1/ORDER_K400_RUN.txt",
+    "at": "the result's first and only commit on every branch (git log --all), 2026-12-02T15:27:07-06:00. The run text has no start time, so the order shown is of the commits, not of the run"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ac7aec21d5412f076d9b67e853f645475c6c4784",
+    "path": "engine/crates/holon-baryo/examples/order_k261.rs",
+    "at": "the instrument with these bars, committed after the stake with the same commit time, 2026-12-02T15:25:20-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "unclear",
+ "verdict": "holds",
+ "why": "The gap is -0.00017, 85 % of the bar. Whether a gap between the mixes is seen is unclear: each value carries c_err/c = 3.03e-4, about 0.00012."
+}

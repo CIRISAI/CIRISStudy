@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.cg7b",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T20:31:46-06:00",
+ "harvested": "2026-12-18",
+ "says": "Check CG7b, reversal pointwise: the transposed and adjoint images (A, B) leave a residual of 1.67 with the links as the run uses them, and 1.7e-15 with the scalar links mirrored; so S4's bar is N, by amendment 1.",
+ "about": {
+  "what": "instrument",
+  "name": "CG7b, the reversal covariance residual with photon W of each list"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. 20 fixed points. The kept log prints 'CG7b FAIL (bar 1e-12 on min(A, B), LORENTZ-3's G8 residual)'. Amendment 1, written after this was run, reads CG7b as a check that picks S4's bar and not as a gate that ends the reading.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 54"
+    }
+   },
+   "how": "the report says: | CG7b reversal | A, B `1.67`; mirrored links `1.7e-15`: S4's bar is `N` (amendment 1) | (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "704be8a2238d300fd88ff6ca266010d8ece47dc93bf23c7510861b5ce0f535dd"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/gates/gates_pointwise.txt"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "residual, images A and B, links as used",
+   "value": "1.67",
+   "unit": "relative"
+  },
+  {
+   "name": "residual, mirrored links",
+   "value": "0.0000000000000017",
+   "unit": "relative"
+  },
+  {
+   "name": "staked bar",
+   "value": "0.000000000001",
+   "unit": "relative"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C CG7b",
+  "label": "report"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.join_uncert1.bracket_factor_writeup",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "says": "The joint write-up ARITH1_RESULTS.md gives the inputs' bracket as a factor 1.67.",
+ "about": {
+  "what": "model",
+  "name": "the one-sigma factor on r that the write-up gives for the placeholder bracket"
+ },
+ "when": "JOIN-UNCERT-1 (campaign 56), run on record 2026-12-02 under JOIN_UNCERT1_STAKE.md as frozen that day; no amendment on any branch. The sampled model is the power law |A| ~ kappa^0.85 about the banked fixed point n0 = 1.68561e4 of FRAME-JOIN-1 (r0 = 1.92861); the walk is not re-run per draw. SplitMix64 seed 2026120201, 100000 draws. y_tau and d are each drawn at a placeholder 15 % (a bracket from FRAME_JOIN1_STAKE.md, not a measurement), eta at 0.6536 %, H0 at 0.80 % and Omega_Lambda at 1.07 %, independent Gaussians, Planck's correlation of about 0.9 not applied; c, the exponent p, K, v, g* and h are held fixed. One run. This is a sentence of the write-up shared with ARITH-1 and UNCERT-TABLE-1, not a figure this campaign's run printed: the factor is not found yet in JOIN_UNCERT1_RUN.txt, which prints widths of ln r (sampled 0.5190, linear 0.5147) and no factor, nor in the stake. The only run text that prints a factor is UNCERT_TABLE1_RUN.txt line 103, another campaign's, for a width of ln r of 0.5145 without the cosmology terms. By this harvest's arithmetic, not the report's: exp(0.5145) = 1.673 and exp(0.5147) = 1.673, while this run's sampled half-width gives exp(0.5190) = 1.680. So the write-up's 1.67 agrees with the linear paper width and not with the sampled one, and the write-up does not say which it is. The strength is open, not measured. Searched on 2026-12-18: the run text, the stake, ARITH1_RESULTS.md and UNCERT_TABLE1_RUN.txt at origin/main (fd430a56), and git log --all over every path matching join_uncert1 (one commit each for the stake, the instrument and the run text). Issues, pull requests and saved sessions were not searched.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/ARITH1_RESULTS.md",
+     "at": "line 16"
+    }
+   },
+   "how": "the joint write-up says: and the inputs' bracket is a factor `1.67`. (first on record at ae08ebdd)"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/JOIN_UNCERT1_RUN.txt",
+     "at": "line 19"
+    }
+   },
+   "how": "the run text says: U2: sampled half-width of ln r 0.5190, linear 0.5147, ratio 1.0082: holds (first on record at ae08ebdd)"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 103"
+    }
+   },
+   "how": "UNCERT-TABLE-1's run text prints: width of ln r 0.5145, a factor 1.673 at one sigma (total 0.5146); sampled in JOIN_UNCERT1 (first on record at ae08ebdd)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "the inputs' bracket, as the write-up words it",
+   "value": "1.67",
+   "unit": "factor on r"
+  }
+ ],
+ "native": {
+  "id": "JOIN-UNCERT-1 report",
+  "label": "report"
+ }
+}

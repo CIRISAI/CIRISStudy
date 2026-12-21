@@ -1,0 +1,55 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "contact.f3a.g6.result.lone",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T02:42:13-06:00",
+  "says": "lone_kernel_eq, lone_reach_dichotomy and lone_frame_turn_iff concern one walker's contact acting at one place, with the identity elsewhere. When it is zero it reaches only k; when it is not zero it reaches every k' but k. It turns the walk exactly when A = 0 and m = (1,1,1) mod 32. All 3 declarations are built, read SAME and are pinned. Rule LONE reads PROVED-AS-STATED, 1 of 2 runs.",
+  "about": {
+    "what": "model",
+    "name": "the one-place contact of one walker"
+  },
+  "when": "As for contact.f3a.g6.result.closed; unreviewed.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b097ba4c6eb6614ee978b6e3b23ad7466e6c821a4e1145e4717929d8e6401e2b"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/read/READS.txt"
+      }
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3d22a12b88f1438b20330a0fc62f5512a81aa5915743ca27f028aba9071e339f"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/G1_refutations.log"
+      }
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "contact.f3a.g6.stake2.proof.driven_frame_scaled_mode"
+      },
+      "how": "the rule's turn is read against drivenZ, which drivenZ_eq (lean/CIRISHolon/ContactTurn.lean:510-514) rewrites by Drive.driven_frame_scaled_mode (lean/CIRISHolon/DriveProgram.lean:110), imported, not proved again in this run; the stake marks it settled, not tested again; taken as generated, not re-checked"
+    }
+  ],
+  "wrong_if": "Run 2 fails, or a checked counterexample to one of the three is found.",
+  "numbers": [
+    {
+      "name": "staked declarations in the library, SAME and pinned",
+      "value": "3",
+      "unit": "declarations",
+      "out_of": "3"
+    }
+  ]
+}

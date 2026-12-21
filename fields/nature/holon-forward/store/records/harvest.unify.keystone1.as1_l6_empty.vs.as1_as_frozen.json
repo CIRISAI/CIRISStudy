@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.keystone1.as1_l6_empty.vs.as1_as_frozen",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.keystone1.as1_l6_empty"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "eb0beede0c27a3eddbc52445f35218ad0ea6298e",
+   "path": "conformance/unify/KEYSTONE1_STAKE.md"
+  }
+ },
+ "clause": "Read from MOVING-READ-1: AS1 (i) to (iii) at the smallest decisive run's point (L = 6, place 0, d = +3); as frozen",
+ "expected": "(i) walk plus read is covariant under F_d within the zero bar (100 phi); (ii) the read's matrix in the copy basis has off-diagonal entries above the distinct bar; (iii) the class rates are (Gamma, 0, 0): one above the distinct bar, two below the zero bar and equal within it.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "eb0beede0c27a3eddbc52445f35218ad0ea6298e",
+    "path": "conformance/unify/KEYSTONE1_STAKE.md",
+    "at": "the freeze commit, 2026-12-06T21:09:03-06:00; an ancestor of the reading's first commit 89b52dec (git merge-base --is-ancestor). It is not an ancestor of the run records, which sit on other branches, but is dated before each of them"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "47f581a63400d6ff21a372fe6955075b64abf745",
+    "path": "conformance/omega/moving_read1_runs/read-a.txt",
+    "at": "MOVING-READ-1's first run records, 2026-12-07T01:44:07-06:00 (git log --all); AS1 at L = 12 is 0c74eddc, 01:44:53"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "89b52decd75e9996f7755e7c4c847b9c6a953076",
+    "path": "conformance/unify/KEYSTONE1_READ.md",
+    "at": "the reading's first commit, 2026-12-07T03:45:47-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "void",
+ "verdict": "0 of 0; named empty",
+ "why": "The instrument could not answer at the point the stake named: at L = 6 the box has no mode off the cone, so (i) to (iii) held or failed on nothing. The kept log still prints '-> true' for (i) and (ii) there (as1_l6_green_on_empty), which is the instrument reporting green on an empty box. The amendment says this is NOT READ on form."
+}

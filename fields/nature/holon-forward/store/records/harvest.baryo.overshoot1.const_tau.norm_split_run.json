@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.norm_split_run",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "With the source split g/2 to each sector and the same denominator, the net is 0.500000 of the full-source net at all six rows run (K = 10 and 46, kappa = 0.1581 and 1, on geo64 and tau16).",
+ "about": {
+  "what": "instrument",
+  "name": "the net with the source split g/2 to each sector"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Not a stake: the report calls it an answer from the code. The banked record is TWO_SECTOR_WALK.md (first on record at c559b344, 2026-11-29T18:37:56-06:00) and src/two_sector.rs. Run const_tau split: K = 10 at kappa 0.1581; K = 46 at kappa 0.1581 and 1.0; ladders geo at n = 64 and tau at n_M = 16.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 51"
+    }
+   },
+   "how": "the report says:    10   0.1581  geo64  -2.83446237e-4  -1.41723119e-4   0.500000"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 56"
+    }
+   },
+   "how": "the report says:    46   1.0000  tau16   5.41897062e-5   2.70948531e-5   0.500000"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "ratio of half-source net to full-source net",
+   "value": "0.5",
+   "unit": "ratio"
+  },
+  {
+   "name": "rows",
+   "value": "6",
+   "unit": "rows",
+   "out_of": "6"
+  },
+  {
+   "name": "net, full source, K = 10, kappa 0.1581, geo64",
+   "value": "-0.000283446237",
+   "unit": "net per decay"
+  },
+  {
+   "name": "net, half source, K = 10, kappa 0.1581, geo64",
+   "value": "-0.000141723119",
+   "unit": "net per decay"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "normalisation finding"
+ }
+}

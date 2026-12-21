@@ -1,0 +1,83 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.base_sections",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:35:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "The commit that holds the fork says build_psl.sh rebuilt the base's fragments from 2ecae604 with wat2wasm 1.0.41 and checked every non-custom section equal to kernel_h8.wasm's: type 602 bytes, function 343, memory 6, global 1982, export 1398, code 58447, data 78531.",
+ "about": {
+  "what": "instrument",
+  "name": "tier PSL, kernel_psl.wasm 0732b654, line L's fork of HAND-8's F3 light tier"
+ },
+ "when": "As the commit message of ca95cba0 says (2026-12-18T15:35:06-06:00); build_psl.sh checks kernel_h8.wasm's sha256 91e5f2a6 at 2ecae604 and makes the comparison through psl_sections.mjs, stopping on a mismatch. wasm-tools, which built the certified base, writes one custom section more, name, so the base's digest itself is not reproduced. Not found yet: a kept build log; searched conformance/unify/partner_speed1_runs and engine/kernel/psl on the branch. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8136dd892ffd9522eddf365e89b7587f43e1eaa411c5e36d08e518692577f765"
+    },
+    "at": "study/forward/harvest.unify.partner_speed1.line_l/evidence/line_l_commit_messages.txt line 17 (git log of unify/partner-lineL, the commits' own words)"
+   },
+   "how": "the report says: rebuilds them with wat2wasm 1.0.41, and checks every non-custom section equal to kernel_h8.wasm's (type 602 B, function 343, memory 6, global 1982, export 1398, code 58447, data 78531"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca95cba01c94a86a4b7236e1ebbbdcf76f7ad751",
+     "path": "engine/kernel/psl/build_psl.sh",
+     "at": "line 37"
+    }
+   },
+   "how": "the build's check of the rebuilt base against kernel_h8.wasm"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "type section",
+   "value": "602",
+   "unit": "bytes"
+  },
+  {
+   "name": "function section",
+   "value": "343",
+   "unit": "bytes"
+  },
+  {
+   "name": "memory section",
+   "value": "6",
+   "unit": "bytes"
+  },
+  {
+   "name": "global section",
+   "value": "1982",
+   "unit": "bytes"
+  },
+  {
+   "name": "export section",
+   "value": "1398",
+   "unit": "bytes"
+  },
+  {
+   "name": "code section",
+   "value": "58447",
+   "unit": "bytes"
+  },
+  {
+   "name": "data section",
+   "value": "78531",
+   "unit": "bytes"
+  }
+ ],
+ "native": {
+  "id": "build_psl.sh, the base"
+ }
+}

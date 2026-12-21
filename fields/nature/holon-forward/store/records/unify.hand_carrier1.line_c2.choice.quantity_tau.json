@@ -1,0 +1,60 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.line_c2.choice.quantity_tau",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18T20:07:18-06:00",
+ "says": "Rule SOONER reads D_tau = tau(k1 = -pi/4) - tau(k1 = +pi/4) at lambda = 0.946455, with tau = X / (1 - Fbar), X = <rho_0, A^+ rho_0>, A = 1 - Psi, Fbar = <rho_0, E rho_0>. Its answers are NOT-READ, SOONER-MINUS (D_tau < -z_T: the centroid is earlier for the member moving with the read), SOONER-PLUS (D_tau > z_T) and TIE-TAU (|D_tau| <= z_T). X alone is printed, split as tau times (1 - Fbar), and has no vote.",
+ "about": {
+  "what": "method",
+  "name": "LINE-C2 rule SOONER and the quantity tau"
+ },
+ "when": "Draft 2 of the stake at 7989bd81 (a local commit on the study's branch, not pushed): not frozen, no instrument code written, no run made. Draft 1 (fc6a9da7) was attacked by two readers; the mended text has been read by no one but its author. tau has no window, stopping beat or threshold in its definition. It is the centroid of the signed take only where F(t) settles to Fbar; F is not monotone here (read 1's +pi/4 member undershoots), so a regained beat counts against the centroid and tau is a time only where F falls throughout. No proof ties tau to line C's take; 'taken earlier' is not 'taken more'. SOONER reads NOT-READ also where w_per > z_per for a member or 1 - Fbar <= 2 z_F. The centroid reading of tau is new in draft 2 and unreviewed.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "sections 3 and 4, rule SOONER"
+    }
+   },
+   "how": "reading the draft stake"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.line_c2.proof.mean_ergodic"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.line_c2.proof.contraction_fixed_set"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.amend1_rulings"
+   },
+   "how": "T = 171 and the window 22 to 171 are carried, and every series on this schedule levels off: the reason tau has no window"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_range_f_rerun"
+   },
+   "how": "the k1 = +pi/4 member's least F lies under its level at beat 171: the undershoot that makes tau a centroid of a signed take"
+  }
+ ],
+ "native": {
+  "id": "HAND_CARRIER1_LINEC2_STAKE.md",
+  "label": "sections 3 and 4, rule SOONER"
+ }
+}

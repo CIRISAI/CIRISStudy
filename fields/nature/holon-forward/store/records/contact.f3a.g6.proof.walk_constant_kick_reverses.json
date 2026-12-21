@@ -1,0 +1,31 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "contact.f3a.g6.proof.walk_constant_kick_reverses",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "On the walk's own turns (Drive.walkTurn), a kick of (0, 16, 16), the same at every mode, gives at every mode k the driven frame at setting (1, 1, -1). So the walk's frame is not one-to-one modulo 32 (walk_not_inj), and 'a contact turns the walk exactly when its kick is proportional to the mode' is false as worded: this kick is the turn at every mode and is not (m - 1) k modulo 32 at k = 0 (walk_kick_not_exactly_proportional).",
+ "about": {
+  "what": "model",
+  "name": "F3aDraft.walk_constant_kick_reverses, walk_not_inj, walk_kick_not_exactly_proportional"
+ },
+ "when": "Written 2026-12-19 by the forward study from its own draft lean/CIRISHolon/F3aDraft.lean at commit 6604916a (local, not pushed, not imported by the root). The file was checked here with `lake env lean` with no error, no warning and no sorry; #print axioms gives only propext, Classical.choice and Quot.sound. No person has reviewed the draft or this record. The step is walk_jKj: the turn by 16 on axis 1 (the quaternion j) conjugates a turn on axis 2 into minus its inverse, and the turn by 32 on axis 2 is -1. The setting reached is a reversal on axis 2, a whole setting; nothing here concerns a strength lambda in (0, 1].",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "adaaec560f96dfc7c0319d56d075beaed1fae7060e9c3f98a7f293a59bc12747"
+    },
+    "at": "lean/CIRISHolon/F3aDraft.lean: walk_jKj; walk_turn2_32; palindrome_flip; walk_constant_kick_reverses; walk_not_inj; walk_kick_not_exactly_proportional"
+   },
+   "how": "lake env lean, no error, no sorry"
+  }
+ ],
+ "wrong_if": "The file fails to check under lake env lean at commit 6604916a."
+}

@@ -1,0 +1,78 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.derived_bars.speed_lane.t_and_slope_unsupported",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The proposal's section 11 finds two rulings unsupported. T = 171 and the window 22 to 171 are inherited arithmetic (171 = ceil(512/3), 22 = ceil(171/8), from NU-DOSE-1's weak dose) with no settling rule derived. And reading the slope G is unsupported on the F carriers: at lambda_3 one beat takes the coherences (c^30 = 6.67e-5, 7.3e-39), so the window measures what the walk then does with the populations; read 1's G(+pi/4) = -7.35e-5 is a fidelity rising, and a negative take is not a take. L at T does not replace it: Delta over 149 beats would build 0.0188 in ln F while Delta_L at T is 9.82e-5, 191 times smaller, and the pair's series cross or oscillate. MINUS under either is shown at T = 171 only.",
+ "about": {
+  "what": "method",
+  "name": "line C's read on the F carriers: the slope G over beats 22 to 171, and T = 171"
+ },
+ "when": "A proposal for the research lead on branch lean/derived-bars at af120c07 (from 1fff8951); it edits no stake. Sections 1 to 10 and the Lean carry one review's fixes (c8c1e396), section 11 another's (ac312b7a), and section 12 the review recorded in its Review part; the document names no reviewer. Not ruled by the research lead. DerivedBars.lean is unchecked: Lean is not on this machine. Inputs: read 1's committed logs (fread_0.946455_1.txt, frange_0.946455.txt), measured; amendment 1's closed-form factors; that no Lean statement speaks of a slope (NuThirdRead.Rows carries Delta as a measured row), read from the spine. The settling rule the proposal first wrote at 64dfd878 is withdrawn in it.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "be8fc29759fd4c209898c6b9d334ae0ac32d83eefeeebe902d5132a7ac6a1ab1"
+    },
+    "at": "conformance/unify/DERIVED_BARS.md at af120c07, section 11, A2 and A4"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.line_c_lambda3"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.level_take_beside"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_range_f_rerun"
+   }
+  }
+ ],
+ "wrong_if": "The third pair's ln F falls as one exponential over beats 22 to 171 at lambda_3, or Delta_L keeps its sign and size at other T.",
+ "numbers": [
+  {
+   "name": "Delta times 149 beats",
+   "value": "0.0188",
+   "unit": "difference of -ln F"
+  },
+  {
+   "name": "Delta_L at T = 171",
+   "value": "0.0000982",
+   "unit": "difference of -ln F"
+  },
+  {
+   "name": "ratio",
+   "value": "191",
+   "unit": "ratio"
+  },
+  {
+   "name": "the + member's least F",
+   "value": "0.249302",
+   "unit": "fidelity with the start"
+  },
+  {
+   "name": "the + member's F(171)",
+   "value": "0.2579",
+   "unit": "fidelity with the start"
+  }
+ ],
+ "native": {
+  "id": "DERIVED_BARS.md section 11, A2 and A4"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.conclusion.u2_reader_free",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "ContactEndToEnd.SpinPair := Fin 4 -> C, the space port_count's 24 counts, holds no reader: in the joint table its 4 is the entry of a two-occupant pair with no reader in the state (labelled, or two words under any index rule), and with the reader in the state the two-word pair at a fine cell holds 8 per site and 16 per walker.",
+ "about": {
+  "what": "model",
+  "name": "the space of ContactEndToEnd.port_count, read against LOCAL-STATE-2"
+ },
+ "when": "Written 2026-12-19 from draft 2 of the stake LOCAL-STATE-2 at commit 77a0d760 (local, not pushed, not frozen), which no person has reviewed. A reading of ContactEndToEnd.lean:12-16 (exists where named; taken as generated, not re-checked) against table_fine; whether SpinPair is meant with the reader traced out is put to the research lead as Q2.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9402562e50e76d23ccfbb6e783a64b135161ad54",
+     "path": "lean/CIRISHolon/ContactEndToEnd.lean",
+     "at": "lines 12-16, SpinPair and port_count"
+    }
+   },
+   "how": "read in this step; taken as generated, not re-checked"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "77a0d760bec96c78f2d22fc1a318586aef2a2db7",
+     "path": "lean/CIRISHolon/LocalStateDraft.lean",
+     "at": "table_fine, N = 2 rows"
+    }
+   },
+   "how": "elaborated here with lake env lean; not imported by the root; not in CI"
+  }
+ ]
+}

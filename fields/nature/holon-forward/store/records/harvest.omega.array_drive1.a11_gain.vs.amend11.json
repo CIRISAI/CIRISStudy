@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a11_gain.vs.amend11",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.owed_pump"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "3112eee387617dd972ee0c38825004925716991a",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND11.md",
+   "at": "line 25"
+  }
+ },
+ "clause": "amendment 11 section 2 with section 4: the ladder of drive strength (the gain), and plant P-S6",
+ "expected": "Seven strengths from 1/32 to 1 at 1.09, 3, 20 and 50 Hz, 28 steps of 20 s and four with no drive. Printed per frequency: the line at the drive against the strength, the smallest strength whose line stands at 5 times its floor or more, the gain, whether the line grows in proportion to the strength or faster, and the largest swing reached. Plant P-S6 must print a ratio of 4 against 2, and 2 for the proportional case. The amendment names no outcome it expects.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3112eee387617dd972ee0c38825004925716991a",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND11.md",
+    "at": "the rule's commit, 2026-12-09T14:51:31-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d94a51b063369d3871db04f7613e6c349cbbc016",
+    "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:12:44-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "amendment 11 plans 32 steps; none has a record"
+ },
+ "state": "not_run",
+ "why": "Not found yet: any capture, kept file or report of it on any branch; the pump folder holds the first band of sweep D9, d9_show, the shakedown and limit_read.txt only (git log --all), and the first band's report lists it as owed. Whether a capture was made and not kept is not on record. Discovery: it would count as zero under amendment 2. The first band's report adds that amendment 11's ladder has no step at 7 to 16 Hz and counts no work, so the work read it found is owed apart."
+}

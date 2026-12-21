@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a13_line_h.vs.amend13",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.dsb_line_h"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cd4e87bb05196063779bc56e05060af2fb38590f",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND13.md",
+   "at": "line 68"
+  }
+ },
+ "clause": "amendment 13 section 4, line H: backward",
+ "expected": "H-RETURN: all 4 echo arms return within 1e-12 of 1.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cd4e87bb05196063779bc56e05060af2fb38590f",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND13.md",
+    "at": "the rule's commit, 2026-12-09T15:29:41-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f10d89d4449df14f887214f582b0c35315735e05",
+    "path": "conformance/omega/array_drive1/w3/a13_h/captures.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T15:56:47-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "why": "1.04e-14, 1.04e-14, 5.3e-15 and 5.8e-15. The line was first read before its gate G-E-RETURN had a plant able to convict it (P14 and P15 left the gate green); correction 2 set that read aside, and the reading scored is the second take, on four fresh captures after P18 and P19 were caught. The first take read the same values. Discovery: counts as zero. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps."
+}

@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.const_tau.s2_uniform.vs.s2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.const_tau.s2_uniform"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a087e648acf189303985781bd1052263a1c45b4e",
+   "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md"
+  }
+ },
+ "clause": "S2 (uniform-in-z ladder), the staked bound",
+ "expected": "MET at every one of the 12 cells: (i) |n_L D| <= 1e-3 at n_L = 256; and (ii) the least-squares slope of ln|D| on ln n_L over the last three rungs is at most -1.8, or |D| <= 1e-12 at all five rungs. MISS: any cell outside either part.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a087e648acf189303985781bd1052263a1c45b4e",
+    "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+    "at": "the stake, first on record 2026-11-29T19:39:28-06:00; git log --all shows this one commit for the file on every branch"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+    "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+    "at": "the report's first commit, 2026-11-29T22:41:12-06:00, the same commit on every branch that holds it; git merge-base --is-ancestor says the stake's commit is its ancestor. The code commit 8b2a8ddc (20:19:30), whose message first says S1 and S2 are MET, is also a descendant of the stake"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "MET",
+ "why": "Met through the round-off branch of part (ii): D is reported as exactly 0.0 at every rung, so no slope is defined."
+}

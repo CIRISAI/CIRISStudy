@@ -1,0 +1,59 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.join_uncert1.owed_widths",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "says": "Owed: measured widths for the tau coupling and the dilution in place of the 15 % placeholder. Not found yet.",
+ "about": {
+  "what": "record",
+  "name": "the measured widths JOIN-UNCERT-1 leaves owed"
+ },
+ "when": "JOIN-UNCERT-1 (campaign 56), run on record 2026-12-02 under JOIN_UNCERT1_STAKE.md as frozen that day; no amendment on any branch. The sampled model is the power law |A| ~ kappa^0.85 about the banked fixed point n0 = 1.68561e4 of FRAME-JOIN-1 (r0 = 1.92861); the walk is not re-run per draw. SplitMix64 seed 2026120201, 100000 draws. y_tau and d are each drawn at a placeholder 15 % (a bracket from FRAME_JOIN1_STAKE.md, not a measurement), eta at 0.6536 %, H0 at 0.80 % and Omega_Lambda at 1.07 %, independent Gaussians, Planck's correlation of about 0.9 not applied; c, the exponent p, K, v, g* and h are held fixed. One run. Every reading of the run is conditional on the placeholder. Not found yet. Searched on 2026-12-18: git log --all over every path matching join_uncert1 (the stake, the instrument and the run text, one commit each, 2026-12-02), and every mention of JOIN_UNCERT1 at origin/main (ARITH1_RESULTS.md, UNCERT_TABLE1_RUN.txt, THIRD_JOIN1_AMEND2.md, STEELMAN.md and its archives, papers/CLAIMS.tsv); none gives a measured width or a later run. Issues, pull requests and saved sessions were not searched.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/JOIN_UNCERT1_RUN.txt",
+     "at": "line 10"
+    }
+   },
+   "how": "the run text says: CONDITIONAL on placeholder sigma_y = sigma_d = 15 % (a bracket from FRAME_JOIN1_STAKE.md, not a measurement) (first on record at ae08ebdd)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "STEELMAN.md",
+     "at": "line 932"
+    }
+   },
+   "how": "the scorecard says: Measured widths for the two inputs in place of the 15 %."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c259a84135bbe20508f2f8f31fda77daed404d329936d54749e371671b9efc3b"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/JOIN_UNCERT1_RUN.txt"
+   },
+   "how": "the kept run text, the only log of the run"
+  }
+ ],
+ "native": {
+  "id": "JOIN-UNCERT-1 run text",
+  "label": "run text"
+ }
+}

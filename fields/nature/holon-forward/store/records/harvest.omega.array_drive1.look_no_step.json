@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.look_no_step",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T11:41:57-06:00",
+ "harvested": "2026-12-18",
+ "says": "In each of the four void trials of block 1, no sensor's mean sample time moves during the source's pulse by more than 0.05 % of its baseline, and none moves by three standard errors; no onset time can be formed.",
+ "about": {
+  "what": "world",
+  "name": "the RTX 4090 Laptop GPU read as a medium"
+ },
+ "when": "ARRAY-DRIVE-1, a look (not a read) at trials outside or before the pilot's commit, on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven, the source's 100 ms pulse, sensors read on the wall timer; made 2026-12-07 on the research lead's request. It decides no line and sets no floor. The four void attempts of P0 block 1 (72 sensors each); none of them enters P0.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 9"
+    }
+   },
+   "how": "the report says: During the pulse no sensor's mean sample time moves by more than `0.05 %` of its baseline"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 10"
+    }
+   },
+   "how": "the report says: No onset time can be formed"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8f08a97795062f80880025f51412949541413752e7cee14cd02f9d20dc697aeb"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/void_look/look.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 846fa71a"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "largest move of a sensor during the pulse",
+   "value": "0.05",
+   "unit": "% of baseline"
+  },
+  {
+   "name": "void trials looked at",
+   "value": "4",
+   "unit": "trials"
+  }
+ ]
+}

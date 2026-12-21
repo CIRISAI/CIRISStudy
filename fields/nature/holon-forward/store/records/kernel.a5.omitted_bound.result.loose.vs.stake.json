@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kernel.a5.omitted_bound.result.loose.vs.stake",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "kernel.a5.omitted_bound.result.loose"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "d8136186f04cc97e835750979fd012227ae15887",
+   "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+   "at": "stake block, rule.LOOSE; amendment 2 item 1"
+  }
+ },
+ "clause": "rule.LOOSE as amended by amendment 2 item 1: column E (the step control) and column K (the candidate's bound, read only on a box where its plant is convicted)",
+ "expected": "none favoured",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d8136186f04cc97e835750979fd012227ae15887",
+    "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+    "at": "the freeze commit, 2026-12-19T00:28:01-06:00, committed alone; an ancestor of the run commit 70262ce0"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "203a88c2a8f21f4e402acd2ae2c9f89ab745160d",
+    "path": "conformance/unify/A5_OMITTED_BOUND_AMEND1.md",
+    "at": "amendment 1, committed alone 2026-12-19T00:37:59-06:00, before any read"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ad4f6462d93780f9ef7a526dc1f14880095e4774",
+    "path": "conformance/unify/A5_OMITTED_BOUND_AMEND2.md",
+    "at": "amendment 2, committed alone 2026-12-19T00:52:53-06:00, before any read"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 2
+ },
+ "state": "scored",
+ "verdict": "HELD (no violation; count, max, median and min ratio printed; no bin)",
+ "why": "The stake favoured none of VOID, VIOLATED, HELD. Column E's 46 informative comparisons, no violation and the smallest ratio 5088 were seen in the gate pass after amendment 2 before this read, so the comparison is sealed after. Column E tests the Duhamel step and the majorant's domination (amendment 2 item 1), an error bound, so no effect is given."
+}

@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.a5.omitted_bound.choice.gates_and_plants",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Eight gates, each with a fixed planted fault fixed before any run: G0 (RowColHalved.lean must fail at row_col_norm_halved, twin RowColTwin.lean must pass), G-REPRO (theta = pi/12), G-COPY (pair-edge weight |Q| halved), G-NORM (one destination orbit removed), G-ENUM (fixed values 0.090512, 0.128003, 0.116989 for hhat_0 at N = 3 L = 12 j = 0 where h_0 = 0.129987), G-HELD (bound scaled by |Delta_min|/(2 b_max)), G-COST (an evaluator that builds layer j+1 at N = 20 L = 12), G-JOINT (components 7-9 from a second run, provenance only).",
+ "about": {
+  "what": "method",
+  "name": "the gates and their planted faults"
+ },
+ "when": "Written 2026-12-19 by the forward study from its own stake draft 2, conformance/unify/A5_OMITTED_BOUND_STAKE.md at commit 22ee86f9 (local, not pushed, not frozen). Three adversarial agents read draft 1; no person has reviewed the stake, draft 2 or this record, and draft 2 waits on the research lead's reading before freeze. Nothing has been run under the stake. A choice of the forward study that no proof forces, open to the research lead; held as reported from the stake, so no wrong_if is given.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "22ee86f9b41f606b171ac50cd37a6e7165d5fe8e",
+     "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+     "at": "lines 354-417, section 8"
+    }
+   },
+   "how": "the stake states this choice; reported from it"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "22ee86f9b41f606b171ac50cd37a6e7165d5fe8e",
+     "path": "conformance/unify/a5_runs/plants/RowColHalved.lean"
+    }
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "22ee86f9b41f606b171ac50cd37a6e7165d5fe8e",
+     "path": "conformance/unify/a5_runs/plants/RowColTwin.lean"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.rca_pair_return1.s3_3"
+   },
+   "how": "G-REPRO must reproduce this depth-1 row (0.110938, 0.121210, 0.123791 in the kept file) to 1e-9. Taken as generated, not re-checked."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3.a3_one_over_mu",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-02T19:09:28-06:00",
+ "harvested": "2026-12-18",
+ "says": "Amendment 3 concludes that A on the forward beat carries a 1/mu term.",
+ "about": {
+  "what": "model",
+  "name": "A(mu) of the one-loop electron on beat P, arm F"
+ },
+ "when": "LORENTZ-3 (campaigns 44 and 79), stake frozen 2026-12-02. One loop, QED only, Feynman gauge, arm F: the photon on the frame clock, the electron on beat P (beat_list(), three frames with the axes cycled), the lower band of the beat matrix filled. Amendment 3 (2026-12-02), with the stake and amendments 1 and 2 in force; the integral layer as corrected under amendment 2. Forward beat, principal branch, fast path, cubature tolerance 1e-3 (the stake set 1e-5 and 3e-6), rho = 1, mu in {0.2, 0.1, 0.05, 0.025}. Drawn from four values of A, with about 121,000 boxes at the depth cap in each: A grows 12.05 times while mu falls 8 times. No fit and no 1/mu coefficient is reported, and mu A is not level (0.389 to 0.586). The diagnostic the stake set, the 1/mu term added to the reported fits of A at tolerances 1e-5 and 3e-6, was not found (searched 2026-12-18: the four LORENTZ3 documents and lorentz3_runs/ on every branch by git log --all; issues, pull requests and saved sessions were not searched).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND3.md",
+     "at": "line 7"
+    }
+   },
+   "how": "the report says: `A` carries a `1/mu` term (first on record at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.unify.lorentz3.a3_a_table"
+   }
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3",
+  "label": "report"
+ }
+}

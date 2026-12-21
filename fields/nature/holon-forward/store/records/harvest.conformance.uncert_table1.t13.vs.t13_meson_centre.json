@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.conformance.uncert_table1.t13.vs.t13_meson_centre",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.conformance.uncert_table1.t13"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+   "path": "conformance/UNCERT_TABLE1_STAKE.md",
+   "at": "Staked, T13 (row 13), line 55"
+  }
+ },
+ "clause": "Staked, T13 (row 13), line 55",
+ "expected": "The SU(3) meson centre 3.7238 to a relative 5e-4. The digits are staked in ARITH1_STAKE.md, where the last digit of the chain is the question.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+    "path": "conformance/UNCERT_TABLE1_STAKE.md",
+    "at": "the freeze commit, 2026-12-02T15:35:56-06:00; the stake has this one commit on any branch (git log --all), and it is an ancestor of the result's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+    "path": "conformance/UNCERT_TABLE1_RUN.txt",
+    "at": "the result's first and only commit on any branch (git log --all), 2026-12-02T15:37:18-06:00, 82 seconds after the freeze commit; the instrument was committed between them (65d566e5, 2026-12-02T15:36:06-06:00). The order is the commits' order: git cannot show when the run itself was made"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "holds",
+ "why": "The rule is the relative bar, and the result is inside it (4.24e-5). The recomputed value rounds to 3.7236, not the published 3.7238; the stake put the digits under ARITH-1, which is another experiment."
+}

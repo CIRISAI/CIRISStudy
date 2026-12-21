@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kernel.a5.omitted_bound.result.closed.vs.stake",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "kernel.a5.omitted_bound.result.closed"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "d8136186f04cc97e835750979fd012227ae15887",
+   "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+   "at": "stake block, rule.CLOSED; amendment 2 item 2 (G-SET19)"
+  }
+ },
+ "clause": "rule.CLOSED: which candidate count functions are derived in COUNTS.md and pass G-NORM, G-ENUM, G-HELD and G-COST, each plant convicted (with G-SET19, amendment 2 item 2)",
+ "expected": "none favoured",
+ "chance": {
+  "missing": "the research lead rules no chances on this lane"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d8136186f04cc97e835750979fd012227ae15887",
+    "path": "conformance/unify/A5_OMITTED_BOUND_STAKE.md",
+    "at": "the freeze commit, 2026-12-19T00:28:01-06:00, committed alone; an ancestor of the run commit 70262ce0"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "203a88c2a8f21f4e402acd2ae2c9f89ab745160d",
+    "path": "conformance/unify/A5_OMITTED_BOUND_AMEND1.md",
+    "at": "amendment 1, committed alone 2026-12-19T00:37:59-06:00, before any read"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ad4f6462d93780f9ef7a526dc1f14880095e4774",
+    "path": "conformance/unify/A5_OMITTED_BOUND_AMEND2.md",
+    "at": "amendment 2, committed alone 2026-12-19T00:52:53-06:00, before any read"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 2
+ },
+ "state": "scored",
+ "verdict": "K2 (K2 passes; K1 and K3 reported beside it; DSTAR uses K2 at every j the enumeration cannot reach)",
+ "why": "The stake favoured no candidate. Every gate row that decides CLOSED was seen in the gate pass after amendment 2 before this read, so the comparison is sealed after for its numbers. CLOSED is about which bound the instrument admits, so no effect is given."
+}

@@ -1,0 +1,125 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.a7_plants",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "Amendment 7's five plants each make the binding's check exit 1 and name what was planted: A7-P1a names TP20, A7-P1b TSG3, A7-P1c TSG5, A7-P1d TP7, and A7-P2 the kernel's digest.",
+ "about": {
+  "what": "instrument",
+  "name": "amendment 7's plants A7-P1a to A7-P1d and A7-P2 on the binding's check"
+ },
+ "when": "CIRISHolon, ONE-READ-1, the check oneread_ts_notd.sh on the binding TS_NOT_D.md, run at 11:35 to 11:36 on 2026-12-09 (a26590d8), after TS's staked read (201b67f0, 11:23) and after the binding (7b3a717d, 11:35). The check passes on the bound commit 09a0f1d7.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b0631fef271b3bf059292ec496715efe68b258ff",
+     "path": "conformance/omega/ONE_READ1_RESULTS.md",
+     "at": "line 172"
+    }
+   },
+   "how": "the report says: - The five plants (`a26590d8`): A7-P1a (TP20 absent at `d21e1c04`), A7-P1b (a TSG3 RED line), A7-P1c (TSG5 changed to RED), A7-P1d"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b0631fef271b3bf059292ec496715efe68b258ff",
+     "path": "conformance/omega/ONE_READ1_RESULTS.md",
+     "at": "line 173"
+    }
+   },
+   "how": "the report says:   (TP7 changed to missed) and A7-P2 (the kernel `7a6214de…` at `dbb02888`) each make the check exit 1 and name what it planted."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a26590d8290ce84b40854e288b746e0c24a59a9d",
+     "path": "conformance/omega/one_read1/ts_notd_plants.txt",
+     "at": "line 10"
+    }
+   },
+   "how": "the kept output prints: exit=1 (want nonzero, TP20 named)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a26590d8290ce84b40854e288b746e0c24a59a9d",
+     "path": "conformance/omega/one_read1/ts_notd_plants.txt",
+     "at": "line 14"
+    }
+   },
+   "how": "the kept output prints: exit=1 (want nonzero, TSG3 named)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a26590d8290ce84b40854e288b746e0c24a59a9d",
+     "path": "conformance/omega/one_read1/ts_notd_plants.txt",
+     "at": "line 19"
+    }
+   },
+   "how": "the kept output prints: exit=1 (want nonzero, TSG5 named)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a26590d8290ce84b40854e288b746e0c24a59a9d",
+     "path": "conformance/omega/one_read1/ts_notd_plants.txt",
+     "at": "line 24"
+    }
+   },
+   "how": "the kept output prints: exit=1 (want nonzero, TP7 named)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a26590d8290ce84b40854e288b746e0c24a59a9d",
+     "path": "conformance/omega/one_read1/ts_notd_plants.txt",
+     "at": "line 28"
+    }
+   },
+   "how": "the kept output prints: exit=1 (want nonzero, the kernel's digest named)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5c1e29f18cdb44a789d5107751642d403d0865c65515ca58e6d8a0b67b7c263f"
+    }
+   },
+   "how": "the kept output of the five plants"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "plants making the check exit 1",
+   "value": "5",
+   "unit": "plants",
+   "out_of": "5"
+  }
+ ],
+ "found": "2026-12-09T11:36:31-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "A7-P1a to A7-P2"
+ }
+}

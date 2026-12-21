@@ -1,0 +1,59 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.plant_a4p1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "Plant A4-P1 (c0 + 1e-9 in the kraus copy only) was caught: every draw is red, with ratios from 1.33e4 to 2.36e4 and median 1.90e4, above the derived order of 3,000.",
+ "about": {
+  "what": "instrument",
+  "name": "plant A4-P1 on G0 (iii) at L = 12"
+ },
+ "when": "CIRISHolon, ONE-READ-1 (campaign 75), the referee alone: Rust on the CPU through grace-sched, 2026-12-07, branch omega/one-read1-run. Read after amendments 1 to 4 were committed, at most 4 threads. No tier had run.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 52"
+    }
+   },
+   "how": "the report says: | plant A4-P1 (`c0 + 1e-9` in the `kraus` copy only) | caught: every draw red, ratio `1.33e4` to `2.36e4` (median `1.90e4`), above the derived order of `3,000` | `g0_l12.txt` |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "86ce0174dcb8bf17aa4cc557f374b80830e2a9f5565d31b03e7c00f39465ca33"
+    }
+   },
+   "how": "the kept output"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "A4-P1 ratio, median",
+   "value": "19000",
+   "unit": "of the bound",
+   "low": "13300",
+   "high": "23600"
+  },
+  {
+   "name": "derived order",
+   "value": "3000",
+   "unit": "of the bound"
+  }
+ ],
+ "found": "2026-12-07T23:57:05-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "A4-P1"
+ }
+}

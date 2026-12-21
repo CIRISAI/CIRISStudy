@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a5_d8.vs.amend5",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.owed_d8"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "39429452ae99f59776e70cce809a36f28a993fbd",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND5.md",
+   "at": "line 48"
+  }
+ },
+ "clause": "amendment 5 section 3: what the sampling arithmetic predicts for sweep D8",
+ "expected": "The response to any real change of a pair's period is largest at the half, zero at the whole numbers, and of opposite sign on the two sides of the half; a response that does not follow that curve is not a change of period.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "39429452ae99f59776e70cce809a36f28a993fbd",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND5.md",
+    "at": "the rule's commit, 2026-12-07T13:51:39-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1b10754b8a7805854b64a6c5b799fac9568aacf2",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND5_CORRECTION.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T13:52:42-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "amendment 5 plans the work unit stepped through at least two whole turns in twentieths, once on the wall timer and once at each of seven steps of a cycle-counter reader; none has a record"
+ },
+ "state": "not_run",
+ "why": "Not found yet: any capture or report of sweep D8 on any branch. Amendment 5's correction, committed one minute later, applies this arithmetic to the pilot (\"every pair's period sits within `0.14` of a whole number of timer steps. By section 3's arithmetic that is the read's blind region\"); that is the prediction used, not tested. The pump report notes one expectation of amendment 5 that did not hold: it \"expected it on the cycle counter\", and the cycle counter was flat."
+}

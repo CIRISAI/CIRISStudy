@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.count",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:40:15-06:00",
+ "harvested": "2026-12-18",
+ "says": "On HAND8_AMEND2's layout line L's read counts 233,247,744 kernel calls in HAND-6's form (the step-halved line at 24 calls a point) or 270,406,656 in the driver's form (52 a point everywhere), over 5,200,128 points, against 3,627,160,576 on HAND-6's layout at N = 288.",
+ "about": {
+  "what": "instrument",
+  "name": "tier PSL, kernel_psl.wasm 0732b654, line L's fork of HAND-8's F3 light tier"
+ },
+ "when": "A count, not a run: F3's read at N = 128 with the ball (2,539,520 points), the checks at N' = 96, N'' = 64 and the ball at three quarters (1,333,504), the step-halved line at N' = 96 and the ball (1,327,104); 52 calls a point, 13 scalar and 39 link. The same totals stand in the contract's section 5 (60041322), before the rate was run. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9522f39c72c5879ccd97d7e15c50c781a42ac852",
+     "path": "conformance/unify/partner_speed1_runs/L_RATE_kernel.txt",
+     "at": "line 21"
+    }
+   },
+   "how": "the report says: 233,247,744 calls with the step-halved line at 24 a point (58,311,936 scalar, 174,935,808 link), 270,406,656 at 52 (67,601,664 scalar, 202,804,992 link). HAND-6's layout at N = 288: 3,627,160,576."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+     "at": "line 134"
+    }
+   },
+   "how": "the report says: | in all | `5,200,128` | `233,247,744` (HAND-6's form); `270,406,656` (the driver's) |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "47222514fa5210b2380c91db1825a2e2902f2484ecd6904672691ea71a720d31"
+    },
+    "at": "CIRISAI/CIRISHolon 9522f39c72c5879ccd97d7e15c50c781a42ac852 conformance/unify/partner_speed1_runs/L_RATE_kernel.txt"
+   },
+   "how": "the kept log"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "calls, HAND-6's form",
+   "value": "233247744",
+   "unit": "calls"
+  },
+  {
+   "name": "calls, the driver's form",
+   "value": "270406656",
+   "unit": "calls"
+  },
+  {
+   "name": "points",
+   "value": "5200128",
+   "unit": "points"
+  },
+  {
+   "name": "calls on HAND-6's layout at N = 288",
+   "value": "3627160576",
+   "unit": "calls"
+  },
+  {
+   "name": "calls a point",
+   "value": "52",
+   "unit": "calls"
+  }
+ ],
+ "native": {
+  "id": "SPEC_PARTNER_SPEED_L section 5"
+ }
+}

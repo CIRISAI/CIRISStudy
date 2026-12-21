@@ -1,0 +1,118 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.t2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "All four checks of row 2 hold: the final Hubble rate 55.7834 rounds to the published 55.78, the time to a share of 0.81 is 3.4075 Gyr against 3.41, the time to 0.98 is 17.1316 Gyr against 17.13, and the share today is 0.685, which the run calls an identity.",
+ "about": {
+  "what": "record",
+  "name": "prediction 2, the dark-energy share curve, recomputed against its published figures"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Each figure is rounded half away from zero to the staked digits. The share today is an instrument check, an identity.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 11"
+    }
+   },
+   "how": "the report says: check 2 final Hubble rate H0 sqrt(Omega_L)     5.57834259e1 -> 5.57800000e1 (published 5.57800000e1, 4 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 12"
+    }
+   },
+   "how": "the report says: check 2 time to 0.81, Gyr                      3.40752374e0 -> 3.41000000e0 (published 3.41000000e0, 3 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 13"
+    }
+   },
+   "how": "the report says: check 2 time to 0.98, Gyr                      1.71315506e1 -> 1.71300000e1 (published 1.71300000e1, 4 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 14"
+    }
+   },
+   "how": "the report says: check 2 share today (instrument check, an identity) 6.85000000e-1 -> 6.85000000e-1 (published 6.85000000e-1, 3 digits): holds"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "final Hubble rate recomputed",
+   "value": "55.7834259",
+   "unit": "km/s/Mpc"
+  },
+  {
+   "name": "final Hubble rate published",
+   "value": "55.78",
+   "unit": "km/s/Mpc"
+  },
+  {
+   "name": "time to a share of 0.81 recomputed",
+   "value": "3.40752374",
+   "unit": "Gyr"
+  },
+  {
+   "name": "time to a share of 0.81 published",
+   "value": "3.41",
+   "unit": "Gyr"
+  },
+  {
+   "name": "time to a share of 0.98 recomputed",
+   "value": "17.1315506",
+   "unit": "Gyr"
+  },
+  {
+   "name": "time to a share of 0.98 published",
+   "value": "17.13",
+   "unit": "Gyr"
+  },
+  {
+   "name": "share today",
+   "value": "0.685",
+   "unit": "fraction"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "T2"
+ }
+}

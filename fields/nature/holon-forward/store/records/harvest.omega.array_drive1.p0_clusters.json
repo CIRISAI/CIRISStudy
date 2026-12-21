@@ -1,0 +1,78 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.p0_clusters",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T12:11:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "In both halves of the pilot's data the SMs fall into the same clusters: the four source SMs; 12-13, 34-35, 48-49 and 62-63 together; 26-27, 54-55 and 68-69 each alone; and the remaining 58. Every cluster is made of adjacent pairs (2k, 2k + 1), and the pairs that stand apart sit 14 apart.",
+ "about": {
+  "what": "instrument",
+  "name": "ARRAY-DRIVE-1 placed timing array (holon-gpu, one sensor kernel per SM)"
+ },
+ "when": "ARRAY-DRIVE-1 pilot P0 on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven (arm C0): a free-running timing sensor on every one of 76 SMs, read on the wall timer on a 100 us grid; the source is one 100 ms load step on SMs 0 to 3. Ten kept blocks of 6 trials (60 kept trials), 15 blocks attempted. Stake frozen 2026-12-06 (V8); run 2026-12-07 under amendment 3 (the display server excepted, the power state read at the end of the pre-settle), with amendments 1 and 2 in force. The four void attempts of block 1 and blocks 1 to 9 were looked at before the commit, and that is disclosed. Later discovery reads (MAP.md and amendment 5 with its correction) say the two SMs of a pair are one sensor (38, not 76) and that every pair's loop period sits within 0.14 of a whole number of wall-timer steps, where a wall-timer read responds least.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 31"
+    }
+   },
+   "how": "the report says: The SMs fall into the same clusters in both halves of the data"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_P0.md",
+     "at": "line 38"
+    }
+   },
+   "how": "the report says: Every cluster is made of adjacent pairs `(2k, 2k + 1)`, and the pairs that stand apart sit 14 apart"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c6fe1d275387bbacaa2e7a6e9b59905903fc00621422cf7ac5c708a820b570bf"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_correlation.json"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ec0d813bb47a615d047e0d8be21a410ccf8792258212ace897eeed5d58bf409"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/p0/p0_commit.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 1451b980"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "SMs in the remaining cluster",
+   "value": "58",
+   "unit": "SMs"
+  },
+  {
+   "name": "spacing of the pairs that stand apart",
+   "value": "14",
+   "unit": "SMs"
+  }
+ ]
+}

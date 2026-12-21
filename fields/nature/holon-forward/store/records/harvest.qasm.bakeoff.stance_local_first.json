@@ -1,0 +1,61 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.stance_local_first",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-09-19T09:08:06-05:00",
+ "harvested": "2026-12-18",
+ "says": "At the local run's commit the stance's tier-ladder line read: ahead on the worst circuit at 7 of 7, worst ratio 0.81, scatter under the lead at 7 of 7, citing the prereg and naming no venue.",
+ "about": {
+  "what": "record",
+  "name": "STANCE.md, the tier ladder line"
+ },
+ "when": "STANCE.md at 05aacdff, 2026-09-19 09:08 -05:00. 0.81 is the local run's worst ratio (0.808), on the host the prereg does not call citable; QASM_SUITE.md at the same commit says the CI dispatch 'is the citable run and is owed'. The line stood sixteen minutes, until 01095861 put 'worst ratio 0.76 on the quiet CI runner' in its place. Random Clifford circuits of depth 20 n over {x, z, h, s, sdg, cx}, n in {64, 128, 256, 512, 1024, 2048, 4096}, every qubit measured; K = 5 circuits per size (seeds 1000 + n + 100 k), medians of 5 repetitions per circuit; engine-only timing, holon clifford-sample against stim.TableauSimulator.do, stim 1.16.0, single shot. BAKEOFF_PREREG.md as frozen at b8315002, no amendment in force. The prereg says it does not test correctness, the magic tier, or stim's absolute speed on other hardware. Local run on the author's host, load average 0.08 printed; the prereg admits a local run only with its load average in the record and names the CI runner as the citable venue. When the run started is not found yet: the log and JSON carry no time, searched git log --all for conformance/qasm/bakeoff*.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "05aacdff2a519d306e3bb96bc04d0a4744426c9a",
+     "path": "STANCE.md",
+     "at": "line 26"
+    }
+   },
+   "how": "the report says: circuit at 7/7, worst ratio 0.81, scatter under the lead at 7/7"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.qasm.bakeoff.s1_local"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.qasm.bakeoff.s2_local.r2"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "sizes ahead on the worst circuit",
+   "value": "7",
+   "unit": "sizes",
+   "out_of": "7"
+  },
+  {
+   "name": "worst ratio",
+   "value": "0.81",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "stance_local_first"
+ }
+}

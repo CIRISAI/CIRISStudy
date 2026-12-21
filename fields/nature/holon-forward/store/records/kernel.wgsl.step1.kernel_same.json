@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.kernel_same",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T19:17:22-06:00",
+ "says": "The printed text of the six reached functions and of the 15 L1_* globals they read is the same in this base's gate build (44764263, from kernel.wasm 9c0fd57e) as in the gate build rebuilt from the sources of 1c10ce21 (1ffaf3fd, from kernel.wasm fcb2b1be), which the results file says is byte for byte the build S1X_RESULTS.md step 1 names.",
+ "about": {
+  "what": "record",
+  "name": "the kernel functions under the WGSL certificate and under the CUDA certificate"
+ },
+ "when": "2026-12-18, one Apple M4 (10-core GPU, Metal, macOS 26.5.1), Dawn in Node (npm webgpu 0.6.2, Node v26.3.0); binary64 emulated in u32 arithmetic (f64e.wgsl d4e377e4). kernel_same.mjs, wasm-tools 1.263.0. That 1ffaf3fd is the CUDA certificate's build is the results file's statement; S1X_RESULTS.md was not read for this record. The contract had one adversarial review before its freeze; no review of the runs or of WGSL_RESULTS.md is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9f8c0ede020f2767367a895e1d57995a5b5ad124d5031340d3b5f2060e556c99"
+    },
+    "at": "CIRISAI/CIRISHolon 48236d99ce66ab1ee5b8e1b2ea1f164329f30db7 engine/kernel/wgsl/runs/unit/kernel_same.txt"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3e4c1186f055c990d678c9f2451198eb5c6ab8069a4bf8a548764967899df201"
+    },
+    "at": "CIRISAI/CIRISHolon c997f55493128441af833e6fa6228c602a626658 engine/kernel/WGSL_RESULTS.md"
+   },
+   "how": "the paragraph 'The kernel is the CUDA certificate's'"
+  }
+ ],
+ "wrong_if": "A print of one of the six functions or 15 globals differs between the two gate builds.",
+ "numbers": [
+  {
+   "name": "export and helper texts the same",
+   "value": "6",
+   "unit": "functions",
+   "out_of": "6"
+  },
+  {
+   "name": "globals the same",
+   "value": "15",
+   "unit": "globals",
+   "out_of": "15"
+  }
+ ]
+}

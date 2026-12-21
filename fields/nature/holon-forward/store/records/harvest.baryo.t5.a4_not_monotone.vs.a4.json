@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.t5.a4_not_monotone.vs.a4",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.t5.a4_not_monotone"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+   "path": "conformance/baryo/t5/PREREG.md",
+   "at": "lines 116-118"
+  }
+ },
+ "clause": "A4, monotone interpolation (15 curves)",
+ "expected": "On all 15 curves at Delta-epsilon = 0, the smallest step of f on the grid is at or above -1e-6 and f stays between -0.01 and 1.01. Kill: an interior overshoot or dip beyond tolerance.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/PREREG.md",
+    "at": "the stake, first on record 2026-11-23T20:58:06-06:00 in the same commit as the result; git log --all shows this one commit touching conformance/baryo/t5, on every branch"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/RESULTS.md",
+    "at": "line 6: the report's own account, \"frozen 2026-11-16T03:38:53Z before run_arms.py existed\"; the result, first on record 2026-11-23T20:58:06-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+    "path": "conformance/baryo/t5/PROVENANCE.md",
+    "at": "lines 32-35: the hashes do NOT show the freeze came before the arms; that rests on the source's statement and file times, with no commit"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 15,
+  "finished": 15
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "KILL",
+ "why": "Sealed unknown: the stake and the result first appear in one commit (ca2c8cba), so git history shows no order. The report says the plan was frozen on 2026-11-16T03:38:53Z before the runner existed and the audit read ADMISSIBLE; the provenance note says no commit stands behind that. Fourteen of 15 curves are not monotone; f reaches 1.94 and the smallest step is -0.216. The rule staked that no overshoot would be there, and one was found."
+}

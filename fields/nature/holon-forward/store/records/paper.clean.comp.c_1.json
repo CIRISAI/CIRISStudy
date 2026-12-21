@@ -1,0 +1,107 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.comp.c_1",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The 31 statements registered for the local state of a cell, Proposition 2.27, Theorems 2.28 to 2.30 and 2.32 and Proposition 2.31, hold as registered: each is checked by the proof checker, each check was shown able to fail on a planted error, and a second program, written separately, agrees. They are existence statements at $\\pi/12$ on a three-site ring model, each with one witness; nothing is measured on the engine.",
+ "about": {
+  "what": "model",
+  "name": "Computation C.1 (The local state)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 741, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 741, {#comp:C.1}"
+    }
+   },
+   "how": "the paper states it (Computation C.1, mark ◇)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/A9A_LOCAL_STATE_RESULTS.md",
+     "at": "the results document"
+    }
+   },
+   "how": "the run's results, as the paper's Appendix C reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/a9a_local_state/read/run3_second.log",
+     "at": "lines 2-4"
+    }
+   },
+   "how": "replay: the second instrument run forward and reversed, both outputs sha-256 748fd64d, byte-equal (cmp), and equal to G5 run 3's"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/a9a_local_state/logs/g5_runs_sha256.log",
+     "at": "lines 2-5"
+    }
+   },
+   "how": "replay: the second instrument's runs A, B, C and this pass's run 1, one sha-256"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_28"
+   },
+   "how": "the paper's marker: uses thm:2.28"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_29"
+   },
+   "how": "the paper's marker: uses thm:2.29"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_30"
+   },
+   "how": "the paper's marker: uses thm:2.30"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.prop.2_31"
+   },
+   "how": "the paper's marker: uses prop:2.31"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.prop.2_27"
+   },
+   "how": "the paper's marker: uses prop:2.27"
+  }
+ ],
+ "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",
+ "native": {
+  "id": "CLEAN_PAPER.md Computation C.1",
+  "label": "computed; class: computed"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.cg9",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T20:31:46-06:00",
+ "harvested": "2026-12-18",
+ "says": "Gate CG9, the photon's soft points: w_B(2 k_n) <= 6e-8 at the nodes and w_B >= 0.508 on the cube away from 0; pass.",
+ "about": {
+  "what": "instrument",
+  "name": "gate CG9, photon W soft at the nodes and nowhere else in the cube"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. Beat, reversed beat and control lists; 1000 fixed points of the cube beyond 0.05 of l = 0.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 55"
+    }
+   },
+   "how": "the report says: | CG9 soft points | `w_B(2 k_n) <= 6e-8`; `w_B >= 0.508` on the cube away from `0`; pass | (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "704be8a2238d300fd88ff6ca266010d8ece47dc93bf23c7510861b5ce0f535dd"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/gates/gates_pointwise.txt"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "largest w_B(2 k_n)",
+   "value": "0.00000006",
+   "unit": "phase"
+  },
+  {
+   "name": "smallest w_B on the cube away from 0",
+   "value": "0.508",
+   "unit": "phase"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C CG9",
+  "label": "report"
+ }
+}

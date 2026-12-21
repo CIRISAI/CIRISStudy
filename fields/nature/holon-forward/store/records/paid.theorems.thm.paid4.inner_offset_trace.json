@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paid.theorems.thm.paid4.inner_offset_trace",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "DISC-01, the family `F_d` from the frame (paper I, DISC-01; `papers/CLAIMS.tsv:19`). With base half-angles `k / 2`, the frame with its inner split moved by `δ` has half-trace `F = c₀c₁c₂ - s₀s₂ sin(δ k₁)` (the paper's `c₁c₂c₃ - s₁s₃ sin(2 d k₂)`, axes `1,2,3` here `0,1,2`, `δ = 2d`); at `δ = 0` it is the walk's `Λ₀₁₂` half-trace `c₀c₁c₂`. Lean statement: theorem inner_offset_trace (δ : ℝ) (k : Fin 3 → ℝ) : (frameInner δ (fun a => k a / 2)).re = cos (k 0) * cos (k 1) * cos (k 2) - sin (k 0) * sin (k 2) * sin (δ * k 1)",
+ "about": {
+  "what": "record",
+  "name": "CIRISHolon.Paid4.inner_offset_trace (Lean, unchecked)"
+ },
+ "when": "Unchecked: a Lean theorem at the commit named in its grounds, on which CI's Lean job (Object contract (Lean): lake build, then the axiom audit) has not run. It is not proved on the record until that job passes at that commit. Built on 2026-12-19 on one Mac at this commit with lake build of the whole root CIRISHolon (lean v4.14.0, the manifest's Mathlib), and the axiom audit run there (lake env lean Audit/AxiomAudit.lean: 6417 declarations, sorry-free, standard axioms only): a report, not the check. Written for owed item DISC-01 (proved in part, second round). One thing or the set: ONE frame of one walker at one momentum. The reader: does not enter. Not harvested; written by one agent from the file's docstrings and the reviewers' notes.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid4.lean",
+     "at": "inner_offset_trace, line 962"
+    }
+   },
+   "how": "Lean proof in the file at this commit, no sorry and no new axiom; built locally with the whole library, not yet checked by CI's Lean job, which is the check"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid4.lean",
+     "at": "inner_offset_trace, line 962"
+    }
+   },
+   "how": "the theorem's statement and docstring as written in the file at this commit"
+  }
+ ],
+ "wrong_if": "CI's Lean job fails on this theorem at this commit, or its axiom audit reports sorryAx or a non-standard axiom under it; or the Lean statement at the place named does not say what this record reports."
+}

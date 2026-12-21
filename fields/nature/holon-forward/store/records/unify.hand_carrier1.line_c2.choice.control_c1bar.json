@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.line_c2.choice.control_c1bar",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18T20:07:18-06:00",
+ "says": "The first pair at 0.946455 (m = 1 and 31, base k = 0) is the positive control C1bar: it fails when |D_bar1| <= z_D1 and |D_tau1| <= z_T1. A failing C1bar is printed beside the branches, voids none, and is run again. The test of resolution is G-SHIFT's plant, not C1bar.",
+ "about": {
+  "what": "instrument",
+  "name": "LINE-C2's positive control C1bar"
+ },
+ "when": "Draft 2 of the stake at 7989bd81 (a local commit on the study's branch, not pushed): not frozen, no instrument code written, no run made. Draft 1 (fc6a9da7) was attacked by two readers; the mended text has been read by no one but its author. Sealed 'after': read 1 already showed this pair's levels far apart at beat 171 (F 0.9385 against 0.2647), so C1bar passes for any instrument that roughly works and does not test resolution near the third pair's scale.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 4, The positive control C1bar"
+    }
+   },
+   "how": "reading the draft stake"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.c1h_rerun"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.level_take_beside"
+   },
+   "how": "the first pair's levels at beat 171, far apart"
+  }
+ ],
+ "native": {
+  "id": "HAND_CARRIER1_LINEC2_STAKE.md",
+  "label": "section 4, The positive control C1bar"
+ }
+}

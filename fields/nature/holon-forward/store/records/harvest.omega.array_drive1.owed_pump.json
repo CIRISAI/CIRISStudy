@@ -1,0 +1,68 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.owed_pump",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "method",
+ "found": "2026-12-09T15:59:09-06:00",
+ "harvested": "2026-12-18",
+ "says": "What do the tongue from 18 to 22 Hz (amendment 10), the gain against seven drive strengths (amendment 11), the bands below 1 Hz and above 64 Hz, the ladder of locks, the pump on the clock's slow turn at low strength (amendment 12), the repeat of the work read and the reader's corrections show, and are the 19.99 ms steps in the SM clock or in the global timer? Each is owed, committed before its captures. Not found yet: no report of any of them is in conformance/omega/ on any branch; one file of the first band, pump/d9_all_b1/fraction_census.txt, is on a branch and not on origin/main.",
+ "about": {
+  "what": "record",
+  "name": "ARRAY-DRIVE-1, the chip-clock reads owed under amendments 9 to 12"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 9's sweep D9, first band, on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: arm ALL (an injector at full strength on the odd SM of each of 36 pairs, a sensor on the even SM), square-wave drive from 1 to 64 Hz at 8 steps an octave, 49 driven steps and 5 with no drive, 6 s a step after a 2 s pre-settle; every step starts at 72 C, every step is a clock void (kept by amendment 9), the card's power limit enforced at 55 W with throttle bits 0x24 at each start; amendments 9 to 11 in force. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 140"
+    }
+   },
+   "how": "the report says: Owed, each committed before its captures"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 142"
+    }
+   },
+   "how": "the report says: The tongue from 18 to 22 Hz (amendment 10)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 143"
+    }
+   },
+   "how": "the report says: gain against seven drive strengths (amendment 11); the bands below 1 Hz and above 64 Hz; the ladder of locks; the pump"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 147"
+    }
+   },
+   "how": "the report says: the SM clock or in the global timer, which this instrument cannot part"
+  }
+ ]
+}

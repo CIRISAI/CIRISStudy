@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.gbit_amended.vs.g_bit_as_amended",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.gbit_amended"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cc69b4857fad91c3ee17c925f579d3166515dc09",
+   "path": "engine/kernel/SPEC_PARTNER_SPEED_L_AMEND1.md",
+   "at": "The amendment: section 3, the referee's atan2"
+  }
+ },
+ "clause": "G-BIT as amended (section 3's referee by beat2::atan2_k, amendment 1)",
+ "expected": "The kernel's raw f64 outputs equal the referee's pins, the referee's atan2 being beat2::atan2_k (fdlibm on the whole plane) and the pins written again; the same kernel, gate, bar, plant and point sets.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+    "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+    "at": "the first run, on record 2026-12-18T15:36:31-06:00: G-BIT red on 50 words, seen before the amendment was written"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cc69b4857fad91c3ee17c925f579d3166515dc09",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L_AMEND1.md",
+    "at": "the amendment, 2026-12-18T15:36:44-06:00, committed alone; its parent is the first run's commit, and it is an ancestor of the rerun's. It lists the first run's result for every gate as seen"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "720ed6d581dffb4ece3f2facea966fde974d6e27",
+    "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel.txt",
+    "at": "the rerun, on record 2026-12-18T15:38:13-06:00, on unify/partner-lineL only"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Amended after the result. Who amended: the amendment names no one and cites no word of the research lead; it stands as the choice of the session that wrote the branch. GANTT.md row B3 says of it only that G-BIT \"is green under a referee amendment written after that look\"; the row's \"Next: freeze the amendment\" is read as the owed amendment for the processor path, not this one. Grounds given: the contract's section 3 named bk_trig::atan2_k, fdlibm on y >= +0 only, for a word the kernel forms with $h1_atan2 on the whole plane, and G-CHARGE had read the kernel's theta_- against the host's -omega + 3 phi. Under it 0 of 24,250 words differ. Tentative: the rerun is on the same kernel and the same point sets whose first result had been seen, and only the referee changed; no run on fresh points sealed before it has tested the amended rule. The contract names psl_pencil at 40 modes; the pin writer's header gives 40 at P-CHARGE off and 10 at P-CHARGE on, the 50 pins the run compared."
+}

@@ -1,0 +1,72 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "contact.f3a.g6.result.fibres",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T02:33:51-06:00",
+  "says": "The fibre sizes of t -> frame(t) on the 32,768 modes, computed exactly, are 7,200 fibres of 4, 30 of 64 and 2 of 1,024 (7,232 frames). They are the same in both orders and with both keys. Rule FIBRES reads PENCIL, 2 of 2 runs.",
+  "about": {
+    "what": "model",
+    "name": "the fibres of the walk's frame on the 32-grid, computed exactly"
+  },
+  "when": "Runs 1 and 3, this Mac, 2026-12-19 02:33:38 to 02:33:51 -0600 at 09136d1d; unreviewed.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4f70890e57422239f51b7cc026a73b275a2a7a2e435cfeb101186df08b79054c"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/READ_run1.log"
+      }
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c311a963f8c30769352db050beb0d3f4fd2df2181684ada9b72f5daee3c35175"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/READ_run3.log"
+      }
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2cf80a639f5caaf82b5a66f344599438ab2321b821c366de7a0dd8b0a0637fde"
+        },
+        "at": "CIRISAI/CIRISHolon d392d0a48d736a1d65a231cdf36ab73a47e8e9ac conformance/unify/f3a_runs/logs/G6.log"
+      }
+    }
+  ],
+  "wrong_if": "A rerun at this commit prints another histogram.",
+  "numbers": [
+    {
+      "name": "frames",
+      "value": "7232",
+      "unit": "frames"
+    },
+    {
+      "name": "fibres of 4",
+      "value": "7200",
+      "unit": "fibres"
+    },
+    {
+      "name": "fibres of 64",
+      "value": "30",
+      "unit": "fibres"
+    },
+    {
+      "name": "fibres of 1024",
+      "value": "2",
+      "unit": "fibres"
+    }
+  ]
+}

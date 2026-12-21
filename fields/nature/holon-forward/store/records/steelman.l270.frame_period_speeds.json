@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l270.frame_period_speeds",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "says": "On the frame of the 32-grid, patterns of period 3 or 6 all move at 0.816497 = sqrt(2/3) of the top speed, those of 8, 16 and 32 at the top speed, and the 368 at rest are all of period 4.",
+ "about": {
+  "what": "model",
+  "name": "the walk of the palindromic frame"
+ },
+ "when": "The 32-grid, under a stake committed before the code. That every period-3 and period-6 mode has the form Lean's step8_speeds covers (cos^2 = (1/2, 1/2, 1)) is read from the run, not proved.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 280"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.period_speeds1.s1"
+   },
+   "how": "the speeds by period"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.period_speeds1.s3_2"
+   },
+   "how": "P2: 368 at rest, all period 4"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "step8_speeds, line 1574"
+    }
+   },
+   "how": "sqrt(2/3) for waves of that form"
+  }
+ ]
+}

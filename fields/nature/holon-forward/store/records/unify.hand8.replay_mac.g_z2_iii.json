@@ -1,0 +1,92 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "unify.hand8.replay_mac.g_z2_iii",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-18T18:29:17-06:00",
+  "says": "G-Z2 (iii) is green on the Mac's lines at both forms and both passes: the largest |Z_long,a(0)| is 8.900e-10 at F3 and 3.070e-9 at F5, against b / 10 = 2.0e-6.",
+  "about": {
+    "what": "instrument",
+    "name": "HAND-8's light read, gate G-Z2 (iii)"
+  },
+  "when": "Apple M4 with no card, macOS 26.5.1, node v26.3.0; kernel_h8.wasm (sha256 91e5f2a6...) run by hand6_drive.mjs on worker threads under nice -n 19, forms 3 and 5 at lam = 1, on 2026-12-18. The reader is hand6_read built from hand1/hand8-recert at 5d040e5d, run on the Mac's five lines of each pass (m1 and m2) with the electron's values the card's read was given (--delta-f and --e-f), not recomputed here. Both passes of a form give the same bytes. The read record is kept in the run folder and copied beside these records; only REPLAY_MAC.md is committed. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "39872df922b0218acf206c68b7226da0cf84b3c3ce6bf1d593fb6104b110e16a"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/READ_F3_m1.txt"
+      },
+      "how": "the Mac's read record at F3, pass m1; pass m2 has the same sha256"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ef7fd2e3b7e9bc4264f2987bf9d8a3afaf0df6aa1b04f6646e82799cec6b083b"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/READ_F5_m1.txt"
+      },
+      "how": "the Mac's read record at F5, pass m1; pass m2 has the same sha256"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3a38583367fe455afc65a12e11940ffd700a14052f8419abde7203259ce11e33"
+        },
+        "at": "conformance/unify/hand8_runs/REPLAY_MAC.md at ccdae4f004844fa130437553fc4cffbf9c0d97ab; the same bytes at faf1da0d5be631b9c5f12fdc45b6834b8fb1981c under conformance/unify/hand_ladder1_runs/"
+      },
+      "how": "the committed report of the replay"
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "39872df922b0218acf206c68b7226da0cf84b3c3ce6bf1d593fb6104b110e16a"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/READ_F3_m1.txt"
+      },
+      "how": "the plant P-Z2b (--plant-zero-consts) turns the gate red at 3.377e-3"
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ef7fd2e3b7e9bc4264f2987bf9d8a3afaf0df6aa1b04f6646e82799cec6b083b"
+        },
+        "at": "study/forward/unify.hand8.replay_mac/evidence/READ_F5_m1.txt"
+      },
+      "how": "the plant P-Z2b turns the gate red at 3.377e-3"
+    }
+  ],
+  "wrong_if": "the reader on these lines prints a |Z_long,a(0)| above 2.0e-6 at either form.",
+  "numbers": [
+    {
+      "name": "largest |Z_long,a(0)|, F3",
+      "value": "0.0000000008900",
+      "unit": "1"
+    },
+    {
+      "name": "largest |Z_long,a(0)|, F5",
+      "value": "0.000000003070",
+      "unit": "1"
+    },
+    {
+      "name": "bar b / 10",
+      "value": "0.000002",
+      "unit": "1"
+    }
+  ]
+}

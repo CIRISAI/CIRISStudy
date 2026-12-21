@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.report_says_drafted",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The report's last version still calls amendment 1 'drafted' where it gives N4's cause. That line was written at 21:23 on 2026-12-07, 17 minutes before amendment 1 was frozen and committed, and the report's later commit at 23:57 left it as it was.",
+ "about": {
+  "what": "record",
+  "name": "the referee report's own text on amendment 1"
+ },
+ "when": "CIRISHolon, ONE-READ-1 (campaign 75), the referee alone: Rust on the CPU through grace-sched, 2026-12-07, branch omega/one-read1-run. From git: line 36 of REFEREE_GATES.md at c97b2d4b is blamed to f5b14484 (21:23:42); amendment 1 is 46ed5a3c (21:40:47); the report's last commit is c97b2d4b (23:57:05), which added the section 'After amendments 1 to 4'.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 36"
+    }
+   },
+   "how": "the report says: where the rates are `6e-8` to `6e-5`). Amendment 1 (`../ONE_READ1_AMEND1.md`, drafted) sets N4's bar to"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "46ed5a3c70a62fa3dc10e21c5fedc9e474370749",
+     "path": "conformance/omega/ONE_READ1_AMEND1.md",
+     "at": "line 3"
+    }
+   },
+   "how": "the report says: Frozen 2026-12-07, committed alone on main before any tier read of ONE-READ-1. It amends `ONE_READ1_STAKE.md` (frozen"
+  }
+ ],
+ "found": "2026-12-07T23:57:05-06:00",
+ "harvested": "2026-12-18"
+}

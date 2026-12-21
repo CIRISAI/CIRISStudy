@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state.thing",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The thing studied is draft 1 of the stake LOCAL-STATE-1: an intended Lean file lean/CIRISHolon/LocalState.lean with Stat, ReaderPlace (outsideFresh, factorKept, occupant), Mode = V x sigma x omega (no copy field), Config (labelled: Fin N -> M; fermi: a Finset of card N; bose: Sym M N), ReaderBits, CellIndex (occ, rdr), and the statement groups T-COUNT, T-ONE, T-CAP, T-COPY, T-SPECIES, T-PAIR, T-TRIPLE, T-STEP, T-EXCH, T-READER, with requirements W1-W5 and U1-U2 and rules STAT, MODES, READER, OCC3. Inside: the type, its counts, the largest occupancy at a fine cell and at the walk's cell of 3 fine sites, the parts of 1, 2, 3 occupants at one fine cell. Outside: the encounter (A9b), word or copy change (A10), any kernel (A14).",
+ "about": {
+  "what": "model",
+  "name": "LOCAL-STATE-1 draft 1 (A9a): the intended local state and its edges"
+ },
+ "when": "Draft 1 of the stake LOCAL-STATE-1 at commit 658e11b1 (local, not pushed, not frozen): no Lean written, no run made, reviewed by no person. Three readers who had not seen the plan each said redraft (step 4 of this run) and the author agrees; the draft is recorded here as it stands, not mended. As checked in this step against the file: ReaderBits is PUnit for every placement but factorKept (stake lines 132-135) and Mode has no reader slot, so under 'occupant' the reader is nowhere in the state; T-READER (lines 194-200) is on one 2-level walker and one reader bit for one read turn, not on N = 2, 3 occupants over a beat of 3 frames; no requirement W1-W5 mentions Stat in a way that can fail; Config .fermi is an exclusion index with no exchange sign. Settled by proof: nothing; the three counts |M|^N, choose |M| N, choose (|M|+N-1) N are standard Mathlib facts staked as settled, intended only. The file LocalState.lean does not exist.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "658e11b1246e586cfb3daf6af6f92e2fe00d2fc8",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE.md",
+     "at": "section 2, lines 87-103; section 3, lines 105-216 (ReaderBits at 132-135, T-READER at 194-200); section 4, lines 218-246"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4f08990aca462485506c3e68cf65df383f55367b",
+     "path": "conformance/gravity/MISFITS.md",
+     "at": "lines 96-98"
+    }
+   },
+   "how": "the rows the readers convict the draft under: M-READER-LEFT-OUT, M-LONE-READ-FOR-A-JOINT, M-JOINT-NOT-MEASURED; taken as generated, not re-checked"
+  }
+ ],
+ "native": {
+  "id": "A9A_LOCAL_STATE_STAKE.md",
+  "label": "DRAFT 1, not frozen, readers say redraft"
+ }
+}

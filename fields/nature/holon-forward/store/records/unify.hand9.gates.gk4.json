@@ -1,0 +1,68 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.gk4",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:40:42-06:00",
+ "says": "G-K4 read GREEN: the staked mass at the seven corners of {0, pi}^3 off the origin runs from 3.6036e-5 at (pi, pi, pi) to 8.489e-2, every one above the bar 1e-6.",
+ "about": {
+  "what": "model",
+  "name": "HAND-9's staked mass (form 9) at the zone's corners"
+ },
+ "when": "Taken on the old box on 2026-12-15 (705f9852) and replayed on the CIRISHolon Mac (Apple M4), under nice -n 19 with at most 2 threads on 2026-12-18 (d0e49452); the replay equals the old box's record in every byte with its scheduler lines set aside. lam = 1, form 9. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3fd2cbddba8bcb4f5c36f3465fcf87df659b7a43e2545401584288010fdce6dd"
+    },
+    "at": "CIRISAI/CIRISHolon 705f9852ac2d6a975f8ef4b1d8d530fa138edb5d conformance/unify/hand9_runs/gk4.txt"
+   },
+   "how": "the old box"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8ec34915091568f534521a8bb4bd4c7c0ef81b1a282d48b65c03890ccd9e9b15"
+    },
+    "at": "CIRISAI/CIRISHolon d0e49452ba598c1af262a0cc9c7d773cb80e8ad3 conformance/unify/hand9_runs/replay_gk1_gk5.txt"
+   },
+   "how": "the replay on the Mac"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand9.gates.pk4"
+   }
+  }
+ ],
+ "wrong_if": "A rerun gives a corner mass at or below 1e-6 on form 9 at lam = 1.",
+ "numbers": [
+  {
+   "name": "smallest corner mass, at (pi, pi, pi)",
+   "value": "0.000036036",
+   "unit": "mass"
+  },
+  {
+   "name": "largest corner mass",
+   "value": "0.08488949",
+   "unit": "mass"
+  },
+  {
+   "name": "bar",
+   "value": "0.000001",
+   "unit": "mass"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 G-K4"
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.2_6",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "A quarter turn of the reader writes one bit: $\\langle r_1(\\pi/4), r_{-1}(\\pi/4) \\rangle = 0$. Three turns of $\\pi/12$ are the quarter turn, on one kept reader. On a fresh reader each frame, three thirds leave $\\cos^3(\\pi/6) = 3\\sqrt 3/8 \\neq 0$, and $(2/3)^3 = 8/27$ unwritten. On the engine's reader, read at every step: fifteen turns of $\\pi/60$ on one kept reader leave the branches' records at $r_{\\pm1}(\\pi/4)$, overlap $0$, one bit whole at the beat's end; a fresh reader after each step leaves the joint records overlapping by $\\cos^{15}(\\pi/30) > 0$, and the bit is not whole.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 2.6 (Thirds make the whole only on one kept reader)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 369, draft for the research lead of 2026-12-19, not posted. 7 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 369, {#thm:2.6}"
+    }
+   },
+   "how": "the paper states it (Theorem 2.6, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/ReadWidth.lean",
+     "at": "quarter_turn, line 54 (theorem)"
+    }
+   },
+   "how": "ReadWidth.quarter_turn: proved, no sorry in its code; module CIRISHolon.ReadWidth in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/ReadStack.lean",
+     "at": "kept_three_thirds, line 55 (theorem)"
+    }
+   },
+   "how": "ReadStack.kept_three_thirds: proved, no sorry in its code; module CIRISHolon.ReadStack in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/ReadStack.lean",
+     "at": "fresh_three_thirds, line 71 (theorem)"
+    }
+   },
+   "how": "ReadStack.fresh_three_thirds: proved, no sorry in its code; module CIRISHolon.ReadStack in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/ReadStack.lean",
+     "at": "fresh_two, line 66 (theorem)"
+    }
+   },
+   "how": "ReadStack.fresh_two: proved, no sorry in its code; module CIRISHolon.ReadStack in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/HandNineReader.lean",
+     "at": "kept_fifteen, line 246 (theorem)"
+    }
+   },
+   "how": "HandNineReader.kept_fifteen: proved, no sorry in its code; module CIRISHolon.HandNineReader in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/HandNineReader.lean",
+     "at": "fresh_fifteen, line 271 (theorem)"
+    }
+   },
+   "how": "HandNineReader.fresh_fifteen: proved, no sorry in its code; module CIRISHolon.HandNineReader in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/HandNineReader.lean",
+     "at": "overlapN_eq, line 262 (theorem)"
+    }
+   },
+   "how": "HandNineReader.overlapN_eq: proved, no sorry in its code; module CIRISHolon.HandNineReader in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.prop.1_9"
+   },
+   "how": "the paper's marker: uses prop:1.9"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_11"
+   },
+   "how": "the paper's marker: uses def:1.11"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b14a.species.stake2.proof.kept_three_thirds"
+   },
+   "how": "holds the same checked declaration ReadStack.kept_three_thirds"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.proof.kept_three_thirds"
+   },
+   "how": "holds the same checked declaration ReadStack.kept_three_thirds"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "contact.f3a.g6.stake2.proof.kept_three_thirds"
+   },
+   "how": "holds the same checked declaration ReadStack.kept_three_thirds"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "weak.reties.thm.readstack.kept_three_thirds"
+   },
+   "how": "holds the same checked declaration ReadStack.kept_three_thirds"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "cone.b16a.quantitative.proof.fresh_three_thirds"
+   },
+   "how": "holds the same checked declaration ReadStack.fresh_three_thirds"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "weak.reties.thm.readstack.fresh_three_thirds"
+   },
+   "how": "holds the same checked declaration ReadStack.fresh_three_thirds"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.line_c2.proof.fresh_two"
+   },
+   "how": "holds the same checked declaration ReadStack.fresh_two"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 2.6",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.partner_speed1.line_l.fork_sections.vs.s0_fork",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.partner_speed1.line_l.fork_sections"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+   "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+   "at": "section 0, The fork, tier PSL (lines 25 to 31)"
+  }
+ },
+ "clause": "Section 0: the fork keeps the base",
+ "expected": "The fork's first n_base function bodies byte-equal to the base's n_base bodies, its data segments byte-equal, and its type, global and export sections extending the base's, the base's entries first and unchanged.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+    "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+    "at": "the freeze commit of line L's contract, 2026-12-18T15:21:27-06:00, which says it was committed before the kernel text; an ancestor of the fork's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ca95cba01c94a86a4b7236e1ebbbdcf76f7ad751",
+    "path": "engine/kernel/psl/kernel_psl.wasm",
+    "at": "the fork and its build, first on record 2026-12-18T15:35:06-06:00; the one commit is on land/all-2026-12-18, unify/partner-lineL. psl/f0_psl.wat is first on record here"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "As the commit message of ca95cba0 reports: the base's 341 function bodies byte-equal, its data equal, types 76 to 84, globals 233 to 240, exports 118 to 126. The report is the commit message alone; no build log is kept on the branch. Made again for this harvest on 2026-12-18 (evidence/recheck_build.txt, sha256 555c27a7012958ad7757de48cb1a65238a8442742e94fa170ab2d2d20e3bb286): build_psl.sh's steps by hand in a scratch folder, base from git archive 2ecae604, psl/ from ca95cba0, wat2wasm 1.0.41. There psl_sections.mjs passed with the same counts (and functions 341 to 365, memory 502 pages), and the fork came out 144,141 bytes with sha256 0732b654, the committed kernel's, byte for byte."
+}

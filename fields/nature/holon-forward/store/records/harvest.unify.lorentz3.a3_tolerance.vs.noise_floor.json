@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a3_tolerance.vs.noise_floor",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a3_tolerance"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+   "path": "conformance/unify/LORENTZ3_STAKE.md",
+   "at": "section 5, Noise floor"
+  }
+ },
+ "clause": "Section 5, the noise floor N",
+ "expected": "For a quantity x, N_x = 3 * max(|x(tol 1e-5) - x(tol 3e-6)|, |x(4-term) - x(3-term)|), from the two cubature orders 1e-5 and 3e-6 and the two fits, taken at the extrapolated value. Every \"within the noise floor\" is a comparison against this rule.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+    "path": "conformance/unify/LORENTZ3_STAKE.md",
+    "at": "the rule on record at 2026-12-02T16:06:08-06:00; this commit is an ancestor of every commit below on the one line of history that holds these files (481 of 680 refs hold it; the others hold neither rule nor result)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "277f542a240a839818d8b5c0af2df8e3dc9ed8c9",
+    "path": "conformance/unify/LORENTZ3_AMEND3.md",
+    "at": "the tolerance of the beat integrals, on record 2026-12-02T19:09:28-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "not_run",
+ "why": "The beat integrals were run at tolerance 1e-3, not at the two staked orders, and no fit was made, so no N_x exists for any quantity on the beat (searched 2026-12-18: the four LORENTZ3 documents and lorentz3_runs/ on every branch by git log --all; issues, pull requests and saved sessions were not searched)."
+}

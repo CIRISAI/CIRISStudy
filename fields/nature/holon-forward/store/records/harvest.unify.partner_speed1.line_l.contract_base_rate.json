@@ -1,0 +1,73 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.contract_base_rate",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:21:27-06:00",
+ "harvested": "2026-12-18",
+ "says": "The contract gives, as seen before it was written, the base kernel's word point rate on this processor: 1.4e5 to 2.8e5 calls a second for the scalar and 6.7e4 to 7.2e4 for a link.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_h8.wasm 91e5f2a6, HAND-8's F3 light tier, the base of line L's fork"
+ },
+ "when": "As SPEC_PARTNER_SPEED_L.md lines 12 to 14 give it (60041322): kernel_h8.wasm, form 3, lambda = 1, one thread, nice 19, on this processor. It is the base kernel's rate, not the fork's. Not found yet: a kept log of this measurement; searched conformance/ and engine/kernel on unify/partner-lineL for the four values, which stand in the contract alone. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+     "at": "line 13"
+    }
+   },
+   "how": "the report says: processor, the base kernel's word point (`kernel_h8.wasm`, form 3, `lambda = 1`, one thread, `nice 19`): `1.4e5` to"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+     "at": "line 14"
+    }
+   },
+   "how": "the report says: `2.8e5` calls a second for the scalar, `6.7e4` to `7.2e4` for a link. The base rebuilt by `wat2wasm` (section 0). No"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "scalar calls a second",
+   "value": "210000",
+   "unit": "calls/s",
+   "low": "140000",
+   "high": "280000"
+  },
+  {
+   "name": "link calls a second",
+   "value": "69500",
+   "unit": "calls/s",
+   "low": "67000",
+   "high": "72000"
+  },
+  {
+   "name": "threads",
+   "value": "1",
+   "unit": "threads"
+  },
+  {
+   "name": "lambda",
+   "value": "1",
+   "unit": "coupling"
+  }
+ ],
+ "native": {
+  "id": "SPEC_PARTNER_SPEED_L, What has been seen, the base kernel's word point"
+ }
+}

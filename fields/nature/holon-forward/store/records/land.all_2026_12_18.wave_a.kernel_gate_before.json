@@ -1,0 +1,38 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.wave_a.kernel_gate_before",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "reported",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T17:31:08-06:00",
+  "says": "Wave A's notes say that before the fix commit, at 4dce4e9f, the kernel gate failed at two steps: two examples (gater_ref, hand6_checks) did not compile, and holon-kernel-ref's library had 14 errors on wasm32, each an ungated module importing a gated one. Each source branch's tip fails the same way.",
+  "about": {
+    "what": "instrument",
+    "name": "ci-gates.sh's kernel gate on land/all-a before 44ebb6c8"
+  },
+  "when": "As wave A's notes say; the notes are not committed and are copied beside these records. Cargo ran from engine/ with CARGO_BUILD_JOBS=2 under nice -n 19 on the Apple M4. Not made again for these records. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f842050e1fc1ce26fc37a69f73f996d94e3c89f39fdd30e029468026eb98741d"
+        },
+        "at": "/Users/macmini/CIRISHolon-wt/land-all-a-NOTES.md, not committed; copied to study/forward/land.all_2026_12_18.wave_a/evidence/"
+      },
+      "how": "section The kernel gate, and the Checks table"
+    }
+  ],
+  "wrong_if": "a build at 4dce4e9f compiles the two examples or the wasm32 library.",
+  "numbers": [
+    {
+      "name": "wasm32 errors at 4dce4e9f",
+      "value": "14",
+      "unit": "errors"
+    }
+  ]
+}

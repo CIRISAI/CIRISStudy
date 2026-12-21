@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.row6_carried",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "Row 6 is not recomputed: the map from y_tau to tan beta is carried. The run says the measured inputs of y_tau are known to 0.005 % (tau mass), 0.16 % (top) and 0.14 % (m_b), so the 15 % on y_tau is entirely model uncertainty.",
+ "about": {
+  "what": "model",
+  "name": "prediction 6, tan beta 45 to 55, and the source of the 15 % on y_tau"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. y_tau at 1e16 GeV by one-loop running from M_Z; the running is given as 10 to 20 %.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 65"
+    }
+   },
+   "how": "the report says: so the 15 % on y_tau is entirely model uncertainty; the map to tan beta is carried, not recomputed here"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "tau mass relative uncertainty",
+   "value": "0.005",
+   "unit": "percent"
+  },
+  {
+   "name": "top mass relative uncertainty",
+   "value": "0.16",
+   "unit": "percent"
+  },
+  {
+   "name": "m_b relative uncertainty",
+   "value": "0.14",
+   "unit": "percent"
+  },
+  {
+   "name": "bracket on y_tau",
+   "value": "15",
+   "unit": "percent"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

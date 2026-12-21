@@ -1,0 +1,61 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.owed_item11_factor",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "says": "The stake says the record must correct PREDICTIONS.md item 11 from \"factor 1.6 at one sigma\" to 1.7. At origin/main on 2026-12-18 item 11 still reads 1.6: who corrects it, and when?",
+ "about": {
+  "what": "record",
+  "name": "PREDICTIONS.md item 11, the one-sigma factor of the input uncertainty"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. The stake gives exp(0.5145) = 1.673; the run prints a factor 1.673. PREDICTIONS.md read at fd430a56 (origin/main, 2026-12-18). The commit that landed the run (ae08ebdd) changed items 12 and 13 of PREDICTIONS.md and not item 11. Searched: git log --all for the run and stake, ARITH1_RESULTS.md \"Figures corrected in the record\" (four figures, this one not among them), PREDICTIONS.md at origin/main.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+     "path": "conformance/UNCERT_TABLE1_STAKE.md",
+     "at": "line 78"
+    }
+   },
+   "how": "the report says: `PREDICTIONS.md` item 11 says \"factor `1.6` at one sigma\"; `exp(0.5145) = 1.673`, so the figure is `1.7`."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "PREDICTIONS.md",
+     "at": "line 81"
+    }
+   },
+   "how": "the report says: the band narrower than the propagated input uncertainty (factor `1.6` at one sigma)."
+  }
+ ],
+ "numbers": [
+  {
+   "name": "factor in PREDICTIONS.md",
+   "value": "1.6",
+   "unit": "factor"
+  },
+  {
+   "name": "factor the stake says is right",
+   "value": "1.7",
+   "unit": "factor"
+  },
+  {
+   "name": "exp(0.5145)",
+   "value": "1.673",
+   "unit": "factor"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

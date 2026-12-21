@@ -1,0 +1,87 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.walk_sync_cross",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T15:21:23-06:00",
+ "harvested": "2026-12-18",
+ "says": "The front past 1e-12 crosses the block in 128 ticks for the slab against 176 without it (1.375 times faster); the interior alone gives 156 and the walls alone 157, and the far block changes nothing.",
+ "about": {
+  "what": "model",
+  "name": "the walk with a block that ticks twice, run on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 6's medium W: the walk on one NVIDIA GeForce RTX 4090 Laptop GPU, 38 positions of 16 cells (608 cells), coin 45 degrees, source at cell 32, 800 outer ticks, block at positions 14 to 21, far block 30 to 37; kernel built with no fused multiply-add; 2026-12-07. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Amendment 7 later says medium W's wall is not a bijection and that its total departs from 1 by up to 0.17 in the driven arms.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/WALK_FIRST.md",
+     "at": "line 23"
+    }
+   },
+   "how": "the report says: The front past `1e-12` crosses the block in 128 ticks for the slab against"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/WALK_FIRST.md",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: 176 without it (`1.375` times faster); the interior alone gives 156 and the walls alone 157; the far block changes"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3de9b683409d918197a252cbe01029db3c572e5ff165408c0b030e083adca549"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/discover/walk/batch.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 8140f0f7"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "crossing, the slab",
+   "value": "128",
+   "unit": "ticks"
+  },
+  {
+   "name": "crossing, none",
+   "value": "176",
+   "unit": "ticks"
+  },
+  {
+   "name": "speed-up",
+   "value": "1.375",
+   "unit": "ratio"
+  },
+  {
+   "name": "crossing, interior only",
+   "value": "156",
+   "unit": "ticks"
+  },
+  {
+   "name": "crossing, walls only",
+   "value": "157",
+   "unit": "ticks"
+  },
+  {
+   "name": "crossing, far block",
+   "value": "176",
+   "unit": "ticks"
+  }
+ ]
+}

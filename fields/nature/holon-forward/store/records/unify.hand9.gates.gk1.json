@@ -1,0 +1,109 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.gk1",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T18:55:00-06:00",
+ "says": "G-K1 read GREEN at its 200 pairs: the referee's first-order vertex m1_a agreed with the beat's operator on the lattice within 1.282e-14 along the axis and 1.130e-14 across it (bar 1e-9), and the second-order m2_a within 6.552e-11 along and 2.035e-11 across (bar 3e-9).",
+ "about": {
+  "what": "instrument",
+  "name": "HAND-9's Rust referee (kept9) link vertices against the beat's operator on a lattice"
+ },
+ "when": "2026-12-18, hand9_gk1 --pairs 200 --threads 2 at e51ae414's tree, the CIRISHolon Mac (Apple M4), under nice -n 19 with at most 2 threads, 536 s. Lattice, seed, amplitudes and Richardson stages as the stake sets them; 100 pairs along the axis and 100 across. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "98d37d8986ba5004e629a87b8dae0e90da39c5070b191b42d501c4a867c68217"
+    },
+    "at": "CIRISAI/CIRISHolon be5dc3575e462d83a4138d45e48bc49a002b6a78 conformance/unify/hand9_runs/gk1_200/gk1.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f533e35266bd17af70502e209163a3617fe327a13a98866158c47e0358c51c7"
+    },
+    "at": "CIRISAI/CIRISHolon be5dc3575e462d83a4138d45e48bc49a002b6a78 conformance/unify/hand9_runs/gk1_200/gk1.err"
+   },
+   "how": "one line a pair"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "91df2903a0261b9b73c24ad815aee5a152d392f9665c0997ab6d0b3a37aa5142"
+    },
+    "at": "CIRISAI/CIRISHolon be5dc3575e462d83a4138d45e48bc49a002b6a78 conformance/unify/hand9_runs/gk1_200/times.txt"
+   },
+   "how": "seconds"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand9.gates.pk1a"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand9.gates.pk1b"
+   }
+  }
+ ],
+ "wrong_if": "A rerun of hand9_gk1 at the 200 pairs gives a pair outside 1e-9 (1 + |m1_a|) or 3e-9 (1 + |m2_a|).",
+ "numbers": [
+  {
+   "name": "m1_a, largest |lattice - referee| / (1 + |m1|), along",
+   "value": "0.00000000000001282",
+   "unit": "relative"
+  },
+  {
+   "name": "m1_a, the same, across",
+   "value": "0.00000000000001130",
+   "unit": "relative"
+  },
+  {
+   "name": "bar on m1_a",
+   "value": "0.000000001",
+   "unit": "relative"
+  },
+  {
+   "name": "m2_a, largest |lattice - referee| / (1 + |m2|), along",
+   "value": "0.00000000006552",
+   "unit": "relative"
+  },
+  {
+   "name": "m2_a, the same, across",
+   "value": "0.00000000002035",
+   "unit": "relative"
+  },
+  {
+   "name": "bar on m2_a",
+   "value": "0.000000003",
+   "unit": "relative"
+  },
+  {
+   "name": "pairs",
+   "value": "200",
+   "unit": "pairs"
+  },
+  {
+   "name": "wall time",
+   "value": "536",
+   "unit": "s"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 G-K1"
+ }
+}

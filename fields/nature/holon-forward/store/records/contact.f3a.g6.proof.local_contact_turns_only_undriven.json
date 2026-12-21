@@ -1,0 +1,31 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "contact.f3a.g6.proof.local_contact_turns_only_undriven",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "A one-walker contact local in position has, in modes, an entry from k to k' that depends only on k' - k. If it sends every mode to exactly one mode, it sends every mode by the same kick s (circulant_kick_constant). A kick the same at every mode equals (m - 1) k at every mode exactly when s = 0 and m = 1 (constant_kick_proportional_iff, any commutative ring). So on modes ZMod N a one-walker local contact is the turn at every mode only for the undriven setting m = 1 (local_contact_turns_only_undriven).",
+ "about": {
+  "what": "model",
+  "name": "F3aDraft.circulant_kick_constant, constant_kick_proportional_iff, local_contact_turns_only_undriven"
+ },
+ "when": "Written 2026-12-19 by the forward study from its own draft lean/CIRISHolon/F3aDraft.lean at commit 6604916a (local, not pushed, not imported by the root). The file was checked here with `lake env lean` with no error, no warning and no sorry; #print axioms gives only propext, Classical.choice and Quot.sound. No person has reviewed the draft or this record. This is at the level of modes. At the level of frames the walk's fibres let a constant kick reach the settings (1,1,-1), (1,-1,-1), (1,-1,1) (proof.walk_constant_kick_reverses and the scan). That an operator diagonal in position has entries depending only on k' - k is the hypothesis's shape, not proved here.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "adaaec560f96dfc7c0319d56d075beaed1fae7060e9c3f98a7f293a59bc12747"
+    },
+    "at": "lean/CIRISHolon/F3aDraft.lean: circulant_kick_constant; constant_kick_proportional_iff; local_contact_turns_only_undriven"
+   },
+   "how": "lake env lean, no error, no sorry"
+  }
+ ],
+ "wrong_if": "The file fails to check under lake env lean at commit 6604916a."
+}

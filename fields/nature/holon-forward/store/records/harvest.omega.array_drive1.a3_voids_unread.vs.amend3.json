@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a3_voids_unread.vs.amend3",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.look_voids_opened"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "f17c7abb1d28f58c604f628dcf868d328b8944d5",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND3.md",
+   "at": "line 56"
+  }
+ },
+ "clause": "amendment 3 section 4: the four void attempts stay on the record, unread",
+ "expected": "The four void attempts stay on the record, unread. (Section 1: from their records only the housekeeping fields were looked at; \"No timing series, onset, correlation or spectrum of any attempt was opened.\")",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f17c7abb1d28f58c604f628dcf868d328b8944d5",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND3.md",
+    "at": "the rule's commit, 2026-12-07T11:33:30-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "846fa71a1132b81cd1da99d695e561065f8c6131",
+    "path": "conformance/omega/array_drive1/void_look/README.md",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T11:41:57-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "unclear",
+ "why": "A rule about the record. Eight minutes after amendment 3 was committed the four attempts were opened on the research lead's request: a script ran on their stored grids and read each sensor's step during the pulse, its lines from 1 to 500 Hz and their phases. In the plain sense of \"unread\" the rule was not kept. The look's note reads the word as the stake uses it, \"not read in either form\" (as treated or as kept): it decides no line, sets no floor, and none of the four trials enters P0, and in that sense the rule was kept. The look was asked for by the one who rules, and is disclosed in the pilot's commit. Which sense amendment 3 meant is not said, so the match is unclear."
+}

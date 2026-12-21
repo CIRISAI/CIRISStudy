@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3c.route_r.cg7b_s4_bar.vs.cg7b_as_amended",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3c.route_r.cg7b_s4_bar"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "f1fa11ad977f475fbdbc301649015f9991b0b78d",
+   "path": "conformance/unify/LORENTZ3C_AMEND1.md",
+   "at": "section 1"
+  }
+ },
+ "clause": "CG7b as amended by amendment 1: a check that picks S4's bar",
+ "expected": "CG7b decides S4's bar and nothing else: 2e-4 if it passes, N if it does not.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f1fa11ad977f475fbdbc301649015f9991b0b78d",
+    "path": "conformance/unify/LORENTZ3C_AMEND1.md",
+    "at": "line 4: 'Only the pointwise gates CG5, CG7, CG7b and CG9 had been run when this was written'; the amendment reports the residual 1.67 in the commit that amends the rule, 2026-12-03T18:32:50-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a57d1a6c91f111afcff87c5a97eee175994de7fc",
+    "path": "conformance/unify/lorentz3c_runs/gates/gates_pointwise.txt",
+    "at": "the kept log, first committed 2026-12-03T20:31:46-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "verdict": "S4's bar is `N`",
+ "why": "Amended by the stake's author (the amendment names no person) on 2026-12-03, on the ground that S4's own text gives both cases, so a failed CG7b picks the bar and does not end the reading. The amended rule names two outcomes and favours neither, so it has no match. The amendment was written with the result in hand; it is tentative."
+}

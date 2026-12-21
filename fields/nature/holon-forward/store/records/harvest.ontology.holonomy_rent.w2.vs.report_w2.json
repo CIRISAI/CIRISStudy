@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.ontology.holonomy_rent.w2.vs.report_w2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.ontology.holonomy_rent.w2"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISOntology",
+   "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+   "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+   "at": "section 9 item 4, lines 396-399"
+  }
+ },
+ "clause": "9.4: citations re-checked against the primary artifact",
+ "expected": "Before commit every citation in the stake and the report, to Core/Maintenance.lean, Core/Creation.lean, MAINTENANCE_SWEEP_RESULTS.md, RENT_ISLANDS_RESULTS.md and the predecessor's three files, is re-checked against its primary artifact, and the check is recorded in the report.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+    "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+    "at": "the freeze commit, 2026-07-27T20:54:50-05:00; it holds this file alone and is an ancestor of the result's first commit on every branch that holds the result (git merge-base --is-ancestor; git log --all)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "8f04a32c065c4f187c99abe691ccda78e3dca86e",
+    "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+    "at": "the result's first commit on any branch, 2026-07-27T21:15:04-05:00, which also first holds the three scripts and the raw JSON"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "why": "Re-judged on 2026-12-18 after a second reader's objection; it was first scored met. The rule asks a recorded check of every citation. The report's table has eight rows; of the predecessor's files it has rows only for RESULTS.md and build_holonomic_pomega.py. It has no row for the predecessor's PREREGISTRATION.md, on which the stake's grep claim rests (stake lines 27-31), none for results_holonomic.json, which the stake names as a source of its received numbers, and none for GATES.md or construct_p_omega_mera.py, both cited. Whichever three files the stake meant, at least one has no recorded check. Whether the eight checks recorded were made the table cannot show."
+}

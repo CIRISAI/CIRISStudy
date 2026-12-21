@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.plant_p9.vs.section_9_p9",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.plant_p9"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+   "path": "conformance/omega/ONE_READ1_STAKE.md",
+   "at": "section 9, Plants, row P9"
+  }
+ },
+ "clause": "Section 9, plant P9 on G6 (e) and R2",
+ "expected": "A plant on a staked read must make its plant run's branch CLASS-BROKEN. P9, a width that depends on the place: every held mode not shareable (the record: 175 of 175 in both views), with |D_k(15)| growing like T, so R2 (ii) fires.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "3b9c1faa270cf5386db0095f1bc9405c6c08977e",
+    "path": "conformance/omega/ONE_READ1_STAKE.md",
+    "at": "the freeze commit, 2026-12-07T20:46:17-06:00, committed alone before any code"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "aa65b0958b0e471d52621d20900d28eb228dd640",
+    "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+    "at": "the result's first commit on any branch, 2026-12-07T21:10:27-06:00, on omega/one-read1-run; the freeze commit is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "verdict": "108 of 108 held modes not shareable, all with |D_k(15)| above 1 % of the mean, D_k(15) doubling with T",
+ "why": "The landing is the row's: every held mode not shareable, growing like T. The report reads the referee's own 108 held modes where the row quotes the older record's 175 of 175. The report does not say that R2 (ii) fires or that the plant run's branch reads CLASS-BROKEN, which is what section 9 stakes; the kept output says only that R2 (ii) fires when the count is nonzero."
+}

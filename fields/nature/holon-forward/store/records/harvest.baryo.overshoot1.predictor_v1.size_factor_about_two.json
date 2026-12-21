@@ -1,0 +1,133 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.size_factor_about_two",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note says the mechanism sentence does not give the size of the overshoot to better than a factor that grows to about two in (ratio minus one), always on the low side.",
+ "about": {
+  "what": "model",
+  "name": "how far T5's mechanism sentence, as a predictor, is from the size of the overshoot"
+ },
+ "when": "OVERSHOOT-1 predictor v1 (sudden approximation at the end of the adiabatic era, eps = 1e-3, no fitted parameter), one retrodiction run on T5's fifteen banked curves of the two-flavour pure-reader leptogenesis toy: K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr_flavoured; residual in (ratio minus one), predicted over banked. V1_PLAN.md as frozen at e580caf9, no amendment. v1 was made after the banked curves and v0's residuals were seen, so this is a retrodiction and not a test on fresh points. The note says this of the predictor with no fitted parameter in both forms tried, v0 and v1, and gives it as a floor on the error, not as a ceiling: it names no largest factor. In the kept logs the worst residual in (ratio minus one) is -56.8 % under v1 (K = 30, p = 0.30) and -63.5 % under v0 (K = 100, p = 0.30). As factors those are 1/0.432 = 2.3 and 1/0.365 = 2.7; the two factors are worked out here from the logs' residuals, and neither the note nor a log prints them. About this toy's own curves.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 66"
+    }
+   },
+   "how": "the report says: It does not give the **size** to better than a factor that grows to about two in the overshoot itself"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 67"
+    }
+   },
+   "how": "the report says: (ratio minus one), always on the low side."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4020490154d46781975c629bb069727bba2cd46a",
+     "path": "conformance/baryo/overshoot1/retrodiction_v1.log",
+     "at": "line 7"
+    }
+   },
+   "how": "the report says: K=    30 p=0.30 banked 1.2018 kp 0.835 | v1 1.0872 kp 1.328 | resid -56.8% FAIL"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a4fb61deeb2ce9fa65bfdcfe44975bdb8cbc19e7",
+     "path": "conformance/baryo/overshoot1/retrodiction.log",
+     "at": "line 8"
+    }
+   },
+   "how": "the report says: pred ratio 1.1147 kp 0.653 mono=False | slow-only 0.8714 | resid(ratio-1) -63.5%"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "56994c1e46f68c22ed939bdf1fce439b6b27e080883b09253e3c74ca93a67c1d"
+    },
+    "at": "line 7"
+   },
+   "how": "the kept log of the single v1 retrodiction run"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b8fe905534e968cb0c57d583f3a4f2f2e837c4e4ee6c5f7d937274c6a400976e"
+    },
+    "at": "line 8"
+   },
+   "how": "the kept log of the v0 retrodiction run"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.baryo.overshoot1.predictor_v1.curves_20pct"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.baryo.overshoot1.predictor_v1.v0_nine_of_14"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "factor the note says the error 'grows to', in (ratio minus one); the note gives it as 'about two' with no upper bound",
+   "value": "2",
+   "unit": "factor"
+  },
+  {
+   "name": "worst v1 residual in the log, K = 30, p = 0.30",
+   "value": "-56.8",
+   "unit": "%"
+  },
+  {
+   "name": "that residual as a factor, worked out here",
+   "value": "2.3",
+   "unit": "factor"
+  },
+  {
+   "name": "worst v0 residual in the log, K = 100, p = 0.30",
+   "value": "-63.5",
+   "unit": "%"
+  },
+  {
+   "name": "that residual as a factor, worked out here",
+   "value": "2.7",
+   "unit": "factor"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

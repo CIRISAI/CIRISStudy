@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a3_rev_same.vs.reversed_arm",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a3_rev_same"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+   "path": "conformance/unify/LORENTZ3_STAKE.md",
+   "at": "section 4"
+  }
+ },
+ "clause": "Section 4, the reversed-beat arm: Rv on the same mu points, same tolerance, same fit",
+ "expected": "For each of P and Rv the loop of sections 2 and 3 is run on the same mu points, same tolerance, same fit. Reported per axis: delta_f,j(fwd), delta_f,j(rev), even_j, odd_j; and the origin node's shift p*_j by the same four-term fit, with d_fwd, d_rev, even and odd.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+    "path": "conformance/unify/LORENTZ3_STAKE.md",
+    "at": "the rule on record at 2026-12-02T16:06:08-06:00; this commit is an ancestor of every commit below on the one line of history that holds these files (481 of 680 refs hold it; the others hold neither rule nor result)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "277f542a240a839818d8b5c0af2df8e3dc9ed8c9",
+    "path": "conformance/unify/lorentz3_runs/A_rev_mu0.2_t1e-3_fast.txt",
+    "at": "the two reversed-beat logs, first committed 2026-12-02T19:09:28-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "unfinished",
+ "why": "The reversed beat was run for A alone, at two of the four mu (0.2 and 0.1), at tolerance 1e-3 against the staked 1e-5 and 3e-6, where it equals the forward beat to nine digits. No B_j, no delta_f,j on either beat, no even or odd part, no fit and no node shift on the reversed beat is on record (searched 2026-12-18: the four LORENTZ3 documents and lorentz3_runs/ on every branch by git log --all; issues, pull requests and saved sessions were not searched). The report ruled B1 on the forward beat and ran no more of this arm."
+}

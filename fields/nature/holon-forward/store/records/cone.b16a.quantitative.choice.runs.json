@@ -1,0 +1,33 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "cone.b16a.quantitative.choice.runs",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "Three runs of the deterministic proof check are planned, varying what should not matter: run 1 CI's Lean job on the whole library from its caches, run 2 the file alone on a named machine with the pinned toolchain, run 3 a second CI run of the same commit on a fresh runner. The runs made must agree, else NOT-DECIDED; a run not made is named and the rules are read from the runs made, marked '1 of 3' or '2 of 3'.",
+ "about": {
+  "what": "method",
+  "name": "CONE-WITHIN's runs and what is varied between them"
+ },
+ "when": "Written 2026-12-18 from draft 2 of the stake (commit a44d861b, local, not pushed), mended after three reader reports on draft 1. The draft is not frozen and no person has reviewed it; draft 2 has been read by no one but its author. No Lean is written, nothing is built or run, and every rule reads NOT-DECIDED. The second instrument runs 3 times with 3 printed seeds. Run 1 waits on the branch being landed (this lane does not push); run 2 has no machine today (this Mac has no built Mathlib and 4 GB free). It is not claimed that three runs will be made. No run over one hour is planned; writing ConeQuant.lean is estimated at about 4 hours, not timed. Surprises large enough to run again are listed in section 10.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a44d861bcff4e8825a47fdacf2321cbddb3b2e81",
+     "path": "conformance/unify/B16A_CONE_THEOREM_STAKE.md",
+     "at": "section 10 and the stake block (runs, varied, rerun, cost)"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "B16A_CONE_THEOREM_STAKE.md",
+  "label": "DRAFT 2, not frozen"
+ }
+}

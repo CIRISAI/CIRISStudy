@@ -1,0 +1,54 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_washout_clock",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-29T14:39:04-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note concludes that the frame rate that matters to this model's peak is the washout clock, not the Hubble clock.",
+ "about": {
+  "what": "model",
+  "name": "which clock sets the frame rate that matters to the peak"
+ },
+ "when": "Drawn after the v2 run from three frames tried on T5's fifteen banked curves, none of them staked. The note says 'the caveats are heavy and this is not a prediction'. About this toy's own curves. No fresh point had been run when it was written.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 151"
+    }
+   },
+   "how": "the report says: What it does say: the frame rate that matters to this model's peak is the washout clock, not the Hubble clock."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "78b5286a29e73afe3b0bc2c247097fdbe411f0c5",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 151"
+    }
+   },
+   "how": "the report says: The caveats are heavy and this is not a prediction"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.baryo.overshoot1.predictor_v1.v2_washout_frame"
+   }
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v2",
+  "label": "a finding made after the run, on the banked curves"
+ }
+}

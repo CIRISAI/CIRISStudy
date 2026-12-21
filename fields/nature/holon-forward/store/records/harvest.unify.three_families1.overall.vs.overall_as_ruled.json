@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.three_families1.overall.vs.overall_as_ruled",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.three_families1.overall"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "2accd471cae8a6a068dba54c6285afcebde90a0f",
+   "path": "conformance/unify/THREE_FAMILIES1_RULINGS.md",
+   "at": "lines 271 to 275"
+  }
+ },
+ "clause": "The expected overall outcome as the rulings corrected it before the run",
+ "expected": "The frozen overall table is read in order (NOT READ, F, S, Q, P, T, U, N), and arm C's expected branch is C-TRIVIAL-TASTE, which yields T before N is reached. The table governs; the note was wrong. The expected overall outcome is T.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2accd471cae8a6a068dba54c6285afcebde90a0f",
+    "path": "conformance/unify/THREE_FAMILIES1_RULINGS.md",
+    "at": "the rule on record at 2026-12-06T17:42:28-06:00; this commit is an ancestor of the result's first commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a3d102f67ba527e838ce83725fc7ea21e91a3981",
+    "path": "conformance/unify/three_families1/READ.txt",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T01:37:02-06:00; one line of history, so the same on every branch that holds it"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "why": "T fired. The session lead corrected the expectation from N to T on 2026-12-06, on the ground that the frozen table read in order gives T; the ruling's commit is an ancestor of the first result's, so this is sealed before, and the comparison to the note as first written is kept beside it. Effect is none for a family threefold: row T says three exact copies exist only on a coarser lattice."
+}

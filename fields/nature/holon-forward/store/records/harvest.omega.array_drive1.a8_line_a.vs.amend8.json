@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a8_line_a.vs.amend8",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.dial_line_a"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "5ff47479349d29ed0b2b82483b6f1f66e3afd71b",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND8.md",
+   "at": "line 94"
+  }
+ },
+ "clause": "amendment 8 section 4, line A: drive more of the path",
+ "expected": "A-CROSS-32: the smallest N of the sweep with ratio below 1 is 32; a driven tick stays near 1.76 plain ticks, so the ratio falls below 1 between N = 31 (1.0009) and N = 32 (0.976).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5ff47479349d29ed0b2b82483b6f1f66e3afd71b",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND8.md",
+    "at": "the rule's commit, 2026-12-09T11:39:17-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "73e4fa2fe336c73054f1cc6426563bbc58ae6de3",
+    "path": "conformance/omega/array_drive1/a8/lineAB.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T11:45:00-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "lines A and B share 75 captures (15 arms, five rounds); the report does not split them"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "why": "The report says A-CROSS-32 fired and that it is a tie: the ratio of medians at 32 is 0.999994, 44 cycles in 7.09 million below 1, and the five captures straddle 1 (0.99978 to 1.00225). The derivation predicted 0.976 at 32 from a driven tick of 1.76; the measured tick is 1.81, which puts the crossing between 32 and 33. The branch condition is met by the median; the predicted size is not. The report's table shows no row for N = 28 or 34, which the amendment staked. No blind review. Discovery: counts as zero. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps."
+}

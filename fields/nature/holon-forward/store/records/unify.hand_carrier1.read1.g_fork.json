@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.g_fork",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "G-FORK read green with its plant convicted: fork.wasm has sha256 3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd, KEPT-READ-1's, and plant_read.wasm (410c2a81) differs.",
+ "about": {
+  "what": "instrument",
+  "name": "HAND-CARRIER-1 read 1's instrument: gate G-FORK"
+ },
+ "when": "HAND-CARRIER-1 read 1 (stake frozen at 6845c609, GANTT B4a, campaign 44): KEPT-READ-1's hand-written WebAssembly fork fork.wasm 3b92a917 with host hc1.mjs and Rust referee kr1ref, on one Mac mini (arm64, macOS 26.5.1, Node v26.3.0), each job under nice -n 19. Run twice, at 2026-12-18T16:22 -0600 on instrument 262655ca (host hc1.mjs 77130890) and at 18:15 -0600 on 36de5adb (host 0a1de8db); the two logs are byte-equal (one sha256). Unreviewed: the results file records no review of itself.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "652b2274762c748ceba4ca5cc17c7728cc1e8037606f172dd25ed80b6a45713e"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/hfork.txt at 0727a166; the same bytes as conformance/unify/hand_carrier1_runs/read1/logs/hfork.txt at e5c77981"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "652b2274762c748ceba4ca5cc17c7728cc1e8037606f172dd25ed80b6a45713e"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/hfork.txt at 0727a166"
+   },
+   "how": "plant_read.wasm, sha256 410c2a81832b49ef716c0fb58add215638844825944e27db0d30f40fac8b946e, differs from the fork"
+  }
+ ],
+ "wrong_if": "The committed log differs from this, or on a rerun at 36de5adb the fork's digest differs from KEPT-READ-1's, or the plant's equals it.",
+ "native": {
+  "id": "HAND-CARRIER-1 read 1, G-FORK"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.mend1.choice.owed_statements",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The plan stakes 19 statements with sorry in the draft, to be proved after the freeze into LocalState.lean imported by the root, among them sectorProj_idem, sectorProj_relabel, sector_rank_plus, sector_rank_minus, sectorProj_ne_one, frameRead_relabel, labelRead_not_relabel, beat_sector_closed, siteBeat_sector_closed, the four READER statements, the two CONTENT statements and the R3 relabelling statements.",
+ "about": {
+  "what": "method",
+  "name": "LOCAL-STATE-2 mend 1: the owed statements"
+ },
+ "when": "Written 2026-12-19 from draft 2, mend 1 (step 4) of the stake LOCAL-STATE-2 at commit 3599a31c (local, not pushed, not frozen), which no person has reviewed. beat_sector_closed and siteBeat_sector_closed hold by symmetry with the reader deleted; they are labelled structural and used for no branch. The Lean draft is not imported by lean/CIRISHolon.lean, so CI's Lean job and Audit/AxiomAudit.lean do not see it. It elaborated on this machine with lake env lean CIRISHolon/LocalStateDraft.lean (Lean 4.14.0, the pinned Mathlib): exit 0, 0 errors, 19 sorry, all on statements the stake lists as owed; print_axioms.sh shows only standard axioms on 43 of 63 declarations and sorryAx on 20 (the 19 owed plus sector_closed_of_relabel).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3599a31ccae02b3145374af391e8c5d73dfe9205",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 3, OWED"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3599a31ccae02b3145374af391e8c5d73dfe9205",
+     "path": "lean/CIRISHolon/LocalStateDraft.lean",
+     "at": "the declarations with sorry, lines 546-864"
+    }
+   },
+   "how": "elaborated here with lake env lean; not imported by the root; not in CI"
+  }
+ ]
+}

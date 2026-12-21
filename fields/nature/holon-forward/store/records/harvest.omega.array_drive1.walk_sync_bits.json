@@ -1,0 +1,97 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.walk_sync_bits",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T15:21:23-06:00",
+ "harvested": "2026-12-18",
+ "says": "In mode SYNC the walk on the card is bit-equal to its twin in all five arms: 0 of 486,400 weights differ and no entry lies beyond the cone, with total weight 1 to 6.7e-16. Amendment 7 later says G-W-NORM read the first 30 ticks only, so its 6.7e-16 says nothing about the driven arms.",
+ "about": {
+  "what": "instrument",
+  "name": "medium W (amendment 6) on the card, mode SYNC"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 6's medium W: the walk on one NVIDIA GeForce RTX 4090 Laptop GPU, 38 positions of 16 cells (608 cells), coin 45 degrees, source at cell 32, 800 outer ticks, block at positions 14 to 21, far block 30 to 37; kernel built with no fused multiply-add; 2026-12-07. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Amendment 7 later says medium W's wall is not a bijection and that its total departs from 1 by up to 0.17 in the driven arms.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/WALK_FIRST.md",
+     "at": "line 12"
+    }
+   },
+   "how": "the report says: | **the slab** | 0 of 486,400 | 0 | 239 | **128** |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/WALK_FIRST.md",
+     "at": "line 11"
+    }
+   },
+   "how": "the report says: | none | 0 of 486,400 | 0 | tick 239 | **176** ticks |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/WALK_FIRST.md",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: G-W-NORM: total weight `1` to `6.7e-16`"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND7.md",
+     "at": "line 46"
+    }
+   },
+   "how": "amendment 7 says: Amendment 6's gate G-W-NORM read the first 30 ticks only, before any"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3de9b683409d918197a252cbe01029db3c572e5ff165408c0b030e083adca549"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/discover/walk/batch.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 8140f0f7"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "weights differing from the twin",
+   "value": "0",
+   "unit": "weights",
+   "out_of": "486400"
+  },
+  {
+   "name": "entries beyond the cone",
+   "value": "0",
+   "unit": "entries"
+  },
+  {
+   "name": "total weight, departure from 1",
+   "value": "0.00000000000000067",
+   "unit": "pure number"
+  }
+ ]
+}

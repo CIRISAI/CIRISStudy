@@ -1,0 +1,30 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run.choice.sigcheck_helpers",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "sigcheck.mjs counts a declaration added to LocalState.lean as a difference only if it is a definition whose name occurs as a token in a covered statement or body; added lemmas, and added definitions that no covered item names, are listed as proof helpers. The rule was set before the gate first ran on LocalState.lean, when the proofs needed helper definitions (rot, RotW, RotS, Lw, modes, patOf); such a definition cannot change what a covered item says.",
+ "about": {
+  "what": "instrument",
+  "name": "conformance/unify/a9a_local_state/sigcheck.mjs"
+ },
+ "when": "Written 2026-12-19 at steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, read the gates, take no read) from work no person has reviewed. Local commit 731cc355, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine. The stake says no definition is added at the freeze and that the gate allows only proofs replacing a sorry; this reads helpers used inside proofs as part of those proofs. Not reviewed.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "731cc355f410345e4732129a3f2768fd601c61a3",
+     "path": "conformance/unify/a9a_local_state/sigcheck.mjs",
+     "at": "header comment"
+    }
+   },
+   "how": "the instrument"
+  }
+ ]
+}

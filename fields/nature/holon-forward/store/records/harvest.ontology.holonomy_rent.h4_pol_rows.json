@@ -1,0 +1,108 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.ontology.holonomy_rent.h4_pol_rows",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-07-27T21:15:04-05:00",
+ "harvested": "2026-12-18",
+ "says": "Under R-POL, the repair that knows only the isometry constraint, fidelity to the design fell with depth at each of the four doses tabulated: from 0.987914 at R = 101 to 0.061457 at R = 4001 for q = 0.0345, from 0.994034 to 0.071326 for q = 0.1, from 0.998327 to 0.527800 for q = 0.3 and from 0.999823 to 0.939179 for q = 0.7.",
+ "about": {
+  "what": "model",
+  "name": "the maintained holonomy's fidelity to the design under R-POL, row by row"
+ },
+ "when": "CIRISOntology, maintained-holonomy campaign (HOLONOMY-RENT), stake frozen at 3ae9c9b on 2026-07-27, report on record 2026-07-27. One model connection: the predecessor's homogeneous emergence-map connection, d = 64, seed 20260522, complex128; dephasing at full framework strength every rung, a separate repair of weight q after every step. R-POL, continuous dosing, six depths from R = 101 to 4001, the post-hoc extension S1; none is a point of the staked grid and all but the first lie past its deepest R, 400. The fall is not at one log-log slope: between successive rows the report's own numbers give slopes of -0.03 (R 101 to 401), -0.23 (R 401 to 1001), -1.18 (R 1001 to 2001), -3.34 (R 2001 to 3001), -1.24 (R 3001 to 4001) at q = 0.0345 and -0.02 (R 101 to 401), -0.13 (R 401 to 1001), -0.64 (R 1001 to 2001), -1.99 (R 2001 to 3001), -4.33 (R 3001 to 4001) at q = 0.1. At R = 4001 the fidelity is still 0.527800 at q = 0.3 and 0.939179 at q = 0.7, and at q = 0.0345 it is 0.061457 against a measured chance floor of 0.0155. Not found yet in a kept file: the numbers past R = 400 and the bisection are printed by holonomy_rent_supp.py and no output of it is committed; the search has been the three commits that touch the campaign's files on every branch of CIRISOntology, and holonomy_rent_results.json, which stops at R = 400.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISOntology",
+     "commit": "6a65ecc961a3da6166e22fc128ae4ef96a07b589",
+     "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+     "at": "line 199, 200, 201, 202, 203, 204"
+    }
+   },
+   "how": "The report was first on record at 8f04a32c065c4f187c99abe691ccda78e3dca86e (2026-07-27T21:15:04-05:00); it is read here at 6a65ecc961a3da6166e22fc128ae4ef96a07b589, which changed only the C-NORM paragraph."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "42b0610d9b6f276e356f8f5d56bb20f95edc1af27499c7a93fab74efd0cedaa8"
+    },
+    "at": "CIRISAI/CIRISOntology 8f04a32c065c4f187c99abe691ccda78e3dca86e scratchpad/holonomy_rent_results.json arms['R-POL|cont|q=0.0345']"
+   },
+   "how": "fidelity 0.952121 at R = 400; the file holds no cell past R = 400"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "R-POL fidelity at q = 0.0345, R = 101",
+   "value": "0.987914",
+   "unit": "fidelity"
+  },
+  {
+   "name": "R-POL fidelity at q = 0.0345, R = 401",
+   "value": "0.951929",
+   "unit": "fidelity"
+  },
+  {
+   "name": "R-POL fidelity at q = 0.0345, R = 1001",
+   "value": "0.76885",
+   "unit": "fidelity"
+  },
+  {
+   "name": "R-POL fidelity at q = 0.0345, R = 2001",
+   "value": "0.340434",
+   "unit": "fidelity"
+  },
+  {
+   "name": "R-POL fidelity at q = 0.0345, R = 3001",
+   "value": "0.087761",
+   "unit": "fidelity"
+  },
+  {
+   "name": "R-POL fidelity at q = 0.0345, R = 4001",
+   "value": "0.061457",
+   "unit": "fidelity"
+  },
+  {
+   "name": "R-POL fidelity at q = 0.1, R = 4001",
+   "value": "0.071326",
+   "unit": "fidelity"
+  },
+  {
+   "name": "R-POL fidelity at q = 0.3, R = 4001",
+   "value": "0.5278",
+   "unit": "fidelity"
+  },
+  {
+   "name": "R-POL fidelity at q = 0.7, R = 4001",
+   "value": "0.939179",
+   "unit": "fidelity"
+  },
+  {
+   "name": "R-POL fidelity at q = 0.1, R = 101",
+   "value": "0.994034",
+   "unit": "fidelity"
+  },
+  {
+   "name": "R-POL fidelity at q = 0.3, R = 101",
+   "value": "0.998327",
+   "unit": "fidelity"
+  },
+  {
+   "name": "R-POL fidelity at q = 0.7, R = 101",
+   "value": "0.999823",
+   "unit": "fidelity"
+  }
+ ],
+ "native": {
+  "id": "H4, R-POL"
+ }
+}

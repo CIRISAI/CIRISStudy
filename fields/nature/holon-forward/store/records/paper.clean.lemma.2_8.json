@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.lemma.2_8",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "For a unit vector $n \\in \\mathbb R^3$ and $x \\in \\mathbb R^3$, $|x|^2 - (n \\cdot x)^2 = 0$ if and only if $x = (n \\cdot x)\\, n$.",
+ "about": {
+  "what": "model",
+  "name": "Lemma 2.8 (The kept reader's leak)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 399, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 399, {#lemma:2.8}"
+    }
+   },
+   "how": "the paper states it (Lemma 2.8, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/KeptLeak.lean",
+     "at": "leak_zero_iff, line 66 (theorem)"
+    }
+   },
+   "how": "KeptLeak.leak_zero_iff: proved, no sorry in its code; module CIRISHolon.KeptLeak in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "weak.reties.thm.keptleak.leak_zero_iff"
+   },
+   "how": "holds the same checked declaration KeptLeak.leak_zero_iff"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Lemma 2.8",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

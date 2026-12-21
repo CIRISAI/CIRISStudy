@@ -1,0 +1,86 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.five_plants_fire",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "Five planted defects fired: a doubled reader channel, a W-scaled reader, a K-scaled reader, a bump curve for the monotone checker, and a projective washout.",
+ "about": {
+  "what": "instrument",
+  "name": "the arm guards of T5"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. Run before the freeze. The plants gave: A1 ratio 2.0; A2 ratio 4.42 at p = 0.5, K = 10; A2s slope +0.492; the A4 checker flags a bump with f up to 1.050; the projective washout shifts the intermediate trace 13-fold. The K-scaled plant is an exact reparametrisation of the real model, which is how two kappa-half values were seen before the freeze.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 45"
+    }
+   },
+   "how": "the report says: 1e-12 vs 1e-10 agree to 2e-13. Five planted defects fire."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "71f395c1938b579d83c40ce8ff5f1bfb7b35639ab7787d6fa4ca691d38957286"
+    },
+    "at": "conformance/baryo/t5/gauge_summary.log, lines 29-34"
+   },
+   "how": "the kept file gauge_summary.log, first on record in ca2c8cba"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ff0344d6a8eb43774c898765ea947e7fb8fa07221bfc087eb3ce625cfc571363"
+    },
+    "at": "conformance/baryo/t5/gauge2.log, whole file"
+   },
+   "how": "the kept file gauge2.log, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "plants that fired",
+   "value": "5",
+   "unit": "plants",
+   "out_of": "5"
+  },
+  {
+   "name": "A1 guard, slope/S1 with a doubled reader",
+   "value": "1.99999",
+   "unit": "ratio"
+  },
+  {
+   "name": "A2 guard, kappa-half over prediction with a W-scaled reader",
+   "value": "4.42",
+   "unit": "ratio"
+  },
+  {
+   "name": "A2s guard, slope with a K-scaled reader",
+   "value": "0.492",
+   "unit": "d ln kappa-half / d ln K"
+  },
+  {
+   "name": "projective-washout plant, shift of the intermediate trace",
+   "value": "13.06",
+   "unit": "relative"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

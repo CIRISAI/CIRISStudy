@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.predictor_v1.weak_washout_ok.vs.expected_failure_weak_washout",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.weak_washout_ok"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+   "path": "conformance/baryo/overshoot1/V1_PLAN.md",
+   "at": "line 65"
+  }
+ },
+ "clause": "expected failure modes (written before running): weak washout",
+ "expected": "Expected failure mode: weak washout (pK of order 1: p = 0.15, K = 10-30), where the early era is not adiabatic either.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+    "path": "conformance/baryo/overshoot1/V1_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "4020490154d46781975c629bb069727bba2cd46a",
+    "path": "conformance/baryo/overshoot1/retrodiction_v1.log"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "why": "Sealed before by ancestry: the plan's commit e580caf9 (2026-11-29T14:31:52-06:00) is the parent of 40204901 (2026-11-29T14:32:50-06:00), the only commit on any branch (git log --all) that first holds predict_v1.py, retrodiction_v1.log and retrodiction_v1.json. The gap is 58 seconds for an 89-line script, its run and two kept files, so the history shows the order of the commits and not when the plan was written, the code written or the run made; that the plan came before any v1 code is the plan's own word. The plan says itself that v1 was written after the banked curves and v0's residuals were seen. The plan expected trouble at p = 0.15, K = 10 to 30. Both curves pass: the monotone curve is called monotone and K = 30 has the smallest residual of the 14 (-6.6 %). The misses are at p = 0.5 (K = 10, 30, 100), p = 0.3 (K = 30, 100) and p = 0.15 at strong washout (K = 300, 1000). Read more widely than the plan's own two points, small K does fail at p = 0.5 (K = 10, -44.4 %, pK = 5). The plan's two other expected modes, the dropped coherence feed and the slaving of the third mode, are causes the run does not isolate; no result on them is found and they are owed. The failure expected at these points was not seen there, so the effect is none."
+}

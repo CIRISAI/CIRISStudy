@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "comparison",
+  "id": "unify.hand8.replay_mac.g_z6.vs.section_3_hand_6_s_g_z6_under_amendment_4_report",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "statement": {
+    "record": "unify.hand8.replay_mac.g_z6"
+  },
+  "stake": {
+    "place": {
+      "repo": "CIRISAI/CIRISHolon",
+      "commit": "1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff",
+      "path": "conformance/unify/HAND8_STAKE.md"
+    }
+  },
+  "clause": "section 3, HAND-6's G-Z6 under amendment 4 (reported)",
+  "expected": "The three axis values of delta_plus and of delta_minus are reported with their spread beside b / 3; the line does not bar the read.",
+  "chance": {
+    "missing": "the stake gives none"
+  },
+  "sealed": "before",
+  "sealed_by": [
+    {
+      "place": {
+        "repo": "CIRISAI/CIRISHolon",
+        "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+        "path": "conformance/unify/HAND8_STAKE.md"
+      }
+    },
+    {
+      "place": {
+        "repo": "CIRISAI/CIRISHolon",
+        "commit": "1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff",
+        "path": "conformance/unify/HAND8_STAKE.md"
+      }
+    }
+  ],
+  "runs": {
+    "planned": 4,
+    "finished": 4
+  },
+  "state": "scored",
+  "verdict": "above b / 3",
+  "effect": "found",
+  "why": "The rule as amended reports the spread and favours no answer. Sealed before, read from git. The stake's frozen text is at 1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff (committed 2026-12-14, on origin/unify/lambda-star). Main carried that text, with the one line that names the freeze (2 lines in, 1 out), at fd430a56 (2026-12-16), and fd430a56 is an ancestor of ccdae4f0, the commit that put the replay on record on 2026-12-18. The freeze commit itself is not an ancestor of ccdae4f0, of faf1da0d or of the reader's commit 5d040e5d: the stake reached those lines as a copy. The replay repeats a read whose result was on record on 2026-12-15, so it tests the instrument on another machine and is no new test of the rule."
+}

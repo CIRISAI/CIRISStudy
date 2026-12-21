@@ -1,0 +1,128 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.excess_table_banked_high_masses",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T22:48:17-06:00",
+ "harvested": "2026-12-18",
+ "says": "On the banked ladder the excess table gives, as fractions of the observed 6.1e-10 at M = 7.7e15 and 1.06e16 GeV for rates from 0.03 up to the maximum, magnitudes of 0.320 to 2.012 at K = 10 and 0.085 to 0.375 at K = 46; K = 10 passes 1 from kappa = 0.2 at 7.7e15 GeV (1.0379) and from kappa = 0.06 at 1.06e16 GeV (1.0617).",
+ "about": {
+  "what": "model",
+  "name": "the excess table at M = 7.7e15 and 1.06e16 GeV, banked ladder"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Written 2026-12-18 after a second reader's objection was taken back to the report. Added at 82d23b70. Excess eta = 0.0096 A_phys / n as a fraction of 6.1e-10, A_phys per decay, n = M_Pl^2/(17.1511 M^2) for a frame of one Planck time (g* = 106.75); the fixed-duration walk uses n = n_M at z = 1, the banked ladder uses n at every T; sign of the net with lepton = ER; K = 10 and 46, p = 0.5. Run const_tau excess. Read from the table's rows by code (check_numbers.py), the row at kappa = 2.5e-5 left out (there the magnitudes are 8.6e-5 to 5.8e-4). The report's sentence under the table reads it differently: 'the banked ladder reaches 0.2 to 2.0 of 6.1e-10 (K = 10 reaches or passes 1 at kappa >= 0.2 and M = 7.7e15, K = 46 reaches 0.35 at most)'. The table's low end is 0.085 (K = 46, kappa = 0.03, M = 7.7e15), not 0.2; K = 10 also passes 1 at M = 1.06e16 from kappa = 0.06; and K = 46's largest value is 0.375, at its maximum over kappa. All signs are negative with lepton = ER.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "82d23b7075f44f50c45b3356d1266dc0d451c493",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 138"
+    }
+   },
+   "how": "the report says:    10   6.0e-2     geo   -5.21818e-3 |  -9.4491e-7  -9.4491e-3  -5.6024e-1   -1.0617e0"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "82d23b7075f44f50c45b3356d1266dc0d451c493",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 137"
+    }
+   },
+   "how": "the report says:    10   3.0e-2     geo   -2.97738e-3 |  -5.3915e-7  -5.3915e-3  -3.1966e-1  -6.0579e-1"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "82d23b7075f44f50c45b3356d1266dc0d451c493",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 140"
+    }
+   },
+   "how": "the report says:    10   2.0e-1     geo   -9.66726e-3 |  -1.7506e-6  -1.7506e-2   -1.0379e0   -1.9669e0"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "82d23b7075f44f50c45b3356d1266dc0d451c493",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 141"
+    }
+   },
+   "how": "the report says:    10 max 0.252     geo   -9.88980e-3 |  -1.7909e-6  -1.7909e-2   -1.0618e0   -2.0122e0"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "82d23b7075f44f50c45b3356d1266dc0d451c493",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 149"
+    }
+   },
+   "how": "the report says:    46   3.0e-2     geo   -7.95653e-4 | -1.4408e-7  -1.4408e-3  -8.5424e-2  -1.6189e-1"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "82d23b7075f44f50c45b3356d1266dc0d451c493",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 153"
+    }
+   },
+   "how": "the report says:    46 max 0.151     geo   -1.84154e-3 | -3.3347e-7  -3.3347e-3  -1.9771e-1  -3.7468e-1"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "excess over observed, K = 10, low end",
+   "value": "0.31966",
+   "unit": "ratio"
+  },
+  {
+   "name": "excess over observed, K = 10, high end",
+   "value": "2.0122",
+   "unit": "ratio"
+  },
+  {
+   "name": "excess over observed, K = 46, low end",
+   "value": "0.085424",
+   "unit": "ratio"
+  },
+  {
+   "name": "excess over observed, K = 46, high end",
+   "value": "0.37468",
+   "unit": "ratio"
+  },
+  {
+   "name": "K = 10, kappa = 0.06, M = 1.06e16 GeV",
+   "value": "1.0617",
+   "unit": "ratio"
+  },
+  {
+   "name": "K = 10, kappa = 0.2, M = 7.7e15 GeV",
+   "value": "1.0379",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "excess"
+ }
+}

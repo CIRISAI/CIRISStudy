@@ -1,0 +1,36 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.s3_mechanism",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-29T22:41:12-06:00",
+ "harvested": "2026-12-18",
+ "says": "The report concludes that the mechanism stands: on fixed frames the net is first order in 1/n_M, with the sign reversed relative to the banked ladder at the same assignment, and weighted by minus the integral of rho(z) z^-2.",
+ "about": {
+  "what": "model",
+  "name": "the order defect on frames of fixed duration"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Cells: kappa = 0.0889, 0.1581, 0.2812, 0.5, 1.0 and 5.0 at K = 10 and at K = 46, twelve in all. Ladder edges_tau (frames of constant duration in cosmic time, ticks uniform in z^2, n_M frames per Hubble time at z = 1), z from 0.01 to 60, rungs n_M = 8, 16, 32, 64, 128 (14400 to 230400 frames); a_tau is Richardson's limit of n_M D on the last three rungs, D = (Tr_RE - Tr_ER)/Tr_sym. Drawn from S3a and S3b in the two-flavour toy; the stake fixed beforehand that S3a MET would be read this way. The radiation-era law n(z) = n_M z^2 is assumed, not verified.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7224fcf103b3beb301507dc2b93317ad4a66c912",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+     "at": "line 19"
+    }
+   },
+   "how": "the report says: S3 MET means the mechanism stands: on fixed frames the net is first order in 1/n_M with the sign reversed relative to the banked ladder at the same assignment, and weighted `-Int rho(z) z^-2 dz`."
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "S3"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.row12_model",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The model column of row 12 gives the closed form's error as about 0.0005 at washout 46, and says p = 0.3 gives about 0.001 lower. The measurement column reads none: no measured input enters the closed form.",
+ "about": {
+  "what": "model",
+  "name": "prediction 12, the model and measurement columns of the order coefficient"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. A figure the run carries from another record into its table; it is not computed in this run, and the stake says the run compares no row with a measurement. Source named by the run: ORDER_LIMIT1_RESULTS.md.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 114"
+    }
+   },
+   "how": "the report says: model uncertainty: formula error about 0.0005 at washout 46; p = 0.3 gives about 0.001 lower (ORDER_LIMIT1_RESULTS.md)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 113"
+    }
+   },
+   "how": "the report says: measurement uncertainty (propagated, linear): none: no measured input enters the closed form"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "formula error at washout 46",
+   "value": "0.0005",
+   "unit": "coefficient"
+  },
+  {
+   "name": "lowering at p = 0.3",
+   "value": "0.001",
+   "unit": "coefficient"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

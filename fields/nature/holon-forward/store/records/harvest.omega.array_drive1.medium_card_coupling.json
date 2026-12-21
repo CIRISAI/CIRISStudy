@@ -1,0 +1,83 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.medium_card_coupling",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T15:14:22-06:00",
+ "harvested": "2026-12-18",
+ "says": "On the card, in four captures with no slab, an ossicle's x correlates with the next one along the chain at 0.05, 0.16, 0.80 and 0.61 for neighbour coupling 0, 0.01, 0.05 and 0.2, with best lag 0 ms: coupling works through unsynchronised shared memory, zero coupling shows nothing, and at 1 ms bins no lag is resolved.",
+ "about": {
+  "what": "instrument",
+  "name": "medium M (amendment 4) on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 4's medium M (one ossicle of three coupled Lorenz oscillators per sensor, rho_0 = 28, dt = 0.025, eps = 0.003), first reads on 2026-12-07. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Four captures on one NVIDIA GeForce RTX 4090 Laptop GPU, no slab, 1 ms bins, median correlation at the best lag within 20 ms.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FIRST.md",
+     "at": "line 13"
+    }
+   },
+   "how": "the report says: | 0.05 | 0.80 | 0.49 | 0.08 | 0 ms |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FIRST.md",
+     "at": "line 16"
+    }
+   },
+   "how": "the report says: Coupling works on the card through unsynchronised shared memory; zero coupling shows nothing. At 1 ms bins no lag is"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FIRST.md",
+     "at": "line 17"
+    }
+   },
+   "how": "the report says: resolved"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "correlation with the next ossicle, kappa 0",
+   "value": "0.05",
+   "unit": "correlation"
+  },
+  {
+   "name": "correlation with the next ossicle, kappa 0.01",
+   "value": "0.16",
+   "unit": "correlation"
+  },
+  {
+   "name": "correlation with the next ossicle, kappa 0.05",
+   "value": "0.80",
+   "unit": "correlation"
+  },
+  {
+   "name": "correlation with the next ossicle, kappa 0.2",
+   "value": "0.61",
+   "unit": "correlation"
+  },
+  {
+   "name": "captures",
+   "value": "4",
+   "unit": "captures"
+  }
+ ]
+}

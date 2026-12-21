@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a1_g7.vs.g7",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a1_g7"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+   "path": "conformance/unify/LORENTZ3_STAKE.md",
+   "at": "section 5, G7"
+  }
+ },
+ "clause": "G7, reversal identity",
+ "expected": "Rv(k) = P(-k)^-1 to 1e-13 at 20 random k; omega_of of the two lists agree at k and -k.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+    "path": "conformance/unify/LORENTZ3_STAKE.md",
+    "at": "the rule on record at 2026-12-02T16:06:08-06:00; this commit is an ancestor of every commit below on the one line of history that holds these files (481 of 680 refs hold it; the others hold neither rule nor result)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ddd84329f6c360cb6078978a040c32412cfb025f",
+    "path": "conformance/unify/LORENTZ3_AMEND1.md",
+    "at": "the reading, first on record 2026-12-02T16:19:55-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "unfinished",
+ "why": "Only the first part of the rule is reported: the identity at 4.7e-16 against 1e-13 at 20 k. For the second part, that omega_of of the two lists agree at k and -k, the report prints no value and says nothing. tests/lorentz3.rs holds an assertion of it in T12; an assertion in the code is not a reading the report gives, and no log of the test is kept (searched 2026-12-18: the four LORENTZ3 documents and lorentz3_runs/ on every branch by git log --all; issues, pull requests and saved sessions were not searched). The reported part is inside its bar; the rule as a whole has no reported result."
+}

@@ -1,0 +1,94 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.def.1_8",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "A frame is a travel and a read. The reader is a two-state record in $\\mathbb C^2$. A read of angle $\\theta$ on a branch of eigenvalue $a = \\pm 1$ leaves it at \\[r_a(\\theta) = (\\cos\\theta,\\; -i a \\sin\\theta),\\] and a further read of angle $\\theta$ acts by $T_a(\\theta) = \\begin{pmatrix} \\cos\\theta & -ia\\sin\\theta \\\\ -ia\\sin\\theta & \\cos\\theta \\end{pmatrix}$. Two branches are told apart by the overlap $\\langle u, v \\rangle = \\sum_i \\bar u_i v_i$ of their records.",
+ "about": {
+  "what": "model",
+  "name": "Definition 1.8 (Read and reader)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 220, draft for the research lead of 2026-12-19, not posted. 5 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 220, {#def:1.8}"
+    }
+   },
+   "how": "the paper states it (Definition 1.8, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/ReadWidth.lean",
+     "at": "record, line 29 (def)"
+    }
+   },
+   "how": "ReadWidth.record: proved, no sorry in its code; module CIRISHolon.ReadWidth in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/ReadStack.lean",
+     "at": "turnBy, line 33 (def)"
+    }
+   },
+   "how": "ReadStack.turnBy: proved, no sorry in its code; module CIRISHolon.ReadStack in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/ReadWidth.lean",
+     "at": "overlap, line 32 (def)"
+    }
+   },
+   "how": "ReadWidth.overlap: proved, no sorry in its code; module CIRISHolon.ReadWidth in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkObject.lean",
+     "at": "record_eq, line 121 (theorem)"
+    }
+   },
+   "how": "WalkObject.record_eq: proved, no sorry in its code; module CIRISHolon.WalkObject in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkObject.lean",
+     "at": "turn_eq, line 126 (theorem)"
+    }
+   },
+   "how": "WalkObject.turn_eq: proved, no sorry in its code; module CIRISHolon.WalkObject in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  }
+ ],
+ "native": {
+  "id": "CLEAN_PAPER.md Definition 1.8",
+  "label": "proved and checked; class: stated in Lean and checked"
+ }
+}

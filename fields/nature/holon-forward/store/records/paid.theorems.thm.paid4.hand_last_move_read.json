@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paid.theorems.thm.paid4.hand_last_move_read",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "`hand_at_last_move` and `link_hand` with `nu` and `x0` on `EngineRead`'s fields. The hand at the last move is under `e.nu / (2 t)` at the last move's frame and under `1.21e-5`, more than `333` times under `(3/16) e.x0`, and with light's coupling down to its measured floor more than `172` times under `e2 * e.x0`; at every scale at and above the breaking light's hand is `(3/16) d(1)`, the place moving every `214.0` to `214.1` frames at `e.nu`, and past `21330` more than `197` times `e.nu / (2 t)`. Lean statement: theorem hand_last_move_read (m : Measured) (e : EngineRead) (o : Owed m e) (r : Ruled) (v : ℝ) : (epochHand o ≤ e.nu / (2 * m.epoch) ∧ epochHand o < 1.21e-5 ∧ 333 * epochHand o < 3 / 16 * e.x0 ∧ (∀ e2 : ℝ, 4 * Real.pi / m.alphaInvMZ ≤ e2 → 172 * epochHand o < e2 * e.x0)) ∧ ((∀ μ, v ≤ μ → (r.lightAt v μ : ℝ) * dOne = 3 / 16 * dOne) ∧ (214.0 < e.nu / (3 / 16 * dOne) ∧ e.nu / (3 / 16 * dOne) < 214.1) ∧ (∀ t : ℝ, 21330 < t → 197 * (e.nu / (2 * t)) < 3 / 16 * dOne))",
+ "about": {
+  "what": "record",
+  "name": "CIRISHolon.Paid4.hand_last_move_read (Lean, unchecked)"
+ },
+ "when": "Unchecked: a Lean theorem at the commit named in its grounds, on which CI's Lean job (Object contract (Lean): lake build, then the axiom audit) has not run. It is not proved on the record until that job passes at that commit. Built on 2026-12-19 on one Mac at this commit with lake build of the whole root CIRISHolon (lean v4.14.0, the manifest's Mathlib), and the axiom audit run there (lake env lean Audit/AxiomAudit.lean: 6417 declarations, sorry-free, standard axioms only): a report, not the check. Written for owed item P56r (proved as stated, second round). One thing or the set: one read (the place's move rate) and the PAIR of prices (the hand is light's share of their difference). The reader: PLACE-MOVE-1's carrier's; does not enter the arithmetic. Not harvested; written by one agent from the file's docstrings and the reviewers' notes.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid4.lean",
+     "at": "hand_last_move_read, line 719"
+    }
+   },
+   "how": "Lean proof in the file at this commit, no sorry and no new axiom; built locally with the whole library, not yet checked by CI's Lean job, which is the check"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6af0af21df93ea299c586ec622f61408e8d1b6d",
+     "path": "lean/CIRISHolon/Paid4.lean",
+     "at": "hand_last_move_read, line 719"
+    }
+   },
+   "how": "the theorem's statement and docstring as written in the file at this commit"
+  }
+ ],
+ "wrong_if": "CI's Lean job fails on this theorem at this commit, or its axiom audit reports sorryAx or a non-standard axiom under it; or the Lean statement at the place named does not say what this record reports."
+}

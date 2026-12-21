@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "harvest.baryo.overshoot1.order_k400.g1.tests.order_limit1_s1_2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "from": {
+  "record": "harvest.baryo.overshoot1.order_k400.g1"
+ },
+ "relation": "tests",
+ "to": {
+  "record": "conformance.unify.order_limit1.s1_2"
+ },
+ "because": "ORDER-LIMIT-1's report takes the formula past the range it was checked in: 'c_max passes 3/8 at K = 260.9, 0.4 at K = 1.78e3, 0.5 at K = 1.34e8.' This run puts the walk beside the formula at K = 400: 'H1: p = 0.5, c_max 0.38123 in [0.38034, 0.38134]  (holds)'. One point between the first two crossings, on the 8000-point grid."
+}

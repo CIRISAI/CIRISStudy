@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9b.encounter.run.gate.g6",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "G6 is GREEN in runs 1 and 2: the controls' count is 261 (C-FREE 34, C-PRODUCT-ENCOUNTER 17, C-COMMUTE 17, C-INERT 108, C-WHEN 85), and the four plants are convicted: P-SWAP (J1 nonzero at a prime on all 17 inputs), P-RR (input 0 J2 = 0.19444, above the paper bound 1/36, nonzero residues), P-DROP (row lone,100,0,IKF = 1.5, the paper's 3/2), P-WHEN (D_END at least 0.0429 on every input, above the paper bound 0.04). Whether each control holds is not G6's condition and was not read.",
+ "about": {
+  "what": "instrument",
+  "name": "A9b gate G6 CONTROLS"
+ },
+ "when": "Written 2026-12-19 at steps 5 and 6 (run the frozen stake ENCOUNTER-1, frozen at 0b819434, the text draft 4; build the instruments, run every gate with its plant, take no read) from work no person has reviewed. Local commit 3f34b6cb, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib, Node v26.3.0, on this machine.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3f34b6cb9d59ee211640453cc3231b33f6d3f284",
+     "path": "conformance/unify/a9b_encounter/run1/g6.txt",
+     "at": "whole log"
+    }
+   },
+   "how": "run_gates.sh, nice -n 19"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3f34b6cb9d59ee211640453cc3231b33f6d3f284",
+     "path": "conformance/unify/a9b_encounter/run2/g6.txt",
+     "at": "whole log"
+    }
+   },
+   "how": "run 2, reversed order, the same verdict"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0b8194346062e55f405bee1e14f44e1060a8cf94",
+     "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+     "at": "section 7, G6 CONTROLS and its plant"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

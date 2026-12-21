@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.def.1_14",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "A corner of the walk's zone puts each momentum at $0$ or $\\pi$ by one bit: $k(b) \\in \\{0, \\pi\\}^3$ for $b \\in \\{0,1\\}^3$. The frame's cosine product is $c(k) = \\cos k_1 \\cos k_2 \\cos k_3$.",
+ "about": {
+  "what": "model",
+  "name": "Definition 1.14 (Corners)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 284, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 284, {#def:1.14}"
+    }
+   },
+   "how": "the paper states it (Definition 1.14, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/Forced.lean",
+     "at": "corner, line 78 (def)"
+    }
+   },
+   "how": "Forced.corner: proved, no sorry in its code; module CIRISHolon.Forced in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "frameCos, line 1264 (def)"
+    }
+   },
+   "how": "StraightLine.frameCos: proved, no sorry in its code; module CIRISHolon.StraightLine in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  }
+ ],
+ "native": {
+  "id": "CLEAN_PAPER.md Definition 1.14",
+  "label": "proved and checked; class: stated in Lean and checked"
+ }
+}

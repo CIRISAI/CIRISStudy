@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand9.gates.gk5.vs.g_k5",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand9.gates.gk5"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a8826ed86fe3f46301ff7d5cf1da62f46d0b1b86",
+   "path": "conformance/unify/HAND9_STAKE.md",
+   "at": "section 3, New gates, G-K5"
+  }
+ },
+ "clause": "G-K5, not a fresh reader at every hop",
+ "expected": "The staked mass at the six points (pi/3) e_a is below 0.5 (it is 0.0977 to 0.151).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a8826ed86fe3f46301ff7d5cf1da62f46d0b1b86",
+    "path": "conformance/unify/HAND9_STAKE.md",
+    "at": "the freeze commit, 2026-12-15T10:22:25-06:00, on unify/one-speed; it is not an ancestor of the run's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d48ddc24a253704c70a2da7f5cdd66875df7cf18",
+    "path": "conformance/unify/HAND9_STAKE.md",
+    "at": "the same blob (2c858127) brought byte for byte, 2026-12-15T10:24:40-06:00; an ancestor of the run's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "705f9852ac2d6a975f8ef4b1d8d530fa138edb5d",
+    "path": "conformance/unify/hand9_runs/gk5.txt",
+    "at": "the result, on record 2026-12-15T10:43:22-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met"
+}

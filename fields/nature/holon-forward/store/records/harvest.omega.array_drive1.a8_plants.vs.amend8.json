@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a8_plants.vs.amend8",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.dial_plants"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "5ff47479349d29ed0b2b82483b6f1f66e3afd71b",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND8.md",
+   "at": "line 70"
+  }
+ },
+ "clause": "amendment 8 section 3: plants P1 to P3 in arm k36m4, P10 and P11",
+ "expected": "Each plant turns its gate red: P1 to P3 in arm k36m4; P10 (the third step of position 20 skipped) fails G-D-BITS; P11 (the backward coin of position 19 taken forward in arm e200) fails G-D-BITS and G-E-RETURN.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5ff47479349d29ed0b2b82483b6f1f66e3afd71b",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND8.md",
+    "at": "the rule's commit, 2026-12-09T11:39:17-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "96f63399279d74e5835fcca64431a3fe1bc75d44",
+    "path": "conformance/omega/array_drive1/a8/step3.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-09T11:44:03-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the report says P1 to P11 were each caught and does not count the plant captures"
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "The report says each plant was caught. P10 was rebuilt by ruling 1 of amendment 8 before it was built into any capture (a wholly skipped step stalls the capture), so the plant read is the ruling's and not the amendment's wording. A rule about the instrument. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps."
+}

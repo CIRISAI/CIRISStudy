@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.plant_a5p1.vs.a5_p1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.plant_a5p1"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cb3d429a019514b22b6481adbf58966c0c68b18c",
+   "path": "conformance/omega/ONE_READ1_AMEND5.md",
+   "at": "item 3, plant A5-P1"
+  }
+ },
+ "clause": "A5-P1: a host must refuse a kernel with one byte changed",
+ "expected": "One byte of a certified kernel.wasm is changed in a copy, and the host is pointed at the copy. The host must refuse it before any call. If it does not, the plant fails.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cb3d429a019514b22b6481adbf58966c0c68b18c",
+    "path": "conformance/omega/ONE_READ1_AMEND5.md",
+    "at": "the amendment itself says, of the dry runs seen before it was frozen: 'Plant A5-P1 was refused by all three hosts'"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "5c8a3bebf9f183ce8b26e6ea1247804af23a94c1",
+    "path": "conformance/omega/ONE_READ1_AMEND5.md",
+    "at": "amendment 5's first commit on any branch, 2026-12-08T08:05:55-06:00, on omega/one-read1-run; committed alone, the hosts' dry runs off every staked point disclosed"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a26590d8290ce84b40854e288b746e0c24a59a9d",
+    "path": "conformance/omega/one_read1/ts_notd_plants.txt",
+    "at": "the kept output on TS's bound host, 2026-12-09T11:36:05-06:00"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c365fa3711bd400f2bdbc641df1d142902933bbf",
+    "path": "conformance/omega/ONE_READ1_RESULTS.md",
+    "at": "the results' first commit on any branch, 2026-12-09T11:25:44-06:00, on omega/one-read1-hosts; the freeze commit is not its ancestor and is dated before it"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "A5-P1 refused on every host; exit 4 on TS's bound host",
+ "why": "The plant's outcome on all three hosts was known when amendment 5, which states it, was committed; the amendment says so. The campaign's lead session ruled the item on 2026-12-08, and it is not a ruling of the research lead. The later refusals on the bound hosts repeat an outcome already seen."
+}

@@ -1,0 +1,63 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.a9_plants_in_shakedown",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T14:47:55-06:00",
+ "harvested": "2026-12-18",
+ "says": "Amendment 9 says that in the shakedown of the sweep's instrument, made before the amendment was written, the reader's four plants each read as stated, with none missed. The first band's report does not say the plants were run again.",
+ "about": {
+  "what": "instrument",
+  "name": "ARRAY-DRIVE-1 placed timing array (holon-gpu, one sensor kernel per SM)"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 9, section 1 (what was seen before it was written), 2026-12-09: a shakedown of five steps of 6 s in arm ALL on one NVIDIA GeForce RTX 4090 Laptop GPU, with the software power cap set. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND9.md",
+     "at": "line 28"
+    }
+   },
+   "how": "amendment 9 says: the reader's four plants each read as stated (0 missed)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND9.md",
+     "at": "line 17"
+    }
+   },
+   "how": "amendment 9 says: A shakedown of the sweep's instrument, five steps of 6 s in arm ALL"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "46712aafb4d2a36af2d0ce395049c955809b7b6f6447517a27927b93cfe022d5"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/pump/shakedown/test2.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at d94a51b0"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "plants read as stated",
+   "value": "4",
+   "unit": "plants",
+   "out_of": "4"
+  }
+ ]
+}

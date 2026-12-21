@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.row11_model",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "The model width of ln r is 0.5145, a factor 1.673 at one sigma (total 0.5146). The run labels it a placeholder: it comes from 15 % on y_tau and 15 % on d, a bracket and not a measurement.",
+ "about": {
+  "what": "model",
+  "name": "prediction 11, the model uncertainty of the horizon ratio r"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Through the local scaling |A| ~ kappa^0.85. The run says the bracket is sampled in JOIN_UNCERT1.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 103"
+    }
+   },
+   "how": "the report says: model uncertainty: PLACEHOLDER (bracket, not a measurement) y_tau 15 % and d 15 %, through |A| ~ kappa^0.85: width of ln r 0.5145, a factor 1.673 at one sigma (total 0.5146); sampled in JOIN_UNCERT1"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "model width of ln r",
+   "value": "0.5145",
+   "unit": "natural log"
+  },
+  {
+   "name": "factor at one sigma",
+   "value": "1.673",
+   "unit": "factor"
+  },
+  {
+   "name": "total width of ln r",
+   "value": "0.5146",
+   "unit": "natural log"
+  },
+  {
+   "name": "bracket on y_tau",
+   "value": "15",
+   "unit": "percent"
+  },
+  {
+   "name": "bracket on d",
+   "value": "15",
+   "unit": "percent"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

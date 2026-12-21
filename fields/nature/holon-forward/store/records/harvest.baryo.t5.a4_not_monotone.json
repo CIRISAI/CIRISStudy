@@ -1,0 +1,95 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.a4_not_monotone",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "Arm A4: 14 of the 15 curves are not monotone. f rises to 1.94 at most, where the final asymmetry is up to 1.50 times the fully flavoured value; only the curve at p = 0.15, K = 10 is monotone. The report scores the arm KILL.",
+ "about": {
+  "what": "model",
+  "name": "shape of the final asymmetry between the unflavoured and fully flavoured limits"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. The two-flavour pure-reader density-matrix model of the PREREG (N1-dominated, thermal initial N1, inverse decays only; Re Lambda_tau oscillations, Delta L = 2, spectators and thermal masses omitted), Radau at rtol 1e-10, final Tr N at z = 60, epsilon1 = 1. A4: all 15 curves at Delta-epsilon = 0 on the 61-point log grid in kappa; the stake needed the smallest step of f at or above -1e-6 and f inside -0.01 to 1.01 on every curve. The largest f and the largest downward step (-0.216) are both at p = 0.5, K = 1000. The report says the plan was frozen first; git cannot show it.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 35"
+    }
+   },
+   "how": "the report says: 14/15 non-monotone; f_max up to 1.94 (Tr up to 1.50× flavoured); only p=0.15, K=10 monotone | **KILL** |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23671656641b4937614ccf3bb8f81bff179257693a3d016c1f34cc19cafb367c"
+    },
+    "at": "conformance/baryo/t5/analyze.log, line 5"
+   },
+   "how": "the kept file analyze.log, first on record in ca2c8cba"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8b3c3145c3468fd256a414633a88aef6ae998ea40212eda4add68ac24805e74a"
+    },
+    "at": "conformance/baryo/t5/arms.log, lines 13-27"
+   },
+   "how": "the kept file arms.log, first on record in ca2c8cba"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "81f965999c306654aaa092c3fe3e210cde545921502753ce2beab8314039a17c"
+    },
+    "at": "conformance/baryo/t5/verdicts.json, key A4"
+   },
+   "how": "the kept file verdicts.json, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "non-monotone curves",
+   "value": "14",
+   "unit": "curves",
+   "out_of": "15"
+  },
+  {
+   "name": "largest f on any curve",
+   "value": "1.9359906968904226",
+   "unit": "f",
+   "low": "-0.01",
+   "high": "1.01"
+  },
+  {
+   "name": "smallest step of f on any curve",
+   "value": "-0.2160933144308561",
+   "unit": "f",
+   "low": "-0.000001"
+  },
+  {
+   "name": "largest final asymmetry over the fully flavoured value",
+   "value": "1.50",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

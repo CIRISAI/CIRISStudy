@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "unify.hand_carrier1.read1.g_range_f_rerun.vs.g_range_f_as_amended",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "unify.hand_carrier1.read1.g_range_f_rerun"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "1fff8951543ad43fc224e5580bccbf650382d5a0",
+   "path": "conformance/unify/HAND_CARRIER1_AMEND1.md"
+  }
+ },
+ "clause": "G-RANGE-F under amendment 1 (sections 2 and 3)",
+ "expected": "At each stage F_min > 0 on every staked pair, C1's two members and the third pair's two, over beats 1 to 171, read before any slope or bar is taken. A pair with F_min = 0 is red and makes line C NOT-READ. Plant: the third pair's k1 = +pi/4 member with its start set to zero, F = 0 at every beat, pre-checked to fire.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "after",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "1fff8951543ad43fc224e5580bccbf650382d5a0",
+    "path": "conformance/unify/HAND_CARRIER1_AMEND1.md",
+    "at": "amendment 1's last commit, 2026-12-18T18:13:12-06:00; an ancestor of the instrument commit 36de5adb (18:15:10) and of the results 0727a166; the rerun's jobs start at 18:15:14 (logs_a1/TIMES.txt)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e5c7798157f00a1b89de0549d78c9f7e79e6e507",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the first run's results, 16:25:26, which the amendment's section 6 says were opened before its rulings"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "0727a16633201e908ab9a5157c41113713a37f80",
+    "path": "conformance/unify/HAND_CARRIER1_RESULTS.md",
+    "at": "the rerun's results, 18:19:11"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 4,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "GREEN at each of four strengths; plant CONVICTED",
+ "why": "Amended by the research lead's ruling (amendment 1, sections 2, 3 and 7) on the ground that the 0.25 refusal has no derivation. The amendment is an ancestor of the rerun, but it was ruled after 0.249302 at lambda_3 was seen and with its effect there known: the red gate reads green. At 0.90, 0.95 and 0.9457 nothing had been seen. A gate that cannot fail on a number already seen is no test at lambda_3."
+}

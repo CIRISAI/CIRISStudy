@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.keystone1.mr_g2_first_run_red.vs.gates_as_frozen",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.keystone1.mr_g2_first_run_red"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "eb0beede0c27a3eddbc52445f35218ad0ea6298e",
+   "path": "conformance/unify/KEYSTONE1_STAKE.md"
+  }
+ },
+ "clause": "Read from MOVING-READ-1: gates G0 to G5; as frozen (the frozen stakes' own bars)",
+ "expected": "Gates G0 to G5 green, with their plants convicted. Any of G0 to G5 red gives NOT READ. The bars are the frozen stakes' own.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "eb0beede0c27a3eddbc52445f35218ad0ea6298e",
+    "path": "conformance/unify/KEYSTONE1_STAKE.md",
+    "at": "the freeze commit, 2026-12-06T21:09:03-06:00; an ancestor of the reading's first commit 89b52dec (git merge-base --is-ancestor). It is not an ancestor of the run records, which sit on other branches, but is dated before each of them"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "47f581a63400d6ff21a372fe6955075b64abf745",
+    "path": "conformance/omega/moving_read1_runs/first_gates/gates.txt",
+    "at": "MOVING-READ-1's first gates run, on record 2026-12-07T01:44:07-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "unclear",
+ "verdict": "not read as frozen by KEYSTONE-1; in MOVING-READ-1's first gates run, G2 RED",
+ "why": "Not a miss of KEYSTONE-1's. Its reading and amendment give the gates only under MOVING-READ-1's own amendment 1 ('gates G0 to G5 green under its own amendment 1') and never read them without it. The stake's 'The bars are the frozen stakes' own' does not say whether a source stake's own amendment counts. The red G2 is MOVING-READ-1's result, from its kept first-run log. If the bars as first frozen are meant, KEYSTONE-1's table gives NOT READ, which reads nothing; if the source's amended bars are meant, the row is green (mr_gates.vs.gates_as_amended). Not found yet: any KEYSTONE-1 text that reads this row as frozen; the search so far is the stake, amendment 1, the reading's four versions and the ruling."
+}

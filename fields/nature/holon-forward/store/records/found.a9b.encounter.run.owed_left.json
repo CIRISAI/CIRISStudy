@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9b.encounter.run.owed_left",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Six owed statements are not decided and are left out of Encounter.lean, kept owed in EncounterDraft.lean: meet_commutes_read (five recorded failed attempts), blind_readers_apart, box_kept_ne_fresh, box_kept_ne_frame, pair_meet_not_product, pair_readers_see_meeting (three recorded failed attempts each). No gate depends on an owed outcome (stake section 3).",
+ "about": {
+  "what": "model",
+  "name": "ENCOUNTER-1 owed statements not decided"
+ },
+ "when": "Written 2026-12-19 at steps 5 and 6 (run the frozen stake ENCOUNTER-1, frozen at 0b819434, the text draft 4; build the instruments, run every gate with its plant, take no read) from work no person has reviewed. Local commit 3f34b6cb, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib, Node v26.3.0, on this machine.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b241ef9da2a02885fed3f378481670a258f3383e",
+     "path": "conformance/unify/a9b_encounter/DECIDED.md",
+     "at": "the table"
+    }
+   },
+   "how": "committed alone before G1 ran"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2387a3359a8773648f368ca1a6af2a4d872d8a1d",
+     "path": "conformance/unify/a9b_encounter/owed_attempts/attempts_owed.out.txt",
+     "at": "whole log"
+    }
+   },
+   "how": "lake env lean on the attempt file"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0b8194346062e55f405bee1e14f44e1060a8cf94",
+     "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+     "at": "section 3, OWED and the four outcomes"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

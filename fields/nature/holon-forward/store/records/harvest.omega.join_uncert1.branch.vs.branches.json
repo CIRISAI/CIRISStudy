@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.join_uncert1.branch.vs.branches",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.join_uncert1.branch"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+   "path": "conformance/omega/JOIN_UNCERT1_STAKE.md",
+   "at": "lines 56 to 59"
+  }
+ },
+ "clause": "Branches (the first that applies), B1 to B4 with the readings R1, R-half, R2, R3",
+ "expected": "B1: U0, U1 or a plant fails, instrument fault. B2: U2 fails. B3: U3 or U4 fails, the sampled fraction is the number. B4: all hold, and the fraction f is read: R1 f >= 0.51, more than half; R-half 0.49 <= f < 0.51, about half; R2 0.25 <= f < 0.49, a minority; R3 f < 0.25, few. Every reading is conditional on the placeholder widths.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "a16a673a1a32f5b5a95ce853772406714f98d554",
+    "path": "conformance/omega/JOIN_UNCERT1_STAKE.md",
+    "at": "the stake's only commit on any branch (git log --all), 2026-12-02T15:35:56-06:00; it is an ancestor (the grandparent) of the result's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+    "path": "conformance/omega/JOIN_UNCERT1_RUN.txt",
+    "at": "the result's first and only commit on any branch (git log --all), 2026-12-02T15:37:18-06:00; a single line of history, so the same on each of the 484 refs that hold it"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "effect": "unclear",
+ "verdict": "B4: all hold. R-half: the band holds in about half of the draws (fraction 0.5085)",
+ "why": "The rule names four branches and four readings and favours none, so it has no match; the verdict is the outcome that came, in the run's words. The stake's paper figure 0.505 falls in R-half and its last section calls a fraction near one half the reading FRAME_JOIN1_STAKE.md anticipated, but it gives no chance for any reading. The stake says 'the finding is the reading of the fraction f', so the rule is about the thing studied, and the staked quantity is f, the fraction of draws in [1/2, 2]: 0.50848 +- 0.00158. Effect unclear, re-judged after a second reader's objection (the first judging said found and named the fraction above 2, which the stake lists under 'Reported, not staked'): the reading is a ruling from a table of ranges, it is conditional on placeholder widths that the stake calls a bracket and not a measurement, and it does not hold still inside the swept range, since the unstaked sweep row at 20 % prints 0.4866, which falls in R2's range 0.25 <= f < 0.49, and at 10 % prints 0.5301, in R1's. By this harvest's arithmetic, not the report's, 0.50848 is 0.96 of its standard error below the R1 edge 0.51, so R-half against R1 is not resolved at this sample size; the report says neither of these things. Ancestry shows the stake on record first, by 82 seconds; the instrument was committed between them. Git shows the order of record, not when the run was made."
+}

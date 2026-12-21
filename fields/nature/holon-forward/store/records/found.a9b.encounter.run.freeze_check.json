@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9b.encounter.run.freeze_check",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The stake conformance/unify/A9B_ENCOUNTER1_STAKE.md is held by commit 0b819434 (the freeze, which changes only its title, status and frozen_at lines) and is byte-unchanged from that commit to the run commit: git diff 0b819434 on the file is empty.",
+ "about": {
+  "what": "method",
+  "name": "ENCOUNTER-1 freeze check"
+ },
+ "when": "Written 2026-12-19 at steps 5 and 6 (run the frozen stake ENCOUNTER-1, frozen at 0b819434, the text draft 4; build the instruments, run every gate with its plant, take no read) from work no person has reviewed. Local commit 3f34b6cb, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib, Node v26.3.0, on this machine.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3f34b6cb9d59ee211640453cc3231b33f6d3f284",
+     "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+     "at": "whole file"
+    }
+   },
+   "how": "git diff 0b819434 -- the stake, empty"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0b8194346062e55f405bee1e14f44e1060a8cf94",
+     "path": "conformance/unify/A9B_ENCOUNTER1_STAKE.md",
+     "at": "the stake block, status and frozen_at lines"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}

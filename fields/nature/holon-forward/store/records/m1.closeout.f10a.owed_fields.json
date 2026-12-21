@@ -1,0 +1,76 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "m1.closeout.f10a.owed_fields",
+  "author": "CIRISHolon M1 close-out, Claude Opus 5.5",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T00:00:00-06:00",
+  "says": "The structure Owed has 4 Prop fields in the code (weak_light, m1_link, share_range, last_write_whole); END_TO_END.md counts 3 carried by Owed m e, and share_range (EndToEnd.lean:478) is on no row of the page. The audit's 7 owed is a verdict on rows, not a count of binders.",
+  "about": {
+    "what": "record",
+    "name": "conformance/unify/END_TO_END.md against lean/CIRISHolon/*.lean"
+  },
+  "when": "tools/ledger/ledger.mjs at the commit that adds it, reading the sources as text (no Lean run); 2026-12-19T00:00:00-06:00. Written by one agent, no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1c499f7bda63d264a743ebf239ae6122246a80f2c5a3efa77410b6c7d373c73d"
+        },
+        "at": "conformance/m1/CHAIN_LEDGER.tsv"
+      },
+      "how": "the generated ledger"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "acb04d66b72c91df85399326f028d53fbbe8f0d3fa65646f2238be6f354c1b58"
+        },
+        "at": "conformance/m1/CHAIN_LEDGER.md"
+      },
+      "how": "counts and every difference"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "08576a04da2a74d6ea7814ee0d4eae8251630a041cc0613505f5a9c261a701f1"
+        },
+        "at": "tools/ledger/ledger.mjs"
+      },
+      "how": "the generator"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "737f6cd95c98cb0080a5a900d617b4b8b98b6bb6e053236dfcf3cadc9c4b6dbd"
+        },
+        "at": "conformance/unify/END_TO_END_AUDIT_M4.md"
+      },
+      "how": "the hand audit compared"
+    }
+  ],
+  "wrong_if": "the generator, rerun on the same tree, gives other counts, or Lean itself (a binder listing by metaprogram) shows a binder or field the text parse missed.",
+  "numbers": [
+    {
+      "name": "Prop fields of Owed",
+      "value": "4",
+      "unit": "fields"
+    },
+    {
+      "name": "the page's count carried by Owed",
+      "value": "3",
+      "unit": "rows"
+    }
+  ]
+}

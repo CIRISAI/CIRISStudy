@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paid.theorems.thm.paid0.unit_dressed_mode",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "`ForceWholeJoin.dressed_mode` for unit phases (one link field, one mode; reader does not enter). Lean statement: unit_dressed_mode (g : n → ℂ) (hu : ∀ i, star (g i) * g i = 1) (T : Matrix n n ℂ) (v : n → ℂ) (lam : ℂ) (hT : T.mulVec v = lam • v) : (LinkRead.dress g T).mulVec ((Matrix.diagonal g).mulVec v) = lam • ((Matrix.diagonal g).mulVec v)",
+ "about": {
+  "what": "model",
+  "name": "CIRISHolon.Paid0.unit_dressed_mode (Lean, unchecked)"
+ },
+ "when": "Unchecked: a Lean theorem at the commit named in its grounds, on which CI's Lean job (Object contract (Lean): lake build, then the axiom audit) has not run. It is not proved on the record until that job passes at that commit. Compiled on 2026-12-18 on one Mac with lean v4.14.0 against the manifest's Mathlib, outside lake, with no error and standard axioms only: a report, not the check. Written for owed item P28 (proved as stated). One thing or the set: One link field g on all sites at once. The reader: Carries the link where the theorem has a read. Not harvested; written by one agent from the file's docstrings and the reviewers' notes.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "71192ea1939a3e81c76b4242889449bf4e3a5fa3",
+     "path": "lean/CIRISHolon/Paid0.lean",
+     "at": "unit_dressed_mode, line 749"
+    }
+   },
+   "how": "Lean proof in the file at this commit, no sorry and no new axiom; not yet checked by CI's Lean job, which is the check"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "71192ea1939a3e81c76b4242889449bf4e3a5fa3",
+     "path": "lean/CIRISHolon/Paid0.lean",
+     "at": "unit_dressed_mode, line 749"
+    }
+   },
+   "how": "the theorem's statement and docstring as written in the file at this commit"
+  }
+ ],
+ "wrong_if": "CI's Lean job fails on this theorem at this commit, or its axiom audit reports sorryAx or a non-standard axiom under it; or the Lean statement at the place named does not say what this record reports."
+}

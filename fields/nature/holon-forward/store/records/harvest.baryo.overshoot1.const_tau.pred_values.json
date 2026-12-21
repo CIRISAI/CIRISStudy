@@ -1,0 +1,120 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.const_tau.pred_values",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T20:24:51-06:00",
+ "harvested": "2026-12-18",
+ "says": "The prediction file gives a_pred = -sum rho_k / z_k^2 at the 12 cells from the symmetric walk on the banked ladder alone, from -8.249272e-2 to -1.008318e-1 at K = 10 for kappa <= 0.5 and -1.701993e-1 to -2.660384e-1 at K = 46; the staked value is the n_ref = 1024 column, and the column c_sum equals the banked c of S1 to 1e-5.",
+ "about": {
+  "what": "model",
+  "name": "the predicted constant-frame coefficient a_pred"
+ },
+ "when": "CONST_TAU (campaign 11 in CAMPAIGNS.md): the two-sector walk of holon-baryo's two-flavour toy, washout K = 10 and 46, flavour mix p = 0.5, K >= 50 kept blind and not run. Stake frozen at a087e648 (2026-11-29T19:39:28-06:00); no amendment to it and no ruling of the research lead on its rules was found on any branch (FIRST_HEAT2_D0_RULING.md, 2026-12-06, names the report only as a file it searched). The report calls itself arithmetic on the toy with no claim about nature. No log of any run was kept: the report's tables are the only record of the numbers. Cells: kappa = 0.0889, 0.1581, 0.2812, 0.5, 1.0 and 5.0 at K = 10 and at K = 46, twelve in all. rho_k from rho_frames on edges_geo(512, 0) and on 1024; z_k the end edge of frame k. The file says the constant-frame ladder edges_tau is not used by this run. Committed at 8c0632ac, after the code (8b2a8ddc) and before the report (7224fcf1).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8c0632ac26bd0e714ac811f5d95406ae944ed3cd",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
+     "at": "line 5"
+    }
+   },
+   "how": "the report says: run. The staked value is the n_ref = 1024 column (it differs from 512 by at most 5e-7 of its size at kappa <= 0.5; the column `c_sum` equals the banked `c` of S1 to 1e-5)."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8c0632ac26bd0e714ac811f5d95406ae944ed3cd",
+     "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
+     "at": "line 12"
+    }
+   },
+   "how": "the report says:    10   0.1581   -9.840548e-2   -9.840547e-2    3.154863e-1    3.154862e-1"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "a_pred, K = 10, kappa = 0.0889",
+   "value": "-0.08249272",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred, K = 10, kappa = 0.1581",
+   "value": "-0.09840547",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred, K = 10, kappa = 0.2812",
+   "value": "-0.1008318",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred, K = 10, kappa = 0.5",
+   "value": "-0.08544972",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred, K = 10, kappa = 1",
+   "value": "-0.05009397",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred, K = 10, kappa = 5",
+   "value": "-0.002159169",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred, K = 46, kappa = 0.0889",
+   "value": "-0.2457548",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred, K = 46, kappa = 0.1581",
+   "value": "-0.2660384",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred, K = 46, kappa = 0.2812",
+   "value": "-0.2422264",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred, K = 46, kappa = 0.5",
+   "value": "-0.1701993",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred, K = 46, kappa = 1",
+   "value": "-0.05858332",
+   "unit": "ratio"
+  },
+  {
+   "name": "a_pred, K = 46, kappa = 5",
+   "value": "0.000800819",
+   "unit": "ratio"
+  },
+  {
+   "name": "largest relative difference between n_ref 512 and 1024, kappa <= 0.5",
+   "value": "0.0000005",
+   "unit": "ratio"
+  },
+  {
+   "name": "agreement of c_sum with banked c",
+   "value": "0.00001",
+   "unit": "absolute"
+  }
+ ],
+ "native": {
+  "id": "CONST_TAU (campaign 11)",
+  "label": "prediction"
+ }
+}

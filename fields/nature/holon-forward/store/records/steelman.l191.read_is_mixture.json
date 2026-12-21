@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l191.read_is_mixture",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "says": "R_n(cos 2 theta) is the mixture, with weights cos^2 theta and sin^2 theta, of doing nothing and a half-turn about n; the half-turn is its own inverse and keeps lengths.",
+ "about": {
+  "what": "model",
+  "name": "the read R_n(e) on the flavour vector"
+ },
+ "when": "read_mixture holds for every n; flip_flip and flip_norm need a unit axis. Reading the mixture as a reversible step with a discarded bath is not part of the theorem.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 196"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Read.lean",
+     "at": "read_mixture, line 263; flip_flip, 241; flip_norm, 252"
+    }
+   },
+   "how": "Lean theorem, read at this commit, not rebuilt here"
+  }
+ ]
+}

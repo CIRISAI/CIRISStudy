@@ -1,0 +1,107 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.gcharge_wording",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:21:27-06:00",
+ "harvested": "2026-12-18",
+ "says": "The frozen stake words G-CHARGE's zeros as at omega +- 3 phi and its plant's as at omega +- phi; the contract, and the host on both runs, read theta_+- against +-omega + 3 phi.",
+ "about": {
+  "what": "record",
+  "name": "PARTNER-SPEED-1 line L on branch unify/partner-lineL"
+ },
+ "when": "PARTNER_SPEED1_STAKE.md line 73 at b7dc0d4c against SPEC_PARTNER_SPEED_L.md lines 113 and 114 at 60041322, psl_gates.mjs at 79c03f48 and the two gate logs. The host checks theta_+ against omega + 3 phi and theta_- against -omega + 3 phi (line 147), under a comment that words the gate as the stake does (line 114). Taken by the letter the two differ in the second zero: omega - 3 phi is the negative of -omega + 3 phi. The contract says it adds no gate, bar, plant or branch to the stake. Not found yet: any note that the wording differs or which is meant; searched the stake, the contract, amendment 1 and the nine commit messages. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b7dc0d4ca56db07fcdac723bdf920078567caead",
+     "path": "conformance/unify/PARTNER_SPEED1_STAKE.md",
+     "at": "line 73"
+    }
+   },
+   "how": "the report says: | G-CHARGE (B-iv) | the instrument's pencil in a uniform `phi`: zeros at `omega +- 3 phi` to `1e-12` at 500 points | P-CHARGE: the time link with `c = 1` (zeros at `omega +- phi`) |"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+     "at": "line 113"
+    }
+   },
+   "how": "the report says: - **G-CHARGE** (seed `0x4348`): at 500 points, `phi = (u - 0.5) / 2` drawn after each point: `theta_+-` within `1e-12` of"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "600413223bbc6939985a9183ed1a8634ba4bfd7e",
+     "path": "engine/kernel/SPEC_PARTNER_SPEED_L.md",
+     "at": "line 114"
+    }
+   },
+   "how": "the report says: `+-omega + 3 phi` (the difference taken modulo `2 pi` into `(-pi, pi]`), `omega = atan2(sn, c)` from the host's own beat"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "79c03f480814511564acb46087f13526eba6497a",
+     "path": "engine/kernel/psl/psl_gates.mjs",
+     "at": "line 147"
+    }
+   },
+   "how": "the host's check"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "79c03f480814511564acb46087f13526eba6497a",
+     "path": "engine/kernel/psl/psl_gates.mjs",
+     "at": "line 114"
+    }
+   },
+   "how": "the host's comment"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e046dfc90f8d97a0c91d2391b0b9126c0d157b4e",
+     "path": "conformance/unify/partner_speed1_runs/L_GATES_kernel_1.txt",
+     "at": "line 6"
+    }
+   },
+   "how": "the report says: G-CHARGE: the pencil's zeros at +-omega + 3 phi at 500 points, worst 4.441e-16 against 1e-12: GREEN"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "points",
+   "value": "500",
+   "unit": "points"
+  },
+  {
+   "name": "bar",
+   "value": "0.000000000001",
+   "unit": "rad"
+  }
+ ],
+ "native": {
+  "id": "stake, Gates, G-CHARGE; SPEC_PARTNER_SPEED_L section 4, G-CHARGE"
+ }
+}

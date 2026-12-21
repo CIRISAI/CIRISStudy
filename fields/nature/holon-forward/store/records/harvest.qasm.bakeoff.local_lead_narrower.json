@@ -1,0 +1,63 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.local_lead_narrower",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-09-19T09:08:06-05:00",
+ "harvested": "2026-12-18",
+ "says": "The report says the lead is narrower on the local host than on the CI runner: means of 0.56 to 0.77 locally against 0.50 to 0.68.",
+ "about": {
+  "what": "instrument",
+  "name": "bake-off venue, local host against CI runner"
+ },
+ "when": "Written with the local run, before the CI dispatch under the prereg; the CI figures 0.50 to 0.68 are the report's for the CI runner as then on record, and which run they come from is not found yet (the report names none; conformance/BENCHMARKS.md entries six and eight give single-circuit ratios 0.43 to 0.69). Random Clifford circuits of depth 20 n over {x, z, h, s, sdg, cx}, n in {64, 128, 256, 512, 1024, 2048, 4096}, every qubit measured; K = 5 circuits per size (seeds 1000 + n + 100 k), medians of 5 repetitions per circuit; engine-only timing, holon clifford-sample against stim.TableauSimulator.do, stim 1.16.0, single shot. BAKEOFF_PREREG.md as frozen at b8315002, no amendment in force. The prereg says it does not test correctness, the magic tier, or stim's absolute speed on other hardware.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "05aacdff2a519d306e3bb96bc04d0a4744426c9a",
+     "path": "conformance/qasm/QASM_SUITE.md",
+     "at": "line 47"
+    }
+   },
+   "how": "the report says: 0.19–0.44. The lead is narrower on this host than on the CI runner (means 0.56–0.77"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "154310c3c4e49faee85f41ba61badc890c228ca1612c5ce39683fe12a9cf1c94"
+    },
+    "at": "conformance/qasm/bakeoff_results.json"
+   },
+   "how": "the kept JSON of the local run: 35 circuits, seeds as staked; mean, worst and spread recomputed from the per-circuit ratios agree (checked by code)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "local mean ratio across sizes",
+   "value": "0.56",
+   "unit": "ratio",
+   "low": "0.56",
+   "high": "0.77"
+  },
+  {
+   "name": "CI-runner mean ratio across sizes, as the report gives it",
+   "value": "0.50",
+   "unit": "ratio",
+   "low": "0.50",
+   "high": "0.68"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "local_lead_narrower"
+ }
+}

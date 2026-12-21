@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.one_read1.referee_gates.g0_iii_l12.vs.g0_iii_at_l12",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.one_read1.referee_gates.g0_iii_l12"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "c9ae90551d9addbf861012876d83b8b817680e82",
+   "path": "conformance/omega/ONE_READ1_AMEND4.md",
+   "at": "item 4, G0 (iii) at the floor's own size, L = 12"
+  }
+ },
+ "clause": "G0 (iii) at L = 12, added by amendment 4",
+ "expected": "At L = 12 Channel::A against kraus stays within the derived bound B(n, h) = E_K(n, h) + 4 u (168 u = 1.87e-14 at h = 2/512); red is FAULT. The frozen 1e-15 at L = 2 to 4 is unchanged.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c9ae90551d9addbf861012876d83b8b817680e82",
+    "path": "conformance/omega/ONE_READ1_AMEND4.md",
+    "at": "the amendment's commit, 2026-12-07T22:35:06-06:00; it says G0 (iii) \"has not been read at `L = 12`\""
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+    "path": "conformance/omega/one_read1/g0_l12.txt",
+    "at": "the result's first commit on any branch, 2026-12-07T23:57:05-06:00; the amendment's commit is its ancestor"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "verdict": "PASS"
+}

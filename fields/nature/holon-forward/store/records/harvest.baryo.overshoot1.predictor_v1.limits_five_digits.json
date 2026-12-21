@@ -1,0 +1,75 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.limits_five_digits",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:33:07-06:00",
+ "harvested": "2026-12-18",
+ "says": "The note says the limits Tr0 and Tinf are quadratures and agree with T5's banked values to 5 digits.",
+ "about": {
+  "what": "instrument",
+  "name": "the predictors' two limits against T5's banked limits"
+ },
+ "when": "OVERSHOOT-1 predictors v0 and v1, which share the function `limits` of predict.py. The kept file does not show 5 digits: retrodiction.json (a4fb61de) holds Tr0_pred, Tr0_banked, Tinf_pred and Tinf_banked for each of the fifteen curves, and their relative differences, worked out here by code, run from 1.2e-4 (Tinf, K = 10, p = 0.15) to 6.7e-3 (Tr0, K = 1000). That is three to four digits at K = 10 and two at K = 1000. Not found yet: a kept file or log line that shows agreement to 5 digits. Searched retrodiction.json, retrodiction.log, pscan_K1000.json, retrodiction_v1.json and retrodiction_v1.log on every branch.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 20"
+    }
+   },
+   "how": "the report says: the limits `Tr0`, `Tinf` are"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "521c71a492e830e5626005e8dbe12082fbe1111d",
+     "path": "conformance/baryo/OVERSHOOT1_NOTE.md",
+     "at": "line 21"
+    }
+   },
+   "how": "the report says: quadratures and agree with T5's banked values to 5 digits."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ba7e67f31398f9a90d73b1e7c5ec2f533e513f52024c7854d7b0a20cce66bd9a"
+    }
+   },
+   "how": "retrodiction.json: the `limits` entry of each curve"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "digits of agreement the note gives",
+   "value": "5",
+   "unit": "digits"
+  },
+  {
+   "name": "smallest relative difference in the kept file",
+   "value": "0.00012",
+   "unit": "fraction"
+  },
+  {
+   "name": "largest relative difference in the kept file, Tr0 at K = 1000",
+   "value": "0.0067",
+   "unit": "fraction"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v1",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

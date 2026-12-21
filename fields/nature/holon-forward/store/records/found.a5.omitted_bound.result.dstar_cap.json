@@ -1,0 +1,167 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a5.omitted_bound.result.dstar_cap",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19T06:39:59-06:00",
+ "says": "On the fixed profile tables, at every L in {12, 18, 24} and every d = 4..19, every sample with n <= d has base exactly 0 and every sample with n > d has base exactly 2 (the cap), so each row equals 144 (2 w(d) + trunc_max sum_{n<=19} prob_n + tail), w(d) the binomial weight of samples with more than d spectators, to 3.0e-15 relative on run 1's table, 2.9e-15 on run 2's and 5.4e-16 on the second program's. At d = 3 the samples n = 4, 5, 6 sit below the cap. So the DSTAR depth is the first d where 288 w(d) + 144 tail falls below 1e-6; the bound does no work from depth 4 on, and the read says nothing of how fast the omitted history decays.",
+ "about": {
+  "what": "model",
+  "name": "the A4a depth profile c(d) at L = 12, 18, 24 under amendment 3, rows d >= 4"
+ },
+ "when": "2026-12-19, this Mac (arm64 macOS, Node v26.3.0), kernel_collective_simd.wasm 5c09dbb3; stake frozen at d8136186 with amendments 1 (203a88c2), 2 (ad4f6462) and 3 (83484f90); fixed profile a4a_profile.mjs at 6007cd9e, unchanged to 845fdf2d. Profile runs 1 (forward, 06:34:44-06:34:55 -0600) and 2 (--reverse, 06:34:55-06:35:05 -0600) under nice -n 19; run 3 not made, so \"2 of 3\". Regime: theta = pi/24, Q = -1/3, one beat, side 12 (S = 6, V = 216), density 1/72, at most 20 labels with the binomial tail, candidate K2 past the enumerated h_0, h_1, cap 2, trunc_max = expm1(12e-18). A read after a defect was found and the corrected first depths (15, 17, 17) were seen by an independent reader before the rerun (amendment 3 section 2). Written by the forward study from its own runs and from a results document no person has reviewed. The check cap_check.mjs (845fdf2d) ran 06:39:59 -0600 at HEAD 542861cc over the three committed tables, with the weights in exact rational arithmetic.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cc5e56640b93bd0a6b576cc2f86253e0a018abe18e145515e36ead2fde764982"
+    },
+    "at": "CIRISAI/CIRISHolon 845fdf2d9e855f09744acc953e82ddb35ac51206 conformance/unify/a5_runs/logs/amend3_cap_check.log"
+   },
+   "how": "cap_check.mjs over the run 1, run 2 and second-program tables: per (L, d) the base pattern, w(d), and the relative differences; summary lines per table"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8988b375f86396abb964f4f3798c58b297af2b42d0dc97117f0864c975c6dc6c"
+    },
+    "at": "CIRISAI/CIRISHolon 845fdf2d9e855f09744acc953e82ddb35ac51206 conformance/unify/a5_runs/cap_check.mjs"
+   },
+   "how": "the check: reads the tables only, imports nothing of the profile"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e4cb2cc9da9d93fd65d8d8ee40e5adf8412ca253f849578f3115024924b1260f"
+    },
+    "at": "CIRISAI/CIRISHolon d944dfd9090544747d1f0c98d6a4bca81e6f7b34 conformance/unify/a5_runs/logs/amend3_run1_table.jsonl"
+   },
+   "how": "run 1 table"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "01aaa8737bc952cef78a9e9eb628632b7fe48ab7899f216047507cdf8d3b3a7e"
+    },
+    "at": "CIRISAI/CIRISHolon d944dfd9090544747d1f0c98d6a4bca81e6f7b34 conformance/unify/a5_runs/logs/amend3_run2_table.jsonl"
+   },
+   "how": "run 2 table"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "34b318c3afc97988203710e23a0c5a8222fdc9d3ff7d23589cb4048d25eba20c"
+    },
+    "at": "CIRISAI/CIRISHolon 542861cce5af053ee5eb9048b33bc7283a6c69cc conformance/unify/a5_runs/logs/amend3_second_table.jsonl"
+   },
+   "how": "the second program (written separately from a sheet that states the zeroing rule)'s table"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.result.closed"
+   },
+   "how": "CLOSED reads K2, whose min(2, ...) gives the cap 2 the incomplete samples sit at. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.definition.thing"
+   },
+   "how": "the row c(d) 144 as the probability-weighted sum of per-sample bases; the base 0 at d >= n. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.a5.omitted_bound.choice.a4a_profile"
+   },
+   "how": "the profile regime: L = 12, 18, 24, side 12, density 1/72, at most 20 labels with the binomial tail, which sets w(d). Taken as generated, not re-checked."
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.rca_collective1_check.s0_2"
+   },
+   "how": "the 1e-6 bar in \"the first d where 288 w(d) + 144 tail falls below 1e-6\". Not rests_on: an open rule cannot carry a measured fact under study.py; the rows themselves do not depend on the bar."
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "found.a5.omitted_bound.result.dstar"
+   },
+   "how": "the DSTAR depths this explains. Named, not relied on."
+  }
+ ],
+ "wrong_if": "At some L and some d in 4..19 a table holds a sample with n > d and base other than 2, or a row differs from 144 (2 w(d) + trunc_max sum prob + tail) by more than 1e-12 relative.",
+ "numbers": [
+  {
+   "name": "largest relative difference of r2 from the cap row, d = 4..19, run 1 table",
+   "value": "0.000000000000002956275652452573",
+   "unit": "relative"
+  },
+  {
+   "name": "largest relative difference of r2 from the cap row, d = 4..19, run 2 table",
+   "value": "0.000000000000002815500621383403",
+   "unit": "relative"
+  },
+  {
+   "name": "largest relative difference of r2 from the cap row, d = 4..19, second program table",
+   "value": "0.0000000000000004892829084491676",
+   "unit": "relative"
+  },
+  {
+   "name": "288 w(d) at d = 14, L = 12",
+   "value": "0.0000014836389353229838",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "288 w(d) at d = 15, L = 12",
+   "value": "0.00000010458452680641751",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "288 w(d) at d = 16, L = 18",
+   "value": "0.0000014497811150185603",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "288 w(d) at d = 17, L = 18",
+   "value": "0.00000019075551384896",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "288 w(d) at d = 16, L = 24",
+   "value": "0.0000034873144771415912",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "288 w(d) at d = 17, L = 24",
+   "value": "0.0000005209408984589414",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "144 tail, L = 24",
+   "value": "0.000000005150802425847569",
+   "unit": "bound (dimensionless response units)"
+  },
+  {
+   "name": "samples below the cap at d = 3, each L",
+   "value": "3",
+   "unit": "samples (n = 4, 5, 6)"
+  }
+ ]
+}

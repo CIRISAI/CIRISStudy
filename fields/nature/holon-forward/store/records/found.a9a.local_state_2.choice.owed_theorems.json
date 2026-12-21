@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.choice.owed_theorems",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The plan stakes eleven theorems stated with sorry in the draft, to be proved after the freeze: sectorProj_idem, sectorProj_relabel, sector_rank_plus, sector_rank_minus, sectorProj_ne_one, frameRead_relabel, labelRead_not_relabel, beat_sector_closed, fresh_not_closed, pairEnc_relabel, labelCharge_not_relabel.",
+ "about": {
+  "what": "method",
+  "name": "LOCAL-STATE-2: the owed theorems"
+ },
+ "when": "Written 2026-12-19 from draft 2 of the stake LOCAL-STATE-2 at commit 77a0d760 (local, not pushed, not frozen), which no person has reviewed. The Lean draft is not imported by lean/CIRISHolon.lean, so CI's Lean job and Audit/AxiomAudit.lean do not see it; it elaborated on this machine with lake env lean CIRISHolon/LocalStateDraft.lean (Lean 4.14.0, the pinned Mathlib): exit 0, 0 errors, 11 sorry warnings, all on the theorems the stake lists as owed; #print axioms of the proved declarations gave propext, Classical.choice, Quot.sound only. At N = 1 the sector projector is the identity, so the kept closure is not read there; the non-identity statement at N = 1 is fresh_not_closed.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "77a0d760bec96c78f2d22fc1a318586aef2a2db7",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 3 OWED table"
+    }
+   },
+   "how": "read in this step; written by this study; the commit is local, not pushed"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "77a0d760bec96c78f2d22fc1a318586aef2a2db7",
+     "path": "lean/CIRISHolon/LocalStateDraft.lean",
+     "at": "lines 440-600, the declarations with sorry"
+    }
+   },
+   "how": "elaborated here with lake env lean; not imported by the root; not in CI"
+  }
+ ]
+}

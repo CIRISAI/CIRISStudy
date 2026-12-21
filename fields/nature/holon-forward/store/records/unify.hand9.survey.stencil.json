@@ -1,0 +1,77 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.survey.stencil",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T18:55:00-06:00",
+ "says": "On form 9 at lam = 1 the largest |d_j m| is 2.17229 on the 128^3 grid, 2.18200 polished, and at most 3.2010 over the continuum by the sampled gradient bound. The series-side stencil bound 0.5 max |d_j m| h_max is then 1.065e-3 at h_max = 2^-10, above phi1's branch at 1e-3, and 5.327e-4 at 2^-11 (7.815e-4 with the continuum bound). On F0 the same code gives 1.73205 polished and 1.9584.",
+ "about": {
+  "what": "model",
+  "name": "HAND-9's carrier (form 9): the mass's largest slope and the second difference's step"
+ },
+ "when": "2026-12-18, hand9_survey K9 1 at 11dc70b8, the referee holon_unify::hand6 with Form::K9, this Mac (Apple M4), one thread; lam = 1, the record's start. No integral of the carrier had been taken. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ba3093f3624ff0f427a5c17024bc54f496d1ba230436ec9d8c1773f6e29753ac"
+    },
+    "at": "CIRISAI/CIRISHolon 11dc70b8c6101cbea2e009a40d0cb02d456a6794 conformance/unify/hand9_runs/SURVEY_K9.txt"
+   },
+   "how": "the lines 'max |d_j m|' and 'the series-side stencil bound'"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aa61973b925468f3f99f1fd9e3513f3a1d1de12dd8c4fcbbe1741f5212878cfe"
+    },
+    "at": "CIRISAI/CIRISHolon 11dc70b8c6101cbea2e009a40d0cb02d456a6794 conformance/unify/hand9_runs/SURVEY_F0_check.txt"
+   },
+   "how": "the same code on F0"
+  }
+ ],
+ "wrong_if": "A point of the zone has |d_j m| above 3.2010 on form 9 at lam = 1, or a rerun gives a polished maximum other than 2.18200.",
+ "numbers": [
+  {
+   "name": "max |d_j m|, polished",
+   "value": "2.18200",
+   "unit": "mass per momentum"
+  },
+  {
+   "name": "max |d_j m|, continuum bound",
+   "value": "3.2010",
+   "unit": "mass per momentum"
+  },
+  {
+   "name": "stencil bound at h_max = 2^-10, polished",
+   "value": "0.001065",
+   "unit": "dimensionless"
+  },
+  {
+   "name": "stencil bound at h_max = 2^-11, polished",
+   "value": "0.0005327",
+   "unit": "dimensionless"
+  },
+  {
+   "name": "stencil bound at h_max = 2^-11, continuum bound",
+   "value": "0.0007815",
+   "unit": "dimensionless"
+  },
+  {
+   "name": "phi1's series branch",
+   "value": "0.001",
+   "unit": "dimensionless"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 survey, max |d_j m|"
+ }
+}

@@ -1,0 +1,50 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "m1.closeout.proofs.paper_ii",
+  "author": "CIRISHolon M1 close-out, Claude Opus 5.5",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-18T23:52:55-06:00",
+  "says": "Every Lean name the ledger cites for paper II (8 names) is declared in lean/CIRISHolon, sits in the root's import closure, builds here, and depends on no axiom beyond propext, Classical.choice and Quot.sound (no sorryAx): 8 of 8. Rows of paper II with no Lean statement: DISC-03, DISC-04-weight.",
+  "about": {
+    "what": "record",
+    "name": "papers/CLAIMS.tsv rows of paper II and their Lean names"
+  },
+  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; Lean 4.14.0, the pinned Mathlib prebuilt; `conformance/m1/lean_check.sh`: one `lake build` of the cited modules (Periods compiled here, the other seven replayed from their builds) and one `lake env lean` of #check and #print axioms; 2026-12-18T23:52:55-06:00. The whole library also built on this Mac on 2026-12-19 and in CI's Lean job at b8779ad7, as stated on record.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cef26ee9978c96a16b6f88279a89be282531ac49b60d4b966aa567f10af7fc55"
+        },
+        "at": "conformance/m1/LEAN_NAMES.tsv"
+      },
+      "how": "name, module, file:line, in the root closure, axioms printed"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5a7adc3b7001235e8422721451470036480b43179e276b2683ededf69d384c9f"
+        },
+        "at": "conformance/m1/LEAN_CHECK.log"
+      },
+      "how": "the build and the axioms log"
+    }
+  ],
+  "wrong_if": "a cited name fails to resolve, leaves the root closure, fails to build or prints sorryAx or another axiom.",
+  "numbers": [
+    {
+      "name": "cited names that resolve, build and use only the standard axioms",
+      "value": "8",
+      "unit": "names",
+      "out_of": "8"
+    }
+  ]
+}

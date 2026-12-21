@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.arith_trial",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T19:11:46-06:00",
+ "says": "Amendment 1 reports a run of gate_arith.mjs at 1/64 of the random set sizes, made before the certified run: all 70 operations EXACT over 1,917,306 cases, ten plants convicted, PA-STICKY as staked with 0 cases differing on add and on sub, and PA-SHIFT convicted on shl, shr_u and shr_s (468, 379, 370) with 0 differing on add.",
+ "about": {
+  "what": "instrument",
+  "name": "G-W-ARITH's plants as first staked, tried at 1/64 scale"
+ },
+ "when": "Reported in SPEC_WGSL_AMEND1.md (90f469e5); the run's log is not committed. Same Mac and Dawn. Unreviewed.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "90f469e545c91623c931f74ecc1a052d5bca376a",
+     "path": "engine/kernel/SPEC_WGSL_AMEND1.md",
+     "at": "What was already seen"
+    }
+   },
+   "how": "the amendment says: '**PA-STICKY:** 0 cases differ on `add` and on `sub`' and 'convicted on `i64.shl`, `shr_u` and `shr_s` (468, 379, 370 cases differ), but 0 differ on `add`'"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "cases at 1/64 scale",
+   "value": "1917306",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-STICKY as staked, add",
+   "value": "0",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-STICKY as staked, sub",
+   "value": "0",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-SHIFT, add",
+   "value": "0",
+   "unit": "cases"
+  },
+  {
+   "name": "PA-SHIFT, i64.shl",
+   "value": "468",
+   "unit": "cases"
+  }
+ ]
+}

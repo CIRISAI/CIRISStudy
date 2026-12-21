@@ -1,0 +1,70 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.point3_spread",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T03:45:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "The largest relative spread of the first-order rate inside one g value is 2.514e-2 at place 0 and 3.133e-2 at place 2; at second order it is 2.170 and 5.356. The reading prints it beside the branch as deciding nothing.",
+ "about": {
+  "what": "model",
+  "name": "the spread of the read's first-order rate over words (point 3 of K)"
+ },
+ "when": "KEYSTONE-1 (campaign 129): no run of its own. It reads THREE-FAMILIES-1's records (conformance/unify/three_families1/GATES.txt and READ.txt at a00e0fe2) and MOVING-READ-1's (conformance/omega/moving_read1_runs/ at 0c74eddc) against a stake frozen at eb0beede, 2026-12-06T21:09:03-06:00. From MOVING-READ-1's G1 and test (b), item 1 (V-beat, L = 16, places 0 and 2). The stake fixes that no branch of K depends on point 3.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c4fd0be4d122526db9abc5143b849d4e737f02f6",
+     "path": "conformance/unify/KEYSTONE1_READ.md",
+     "at": "line 42"
+    }
+   },
+   "how": "the report says: - **Point 3.** Largest relative spread of the first-order rate inside one `g` value: `2.514e-2` at place 0,"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c4fd0be4d122526db9abc5143b849d4e737f02f6",
+     "path": "conformance/unify/KEYSTONE1_READ.md",
+     "at": "line 43"
+    }
+   },
+   "how": "the reading goes on: `3.133e-2` at place 2 (second order `2.170` and `5.356`)."
+  }
+ ],
+ "numbers": [
+  {
+   "name": "largest relative spread of the first-order rate, place 0",
+   "value": "0.02514",
+   "unit": "relative spread"
+  },
+  {
+   "name": "largest relative spread of the first-order rate, place 2",
+   "value": "0.03133",
+   "unit": "relative spread"
+  },
+  {
+   "name": "largest relative spread at second order, place 0",
+   "value": "2.17",
+   "unit": "relative spread"
+  },
+  {
+   "name": "largest relative spread at second order, place 2",
+   "value": "5.356",
+   "unit": "relative spread"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "reading"
+ }
+}

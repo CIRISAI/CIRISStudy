@@ -1,0 +1,39 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3c.route_r.not_run.vs.s11",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3c.route_r.not_run"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "fca858ac205775f59f96e3238a2b53cf0fcbd01b",
+   "path": "conformance/unify/LORENTZ3C_AMEND3.md",
+   "at": "section 3, S11"
+  }
+ },
+ "clause": "S11, the two routes agree",
+ "expected": "|X_F^R - X_F| <= N_F + e_R, X_F and N_F arm F's reading by the regulator ladder.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "unknown",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "fca858ac205775f59f96e3238a2b53cf0fcbd01b",
+    "path": "conformance/unify/LORENTZ3C_AMEND3.md",
+    "at": "the rule on record at 2026-12-03T19:50:57-06:00; no result is on any branch, so the order of rule and result cannot be shown yet"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "not_run",
+ "why": "The regulator ladder on the GPU lane was not run when this report was read, and no ladder result was found on any branch on 2026-12-18. Route R's value is not the ladder's reading, which is what this rule is about."
+}

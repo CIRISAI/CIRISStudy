@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.omega.array_drive1.a6_bits.vs.amend6",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.omega.array_drive1.walk_sync_bits"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "04f8f23ff28e37c96ed0785d2104a2058b0e77b0",
+   "path": "conformance/omega/ARRAY_DRIVE1_AMEND6.md",
+   "at": "line 54"
+  }
+ },
+ "clause": "amendment 6 section 4: gates G-W-BITS, G-W-NORM and G-W-CONE",
+ "expected": "In SYNC: the card is bit-equal to the twin on every cell at every recorded tick in every arm; the total weight is 1 to 1e-12; no weight lies beyond one cell a tick outside the block and two inside it.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "04f8f23ff28e37c96ed0785d2104a2058b0e77b0",
+    "path": "conformance/omega/ARRAY_DRIVE1_AMEND6.md",
+    "at": "the rule's commit, 2026-12-07T15:18:51-06:00; git merge-base --is-ancestor: it is an ancestor of the result's first commit on any branch (git log --all). "
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "8140f0f716a6476113c4408bb04bcf70bb0e46aa",
+    "path": "conformance/omega/array_drive1/discover/walk/batch.log",
+    "at": "the result's first commit on any branch (git log --all), 2026-12-07T15:21:23-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 5,
+  "finished": 5
+ },
+ "state": "scored",
+ "match": "unclear",
+ "why": "G-W-BITS and G-W-CONE are reported green in all five arms. G-W-NORM is reported at 6.7e-16, but amendment 7 says it read the first 30 ticks only, before any weight reaches a wall, and that a serial copy of the twin departs from 1 by up to 0.17 in the driven arms: the card equals a twin that does not keep the weight. So the gate set as a whole is not shown met. A rule about the instrument. Git shows the order of record, not when a run was made; the kept logs of the walk media carry no timestamps. Here the order of record is tight: amendment 6's commit (04f8f23f, 15:18:51) comes 2 min 32 s before the commit that first holds the result (8140f0f7, 15:21:23), and that same commit is the first to hold the kernel array_walk.cu, the program array-walk1 with its twin, the five SYNC arms, the plants and this report. So the plan was on record first, which is what \"before\" says here; history cannot show that the runs were made after the plan was written."
+}

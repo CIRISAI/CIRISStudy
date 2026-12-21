@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.seven_things_banked",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "Read against the stake's section 13, the rerun's results bank six of the seven things in full: the freeze commit in forty hex digits; the task B4a; one table with a row for every line of sections 4 to 8; the logs under hand_carrier1_runs/ with a SHA256SUMS that checks; the literal commands; and the start and end of every job in TIMES.txt with date, time and zone. The seventh is partly there: the stake's commit is full, and the instrument's commits (5cfc2160, 262655ca, 36de5adb) are given as eight hex digits. The development checks' numbers are in no kept file.",
+ "about": {
+  "what": "record",
+  "name": "HAND_CARRIER1_RESULTS.md at 0727a166 against the stake's section 13"
+ },
+ "when": "An audit by this record's author on 2026-12-18 of the results file and of hand_carrier1_runs/SHA256SUMS (shasum -a 256 -c: every listed file OK in the worktree at 0727a166). Unreviewed.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a78b44a6d328e3f1ab4bafb09b86747654c65d3ad2f8a3053d1a978ca5974c88"
+    },
+    "at": "conformance/unify/HAND_CARRIER1_RESULTS.md at 0727a166"
+   },
+   "how": "read whole; the instrument commits appear as 5cfc2160, 262655ca, 36de5adb"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0a1c793c16a23052d5b3a3a16c001e7b02055896ac3f7938a2e773257149e9e2"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/TIMES.txt at 0727a166"
+   },
+   "how": "28 jobs, each with start, end, rc and the literal command"
+  }
+ ],
+ "wrong_if": "The results at 0727a166 give the instrument commits in forty hex digits, or a file listed in SHA256SUMS fails its digest.",
+ "numbers": [
+  {
+   "name": "things banked in full",
+   "value": "6",
+   "unit": "things",
+   "out_of": "7"
+  },
+  {
+   "name": "files in SHA256SUMS that check",
+   "value": "49",
+   "unit": "files",
+   "out_of": "49"
+  }
+ ]
+}

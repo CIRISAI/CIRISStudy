@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.t7",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "Both checks of row 7 hold: the proton lifetime by the bare formula is 2.3052e35 yr at 3 TeV against the published 2.31e35, and 9.0541e35 yr at 1 TeV against 9.05e35.",
+ "about": {
+  "what": "record",
+  "name": "prediction 7, the proton lifetime, recomputed against its published figures"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. Each figure is rounded half away from zero to the staked digits. Bare formula, k = 1.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 53"
+    }
+   },
+   "how": "the report says: check 7 proton lifetime at 3 TeV, yr           2.30519963e35 -> 2.31000000e35 (published 2.31000000e35, 3 digits): holds"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 54"
+    }
+   },
+   "how": "the report says: check 7 proton lifetime at 1 TeV, yr           9.05414190e35 -> 9.05000000e35 (published 9.05000000e35, 3 digits): holds"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "proton lifetime at 3 TeV recomputed",
+   "value": "230519963000000000000000000000000000",
+   "unit": "yr"
+  },
+  {
+   "name": "proton lifetime at 3 TeV published",
+   "value": "231000000000000000000000000000000000",
+   "unit": "yr"
+  },
+  {
+   "name": "proton lifetime at 1 TeV recomputed",
+   "value": "905414190000000000000000000000000000",
+   "unit": "yr"
+  },
+  {
+   "name": "proton lifetime at 1 TeV published",
+   "value": "905000000000000000000000000000000000",
+   "unit": "yr"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18",
+ "native": {
+  "id": "T7"
+ }
+}

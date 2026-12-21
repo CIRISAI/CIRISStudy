@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.2_24",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "For a strength $\\lambda \\in (0, 1]$ and a momentum $k$, let each step $s$ of the beat, of size $n_s$ along axis $a_s$ (the list of fifteen after Definition 1.7), leak $p_s(k) = \\tfrac23 \\sin^2(n_s k_{a_s}/2)$, and let the compounded leak be \\[K_\\lambda(k) = 1 - \\prod_{s=1}^{15} \\big(1 - \\lambda\\, p_s(k)\\big).\\] Then $K_\\lambda(k) = 0$ if and only if $\\cos k_a = 1$ for each $a$: at the origin and nowhere else.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 2.24 (The compounded leak)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 645, draft for the research lead of 2026-12-19, not posted. 1 Lean declaration named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 645, {#thm:2.24}"
+    }
+   },
+   "how": "the paper states it (Theorem 2.24, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/CompoundKeep.lean",
+     "at": "Kb_zero_iff, line 184 (theorem)"
+    }
+   },
+   "how": "CompoundKeep.Kb_zero_iff: proved, no sorry in its code; module CIRISHolon.CompoundKeep in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "weak.reties.thm.compoundkeep.kb_zero_iff"
+   },
+   "how": "holds the same checked declaration CompoundKeep.Kb_zero_iff"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 2.24",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

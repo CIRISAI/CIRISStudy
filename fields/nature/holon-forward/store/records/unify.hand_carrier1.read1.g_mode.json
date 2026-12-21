@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.g_mode",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "G-MODE read green with its plant convicted: the largest eigen residual is 1.388e-16 against 64 eps = 1.421e-14; the plant (the frame's band) gives 0.2041.",
+ "about": {
+  "what": "instrument",
+  "name": "HAND-CARRIER-1 read 1's instrument: gate G-MODE"
+ },
+ "when": "HAND-CARRIER-1 read 1 (stake frozen at 6845c609, GANTT B4a, campaign 44): KEPT-READ-1's hand-written WebAssembly fork fork.wasm 3b92a917 with host hc1.mjs and Rust referee kr1ref, on one Mac mini (arm64, macOS 26.5.1, Node v26.3.0), each job under nice -n 19. Run twice, at 2026-12-18T16:22 -0600 on instrument 262655ca (host hc1.mjs 77130890) and at 18:15 -0600 on 36de5adb (host 0a1de8db); the two logs are byte-equal (one sha256). Unreviewed: the results file records no review of itself.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "27f92ef24ba8c96d9f4fb5f9dadff20718445509950963a4f993b3fd42407f2d"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/hmode.txt at 0727a166; the same bytes as conformance/unify/hand_carrier1_runs/read1/logs/hmode.txt at e5c77981"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "27f92ef24ba8c96d9f4fb5f9dadff20718445509950963a4f993b3fd42407f2d"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/hmode.txt at 0727a166"
+   },
+   "how": "the frame's band gives 2.041e-1, over the bar"
+  }
+ ],
+ "wrong_if": "The committed log differs from this, or on a rerun at 36de5adb the eigen residual exceeds 1.421e-14, or the frame's band stays within it.",
+ "numbers": [
+  {
+   "name": "largest eigen residual",
+   "value": "0.0000000000000001388",
+   "unit": "absolute",
+   "high": "0.00000000000001421"
+  },
+  {
+   "name": "the same on the frame's band (plant)",
+   "value": "0.2041",
+   "unit": "absolute"
+  }
+ ],
+ "native": {
+  "id": "HAND-CARRIER-1 read 1, G-MODE"
+ }
+}

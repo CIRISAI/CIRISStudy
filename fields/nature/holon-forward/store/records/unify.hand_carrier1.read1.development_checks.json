@@ -1,0 +1,51 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.development_checks",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "The results report checks made off the staked points and kept in no committed log. Before 262655ca: frange at lambda = 0.5 (T = 171, least F 0.257479, 0.257707, 0.938481 and 0.264706, the frozen plant not firing) and fread at lambda = 0 through a scratch copy that admits 0 (Delta = -1.83e-16, TIE). After 36de5adb and before the rerun's gates: frange at lambda = 0.5 (green, third pair F_min 0.257479, the new plant firing) and fread at lambda = 0 (Delta = -1.83e-16, TIE; Delta_L = -2.89e-14 against 2 z_L = 1.47e-10). They say no line C read at a strength in (0, 1] was taken before the rerun's reads.",
+ "about": {
+  "what": "record",
+  "name": "HAND-CARRIER-1 read 1: development checks off the staked points"
+ },
+ "when": "Reported by the two results files and amendment 1 section 6; run through scratch copies of the host, with no log or digest kept, so this record cannot check them. Unreviewed: the results file records no review of itself.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a78b44a6d328e3f1ab4bafb09b86747654c65d3ad2f8a3053d1a978ca5974c88"
+    },
+    "at": "conformance/unify/HAND_CARRIER1_RESULTS.md at 0727a166, 'Seen before the rerun'"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6bca8bbd1ee9b1a305994a471ca7f0c26cd85f9c39109b01606c4825c2651902"
+    },
+    "at": "conformance/unify/HAND_CARRIER1_AMEND1.md at 1fff8951, section 6, 'Its other numbers'"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "Delta at lambda = 0",
+   "value": "-0.000000000000000183",
+   "unit": "take difference a beat"
+  },
+  {
+   "name": "third pair F_min at lambda = 0.5",
+   "value": "0.257479",
+   "unit": "fidelity with the start"
+  }
+ ]
+}

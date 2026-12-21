@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.conformance.uncert_table1.owed_horizon_unit",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "says": "The run labels the horizon N_pred = 1.979e61 as cells. PREDICTIONS.md at origin/main now gives the horizon as 1.783e61 cells and puts 1.979e61 beside it as Planck lengths. Which published figure does check T11 now answer to, and has it been recomputed in the record's new unit?",
+ "about": {
+  "what": "record",
+  "name": "the unit of the final horizon in the run and in PREDICTIONS.md"
+ },
+ "when": "CIRISHolon, UNCERT-TABLE-1 (campaign 93), run 2026-12-02 by the instrument uncert_table1.rs (65d566e5) under the stake as frozen (a16a673a); no amendment exists. One common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops. An internal-consistency check of recomputed against published figures; no row is compared with a measurement. The run and its check T11 are of 2026-12-02. PREDICTIONS.md was relabelled afterwards (first at 211c65b2, 2026-12-13, \"the frame's counts in cells and frames at the cell's own length, the Planck-unit figure beside\"); read here at fd430a56 (origin/main, 2026-12-18). The ratio r = 1.929 is the same in both units. Not found yet: a rerun of the table; the run text has one commit on any branch (git log --all).",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ae08ebdd7117fb0dcd394a6598b107ce39f08ad3",
+     "path": "conformance/UNCERT_TABLE1_RUN.txt",
+     "at": "line 100"
+    }
+   },
+   "how": "the report says: value: N_pred = 1.979e61 cells, r = 1.9286 of N_meas = 1.026028e61"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "PREDICTIONS.md",
+     "at": "line 81"
+    }
+   },
+   "how": "the report says: the final horizon at `1.783e61` cells (`1.979e61` Planck lengths), `1.929` times the measured `9.243e60` (`1.026e61`)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2d43b4e4db02a0f6c32ebe98ceceadc403fc0f1b55115119e088d0aa39d7b9fa"
+    }
+   },
+   "how": "the kept run text, conformance/UNCERT_TABLE1_RUN.txt, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "N_pred as the run labels it",
+   "value": "19790000000000000000000000000000000000000000000000000000000000",
+   "unit": "cells"
+  },
+  {
+   "name": "horizon in PREDICTIONS.md at origin/main",
+   "value": "17830000000000000000000000000000000000000000000000000000000000",
+   "unit": "cells"
+  },
+  {
+   "name": "the same in Planck lengths",
+   "value": "19790000000000000000000000000000000000000000000000000000000000",
+   "unit": "Planck lengths"
+  }
+ ],
+ "found": "2026-12-02T15:37:18-06:00",
+ "harvested": "2026-12-18"
+}

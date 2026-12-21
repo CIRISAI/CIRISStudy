@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l306.frame_read_thirds",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "conclusion",
+ "says": "A read after one or two of the beat's three frames leaves 0.333334 and 0.666666 of a whole-beat read.",
+ "about": {
+  "what": "instrument",
+  "name": "read at the beat's frame boundaries, BEAT-CYCLE-1 and HELD-CHARGE-1 gate G-W"
+ },
+ "when": "Carries: Lattice-wide weighted mean over 4,096 half-offset modes; Phi = 2; T to infinity extrapolation. The steelman's wording is stronger than the evidence: Number quoted without its regime: it is the extrapolated gate value, not the staked run's own read (0.333129, 0.666519), and at Phi = 6 the read is 0.93 % off a third.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 316"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.beat_cycle1.s1_2"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.dial2.s3"
+   }
+  }
+ ],
+ "field": "nature",
+ "native": {
+  "id": "STEELMAN.md:316",
+  "label": "measured"
+ }
+}

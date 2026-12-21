@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_rule2.vs.v2_rule2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.v2_rule2"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+   "path": "conformance/baryo/overshoot1/V2_PLAN.md",
+   "at": "line 59"
+  }
+ },
+ "clause": "v2 pass rule, part 2: the monotone curve",
+ "expected": "The one monotone curve (p = 0.15, K = 10) predicted monotone (the grid maximum within 1e-3 relative of the value at kappa = 1e4).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+    "path": "conformance/baryo/overshoot1/V2_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+    "path": "conformance/baryo/overshoot1/retrodiction_v2.log"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "why": "Sealed before by ancestry: the plan's commit 54c46dbc (2026-11-29T14:37:33-06:00) is the parent of c905c7dd (2026-11-29T14:39:04-06:00), the only commit on any branch (git log --all) that first holds predict_v2.py, retrodiction_v2.log and retrodiction_v2.json. The gap is 91 seconds for a 163-line script and its run, so the history shows the order of the commits and not when the plan was written, the code written or the run made; that the plan came before any v2 code is the plan's own word. The plan says itself that v2 was made after the banked curves and both failures were seen. The log gives rule 2 as True. The rule says an overshoot will be absent on this curve and none was predicted, so the effect is none. It is met hollowly: the n = 1 walk is monotone on all 15 curves, the 14 that overshoot included, and on this curve its value is 19.8 % below banked. The note written from the run says the walk 'fails all of it'; the log's line is kept here."
+}

@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.one_read1.referee_gates.excess_harness",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "says": "Off the grid at K = 17, p = 0.4, kappa = 0.7, the excess harness's 2 f(512) - f(256) equals bias_scan's a_lim in every bit (-2.8938457888e-3). The operator form reads -2.8938457897e-3 and the dilated form -2.8938457889e-3, and the carrier bits equal the instrument at all six rungs.",
+ "about": {
+  "what": "instrument",
+  "name": "the excess harness against bias_scan's a_lim"
+ },
+ "when": "CIRISHolon, ONE-READ-1 (campaign 75), the referee alone: Rust on the CPU through grace-sched, 2026-12-07, branch omega/one-read1-run. Read after amendments 1 to 4 were committed, at most 4 threads. No tier had run. Amendment 4, item 3. Off every staked point.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c97b2d4b3d51e5c2633eb256684d0c93eaa6fe89",
+     "path": "conformance/omega/one_read1/REFEREE_GATES.md",
+     "at": "line 53"
+    }
+   },
+   "how": "the report says: the harness's `2 f(512) - f(256)` equals `bias_scan`'s `a_lim` in every bit (`-2.8938457888e-3`, err `6.22e-7`); operator `-2.8938457897e-3`, dilated `-2.8938457889e-3`; carrier bits equal the instrument at all six rungs | `excess_offgrid_alim.txt` |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6ad05f77c57976d01783b92b882965e956a77843542497995e520730873b6d7e"
+    }
+   },
+   "how": "the kept output"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "a_lim, harness and bias_scan",
+   "value": "-0.0028938457888",
+   "unit": "per decay"
+  },
+  {
+   "name": "a_lim err",
+   "value": "0.000000622",
+   "unit": "per decay"
+  },
+  {
+   "name": "a_lim, operator form",
+   "value": "-0.0028938457897",
+   "unit": "per decay"
+  },
+  {
+   "name": "a_lim, dilated form",
+   "value": "-0.0028938457889",
+   "unit": "per decay"
+  }
+ ],
+ "found": "2026-12-07T23:57:05-06:00",
+ "harvested": "2026-12-18"
+}

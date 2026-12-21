@@ -1,0 +1,97 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3.a3_rev_same",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-02T19:09:28-06:00",
+ "harvested": "2026-12-18",
+ "says": "The reversed beat gives the same A as the forward beat to nine digits: 1.945449081 at mu = 0.2 and 4.224019634 at mu = 0.1.",
+ "about": {
+  "what": "model",
+  "name": "A(mu) on the reversed beat against the forward beat"
+ },
+ "when": "LORENTZ-3 (campaigns 44 and 79), stake frozen 2026-12-02. One loop, QED only, Feynman gauge, arm F: the photon on the frame clock, the electron on beat P (beat_list(), three frames with the axes cycled), the lower band of the beat matrix filled. Amendment 3 (2026-12-02), with the stake and amendments 1 and 2 in force; the integral layer as corrected under amendment 2. Reversed beat (beat_rev_list()), fast path, tolerance 1e-3, mu = 0.2 and 0.1 only. A alone; no B_j and no speed shift was read on either beat.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "302dfdca76ba13d3de2029453cd73a46579ab959",
+     "path": "conformance/unify/LORENTZ3_AMEND3.md",
+     "at": "line 20"
+    }
+   },
+   "how": "the report says: The reversed beat gives the same `A` to nine digits (`1.945449081`, `4.224019634`). (first on record at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ebb8971f79fba1d6494adb45212af22a6c4ebfb3eafea5ccb02a1790b535458b"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/A_rev_mu0.2_t1e-3_fast.txt"
+   },
+   "how": "the kept log of the run (first committed at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b395639e41f6cbf74184098f63503bc19fa476ee4daa89acf90412ee8f89e4ed"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/A_rev_mu0.1_t1e-3_fast.txt"
+   },
+   "how": "the kept log of the run (first committed at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "965df6ed8be826c2ac1f6dbadec48f0a8a53a4c39e27a50d53c50514107e1da6"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/A_beat_mu0.2_t1e-3_fast.txt"
+   },
+   "how": "the kept log of the run (first committed at 277f542a, 2026-12-02T19:09:28-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f98c82ef1a8e6bb94dc0e220bb6c7fc8722fc136458d47c47cf5ff5e4d174c46"
+    },
+    "at": "CIRISAI/CIRISHolon 302dfdca76ba13d3de2029453cd73a46579ab959 conformance/unify/lorentz3_runs/A_beat_mu0.1_t1e-3_fast.txt"
+   },
+   "how": "the kept log of the run (first committed at 277f542a, 2026-12-02T19:09:28-06:00)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "A on the reversed beat at mu = 0.2",
+   "value": "1.945449081",
+   "unit": "per e^2"
+  },
+  {
+   "name": "A on the reversed beat at mu = 0.1",
+   "value": "4.224019634",
+   "unit": "per e^2"
+  },
+  {
+   "name": "digits of agreement",
+   "value": "9",
+   "unit": "digits"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3",
+  "label": "report"
+ }
+}

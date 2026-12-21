@@ -1,0 +1,166 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.def.1_10",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "On a cell of $N$ walkers, one frame is the travel on the walkers' modes and then each occupant's read on its own reader; the beat is three frames. The kept reader starts in one state, is carried through the whole beat, and is traced out only at its end. The fresh reader is a new reader each frame, traced out after each frame. The retained view is the state of the walkers with every reader traced out. The site reader is shared by the occupants of a site. The read operator comes in three classes: on the spin, on the walk at one place, and on the walk at every place.",
+ "about": {
+  "what": "model",
+  "name": "Definition 1.10 (Kept and fresh reader)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 242, draft for the research lead of 2026-12-19, not posted. 11 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 242, {#def:1.10}"
+    }
+   },
+   "how": "the paper states it (Definition 1.10, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "frameW, line 1130 (def)"
+    }
+   },
+   "how": "LocalState.frameW: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "readOne, line 1113 (def)"
+    }
+   },
+   "how": "LocalState.readOne: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "frameRead, line 1122 (def)"
+    }
+   },
+   "how": "LocalState.frameRead: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "beat, line 1135 (def)"
+    }
+   },
+   "how": "LocalState.beat: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "keptW, line 1149 (def)"
+    }
+   },
+   "how": "LocalState.keptW: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "freshBeatW, line 1157 (def)"
+    }
+   },
+   "how": "LocalState.freshBeatW: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "traceW, line 1145 (def)"
+    }
+   },
+   "how": "LocalState.traceW: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "keptS, line 2249 (def)"
+    }
+   },
+   "how": "LocalState.keptS: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "freshBeatS, line 2254 (def)"
+    }
+   },
+   "how": "LocalState.freshBeatS: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "AClass, line 2723 (inductive)"
+    }
+   },
+   "how": "LocalState.AClass: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "classA, line 2730 (def)"
+    }
+   },
+   "how": "LocalState.classA: proved, no sorry in its code; module CIRISHolon.LocalState in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  }
+ ],
+ "native": {
+  "id": "CLEAN_PAPER.md Definition 1.10",
+  "label": "proved and checked; class: stated in Lean and checked"
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v0_jump_at_half",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-29T14:29:08-06:00",
+ "harvested": "2026-12-18",
+ "says": "Under v0 at K = 1000 the predicted peak ratio jumps from 1.0194 at p = 0.4999 to 1.4412 at p = 0.5.",
+ "about": {
+  "what": "instrument",
+  "name": "continuity of the v0 read-out across p = 1/2"
+ },
+ "when": "OVERSHOOT-1 predictor v0 (adiabatic eigenmode quadrature, no fitted parameter), its one retrodiction run on T5's fifteen banked curves of the two-flavour pure-reader leptogenesis toy: K = 10, 30, 100, 300, 1000 at p = 0.5, 0.3, 0.15; kappa grid 20 per decade from 1e-2 to 1e4; ratio = Tr_peak/Tr_flavoured; residual in (ratio minus one), predicted over banked. No plan for v0 is kept apart from its script: the run and the script first appear in one commit (a4fb61de). V1_PLAN.md gives this result as its status. From v0's scan in p at K = 1000, made on a kappa grid of its own, 49 points from 0.1 to 3.0 (predict.py line 134), kept in pscan_K1000.json. The plan gives it as 1.02 and 1.44 and says the banked value is flat near 1.5 there. v1's continuity check was run on the same 49-point grid.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a4fb61deeb2ce9fa65bfdcfe44975bdb8cbc19e7",
+     "path": "conformance/baryo/overshoot1/retrodiction.log",
+     "at": "line 25"
+    }
+   },
+   "how": "the report says: pscan K=1000 p=0.4999 pred peak ratio 1.0194 kappa_peak 0.241"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a4fb61deeb2ce9fa65bfdcfe44975bdb8cbc19e7",
+     "path": "conformance/baryo/overshoot1/retrodiction.log",
+     "at": "line 26"
+    }
+   },
+   "how": "the report says: pscan K=1000 p=0.5000 pred peak ratio 1.4412 kappa_peak 0.241"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+     "path": "conformance/baryo/overshoot1/V1_PLAN.md",
+     "at": "line 8"
+    }
+   },
+   "how": "the report says: (`pscan_K1000.json`: 1.02 at p = 0.4999, 1.44 at p = 0.5, banked flat near 1.5)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b8fe905534e968cb0c57d583f3a4f2f2e837c4e4ee6c5f7d937274c6a400976e"
+    },
+    "at": "line 25"
+   },
+   "how": "the kept log of the v0 retrodiction run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "v0 peak ratio at p = 0.4999, K = 1000",
+   "value": "1.0194",
+   "unit": "ratio"
+  },
+  {
+   "name": "v0 peak ratio at p = 0.5, K = 1000",
+   "value": "1.4412",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "OVERSHOOT-1 predictor v0",
+  "label": "retrodiction on T5's fifteen banked curves"
+ }
+}

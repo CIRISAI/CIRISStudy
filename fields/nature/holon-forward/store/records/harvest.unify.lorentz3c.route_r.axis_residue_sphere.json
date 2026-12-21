@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.axis_residue_sphere",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T20:31:46-06:00",
+ "harvested": "2026-12-18",
+ "says": "The sphere gate CG6 measured -1.52471 and -(0.10568, 1.26572, 1.80322) at the axis points.",
+ "about": {
+  "what": "instrument",
+  "name": "LORENTZ-1R's sphere measurement under photon W at the six axis points"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. 64 x 128 sphere. The kept log gives these values at four of the six axis points and -1.52454 with -(0.10572, 1.26558, 1.80302) at the two on axis 2; the report quotes the first set only.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 35"
+    }
+   },
+   "how": "the report says: (`geometry/RESIDUE1.md`); the sphere gate CG6 measured `-1.52471` and `-(0.10568, 1.26572, 1.80322)`. (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8b5bb8c692e63e5f2d389bc11412a466514cfae66404e22f3b8f346eda5a0a7c"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/gates/cg6_sphere.txt"
+   },
+   "how": "the kept log of the run"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "G_A measured",
+   "value": "-1.52471",
+   "unit": "1/(16 pi^2)"
+  },
+  {
+   "name": "G_delta measured, own axis",
+   "value": "-0.10568",
+   "unit": "1/(16 pi^2)"
+  },
+  {
+   "name": "G_delta measured, second",
+   "value": "-1.26572",
+   "unit": "1/(16 pi^2)"
+  },
+  {
+   "name": "G_delta measured, third",
+   "value": "-1.80322",
+   "unit": "1/(16 pi^2)"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C route R read",
+  "label": "report"
+ }
+}

@@ -1,0 +1,94 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "m1.closeout.replay.iii.rate.l6",
+  "author": "CIRISHolon M1 close-out, Claude Opus 5.5",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-19T01:37:00-06:00",
+  "says": "III.rate.L6 (MOVING-READ-1 test (a) at L = 6 (the empty box)) ran twice on this Mac; the two logs are byte-equal, sha256 f47c9ddc4d102dab; the log differs from the committed record conformance/omega/moving_read1_runs/read-a.txt; all 2 quoted strings are in the output. Only line 1 differs: the header gained '(box per MOVING_READ1_AMEND2)' in commit 8c3b34b3, after the L = 6 record was written; the three AS1 lines are the record's.",
+  "about": {
+    "what": "instrument",
+    "name": "engine/crates/holon-closure/src/bin/moving_read1.rs engine/crates/holon-closure/src/moving_read.rs engine/crates/holon-closure/src/held_reads.rs (manifest line III.rate.L6, tier B)"
+  },
+  "when": "Apple M4 Mac (arm64, macOS 26.5.1, 10 cores, no graphics card), the CIRISHolon worktree fwd-b on branch forward/m4-b; rustc 1.95.0 release build of the engine tree as of 34ec4904 (binary digests in REPLAY_RESULTS.md); command `MR1_PHI=3.543173e-15 $MR1 read-a 4 6` in a fresh work folder, nice -n 19, passes 1 and 2 one after the other; pass 1 and pass 2 between 2026-12-18 23:53 and 2026-12-19 01:37 CST. Written by one agent from the files named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "74af850193af1c4c59f2a3bc2b002ecce585f96ecb369a415e1fb205bca8b7a2"
+        },
+        "at": "conformance/m1/replay_results.tsv"
+      },
+      "how": "replay.sh results: one row per line and pass (exit, seconds, log sha256, comparison with the record, quoted strings found)"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e5ea510e86c61f85e25d26f4ab6f22c6a17c164724d895d7c7058035370d4f7b"
+        },
+        "at": "conformance/m1/REPLAY_RESULTS.md"
+      },
+      "how": "the results table and the plain list of what did not reproduce"
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "17e9db871dc1357084a83b025385a7d3ab9ac84704f56cd6ec445e8891cd2b04"
+        },
+        "at": "conformance/m1/PASS_EQUALITY.tsv"
+      },
+      "how": "pass 1 against pass 2, byte for byte or apart from elapsed times"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0671601244280f54327c1ec81468d4442b9346e1649fd7490ad42a1959c31589"
+        },
+        "at": "conformance/omega/moving_read1_runs/read-a.txt"
+      },
+      "how": "the committed record the log is compared with"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e145500227899e37c8e80b982daffac3e816e2c90e950920315493238b6510ba"
+        },
+        "at": "conformance/m1/MANIFEST.tsv"
+      },
+      "how": "manifest line III.rate.L6: what it computes, where the paper cites it (KEYSTONE1_READ.md \"printed beside\": AS1 at L = 6 has no mode off the cone), the command and the quoted strings"
+    }
+  ],
+  "wrong_if": "a third pass on this Mac gives a log whose sha256 is not f47c9ddc4d102dab..., or the comparison with conformance/omega/moving_read1_runs/read-a.txt comes out otherwise.",
+  "numbers": [
+    {
+      "name": "passes with a log byte-equal to pass 1",
+      "value": "2",
+      "unit": "passes",
+      "out_of": "2"
+    },
+    {
+      "name": "quoted strings found",
+      "value": "2",
+      "unit": "strings",
+      "out_of": "2"
+    },
+    {
+      "name": "seconds, pass 1",
+      "value": "0",
+      "unit": "s"
+    }
+  ]
+}

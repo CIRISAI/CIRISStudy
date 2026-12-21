@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.scope_no_many_shot.r2",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-11-29T12:50:56-06:00",
+ "harvested": "2026-12-18",
+ "says": "The stance says there is no many-shot sampler: the bake-off claim is for single-shot tableau simulation on one CPU core.",
+ "about": {
+  "what": "instrument",
+  "name": "holon Clifford tier against stim, scope of the claim"
+ },
+ "when": "STANCE.md as rewritten 2026-11-29 (fffba8d4), now in archive/2026-12-02/STANCE.md; the same sentence is in TIERS.md line 155 at that commit. A statement of the claim's scope beside the bake-off line; no run of this experiment measures it. Searched for what stands behind it: the field screen of 2026-11-23 (conformance/prior_art/QVM_FIELD_2026-11.md) reports that the record holds no many-shot sampling number, having looked in BENCHMARKS.md, bigqvm/ and qasm/. That is a search of the record for a number, not a test that no sampler exists; the engine's source was not searched for this record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fffba8d4dbed328b58101ea5f2b367ffe5c5f314",
+     "path": "STANCE.md",
+     "at": "line 70"
+    }
+   },
+   "how": "the report says: There is no many-shot sampler and GPU tableau baselines are not met."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fffba8d4dbed328b58101ea5f2b367ffe5c5f314",
+     "path": "conformance/prior_art/QVM_FIELD_2026-11.md",
+     "at": "line 78"
+    }
+   },
+   "how": "the field screen says: The record holds no many-shot sampling number at all** (no shots/s anywhere in `BENCHMARKS.md`, `bigqvm/` or `qasm/`)"
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "scope_no_many_shot.r2"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.unit",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T19:17:22-06:00",
+ "says": "G-W-UNIT read GREEN: S1X step 1's five functions (l1_sin, l1_cos, $atan, f64.sqrt, f64.div) on WebGPU returned the WebAssembly kernel's bits on every one of 2^22 arguments each, 20,971,520 in all, with 0 differing at each of three dispatch shapes and on a repeat. Each input script's sha256 equals the CUDA run's, and the kernel's 10 traps set the flag.",
+ "about": {
+  "what": "instrument",
+  "name": "the WGSL translation of S1X step 1 against kernel.wasm (9c0fd57e, gate build 44764263)"
+ },
+ "when": "2026-12-18, one Apple M4 (10-core GPU, Metal, macOS 26.5.1), Dawn in Node (npm webgpu 0.6.2, Node v26.3.0); binary64 emulated in u32 arithmetic (f64e.wgsl d4e377e4). Shapes: workgroup 64 x 1,024 and 256 x 127 (grid-stride), and 256 with one invocation a record. Leaves only, no memory map. The contract had one adversarial review before its freeze; no review of the runs or of WGSL_RESULTS.md is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5ecf726888db171d830adba69b9537e249f44f80a0f71dcd1ec98fbea9539518"
+    },
+    "at": "CIRISAI/CIRISHolon 48236d99ce66ab1ee5b8e1b2ea1f164329f30db7 engine/kernel/wgsl/runs/unit/unit_record.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bdb85b7d6eb9a7f949f2307a0abf59bee465981c1453891296d632ae738683d3"
+    },
+    "at": "CIRISAI/CIRISHolon 48236d99ce66ab1ee5b8e1b2ea1f164329f30db7 engine/kernel/wgsl/runs/unit/unit_record.json"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.wgsl.step1.xp22"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.wgsl.step1.xp26"
+   }
+  }
+ ],
+ "wrong_if": "A replay of gate_unit_step1.mjs on this adapter shows an argument whose bits or flag differ from the kernel's.",
+ "numbers": [
+  {
+   "name": "arguments",
+   "value": "20971520",
+   "unit": "arguments"
+  },
+  {
+   "name": "arguments differing",
+   "value": "0",
+   "unit": "arguments",
+   "out_of": "20971520"
+  },
+  {
+   "name": "functions",
+   "value": "5",
+   "unit": "functions"
+  },
+  {
+   "name": "dispatch shapes",
+   "value": "3",
+   "unit": "shapes"
+  },
+  {
+   "name": "kernel traps flagged",
+   "value": "10",
+   "unit": "traps",
+   "out_of": "10"
+  }
+ ],
+ "native": {
+  "id": "G-W-UNIT"
+ }
+}

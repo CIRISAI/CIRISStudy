@@ -1,0 +1,68 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand9.gates.pk2_staked",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:40:42-06:00",
+ "says": "Under P-K2, the read's axis set to (1, 1, 0)/sqrt 2 in the referee, G-K2 as staked read RED on each of its three clauses: start 0 against the 64-bit record 1.121e-1, starts 1 and 2 against the twelve-digit record 2.031e-1, the 1,000 modes 5.489e-1, each against 1e-14. On the replay the referee printed equal to the record's text at 2 of 72.",
+ "about": {
+  "what": "instrument",
+  "name": "plant P-K2 on HAND-9's referee, under G-K2 as staked"
+ },
+ "when": "Taken on the old box on 2026-12-15 (705f9852) and replayed on the CIRISHolon Mac (Apple M4), under nice -n 19 with at most 2 threads on 2026-12-18 (d0e49452); the replay equals the old box's record in every byte with its scheduler lines set aside. lam = 1, form 9. The old box's record lacks the 'printed equal' line, which the replay adds. Unreviewed: no review of this result is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "04a2f6af3d5f3216e9daa6d42510bca0a9adc0b7e61e431940b673b74586f4e5"
+    },
+    "at": "CIRISAI/CIRISHolon 705f9852ac2d6a975f8ef4b1d8d530fa138edb5d conformance/unify/hand9_runs/gk2_plantpk2.txt"
+   },
+   "how": "the old box"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8ec34915091568f534521a8bb4bd4c7c0ef81b1a282d48b65c03890ccd9e9b15"
+    },
+    "at": "CIRISAI/CIRISHolon d0e49452ba598c1af262a0cc9c7d773cb80e8ad3 conformance/unify/hand9_runs/replay_gk1_gk5.txt"
+   },
+   "how": "the replay on the Mac"
+  }
+ ],
+ "wrong_if": "A rerun of hand9_gates gk2 --plant-pk2 reads green.",
+ "numbers": [
+  {
+   "name": "start 0, largest |diff|",
+   "value": "0.1121",
+   "unit": "mass"
+  },
+  {
+   "name": "starts 1 and 2, largest |diff|",
+   "value": "0.2031",
+   "unit": "mass"
+  },
+  {
+   "name": "1,000 modes, largest |diff|",
+   "value": "0.5489",
+   "unit": "mass"
+  },
+  {
+   "name": "values printed equal to the record's text",
+   "value": "2",
+   "unit": "values",
+   "out_of": "72"
+  }
+ ],
+ "native": {
+  "id": "HAND-9 P-K2"
+ }
+}

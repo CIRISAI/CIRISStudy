@@ -1,0 +1,76 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.baryo.t5.seen_before_freeze",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-11-23T20:58:06-06:00",
+ "harvested": "2026-12-18",
+ "says": "Three values were seen before the freeze and are disclosed as not staked: the A1 slope at K = 30, p = 0.3, and kappa-half at p = 0.5 for K = 10 and K = 100, the last two through a plant that turned out to be an exact reparametrisation of the real model.",
+ "about": {
+  "what": "record",
+  "name": "what was seen before the T5 freeze"
+ },
+ "when": "T5 as vendored into CIRISHolon at ca2c8cba (2026-11-23), unmodified and not re-run there; the run itself was made in CIRISOntology scratch on 2026-11-15/16 with no commit behind it. Disclosed in the stake before the run and again in the report. The two seen kappa-half values are excluded from A2 but are among the five points of the A2s fit at p = 0.5, as the stake says (\"all rows incl. seen\").",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 71"
+    }
+   },
+   "how": "the report says: - Seen before freeze: the A1 configuration (K=30, p=0.3) and κ½ at (p=0.5, K=10/100), via a"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ca2c8cba9ff1b6bc4ca92cbf8ae364aee27f7f93",
+     "path": "conformance/baryo/t5/RESULTS.md",
+     "at": "line 72"
+    }
+   },
+   "how": "the report says:   plant that turned out to be an exact reparametrisation. All are disclosed and not staked."
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "71f395c1938b579d83c40ce8ff5f1bfb7b35639ab7787d6fa4ca691d38957286"
+    },
+    "at": "conformance/baryo/t5/gauge_summary.log, lines 35-37"
+   },
+   "how": "the kept file gauge_summary.log, first on record in ca2c8cba"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "kappa-half seen at p = 0.5, K = 10",
+   "value": "0.1418",
+   "unit": "kappa"
+  },
+  {
+   "name": "kappa-half seen at p = 0.5, K = 100",
+   "value": "0.04406",
+   "unit": "kappa"
+  },
+  {
+   "name": "A1 ratio seen at K = 30, p = 0.3",
+   "value": "0.9999999",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "T5 (conformance/baryo/t5)",
+  "label": "vendored record"
+ }
+}

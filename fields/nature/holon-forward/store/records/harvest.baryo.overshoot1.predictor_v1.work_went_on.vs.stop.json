@@ -1,0 +1,52 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.predictor_v1.work_went_on.vs.stop",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.work_went_on"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+   "path": "conformance/baryo/overshoot1/V1_PLAN.md",
+   "at": "line 61"
+  }
+ },
+ "clause": "on failure: STOP",
+ "expected": "Any failure = v1 fails; STOP; write `conformance/baryo/OVERSHOOT1_NOTE.md` with both tables.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "e580caf9d1e0d62cf2dea8f7be587b27213bc0ff",
+    "path": "conformance/baryo/overshoot1/V1_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+    "path": "conformance/baryo/overshoot1/V2_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+    "path": "conformance/baryo/overshoot1/retrodiction_v2.log"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "a rule about what is done after the run, not about a run"
+ },
+ "state": "scored",
+ "match": "missed",
+ "why": "Sealed before by ancestry: e580caf9 is an ancestor of 54c46dbc (2026-11-29T14:37:33-06:00), the first commit on any branch that holds V2_PLAN.md, and of c905c7dd, which holds the v2 run. v1 failed and the work did not stop: a third form was planned 4 minutes 43 seconds after the v1 run's commit, run and reported. It was not done silently: V2_PLAN.md says the research lead reopened it by instruction and that v2 is a forking path. When the lead ruled is not found, so the history shows only that V2_PLAN.md was committed after V1_PLAN.md. A rule about the conduct of the work, so no effect is given."
+}

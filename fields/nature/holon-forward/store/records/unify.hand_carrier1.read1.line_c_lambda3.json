@@ -1,0 +1,156 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.read1.line_c_lambda3",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "Under amendment 1, line C at lambda_3 = 0.946455 on the F carriers' reader (a fresh reader at every hop) read MINUS: G(k1 = +pi/4) = -7.352164758e-5, G(k1 = -pi/4) = +5.268808047e-5, Delta = +1.262097281e-4 (3f208ae54f123955) against 2 z_G = 6.6528e-12, with F_min = 0.249302. By the stake's rule the walk takes more from the k1 = -pi/4 member, on the beat the member moving with the read. The slope G of the k1 = +pi/4 member is negative: its fidelity rises over the window.",
+ "about": {
+  "what": "model",
+  "name": "the walk's beat on the F carriers' fresh-reader schedule: the third pair's take difference Delta at lambda_3"
+ },
+ "when": "HAND-CARRIER-1 read 1 (stake frozen at 6845c609, GANTT B4a, campaign 44): KEPT-READ-1's hand-written WebAssembly fork fork.wasm 3b92a917 with host hc1.mjs and Rust referee kr1ref, on one Mac mini (arm64, macOS 26.5.1, Node v26.3.0), each job under nice -n 19. The rerun, instrument 36de5adb, 2026-12-18T18:15:27 -0600. The beat's fifteen hop blocks at L = 16, n = 64, the plane across the middle axis, placement (F), the third pair at k1 = +-pi/4 (m = 2, 30); at each hop the hop's block, then a fresh reader, c = sqrt(1 - lambda/2) (3fe739adf019c0f6), s = sqrt(lambda/2) (3fe60367021bc685), theta_h = 0.758613; T = 171, G minus the least-squares slope of ln F over beats 22 to 171, c_T = 1.930086, z_G = c_T (30 n + 15) eps / F_min. One box, one start. MINUS is the stake's word for the sign of Delta against its bar; this record does not say what the slope measures. Unreviewed: the results file records no review of itself.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1a5ee12e6cad3e97c2e76405f38f69c0b2e21513efc4386168197bef6cbfa718"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/logs_a1/fread_0.946455_1.txt, _2.txt and _3.txt at 0727a166, one digest"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bd1dcd62d71bad5d9a95439da1f4fa41fb23480b3c29176574349ba57dfc1383"
+    },
+    "at": "conformance/unify/hand_carrier1_runs/read1/run_reads_a1.out at 0727a166"
+   },
+   "how": "BRANCH: MINUS"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_nu_fork"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_nu_ref"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_fork"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_turn"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_hop"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_series_h"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_place_h"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_reset_f"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_replay_k1"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_replay_h1"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_mode"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_range_f_rerun"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_zero_rerun"
+   }
+  }
+ ],
+ "wrong_if": "A rerun of 36de5adb at the literal lambda 0.946455 gives other bits than 3f208ae54f123955 for Delta, or |Delta| <= 6.6528e-12.",
+ "numbers": [
+  {
+   "name": "Delta = G(-pi/4) - G(+pi/4) at lambda 0.946455",
+   "value": "0.0001262097281",
+   "unit": "take difference a beat",
+   "low": "0.0000000000066528"
+  },
+  {
+   "name": "G(k1 = +pi/4)",
+   "value": "-0.00007352164758",
+   "unit": "rate of -ln F a beat"
+  },
+  {
+   "name": "G(k1 = -pi/4)",
+   "value": "0.00005268808047",
+   "unit": "rate of -ln F a beat"
+  },
+  {
+   "name": "bar 2 z_G",
+   "value": "0.0000000000066528",
+   "unit": "take difference a beat"
+  },
+  {
+   "name": "F_min, third pair",
+   "value": "0.249302",
+   "unit": "fidelity with the start"
+  },
+  {
+   "name": "the k1 = +pi/4 member's speed on the beat",
+   "value": "-0.119136",
+   "unit": "cells a frame, sign against the read"
+  }
+ ],
+ "native": {
+  "id": "HAND-CARRIER-1 read 1 under amendment 1, line C at lambda_3",
+  "label": "MINUS"
+ }
+}

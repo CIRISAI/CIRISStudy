@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a2_rerun_owed.vs.a2_rerun_order",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a2_rerun_owed"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "d26d88b3a334abe077ec5285e6c16c1fff161660",
+   "path": "conformance/unify/LORENTZ3_AMEND2.md",
+   "at": "What replaces it, lines 30 to 32"
+  }
+ },
+ "clause": "Amendment 2: the readings made with the first closed form are rerun before any integral is read",
+ "expected": "G1 is rerun through the corrected closed form. The pointwise readings of amendment 1 that used the first closed form on three-frame lists (T11 on the beat, T13, T14, T15) are rerun with the corrected form before any integral is read.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "d26d88b3a334abe077ec5285e6c16c1fff161660",
+    "path": "conformance/unify/LORENTZ3_AMEND2.md",
+    "at": "the rule, on record 2026-12-02T18:26:44-06:00; this commit is an ancestor of the one below"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "277f542a240a839818d8b5c0af2df8e3dc9ed8c9",
+    "path": "conformance/unify/LORENTZ3_AMEND3.md",
+    "at": "the first integrals read on the beat, on record 2026-12-02T19:09:28-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "not_run",
+ "why": "No rerun reading is on record: amendment 3 gives none, and no kept log holds one (searched 2026-12-18: the four LORENTZ3 documents and lorentz3_runs/ on every branch by git log --all; issues, pull requests and saved sessions were not searched). Between the two amendments one commit, 10abf383 (2026-12-02T18:29:05-06:00), corrects the closed form, and its message gives \"R5: 1.5e-14 on every list\" and no value for T11, T13, T14, T15 or G1. Amendment 3 then reads integrals on the beat. So the record does not show the condition \"before any integral is read\" kept; it shows integrals read with neither rerun reported. Whether the tests were run and not written down cannot be told from the record."
+}

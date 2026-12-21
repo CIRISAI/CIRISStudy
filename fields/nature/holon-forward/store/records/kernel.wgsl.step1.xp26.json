@@ -1,0 +1,68 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.wgsl.step1.xp26",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T19:17:22-06:00",
+ "says": "Under XP26-W, f64.nearest translated as round-half-away, the source gate read RED (0 f64e_nearest calls against 1 instruction) and 10 arguments differed, all at half-integer x times 2/pi (l1_sin 8, l1_cos 2): CAUGHT. The results file says 10 is CUDA's XP26 count exactly.",
+ "about": {
+  "what": "instrument",
+  "name": "plant XP26-W in the WGSL translator"
+ },
+ "when": "2026-12-18, one Apple M4 (10-core GPU, Metal, macOS 26.5.1), Dawn in Node (npm webgpu 0.6.2, Node v26.3.0); binary64 emulated in u32 arithmetic (f64e.wgsl d4e377e4). The contract had one adversarial review before its freeze; no review of the runs or of WGSL_RESULTS.md is on record in the sources read.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5ecf726888db171d830adba69b9537e249f44f80a0f71dcd1ec98fbea9539518"
+    },
+    "at": "CIRISAI/CIRISHolon 48236d99ce66ab1ee5b8e1b2ea1f164329f30db7 engine/kernel/wgsl/runs/unit/unit_record.txt"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bdb85b7d6eb9a7f949f2307a0abf59bee465981c1453891296d632ae738683d3"
+    },
+    "at": "CIRISAI/CIRISHolon 48236d99ce66ab1ee5b8e1b2ea1f164329f30db7 engine/kernel/wgsl/runs/unit/unit_record.json"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3e4c1186f055c990d678c9f2451198eb5c6ab8069a4bf8a548764967899df201"
+    },
+    "at": "CIRISAI/CIRISHolon c997f55493128441af833e6fa6228c602a626658 engine/kernel/WGSL_RESULTS.md"
+   },
+   "how": "the table's XP26-W row"
+  }
+ ],
+ "wrong_if": "A replay shows the planted build with 0 arguments differing.",
+ "numbers": [
+  {
+   "name": "arguments differing",
+   "value": "10",
+   "unit": "arguments",
+   "out_of": "20971520"
+  },
+  {
+   "name": "f64e_nearest calls",
+   "value": "0",
+   "unit": "calls",
+   "out_of": "1"
+  }
+ ],
+ "native": {
+  "id": "XP26-W"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.qasm.bakeoff.stance_trend",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "conclusion",
+ "field": "nature",
+ "found": "2026-09-19T09:24:02-05:00",
+ "harvested": "2026-12-18",
+ "says": "The stance says that on the CI run the scatter narrows with size as the lead widens.",
+ "about": {
+  "what": "record",
+  "name": "STANCE.md, the tier ladder line"
+ },
+ "when": "STANCE.md at 01095861, citing BAKEOFF_PREREG.md and CI run 35448424648. The stance calls the runner quiet; the run's kept JSON records a one-minute load average of 1.57 (0.46 at five minutes, 0.16 at fifteen), read once when the harness started. The stance gives no numbers for the trend; QASM_SUITE.md gives the two end sizes (harvest.qasm.bakeoff.ci_trend). In the kept JSON the seven means in order of size are 0.607, 0.733, 0.525, 0.480, 0.483, 0.476, 0.444 and the seven spreads are 0.071, 0.052, 0.068, 0.075, 0.029, 0.023, 0.034: the first is lower at n = 4096 than at n = 64 and so is the second, and neither sequence is monotone. Random Clifford circuits of depth 20 n over {x, z, h, s, sdg, cx}, n in {64, 128, 256, 512, 1024, 2048, 4096}, every qubit measured; K = 5 circuits per size (seeds 1000 + n + 100 k), medians of 5 repetitions per circuit; engine-only timing, holon clifford-sample against stim.TableauSimulator.do, stim 1.16.0, single shot. BAKEOFF_PREREG.md as frozen at b8315002, no amendment in force. The prereg says it does not test correctness, the magic tier, or stim's absolute speed on other hardware.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01095861a2c9eab24735ea86af6e125080e67e73",
+     "path": "STANCE.md",
+     "at": "line 27"
+    }
+   },
+   "how": "the report says: the lead at 7/7 and narrowing with size as the lead widens"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "harvest.qasm.bakeoff.ci_trend"
+   }
+  }
+ ],
+ "native": {
+  "id": "qasm.bakeoff (BAKEOFF_PREREG.md, 2026-09-19)",
+  "label": "stance_trend"
+ }
+}

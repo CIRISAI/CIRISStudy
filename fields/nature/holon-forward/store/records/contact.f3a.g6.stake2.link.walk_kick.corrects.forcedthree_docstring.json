@@ -1,0 +1,19 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "contact.f3a.g6.stake2.link.walk_kick.corrects.forcedthree_docstring",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "contact.f3a.g6.stake2.proof.walk_kick_not_exactly_proportional"
+ },
+ "relation": "corrects",
+ "to": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+   "path": "lean/CIRISHolon/ForcedThree.lean",
+   "at": "lines 30-33, the docstring of kick_proportional_is_turn"
+  }
+ },
+ "because": "The docstring says the frame 'is the driven frame at setting m exactly when the kick is proportional to its own mode, d = (m - 1) k'; the new proof record says that on walkTurn a kick the same at every mode is the turn at setting (1, 1, -1) and is not (m - 1) k modulo 32, 'so exactly when the kick is proportional to the mode is false on the walk, even modulo 32'. The walk's own turns add angles, so they are an instance the docstring's universal words cover, and the instance fails them; the theorem itself (one direction) is not corrected. The Lean proof is the draft F3aDraft.lean:203 (6604916a), elaborated clean here and unreviewed by a person. The new record is written from the forward study's stake draft 2 (0f1a3bf4), unfrozen and reviewed by no person; the old one is taken as generated, not re-checked."
+}

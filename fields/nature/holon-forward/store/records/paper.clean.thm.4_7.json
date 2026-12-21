@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.4_7",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "For every travel $T$ with adjoint $T^\\dagger$ and every read $R$, $\\langle R T v, w \\rangle = \\langle v, T^\\dagger R w \\rangle$: $(RT)^\\dagger = T^\\dagger R$. The walk's CPT map keeps the travel.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 4.7 (The adjoint order is antimatter's step order)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 1127, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1127, {#thm:4.7}"
+    }
+   },
+   "how": "the paper states it (Theorem 4.7, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/Read.lean",
+     "at": "read_order_adj, line 118 (theorem)"
+    }
+   },
+   "how": "Read.read_order_adj: proved, no sorry in its code; module CIRISHolon.Read in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "lean/CIRISHolon/WalkCPT.lean",
+     "at": "cpt_travel, line 164 (theorem)"
+    }
+   },
+   "how": "WalkCPT.cpt_travel: proved, no sorry in its code; module CIRISHolon.WalkCPT in the root import list lean/CIRISHolon.lean; axioms at most the standard three (the audit's namespace sweep)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_9"
+   },
+   "how": "the paper's marker: uses thm:2.9"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 4.7",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l105.rca_end_to_end",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-18",
+ "says": "RelationalEndToEnd.rca_end_to_end proves A1 (closure obstruction) and A2 (minimal reversible cyclic hull) for any linear maps, and restates mixing, CP and the common cone from two assumed gates, the return algebra and the effective cone; A3 (covariant polar links) and A4 (one-body no-gos) are separate theorems in the same file.",
+ "about": {
+  "what": "model",
+  "name": "RelationalEndToEnd.rca_end_to_end"
+ },
+ "when": "Class in the evaluation of 2026-12-18: derived, checked. The steelman calls it: proved. It carries: Abstract operator hypotheses (nothing shows the walk meets them). returns.cp and EffectiveCone, which are assumed. The identification of P, Q, T with the walk's views. Against the label: A1, A2 and A4 are checked, but for arbitrary linear maps. The CP and cone conjuncts are assumed inputs restated. A3 sits beside the theorem, not inside it. The physical gates are owed or theory. Checked by: Re-read the signature at lean/CIRISHolon/RelationalEndToEnd.lean:588-607. Hypotheses: hPQ, hreturn, hinj, returns : RELATIONAL_RETURN_ALGEBRA_01, cone : EffectiveCone. polar_link_covariant (:396) is a separate theorem with its own #print axioms (:659), outside rca_end_to_end. Section header :581-586 says it is not a derivation of the physical gates. Audit: RA8, EC1, EC2 owed. Reworded on 2026-12-19 to the sentence of STEELMAN.md at c6420b9a; the text before this sentence was written against the earlier sentence at fd430a56 and is kept as it was.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 108"
+    }
+   },
+   "how": "the claim as the steelman states it"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/RelationalEndToEnd.lean",
+     "at": "rca_end_to_end, lines 588 to 607; polar_link_covariant, line 396"
+    }
+   }
+  }
+ ]
+}

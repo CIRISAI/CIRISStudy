@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.ontology.holonomy_rent.h2_shape.vs.h2_shape",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.ontology.holonomy_rent.h2_shape"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISOntology",
+   "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+   "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+   "at": "section 4.3, H2, lines 273-278"
+  }
+ },
+ "clause": "H2, the shape: monotone, no knee at q = epsilon",
+ "expected": "The held gain is monotone increasing in q, goes to 0 as q goes to 0, and shows no knee at q = epsilon. Kill: non-monotonicity beyond the numerical floor, or a knee at q = epsilon, defined as a discontinuity in d log G / d log q exceeding a factor of 2 between the bracketing grid points q = epsilon/2 and q = 2 epsilon while adjacent bracketing pairs show none.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3ae9c9b67c3b79d28aec3479fcf467bce14e5180",
+    "path": "scratchpad/HOLONOMY_RENT_PREREG.md",
+    "at": "the freeze commit, 2026-07-27T20:54:50-05:00; it holds this file alone and is an ancestor of the result's first commit on every branch that holds the result (git merge-base --is-ancestor; git log --all)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "8f04a32c065c4f187c99abe691ccda78e3dca86e",
+    "path": "scratchpad/HOLONOMY_RENT_RESULTS.md",
+    "at": "the result's first commit on any branch, 2026-07-27T21:15:04-05:00, which also first holds the three scripts and the raw JSON"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "none",
+ "why": "Re-judged on 2026-12-18 after a second reader's objection; it was first scored met. Two conditions stand in the way. First, the clause that the gain goes to 0 as q goes to 0, and the slope table's three lowest segments (0.001 to 0.003, 0.003 to 0.01, 0.01 to 0.017), need a held gain at q = 0.001, 0.003 and 0.01, and the same report says those cells failed the convergence test and may not be read as plateau values. Second, the kill is written for the grid points epsilon/2 and 2 epsilon; after the void the report's epsilon is 0.040087, so those are 0.020 and 0.080, which are not on the grid, and the report tests at 0.01725, 0.0345 and 0.069, the points that bracketed the received epsilon. Where the report did look, on converged cells, no knee showed: slope ratios of 1.33 and 1.35 against the 2 the kill needed, and 1.55 at most on the grid, so the effect is none. Monotone in q it reports checked to 1e-12."
+}

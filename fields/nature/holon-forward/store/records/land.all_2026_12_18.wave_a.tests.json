@@ -1,0 +1,63 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.wave_a.tests",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "reported",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T17:31:08-06:00",
+  "says": "Wave A's notes give cargo test --release for the crates its merges touched: holon 346 passed, holon-closure 159, holon-draw 58, holon-unify 308 and holon-kernel-ref 65, none failed; holon-gauge4 7 passed and 2 failed, holon-matter 43 and 17, holon-draw-ladder 151 and 2, holon-render 355 and 8. holon-gpu was not built.",
+  "about": {
+    "what": "record",
+    "name": "cargo test on land/all-a"
+  },
+  "when": "As wave A's notes say; the notes are not committed and are copied beside these records. Cargo ran from engine/ with CARGO_BUILD_JOBS=2 under nice -n 19 on the Apple M4. Not made again for these records. RUST_TEST_THREADS=2. holon-kernel-ref was run with --lib --tests at 4dce4e9f and whole at 44ebb6c8. Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f842050e1fc1ce26fc37a69f73f996d94e3c89f39fdd30e029468026eb98741d"
+        },
+        "at": "/Users/macmini/CIRISHolon-wt/land-all-a-NOTES.md, not committed; copied to study/forward/land.all_2026_12_18.wave_a/evidence/"
+      },
+      "how": "the table under Checks"
+    }
+  ],
+  "wrong_if": "the test logs give another count for a crate.",
+  "numbers": [
+    {
+      "name": "tests failed, five crates with none",
+      "value": "0",
+      "unit": "tests",
+      "out_of": "936"
+    },
+    {
+      "name": "tests failed, holon-gauge4",
+      "value": "2",
+      "unit": "tests",
+      "out_of": "9"
+    },
+    {
+      "name": "tests failed, holon-matter",
+      "value": "17",
+      "unit": "tests",
+      "out_of": "60"
+    },
+    {
+      "name": "tests failed, holon-draw-ladder",
+      "value": "2",
+      "unit": "tests",
+      "out_of": "153"
+    },
+    {
+      "name": "tests failed, holon-render",
+      "value": "8",
+      "unit": "tests",
+      "out_of": "363"
+    }
+  ]
+}

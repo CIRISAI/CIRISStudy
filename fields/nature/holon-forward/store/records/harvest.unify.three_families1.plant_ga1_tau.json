@@ -1,0 +1,59 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.three_families1.plant_ga1_tau",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T01:37:02-06:00",
+ "harvested": "2026-12-18",
+ "says": "Plant ga1-tau is convicted: with tau fixed at +1 the single frame gives 32 elements, against 64 clean.",
+ "about": {
+  "what": "instrument",
+  "name": "GA1's plant"
+ },
+ "when": "THREE-FAMILIES-1 (campaign 36), run record first committed 2026-12-07T01:37:02-06:00, read under the stake frozen 2026-12-06 with amendment 1 in force (three_families_prefreeze/STAKE_PASS3.md governs where it differs) and the rulings on the instrument's twelve points, all three committed before the instrument and before any result. Exact arithmetic for arms L, A and C; f64 for arm B and the node census. Gates and read were run again whole at 2026-12-07T03:45:00-06:00 after a print-only change to GA3's message; the version cited is that second one, and the two differ only in the source digest lines and GA3's message. Gates run of the instrument examples/three_families1.rs (source fnv64 7aecdb1dc092d2f0). A planted fault; CONVICTED means the gate turned red under it.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/GATES.txt",
+     "at": "line 19"
+    }
+   },
+   "how": "the report says: PLANT ga1-tau       gate GA1     CONVICTED (gate red)  (tau fixed at +1 must give 32 on the single frame): tau fixed at +1: 32 elements (clean 64, plant must give 32)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6739f4b18279c9190ee97c50a2bfc69362183aeb183cc4659e7f6ec9148aa205"
+    },
+    "at": "CIRISAI/CIRISHolon a00e0fe21d135e7351bf150fb42af96d8d70af24 conformance/unify/three_families1/GATES.txt"
+   },
+   "how": "the kept run text, by its digest"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "elements with tau fixed",
+   "value": "32",
+   "unit": "elements"
+  },
+  {
+   "name": "elements clean",
+   "value": "64",
+   "unit": "elements"
+  }
+ ],
+ "native": {
+  "id": "THREE-FAMILIES-1 gates",
+  "label": "run text"
+ }
+}

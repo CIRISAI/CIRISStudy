@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.unify.lorentz3.a3_alias_weight.vs.g6",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.unify.lorentz3.a3_alias_weight"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+   "path": "conformance/unify/LORENTZ3_STAKE.md",
+   "at": "section 5, G6"
+  }
+ },
+ "clause": "G6, the other nodes and the aliased surface",
+ "expected": "For each ball around the 36 nodes the instrument reports its contribution to A and to B_j at each mu against an equal-volume ball at a regular point, and the boxes at the depth cap in it; a ball whose contribution exceeds N is named. For the aliased channel it reports the integrand's weight on the surface and the 1/mu coefficient of A; a 1/mu term in A is B1.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "cbfaf91a80ac051d5fed5c2a4c209b84402f6dc5",
+    "path": "conformance/unify/LORENTZ3_STAKE.md",
+    "at": "the rule on record at 2026-12-02T16:06:08-06:00; this commit is an ancestor of every commit below on the one line of history that holds these files (481 of 680 refs hold it; the others hold neither rule nor result)"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "277f542a240a839818d8b5c0af2df8e3dc9ed8c9",
+    "path": "conformance/unify/lorentz3_runs/ALIAS_beat_mu0.2.txt",
+    "at": "the surface weight, first committed 2026-12-02T19:09:28-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 0
+ },
+ "state": "unfinished",
+ "why": "The weight on the aliased surface is reported at two mu (8.750 and 16.951 against zone means 1.564 and 2.092). No ball report and no fitted 1/mu coefficient of A was found on any branch on 2026-12-18; the report gives mu A at four mu instead, 0.389 to 0.586. The rule is a report owed, not a bar, and its last clause is the B1 the run took."
+}

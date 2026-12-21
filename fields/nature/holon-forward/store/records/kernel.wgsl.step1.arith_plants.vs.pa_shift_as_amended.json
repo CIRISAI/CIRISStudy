@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kernel.wgsl.step1.arith_plants.vs.pa_shift_as_amended",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "kernel.wgsl.step1.arith_plants"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "90f469e545c91623c931f74ecc1a052d5bca376a",
+   "path": "engine/kernel/SPEC_WGSL_AMEND1.md",
+   "at": "section 2"
+  }
+ },
+ "clause": "Plant PA-SHIFT as amended",
+ "expected": "Convicts on i64.shl, i64.shr_u and i64.shr_s.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2d070881efc2626922f4586a813a10977697806d",
+    "path": "engine/kernel/SPEC_WGSL.md",
+    "at": "the freeze commit, 2026-12-18T19:01:39-06:00; an ancestor of the run's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "90f469e545c91623c931f74ecc1a052d5bca376a",
+    "path": "engine/kernel/SPEC_WGSL_AMEND1.md",
+    "at": "amendment 1, committed alone 2026-12-18T19:11:46-06:00, 16 s before the certified run's own start time (2026-12-19T01:12:02Z); an ancestor of the run's commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "db6de6a4839aed8aa67766384671293bb175b97f",
+    "path": "engine/kernel/wgsl/runs/arith/arith_record.txt",
+    "at": "the result, on record 2026-12-18T19:13:17-06:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "why": "Amended after a run at 1/64 scale showed the staked plant could not convict as named, on a derivation and with no bar moved. The amendment is an ancestor of the certified run's commit; whether the amended plant's result was seen before the amendment was written is not on record."
+}

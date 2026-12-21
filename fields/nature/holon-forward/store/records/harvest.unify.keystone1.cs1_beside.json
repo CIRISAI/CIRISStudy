@@ -1,0 +1,67 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.keystone1.cs1_beside",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T03:45:00-06:00",
+ "harvested": "2026-12-18",
+ "says": "The reading does not print CS1. THREE-FAMILIES-1's kept read log prints it: of the two holohedries O_h and D_6h, 0 hold Z_3 x Z_3, staked 0, HOLDS.",
+ "about": {
+  "what": "record",
+  "name": "CS1, the context count the stake asks to have printed beside"
+ },
+ "when": "KEYSTONE-1 (campaign 129): no run of its own. It reads THREE-FAMILIES-1's records (conformance/unify/three_families1/GATES.txt and READ.txt at a00e0fe2) and MOVING-READ-1's (conformance/omega/moving_read1_runs/ at 0c74eddc) against a stake frozen at eb0beede, 2026-12-06T21:09:03-06:00. THREE-FAMILIES-1's run on the designed beat U(3k), gates and read rerun whole at a00e0fe2 after a print-only change to GA3's message; its first record is a3d102f6, 2026-12-07T01:37:02-06:00. The stake says CS1 'is printed beside as context' and is not a premise of K. Not found yet: 'CS1' in KEYSTONE1_READ.md at any of its four versions, in its table or under 'Printed beside, deciding nothing'; amendment 1 lists the counts seen as GC1, GC2, GA3, CS2 and CS3.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a00e0fe21d135e7351bf150fb42af96d8d70af24",
+     "path": "conformance/unify/three_families1/READ.txt",
+     "at": "line 120"
+    }
+   },
+   "how": "the report says: CS1: of the two holohedries O_h and D_6h (every lattice point group is a subgroup of one), 0 hold Z_3 x Z_3. Staked 0. -> HOLDS"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "eb0beede0c27a3eddbc52445f35218ad0ea6298e",
+     "path": "conformance/unify/KEYSTONE1_STAKE.md",
+     "at": "line 165"
+    }
+   },
+   "how": "the stake asked: - **CS1** (no point group of a three-dimensional lattice holds `Z_3 x Z_3`) is printed beside as context. It is"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6f0e2f50925fd5779c8aa7a6bfbccd69b343a63e9bc9894759dd3ce24d9b2ecd"
+    },
+    "at": "conformance/unify/three_families1/READ.txt at a00e0fe2, line 120"
+   },
+   "how": "THREE-FAMILIES-1's kept read log prints: CS1: of the two holohedries O_h and D_6h (every lattice point group is a subgroup of one), 0 hold Z_3 x Z_3. Staked 0. -> HOLDS"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "holohedries that hold Z_3 x Z_3",
+   "value": "0",
+   "unit": "point groups",
+   "out_of": "2"
+  }
+ ],
+ "native": {
+  "id": "KEYSTONE-1 (campaign 129)",
+  "label": "kept log"
+ }
+}

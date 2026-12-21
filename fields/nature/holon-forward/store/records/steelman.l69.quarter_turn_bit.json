@@ -1,0 +1,65 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l69.quarter_turn_bit",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "says": "A quarter turn of the reader writes one bit, and three turns of pi/12 on one kept reader make it whole.",
+ "about": {
+  "what": "model",
+  "name": "the read model: reader turns"
+ },
+ "when": "STEELMAN.md on origin/main at fd430a56, as evaluated on 2026-12-18 (class: derived, checked). It carries: The read model. That one frame's read is pi/12 is assigned, not derived (NU-DOSE-1 amendment 7 notes the weight measure 1/3 as the alternative). Evidence as the evaluation read it: lean/CIRISHolon/ReadWidth.lean:54 quarter_turn; ReadStack.lean:55 kept_three_thirds. pi/12 enters as an input of the statement.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 72"
+    }
+   },
+   "how": "the steelman says so; its own label: proved (cites ReadWidth.lean, ReadStack.lean)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/ReadWidth.lean",
+     "at": "quarter_turn, line 54"
+    }
+   },
+   "how": "Lean theorem, read and not run again here"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/ReadStack.lean",
+     "at": "kept_three_thirds, line 55"
+    }
+   },
+   "how": "Lean theorem, read and not run again here"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.nu_dose1_a8.s0_4"
+   },
+   "how": "the harvested statement the evaluation names as its evidence"
+  }
+ ],
+ "native": {
+  "id": "STEELMAN.md line 72",
+  "label": "proved (cites ReadWidth.lean, ReadStack.lean)"
+ }
+}

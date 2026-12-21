@@ -1,0 +1,107 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.a9_band_below_1hz_captured",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "method",
+ "found": "2026-12-09T15:51:23-06:00",
+ "harvested": "2026-12-18",
+ "says": "Correction 1 of amendments 9 and 10 says the band below 1 Hz was captured: 26 driven steps from 0.1 to 0.872 Hz and 3 with no drive, with the step at 0.951 Hz captured after the band as a single step of 60 s. Not found yet: any report or kept file of that band. The pump folder holds the first band (d9_all_b1), d9_show, the shakedown and limit_read.txt only, on every branch (git log --all); the first band's report lists the band as owed.",
+ "about": {
+  "what": "record",
+  "name": "ARRAY-DRIVE-1 sweep D9, the band from 0.1 to 0.95 Hz"
+ },
+ "when": "ARRAY-DRIVE-1 amendments 9 and 10, correction 1, committed alone on 2026-12-09 after an independent review of the pump sweep (five reviewers, each checked by a second) read amendments 9 to 11 against the code, the capture logs and the data; arm ALL on one NVIDIA GeForce RTX 4090 Laptop GPU, 60 s a step. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND9_10_CORRECTION1.md",
+     "at": "line 15"
+    }
+   },
+   "how": "the correction says: is above `0.95`: the band below 1 Hz was captured with 26 driven steps, from `0.1` to `0.872 Hz`, and 3 with no"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND9_10_CORRECTION1.md",
+     "at": "line 16"
+    }
+   },
+   "how": "the correction says: drive. The step at `0.951 Hz` is captured after the band as a single step of 60 s."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND9_10_CORRECTION1.md",
+     "at": "line 9"
+    }
+   },
+   "how": "the correction says, of what was seen: The first band's 54 steps and the first 27 of the band below 1 Hz, and the review's findings."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/PUMP_FIRST.md",
+     "at": "line 143"
+    }
+   },
+   "how": "the first band's report lists as owed: the bands below 1 Hz and above 64 Hz"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/ARRAY_DRIVE1_AMEND12.md",
+     "at": "lines 15 to 16"
+    }
+   },
+   "how": "amendment 12, written the same day, gives one reading of that band in what it had seen: \"The first five steps of the band below 1 Hz (60 s a step): the line at the drive is `26.8` to `29.9 %` at `0.1`, `0.2`, `0.44` and `0.67 Hz`, and the no-drive step, from 71 to 75 C, moved `3.2 %`\""
+  }
+ ],
+ "numbers": [
+  {
+   "name": "driven steps captured below 1 Hz",
+   "value": "26",
+   "unit": "steps"
+  },
+  {
+   "name": "steps with no drive",
+   "value": "3",
+   "unit": "steps"
+  },
+  {
+   "name": "lowest drive",
+   "value": "0.1",
+   "unit": "Hz"
+  },
+  {
+   "name": "highest drive in the band",
+   "value": "0.872",
+   "unit": "Hz"
+  },
+  {
+   "name": "the single step after the band",
+   "value": "0.951",
+   "unit": "Hz"
+  }
+ ]
+}

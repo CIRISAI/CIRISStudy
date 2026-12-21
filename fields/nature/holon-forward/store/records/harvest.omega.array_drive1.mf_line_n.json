@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.mf_line_n",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T15:56:47-06:00",
+ "harvested": "2026-12-18",
+ "says": "Line N fired N-OTHER where N-AS-THREE was predicted: the block at -1 settles at 34,130 cycles a tick against 29,660 at three steps forward, 15 % more where the line allowed 10 %; its pace, 1.0414, is within 0.008 of the forward block's.",
+ "about": {
+  "what": "world",
+  "name": "a slowdown crossing the walk's lockstep chain laid on the card"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 14 (medium W3 with the global timer kept beside the cycle counter) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09: mode SYNC, source at cell 32, 35 fresh captures (five rounds of seven arms taken in turn) and 40 more (20 with nothing driven, 20 with a block of 8 at two steps a tick); every gate of amendment 13 green on every capture. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line N: arm k8m-1 (the block backward, three steps a tick) against k8m3.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MEDIUM_FRONT.md",
+     "at": "line 23"
+    }
+   },
+   "how": "the report says: | **N, the block backward** | **N-OTHER**; N-AS-THREE was predicted | the block at `-1` settles at `34,130` cycles a tick against `29,660` at three steps forward, 15 % more where the line allowed 10 %; its pace, `1.0414`, is within `0.008` of the forward block's |"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "55b3a3d071f44ec5997d7b14a8d002c216e1518d73ef0a50a9ecf9b00ff48d4f"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a14/front.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1d61e62b99ba128ca2d571b732a674c08f1313fdf5f53be048eb9bb27986cea0"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/w3/a14/captures.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at f10d89d4"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "settled tick, the block at -1",
+   "value": "34130",
+   "unit": "cycles"
+  },
+  {
+   "name": "settled tick, three steps forward",
+   "value": "29660",
+   "unit": "cycles"
+  },
+  {
+   "name": "excess",
+   "value": "15",
+   "unit": "%"
+  },
+  {
+   "name": "allowed",
+   "value": "10",
+   "unit": "%"
+  },
+  {
+   "name": "pace, the block at -1",
+   "value": "1.0414",
+   "unit": "ticks a site"
+  }
+ ],
+ "native": {
+  "id": "N-OTHER",
+  "label": "N-AS-THREE was predicted"
+ }
+}

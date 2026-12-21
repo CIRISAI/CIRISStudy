@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.partner_speed1.line_l.pins_rewritten",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-18T15:37:15-06:00",
+ "harvested": "2026-12-18",
+ "says": "Under amendment 1 the referee's psl_pencil takes theta_+- by beat2::atan2_k and pins_psl.json was written again: the 50 pencil entries changed and the other 380 are byte-equal.",
+ "about": {
+  "what": "instrument",
+  "name": "holon_kernel_ref::psl, the bit referee of tier PSL"
+ },
+ "when": "Commit 37ba23f5 (2026-12-18T15:37:15-06:00), as its message says. Checked for this record by comparing the two committed pins files: 50 of 430 entries differ, all pencil entries, each in word 1 (theta_-) alone; the 20 P-BIT pins are unchanged. The pin writer was not run again. Not reviewed: no review of line L's contract, amendment or runs is on record in the sources read (branch unify/partner-lineL, local, unpushed).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8136dd892ffd9522eddf365e89b7587f43e1eaa411c5e36d08e518692577f765"
+    },
+    "at": "study/forward/harvest.unify.partner_speed1.line_l/evidence/line_l_commit_messages.txt line 45 (git log of unify/partner-lineL, the commits' own words)"
+   },
+   "how": "the report says: pins_psl.json written again, the 50 pencil entries changed and the other 380 byte-equal"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "pencil entries changed",
+   "value": "50",
+   "unit": "entries",
+   "out_of": "50"
+  },
+  {
+   "name": "other entries changed",
+   "value": "0",
+   "unit": "entries",
+   "out_of": "380"
+  }
+ ],
+ "native": {
+  "id": "pins_psl.json at 37ba23f5"
+ }
+}

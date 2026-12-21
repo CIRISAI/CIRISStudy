@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.map_pairs_one_sensor",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T13:48:37-06:00",
+ "harvested": "2026-12-18",
+ "says": "In 36 of 38 pairs the stored series of SM 2k and SM 2k + 1 are byte-identical over all 42,000 bins: the two SMs of a pair run in exact lockstep, and the array has 38 independent sensors, not 76.",
+ "about": {
+  "what": "instrument",
+  "name": "ARRAY-DRIVE-1 placed timing array (holon-gpu, one sensor kernel per SM)"
+ },
+ "when": "ARRAY-DRIVE-1, a discovery read under amendment 2 made 2026-12-07 after the pilot's commit, on P0's committed correlation matrix and stored series (60 kept trials, nothing driven, wall-timer durations on a 100 us grid, one NVIDIA GeForce RTX 4090 Laptop GPU). A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MAP.md",
+     "at": "line 24"
+    }
+   },
+   "how": "the report says: In 36 of 38 pairs the stored series of SM `2k` and SM `2k + 1` are"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MAP.md",
+     "at": "line 25"
+    }
+   },
+   "how": "the report says: byte-identical over all 42,000 bins"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/MAP.md",
+     "at": "line 26"
+    }
+   },
+   "how": "the report says: The array has 38 independent sensors, not 76"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "09485fc1341f06d40ebef87e10043574f8973bb7d6926f5b05598f459b1cb9da"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/discover/map.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 4cf0a708"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "pairs with byte-identical series",
+   "value": "36",
+   "unit": "pairs",
+   "out_of": "38"
+  },
+  {
+   "name": "bins compared",
+   "value": "42000",
+   "unit": "bins"
+  },
+  {
+   "name": "independent sensors",
+   "value": "38",
+   "unit": "sensors"
+  }
+ ]
+}

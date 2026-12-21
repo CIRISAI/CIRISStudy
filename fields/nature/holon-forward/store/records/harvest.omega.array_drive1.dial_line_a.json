@@ -1,0 +1,107 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.dial_line_a",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-09T11:47:22-06:00",
+ "harvested": "2026-12-18",
+ "says": "Line A fired A-CROSS-32, as predicted, and it is a tie: at 32 driven positions the ratio of median chip cycles to arrival against nothing driven is 0.999994 and the five captures straddle 1 (0.99978 to 1.00225); at 33 it is 0.975 in every capture. The prediction used 1.76 for a driven tick; the measured 1.81 puts the crossing between 32 and 33.",
+ "about": {
+  "what": "world",
+  "name": "what the walk's drive costs in the chip's own cycles"
+ },
+ "when": "ARRAY-DRIVE-1 amendment 8 (medium W2 with 2, 3 or 4 steps a tick, 4 to 64 cells a position, and a backward step) on one NVIDIA GeForce RTX 4090 Laptop GPU, 2026-12-09; frozen with no blind review, written and run by the lead session alone on the research lead's direction; every capture alone on the card at 63 to 71 C with the software power cap and thermal flags set (0x24); timing reads are ratios of medians of five captures taken in turn. A discovery read: it counts as zero under amendment 2 until a finding is restaked alone and confirmed on fresh captures. Line A: the last N positions at two steps a tick, 16 cells a position, five captures an arm taken in turn; a plain tick takes 12,344 cycles.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 50"
+    }
+   },
+   "how": "the report says: **Line A: A-CROSS-32 fires, as predicted, and it is a tie.**"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 51"
+    }
+   },
+   "how": "the report says: at 32 the ratio of medians is `0.999994` (44 cycles in 7.09 million), and the five captures straddle `1`"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 52"
+    }
+   },
+   "how": "the report says: (`0.99978` to `1.00225`). At 33 it is `0.975` in every capture. The prediction used `1.76` for a driven tick; the"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/discover/DIAL_FIRST.md",
+     "at": "line 53"
+    }
+   },
+   "how": "the report says: measured `1.81` puts the crossing between 32 and 33"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4b57a4432bc1bcb7548c8026c236ae917cab9774b2424b53d20b18bb5c7fe722"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/a8/lineAB.log"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 73e4fa2f"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "ratio of medians at 32 driven positions",
+   "value": "0.999994",
+   "unit": "ratio",
+   "low": "0.99978",
+   "high": "1.00225"
+  },
+  {
+   "name": "ratio at 33 driven positions",
+   "value": "0.975",
+   "unit": "ratio"
+  },
+  {
+   "name": "driven tick against plain, as predicted",
+   "value": "1.76",
+   "unit": "ratio"
+  },
+  {
+   "name": "driven tick against plain, measured",
+   "value": "1.81",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "A-CROSS-32",
+  "label": "as predicted"
+ }
+}

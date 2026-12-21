@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.mend1.thing",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "The thing studied is the index of a cell's state: N occupants (N fixed), each with a mode (fine site, spin, word; the copy is the site modulo 3 and is not carried), and a reader placed per walker (Fin N -> M x Bool) or per site ((Fin N -> M) x (V -> Bool)); amplitudes sit on the labelled index with the sector projectors. The beat is three frames, each a travel e_k x id_Bool and then a read (readOne, the dilation for A^3 = A). One retained view R (traceW / traceS) is shared by four descriptions: kept per walker (keptW), kept per site (keptS), fresh as its own channel (freshBeatW / freshBeatS), and the theta = 0 control.",
+ "about": {
+  "what": "model",
+  "name": "LOCAL-STATE-2 mend 1: CellIdx, Carried, SiteReaders, readOne, frameW, beat, traceW, traceS, keptW, keptS, freshBeatW, freshBeatS"
+ },
+ "when": "Written 2026-12-19 from draft 2, mend 1 (step 4) of the stake LOCAL-STATE-2 at commit 3599a31c (local, not pushed, not frozen), which no person has reviewed. Edges: N is fixed (the sum over occupancies is A9b's); per-site content and reader statements are at one fine site; multi-word table rows are the jointCount formula, not sizes of a typed space. The Lean draft is not imported by lean/CIRISHolon.lean, so CI's Lean job and Audit/AxiomAudit.lean do not see it. It elaborated on this machine with lake env lean CIRISHolon/LocalStateDraft.lean (Lean 4.14.0, the pinned Mathlib): exit 0, 0 errors, 19 sorry, all on statements the stake lists as owed; print_axioms.sh shows only standard axioms on 43 of 63 declarations and sorryAx on 20 (the 19 owed plus sector_closed_of_relabel).",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3599a31ccae02b3145374af391e8c5d73dfe9205",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 2, section 3"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3599a31ccae02b3145374af391e8c5d73dfe9205",
+     "path": "lean/CIRISHolon/LocalStateDraft.lean",
+     "at": "lines 74-131 (IndexRule, Sign, ReaderPlace, Mode, Carried, SiteReaders, SetIdx, CellIdx); lines 617-661 (readOne, frameRead, frameW, beat, attach0, traceW, keptW, freshBeatW); lines 731-781 (siteReadOne, siteFrameRead, siteBeatMat, traceS, keptS, freshBeatS)"
+    }
+   },
+   "how": "elaborated here with lake env lean; not imported by the root; not in CI"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l45.copies_mod_three"
+   },
+   "how": "the copy is the site modulo 3 and is not carried (ForcedThree.three_copies, classPlace); taken as generated, not re-checked"
+  }
+ ],
+ "native": {
+  "id": "A9A_LOCAL_STATE_STAKE_2.md section 2",
+  "label": "mend 1, not reviewed"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l194.keeps_multiply_never_undone",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "says": "Reads about one axis compose and their keeps multiply, and no two reads about any two axes undo each other.",
+ "about": {
+  "what": "model",
+  "name": "the read R_n(e) on the flavour vector"
+ },
+ "when": "Unit axes; keeps in [0,1]; the exception is where both reads are the identity (e = e' = 1).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 199"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Read.lean",
+     "at": "read_read, line 94; read_never_undone, line 224"
+    }
+   },
+   "how": "Lean theorem, read at this commit, not rebuilt here"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l700.squared_charge",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "harvested": "2026-12-18",
+ "says": "The sixteen words' summed squared charge is 16/3 of the proton's (192 against 36, in units of 1/36).",
+ "about": {
+  "what": "model",
+  "name": "the sixteen words' summed squared charge"
+ },
+ "when": "Carries: The definitions of `charge6` and `Allowed`. The group-read form also needs `Phi k ≠ 0`. What the steelman calls it: proved (a theorem). Evidence as evaluated on 2026-12-18 at origin/main fd430a56: Confirmed: lean/CIRISHolon/Forced.lean:367 `squared_charge` on origin/main fd430a56 states sum over Allowed words of charge6^2 = 192, proton 36, neutron 24, by `decide`; `squared_charge_group_read` at :404 takes `hk : Phi k ≠ 0`. Checked for all 22 Lean files cited in this table: each is on origin/main and imported by lean/CIRISHolon.lean, and grep finds no `sorry` and no `axiom`. CI: verify.yml runs the Lean build and Audit/AxiomAudit.lean only when lean/, formal/ or tools/tla_check.sh changes, or on a full dispatch. Recent verify runs on main are mixed: #474 succeeded in 1m26s, #473 and the one before failed. I cannot tell from the list whether the Lean job ran. Lean is not installed here; I read statements and ran no proof.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 730"
+    }
+   },
+   "how": "reading the steelman at this line"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Forced.lean",
+     "at": "squared_charge, line 367; squared_charge_group_read, line 404"
+    }
+   },
+   "how": "the statement was read on origin/main; no proof was run on this reading"
+  }
+ ],
+ "native": {
+  "id": "STEELMAN.md line 730",
+  "label": "proved (a theorem)"
+ }
+}

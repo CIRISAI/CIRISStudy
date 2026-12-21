@@ -1,0 +1,129 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.unify.lorentz3c.route_r.cg7b_residual",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-03T18:32:50-06:00",
+ "harvested": "2026-12-18",
+ "says": "Gate CG7b, reversal pointwise: the transposed (A) and adjoint (B) images leave a largest relative residual of 1.67 with the scalar links as the run uses them, and 1.7e-15 with the links mirrored. The residual, the smaller of A and B, does not pass.",
+ "about": {
+  "what": "instrument",
+  "name": "CG7b, the reversal covariance residual with photon W of each list"
+ },
+ "when": "LORENTZ-3C (campaign 44), route R of amendment 3, read 2026-12-03 under the stake with amendments 1 to 3. One loop, Feynman gauge, photon W of beat_list() held to its first band F = {s(l) > 0}; readout Z = exp(-3 mu), Z_B = exp(-1.8 mu), p = 0.8 mu; CPU quadrature lorentz3c_formula. The regulator ladder on the GPU lane (arms N, K, V, F, the plants, S11, S12) was not run. 20 fixed (z, p, l), photon W of each list; the staked bar is 1e-12 on the residual. The result is first on record in amendment 1 (f1fa11ad, 18:32:50); the kept log was first committed at a57d1a6c (20:31:46) and prints 'CG7b FAIL (bar 1e-12 on min(A, B), LORENTZ-3's G8 residual)'. The report's table of gates gives this row no word of pass or fail.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "line 54"
+    }
+   },
+   "how": "the report says: | CG7b reversal | A, B `1.67`; mirrored links `1.7e-15`: (first on record at a57d1a6c, 2026-12-03T20:31:46-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_AMEND1.md",
+     "at": "line 16"
+    }
+   },
+   "how": "amendment 1 says: | transposed (A), scalar links after each frame, as the run uses them | `1.67` | (first on record at f1fa11ad, 2026-12-03T18:32:50-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_AMEND1.md",
+     "at": "line 17"
+    }
+   },
+   "how": "amendment 1 says: | adjoint (B), the same links | `1.67` | (first on record at f1fa11ad, 2026-12-03T18:32:50-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_AMEND1.md",
+     "at": "line 18"
+    }
+   },
+   "how": "amendment 1 says: | transposed, scalar links mirrored with the frames | `1.7e-15` | (first on record at f1fa11ad, 2026-12-03T18:32:50-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_AMEND1.md",
+     "at": "line 20"
+    }
+   },
+   "how": "amendment 1 says: CG7b's residual, the smaller of A and B, does not pass. (first on record at f1fa11ad, 2026-12-03T18:32:50-06:00)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2a438d0c136a929b896999db5dd5f5835c38cb4f",
+     "path": "conformance/unify/LORENTZ3C_STAKE.md",
+     "at": "line 148"
+    }
+   },
+   "how": "the stake says: photon W of each list, at 20 fixed `(z, p, l)`: `<= 1e-12`. It decides S4's bar. (first on record at 96175350, 2026-12-03T18:26:43-06:00)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "704be8a2238d300fd88ff6ca266010d8ece47dc93bf23c7510861b5ce0f535dd"
+    },
+    "at": "CIRISAI/CIRISHolon 2a438d0c136a929b896999db5dd5f5835c38cb4f conformance/unify/lorentz3c_runs/gates/gates_pointwise.txt"
+   },
+   "how": "the kept file"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "residual, images A and B, links as used",
+   "value": "1.67",
+   "unit": "relative"
+  },
+  {
+   "name": "residual, mirrored links",
+   "value": "0.0000000000000017",
+   "unit": "relative"
+  },
+  {
+   "name": "staked bar",
+   "value": "0.000000000001",
+   "unit": "relative"
+  },
+  {
+   "name": "points",
+   "value": "20",
+   "unit": "points"
+  }
+ ],
+ "native": {
+  "id": "LORENTZ-3C CG7b",
+  "label": "report"
+ }
+}

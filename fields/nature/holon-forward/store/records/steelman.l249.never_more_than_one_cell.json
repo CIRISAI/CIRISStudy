@@ -1,0 +1,54 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l249.never_more_than_one_cell",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "says": "Nothing on the walk is ever more than one cell per frame from where it started, along any direction, the limit is reached, and this is model-checked as a state machine with its planted break caught.",
+ "about": {
+  "what": "model",
+  "name": "the walk of the palindromic frame"
+ },
+ "when": "Per axis (a cube of side 2n+1), on the palindromic frame, every spin rule, reached for the mover. TLC checks Frame.tla (LightCone, OneCellPerFrame, SpeedReached) over six frames; the planted break in Frame_plant.cfg is of the beat's balance, not of the speed limit.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 259"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "step1_one_cell_per_frame, line 417"
+    }
+   },
+   "how": "Lean theorem, read at this commit, not rebuilt here"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "formal/tla/Frame.tla",
+     "at": "LightCone, OneCellPerFrame, SpeedReached, with Frame.cfg and Frame_plant.cfg"
+    }
+   },
+   "how": "TLC model check, bounded to six frames"
+  }
+ ]
+}

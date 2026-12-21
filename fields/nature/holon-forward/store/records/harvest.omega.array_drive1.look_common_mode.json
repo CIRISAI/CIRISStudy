@@ -1,0 +1,72 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "harvest.omega.array_drive1.look_common_mode",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-07T11:52:21-06:00",
+ "harvested": "2026-12-18",
+ "says": "In an ordinary trial each sensor's 1 ms series correlates 0.90 with the mean of all sensors, and 0.99 in a throttled trial; the best lag against the mean is 0 ms on every sensor.",
+ "about": {
+  "what": "world",
+  "name": "the RTX 4090 Laptop GPU read as a medium"
+ },
+ "when": "ARRAY-DRIVE-1, a look (not a read) at trials outside or before the pilot's commit, on one NVIDIA GeForce RTX 4090 Laptop GPU, nothing driven, the source's 100 ms pulse, sensors read on the wall timer; made 2026-12-07 on the research lead's request. It decides no line and sets no floor. Blocks 1 to 9.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 30"
+    }
+   },
+   "how": "the report says: In an ordinary trial each sensor's 1 ms series correlates `0.90` with the mean of all"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "conformance/omega/array_drive1/void_look/README.md",
+     "at": "line 31"
+    }
+   },
+   "how": "the report says: sensors; in a throttled trial `0.99`. The best lag against the mean is 0 ms on every sensor"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "032a91ea60adb9b7c37d40722cb63a8f3976660437e98322466479d83b417815"
+    },
+    "at": "CIRISAI/CIRISHolon fd430a5648037040700b8c19ed79640cc2976e0a conformance/omega/array_drive1/void_look/hints.txt"
+   },
+   "how": "a kept file of the run, by its digest; first on record at 9b5a6225"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "correlation with the all-sensor mean, ordinary trial",
+   "value": "0.90",
+   "unit": "correlation"
+  },
+  {
+   "name": "correlation with the all-sensor mean, throttled trial",
+   "value": "0.99",
+   "unit": "correlation"
+  },
+  {
+   "name": "best lag against the mean",
+   "value": "0",
+   "unit": "ms"
+  }
+ ]
+}

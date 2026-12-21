@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "unify.hand_carrier1.line_c2.choice.instrument_built_map",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-18T20:07:18-06:00",
+ "says": "The first instrument builds Psi as a 4,096 by 4,096 matrix: the kernel's one beat (fork.wasm 3b92a917, unchanged) applied to each basis matrix, then the shift back and the basis change. A new single-threaded Rust referee, lc2ref, builds the same map in double-double (which measures e_M), decomposes A = 1 - Psi by singular values, and reads p, sigma_g, E, y = A^+ rho_0, Fbar, X and tau for each member.",
+ "about": {
+  "what": "instrument",
+  "name": "LINE-C2's first instrument (the built map and lc2ref)"
+ },
+ "when": "Draft 2 of the stake at 7989bd81 (a local commit on the study's branch, not pushed): not frozen, no instrument code written, no run made. Draft 1 (fc6a9da7) was attacked by two readers; the mended text has been read by no one but its author. None of it exists: lc2ref, the host and the driver are new code, to be written after the stake is frozen and committed alone. The quantities are read once from the map, on no trajectory, which is the record's first remedy for a trajectory read on a series that levels off. The double-double beat shares the hop and turn definitions with the kernel, so it is no bound free of them.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7989bd813151cd15f2177c44339e14fce899e554",
+     "path": "conformance/unify/HAND_CARRIER1_LINEC2_STAKE.md",
+     "at": "section 7; section 5; section 8, cost"
+    }
+   },
+   "how": "reading the draft stake"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "unify.hand_carrier1.read1.g_fork"
+   },
+   "how": "the kernel fork.wasm 3b92a917, unchanged"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.gravity.einstein_adm1.s3_3"
+   },
+   "how": "M-FIXED-POINT-TRAJECTORY, whose first remedy (a statement read over the whole map) the instrument takes"
+  }
+ ],
+ "native": {
+  "id": "HAND_CARRIER1_LINEC2_STAKE.md",
+  "label": "section 7; section 5; section 8, cost"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "steelman.l267.census_32",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "says": "On the 32-grid, 6,208 of 32,768 modes return, and only after 1, 2, 3, 4, 6, 8, 16 or 32 frames.",
+ "about": {
+  "what": "model",
+  "name": "the walk of the palindromic frame"
+ },
+ "when": "Period defined as HasPeriod of the phase arccos(c0 c1 c2), on the frame. periods_32 gives the counts 4, 4, 48, 5768, 48, 48, 96, 192 and 0 at every other period, by decide with no native_decide.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c6420b9adb6ffe8da4b0e5bc6477fea05a4b83c6",
+     "path": "STEELMAN.md",
+     "at": "line 277"
+    }
+   },
+   "how": "the steelman's own sentence"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/Periods.lean",
+     "at": "periods_32, line 889"
+    }
+   },
+   "how": "the census with the exclusion of every other period"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fd430a5648037040700b8c19ed79640cc2976e0a",
+     "path": "lean/CIRISHolon/StraightLine.lean",
+     "at": "step7_returns, line 1434"
+    }
+   },
+   "how": "each of the eight return times occurs"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.omega.offset1.s2_5"
+   },
+   "how": "the same census read in a run"
+  }
+ ]
+}

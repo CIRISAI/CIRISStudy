@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "harvest.baryo.overshoot1.predictor_v1.v2_rule1.vs.v2_rule1",
+ "author": "CIRISHolon manual harvest, Claude Fable 5.2 subagent",
+ "statement": {
+  "record": "harvest.baryo.overshoot1.predictor_v1.v2_rule1"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+   "path": "conformance/baryo/overshoot1/V2_PLAN.md",
+   "at": "line 56"
+  }
+ },
+ "clause": "v2 pass rule, part 1: Tr_peak/Tr0 within 5 % on all 15",
+ "expected": "For the n = 1 symmetric walk on T5's 15 banked curves: Tr_peak/Tr0 within 5 % of banked on all 15 (banked: refined parabola of T5's grid maximum; Tr_peak the maximum over kappa in [1e-2, 1e4], 20 points per decade, parabolic refinement in ln kappa; for the monotone curve the value at kappa = 1e4).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "54c46dbc8a23c920dd329fb12525b20b8331ec23",
+    "path": "conformance/baryo/overshoot1/V2_PLAN.md"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "c905c7dd4299ec060bae90bb5281d1e6610214bd",
+    "path": "conformance/baryo/overshoot1/retrodiction_v2.log"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "why": "Sealed before by ancestry: the plan's commit 54c46dbc (2026-11-29T14:37:33-06:00) is the parent of c905c7dd (2026-11-29T14:39:04-06:00), the only commit on any branch (git log --all) that first holds predict_v2.py, retrodiction_v2.log and retrodiction_v2.json. The gap is 91 seconds for a 163-line script and its run, so the history shows the order of the commits and not when the plan was written, the code written or the run made; that the plan came before any v2 code is the plan's own word. The plan says itself that v2 was made after the banked curves and both failures were seen. The log gives rule 1 as False: 14 of 15 beyond 5 %, up to +167.9 %. The peak the rule is about was not seen: the log prints mono=True on all 15 and the note says the walk shows no overshoot on any curve, its 'peak' being a plateau at large kappa. So the effect is none."
+}

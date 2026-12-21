@@ -1,0 +1,103 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.comp.c_3",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "An interacting particle on the beat slows by \\mbox{$0.0205139$} per unit of coupling, alike on the three directions to seven figures, converged over six resolutions. It enters no conjunct of the core.",
+ "about": {
+  "what": "model",
+  "name": "Computation C.3 (The price)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 761, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 761, {#comp:C.3}"
+    }
+   },
+   "how": "the paper states it (Computation C.3, mark ◇)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/PRICE_FORM1_RESULTS.md",
+     "at": "line 9"
+    }
+   },
+   "how": "replay: PRICE-FORM-1's gate G-L2 (i), the GPU native layout's rows above level 2 bit-equal to the port, the same cells on two tiers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "engine/kernel/L2J_RESULTS.md",
+     "at": "line 24"
+    }
+   },
+   "how": "replay: outcome (g)'s LJ1 totals check, P level 2's per-direction partials and the lane's 24 totals equal to the referee's, bit for bit"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/price_form2/RUN2.md",
+     "at": "lines 3-6"
+    }
+   },
+   "how": "replay: PRICE-FORM-2 run 2, the committed cells of P (all 32 calibration cells; band cells A9, As12, ST2, ST4, ST8) recomputed on the certified WASM kernel f48c20f7 on the CPU, 37 of 37 bit-equal to the GPU lane's records"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "path": "conformance/unify/END_TO_END_SHORT_2.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.lemma.2_15"
+   },
+   "how": "the paper's marker: uses lemma:2.15"
+  }
+ ],
+ "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",
+ "native": {
+  "id": "CLEAN_PAPER.md Computation C.3",
+  "label": "computed; class: computed"
+ }
+}

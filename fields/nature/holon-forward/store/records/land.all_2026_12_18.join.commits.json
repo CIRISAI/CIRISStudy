@@ -1,0 +1,64 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "land.all_2026_12_18.join.commits",
+  "author": "CIRISHolon forward study, Claude Fable 5.2",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "keeping",
+  "found": "2026-12-18T18:47:05-06:00",
+  "says": "Branch land/all-2026-12-18 is 16 first-parent commits on wave A's 44ebb6c8, tip 9c3689e4: 2,724 files changed against main and 1,159 against wave A. GANTT.md is the only top-level file that differs from main, and it is the blob of 782a9714. No remote branch contains the tip, and it is not on main.",
+  "about": {
+    "what": "record",
+    "name": "branch land/all-2026-12-18, the joined landing"
+  },
+  "when": "Read from git on 2026-12-18 in the worktree /Users/macmini/CIRISHolon-wt/land-all-a, read-only; the commands' output is kept beside these records (landing_git_checks.txt). Not reviewed: written by one agent of the forward study from the sources named in its grounds, with no second reader.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d694599fcb4e6ce54012bf54146413e801c413665a25c6eebea5d1398fda1be"
+        },
+        "at": "study/forward/land.all_2026_12_18.join/evidence/landing_git_checks.txt"
+      },
+      "how": "the forward study's git checks"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f8c5ba8f4a4ff0a91f33e33631e7a699e06becca32511969ea57d4ed2ac06474"
+        },
+        "at": "study/forward/land.all_2026_12_18.join/evidence/landing_commit_messages.txt"
+      },
+      "how": "the sixteen commit messages"
+    }
+  ],
+  "wrong_if": "git gives another count, another top-level file that differs, or a remote branch that contains 9c3689e4.",
+  "numbers": [
+    {
+      "name": "first-parent commits after 44ebb6c8",
+      "value": "16",
+      "unit": "commits"
+    },
+    {
+      "name": "files changed against fd430a56",
+      "value": "2724",
+      "unit": "files"
+    },
+    {
+      "name": "files changed against 44ebb6c8",
+      "value": "1159",
+      "unit": "files"
+    },
+    {
+      "name": "remote branches that contain the tip",
+      "value": "0",
+      "unit": "branches"
+    }
+  ]
+}

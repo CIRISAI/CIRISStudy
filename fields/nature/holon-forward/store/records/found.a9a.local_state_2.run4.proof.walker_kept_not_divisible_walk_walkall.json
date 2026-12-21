@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "found.a9a.local_state_2.run4.proof.walker_kept_not_divisible_walk_walkall",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "At the class walkAll (N = 1, 2, 3, both signs) the per-walker kept beat on the walk's cell leaves R different from the fresh channel on some sector state. Proved, as a separate lemma (section Pass4). Route, with no expansion over paths: the adjoint action Hs of a one-walker coefficient on an observable, and the functional ellW of a product observable. On a site-uniform row vector (zero momentum, where the walk's travel is the identity) the walkAll read acts on (spin, reader) as cos(theta) - i sin(theta) n (x) sigma_x, so three frames turn it by pi/4 (colS_kept) and one frame by pi/12 (colS_frame); the site-uniform spin form WJ (J antisymmetric, n J n = -J) goes to (cos^2 phi - sin^2 phi) WJ: to 0 under the kept beat (Hs_CKa_WJ), to (sqrt3/2) WJ under each fresh frame (Hs_CFra_WJ), and the identity is fixed by the fresh frame (Hs_one_frame). With WJ on occupant 0 and the identity on the others (Wob), ellW of the kept R is 0 and of the fresh R is (sqrt3/2)^3 times ellW of the input, which is nonzero on the sector witnesses P E(wfN, wgN) P (ell_wit1..3; the support cases over the permutations closed by decide on Equiv.Perm (Fin N), no native_decide).",
+ "about": {
+  "what": "model",
+  "name": "LocalState.walker_kept_not_divisible_walk_walkAll"
+ },
+ "when": "Written 2026-12-19 (shell clock 06:5x -0600; the task text gave 14:30) at the fourth pass of steps 5 and 6 (run the frozen stake LOCAL-STATE-2, frozen at 2082dcf2, proofs only, class walkAll, take no read) from work no person has reviewed. Local commits, not pushed; CI has not run. Lean 4.14.0 with the pinned Mathlib on this machine.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5daebdec7b6d3c7d0f5a1f0a472341f53916f854",
+     "path": "lean/CIRISHolon/LocalState.lean",
+     "at": "walker_kept_not_divisible_walk_walkAll"
+    }
+   },
+   "how": "elaborated with lake env lean (logs/g1_local.log at 4a60c636, 0 errors); #print axioms gives propext, Classical.choice, Quot.sound only (logs/g2_axioms_LocalState.log); not in CI"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2082dcf2bc2f38e44e1b41c191664f66943bdc08",
+     "path": "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md",
+     "at": "section 3, walker_kept_not_divisible_walk"
+    }
+   },
+   "how": "the frozen text"
+  }
+ ]
+}
