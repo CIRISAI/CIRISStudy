@@ -63,6 +63,8 @@ Decisions already made, so that they aren't reopened by accident:
 - The report is not cached between calls. Anthropic keeps its cache apart for each model, effort, set of instructions and shape
   of answer, and a harvest's steps differ in those. Counted over ten harvests, it would have saved at most 2%.
 - A request in a batch is the request a direct call makes, and a test compares the two.
+- A `corrects` link may point at a record that also reflects the correction: the correction was carried back into it, and
+  the link becomes historical context. Decided by the research lead on 2026-12-21.
 
 ## Resolution and search
 
@@ -143,7 +145,8 @@ Where it stands on 2026-12-21:
   records are held beside them. Its proposal's account of going forward, and its checklist, are copied into `forward/`. Its
   tools for agent teams (`tools/evidence/`, `study/workflows/study-forward.js`) were read and not brought: they are in Node.
 - CIRISOntology was listed at `16273e22` into two fields, a draft split: Models, 22 experiments, and Nature, 85. The harvest
-  kept 431 statements in Models and 1,575 in Nature. 68 statements wait for a person, in 5 parts.
+  kept 455 statements in Models and 1,619 in Nature. The 68 that waited, in 5 parts, were kept by the research lead on
+  2026-12-21, after a review: `design/REVIEW-2026-12-21.md`. They have no links or comparisons yet.
 - Links and comparisons were written, two readers each: Ontology Nature 562 links and 531 comparisons, Ontology Models 78 and
   104, RATCHET Conduct 274 and 24, RATCHET Models 40 and 91, RATCHET Agreement 27 links. Agreement has no plan to compare. No
   use was written: neither repository keeps a task graph, and `uses.py` needs questions (`questions.json`).
@@ -160,7 +163,7 @@ Where it stands on 2026-12-21:
 - `harness/bank.py` reads a stake block where a plan has one. None of the 289 runs listed at `fd430a56` has one, and its table
   is unchanged.
 
-Open, for the research lead: the 68 statements that wait; whether Ontology's split into Models and Nature stands; questions for
+Open, for the research lead: whether Ontology's split into Models and Nature stands; questions for
 CIRISOntology and RATCHET; when to freeze `ciris/study/0`; and whether the page shows the new stores. It has not been rebuilt.
 
 Counted by code on 2026-12-17, at CIRISHolon `fd430a56` and CIRISOntology `16273e2`:
