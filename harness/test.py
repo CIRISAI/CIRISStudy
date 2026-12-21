@@ -1173,6 +1173,52 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements of d
         go(links.run, argparse.Namespace(name="n", folder=str(f), foreign=str(far), seed=5, cap=1.0), t / "runs" / "n", f)
         say(len(seen) == n + 2 and uses.left_out(json.loads((t / "runs" / "n" / "plan.json").read_text())), "once given, it holds for the rest of the run")
 
+        g, early = t / "fields" / "nature" / "grown", t / "early"                   # the store after it grew: a fourth experiment was read once the links were written
+        shutil.copytree(f, g)
+        for i, says in (("d.s1", "On a third bench the drift was 0.31 per step."), ("d.s2", "The loaf in the oven rose again within the hour.")):
+            (g / "store" / "records" / (i + ".json")).write_text(json.dumps(one_s(i, says)))
+        (g / "experiments.json").write_text(json.dumps({"repo": "CIRISAI/Small", "experiments": [{"id": x, "report": x + "/R.md"} for x in "abcd"]}))
+        early.mkdir()
+        (early / "ties.json").write_text(json.dumps([{"a": "b.s1", "b": "a.s1", "planted": False, "silent": False}, {"a": "a.s2", "b": "b.s1", "planted": False, "silent": True},
+                                                      {"a": "a.s1", "b": "planted.z.agent.s0", "planted": True, "silent": False}]))
+        two_of = lambda xs: {x[:2] for x in xs}
+        of_d = lambda xs: {x for x in two_of(xs) if "d" in (x[0].split(".")[0], x[1].split(".")[0])}
+        now, shown = links.pairs(g, far, 5)[0], links.asked(t / "runs" / "l")
+        rest, lots_left = links.pairs(g, far, 5, after=[t / "runs" / "l"])[::2]
+        say(links.asked(early) == {("a.s1", "b.s1")} and ("a.s1", "b.s1") in shown and ("a.s2", "b.s1") in two_of(links.pairs(g, far, 5, after=[early])[0]),
+            "the pairs an earlier run showed are read from its ties.json: not a planted pair, and not one whose reader gave no answer")
+        say(shown and two_of(rest) == two_of(now) - shown and two_of(rest) < two_of(now) and of_d(rest)
+            and {x[:2] for lot in lots_left for x in lot.values() if x[1] not in planted} == two_of(rest) and sum(x[1] in planted for x in lots_left[0].values()) == 2,
+            "--after leaves out each pair a reader of an earlier run was shown, and the lots are cut from what is left, with their planted pairs")
+        say(of_d(now) and two_of(links.pairs(g, far, 5, only=["d"])[0]) == of_d(now) < two_of(now)
+            and two_of(links.pairs(g, far, 5, only=["d"], after=[early])[0]) == of_d(now) < two_of(links.pairs(g, far, 5, after=[early])[0]) == two_of(now) - {("a.s1", "b.s1")},
+            "--only keeps the pairs with a statement of an experiment named, chosen from the whole store, and the two can be given together")
+        was, n = names("l"), len(seen)
+        out = go(links.run, argparse.Namespace(name="g", folder=str(g), foreign=str(far), seed=5, cap=1.0, only=["d"], after=["l"]), t / "runs" / "g", g)
+        plan, P = json.loads((t / "runs" / "g" / "plan.json").read_text()), re.findall(r"^(p\d+)\.\n    A: (.*)\n       When: .*\n    B: (.*)\n", seen[n][2], re.M)
+        kept = [json.loads(p.read_text()) for p in sorted((t / "runs" / "g" / "kept").glob("*.json"))]
+        say(seen[n][0] == "sort" and P and all("third bench" in x + y or "rose again" in x + y or "agent" in y for _, x, y in P) and (plan["only"], plan["after"]) == (["d"], ["l"])
+            and "not every pair of the store: only pairs with a statement of d. Left out, as an earlier run showed them to a reader: l." in out,
+            "a run with the two is shown only those pairs, its plan keeps both, and its status says so")
+        st = Store(g / "store")
+        say(kept and all("d.s1" in (k["from"]["record"], k["to"]["record"]) and k["id"] in st.records for k in kept) and names("l") == was and all(x[:-5] in st.records for x in was),
+            "its links are added to the store beside the earlier run's, and what the earlier run kept is left as it was")
+        n = len(seen)
+        go(links.run, argparse.Namespace(name="g", folder=str(g), foreign=str(far), seed=5, cap=1.0), t / "runs" / "g", g)
+        bare = {k: v for k, v in json.loads((t / "runs" / "l" / "plan.json").read_text()).items() if k not in ("only", "after")}
+        (t / "runs" / "l" / "plan.json").write_text(json.dumps(bare))
+        go(links.run, a, t / "runs" / "l", f)
+        say(len(seen) == n and names("l") == was and [k["id"] + ".json" for k in kept] == names("g"), "run again it asks nothing twice, and a plan from before the two options is read as it always was")
+        refused = []
+        for what in (lambda: links.pairs(g, far, 5, only=["e"]), lambda: links.pairs(g, far, 5, after=[t / "runs" / "none"]),
+                     lambda: links.run(argparse.Namespace(name="h", folder=str(g), foreign=str(far), seed=5, cap=1.0, after=["h"]), t / "runs" / "h", g)):
+            try:
+                hush(what)
+            except SystemExit as e:
+                refused.append(str(e))
+        say(len(refused) == 3 and "Not one of them: e" in refused[0] and "none has no ties.json" in refused[1] and "can't come after itself" in refused[2],
+            "an experiment the folder does not have, an earlier run that left no ties, and a run named after itself are refused")
+
         def agents(w):
             """A stand-in for the agents of one round: each waiting call is answered as the first two readers above answer."""
             out = {}
@@ -1213,6 +1259,18 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements of d
             except SystemExit as e:
                 refused.append(str(e))
         say(len(refused) == 2 and "planned with" in refused[0] and "not a run of stakes" in refused[1], "a run keeps the model and the tool it was planned with")
+        dg, refused = t / "runs" / "wg", []
+        n3 = hush(wf.tie_, argparse.Namespace(**{**vars(ns(folder=str(g), foreign=str(far), claude=opus, off=True)), "name": "wg", "only": ["d"], "after": ["l"]}), t / "claude", dg)
+        plan, asks = json.loads((dg / "plan.json").read_text()), list(wf.waiting(dg / "workflow").values())
+        P = re.findall(r"^(p\d+)\.\n    A: (.*)\n       When: .*\n    B: (.*)\n", asks[0]["user"], re.M)
+        for k, tool in (("after", "stakes"), ("only", "uses")):
+            try:
+                hush(wf.tie_, argparse.Namespace(**{**vars(ns(folder=str(f))), "tool": tool, "name": "wx", k: ["l"]}), t / "claude", t / "runs" / "wx")
+            except SystemExit as e:
+                refused.append(str(e))
+        say(n3 == 1 and (plan["only"], plan["after"]) == (["d"], ["l"]) and [x["step"] for x in asks] == ["sort"] and P and all("third bench" in x + y or "rose again" in x + y or "agent" in y for _, x, y in P)
+            and len(refused) == 2 and "--after is for links" in refused[0] and "--only is for stakes and links" in refused[1] and not (t / "runs" / "wx").exists(),
+            "by workflow the two options reach the tool and its plan, and an option the named tool does not take is refused")
 
         import retie                                     # what someone decided about a run's links, after reading the reports
         from store import digest

@@ -4,14 +4,15 @@ Claude Code session, and not by the paid API.
 
     wf.py next NAME [--store STORE] [--only EXPERIMENT...] [--again RUN] [--cap DOLLARS] [--seed N] [--claude MODEL] [--no-other-maker]
     wf.py conclude [STUDY...] [--cap DOLLARS]
-    wf.py tie TOOL NAME [FOLDER] [GROUP] [--only EXPERIMENT...] [--foreign STORE] [--seed N] [--cap DOLLARS] [--claude MODEL] [--no-other-maker]
+    wf.py tie TOOL NAME [FOLDER] [GROUP] [--only EXPERIMENT...] [--after RUN...] [--foreign STORE] [--seed N] [--cap DOLLARS] [--claude MODEL] [--no-other-maker]
     wf.py usage NAME
 
 "next" takes the answers the workflows have given, carries flow.py on as far as it goes, and writes one workflow script for the
 calls that now wait. Launch the script it names with the Workflow tool, wait until it has finished, and run "next" again, until it
 says that nothing is waiting. "conclude" does the same for conclude.py, in the run called "conclusions": name the studies the first
 time, and nothing after that. "tie" does the same for uses.py, stakes.py or links.py, named as TOOL: give the folder the first
-time, and only the tool and the run's name after that. "usage" counts the tokens the agents used.
+time, and only the tool and the run's name after that. --only is for stakes.py and links.py, and --after for links.py: each tool
+says what it does with them, and keeps them in its plan. "usage" counts the tokens the agents used.
 
 flow.py, conclude.py and the three tools are not changed by this. Only ask() is replaced, so the steps, the prompts, the code checks
 and the log are the same.
@@ -439,6 +440,9 @@ def tie_(a, root=None, d=None):
     and goes as far as the answers it has: it asks nothing twice, and writes to the store only when every reader has answered."""
     if a.tool not in TOOLS:
         raise SystemExit("a tool that ties records is one of: " + ", ".join(sorted(TOOLS)))
+    for k, takes in (("only", ("stakes", "links")), ("after", ("links",))):
+        if getattr(a, k, None) and a.tool not in takes:                 # said, and not passed by: the tool would do nothing with it
+            raise SystemExit("--%s is for %s. %s.py does not take it" % (k, " and ".join(takes), a.tool))
     tool = __import__(a.tool)
     d = d or flow.HERE / "runs" / a.name
     w = UNDER[str(d)] = d / "workflow"
@@ -508,7 +512,8 @@ def main(argv=None):
     q.add_argument("--no-other-maker", action="store_true", help="ask no model of another maker, and pay nothing. A person's decision, kept in the plan")
     q = sub.add_parser("conclude"); q.add_argument("study", nargs="*"); q.add_argument("--cap", type=float, default=5.0)
     q = sub.add_parser("tie"); q.add_argument("tool", choices=sorted(TOOLS)); q.add_argument("name"); q.add_argument("folder", nargs="?"); q.add_argument("group", nargs="?")
-    q.add_argument("--only", nargs="+"); q.add_argument("--foreign", help="another field's store, for what is planted"); q.add_argument("--seed", type=int, default=0)
+    q.add_argument("--only", nargs="+", help="stakes and links: only these experiments"); q.add_argument("--after", nargs="+", metavar="RUN", help="links: leave out the pairs a reader of these earlier runs was shown")
+    q.add_argument("--foreign", help="another field's store, for what is planted"); q.add_argument("--seed", type=int, default=0)
     q.add_argument("--cap", type=float, default=5.0); q.add_argument("--claude", metavar="MODEL", help="ask this one Claude model as every reader that is Claude: " + ", ".join(sorted(KNOWN)))
     q.add_argument("--no-other-maker", action="store_true", help="ask no reader from another maker. A person's decision, kept in the plan")
     q = sub.add_parser("usage"); q.add_argument("name")

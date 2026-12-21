@@ -7,6 +7,10 @@
                               [--no-other-maker]   a person's decision: the third reader is not asked
     links.py status NAME
 
+    list, price and run also take:
+                              [--only EXPERIMENT...]   only the pairs with a statement of one of these experiments
+                              [--after RUN...]         leave out the pairs a reader of these earlier runs was shown
+
 FOLDER is a source's folder under fields/, with what gather.py listed and a store of statements.
 
 Code chooses the pairs. For each statement, the few statements of other experiments that share the most words with it. Two
@@ -28,6 +32,14 @@ let stand becomes a `link`. One that a reader refused is listed in doubt.tsv for
 Pairs are planted: a statement here, with one from another field's store that has nothing to do with it. A first reader that
 ties such a pair has made a mistake. Each later reader is shown every planted pair as a tie, with a stock reason. A planted
 pair is never written. It is plainly about two things, so the count is a floor: it says the readers were awake.
+
+A store grows after its links were written: a part that waited is kept, or an experiment is read later. Run again under a new
+name, this tool would show every pair of the store again, the ones already read with the rest. --only and --after are for that.
+--only keeps the pairs with a statement of an experiment named. --after leaves out each pair that a first reader of an earlier
+run was shown and answered for: it is read from that run's ties.json, so that run has to have ended. Both are kept in the plan,
+and the pairs are still chosen from the whole store. Give the run a new name: under an old name the old run's links are made again.
+What that costs. New statements change which words are rare, so a few pairs of two old statements can be chosen now that were
+not chosen before. --after alone shows those too. With --only they are shown only where one of the two is of an experiment named.
 
 What is weak. Shared words choose the pairs, so two statements that say the same thing in different words are never shown.
 A link says two statements are tied in this way. It never says either is true. "Rests on" is never a link: it is a ground.
@@ -73,10 +85,21 @@ WRONG = {"type": "object", "additionalProperties": False, "required": ["wrong"],
     "type": "object", "additionalProperties": False, "required": ["label", "why"], "properties": {"label": S, "why": S}}}}}
 
 
-def pairs(folder, foreign=None, seed=0, near=NEAR):
-    """[(a, b, rank, score)] with a before b, the planted statements by id, and the lots they are shown in. Code only."""
+def asked(d):
+    """The pairs a run showed to a first reader that answered, each as its two ids in order. Read from the run's ties.json."""
+    if not (d / "ties.json").exists():
+        raise SystemExit("--after takes a run of links.py that has ended. %s has no ties.json" % d.name)
+    return {tuple(sorted((x["a"], x["b"]))) for x in json.loads((d / "ties.json").read_text(encoding="utf-8")) if not x["planted"] and not x["silent"]}
+
+
+def pairs(folder, foreign=None, seed=0, near=NEAR, only=None, after=()):
+    """[(a, b, rank, score)] with a before b, the planted statements by id, and the lots they are shown in. Code only.
+    `only` names experiments: a pair is kept if one of its two statements is theirs. `after` is the folders of earlier runs:
+    a pair one of them showed to a reader is left out. The pairs are chosen from the whole store either way."""
     recs = statements(folder / "store")
     ex = {e["id"] for e in json.loads((folder / "experiments.json").read_text(encoding="utf-8"))["experiments"]}
+    if set(only or ()) - ex:
+        raise SystemExit("--only takes experiments of %s. Not one of them: %s" % (folder, ", ".join(sorted(set(only) - ex))))
     of = {i: owner(i, ex) for i in recs}
     rk = Ranker({i: words(r) for i, r in recs.items()}) if recs else None
     seen = {}
@@ -86,7 +109,8 @@ def pairs(folder, foreign=None, seed=0, near=NEAR):
             if of[j] != of[i] and n < near:
                 n += 1
                 seen.setdefault(tuple(sorted((i, j))), (n, round(s, 4)))
-    real = [(a, b, n, s) for (a, b), (n, s) in sorted(seen.items())]
+    done = set().union(*(asked(Path(d)) for d in after or ()))
+    real = [(a, b, n, s) for (a, b), (n, s) in sorted(seen.items()) if (not only or of[a] in only or of[b] in only) and (a, b) not in done]
     far = statements(foreign) if foreign else {}
     planted, lots = {"planted." + k: v for k, v in far.items()}, []
     for k in range(0, len(real), LOT):
@@ -120,8 +144,16 @@ def decided(d):
     return json.loads(f.read_text(encoding="utf-8"))["links"] if f.exists() else {}
 
 
-def price(folder, foreign, seed):
-    real, planted, lots, recs = pairs(folder, foreign, seed)
+def narrowed(folder, foreign, seed, only, after):
+    """One line for a person where a run does not show every pair: how many pairs the whole store gives, and what was left out."""
+    if not only and not after:
+        return None
+    return "of %d pairs across experiments.%s%s" % (len(pairs(folder, foreign, seed)[0]), " Only pairs with a statement of: %s." % ", ".join(sorted(only)) if only else "",
+                                                     " Left out, as an earlier run showed them to a reader: %s." % ", ".join(Path(d).name for d in after) if after else "")
+
+
+def price(folder, foreign, seed, only=None, after=()):
+    real, planted, lots, recs = pairs(folder, foreign, seed, only=only, after=after)
     tok = lambda x: len(x) / 3.6 * 1.25
     pay = lambda m, a, b: (a * m[1] + b * m[2]) / 1e6
     low = high = 0
@@ -130,21 +162,26 @@ def price(folder, foreign, seed):
         again = pay(CHECK, a * 0.4, 300) + pay(OUTSIDE, a * 0.4 / 1.25, 300)
         low, high = low + pay(JUDGE, a, 80 * len(lot) * 0.3) + again, high + pay(JUDGE, a, 80 * len(lot)) + 3 * again
     print("%d statements, %d pairs in %d calls, and %d planted pairs" % (len(recs), len(real), len(lots), sum(x[1] in planted for l in lots for x in l.values())))
+    if narrowed(folder, foreign, seed, only, after):
+        print(narrowed(folder, foreign, seed, only, after))
     print("about $%.2f, and no more than $%.2f" % (low, high))
 
 
 def run(a, d, folder):
     d.mkdir(parents=True, exist_ok=True)
     plan = d / "plan.json"
-    p = json.loads(plan.read_text(encoding="utf-8")) if plan.exists() else {"folder": str(folder.resolve()), "foreign": str(Path(a.foreign).resolve()) if a.foreign else None, "seed": a.seed,
+    p = json.loads(plan.read_text(encoding="utf-8")) if plan.exists() else {"folder": str(folder.resolve()), "only": getattr(a, "only", None), "after": getattr(a, "after", None),
+                                                                             "foreign": str(Path(a.foreign).resolve()) if a.foreign else None, "seed": a.seed,
                                                                              "models": {"judge": JUDGE, "check": CHECK, "outside": OUTSIDE}, "links": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    if d.name in (p.get("after") or ()):
+        raise SystemExit("a run can't come after itself: give this one a new name")
     now = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     if now != p["links"] and now not in p.get("again", []):
         p.setdefault("again", []).append(now)             # the code has changed since this run began: the plan says so
     leave_out(p, a)
     plan.write_text(json.dumps(p, indent=1) + "\n", encoding="utf-8")
     folder = Path(p["folder"])
-    real, planted, lots, recs = pairs(folder, p["foreign"], p["seed"])
+    real, planted, lots, recs = pairs(folder, p["foreign"], p["seed"], only=p.get("only"), after=[d.parent / n for n in p.get("after") or ()])       # a plan from before these two has neither
     ask = asker(d, flow.Log(d, a.cap))
 
     def work(n):
@@ -203,6 +240,9 @@ def status(d):
     real, fake = [x for x in out if not x["planted"]], [x for x in out if x["planted"]]
     kept = [x for x in real if x["tied"] and not x["refused_by"]]
     print("%d pairs shown, %d of them with no answer from the first reader" % (len(real), sum(x["silent"] for x in real)))
+    if p.get("only") or p.get("after"):
+        print("not every pair of the store:%s%s" % (" only pairs with a statement of %s." % ", ".join(sorted(p["only"])) if p.get("only") else "",
+                                                    " Left out, as an earlier run showed them to a reader: %s." % ", ".join(p["after"]) if p.get("after") else ""))
     print("links kept: %d: %s" % (len(kept), ", ".join("%s %d" % z for z in sorted(collections.Counter(x["relation"] for x in kept).items())) or "none"))
     done = collections.Counter(v.get("do") for v in decided(d).values())
     if done:
@@ -222,13 +262,15 @@ def status(d):
     return 0
 
 
-def listing(folder, foreign, seed):
-    real, planted, lots, recs = pairs(folder, foreign, seed)
+def listing(folder, foreign, seed, only=None, after=()):
+    real, planted, lots, recs = pairs(folder, foreign, seed, only=only, after=after)
     with (folder / "pairs.tsv").open("w", encoding="utf-8", newline="") as h:
         w = csv.writer(h, delimiter="\t", lineterminator="\n")
         w.writerow(["a", "b", "rank", "score"])
         w.writerows(real)
     print("%d statements, %d pairs across experiments, %d calls" % (len(recs), len(real), len(lots)))
+    if narrowed(folder, foreign, seed, only, after):
+        print(narrowed(folder, foreign, seed, only, after))
     return 0
 
 
@@ -244,15 +286,18 @@ def main(argv=None):
         q.add_argument("folder")
         q.add_argument("--foreign", help="another field's store, for statements that have nothing to do with these")
         q.add_argument("--seed", type=int, default=0)
+        q.add_argument("--only", nargs="+", metavar="EXPERIMENT", help="only the pairs with a statement of one of these experiments")
+        q.add_argument("--after", nargs="+", metavar="RUN", help="leave out the pairs a reader of these earlier runs was shown")
     sub.add_parser("status").add_argument("name")
     a = ap.parse_args(argv)
     runs = Path(__file__).resolve().parent / "runs"
     if a.what == "status":
         return status(runs / a.name)
+    after = [runs / n for n in getattr(a, "after", None) or ()]
     if a.what == "list":
-        return listing(Path(a.folder), a.foreign, a.seed)
+        return listing(Path(a.folder), a.foreign, a.seed, a.only, after)
     if a.what == "price":
-        price(Path(a.folder), a.foreign, a.seed)
+        price(Path(a.folder), a.foreign, a.seed, a.only, after)
         return 0
     return run(a, runs / a.name, Path(a.folder))
 
