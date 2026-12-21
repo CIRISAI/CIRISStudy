@@ -543,7 +543,8 @@ say("which this report does not name" in trace.words({"traced": t2, "read_at": "
 e = {**experiment("kind.drift", 1), "sort": "run", "traced": t}
 say("0.412 is in x/out.json at tau, as 0.41249" in flow.traced(e) and flow.traced(experiment("a.v1.read", 1)) == "", "the trace is put into words for whoever is sent further back, and an experiment without one gives none")
 # Claude's calls answered by workflow agents in a Claude Code session: wf.py, with stand-ins for the session and for the other maker.
-import re, wf
+import os, re, wf
+real_key, wf.has_key = wf.has_key, lambda who: True         # the other maker is a stand-in here, and so is its key
 
 
 def session(root, run, answers):
@@ -617,6 +618,20 @@ with tempfile.TemporaryDirectory() as t:
     except flow.Stop as e:
         ok = "too long" in str(e) and len(wf.waiting(d)) == 5
     say(ok, "a call too long for a script file stops its part, and nothing is sent")
+    asked, kept, home, env = [], wf.paid, flow.HOME, os.environ.pop(flow.KEYS["openrouter"][0], None)
+    wf.paid, wf.has_key, flow.HOME = (lambda *x: asked.append(x) or {"problems": []}), real_key, t
+    try:
+        try:
+            wf.ask(log, "row2", "outside", other, "rules", "another report"); ok = False
+        except flow.Stop as e:
+            ok = str(e) == wf.NO_KEY and not asked
+        (t / flow.KEYS["openrouter"][1]).write_text("a stand-in, not a key\n")
+        ok = ok and wf.ask(log, "row2", "outside", other, "rules", "another report") == {"problems": []} and len(asked) == 1
+    finally:
+        wf.paid, wf.has_key, flow.HOME = kept, (lambda who: True), home
+        if env is not None:
+            os.environ[flow.KEYS["openrouter"][0]] = env
+    say(ok, "where the other maker's key is not at hand its call is not made and not paid for: the part waits, and goes on once the key is there")
 
 
 def hush(f, *a):
@@ -669,6 +684,42 @@ with tempfile.TemporaryDirectory() as t:
     say(sorted(one_go.calls) == sorted(by_rounds.calls), "and each call is made once, the same calls as before")
     say({r["call"] for r in mine if r["event"] == "start"} == {r["call"] for r in mine if r["event"] == "end"} and (by := json.loads((t / "b" / "plan.json").read_text())["by"])["claude"].endswith("with no tools") and by["claude_code"],
         "every such call has a line before and a line after, and the plan says how Claude was called, and by which Claude Code")
+    opus, steps = flow.OPUS[0], {k: getattr(flow, k) for k in wf.STEPS}
+    ns1 = lambda m: argparse.Namespace(name="r", store=str(store), only=None, again=None, cap=9.0, seed=1, at_once=4, claude=m)
+    flow.ask, wf.paid = real_ask, fresh()
+    try:
+        n1 = hush(wf.next_, ns1(opus), t / "claude", t / "c")
+        asks = list(wf.waiting(t / "c").values())
+        plan = json.loads((t / "c" / "plan.json").read_text())
+        n2 = hush(wf.next_, ns1(None), t / "claude", t / "c")
+        try:
+            hush(wf.next_, ns1(flow.FABLE[0]), t / "claude", t / "c"); kept_to = False
+        except SystemExit as e:
+            kept_to = opus in str(e)
+    finally:
+        flow.ask, wf.paid = real_ask, kept
+    say(n1 == len(asks) > 0 and {x["model"] for x in asks} == {opus} and {x["effort"] for x in asks} == {flow.WRITER[4]} and plan["by"]["claude_model"] == opus
+        and {plan["models"][k][0] for k in ("writer", "checker", "senior", "challenger", "third", "last")} == {opus} and plan["models"]["outside"] == list(flow.ASTRA),
+        "with one Claude model named, every step that asks Claude asks it, at the step's own effort, and the plan says so. The other maker's reader is not changed")
+    say(n2 == n1 and {x["model"] for x in wf.waiting(t / "c").values()} == {opus} and kept_to and {k: getattr(flow, k) for k in wf.STEPS} == steps,
+        "the run keeps that model in every later round, another is refused, and flow.py's own models are as they were afterwards")
+    ns2 = lambda off: argparse.Namespace(name="r", store=str(store), only=None, again=None, cap=9.0, seed=1, at_once=4, claude=None, no_other_maker=off)
+    alone, paid_for, rounds2 = fresh(), [], 0
+    flow.ask, wf.paid = real_ask, lambda *x: paid_for.append(x) or {"problems": []}
+    try:
+        n0 = hush(wf.next_, ns2(False), t / "claude", t / "e")              # planned as usual, and the decision comes after
+        while rounds2 < 60 and hush(wf.next_, ns2(rounds2 == 0), t / "claude", t / "e"):
+            robot(t / "e", t / "claude", alone, flow.Log(t / "scratch", 1e9), 100 + rounds2)
+            rounds2 += 1
+    finally:
+        flow.ask, wf.paid = real_ask, kept
+    plan2, said2 = json.loads((t / "e" / "plan.json").read_text()), (t / "e" / "last.out").read_text()
+    lines2 = [json.loads(x) for x in (t / "e" / "attempts.jsonl").read_text().splitlines()]
+    skipped = [r for r in lines2 if r["event"] == "skipped"]
+    say(n0 > 0 and 1 < rounds2 < 60 and not paid_for and plan2["by"]["others"].startswith("not asked") and "another maker read 0 statements" in said2 and set(piles(t / "e").values()) <= {"agreed", "disputed", "not challenged"},
+        "with the other maker left out by a person, the steps go to their end with nothing paid, the plan says so, and the run says another maker read nothing")
+    say(skipped and len({r["call"] for r in skipped}) == len(skipped) and not [r for r in lines2 if r.get("step") == "outside" and r["event"] in ("start", "end")] and str(t / "e") in wf.OFF,
+        "each call that was not made is logged once as skipped, and never as a call that was made or answered")
 
 with tempfile.TemporaryDirectory() as t:
     t = Path(t)
@@ -910,6 +961,10 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements to t
         n = len(shown_to)
         go(uses.run, a, t / "runs" / "u", f)
         say(len(shown_to) == n, "run again, nothing is asked twice")
+        out = go(uses.run, argparse.Namespace(name="u3", folder=str(f), group="M1", foreign=str(far), seed=7, cap=1.0, no_other_maker=True), t / "runs" / "u3", f)
+        say({s for _, s, _, _ in shown_to[n:]} == {"sort", "check"} and sorted(p.stem for p in (t / "runs" / "u3" / "kept").glob("*.json")) == ids
+            and "the other maker: not asked: a person left the other maker's read out of this run" in out and "shown to the other maker" not in out,
+            "with the other maker left out by a person, a use is kept on two readers, and the status says who was not asked")
         sleepy = "nothing at all"
         out = go(uses.run, argparse.Namespace(name="v", folder=str(f), group="M1", foreign=str(far), seed=7, cap=1.0), t / "runs" / "v", f)
         say("shown to the other maker as ties: 6, refused: 0" in out and not [p for p in (t / "runs" / "v" / "kept").glob("*.json") if "planted" in p.name or "agent" in p.name],
@@ -1000,6 +1055,59 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements of d
         say(not list((t / "runs" / "m" / "kept").glob("*.json")) and {x[5] for x in doubt} >= {"outside"} and {x[6] for x in doubt if x[5] == "outside"} == {"no answer"}
             and len(list((t / "runs" / "m" / "answers").glob("*.json"))) == 2,
             "an answer in another form is no answer: nothing it read becomes a record, and it is not kept to be read back")
+        loose, n, today = False, len(seen), time.strftime("%Y-%m-%d")
+        names = lambda r: sorted(p.name for p in (t / "runs" / r / "kept").glob("*.json"))
+        out = go(links.run, argparse.Namespace(name="n", folder=str(f), foreign=str(far), seed=5, cap=1.0, no_other_maker=True), t / "runs" / "n", f)
+        plan = json.loads((t / "runs" / "n" / "plan.json").read_text())
+        doubt = [l.split("\t") for l in (t / "runs" / "n" / "doubt.tsv").read_text().splitlines()[1:]]
+        say([s for s, _, _ in seen[n:]] == ["sort", "check"] and names("n") == names("l") and names("n") and doubt and {x[5] for x in doubt} == {"check"},
+            "with the other maker left out by a person, two readers are asked, and a reader that was not asked refuses nothing")
+        say(plan["others"] == uses.NOT_ASKED % today == wf.NOT_ASKED % today and "the other maker: not asked: a person left the other maker's read out of this run, on " + today in out
+            and "two readers of one maker" in out and "shown to the other maker" not in out and "shown to the check as ties: 2, refused: 0" in out,
+            "the plan keeps that decision with its day, and the status says who was not asked")
+        go(links.run, argparse.Namespace(name="n", folder=str(f), foreign=str(far), seed=5, cap=1.0), t / "runs" / "n", f)
+        say(len(seen) == n + 2 and uses.left_out(json.loads((t / "runs" / "n" / "plan.json").read_text())), "once given, it holds for the rest of the run")
+
+        def agents(w):
+            """A stand-in for the agents of one round: each waiting call is answered as the first two readers above answer."""
+            out = {}
+            for k, x in wf.waiting(w).items():
+                P = re.findall(r"^(p\d+)\.\n    A: (.*)\n       When: .*\n    B: (.*)\n", x["user"], re.M)
+                out[k] = ({"ties": [{"label": l, "relation": "repeats", "way": "b_to_a" if "again" in y else "a_to_b", "because": "the same drift"} for l, x_, y in P if "drift" in x_ and "drift" in y or "agent" in y]}
+                          if x["step"] == "sort" else {"wrong": [{"label": l, "why": "not the same thing"} for l, x_, y in P if "old gauge" in x_ + y and "agent" not in y]}, wf.AGENT, ["StructuredOutput"])
+            return out
+        opus, d, n = flow.OPUS[0], t / "runs" / "wl", len(seen)
+        w = d / "workflow"
+        ns = lambda **k: argparse.Namespace(tool="links", name="wl", folder=k.get("folder"), group=None, only=None, foreign=k.get("foreign"), seed=5, cap=1.0, claude=k.get("claude"), no_other_maker=k.get("off", False))
+        n1 = hush(wf.tie_, ns(folder=str(f), foreign=str(far), claude=opus, off=True), t / "claude", d)
+        first = list(wf.waiting(w).values())
+        session(t / "claude", "l1", agents(w))
+        n2 = hush(wf.tie_, ns(), t / "claude", d)
+        second = list(wf.waiting(w).values())
+        session(t / "claude", "l2", agents(w))
+        out = go(wf.tie_, ns(), t / "claude", d)
+        plan = json.loads((d / "plan.json").read_text())
+        say((n1, n2) == (1, 1) and "Nothing is waiting" in out and [x["step"] for x in first + second] == ["sort", "check"] and {x["model"] for x in first + second} == {opus} and len(seen) == n
+            and (links.JUDGE, links.CHECK) == (flow.WRITER, flow.CHECKER),
+            "by workflow, a tool that ties records goes one reader further each round, every Claude reader the one model named, and no paid call is made")
+        st = Store(f / "store")
+        say(names("wl") == names("n") and all(json.loads(p.read_text())["id"] in st.records for p in (d / "kept").glob("*.json")) and "links kept: %d" % len(names("wl")) in out
+            and "the other maker: not asked" in out, "what the two readers let stand is kept as after a paid run, and the status is the tool's own")
+        say(plan["by"]["tool"] == "links" and plan["by"]["claude_model"] == opus and plan["models"]["judge"][0] == plan["models"]["check"][0] == opus and plan["by"]["others"] == plan["others"]
+            and uses.left_out(plan) and plan["by"]["claude"].startswith("a workflow agent"), "the plan says it was read by workflow agents, on which model, and that the other maker was not asked")
+        mine, theirs = {p.name for p in (d / "answers").glob("*.json")}, {p.name for p in (w / "answers").glob("*.json")}
+        say(len(mine) == len(theirs) == 2 and not mine & theirs and all(set(json.loads((d / "answers" / x).read_text())) == {"object"} for x in mine)
+            and all("text" in json.loads((w / "answers" / x).read_text()) for x in theirs) and (w / "rounds" / "002.js").exists() and not (d / "rounds").exists() and not (d / "asks").exists(),
+            "the calls, the agents' answers and the scripts are kept beside what the tool keeps, and apart from it")
+        lines = [json.loads(x) for x in (d / "attempts.jsonl").read_text().splitlines()]
+        say([r["event"] for r in lines] == ["start", "end", "start", "end"] and all(r.get("cost", 0.0) == 0.0 for r in lines), "each call is logged before it is sent and again when it is answered, and costs nothing")
+        refused = []
+        for other_plan in (ns(claude=flow.FABLE[0]), argparse.Namespace(**{**vars(ns()), "tool": "stakes"})):
+            try:
+                hush(wf.tie_, other_plan, t / "claude", d)
+            except SystemExit as e:
+                refused.append(str(e))
+        say(len(refused) == 2 and "planned with" in refused[0] and "not a run of stakes" in refused[1], "a run keeps the model and the tool it was planned with")
     finally:
         flow.ask = real_ask
 
@@ -1117,6 +1225,10 @@ with tempfile.TemporaryDirectory() as t:                 # what a plan said befo
             "a reader is never shown a record's id, and the last reader is from another maker")
         go(stakes.run, a, t / "runs" / "s", f)
         say(len(asked) == 5, "run again, nothing is asked twice")
+        out3 = go(stakes.run, argparse.Namespace(name="s3", folder=str(f), only=None, foreign=str(far), seed=3, cap=1.0, no_other_maker=True), t / "runs" / "s3", f)
+        say([s for s, _, _ in asked[5:]] == ["rules", "check", "check+"] and sorted(json.loads(p.read_text())["clause"] for p in (t / "runs" / "s3" / "kept").glob("*.json")) == ["G1", "G2", "G3", "G4"]
+            and "shown to the check 1 times, and refused 1" in out3 and "the other maker: not asked: a person left the other maker's read out of this run" in out3 and "shown to the other maker" not in out3,
+            "with the other maker left out by a person, a comparison is kept on two readers, and a turned one is shown to the check alone")
         with contextlib.redirect_stdout(io.StringIO()) as o:
             stakes.listing(f)
         sealed = {x.split("\t")[1]: x.split("\t")[4:6] for x in (f / "sealed.tsv").read_text().splitlines()[1:]}
@@ -1130,6 +1242,20 @@ with tempfile.TemporaryDirectory() as t:                 # what a plan said befo
             "an experiment with all seven things can be banked: sealed on its branch, its task named, its rules, its answer, its numbers and their file's digest, its commit and command, its times")
         say(no == 1 and "%s: lacks sealed, serves, rules, answer, numbers, rerun, times" % e["id"] in o and "x/ALPHA1_AMEND1.md" in table[e["id"]][10] and "no mark of: answers" in table[e["id"]][12],
             "one that lacks any is refused, and each thing it lacks is named")
+        blk = ("# GAMMA-3\n\n## The stake block\n\n```\ntask: T7\nexperiment: gamma3\nrule.DRIFT.answers: DRIFT-NOT-READ | DRIFT-LOW | DRIFT-HIGH (over the bar)\n"
+               "rule.HEAT.answers: HEAT-NOT-READ | HEAT-STEADY | HEAT-RISES\nexpected: DRIFT-LOW; HEAT-STEADY\nchance.DRIFT-NOT-READ: 0.1\nchance.DRIFT-LOW: 0.7\n"
+               "chance.DRIFT-HIGH: 0.2\nchance.HEAT-*: missing: nobody gave one\nruns: 3\nrerun: python3 run.py\nfrozen at: at freeze\n```\n\nThe rest of the plan.\n")
+        sb = bank.block(blk)
+        got = bank.by_block(sb, "# GAMMA-3: the read\n\n```\nrule.DRIFT: DRIFT-LOW\nrule.HEAT.night: HEAT-STEADY\nrule.HEAT.day: HEAT-STEADY\n```\n")
+        say(bank.block(stake) is None and bank.block(beta) is None and sb["task"] == "T7" and all(v[0] for v in got.values()) and "2 rules with 6 answers" in got["rules"][1],
+            "a stake block is read where a plan has one: its task, each rule's answers with a chance or the reason there is none, its runs, and the report's answer for each rule")
+        got = bank.by_block(sb, "rule.DRIFT: DRIFT-FINE\n")
+        say(got["answer"] == (False, "no answer named for: HEAT; an answer the stake does not list: DRIFT: DRIFT-FINE"),
+            "a report that leaves a rule out, or answers in a word the stake never listed, is refused, and each is named")
+        got = bank.by_block(bank.block(blk.replace("chance.DRIFT-HIGH: 0.2\n", "").replace("runs: 3\n", "")), "")
+        say(got["rules"] == (False, "no chance for: DRIFT-HIGH; no runs"), "a block that gives one answer no chance, or no runs, is refused, and each is named")
+        per = bank.block("```\ntask: T8\nrule.A.answers: A-NOT-READ | A-YES | A-NO\nrule.A.expected: A-YES\nrule.*.chance: missing: no chances on this lane\nruns: 3\nfrozen_at: the freeze commit\n```\n")
+        say(bank.by_block(per, "rule.A: A-NO\n")["rules"][0] and bank.by_block(per, "rule.A: A-NO\n")["answer"][0], "the form that gives expected and chance for each rule is read too")
         import again, shutil                              # the second look: what a later reader refused goes back to the report
         f2 = f.parent / "bench2"
         shutil.copytree(f, f2)

@@ -4,6 +4,7 @@
     links.py list FOLDER                           code only: the pairs that would be shown, in pairs.tsv
     links.py price FOLDER                          what a run would cost. No call is made
     links.py run NAME FOLDER --cap DOLLARS         judge, check, and let another maker read what was kept
+                              [--no-other-maker]   a person's decision: the third reader is not asked
     links.py status NAME
 
 FOLDER is a source's folder under fields/, with what gather.py listed and a store of statements.
@@ -30,6 +31,10 @@ pair is never written. It is plainly about two things, so the count is a floor: 
 
 What is weak. Shared words choose the pairs, so two statements that say the same thing in different words are never shown.
 A link says two statements are tied in this way. It never says either is true. "Rests on" is never a link: it is a ground.
+
+With --no-other-maker the reader from another maker is not asked. That is a person's decision about a run. The plan keeps it with
+the day it was given, and it holds for the rest of the run. A tie is then kept when the first reader and the check let it stand:
+two readers of one maker. A reader that is not asked is not a reader that gave no answer, and refuses nothing. status says so.
 """
 import argparse, collections, csv, hashlib, json, random, sys
 from pathlib import Path
@@ -38,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flow
 from path import Ranker
 from store import Store
-from uses import AUTHOR, asker, each, owner, statements, words
+from uses import AUTHOR, asker, each, later, leave_out, owner, plan_of, statements, told, words
 
 JUDGE, CHECK, OUTSIDE = flow.WRITER, flow.CHECKER, flow.ASTRA
 NEAR, LOT, PLANTS = 3, 25, 2            # statements of other experiments paired with each one; pairs in one call; planted in each lot
@@ -130,6 +135,7 @@ def run(a, d, folder):
     now = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     if now != p["links"] and now not in p.get("again", []):
         p.setdefault("again", []).append(now)             # the code has changed since this run began: the plan says so
+    leave_out(p, a)
     plan.write_text(json.dumps(p, indent=1) + "\n", encoding="utf-8")
     folder = Path(p["folder"])
     real, planted, lots, recs = pairs(folder, p["foreign"], p["seed"])
@@ -142,7 +148,7 @@ def run(a, d, folder):
         ties = collections.OrderedDict((t["label"], t) for t in (o or {}).get("ties", []) if t.get("label") in lot and t.get("relation") in RELATIONS and t.get("way") in ("a_to_b", "b_to_a"))
         fake = {l for l, x in lot.items() if x[1] in planted}
         why, ran, caught = {}, [], collections.defaultdict(list)
-        for step, model in (("check", CHECK), ("outside", OUTSIDE)):
+        for step, model in later(p, CHECK, OUTSIDE):
             left = collections.OrderedDict((l, t) for l, t in ties.items() if l not in why and l not in fake)
             if not left:
                 break
@@ -186,7 +192,7 @@ def run(a, d, folder):
 
 
 def status(d):
-    out = json.loads((d / "ties.json").read_text(encoding="utf-8"))
+    out, p = json.loads((d / "ties.json").read_text(encoding="utf-8")), plan_of(d)
     log = [json.loads(x) for x in (d / "attempts.jsonl").read_text(encoding="utf-8").splitlines()] if (d / "attempts.jsonl").exists() else []
     real, fake = [x for x in out if not x["planted"]], [x for x in out if x["planted"]]
     kept = [x for x in real if x["tied"] and not x["refused_by"]]
@@ -196,6 +202,9 @@ def status(d):
         sum(bool(x["tied"] and x["refused_by"]) for x in real), sum(x["refused_by"] == "check" for x in real), sum(x["refused_by"] == "outside" for x in real)))
     print("planted pairs: %d. Tied by the first reader: %d" % (len(fake), sum(x["tied"] for x in fake)))
     for step, who in (("check", "the check"), ("outside", "the other maker")):
+        if told(p, step, who):
+            print(told(p, step, who))
+            continue
         n = [x for x in fake if step in x.get("shown_to", [])]
         print("  shown to %s as ties: %d, refused: %d" % (who, len(n), sum(step in x["caught_by"] for x in n)))
     starts, ends = {x["call"] for x in log if x.get("event") == "start"}, {x["call"] for x in log if x.get("event") == "end"}
@@ -221,6 +230,7 @@ def main(argv=None):
         if w == "run":
             q.add_argument("name")
             q.add_argument("--cap", type=float, required=True)
+            q.add_argument("--no-other-maker", action="store_true", help="ask no reader from another maker. A person's decision, kept in the plan")
         q.add_argument("folder")
         q.add_argument("--foreign", help="another field's store, for statements that have nothing to do with these")
         q.add_argument("--seed", type=int, default=0)

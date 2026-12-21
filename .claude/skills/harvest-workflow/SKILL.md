@@ -26,6 +26,8 @@ Whoever typed this has asked for workflows to be run. A round can hold hundreds 
 3. Run step 1 again. Stop when it says that nothing is waiting, and show what it printed.
 
 For conclusions, step 1 is `harness/wf.py conclude STUDY... --cap DOLLARS` the first time, and `harness/wf.py conclude` after that.
+For links, comparisons and uses, step 1 is `harness/wf.py tie TOOL NAME FOLDER --foreign STORE` the first time, with TOOL one of
+`links`, `stakes` or `uses`, and `harness/wf.py tie TOOL NAME` after that. What it keeps is the tool's own, as after a paid run.
 
 ## Rules
 

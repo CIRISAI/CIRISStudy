@@ -4,6 +4,7 @@
     uses.py list FOLDER [GROUP]                          code only: the statements each question is tried against, and why
     uses.py price FOLDER [GROUP]                         what a run would cost. No call is made
     uses.py run NAME FOLDER [GROUP] --cap DOLLARS        judge, check, and let another maker read what was kept
+                                    [--no-other-maker]   a person's decision: the third reader is not asked
     uses.py status NAME
 
 FOLDER is a source's folder under fields/, with what gather.py, survey.py and path.py wrote, and a store of statements.
@@ -26,8 +27,12 @@ about something else, so the count is a floor. It says the readers were awake, a
 A `use` says a statement bears on a question. It never says the statement is true, and never that a question is answered.
 
 Every `use` written here is pending, and stays so until a signed method exists for it to come under: the format asks for one.
+
+With --no-other-maker the reader from another maker is not asked. That is a person's decision about a run. The plan keeps it with
+the day it was given, and it holds for the rest of the run. A tie is then kept when the first reader and the check let it stand:
+two readers of one maker. A reader that is not asked is not a reader that gave no answer, and refuses nothing. status says so.
 """
-import argparse, collections, csv, hashlib, json, random, re, sys
+import argparse, collections, csv, hashlib, json, random, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -41,6 +46,7 @@ ROLES = ["premise", "test", "limit", "lesson", "background"]
 MOST, WORDS, PLANTS, LOT = 60, 12, 3, 40        # most statements tried for a question; of them by shared words; planted; statements in one call
 AUTHOR = "CIRISStudy harness"
 STOCK = {"role": "background", "why": "It is about the same object as the question."}       # the reason given for a planted tie
+NOT_ASKED = "not asked: a person left the other maker's read out of this run, on %s"
 
 SORT = """You sort findings under the questions of a research plan. You are given one question, in the plan's own words, and a list of statements found earlier. Each statement was written from a finished report and checked against it. For each statement decide whether it bears on the question, and how:
 
@@ -91,6 +97,33 @@ def fits(o, s):
     if s.get("type") == "array":
         return isinstance(o, list) and all(fits(x, s.get("items", {})) for x in o)
     return True
+
+
+def left_out(p):
+    """Whether a person left the other maker's reader out of a run. Its plan says so, with the day."""
+    return str(p.get("others", "")).startswith("not asked")
+
+
+def leave_out(p, a):
+    """Write a person's decision to leave the other maker out into the plan. Once written it holds for the rest of the run."""
+    if getattr(a, "no_other_maker", False) and not left_out(p):
+        p["others"] = NOT_ASKED % time.strftime("%Y-%m-%d")
+    return p
+
+
+def later(p, check, outside):
+    """The readers after the first, in order: a fresh check, then another maker. The check alone, where a person left the other out."""
+    return (("check", check),) if left_out(p) else (("check", check), ("outside", outside))
+
+
+def plan_of(d):
+    f = d / "plan.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def told(p, step, who):
+    """One line of status for a later reader that was left out, or None for one that was asked."""
+    return "  %s: %s. What is kept was let stand by two readers of one maker" % (who, p["others"]) if step == "outside" and left_out(p) else None
 
 
 def asker(d, log):
@@ -222,6 +255,7 @@ def run(a, d, folder):
     now = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     if now != p["uses"] and now not in p.get("again", []):
         p.setdefault("again", []).append(now)             # the code has changed since this run began: the plan says so
+    leave_out(p, a)
     plan.write_text(json.dumps(p, indent=1) + "\n", encoding="utf-8")
     folder = Path(p["folder"])
     T, qs, planted, recs, kept = tries(folder, p["group"], p["foreign"], p["seed"])
@@ -236,7 +270,7 @@ def run(a, d, folder):
             ties = collections.OrderedDict((t["label"], t) for t in (o or {}).get("ties", []) if t.get("label") in lab and t.get("role") in ROLES)
             fake = {l for l, i in lab.items() if i in planted}
             why, ran, caught = {}, [], collections.defaultdict(list)
-            for step, model in (("check", CHECK), ("outside", OUTSIDE)):
+            for step, model in later(p, CHECK, OUTSIDE):
                 left = collections.OrderedDict((l, t) for l, t in ties.items() if l not in why and l not in fake)
                 if not left:
                     break
@@ -282,7 +316,7 @@ def run(a, d, folder):
 
 
 def status(d):
-    out = json.loads((d / "ties.json").read_text(encoding="utf-8"))
+    out, p = json.loads((d / "ties.json").read_text(encoding="utf-8")), plan_of(d)
     log = [json.loads(x) for x in (d / "attempts.jsonl").read_text(encoding="utf-8").splitlines()] if (d / "attempts.jsonl").exists() else []
     real, fake = [x for x in out if not x["planted"]], [x for x in out if x["planted"]]
     kept = [x for x in real if x["tied"] and not x["refused_by"]]
@@ -293,6 +327,9 @@ def status(d):
         sum(bool(x["tied"] and x["refused_by"]) for x in real), sum(x["refused_by"] == "check" for x in real), sum(x["refused_by"] == "outside" for x in real)))
     print("planted: %d. Tied by the first reader: %d" % (len(fake), sum(x["tied"] for x in fake)))
     for step, who in (("check", "the check"), ("outside", "the other maker")):
+        if told(p, step, who):
+            print(told(p, step, who))
+            continue
         n = [x for x in fake if step in x.get("shown_to", [])]
         print("  shown to %s as ties: %d, refused: %d" % (who, len(n), sum(step in x["caught_by"] for x in n)))
     starts, ends = {x["call"] for x in log if x.get("event") == "start"}, {x["call"] for x in log if x.get("event") == "end"}
@@ -319,6 +356,7 @@ def main(argv=None):
         if w == "run":
             q.add_argument("name")
             q.add_argument("--cap", type=float, required=True)
+            q.add_argument("--no-other-maker", action="store_true", help="ask no reader from another maker. A person's decision, kept in the plan")
         q.add_argument("folder")
         q.add_argument("group", nargs="?")
         q.add_argument("--foreign", help="another field's store, for statements that bear on nothing here")

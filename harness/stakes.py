@@ -4,6 +4,7 @@
     stakes.py list FOLDER                                 code only: each run's plans, and whether each was on record before its report
     stakes.py price FOLDER [--only IDS]                   what a run would cost. No call is made
     stakes.py run NAME FOLDER --cap DOLLARS [--only IDS]  find the rules, check them, and let another maker read what was kept
+                                     [--no-other-maker]   a person's decision: the third reader is not asked
     stakes.py status NAME
 
 FOLDER is a source's folder under fields/, with what gather.py listed and a store of statements.
@@ -35,6 +36,10 @@ What is weak. "On record before" is about the repository's history, and says not
 that was deleted takes its order with it. A rule reworded after its result counts as `unknown`, though an earlier wording may
 have been sealed. A model reads only the plan as it stands now, so a rule that was taken out is not seen. A comparison says a result met or missed a rule. It never says the
 statement is true.
+
+With --no-other-maker the reader from another maker is not asked. That is a person's decision about a run. The plan keeps it with
+the day it was given, and it holds for the rest of the run. A comparison is then kept when the first reader and the check let it stand:
+two readers of one maker. A reader that is not asked is not a reader that gave no answer, and refuses nothing. status says so.
 """
 import argparse, collections, csv, hashlib, json, random, re, subprocess, sys
 from decimal import Decimal, InvalidOperation
@@ -43,7 +48,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flow
 from store import Store, study
-from uses import AUTHOR, asker, each, owner, statements
+from uses import AUTHOR, asker, each, later, leave_out, owner, plan_of, statements, told
 
 FIND, CHECK, OUTSIDE = flow.WRITER, flow.CHECKER, flow.ASTRA
 PLANTS, FLIP, CUT = 2, 4, 300000        # statements planted in each experiment; one experiment in this many gets a turned comparison; most characters of plans shown
@@ -261,8 +266,8 @@ def shown(c, recs, planted, match=None):
         ". The report's word: " + c["verdict"] if c["verdict"] else "", ". Why: " + c["why"] if c["why"] else "")
 
 
-def read_one(ask, i, w, recs, planted):
-    """One experiment: its rules, what the two later readers refused, and the planted mistakes each met."""
+def read_one(ask, i, w, recs, planted, readers=None):
+    """One experiment: its rules, what the later readers refused, and the planted mistakes each met."""
     plans, sts = material(w, recs, planted)
     o = ask(i, "rules", FIND, RULES, plans + "\n\n" + sts, FOUND)
     out = {"experiment": i, "silent": o is None, "rules": [], "dropped": 0, "turned": None}
@@ -282,7 +287,7 @@ def read_one(ask, i, w, recs, planted):
     turned = random.Random("turn %s" % i).choice(can) if w["turn"] and can else None
     if turned:
         out["turned"] = {"label": turned["label"], "shown_to": [], "caught_by": []}
-    for step, model in (("check", CHECK), ("outside", OUTSIDE)):
+    for step, model in readers or (("check", CHECK), ("outside", OUTSIDE)):
         left = [c for c in cs if not c["refused_by"]]
         if not left:
             break
@@ -345,11 +350,12 @@ def run(a, d, folder):
     now = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     if now != p["stakes"] and now not in p.get("again", []):
         p.setdefault("again", []).append(now)             # the code has changed since this run began: the plan says so
+    leave_out(p, a)
     plan.write_text(json.dumps(p, indent=1) + "\n", encoding="utf-8")
     folder = Path(p["folder"])
     h, recs, planted, W = work(folder, set(p["only"]) if p["only"] else None, p["foreign"], p["seed"])
     ask = asker(d, flow.Log(d, a.cap))
-    got, stop = each(list(W), lambda i: read_one(ask, i, W[i], recs, planted))
+    got, stop = each(list(W), lambda i: read_one(ask, i, W[i], recs, planted, later(p, CHECK, OUTSIDE)))
     got = [g for g in got if g]
     (d / "comparisons.json").write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     if stop:
@@ -389,7 +395,7 @@ def run(a, d, folder):
 
 
 def status(d):
-    got = json.loads((d / "comparisons.json").read_text(encoding="utf-8"))
+    got, p = json.loads((d / "comparisons.json").read_text(encoding="utf-8")), plan_of(d)
     log = [json.loads(x) for x in (d / "attempts.jsonl").read_text(encoding="utf-8").splitlines()] if (d / "attempts.jsonl").exists() else []
     rules = [c for g in got for c in g["rules"]]
     tied = [c for c in rules if c["statement"] and c["state"] and not c["planted"]]
@@ -407,7 +413,7 @@ def status(d):
     print("planted statements: a rule was tied to one %d times" % sum(c["planted"] for c in rules))
     t = [g["turned"] for g in got if g["turned"]]
     for step, who in (("check", "the check"), ("outside", "the other maker")):
-        print("  a comparison turned round was shown to %s %d times, and refused %d" % (who, sum(step in x["shown_to"] for x in t), sum(step in x["caught_by"] for x in t)))
+        print(told(p, step, who) or "  a comparison turned round was shown to %s %d times, and refused %d" % (who, sum(step in x["shown_to"] for x in t), sum(step in x["caught_by"] for x in t)))
     starts, ends = {x["call"] for x in log if x.get("event") == "start"}, {x["call"] for x in log if x.get("event") == "end"}
     print("spent $%.3f; calls that never came back: %d" % (sum(x.get("cost", 0) for x in log), len(starts - ends)))
     return 0
@@ -467,6 +473,7 @@ def main(argv=None):
         if w == "run":
             q.add_argument("name")
             q.add_argument("--cap", type=float, required=True)
+            q.add_argument("--no-other-maker", action="store_true", help="ask no reader from another maker. A person's decision, kept in the plan")
         q.add_argument("folder")
         q.add_argument("--only", nargs="+")
         q.add_argument("--foreign", help="another field's store, for statements that are not this experiment's")
