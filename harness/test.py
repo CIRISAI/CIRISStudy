@@ -1305,6 +1305,41 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements of d
             say(len(refused) == 6 and "not the link the decision names" in refused[0] and "nothing is written" in refused[1] and "needs a relation" in refused[2] and "already has" in refused[3]
                 and "says something else" in refused[4] and "only a corrects link" in refused[5] and Store(f / "store").bytes == kept_as and len(events()) == n_events,
                 "a decision that names another link, a link that is not there, a mend that mends nothing, a mend onto a link that says something else or a count on a link that has none is refused, and nothing is written")
+            lead = "the lead, who took one reading's advice"
+            dec["links"][k3["id"]] = {"do": "stand", **ends(k3), "why": "the record does not carry the correction", "settled_by": lead}
+            put({**dec, "then": "the lead settled what waited"})
+            hush(retie.run, "n", True)
+            ev, st = {e["row"]: e["decision"] for e in events()}, Store(f / "store")
+            say(ev[k3["id"]] == {"do": "stand", "by": lead, "record": digest(st.bytes[k3["id"]])} and ev[k1["id"]]["by"] == "a person"
+                and [(r["id"], how) for r, how in retie.against(f)[0]["a.s1"]] == [(k3["id"], retie.READ["stand"] + "; a person settled it")]
+                and "corrects by c.s1: read against its reports, and it stands; a person settled it" in go(retie.main, ["against", str(f)]),
+                "a link that a person settled is logged under that person's name, and the list of links that count says a person settled it")
+            k7 = links.record({"a": "b.s2", "b": "a.s2", "way": "a_to_b", "relation": "corrects", "because": "Below ten degrees the old gauge reads low."})
+            add = {"do": "add", "from": "b.s2", "to": "a.s2", "relation": "corrects", "because": k7["because"], "why": "no reader was shown the pair", "settled_by": lead}
+            dec["links"][k7["id"]] = add
+            put(dec)
+            out = go(retie.run, "n", False)
+            say("add 1" in out and "%s no run proposed it, and it is written" % k7["id"] in out and "1 links to write, 1 decisions to log" in out and k7["id"] not in Store(f / "store").bytes,
+                "a link that no run proposed is listed under the id it will have, and checking it writes nothing")
+            hush(retie.run, "n", True)
+            ev, st = {e["row"]: e["decision"] for e in events()}, Store(f / "store")
+            say(st.records[k7["id"]] == k7 and st.check() == [] and ev[k7["id"]] == {"do": "add", "by": lead, "record": digest(st.bytes[k7["id"]])}
+                and [(r["id"], how) for r, how in retie.against(f)[0]["a.s2"]] == [(k7["id"], retie.READ["add"] + "; a person settled it")] and k7["id"] not in retie.taken(f)
+                and "0 links written, 0 decisions logged" in go(retie.run, "n", True),
+                "the added link is written once, under a person's name, and counts as its relation says")
+            refused, kept_as, n_events = [], Store(f / "store").bytes, len(events())
+            for wrong in ({"b.s2.corrects.0000000000": add}, {k7["id"]: {k: v for k, v in add.items() if k != "settled_by"}},
+                          {links.record({"a": "x.s9", "b": "a.s2", "way": "a_to_b", "relation": "corrects", "because": "x"})["id"]: {**add, "from": "x.s9"}},
+                          {k6["id"]: {**add, "from": "b.s1", "to": "a.s1", "relation": "qualifies", "because": "It holds in winter only."}},
+                          {k3["id"]: {"do": "wait", **ends(k3), "why": "two readings differ", "settled_by": lead}}):
+                put({**dec, "links": wrong})
+                try:
+                    hush(retie.run, "n", True)
+                except SystemExit as e:
+                    refused.append(str(e))
+            say(len(refused) == 5 and "under the id it will have" in refused[0] and "takes a person's word" in refused[1] and "is not a statement in the store" in refused[2]
+                and "says something else" in refused[3] and "a link that waits is not settled" in refused[4] and Store(f / "store").bytes == kept_as and len(events()) == n_events,
+                "an added link under another id, with no person named, from a statement the store does not hold or onto a link that says something else is refused. So is a name on a link that waits")
         finally:
             retie.HERE = home
     finally:

@@ -207,7 +207,7 @@ def status(d):
     done = collections.Counter(v.get("do") for v in decided(d).values())
     if done:
         print("decided after the run, in decided.json: %s. The links kept are counted as the readers left them: retie.py says what a decision does" % (
-            ", ".join("%s %d" % (k, done[k]) for k in ("stand", "mend", "withdraw", "wait") if done[k])))
+            ", ".join("%s %d" % (k, done[k]) for k in ("stand", "mend", "withdraw", "wait", "add") if done[k])))
     print("ties refused, for a person to look at: %d (by the check %d, by the other maker %d)" % (
         sum(bool(x["tied"] and x["refused_by"]) for x in real), sum(x["refused_by"] == "check" for x in real), sum(x["refused_by"] == "outside" for x in real)))
     print("planted pairs: %d. Tied by the first reader: %d" % (len(fake), sum(x["tied"] for x in fake)))

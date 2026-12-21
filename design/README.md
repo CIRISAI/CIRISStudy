@@ -17,5 +17,5 @@ Written here, and not copied:
 - [`REVIEW-2026-12-21.md`](REVIEW-2026-12-21.md): a review of the CIRISOntology and RATCHET records, written as advice for
   the research lead, with the lead's decisions of that day at its head.
 - [`LINKS-2026-12-21.md`](LINKS-2026-12-21.md): the 69 links that count against a record, read a second time against
-  their reports. What was decided where the two readings agree, the five links where they differ, and what is left for
-  the lead. `harness/retie.py` puts the decisions on record.
+  their reports. What was decided where the two readings agree, the five links where they differ, CIRISHolon's 13 read
+  once, and what the lead's word then did to the 16 that waited. `harness/retie.py` puts the decisions on record.

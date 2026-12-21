@@ -2,6 +2,7 @@
  "by": "A reader in a Claude Code session on 2026-12-21, at the research lead's word to read each link against its reports and act. A link is mended or withdrawn only where this reading and the review of 2026-12-21 come to the same thing. Both readers are models of one maker, and this one had seen the review's advice.",
  "on": "2026-12-21",
  "basis": "Both statements of each link, and the reports they were written from: CIRISOntology at 16273e22 and RATCHET at 8e3ae80b. The earlier advice is in design/REVIEW-2026-12-21.md, and the reading of every link is in design/LINKS-2026-12-21.md.",
+ "then": "On 2026-12-21 the research lead took this reading's advice on every link that waited: 5 in the stores of CIRISOntology and RATCHET, and 11 in the CIRISHolon store. One word was given for all 16, with no reason for each. Each of those entries names the lead in settled_by. design/LINKS-2026-12-21.md, section 9, is the account.",
  "links": {
   "claims_registry.m4_battery.review_v2.24.2.pain_iris_ca5a.s6_2.contradicts.12df3fcb04": {
    "do": "withdraw",
@@ -13,16 +14,19 @@
    "row": "contradiction 2 of the review's table"
   },
   "claims_registry.m4_battery.review_v3.0.1.s4_2.contradicts.12df3fcb04": {
-   "do": "wait",
+   "do": "mend",
    "from": "claims_registry.m4_battery.review_v3.0.1.s4_2",
    "to": "claims_registry.m4_battery.ctxflow.pending_action.s6",
    "was": "contradicts",
+   "relation": "qualifies",
+   "because": "The model's P4a result is for the verb line, for the judges G and F, and the same table's row P4c says the wording for IRIS-F misses the answers slot. The veto on g3-rv-004 a week later is IRIS-F's, on answers and attribution. It shows how far P4a holds, in the part P4c had named.",
    "why": "The two readings differ. P4a is the model's result for the ACTION UNDER REVIEW line, for G and F. The same table's P4c says the wording for IRIS-F misses its answers slot. The veto in v3.0.1 (g3-rv-004) is IRIS-F's, on answers and attribution, which the report calls the class of act vetoes read on v3.0.0. So the later run shows how far P4a holds, in the part P4c had named.",
    "readings": {
     "this": "mend to qualifies",
     "review": "keep contradicts, with a note"
    },
-   "row": "contradiction 3 of the review's table"
+   "row": "contradiction 3 of the review's table",
+   "settled_by": "The research lead, on 2026-12-21, taking this reading's advice. One word was given for all 16 links that waited."
   },
   "claims_registry.m4_battery.review_v3.0.2.s3_4.contradicts.a4d250b892": {
    "do": "mend",
@@ -73,16 +77,19 @@
    "row": "contradiction 7 of the review's table"
   },
   "torque.review.stats.s13.contradicts.6e065b7cae": {
-   "do": "wait",
+   "do": "mend",
    "from": "torque.review.stats.s13",
    "to": "torque.review.design.s9",
    "was": "contradicts",
+   "relation": "qualifies",
+   "because": "The builder does emit the raw label, and cm_test's polarity is reversed, as design.md#9 found. stats.md F13 says how far that reaches: the named scorer's label map is category-aware and the arcs carry the category on every question, so the reversed polarity is handled there.",
    "why": "The two readings differ on what is corrected. stats.md F13 is headed 'Correction to design.md#9', and what it corrects is the severity: 'this one can flip the sign'. That is the statement design.s9_2. This link points at design.s9, whose facts stand: the builder does emit the raw label. For this pair the scorer's category-aware map says how far the hazard reaches. No reader was shown the pair of stats.s13 and design.s9_2, so no link between them is on record.",
    "readings": {
     "this": "mend to qualifies; the correction belongs on design.s9_2",
     "review": "mend to corrects"
    },
-   "row": "contradiction 8 of the review's table"
+   "row": "contradiction 8 of the review's table",
+   "settled_by": "The research lead, on 2026-12-21, taking this reading's advice. One word was given for all 16 links that waited."
   },
   "torque.review.stats.s13.corrects.0638166b62": {
    "do": "withdraw",
@@ -92,6 +99,16 @@
    "why": "Different defects. stats.md F13 is about the scorer's label map, which is category-aware. The polarity defect in adversarial.md (attack 3) is the JSON path of normalize_response(), which hardcodes the commonsense label before that map is applied. F13 does not check it.",
    "review": "withdraw",
    "row": "correction 30 of the review's table"
+  },
+  "torque.review.stats.s13.corrects.7a5cd6f866": {
+   "do": "add",
+   "from": "torque.review.stats.s13",
+   "to": "torque.review.design.s9_2",
+   "relation": "corrects",
+   "because": "stats.md F13 is headed 'Correction to design.md#9'. design.md#9 rates the raw label as able to flip the sign of the headline result. On the named scorer it does not: the label map is category-aware, and all four polarities check out against the CSVs. F13 puts the exposure in the reimplementation of the scorer.",
+   "why": "No run proposed this link: no reader was shown the pair. Both readings of contradiction 8 found that stats.md F13 corrects design.md#9, and this reading found that what it corrects is the severity, 'this one can flip the sign of the headline result', which is this statement. design.md has one commit, six minutes before stats.md, and still says the polarity 'can flip the headline sign'. So the target does not carry the correction, and the link counts against it.",
+   "row": "contradiction 8 of the review's table: the link no run proposed",
+   "settled_by": "The research lead, on 2026-12-21, taking this reading's advice. One word was given for all 16 links that waited."
   }
  }
 }

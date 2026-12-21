@@ -21,6 +21,13 @@ runs/NAME/decided.json, by link id:
     wait       two readings differ, or one is unsure, or one reading stands alone and would change what counts. The link
                stays as it is, for a person. "advice" may hold what that reading would decide, as a decision of one of
                the three kinds above. It changes nothing until a person puts it in the decision's place
+    add        a link that no run proposed, found by reading the reports. It is listed under the id it will have, with
+               "relation" and "because", and is written to the store. No reader of a run was shown the pair, so it takes
+               a person's word
+
+"by" at the top says who decided. "settled_by" on an entry names the person who settled a link that waited, or who gave the
+word for a link that was added. The log keeps that name for the link in place of the file's "by", and the list of links
+that count says a person settled it. "then" at the top says in words what was decided after the file was first written.
 
 The words are again.py's. again.py looks again at what a reader refused, and never touches a record a run kept. Neither
 does this. No record is changed and none is removed: "A record that was taken back is taken back by a signed row, and the
@@ -48,10 +55,16 @@ import links
 from store import Store, digest
 
 HERE = Path(__file__).resolve().parent
-DO = ("stand", "mend", "withdraw", "wait")
+DO = ("stand", "mend", "withdraw", "wait", "add")
 AGAINST = ("contradicts", "corrects")
 READ = {"stand": "read against its reports, and it stands", "wait": "read against its reports, and it waits for a person",
-        "mend": "written by a decision, from a reading of its reports", None: "no decision on record"}
+        "mend": "written by a decision, from a reading of its reports", "add": "written by a decision, from a reading of its reports",
+        None: "no decision on record"}
+
+
+def how(x):
+    """How a link that counts was read, in the words the list and the page use."""
+    return READ[x.get("do")] + ("; a person settled it" if x.get("settled_by") else "")
 
 
 def folder_of(p):
@@ -81,15 +94,23 @@ def read(d):
         raise SystemExit("%s has no decided.json" % d.name)
     x = json.loads(f.read_text(encoding="utf-8"))
     bad = [k for k in ("by", "on", "basis", "links") if not x.get(k)]
+    if not isinstance(x.get("then", ""), str):
+        bad.append("then says in words what was decided after")
     for i, v in x.get("links", {}).items():
         if v.get("do") not in DO or not v.get("why") or not v.get("from") or not v.get("to"):
             bad.append("%s: needs do (%s), from, to and why" % (i, ", ".join(DO)))
-        elif v["do"] == "mend" and (v.get("relation") not in links.RELATIONS or not v.get("because")):
-            bad.append("%s: a mended link needs a relation (%s) and a because" % (i, ", ".join(links.RELATIONS)))
+        elif v["do"] in ("mend", "add") and (v.get("relation") not in links.RELATIONS or not v.get("because")):
+            bad.append("%s: a link that is mended or added needs a relation (%s) and a because" % (i, ", ".join(links.RELATIONS)))
         elif v["do"] == "mend" and links.record(as_tie(v))["id"] == i:
             bad.append("%s: mended to the relation it already has" % i)
-        elif "counts" in v and (v["do"] not in ("stand", "mend") or not isinstance(v["counts"], bool)):
-            bad.append("%s: only a link that stands or is mended says whether it counts, with true or false" % i)
+        elif v["do"] == "add" and links.record(as_tie(v))["id"] != i:
+            bad.append("%s: an added link is listed under the id it will have, %s" % (i, links.record(as_tie(v))["id"]))
+        elif v["do"] == "add" and not v.get("settled_by"):
+            bad.append("%s: an added link takes a person's word, named in settled_by" % i)
+        elif "counts" in v and (v["do"] not in ("stand", "mend", "add") or not isinstance(v["counts"], bool)):
+            bad.append("%s: only a link that stands, is mended or is added says whether it counts, with true or false" % i)
+        if "settled_by" in v and not (isinstance(v["settled_by"], str) and v["settled_by"].strip() and v["do"] != "wait"):
+            bad.append("%s: settled_by names the person who settled a link, and a link that waits is not settled" % i)
         a = v.get("advice")
         if a is not None and (v.get("do") != "wait" or not isinstance(a, dict) or a.get("do") not in ("stand", "mend", "withdraw")
                               or a["do"] == "mend" and (a.get("relation") not in links.RELATIONS or not a.get("because"))
@@ -105,6 +126,17 @@ def plan(x, store):
     out, recs = [], store.records
     for i, v in sorted(x["links"].items()):
         old = recs.get(i)
+        if v["do"] == "add":
+            new = links.record(as_tie(v))
+            if "counts" in v and new["relation"] != "corrects":
+                raise SystemExit("%s: only a corrects link says whether it counts" % i)
+            for end in (v["from"], v["to"]):
+                if recs.get(end, {}).get("type") != "statement":
+                    raise SystemExit("%s: %s is not a statement in the store" % (i, end))
+            if store.bytes.get(i, encoded(new)) != encoded(new):
+                raise SystemExit("%s: it is already in the store and says something else" % i)
+            out.append((i, v, "no run proposed it, and it %s" % ("is in the store" if old else "is written"), None if old else new))
+            continue
         if not old:
             out.append((i, v, "IS NOT IN THE STORE", None))
             continue
@@ -125,7 +157,7 @@ def plan(x, store):
 
 def said(v, by, old):
     """A decision as the log keeps it: what was decided, by whom, and the digest of the link it is about."""
-    return {"do": v["do"], "by": by, "record": digest(old), **({"now": links.record(as_tie(v))["id"]} if v["do"] == "mend" else {}),
+    return {"do": v["do"], "by": v.get("settled_by") or by, "record": digest(old), **({"now": links.record(as_tie(v))["id"]} if v["do"] == "mend" else {}),
             **({"counts": v["counts"]} if "counts" in v else {})}
 
 
@@ -156,7 +188,7 @@ def run(name, write):
         raise SystemExit("nothing is written: %s" % ", ".join(lost))
     before, events = logged(d), []
     for i, v, what, new in todo:
-        now = said(v, x["by"], store.bytes[i])
+        now = said(v, x["by"], encoded(links.record(as_tie(v))) if v["do"] == "add" else store.bytes[i])
         if before.get(i) != now:
             events.append({"event": "decision", "row": i, "decision": now})
     n = sum(bool(new) for i, v, what, new in todo)
@@ -207,7 +239,7 @@ def against(folder):
         elif r["relation"] == "corrects" and x.get("counts") is False:
             context.append(r)
         else:
-            out[r["to"].get("record", "")].append((r, READ[x.get("do")]))
+            out[r["to"].get("record", "")].append((r, how(x)))
     return out, context, back
 
 
