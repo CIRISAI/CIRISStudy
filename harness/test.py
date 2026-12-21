@@ -1265,6 +1265,17 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements of d
                 "a corrects that a decision calls historical context does not count against its record")
             say([how for r, how in out["a.s2"]] == [retie.READ["wait"]] and "contradicts by c.s1: read against its reports, and it waits for a person" in shown and not back,
                 "a link that waits for a person still counts, and is listed as waiting")
+            advised, no = {"do": "mend", "relation": "corrects", "because": "The later bench gives the reading as it should have been."}, []
+            for i, a in ((k4["id"], advised), (k4["id"], {"do": "mend", "relation": "corrects"}), (k4["id"], {"do": "wait"}), (k4["id"], {"do": "withdraw", "counts": False}), (k3["id"], {"do": "withdraw"})):
+                put({**dec, "links": {**dec["links"], i: {**dec["links"][i], "advice": a}}})
+                try:
+                    no.append(go(retie.run, "n", False))
+                except SystemExit as e:
+                    no.append("refused: " + str(e))
+            say("stand 1, mend 1, withdraw 1, wait 1" in no[0] and "0 links to write" in no[0] and [how for r, how in retie.against(f)[0]["a.s2"]] == [retie.READ["wait"]]
+                and all(x.startswith("refused: ") and "advice goes with a link that waits" in x for x in no[1:]),
+                "a link that waits can carry what one reading advises, and the advice changes nothing. Advice that is no decision, or on a link that does not wait, is refused")
+            put(dec)
             k5 = links.record({"a": "c.s1", "b": "a.s2", "way": "a_to_b", "relation": "corrects", "because": "The later bench gives the reading as it should have been."})
             dec["links"][k4["id"]] = {"do": "mend", **ends(k4), "relation": "corrects", "because": k5["because"], "why": "it puts the other right"}
             put(dec)

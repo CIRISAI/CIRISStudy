@@ -18,7 +18,9 @@ runs/NAME/decided.json, by link id:
                link is written to the store beside the old one, under the id its relation gives it, and the old one is
                taken back
     withdraw   the two are not tied in any of the relations. The link is taken back
-    wait       two readings differ, or one is unsure. The link stays as it is, for a person
+    wait       two readings differ, or one is unsure, or one reading stands alone and would change what counts. The link
+               stays as it is, for a person. "advice" may hold what that reading would decide, as a decision of one of
+               the three kinds above. It changes nothing until a person puts it in the decision's place
 
 The words are again.py's. again.py looks again at what a reader refused, and never touches a record a run kept. Neither
 does this. No record is changed and none is removed: "A record that was taken back is taken back by a signed row, and the
@@ -88,6 +90,11 @@ def read(d):
             bad.append("%s: mended to the relation it already has" % i)
         elif "counts" in v and (v["do"] not in ("stand", "mend") or not isinstance(v["counts"], bool)):
             bad.append("%s: only a link that stands or is mended says whether it counts, with true or false" % i)
+        a = v.get("advice")
+        if a is not None and (v.get("do") != "wait" or not isinstance(a, dict) or a.get("do") not in ("stand", "mend", "withdraw")
+                              or a["do"] == "mend" and (a.get("relation") not in links.RELATIONS or not a.get("because"))
+                              or "counts" in a and (a["do"] == "withdraw" or not isinstance(a["counts"], bool))):
+            bad.append("%s: advice goes with a link that waits, and is a decision to stand, mend or withdraw, in a decision's form" % i)
     if bad:
         raise SystemExit("%s/decided.json: %s" % (d.name, "; ".join(bad)))
     return x
