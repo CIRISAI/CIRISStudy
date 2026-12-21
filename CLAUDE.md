@@ -155,8 +155,13 @@ Where it stands on 2026-12-21:
 - The two readers here refused much less than on CIRISHolon. The first tied 11% to 32% of the pairs shown, where Sonnet tied
   38%, and the check refused 11% to 16% of those ties, where it refused 49%. With no third reader, 10% to 28% of the pairs shown
   became links, against 10% on CIRISHolon before its second look. The models, the sources and the number of readers all
-  differ, so these counts can't say why. 39 links are contradictions. A review on 2026-12-21 read each against its reports,
-  and 7 stand. On CIRISHolon none stood once both reports were read. None of the review's advice on links is applied.
+  differ, so these counts can't say why. 39 links were kept as contradictions and 30 as corrections. A review on 2026-12-21
+  read each against its reports, and so did a second reading the same day. The two agree on 64, and what they agree on is on
+  record beside each run, in `decided.json`: 21 links mended, 18 taken back, 15 corrections marked as historical context. No
+  link file was changed or removed, so a count has to read the decisions, and `harness/retie.py against` does. 15 links now
+  count against 13 records, and 5 of them wait for the research lead. In the CIRISHolon store 13 links count against 10
+  records. One reader read them: 2 stand, and 11 wait with that reading's advice. Every reading is one maker's.
+  `design/LINKS-2026-12-21.md` is the account.
 - All 1,648 calls, in 12 runs, were answered by the model asked, and none had to be sent again. 167 calls to another maker were
   not made. The agents took in 35.2 million tokens, 2.5 million of them read from a cache, and gave out 1.5 million. Nothing was
   paid.
@@ -164,7 +169,8 @@ Where it stands on 2026-12-21:
   is unchanged.
 
 Open, for the research lead: whether Ontology's split into Models and Nature stands; questions for
-CIRISOntology and RATCHET; when to freeze `ciris/study/0`; and whether the page shows the new stores. It has not been rebuilt.
+CIRISOntology and RATCHET; and when to freeze `ciris/study/0`. The page was rebuilt on 2026-12-21. CIRISOntology is on it as a
+fifth mission, with 16 studies whose questions are drafts. 13 earlier runs are carried from the page data of 2026-12-18.
 
 Counted by code on 2026-12-17, at CIRISHolon `fd430a56` and CIRISOntology `16273e2`:
 
@@ -202,10 +208,12 @@ it to a document. Proposed for the second: no.
 | `harness/bank.py` | says whether an experiment can be banked the day it ends: seven things, looked for by code, and which of them it lacks |
 | `harness/uses.py`, `harness/stakes.py`, `harness/links.py` | write `use`, `comparison` and `link` records from harvested statements. Three readers each, with planted mistakes. Direct calls, paid. `--no-other-maker` leaves the third out, a person's decision kept in the plan |
 | `harness/again.py` | the second look at what a later reader of those three refused. A senior reader answers the objection from the report, the two later readers read again with the report, and what is refused twice waits for a person. Direct calls, paid |
+| `harness/retie.py` | what was decided about a run's links after it ended, and the links that count against a record. Code only |
 | `harness/compare.py` | gives another challenger the statements an earlier run's challenger judged |
 | `harness/wf.py`, `.claude/agents/study-reader.md`, `.claude/skills/harvest-workflow/` | Claude's calls answered by workflow agents in a Claude Code session: `next` for a harvest, `tie` for uses, comparisons and links, `conclude` for answers. Set aside, and used on 2026-12-21: see the decisions above |
 | `harness/forward.py`, `forward/` | copies the Study records a repository keeps of its own into a store, byte for byte, and lists what they name that no store holds. Code only. `forward/` holds CIRISHolon's account of going forward and its checklist |
 | `harness/conclude.py` | draws a study's answer from its statements, with the evidence under each point |
+| `harness/replay.py` | makes a harvest's working state again from its log, with no call. Code only |
 | `harness/page.py`, `harness/studies.json` | builds the data behind the page. `studies.json` says which reports belong to which study |
 | `docs/` | the page: missions and fields first, then studies, then how each statement was checked |
 | `harness/timeline.py` | puts everything a harvest has a time for in one list, in order |
