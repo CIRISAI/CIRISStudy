@@ -15,8 +15,9 @@ Written here, and not copied:
   what reading it closely would cost, and what a new experiment has to carry to be kept the day it ends. Its counts were
   made by working scripts. The coarse pass and the path have since been built as `harness/survey.py` and `harness/path.py`.
 - [`REVIEW-2026-12-21.md`](REVIEW-2026-12-21.md): a review of the CIRISOntology and RATCHET records, written as advice for
-  the research lead, with the lead's decisions of that day at its head. Item 7 there says what is still to be made for the
-  68 kept statements, and how.
+  the research lead, with the lead's decisions of that day at its head. Item 7 there says what links and comparisons were
+  made for the 68 kept statements, by whom, and what is weak in them.
 - [`LINKS-2026-12-21.md`](LINKS-2026-12-21.md): the 69 links that count against a record, read a second time against
   their reports. What was decided where the two readings agree, the five links where they differ, CIRISHolon's 13 read
-  once, and what the lead's word then did to the 16 that waited. `harness/retie.py` puts the decisions on record.
+  once, and what the lead's word then did to the 16 that waited. Its last section reads the two links from the runs for
+  the 68 that count against a record: both wait for the lead. `harness/retie.py` puts the decisions on record.
