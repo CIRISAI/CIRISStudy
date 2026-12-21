@@ -19,5 +19,6 @@ Written here, and not copied:
   made for the 68 kept statements, by whom, and what is weak in them.
 - [`LINKS-2026-12-21.md`](LINKS-2026-12-21.md): the 69 links that count against a record, read a second time against
   their reports. What was decided where the two readings agree, the five links where they differ, CIRISHolon's 13 read
-  once, and what the lead's word then did to the 16 that waited. Its last section reads the two links from the runs for
-  the 68 that count against a record: both wait for the lead. `harness/retie.py` puts the decisions on record.
+  once, and what the lead's word then did to the 16 that waited. Its last two sections read the two links from the runs
+  for the 68 that counted against a record, and say what the lead's word did to them. `harness/retie.py` puts the
+  decisions on record.
