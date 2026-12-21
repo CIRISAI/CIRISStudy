@@ -14,3 +14,8 @@ Written here, and not copied:
 - [`M4.md`](M4.md): proposed on 2026-12-17. The order of reading and its limits are agreed, and the rest is not. What CIRISHolon holds toward its fourth publication milestone,
   what reading it closely would cost, and what a new experiment has to carry to be kept the day it ends. Its counts were
   made by working scripts. The coarse pass and the path have since been built as `harness/survey.py` and `harness/path.py`.
+- [`REVIEW-2026-12-21.md`](REVIEW-2026-12-21.md): a review of the CIRISOntology and RATCHET records, written as advice for
+  the research lead, with the lead's decisions of that day at its head.
+- [`LINKS-2026-12-21.md`](LINKS-2026-12-21.md): the 69 links that count against a record, read a second time against
+  their reports. What was decided where the two readings agree, the five links where they differ, and what is left for
+  the lead. `harness/retie.py` puts the decisions on record.

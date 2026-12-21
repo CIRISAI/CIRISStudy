@@ -114,6 +114,12 @@ def record(x):
     return {"spec": "ciris/study/0", "type": "link", "id": i, "author": AUTHOR, "from": {"record": frm}, "relation": x["relation"], "to": {"record": to}, "because": x["because"]}
 
 
+def decided(d):
+    """What was decided about this run's links after it ended, by link id. retie.py says what the file holds."""
+    f = d / "decided.json"
+    return json.loads(f.read_text(encoding="utf-8"))["links"] if f.exists() else {}
+
+
 def price(folder, foreign, seed):
     real, planted, lots, recs = pairs(folder, foreign, seed)
     tok = lambda x: len(x) / 3.6 * 1.25
@@ -198,6 +204,10 @@ def status(d):
     kept = [x for x in real if x["tied"] and not x["refused_by"]]
     print("%d pairs shown, %d of them with no answer from the first reader" % (len(real), sum(x["silent"] for x in real)))
     print("links kept: %d: %s" % (len(kept), ", ".join("%s %d" % z for z in sorted(collections.Counter(x["relation"] for x in kept).items())) or "none"))
+    done = collections.Counter(v.get("do") for v in decided(d).values())
+    if done:
+        print("decided after the run, in decided.json: %s. The links kept are counted as the readers left them: retie.py says what a decision does" % (
+            ", ".join("%s %d" % (k, done[k]) for k in ("stand", "mend", "withdraw", "wait") if done[k])))
     print("ties refused, for a person to look at: %d (by the check %d, by the other maker %d)" % (
         sum(bool(x["tied"] and x["refused_by"]) for x in real), sum(x["refused_by"] == "check" for x in real), sum(x["refused_by"] == "outside" for x in real)))
     print("planted pairs: %d. Tied by the first reader: %d" % (len(fake), sum(x["tied"] for x in fake)))

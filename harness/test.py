@@ -1108,6 +1108,86 @@ with tempfile.TemporaryDirectory() as t:                 # tying statements of d
             except SystemExit as e:
                 refused.append(str(e))
         say(len(refused) == 2 and "planned with" in refused[0] and "not a run of stakes" in refused[1], "a run keeps the model and the tool it was planned with")
+
+        import retie                                     # what someone decided about a run's links, after reading the reports
+        from store import digest
+        home, retie.HERE, d = retie.HERE, t, t / "runs" / "n"
+        try:
+            k1, k2 = (json.loads(x.read_text()) for x in sorted((d / "kept").glob("*.json")))          # a.s1 repeats b.s2, and b.s1 repeats a.s1
+            ends = lambda k: {"from": k["from"]["record"], "to": k["to"]["record"]}
+            mended = links.record({"a": "a.s1", "b": "b.s2", "way": "a_to_b", "relation": "qualifies", "because": "The second bench holds only below ten degrees."})
+            dec = {"by": "a person", "on": today, "basis": "both reports", "links": {
+                k1["id"]: {"do": "mend", **ends(k1), "relation": "qualifies", "because": mended["because"], "why": "one says how far the other holds"},
+                k2["id"]: {"do": "withdraw", **ends(k2), "why": "two benches, and nothing ties them"}}}
+            put = lambda x: (d / "decided.json").write_text(json.dumps(x))
+            events = lambda: [json.loads(x) for x in (d / "attempts.jsonl").read_text().splitlines() if '"decision"' in x]
+            put(dec)
+            before, kept_before = dict(Store(f / "store").bytes), names("n")
+            out = go(retie.run, "n", False)
+            say(Store(f / "store").bytes == before and not events() and "mend 1, withdraw 1" in out and "%s is taken back, and %s is written beside it" % (k1["id"], mended["id"]) in out
+                and "1 links to write, 2 decisions to log. Nothing is written" in out, "checking the decisions on a run's links says what they would do, and writes nothing")
+            code = hush(retie.run, "n", True)
+            st = Store(f / "store")
+            say(code == 0 and set(st.bytes) == set(before) | {mended["id"]} and all(st.bytes[i] == b for i, b in before.items()) and st.records[mended["id"]] == mended and st.check() == []
+                and {r["payload"]["record"] for r in st.rows} >= {mended["id"], k1["id"], k2["id"]} and study.check(st.dir)[mended["id"]][0] == "holds",
+                "a mended link is written beside the old one, under the id its relation gives it. No record is changed and none is removed")
+            ev = {e["row"]: e["decision"] for e in events()}
+            say(len(events()) == 2 and ev[k1["id"]] == {"do": "mend", "by": "a person", "record": digest(before[k1["id"]]), "now": mended["id"]}
+                and ev[k2["id"]] == {"do": "withdraw", "by": "a person", "record": digest(before[k2["id"]])} and set(retie.taken(f)) == {k1["id"], k2["id"]},
+                "the run's log keeps each decision, with who made it and the digest of the link it is about, and the links taken back can be listed")
+            out = go(retie.run, "n", True)
+            say("0 links written, 0 decisions logged" in out and len(events()) == 2 and Store(f / "store").bytes == st.bytes, "applied again, nothing is written and nothing is logged twice")
+            out = go(links.run, argparse.Namespace(name="n", folder=str(f), foreign=str(far), seed=5, cap=1.0, no_other_maker=True), d, f)
+            say(names("n") == kept_before and Store(f / "store").bytes == st.bytes and "decided after the run, in decided.json: mend 1, withdraw 1" in out,
+                "made again, the run keeps what its readers let stand, the store keeps the mended link, and the status says what was decided since")
+            (t / "more").mkdir()
+            k3, k4 = (links.record({"a": "c.s1", "b": b_, "way": "a_to_b", "relation": r, "because": "It says otherwise."}) for b_, r in (("a.s1", "corrects"), ("a.s2", "contradicts")))
+            for k in (k3, k4):
+                (t / "more" / (k["id"] + ".json")).write_text(json.dumps(k, indent=1) + "\n")
+            Store(f / "store").add(t / "more")
+            out, context, back = retie.against(f)
+            say({i: [(r["relation"], how) for r, how in v] for i, v in out.items()} == {"a.s1": [("corrects", retie.READ[None])], "a.s2": [("contradicts", retie.READ[None])]} and not context and not back,
+                "a corrects and a contradicts count against the record they point at, a qualifies does not, and a link with no decision is listed as that")
+            dec["links"][k3["id"]] = {"do": "stand", **ends(k3), "counts": False, "why": "the record already carries the correction"}
+            dec["links"][k4["id"]] = {"do": "wait", **ends(k4), "why": "two readings differ"}
+            put(dec)
+            out, context, back = retie.against(f)
+            shown = go(retie.main, ["against", str(f)])
+            say(list(out) == ["a.s2"] and [r["id"] for r in context] == [k3["id"]] and "1 corrects that are historical context" in shown,
+                "a corrects that a decision calls historical context does not count against its record")
+            say([how for r, how in out["a.s2"]] == [retie.READ["wait"]] and "contradicts by c.s1: read against its reports, and it waits for a person" in shown and not back,
+                "a link that waits for a person still counts, and is listed as waiting")
+            k5 = links.record({"a": "c.s1", "b": "a.s2", "way": "a_to_b", "relation": "corrects", "because": "The later bench gives the reading as it should have been."})
+            dec["links"][k4["id"]] = {"do": "mend", **ends(k4), "relation": "corrects", "because": k5["because"], "why": "it puts the other right"}
+            put(dec)
+            hush(retie.run, "n", True)
+            out, context, back = retie.against(f)
+            say({i: [(r["id"], how) for r, how in v] for i, v in out.items()} == {"a.s2": [(k5["id"], retie.READ["mend"])]} and [r["id"] for r in back] == [k4["id"]]
+                and k4["id"] in Store(f / "store").bytes and len(events()) == 4 and "1 links that a decision took back" in go(retie.main, ["against", str(f)]),
+                "a link taken back no longer counts and its file stays; the link it was mended to counts as its relation says, and a changed decision is logged")
+            dec["links"][k4["id"]]["counts"] = False
+            put(dec)
+            out, context, back = retie.against(f)
+            say(not out and {r["id"] for r in context} == {k3["id"], k5["id"]} and len(context) == 2, "a link mended to corrects can be marked as historical context too")
+            (t / "also").mkdir()
+            k6 = links.record({"a": "b.s1", "b": "a.s1", "way": "a_to_b", "relation": "qualifies", "because": "Another reason."})
+            (t / "also" / (k6["id"] + ".json")).write_text(json.dumps(k6, indent=1) + "\n")
+            Store(f / "store").add(t / "also")
+            refused, kept_as, n_events = [], Store(f / "store").bytes, len(events())
+            for wrong in ({k3["id"]: {"do": "withdraw", "from": "a.s1", "to": "c.s1", "why": "the wrong way round"}}, {"x.s9.supports.0000000000": {"do": "stand", "from": "x.s9", "to": "a.s1", "why": "it holds"}},
+                          {k3["id"]: {"do": "mend", **ends(k3), "relation": "qualifies", "why": "no reason for the new link"}}, {k3["id"]: {"do": "mend", **ends(k3), "relation": "corrects", "because": "It says otherwise.", "why": "nothing new"}},
+                          {k2["id"]: {"do": "mend", **ends(k2), "relation": "qualifies", "because": "It holds in winter only.", "why": "a link of that relation is there, with another reason"}},
+                          {k2["id"]: {"do": "stand", **ends(k2), "counts": False, "why": "a repeats link has nothing to count"}}):
+                put({**dec, "links": wrong})
+                try:
+                    hush(retie.run, "n", True)
+                except SystemExit as e:
+                    refused.append(str(e))
+            say(len(refused) == 6 and "not the link the decision names" in refused[0] and "nothing is written" in refused[1] and "needs a relation" in refused[2] and "already has" in refused[3]
+                and "says something else" in refused[4] and "only a corrects link" in refused[5] and Store(f / "store").bytes == kept_as and len(events()) == n_events,
+                "a decision that names another link, a link that is not there, a mend that mends nothing, a mend onto a link that says something else or a count on a link that has none is refused, and nothing is written")
+        finally:
+            retie.HERE = home
     finally:
         flow.ask = real_ask
 

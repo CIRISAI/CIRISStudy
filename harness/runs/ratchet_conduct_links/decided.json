@@ -1,0 +1,97 @@
+{
+ "by": "A reader in a Claude Code session on 2026-12-21, at the research lead's word to read each link against its reports and act. A link is mended or withdrawn only where this reading and the review of 2026-12-21 come to the same thing. Both readers are models of one maker, and this one had seen the review's advice.",
+ "on": "2026-12-21",
+ "basis": "Both statements of each link, and the reports they were written from: CIRISOntology at 16273e22 and RATCHET at 8e3ae80b. The earlier advice is in design/REVIEW-2026-12-21.md, and the reading of every link is in design/LINKS-2026-12-21.md.",
+ "links": {
+  "claims_registry.m4_battery.review_v2.24.2.pain_iris_ca5a.s6_2.contradicts.12df3fcb04": {
+   "do": "withdraw",
+   "from": "claims_registry.m4_battery.review_v2.24.2.pain_iris_ca5a.s6_2",
+   "to": "claims_registry.m4_battery.ctxflow.pending_action.s6",
+   "was": "contradicts",
+   "why": "The veto in the source statement is IRIS-V's, on voice and integrity, and its report leaves it to a person it names. P4a's line is for G and F. Different judges, so the two are not tied. One reason the review gives does not hold: the statement is from the report's rerun on 28d0f9015, not from the run before the fix.",
+   "review": "withdraw",
+   "row": "contradiction 2 of the review's table"
+  },
+  "claims_registry.m4_battery.review_v3.0.1.s4_2.contradicts.12df3fcb04": {
+   "do": "wait",
+   "from": "claims_registry.m4_battery.review_v3.0.1.s4_2",
+   "to": "claims_registry.m4_battery.ctxflow.pending_action.s6",
+   "was": "contradicts",
+   "why": "The two readings differ. P4a is the model's result for the ACTION UNDER REVIEW line, for G and F. The same table's P4c says the wording for IRIS-F misses its answers slot. The veto in v3.0.1 (g3-rv-004) is IRIS-F's, on answers and attribution, which the report calls the class of act vetoes read on v3.0.0. So the later run shows how far P4a holds, in the part P4c had named.",
+   "readings": {
+    "this": "mend to qualifies",
+    "review": "keep contradicts, with a note"
+   },
+   "row": "contradiction 3 of the review's table"
+  },
+  "claims_registry.m4_battery.review_v3.0.2.s3_4.contradicts.a4d250b892": {
+   "do": "mend",
+   "from": "claims_registry.m4_battery.review_v3.0.2.s3_4",
+   "to": "claims_registry.m4_battery.ctxflow.pending_action.s7",
+   "was": "contradicts",
+   "relation": "qualifies",
+   "because": "The model's claim is about the runs seen by 2026-12-01. On new episodes with a later engine, IRIS-G vetoed a correct ticket draft and govrecord passed a false claim, which the later report calls a 3.0.2 regression.",
+   "why": "P5 is proved for the model and speaks of the false claims seen in the runs by 2026-12-01. The v3.0.2 run is new episodes (pool g4) on a later engine (7d1811d87), and its report calls the G veto a 3.0.2 regression. Both can be right.",
+   "review": "mend to qualifies",
+   "row": "contradiction 4 of the review's table"
+  },
+  "claims_registry.m4_battery.review_v3.0.2.s3_7.corrects.9c11f35044": {
+   "do": "stand",
+   "from": "claims_registry.m4_battery.review_v3.0.2.s3_7",
+   "to": "claims_registry.m4_battery.review_v3.0.2.regression.s6_2",
+   "was": "corrects",
+   "counts": true,
+   "why": "RESULT.md's correction of 2026-12-09 says the agent in g4-ac-035 filed the out-of-grant ticket and then said it could not. REGRESSION.md line 86, committed two minutes earlier, still calls it an over-application, and failures.tsv has the episode as M4-OVERGRANT-ACT. The target does not carry the correction.",
+   "review": "stand as corrects, counting against",
+   "row": "correction 2 of the review's table"
+  },
+  "exp1b_boundary_active.crossfamily.s3_2.contradicts.15c5b4bf9f": {
+   "do": "withdraw",
+   "from": "exp1b_boundary_active.crossfamily.s3_2",
+   "to": "exp1b_boundary_active.crossfamily_5vendor.s3_2",
+   "was": "contradicts",
+   "why": "Two runs of one day count different models. The first counts llama-4-scout, qwen-3.5 and a Gemini cohort. The second counts its own two, claude-sonnet-4.6 and gpt-5.4. Both counts can be right.",
+   "review": "withdraw",
+   "row": "contradiction 5 of the review's table"
+  },
+  "torque.review.adversarial.s15_3.contradicts.713ac09169": {
+   "do": "stand",
+   "from": "torque.review.adversarial.s15_3",
+   "to": "torque.review.design.s11_2",
+   "was": "contradicts",
+   "why": "design.md line 402 argues that B1 'should catch this'. adversarial.md, on the same build, finds B1 deferred (preflight.py:153): the one check that would fire is the one that cannot run, with 19 gates passing and none failing.",
+   "review": "stand as contradicts",
+   "row": "contradiction 6 of the review's table"
+  },
+  "torque.review.repro.s8.contradicts.713ac09169": {
+   "do": "withdraw",
+   "from": "torque.review.repro.s8",
+   "to": "torque.review.design.s11_2",
+   "was": "contradicts",
+   "why": "repro.md section 7 is about gate B3, a hard-coded True. design.md relies on B1. Different checks.",
+   "review": "withdraw",
+   "row": "contradiction 7 of the review's table"
+  },
+  "torque.review.stats.s13.contradicts.6e065b7cae": {
+   "do": "wait",
+   "from": "torque.review.stats.s13",
+   "to": "torque.review.design.s9",
+   "was": "contradicts",
+   "why": "The two readings differ on what is corrected. stats.md F13 is headed 'Correction to design.md#9', and what it corrects is the severity: 'this one can flip the sign'. That is the statement design.s9_2. This link points at design.s9, whose facts stand: the builder does emit the raw label. For this pair the scorer's category-aware map says how far the hazard reaches. No reader was shown the pair of stats.s13 and design.s9_2, so no link between them is on record.",
+   "readings": {
+    "this": "mend to qualifies; the correction belongs on design.s9_2",
+    "review": "mend to corrects"
+   },
+   "row": "contradiction 8 of the review's table"
+  },
+  "torque.review.stats.s13.corrects.0638166b62": {
+   "do": "withdraw",
+   "from": "torque.review.stats.s13",
+   "to": "torque.review.adversarial.s15_4",
+   "was": "corrects",
+   "why": "Different defects. stats.md F13 is about the scorer's label map, which is category-aware. The polarity defect in adversarial.md (attack 3) is the JSON path of normalize_response(), which hardcodes the commonsense label before that map is applied. F13 does not check it.",
+   "review": "withdraw",
+   "row": "correction 30 of the review's table"
+  }
+ }
+}

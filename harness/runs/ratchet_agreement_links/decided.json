@@ -1,0 +1,25 @@
+{
+ "by": "A reader in a Claude Code session on 2026-12-21, at the research lead's word to read each link against its reports and act. A link is mended or withdrawn only where this reading and the review of 2026-12-21 come to the same thing. Both readers are models of one maker, and this one had seen the review's advice.",
+ "on": "2026-12-21",
+ "basis": "Both statements of each link, and the reports they were written from: CIRISOntology at 16273e22 and RATCHET at 8e3ae80b. The earlier advice is in design/REVIEW-2026-12-21.md, and the reading of every link is in design/LINKS-2026-12-21.md.",
+ "links": {
+  "capacity_rows.recalibration.s1.contradicts.8a12cc0f7d": {
+   "do": "stand",
+   "from": "capacity_rows.recalibration.s1",
+   "to": "capacity_rows.s2_3",
+   "was": "contradicts",
+   "why": "RATCHET's README.md line 46 still says the package values were adopted 'for 0.5.226'. RECALIBRATION.md line 3 says 0.5.225, and the commit that fixed the stale reference (56365b67, 2026-10-13) changed RECALIBRATION.md only. Both cannot be right.",
+   "review": "stand as contradicts",
+   "row": "contradiction 1 of the review's table"
+  },
+  "capacity_rows.recalibration.s5_3.corrects.ad149917df": {
+   "do": "withdraw",
+   "from": "capacity_rows.recalibration.s5_3",
+   "to": "capacity_rows.s2_2",
+   "was": "corrects",
+   "why": "The target says every score was 0.0. RECALIBRATION.md says the same, and gives the cause: the gate of 20, a row count, was applied to a rank of at most 11, so every score is 0 whatever the target. The source statement gives a new target value. It does not say the zeros were wrong.",
+   "review": "withdraw",
+   "row": "correction 1 of the review's table"
+  }
+ }
+}
