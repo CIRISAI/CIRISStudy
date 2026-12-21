@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.sky_forecast.s23_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-25T23:28:37-05:00",
+  "harvested": "2026-12-21",
+  "says": "After the binarization correction, the GAP keeps 86–100 % of its value at R = 10 (t_corr = 13.7–20.5 in absolute value). At R = 25, two of three geometries fall below t = 1 (0.53 and 0.94), so the R = 25 forecast row is withdrawn.",
+  "about": {
+    "what": "method",
+    "name": "binarization-corrected GAP"
+  },
+  "when": "CIRISOntology, scratchpad.sky_forecast, on record 2026-07-25. Mocks only. 8 realisations. GAP_corr subtracts each arm's E_manuf (2LPT vs F2). Equilateral, folded and squeezed geometries. At R = 25 folded, t = −2.80 and 120 % survives.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b08549ca6dc145413b0d4d8b2619530b7f6fe9139f01604c30c0f1eddb115c05"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/SKY_FORECAST_RESULTS.md",
+          "at": "line 630"
+        }
+      },
+      "how": "the report says: **`R = 10` survives the control almost intact (86–100 %, `t = 13.7–20.5`). `R = 25` does not** — two of three geometries fall below `t = 1`."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.sky_forecast S23",
+    "label": "section"
+  }
+}

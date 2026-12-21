@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.reg_hydro_memory_collapse_scale_ext2.s1.vs.primary_endpoint_collapse_criterion_n_c",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.reg_hydro_memory_collapse_scale_ext2.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e34a599c57379b6fe602eb5939039fba160970a586d517826757f847da927d2f"
+  },
+  "at": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_COLLAPSE_SCALE_EXT2_PREREG.md, in the words: N_c is the FIRST tested N satisfying both:\n- median M_N < 0.05\n- at least 50% of configurations have M_N < 0.05.\n\nCOLLAPSE-LOCATED if an N_c exists.\nNO-COLLAPSE-THROUGH-20 otherwise."
+ },
+ "clause": "Primary endpoint: collapse criterion N_c",
+ "expected": "Either COLLAPSE-LOCATED at the first N in 13..20 with median M<0.05 and at least 50% of configurations below 0.05, or NO-COLLAPSE-THROUGH-20; the plan favours neither.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "5b916913183340278875fdb17de4fd9e505ba313",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_COLLAPSE_SCALE_EXT2_PREREG.md",
+    "at": "the rule's words, on record 2026-08-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "87737ee376f2e30f4423f0095713c6097bba428b",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_COLLAPSE_SCALE_EXT2_RESULT.md",
+    "at": "the result's words, first on record 2026-08-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 512,
+  "finished": 512
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "COLLAPSE-LOCATED"
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "sim_engine.q7b_seam.s0_5.vs.void_budget_underpowered_if_more_than_12",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "sim_engine.q7b_seam.s0_5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b2d827cdb751e8463b02d7f6c39995afee85b0c12b65982172ce88c34fb2b515"
+  },
+  "at": "sim_engine/Q7B_SEAM_PREREG.md, in the words: the VOID budget (>12 of 56 ⇒ underpowered)"
+ },
+ "clause": "VOID budget, underpowered if more than 12 of 56",
+ "expected": "No more than 12 of 56 configurations VOID.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "906c51fe1c563a663d2bdb1f4aeed956762ed2b6",
+    "path": "sim_engine/Q7B_SEAM_PREREG.md",
+    "at": "the rule's words, on record 2026-08-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "5d1ceb9df944aa9909aff3697ba06ef6ef41f5f1",
+    "path": "sim_engine/Q7B_SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-23"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 56,
+  "finished": 56
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

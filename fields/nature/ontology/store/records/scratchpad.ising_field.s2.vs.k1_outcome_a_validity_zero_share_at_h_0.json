@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.ising_field.s2.vs.k1_outcome_a_validity_zero_share_at_h_0",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.ising_field.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "da8914f9306f00d301f0df11c612cda7d1e30f20778b0139f9840e92230fc1c2"
+  },
+  "at": "scratchpad/ISING_FIELD_PREREG.md, in the words: `I_C^(3)` at `h = 0` exceeds `1e-12` (Arm A) or `5σ` above its floor (Arm B) at any grid point → **the run is void**"
+ },
+ "clause": "K1 / outcome (a) validity: zero share at h=0",
+ "expected": "I_C^(3) at h=0 stays below 1e-12 exactly and within 5 sigma of floor in Monte Carlo.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "c67988ca71174002156164b1adae91b876bff7e5",
+    "path": "scratchpad/ISING_FIELD_PREREG.md",
+    "at": "the rule's words, on record 2026-07-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "03cee87ce1fedc4ec8b0de7b6ac1b150bf30ca45",
+    "path": "scratchpad/ISING_FIELD_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-25"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "K1 did not fire"
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.referee.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-08-25T22:00:24-05:00",
+  "harvested": "2026-12-21",
+  "says": "In scratchpad/plane_annotate.py line 18, HARD_CAP_USD is 10.0. It is a single global constant, which contradicts the per-leg enforcement that §5 of the delivered draft claims.",
+  "about": {
+    "what": "instrument",
+    "name": "scratchpad/plane_annotate.py HARD_CAP_USD"
+  },
+  "when": "CIRISOntology, scratchpad.referee, on record 2026-08-25. Checked against the local file before the freeze, as filed 2026-08-20.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f5c0cb6c956d46e41e3634af7c9b3057aa25f1e961353e1bf5e146f379cd7735"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/REFEREE_REPORT.md",
+          "at": "line 22"
+        }
+      },
+      "how": "the report says: `HARD_CAP_USD = 10.0`, single global — **contradicts §5** (see BLOCKER-11)"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.referee S0",
+    "label": "section"
+  }
+}

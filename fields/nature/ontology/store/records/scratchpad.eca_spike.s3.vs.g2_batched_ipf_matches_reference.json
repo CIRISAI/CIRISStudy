@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.eca_spike.s3.vs.g2_batched_ipf_matches_reference",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.eca_spike.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "aaa1fddcad8a26ad0ffc4dff365b94cb3c086c0b65065a73a6a85751e5ea7885"
+  },
+  "at": "scratchpad/ECA_SPIKE_PREREG.md, in the words: the GPU/batched IPF used here reproduces the reference `shareK` to < 1e−12 on 1000 random 2×2×2 states"
+ },
+ "clause": "G2 - batched IPF matches reference",
+ "expected": "The batched IPF matches the reference to below 1e-12 on 1000 random states.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "421ba25d4723bd2280eff561fae9ed8a34d3b119",
+    "path": "scratchpad/ECA_SPIKE_PREREG.md",
+    "at": "the rule's words, on record 2026-07-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "de11b976b0554a572c008be7027217f39b7a5069",
+    "path": "scratchpad/ECA_SPIKE_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-25"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "why": "IPF was replaced by an exact bisection solver, which was re-gated at 4.17e-13, so the gated solver is not the one the plan named."
+}

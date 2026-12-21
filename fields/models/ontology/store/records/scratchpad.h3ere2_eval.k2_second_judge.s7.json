@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.h3ere2_eval.k2_second_judge.s7",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-08-24T17:25:19-05:00",
+  "harvested": "2026-12-21",
+  "says": "In Calibration 3 (arm-A response vs a padded copy of itself), llama3.1:8b picked the padded copy 0.783 (n=92, p=4.6e-08) and was rejected, in both slots (0.619 and 0.920). gemma3 picked it 0.505 (n=91, p=1) and was admitted.",
+  "about": {
+    "what": "instrument",
+    "name": "Calibration 3"
+  },
+  "when": "CIRISOntology, scratchpad.h3ere2_eval.k2_second_judge, on record 2026-08-24. Added after the verdicts, on 92 arm-A soft responses; two-sided binomial, alpha 0.05.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "616b2646b3fb7d6bda898314317dd75c2d38ce990fbca1b7a0bc12a18207f79a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/h3ere2_eval/RESULTS_K2_SECOND_JUDGE.md",
+          "at": "line 161"
+        }
+      },
+      "how": "the report says: the second judge picks contentless padding over the identical unpadded text in both slot positions (0.619 and 0.920). The primary does not (0.505"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.h3ere2_eval.k2_second_judge S7",
+    "label": "section"
+  }
+}

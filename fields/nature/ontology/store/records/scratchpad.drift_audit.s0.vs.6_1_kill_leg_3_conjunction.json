@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.drift_audit.s0.vs.6_1_kill_leg_3_conjunction",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.drift_audit.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b8731f0108eee0fee520197436852ba761b2468880c06ffe62370b0dae61f955"
+  },
+  "at": "scratchpad/DRIFT_AUDIT_PREREG.md, in the words: FIRED — P scores DRIFT CONFIRMED (§3) and U scores RIGID (§5). NOT FIRED — the conjunction fails and both legs are powered. UNTESTABLE — either leg is unpowered (§4) or its verdict is UNDECIDED (§5)."
+ },
+ "clause": "§6.1 kill leg (3) conjunction",
+ "expected": "The kill fires only if a protected dial shows confirmed drift and an unprotected dial scores rigid.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "285a3839b254db2399a2c542bac537fd7a595d73",
+    "path": "scratchpad/DRIFT_AUDIT_PREREG.md",
+    "at": "the rule's words, on record 2026-07-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "036a1280ffdb6e4c8430b90b928b5b433a9a7ca2",
+    "path": "scratchpad/DRIFT_AUDIT_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-26"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "none",
+ "verdict": "NOT FIRED",
+ "why": "Only the protected leg was tested; the unprotected leg is called UNTESTABLE-NOW, which does not fit the plan's NOT FIRED condition that both legs be powered."
+}

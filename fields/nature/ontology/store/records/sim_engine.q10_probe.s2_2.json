@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sim_engine.q10_probe.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-08-26T11:15:55-05:00",
+  "harvested": "2026-12-21",
+  "says": "Probe 1 passes. The §9.1 VOID kill (the fence does not vary) does not fire, and the report says K2 (FENCE) does not fire.",
+  "about": {
+    "what": "method",
+    "name": "§9.1 probe / K2 kill"
+  },
+  "when": "CIRISOntology, sim_engine.q10_probe, on record 2026-08-26. Judged on the 49 usable readings. The plan's H3 bar is ≥1/4 up and ≥1/4 down. The report does not check that bar against 6 of 49.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8df5604354b35664b450bd4057fc960a471ffd14e2cdc7dad4a3d59f8bbaa3ed"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "sim_engine/Q10_PROBE_RESULTS.md",
+          "at": "line 37"
+        }
+      },
+      "how": "the report says: §9.1's kill — \"if it does not vary, the family does not pose the question and Q10 is VOID-not-killed\" — **does not fire.** K2 (FENCE) does not fire."
+    }
+  ],
+  "native": {
+    "id": "sim_engine.q10_probe S2",
+    "label": "section"
+  }
+}

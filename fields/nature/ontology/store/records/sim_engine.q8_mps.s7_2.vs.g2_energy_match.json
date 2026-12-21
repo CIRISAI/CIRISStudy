@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "sim_engine.q8_mps.s7_2.vs.g2_energy_match",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "sim_engine.q8_mps.s7_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "07f084480a17bc5b31e4ce6baf1d4108c3cc6f4076928b0e49dfb5da31f84937"
+  },
+  "at": "sim_engine/Q8_MPS_PREREG.md, in the words: `\\|E_MPS − E_exact\\| / \\|E_exact\\|` vs. `q-seam` (dev-dep, live call) | `≤ 1e-8` rel at `U∈{1,4,16}`; `≤ 1e-6` rel at `U=0`"
+ },
+ "clause": "G2 energy match",
+ "expected": "Relative energy error is at most 1e-8 at U=1,4,16 and at most 1e-6 at U=0, with chi=256.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "c6c0f2453e1bf79eb06e2b965313e8d176af2ae2",
+    "path": "sim_engine/Q8_MPS_PREREG.md",
+    "at": "the rule's words, on record 2026-08-24"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "a7ef9b17a0e2ad523478303b7fa0fe88b5c9744d",
+    "path": "sim_engine/Q8_MPS_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-26"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 12,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "why": "Only 8 configurations were run, and the errors were read against a cached reference whose spot-check was never rotated."
+}

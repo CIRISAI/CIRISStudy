@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.array_negentropy.s3_2.vs.g3_gaussian_null_floors",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.array_negentropy.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c9a18102e595a42b35e7952d37e71a2a8cab32f73a031c62e7f4e357fa0bae1e"
+  },
+  "at": "scratchpad/ARRAY_NEGENTROPY_PREREG.md, in the words: `\\|z\\| < 5` on ≥ 99 % of 200 draws; empirical vs analytic sd agree to 5 %"
+ },
+ "clause": "G3 Gaussian null floors",
+ "expected": "|z| < 5 on at least 99% of 200 draws, and empirical and analytic sd agree to 5%.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "9251b5bec42d6dc5b47db9c6d502002b9bacf958",
+    "path": "scratchpad/ARRAY_NEGENTROPY_PREREG.md",
+    "at": "the rule's words, on record 2026-07-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "15f77318cb75f9ad76e7e2550531ad9a5bb6ddc2",
+    "path": "scratchpad/ARRAY_NEGENTROPY_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-25"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 200, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "why": "The sd agreement fails for kappa111 (ratios 0.674 and 0.220)."
+}

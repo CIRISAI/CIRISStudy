@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "sim_engine.q_seam.s5.vs.p_q5_n_certified_boundary_shrinks_with_n",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "sim_engine.q_seam.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e3d9d84cd3444618513a4383e997993c21bd50d0e4e7816d29012266d24b8093"
+  },
+  "at": "sim_engine/Q_SEAM_PREREG.md, in the words: Staked: `U*_certified(N)` is non-increasing in N across `N = 2,4,6,8,10`, with `U*(2) / U*(10) ≥ 2.0`."
+ },
+ "clause": "P-Q5-N certified boundary shrinks with N",
+ "expected": "Certified boundary non-increasing in N with ratio U*(2)/U*(10) at least 2.0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "a341856f694a0add87c6fd3ea0ed5f2d5e6f0fe6",
+    "path": "sim_engine/Q_SEAM_PREREG.md",
+    "at": "the rule's words, on record 2026-08-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "4a3676fb9e4530ca2e176ee3da1a2fb6839ec63a",
+    "path": "sim_engine/Q_SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-23"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 5,
+  "finished": 5
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "failed"
+}

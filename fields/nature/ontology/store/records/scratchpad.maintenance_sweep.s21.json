@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.maintenance_sweep.s21",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-26T19:57:43-05:00",
+  "harvested": "2026-12-21",
+  "says": "There is a structural mismatch with Core/Maintenance.lean, which was pre-registered and then confirmed. The decay side matches 'unpaid' literally. The payment is proportional to the share deficit, not to the amount, so rent_holds holds only in a weak sense.",
+  "about": {
+    "what": "model",
+    "name": "Core/Maintenance.lean rent clause"
+  },
+  "when": "CIRISOntology, scratchpad.maintenance_sweep, on record 2026-07-26. Designed substrates only; payment cost_erase = q*(share_max - share_pre).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "05be15d0caa95edfb0bb6b9718f616b1e71e04d23644a99ff3d0bfb516ff67ec"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/MAINTENANCE_SWEEP_RESULTS.md",
+          "at": "line 505"
+        }
+      },
+      "how": "the report says: the decay side matches the Lean model literally (`unpaid`, geometric, `γ = 1 − (1−2ε)^{2d}`), but the payment side does **not**"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.maintenance_sweep S21",
+    "label": "section"
+  }
+}

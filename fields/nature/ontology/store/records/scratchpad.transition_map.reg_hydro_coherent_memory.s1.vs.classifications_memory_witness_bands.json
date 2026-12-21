@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.reg_hydro_coherent_memory.s1.vs.classifications_memory_witness_bands",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.reg_hydro_coherent_memory.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f885afe38582d96d4dc7df034d6d44598ceea13c6358e15dc7c959c64ad0f26a"
+  },
+  "at": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_MEMORY_PREREG.md, in the words: MEMORY-SURVIVES: M(Phi)>0.05 at at least two adjacent nonzero phase bins.\nMEMORY-STRONG: M(Phi)>0.20 at at least two adjacent nonzero phase bins.\nMEMORY-NULL: max M(Phi)<0.01."
+ },
+ "clause": "Classifications: memory witness bands",
+ "expected": "The plan lists the possible outcomes and favours none: SURVIVES if M>0.05 at two adjacent nonzero bins, STRONG if M>0.20 there, NULL if max M<0.01, otherwise INTERMEDIATE.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "716d1b4a873ac44922e4c0eb1675241304046f1f",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_MEMORY_PREREG.md",
+    "at": "the rule's words, on record 2026-08-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "549e132c3fbac4a84bd5cf7f9c165d982226cffd",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_MEMORY_RESULT.md",
+    "at": "the result's words, first on record 2026-08-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 12,
+  "finished": 12
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "MEMORY-STRONG"
+}

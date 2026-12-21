@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.gauge_test.s4.vs.primary_statistic_gauge_confirmed_not_ga",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.gauge_test.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6eaf78dbbfdaaeb9a98e97066f60a599cc79850d0d6d739bc349c05deadc6d20"
+  },
+  "at": "scratchpad/GAUGE_TEST_PREREG.md, in the words: NOT GAUGE — `pB − pA` significantly above zero (p < 0.05) **AND** `pB − pA ≥ (pC − pA)/2`. Its removal perturbs the others like a real kind's does."
+ },
+ "clause": "Primary statistic: GAUGE CONFIRMED / NOT GAUGE / AMBIGUOUS bands",
+ "expected": "The reading under test predicted GAUGE CONFIRMED: pB − pA not significant (p ≥ 0.05) and below half of pC − pA.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "f7969c7789722b7486398801b6a0fb3c2dfe9ac1",
+    "path": "scratchpad/GAUGE_TEST_PREREG.md",
+    "at": "the rule's words, on record 2026-08-20"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "d4340bfe4b537da4006a588c7346b1f7c86ba8e5",
+    "path": "scratchpad/GAUGE_TEST_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-20"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "NOT GAUGE"
+}

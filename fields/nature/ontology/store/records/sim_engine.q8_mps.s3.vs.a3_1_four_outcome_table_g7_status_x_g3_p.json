@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "sim_engine.q8_mps.s3.vs.a3_1_four_outcome_table_g7_status_x_g3_p",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "sim_engine.q8_mps.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "07f084480a17bc5b31e4ce6baf1d4108c3cc6f4076928b0e49dfb5da31f84937"
+  },
+  "at": "sim_engine/Q8_MPS_PREREG.md, in the words: The four outcomes, per configuration, on the two axes `G7 status × G3-primary monotonicity`."
+ },
+ "clause": "A3.1 four-outcome table (G7 status x G3-primary monotonicity)",
+ "expected": "Each configuration falls into (a) oscillation, (b) slow convergence, (c) convergence upgraded or (d) retracted. The plan favours none of them.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "c6c0f2453e1bf79eb06e2b965313e8d176af2ae2",
+    "path": "sim_engine/Q8_MPS_PREREG.md",
+    "at": "the rule's words, on record 2026-08-24"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "1d2e08441325ffb362afd248f35b5e610191844b",
+    "path": "sim_engine/Q8_MPS_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-24"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "verdict": "outcome (a) on five, (c) on three",
+ "why": "The plan favours no outcome, so the mix of (a) and (c) cannot be called met or missed."
+}

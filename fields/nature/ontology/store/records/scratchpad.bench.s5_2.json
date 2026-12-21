@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.bench.s5_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-07-25T13:36:35-05:00",
+  "harvested": "2026-12-21",
+  "says": "The report blames the shortfall on real hardware noise that limits per-channel recovery to about 94%. The later correction shows that recovery depends on the kernel's clamp: under a reflecting fold, recovery falls to 0.67-0.69.",
+  "about": {
+    "what": "instrument",
+    "name": "CIRISArray bench C3"
+  },
+  "when": "CIRISOntology, scratchpad.bench, on record 2026-07-25. f=1, T=4000. The cause is argued, not tested by a run. The readout runs through the kernel's native clamp.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bc109f26e163fbc57271ab24b3989b607a29bcb9468564dc875f63e214bd52e3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/bench_results.md",
+          "at": "line 68"
+        }
+      },
+      "how": "the report says: real hardware noise (imperfect ~94% recovery) ate ~60% of the ideal parity."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.bench S5",
+    "label": "section"
+  }
+}

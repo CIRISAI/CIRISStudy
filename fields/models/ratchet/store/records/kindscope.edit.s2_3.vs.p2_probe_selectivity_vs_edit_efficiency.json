@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.edit.s2_3.vs.p2_probe_selectivity_vs_edit_efficiency",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.edit.s2_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "9cdddb2542887c7bd99d99a2062d786330aad882051536f61a129acb08a6d0ae"
+  },
+  "at": "experiments/kindscope/PREREG_EDIT1.md, in the words: the Spearman correlation between the probe selectivity and S_L's efficiency (T_adj per unit G at matched α) is **not significantly positive** — ρ below the one-sided 5% critical value for that n (0.829 at n = 6)."
+ },
+ "clause": "P2 probe selectivity vs edit efficiency",
+ "expected": "Spearman rho below 0.829 at n = 6, so not significantly positive.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "22af61b30ead7e69cbf0da50283048033773668f",
+    "path": "experiments/kindscope/PREREG_EDIT1.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "4ee433997155da7ada3ac86d33e3c03c3c143790",
+    "path": "experiments/kindscope/EDIT_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 6, and the statement does not say how many finished"
+ },
+ "state": "void",
+ "verdict": "void",
+ "why": "Every probe-direction edit was UNREACHABLE, so there were no reachable layers to correlate."
+}

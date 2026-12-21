@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "sim_engine.q10_probe.s2_2.vs.9_1_fence_must_vary",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "sim_engine.q10_probe.s2_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ca110fb317823752c404b8381a2c6e1690f9deca6aa3ec858bdfd9d010e143dc"
+  },
+  "at": "sim_engine/Q10_PREREG.md, in the words: The fence must be shown to VARY across the intended sweep — H3's precondition, measured, not hoped. If it does not vary, the family does not pose the question and Q10 is VOID-not-killed."
+ },
+ "clause": "§9.1 fence must vary",
+ "expected": "The fence must vary across the sweep, or Q10 is VOID.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "89a38f43cdc5c542ebf514671dbe47334173ffc6",
+    "path": "sim_engine/Q10_PREREG.md",
+    "at": "the rule's words, on record 2026-08-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "ca2ceee9afe0a2c9201cc600be9ccf25902821c3",
+    "path": "sim_engine/Q10_PROBE_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-26"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "passes",
+ "why": "Only 49 of the 84 planned configurations gave usable readings."
+}

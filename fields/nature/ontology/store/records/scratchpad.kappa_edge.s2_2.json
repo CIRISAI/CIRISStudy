@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.kappa_edge.s2_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-25T22:10:59-05:00",
+  "harvested": "2026-12-21",
+  "says": "Bar W3 (POWER-1: F below 0.5) failed with F >= 0.997, which the report traces to its own construction error. W3' (POWER-2, marginals held fixed) also failed: F saturated at 0.9526 up to lambda = 25.6.",
+  "about": {
+    "what": "instrument",
+    "name": "power controls W3 and W3'"
+  },
+  "when": "CIRISOntology, scratchpad.kappa_edge, on record 2026-07-25. kappa = 0.16, b = 8, exact tables; injected coupling verified with cert = 8 lambda.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1260621a3936e887d4f061538014b7d6d7c7fcf26411efeec430c1326039c8e0"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/KAPPA_EDGE_RESULTS.md",
+          "at": "line 65"
+        }
+      },
+      "how": "the report says: **FAILED** (`F` saturates at **0.9526** as λ → ∞). Not a range problem — extended to λ = 25.6"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.kappa_edge S2",
+    "label": "section"
+  }
+}

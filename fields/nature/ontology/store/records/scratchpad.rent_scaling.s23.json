@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.rent_scaling.s23",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-27T18:56:36-05:00",
+  "harvested": "2026-12-21",
+  "says": "On ARM A over k = 5 to 31, rent per nat falls by a factor of 1.27x to 2.68x, depending on the condition. The minimum is at k = 31, the last measured point, in all six conditions. The curve is not strictly monotone because of the sawtooth.",
+  "about": {
+    "what": "instrument",
+    "name": "ARM A rent/nat curve"
+  },
+  "when": "CIRISOntology, scratchpad.rent_scaling, on record 2026-07-27. ARM A, k = 5…31 (162 rows), 6 conditions (ε 0.01/0.05 × targets 10%, 50%, 1 nat); 0 of 90 new rows dropped",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b39986761f986d138b84a2d9cf2d9f4f9297f1152c6682a86007efef72400cf3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/RENT_SCALING_RESULTS.md",
+          "at": "line 531"
+        }
+      },
+      "how": "the report says: The minimum is at `k = 31` in all six conditions** — the last measured point — and the curve is *not* strictly monotone anywhere, because of the sawtooth."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.rent_scaling S23",
+    "label": "section"
+  }
+}

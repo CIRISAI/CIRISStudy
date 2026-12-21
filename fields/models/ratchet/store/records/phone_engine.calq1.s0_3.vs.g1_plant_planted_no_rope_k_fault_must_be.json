@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "phone_engine.calq1.s0_3.vs.g1_plant_planted_no_rope_k_fault_must_be",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "phone_engine.calq1.s0_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3066ceabb2a209c9bbb1ce6b8965fbf2fb4e9ff29e83a206135f236bafaf4f92"
+  },
+  "at": "experiments/phone_engine/PREREG_CALQ1.md, in the words: With `--fault no_rope_k` (the rotary turn left off the keys of the full-attention layers), the largest logit difference on the chat text must exceed 0.1."
+ },
+ "clause": "G1 plant: planted no_rope_k fault must be visible",
+ "expected": "The planted fault moves the largest logit difference on the chat text above 0.1.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "695dd352bd70e28caa9c9aa9981dd8eea6e8dae9",
+    "path": "experiments/phone_engine/PREREG_CALQ1.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "139356d1c510ce4da47820b5b54bb65a9f018c2a",
+    "path": "experiments/phone_engine/CALQ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "held"
+}

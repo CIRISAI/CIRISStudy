@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sim_engine.q_seam.s4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-23T19:52:22-05:00",
+  "harvested": "2026-12-21",
+  "says": "C2 refused the plant, so P-C2-FAIL was refuted. It refused because of a Goldstone zero mode that pins the raw lowest eigenvalue to 0, not because it detected an instability. null_modes goes from 0 to 1 at the transition. At N = 4, λ_min_projected recovers to 0.90, 0.65 and 0.15 for U = 2, 4 and 16.",
+  "about": {
+    "what": "instrument",
+    "name": "C2 stability criterion"
+  },
+  "when": "CIRISOntology, sim_engine.q_seam, on record 2026-08-23. N = 4 for the projected values",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b36bfcc16dd6a22fe4e7bd03708c9a5680103f0515165f89dc8534a952ca1b0f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "sim_engine/Q_SEAM_RESULTS.md",
+          "at": "line 101"
+        }
+      },
+      "how": "the report says: `null_modes` goes 0 → 1 exactly at the symmetry-breaking transition, and `λ_min_projected` (the diagnostic, Goldstone removed) recovers to 0.90, 0.65, 0.15"
+    }
+  ],
+  "native": {
+    "id": "sim_engine.q_seam S4",
+    "label": "section"
+  }
+}

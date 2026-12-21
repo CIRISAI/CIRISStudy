@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.omega.omega_kill3.s0.vs.exits_binary_verdict_rule",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.omega.omega_kill3.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "31d8fc7a98f6fc892467332d03ac53ac68f81f2ac2f8ff2e21afd628074b1853"
+  },
+  "at": "scratchpad/omega/OMEGA_KILL3_PREREG.md, in the words: CONFIDENCE ⇔ every POSABLE arm passes; FALSIFICATION ⇔ any posable arm\n  misses."
+ },
+ "clause": "Exits - binary verdict rule",
+ "expected": "Confidence if all posable arms of the 13 pass; falsification if any posable arm misses.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "62b7381421bfcadb3c71e165a9c9d2332d72fe2e",
+    "path": "scratchpad/omega/OMEGA_KILL3_PREREG.md",
+    "at": "the rule's words, on record 2026-08-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "187ff9668b35af0e52183ec46c94ece536828af4",
+    "path": "scratchpad/omega/OMEGA_KILL3_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-26"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 13,
+  "finished": 12
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "FALSIFICATION",
+ "why": "A2 was void on its premise, so 12 of the 13 arms were posable."
+}

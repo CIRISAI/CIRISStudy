@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.reg_hydro_coherent_path_mc.s3.vs.target_readable_gate_l_7_high",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.reg_hydro_coherent_path_mc.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a9ea3cc436c7561b08ec5b066651ae7c377355b621c144e66c86e4e630d6c7f6"
+  },
+  "at": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_PATH_MC_PREREG.md, in the words: A target cell is READABLE only if:\n- all 16 configurations return finite estimates,\n- median MC SE <= 0.015,\n- p90 MC SE <= 0.030,\n- no configuration has MC SE > 0.050."
+ },
+ "clause": "Target READABLE gate - L=7 HIGH",
+ "expected": "The cell is READABLE if median SE <= 0.015, p90 SE <= 0.030 and max SE <= 0.050.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "d9d17e886bdae71583cf6ed335600d7590d1aa4b",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_PATH_MC_PREREG.md",
+    "at": "the rule's words, on record 2026-08-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "72c54f613b3176c0c9bee3c24fdeff30aeacee03",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_PATH_MC_RESULT.md",
+    "at": "the result's words, first on record 2026-08-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 16,
+  "finished": 16
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "READABLE"
+}

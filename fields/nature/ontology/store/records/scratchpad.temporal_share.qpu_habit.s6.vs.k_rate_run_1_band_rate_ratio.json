@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.temporal_share.qpu_habit.s6.vs.k_rate_run_1_band_rate_ratio",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.temporal_share.qpu_habit.s6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ceb48e91fd117339f00adac36d02a8d5e9b2db792daa864617ba617eb545374e"
+  },
+  "at": "scratchpad/temporal-share/QPU_HABIT_PREREG.md, in the words: `R_D = rate_D / Γ₁` | 0.9961 ± 0.0205 (99 % joint MC [0.9412, 1.0516]) | **[0.847, 1.157]**"
+ },
+ "clause": "K-RATE (run 1 band) rate ratio",
+ "expected": "R_D within [0.847, 1.157].",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "4ec64b210708a04b0ea416dd9110c65d8324d06e",
+    "path": "scratchpad/temporal-share/QPU_HABIT_PREREG.md",
+    "at": "the rule's words, on record 2026-07-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "348770c0852fe47f261475f8e2c092b0f39587d6",
+    "path": "scratchpad/temporal-share/QPU_HABIT_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-25"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "void",
+ "verdict": "VOID",
+ "why": "Run 1 readout fidelity 0.9047 was below the 0.95 floor."
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.rent_scaling.s29.vs.3_3_p_step28_raw_uptick",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.rent_scaling.s29"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "29d7ae0199baae8efd7aebfb627064e04c79121e5d4806aef65e0d77362b33d2"
+  },
+  "at": "scratchpad/RENT_SCALING_PREREG.md, in the words: 6 binary events, one per condition: `rent/nat(28) > rent/nat(27)` on `ARM A`. Predicted UP by the density-ceiling account"
+ },
+ "clause": "§3.3 P-STEP28 raw uptick",
+ "expected": "ARM A's rent/nat ticks up from k=27 to k=28 (predicted amplitude 0.063%).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "dbbe1d51d98e78914085343173cfe227f3baf182",
+    "path": "scratchpad/RENT_SCALING_PREREG.md",
+    "at": "the rule's words, on record 2026-07-27"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "f125630c26ef17e2781c17c9998c59c3d074b89b",
+    "path": "scratchpad/RENT_SCALING_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-27"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "FIRED"
+}

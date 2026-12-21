@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.eca_spike.s11_2.vs.9_kill_no_rule_exceeds_p_n_0_by_5_sd",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.eca_spike.s11_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "aaa1fddcad8a26ad0ffc4dff365b94cb3c086c0b65065a73a6a85751e5ea7885"
+  },
+  "at": "scratchpad/ECA_SPIKE_PREREG.md, in the words: if for every rule tested, max over P_n of I_C^(3) fails to exceed its P_n = 0 value by more than the surrogate null's 5 sd, then noise-enhanced whole-only structure is refuted"
+ },
+ "clause": "§9 Kill - no rule exceeds P_n=0 by 5 sd",
+ "expected": "The kill fires if no rule's I_C^(3) maximum beats its zero-noise value by more than 5 sd.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "421ba25d4723bd2280eff561fae9ed8a34d3b119",
+    "path": "scratchpad/ECA_SPIKE_PREREG.md",
+    "at": "the rule's words, on record 2026-07-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "149d1bb69903d887256bdd44305b5feb1803dd9c",
+    "path": "scratchpad/ECA_SPIKE_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-25"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "did not fire"
+}

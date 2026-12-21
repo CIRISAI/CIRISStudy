@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.atlas_univ1.s3_3.vs.u_channels_top_3_jaccard",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.atlas_univ1.s3_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "6d4ce19c763e04a3288c54ef3a47f6ad4dabfe4409a1b3c842fa0921c5f50868"
+  },
+  "at": "scratchpad/TRANSITION_MAP/ATLAS_UNIV1_PREREG.md, in the words: CONVERGENT if ≥3× JACC-NULL mean AND ≥1 channel present in ≥3/4 of substrates; DRIFTED if ≤1.5× JACC-NULL; else MIXED."
+ },
+ "clause": "U-channels: top-3 Jaccard",
+ "expected": "CONVERGENT if the Jaccard is at least 3x the null and some channel is in at least 3/4 of substrates; the B5 prior pointed toward DRIFT.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "4325fc845c3f2df1d9492de64dfd9f4e474ef1da",
+    "path": "scratchpad/TRANSITION_MAP/ATLAS_UNIV1_PREREG.md",
+    "at": "the rule's words, on record 2026-08-22"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "ef68998e609e333795ae8ba3e6e2124440a98ed3",
+    "path": "scratchpad/TRANSITION_MAP/ATLAS_UNIV1_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-22"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "MIXED"
+}

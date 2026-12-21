@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sim_engine.q_seam.s10_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-23T19:52:22-05:00",
+  "harvested": "2026-12-21",
+  "says": "The solver policy held. Zero configurations were VOID, and in zero quadruples did both solvers miss the 1e-13 marginal gate. The worst Newton-vs-IPF disagreement was 2.68e-14, against a 1e-10 cross-check gate, and the IPF-overstatement check never fired.",
+  "about": {
+    "what": "instrument",
+    "name": "pair-maxent Newton/IPF solver"
+  },
+  "when": "CIRISOntology, sim_engine.q_seam, on record 2026-08-23. Policy A1/P2: Newton first, IPF if Newton fails. Covers all Q6 quadruples.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b36bfcc16dd6a22fe4e7bd03708c9a5680103f0515165f89dc8534a952ca1b0f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "sim_engine/Q_SEAM_RESULTS.md",
+          "at": "line 230"
+        }
+      },
+      "how": "the report says: zero configurations VOID, zero quadruples where neither solver met the 1e-13 marginal gate, and the worst Newton-vs-IPF disagreement was **2.68e-14** against a 1e-10 cross-check gate"
+    }
+  ],
+  "native": {
+    "id": "sim_engine.q_seam S10",
+    "label": "section"
+  }
+}

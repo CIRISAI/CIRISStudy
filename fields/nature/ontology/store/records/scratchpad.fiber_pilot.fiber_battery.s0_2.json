@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.fiber_pilot.fiber_battery.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T14:46:23-05:00",
+  "harvested": "2026-12-21",
+  "says": "A numpy-2 NEP-50 int8 × 144 overflow crashed the instrument at R4's 16×9 cell. It was fixed and the full battery was rerun. R1–R3 reproduced the crashed run's numbers identically under the fixed seeds.",
+  "about": {
+    "what": "instrument",
+    "name": "battery.py"
+  },
+  "when": "CIRISOntology, scratchpad.fiber_pilot.fiber_battery, on record 2026-08-26. Fixed seeds, numpy-2",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "56114829b0477349bf5dcaf900e5d8724bc0a34aa5946a755ed3043f1334b59e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/fiber_pilot/FIBER_BATTERY_RESULTS.md",
+          "at": "line 8"
+        }
+      },
+      "how": "the report says: R1–R3 reproduced the crashed run's numbers line-for-line identically** under the fixed seeds"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.fiber_pilot.fiber_battery S0",
+    "label": "section"
+  }
+}

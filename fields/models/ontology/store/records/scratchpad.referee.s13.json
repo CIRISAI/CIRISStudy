@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.referee.s13",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-08-25T22:00:24-05:00",
+  "harvested": "2026-12-21",
+  "says": "D §5 says caps are enforced per leg by plane_annotate.HARD_CAP_USD and that a cap event voids the leg. The code instead has one global constant, HARD_CAP_USD = 10.0, which is 18 times the whole $0.55 budget. It is checked once against cumulative spend, has no per-leg notion and no VOID semantics: it prints and returns.",
+  "about": {
+    "what": "instrument",
+    "name": "scratchpad/plane_annotate.py HARD_CAP_USD"
+  },
+  "when": "CIRISOntology, scratchpad.referee, on record 2026-08-25. Reading of scratchpad/plane_annotate.py line 18 against the delivered draft §5.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f5c0cb6c956d46e41e3634af7c9b3057aa25f1e961353e1bf5e146f379cd7735"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/REFEREE_REPORT.md",
+          "at": "line 214"
+        }
+      },
+      "how": "the report says: The actual constant is `HARD_CAP_USD = 10.0` (`scratchpad/plane_annotate.py:18`) — a **single global** ceiling, **18× the registration's entire $0.55 budget**"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.referee S13",
+    "label": "section"
+  }
+}

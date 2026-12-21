@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "sim_engine.q_seam.s10.vs.g_q6_plumb_i_c_3_zero",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "sim_engine.q_seam.s10"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e3d9d84cd3444618513a4383e997993c21bd50d0e4e7816d29012266d24b8093"
+  },
+  "at": "sim_engine/Q_SEAM_PREREG.md, in the words: G-Q6-PLUMB (STAKED): the instrument must read `|I_C^(3)| ≤ 1e-12` at every configuration."
+ },
+ "clause": "G-Q6-PLUMB I_C^(3) zero",
+ "expected": "|I_C^(3)| at most 1e-12 at every configuration.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "a341856f694a0add87c6fd3ea0ed5f2d5e6f0fe6",
+    "path": "sim_engine/Q_SEAM_PREREG.md",
+    "at": "the rule's words, on record 2026-08-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "4a3676fb9e4530ca2e176ee3da1a2fb6839ec63a",
+    "path": "sim_engine/Q_SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-23"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 70,
+  "finished": 70
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passed"
+}

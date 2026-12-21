@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.temporal_share.tau_sweep.s1.vs.1_bonferroni_corrected_per_test_floor",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.temporal_share.tau_sweep.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f38d5fb1a15b207b1e2bf67280b2a2b31965e6e90d3c359574e3d909f988f0b0"
+  },
+  "at": "scratchpad/temporal-share/TAU_SWEEP_PREREG.md, in the words: The per-test floor is the **99.583rd percentile** of the permutation null — `1 − 0.05/12`, Bonferroni at family-wise α = 0.05 — not the 95th. 2000 permutation replicates"
+ },
+ "clause": "§1 Bonferroni-corrected per-test floor",
+ "expected": "Each of the 12 quantities is tested against the 99.583rd-percentile floor from 2000 permutations.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "72e9ddd00e59b0da98e58f46267b836c631f11e8",
+    "path": "scratchpad/temporal-share/TAU_SWEEP_PREREG.md",
+    "at": "the rule's words, on record 2026-08-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "7f66254c2bd7eea8a9726a8a88db763c11edcded",
+    "path": "scratchpad/temporal-share/TAU_SWEEP_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-26"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 12,
+  "finished": 12
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "why": "This rule sets the bar and makes no prediction; one of the 12 tests went over the floor."
+}

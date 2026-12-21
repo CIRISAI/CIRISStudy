@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.eigen_alignment.s23_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-08-19T19:51:30-05:00",
+  "harvested": "2026-12-21",
+  "says": "Deviations D-2 to D-5. A gesvd fallback was added after gesdd failed to converge. An atexit checkpoint was added, and the checkpoint on disk is an empty {} that was overwritten by run_extras.py. A guard keeps 2 zero-delta span rows of 247 as zeros. A client-side 1,500-character cap truncated 25 of 2,148 RATCHET rationales (1.16%, below V7's 2%).",
+  "about": {
+    "what": "instrument",
+    "name": "pipeline patches"
+  },
+  "when": "CIRISOntology, scratchpad.eigen_alignment, on record 2026-08-19. The cap applies to the RATCHET placebo only. The artifact corpora were not truncated (longest text is 1,273 characters).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4ad1fa7d2d020f93eca5876dd90cde7aec27a6d6d2655d484bcbc00b99069690"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/EIGEN_ALIGNMENT_RESULTS.md",
+          "at": "line 669"
+        }
+      },
+      "how": "the report says: The checkpoint file on disk is empty (`{}`) and is not evidence about the main run."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.eigen_alignment S23",
+    "label": "section"
+  }
+}

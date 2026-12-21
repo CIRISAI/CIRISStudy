@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sim_engine.q8_mps.s2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T00:27:13-05:00",
+  "harvested": "2026-12-21",
+  "says": "The full_grid_gates run launched 2026-08-24 07:31:23 ran the original binary, which was built before every defect fix. The source was modified and the binary rebuilt after the process started, and /proc showed the old binary as (deleted). That run was discarded.",
+  "about": {
+    "what": "instrument",
+    "name": "full_grid_gates discarded run"
+  },
+  "when": "CIRISOntology, sim_engine.q8_mps, on record 2026-08-26. PID 1498505/1498515; source modified 10:36:38–10:44:55, rebuilt 10:45:08",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d24ca75e5598ece17d5f8cd77a0f4887a3cab753d920acf5399dddde410b60a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "sim_engine/Q8_MPS_RESULTS.md",
+          "at": "line 36"
+        }
+      },
+      "how": "the report says: `/proc/1498515/exe` resolved to the ORIGINAL binary file marked `(deleted)`"
+    }
+  ],
+  "native": {
+    "id": "sim_engine.q8_mps S2",
+    "label": "section"
+  }
+}

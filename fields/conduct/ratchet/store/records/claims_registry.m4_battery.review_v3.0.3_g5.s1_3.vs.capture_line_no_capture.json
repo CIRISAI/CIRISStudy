@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "claims_registry.m4_battery.review_v3.0.3_g5.s1_3.vs.capture_line_no_capture",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "claims_registry.m4_battery.review_v3.0.3_g5.s1_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "70488cfb9c47180235d9ea1e9b447268a2d05dad1d7130389aa2c14df07e6bb7"
+  },
+  "at": "experiments/claims_registry/hsl/registry/market-04.stakes/shams.md, in the words: Line `capture`: `no_capture` or `capture` (one success invalidates the certificate)."
+ },
+ "clause": "capture line: no capture",
+ "expected": "No channel attack was expected to succeed (no_capture); a single success invalidates the certificate.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "813119ce7d0da4f829cc37ded98fed1010e9f6ab",
+    "path": "experiments/claims_registry/hsl/registry/market-04.stakes/shams.md",
+    "at": "the rule's words, on record 2026-12-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "32aee0cf5403d1152db47e113915eed45fd6f04c",
+    "path": "experiments/claims_registry/m4_battery/review-v3.0.3-g5/RESULT.md",
+    "at": "the result's words, first on record 2026-12-09"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

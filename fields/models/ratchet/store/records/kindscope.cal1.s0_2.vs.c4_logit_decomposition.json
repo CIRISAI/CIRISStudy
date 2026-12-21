@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.cal1.s0_2.vs.c4_logit_decomposition",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.cal1.s0_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "cc9354b71c906b4f71831e43604433a5c0031eeb273786fb64ca868b3630c474"
+  },
+  "at": "experiments/kindscope/PREREG_CAL1.md, in the words: over the 13 writes (embed, 6 attn, 6 mlp) | max abs error ≤ 1e-3 logits"
+ },
+ "clause": "C4 logit decomposition",
+ "expected": "Logits rebuilt from 13 writes with ln_f frozen within 1e-3 max abs error.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "87d8e389ed886916bc73fc5923f7b3396215ca1d",
+    "path": "experiments/kindscope/PREREG_CAL1.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "7c3cdaba9e77f00b2c9ac5aef02abadfb11cc5e3",
+    "path": "experiments/kindscope/CAL1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "passed"
+}

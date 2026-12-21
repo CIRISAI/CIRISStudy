@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.vocab1.s3.vs.a1_amnesic_removal_hurts_at_w_more_than",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.vocab1.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c5f025b40dfd140c1f85b3b6e5651b720dd71331d5c12fc686d94ae3aae76b64"
+  },
+  "at": "experiments/kindscope/PREREG_VOCAB1.md, in the words: A1 | removal hurts at W more than a random rank-matched removal | real Δ_W > max of 20 random Δ_W"
+ },
+ "clause": "A1: amnesic removal hurts at W more than random",
+ "expected": "Real Δ_W must exceed the maximum of 20 random rank-matched Δ_W at a state.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "f4354345f8a76c604a5983a0e02c6c1cde7f63c6",
+    "path": "experiments/kindscope/PREREG_VOCAB1.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "33a991b81fbe86fe5ef880ab1a9d7a669176495c",
+    "path": "experiments/kindscope/VOCAB1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 13, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "why": "A1 held only from attn4 on, the plan sets no expected layer profile, and the removal was incomplete with unconverged probes."
+}

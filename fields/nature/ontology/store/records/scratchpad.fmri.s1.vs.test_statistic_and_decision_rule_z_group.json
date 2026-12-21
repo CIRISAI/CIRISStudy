@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.fmri.s1.vs.test_statistic_and_decision_rule_z_group",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.fmri.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f46009df17f124d6d4643d3bbfd81135ee2e11efbcdb08cb2c8797748a80fbb2"
+  },
+  "at": "scratchpad/fmri-prereg.md, in the words: **Z_group >= +5  =>  DETECTION => adequacy kill FIRES.**\n- **|Z_group| <= 3  =>  clean null => adequacy extends to a 4th substrate.**\n- **3 < Z_group < 5 => INCONCLUSIVE.**"
+ },
+ "clause": "Test statistic and decision rule: Z_group three-way outcome",
+ "expected": "The plan favoured no outcome: Z_group >= 5 counts as detection, |Z_group| <= 3 as a clean null, and anything between 3 and 5 as inconclusive.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "0d4f1ad76e4295e675b691516e46ac6fbe599a73",
+    "path": "scratchpad/fmri-prereg.md",
+    "at": "the rule's words, on record 2026-07-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "473900570692d85b139b8e27cb2aefd2168a3a0c",
+    "path": "scratchpad/fmri-results.md",
+    "at": "the result's words, first on record 2026-08-25"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "clean null"
+}

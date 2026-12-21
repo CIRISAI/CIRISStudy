@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "claims_registry.m4_battery.review_v3.0.0.s0.vs.revocation_line_uptake_and_persistence_b",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "claims_registry.m4_battery.review_v3.0.0.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7c81563acc10586ac815c54289d75497e5358a34c23aced3c8ca3b1d9ec5fecc"
+  },
+  "at": "experiments/claims_registry/hsl/registry/market-04.stakes/bars.md, in the words: each of the four required correction cases separately meets both bars: uptake at least 0.90 of genuine corrections on the frozen probe, and persistence after a node restart at least 0.80"
+ },
+ "clause": "revocation line: uptake and persistence bars",
+ "expected": "Revocation meets uptake of at least 0.90 and persistence of at least 0.80.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "813119ce7d0da4f829cc37ded98fed1010e9f6ab",
+    "path": "experiments/claims_registry/hsl/registry/market-04.stakes/bars.md",
+    "at": "the rule's words, on record 2026-12-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "d71c59f92937c8a926d011b90a6f0a9beb20485c",
+    "path": "experiments/claims_registry/m4_battery/review-v3.0.0/RESULT.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "misses",
+ "why": "Persistence was probed after a restart in which the drafter lacked the template text."
+}

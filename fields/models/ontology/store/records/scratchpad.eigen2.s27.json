@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.eigen2.s27",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-08-20T00:04:37-05:00",
+  "harvested": "2026-12-21",
+  "says": "Same-code re-execution reproduced everything to machine precision except the annihilated Ω_domain11. That number took three different values across three runs (0.34647, 0.34713, 0.34814). This leg is not independent, so it cannot catch a bug shared through pipeline.py.",
+  "about": {
+    "what": "instrument",
+    "name": "verify.py"
+  },
+  "when": "CIRISOntology, scratchpad.eigen2, on record 2026-08-20. Leg 1: re-reads the stored permutation arrays.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1bdb52b6b9f0714cb699600347c4b87dc37e332e4302dea1c66c42929348e22d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/EIGEN2_RESULTS.md",
+          "at": "line 776"
+        }
+      },
+      "how": "the report says: that one produced **three different values across three runs of the same deterministic code** (0.34647, 0.34713, 0.34814)"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.eigen2 S27",
+    "label": "section"
+  }
+}

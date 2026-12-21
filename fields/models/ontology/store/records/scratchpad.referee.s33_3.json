@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.referee.s33_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-08-25T22:00:24-05:00",
+  "harvested": "2026-12-21",
+  "says": "analyse_gauge.py has a working two-stage refusal: stage 2 will not run without void.json on disk. This matches the staging that §T3.5 and §T4.5 gate 1 describe. The match covers the staging logic only. The script's stage 1 loads arms A and C, not the 'arm D' that §T3.5 cites, so the arm mapping must be restated for this leg.",
+  "about": {
+    "what": "instrument",
+    "name": "scratchpad/gaugetest/analyse_gauge.py"
+  },
+  "when": "CIRISOntology, scratchpad.referee, on record 2026-08-25. Based on the referee's look at the script on the filesystem, before freeze (filed 2026-08-20). §T3.5 cites the script without a path.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f5c0cb6c956d46e41e3634af7c9b3057aa25f1e961353e1bf5e146f379cd7735"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/REFEREE_REPORT.md",
+          "at": "line 573"
+        }
+      },
+      "how": "the report says: `analyse_gauge.py`'s two-stage refusal (stage 2 will not run without `void.json` on disk) is exactly what §T3.5 and §T4.5 gate 1 describe."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.referee S33",
+    "label": "section"
+  }
+}

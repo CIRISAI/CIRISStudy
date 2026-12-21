@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.eigen2.s15.vs.11_d_s1_span_spread",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.eigen2.s15"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2c8839a8b3d40637bc55d87828117577dd760d50d5fa631126d8d8de9df7b994"
+  },
+  "at": "scratchpad/EIGEN2_PREREG.md, in the words: Spread > 20× → N1b is doing very heavy lifting; an N1b failure is reported as **SPAN-CONFOUNDED**"
+ },
+ "clause": "§11 D-S1 span spread",
+ "expected": "A spread above 20× triggers the SPAN-CONFOUNDED reading for any N1b failure.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "0c6fba5595ad32b824ce6dd7f3fa2caee789da43",
+    "path": "scratchpad/EIGEN2_PREREG.md",
+    "at": "the rule's words, on record 2026-08-19"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "1d3cf66671ad1fd37ffe3946697c2123c79df93d",
+    "path": "scratchpad/EIGEN2_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-20"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "verdict": "over-20x branch",
+ "why": "The branch says how to read a failure, and N1b passed, so there is no failure to read."
+}

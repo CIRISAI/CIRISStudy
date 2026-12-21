@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.polarity.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-08-20T12:35:32-05:00",
+  "harvested": "2026-12-21",
+  "says": "All VOID checks were clear. P1 was not above 40%. All three judge models were available. Parse failure was 1.19% (9/756, all from Llama-4-Scout) against a 5% threshold. There were 200 scoreable items against a floor of 150.",
+  "about": {
+    "what": "method",
+    "name": "VOID checks"
+  },
+  "when": "CIRISOntology, scratchpad.polarity, on record 2026-08-20. 756 judgments; Gemma and gpt-oss had 0 parse failures",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1e556ef43d1c3b02a62d90e313a227a32b3e858e57d123fe70cec0ecc48f5c05"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/POLARITY_RESULTS.md",
+          "at": "line 21"
+        }
+      },
+      "how": "the report says: parse failure **1.19%** (9/756, all Llama-4-Scout — Gemma and gpt-oss 0.000) against a 5% VOID threshold"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.polarity S1",
+    "label": "section"
+  }
+}

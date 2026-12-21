@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.glass.s19_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-27T14:43:44-05:00",
+  "harvested": "2026-12-21",
+  "says": "The per-state-point seed in glass_run.py used abs(hash(pt)), which Python salts per process, so it could not be reproduced. It was fixed to a stable CRC. The same fix was not applied to the cupy GPU RNG in the surrogate, so glass_stageB_paired.json is reproducible only up to that stream.",
+  "about": {
+    "what": "instrument",
+    "name": "glass_run.py seed"
+  },
+  "when": "CIRISOntology, scratchpad.glass, on record 2026-07-27. Fix applies to glass_run.py only; the surrogate's Metropolis-loop GPU RNG stays unseeded, as the report stood",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "dcab8daa8b1083c39c3c2b71342b323200f84aa97debbd2db22c908976b79715"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/GLASS_RESULTS.md",
+          "at": "line 846"
+        }
+      },
+      "how": "the report says: the same fix was not applied to the cupy RNG inside the surrogate's Metropolis loop"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.glass S19",
+    "label": "section"
+  }
+}

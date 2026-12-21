@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.reg_hydro_memory_finite_size.s1_2.vs.primary_classification_density_scaling_s",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.reg_hydro_memory_finite_size.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "411c36a479824e9aa0627b31faea6e58ef6ebba3744b18af1eb1400ccea1d449"
+  },
+  "at": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_FINITE_SIZE_PREREG.md, in the words: DENSITY-SCALING-SUPPORTED if, at BOTH L=7 and L=9: - LOW is not LOW-MEMORY, and - HIGH is LOW-MEMORY,"
+ },
+ "clause": "Primary classification: DENSITY-SCALING-SUPPORTED vs REFUTED at both L=7 and L=9",
+ "expected": "At both L=7 and L=9, LOW is not LOW-MEMORY and HIGH is LOW-MEMORY; otherwise REFUTED.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "897401d6b4115011c2b98ac24f1a0d1e8a81e5cb",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_FINITE_SIZE_PREREG.md",
+    "at": "the rule's words, on record 2026-08-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "e74c1ed8f7344486ce22d2ec8a526b3f69e9b5c0",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_FINITE_SIZE_RESULT.md",
+    "at": "the result's words, first on record 2026-08-21"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 96, and the statement does not say how many finished"
+ },
+ "state": "not_run",
+ "why": "L=9 was not run and no classification was issued because the L=7 HIGH compute gate had already fired."
+}

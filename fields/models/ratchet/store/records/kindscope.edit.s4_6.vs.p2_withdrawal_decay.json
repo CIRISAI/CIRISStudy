@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.edit.s4_6.vs.p2_withdrawal_decay",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.edit.s4_6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "49f3e59fa07b10015edeb199c10c070db97af808e7967304a5729d14435acc14"
+  },
+  "at": "experiments/kindscope/PREREG_EDIT2.md, in the words: after 400 withdrawn steps the retained gain (T_adj − T_adj at withdrawal start), pooled over the 3 seeds paired per word, is < 0 with CI excluding 0"
+ },
+ "clause": "P2 withdrawal decay",
+ "expected": "The retained gain after 400 withdrawn steps is negative, with a CI that excludes 0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "5157df50a07d6d51ac635eff4232dfd27bc333fd",
+    "path": "experiments/kindscope/PREREG_EDIT2.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "4ee433997155da7ada3ac86d33e3c03c3c143790",
+    "path": "experiments/kindscope/EDIT_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "holds"
+}

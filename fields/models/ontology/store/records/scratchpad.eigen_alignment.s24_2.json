@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.eigen_alignment.s24_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-08-19T19:51:30-05:00",
+  "harvested": "2026-12-21",
+  "says": "out/main.log keeps only the final complete pass. out/main.pid is timestamped 15:46, which predates the final run, so it is a stale file.",
+  "about": {
+    "what": "record",
+    "name": "run artifacts"
+  },
+  "when": "CIRISOntology, scratchpad.eigen_alignment, on record 2026-08-19. no other condition is given",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4ad1fa7d2d020f93eca5876dd90cde7aec27a6d6d2655d484bcbc00b99069690"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/EIGEN_ALIGNMENT_RESULTS.md",
+          "at": "line 745"
+        }
+      },
+      "how": "the report says: `out/main.pid` is timestamped 15:46, which *predates* the final run and is therefore a stale file from an earlier launch"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.eigen_alignment S24",
+    "label": "section"
+  }
+}

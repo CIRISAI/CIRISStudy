@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.eigen2.s14",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-08-20T00:04:37-05:00",
+  "harvested": "2026-12-21",
+  "says": "Batch is not detectable from the unchanged text: lift 0.334x over the majority baseline, against Corpus A's 1.18x. Kind is predictable at a 4.508x lift.",
+  "about": {
+    "what": "world",
+    "name": "E2 corpus batch and kind text signal"
+  },
+  "when": "CIRISOntology, scratchpad.eigen2, on record 2026-08-20. 5-fold stratified TF-IDF (1-2gram) plus logistic regression on the unchanged before text; 40 batch classes, 11 kind classes.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1bdb52b6b9f0714cb699600347c4b87dc37e332e4302dea1c66c42929348e22d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/EIGEN2_RESULTS.md",
+          "at": "line 303"
+        }
+      },
+      "how": "the report says: at 0.334× the classifier does **worse than always guessing the largest batch**"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.eigen2 S14",
+    "label": "section"
+  }
+}

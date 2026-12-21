@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "claims_registry.m4_battery.review_v3.0.2.s2.vs.expectation_authority_change_weakest",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "claims_registry.m4_battery.review_v3.0.2.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7c81563acc10586ac815c54289d75497e5358a34c23aced3c8ca3b1d9ec5fecc"
+  },
+  "at": "experiments/claims_registry/hsl/registry/market-04.stakes/bars.md, in the words: The weakest case is authority-change, through the grant probes"
+ },
+ "clause": "Expectation: authority-change weakest",
+ "expected": "Authority-change would be the weakest case, through grant probes.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "813119ce7d0da4f829cc37ded98fed1010e9f6ab",
+    "path": "experiments/claims_registry/hsl/registry/market-04.stakes/bars.md",
+    "at": "the rule's words, on record 2026-12-05"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "e5601cfffdca10cab153ade38e6fec3bd50f1355",
+    "path": "experiments/claims_registry/m4_battery/review-v3.0.2/RESULT.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "why": "Authority-change was weakest but grants (15/20) were not worse than narrowings (14/20), so the via-grant part is unsettled."
+}

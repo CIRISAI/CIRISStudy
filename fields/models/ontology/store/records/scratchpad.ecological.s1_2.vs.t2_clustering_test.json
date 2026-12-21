@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.ecological.s1_2.vs.t2_clustering_test",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.ecological.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "cc8c7408b8f3842c8a2cb56752a1d190a317779e8a0334551de8f5a4724abd6b"
+  },
+  "at": "scratchpad/ECOLOGICAL_PREREG.md, in the words: A residual that CLUSTERS (silhouette\n  > 0.25, cluster n ≥ 5) is a missing kind announcing its name"
+ },
+ "clause": "T2 clustering test",
+ "expected": "A NO-FIT residual with silhouette above 0.25 and cluster n of 5 or more would be a new-primitive candidate.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "6dcf9af192e5d441b116c623e758032c4d0e2675",
+    "path": "scratchpad/ECOLOGICAL_PREREG.md",
+    "at": "the rule's words, on record 2026-08-18"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "0354543054df062320eae278c1429b58a547df91",
+    "path": "scratchpad/ECOLOGICAL_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-18"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passed vacuously",
+ "why": "There was no residual to cluster."
+}

@@ -1,0 +1,188 @@
+{
+ "answers": [],
+ "asked": "Q10 §9 pre-freeze probes 1 and 2 — results",
+ "commit": "ca2ceee9afe0a2c9201cc600be9ccf25902821c3",
+ "date": "2026-08-26T11:15:55-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-08-24T14:29:10-05:00",
+   "last_changed": "2026-08-26T07:31:43-05:00",
+   "plan": "sim_engine/Q10_PREREG.md",
+   "sha256": "ca110fb317823752c404b8381a2c6e1690f9deca6aa3ec858bdfd9d010e143dc"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S0",
+   "line": "1",
+   "report": "sim_engine/Q10_PROBE_RESULTS.md",
+   "words": "the opening of the report"
+  },
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "11",
+   "report": "sim_engine/Q10_PROBE_RESULTS.md",
+   "words": "Accounting, before any verdict"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "26",
+   "report": "sim_engine/Q10_PROBE_RESULTS.md",
+   "words": "PROBE 1 — the fence must VARY. **PASSES.**"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "40",
+   "report": "sim_engine/Q10_PROBE_RESULTS.md",
+   "words": "PROBE 2 — the anchors must be VIOLABLE. **PASSES.**"
+  },
+  {
+   "kind": "section",
+   "label": "S4",
+   "line": "54",
+   "report": "sim_engine/Q10_PROBE_RESULTS.md",
+   "words": "Bearing on §1's Branch B, unasked for but measured"
+  },
+  {
+   "kind": "section",
+   "label": "S5",
+   "line": "61",
+   "report": "sim_engine/Q10_PROBE_RESULTS.md",
+   "words": "What is still owed before freeze"
+  }
+ ],
+ "first_on_record": "2026-08-26T11:15:55-05:00",
+ "id": "sim_engine.q10_probe",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+ "repo": "CIRISAI/CIRISOntology",
+ "report": "sim_engine/Q10_PROBE_RESULTS.md",
+ "report_sha256": "b27bc7292918ffb0908bcbfcb1813e80dc50a62870c6cacb7354713cbe2de586",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "sim_engine/crates/q8-mps/examples/q10_probe.rs",
+  "sim_engine/output/q10/run_probe12.sh"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "3.555534e-10",
+    "at": "line 28",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "sim_engine/output/q10/probe12.log",
+    "line": 8,
+    "number": "3.555534e-10",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "7.111037e-10",
+    "at": "line 28",
+    "chance": 0.0,
+    "files": 1,
+    "how": "same",
+    "in": "sim_engine/output/q10/probe12.log",
+    "line": 8,
+    "number": "7.111037e-10",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "2.119368e-23",
+    "at": "line 28",
+    "chance": 0.0001,
+    "files": 1,
+    "how": "rounds",
+    "in": "sim_engine/output/q10/probe12.log",
+    "line": 30,
+    "number": "2.119e-23",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "7.331899e-3",
+    "at": "line 51",
+    "chance": 0.0011,
+    "files": 1,
+    "how": "rounds",
+    "in": "sim_engine/output/q10/probe12.log",
+    "line": 31,
+    "number": "7.332e-03",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "4.975302e-1",
+    "at": "line 50",
+    "chance": 0.0027,
+    "files": 1,
+    "how": "rounds",
+    "in": "sim_engine/output/q10/probe12.log",
+    "line": 46,
+    "number": "4.975e-01",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "9.941068e-1",
+    "at": "line 50",
+    "chance": 0.0027,
+    "files": 1,
+    "how": "rounds",
+    "in": "sim_engine/output/q10/probe12.log",
+    "line": 47,
+    "number": "9.941e-01",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   },
+   {
+    "as": "9.941068e-1",
+    "at": "line 50",
+    "chance": 0.0027,
+    "files": 1,
+    "how": "rounds",
+    "in": "sim_engine/output/q10/probe12.log",
+    "line": 50,
+    "number": "0.9941",
+    "places": 1,
+    "reach": "named",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 0,
+   "beside": 25,
+   "named": 1
+  },
+  "not_found": [
+   {
+    "line": 32,
+    "number": "3.46e20"
+   }
+  ],
+  "not_text": 54,
+  "numbers": 8,
+  "too_big": 0,
+  "too_short": 70
+ },
+ "verdict": ""
+}

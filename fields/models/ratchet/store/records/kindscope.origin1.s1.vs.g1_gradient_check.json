@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.origin1.s1.vs.g1_gradient_check",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.origin1.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "4c1b5637a94a27ee099adaff9a3c4f1915f10395f65944ab5972cbeedac4fcb5"
+  },
+  "at": "experiments/kindscope/PREREG_ORIGIN1.md, in the words: G1 every staked model's gradient check: worst relative error below 0.01."
+ },
+ "clause": "G1 gradient check",
+ "expected": "Every staked model's worst gradcheck relative error is below 0.01.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "dd1cdfa96a902a01d688e4ee210dd510dea276eb",
+    "path": "experiments/kindscope/PREREG_ORIGIN1.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "bf47ce185050d26523277b4c1268c735f45f886c",
+    "path": "experiments/kindscope/ORIGIN1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "VOID"
+}

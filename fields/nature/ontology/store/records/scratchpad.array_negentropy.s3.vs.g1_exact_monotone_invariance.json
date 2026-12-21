@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.array_negentropy.s3.vs.g1_exact_monotone_invariance",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.array_negentropy.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c9a18102e595a42b35e7952d37e71a2a8cab32f73a031c62e7f4e357fa0bae1e"
+  },
+  "at": "scratchpad/ARRAY_NEGENTROPY_PREREG.md, in the words: pipeline on `X`, `exp(X)`, `X³`, `sinh(X)`, `−X` | `|κ̂|` and `ŝ` identical to **0.0** (bitwise); sign flips only for `−X`"
+ },
+ "clause": "G1 exact monotone invariance",
+ "expected": "Pipeline output is bitwise identical (0.0 difference) under the monotone transforms.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "9251b5bec42d6dc5b47db9c6d502002b9bacf958",
+    "path": "scratchpad/ARRAY_NEGENTROPY_PREREG.md",
+    "at": "the rule's words, on record 2026-07-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "15f77318cb75f9ad76e7e2550531ad9a5bb6ddc2",
+    "path": "scratchpad/ARRAY_NEGENTROPY_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-25"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "why": "It failed at 6e-8 in float32 and passed bitwise only in float64."
+}

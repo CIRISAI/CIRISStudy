@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.a0.s12.vs.v2_mc1_manipulation_check",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.a0.s12"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b86a07b82307802c870f46ea83bb05be65f82900bf6823bba8e5c8cf629cecfa"
+  },
+  "at": "scratchpad/A0_PREREG.md, in the words: **PASS** iff the 95% one-sided Clopper–Pearson lower bound on panel-majority agreement exceeds **0.80** — which at n = 150 requires **≥ 129 agreements (86.0%)**."
+ },
+ "clause": "V2 MC1 manipulation check",
+ "expected": "At least 129 of 150 agreements were needed, so that the CP lower bound is above 0.80.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "2fd624079becae8cf56022d2a6b75df19411ec22",
+    "path": "scratchpad/A0_PREREG.md",
+    "at": "the rule's words, on record 2026-08-20"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "610a7a26ff859cb33c6bb8ad45302cd265d13005",
+    "path": "scratchpad/A0_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-20"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 150,
+  "finished": 150
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "PASS"
+}

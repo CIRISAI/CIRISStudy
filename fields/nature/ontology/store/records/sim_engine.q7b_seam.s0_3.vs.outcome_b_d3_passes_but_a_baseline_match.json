@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "sim_engine.q7b_seam.s0_3.vs.outcome_b_d3_passes_but_a_baseline_match",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "sim_engine.q7b_seam.s0_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "b2d827cdb751e8463b02d7f6c39995afee85b0c12b65982172ce88c34fb2b515"
+  },
+  "at": "sim_engine/Q7B_SEAM_PREREG.md, in the words: A D3 pass that does not beat N3/N4/N5 is **CORRECT BUT UNINFORMATIVE**"
+ },
+ "clause": "Outcome (b), D3 passes but a baseline matches",
+ "expected": "D3 must beat N3/N4/N5 to be informative.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "906c51fe1c563a663d2bdb1f4aeed956762ed2b6",
+    "path": "sim_engine/Q7B_SEAM_PREREG.md",
+    "at": "the rule's words, on record 2026-08-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "5d1ceb9df944aa9909aff3697ba06ef6ef41f5f1",
+    "path": "sim_engine/Q7B_SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-23"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "why": "D3 beat the baselines but did not pass the gate, so the rule's condition was not reached."
+}

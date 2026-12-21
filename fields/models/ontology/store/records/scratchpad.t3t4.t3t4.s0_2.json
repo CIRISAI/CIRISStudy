@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.t3t4.t3t4.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-08-21T09:06:10-05:00",
+  "harvested": "2026-12-21",
+  "says": "Gate verdicts were written to disk first (t3_gate.json, t4_gate.json). The stage-2 code did not run on a failed gate because the script calls sys.exit before stage 2.",
+  "about": {
+    "what": "instrument",
+    "name": "T3/T4 gate scripts"
+  },
+  "when": "CIRISOntology, scratchpad.t3t4.t3t4, on record 2026-08-21. no other condition is given",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4f963a0b8c238e3763d6eaf45d129a1b49fbbdb4f9185229f42329854fd63078"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/T3T4/T3T4_RESULTS.md",
+          "at": "line 5"
+        }
+      },
+      "how": "the report says: t3_gate.json and t4_gate.json are on disk and their stage-2 code provably never ran on a failed gate (sys.exit before stage 2)."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.t3t4.t3t4 S0",
+    "label": "section"
+  }
+}

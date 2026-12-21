@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.reg_hydro_memory_density_ladder.s3_2.vs.compute_limit_cap",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.reg_hydro_memory_density_ladder.s3_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5039988a5729886efe3f50374158f3ea87e21aa6008ff134c3b892f2417ad135"
+  },
+  "at": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_DENSITY_LADDER_PREREG.md, in the words: The sparse exact state support is capped at 2,000,000 basis configurations per run. If that cap would be exceeded, stop that configuration before truncation and classify it COMPUTE-LIMIT"
+ },
+ "clause": "COMPUTE-LIMIT cap",
+ "expected": "No run's state support goes above 2,000,000 configurations, and no more than 10% of configurations at any N hit COMPUTE-LIMIT.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "b6438126a21e70bc264cc5dfe5c4d35e0cf7954b",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_DENSITY_LADDER_PREREG.md",
+    "at": "the rule's words, on record 2026-08-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "9de7c430d25fe027bfc35bbcd1f3baa11fd39bd8",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_DENSITY_LADDER_RESULT.md",
+    "at": "the result's words, first on record 2026-08-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 192,
+  "finished": 192
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

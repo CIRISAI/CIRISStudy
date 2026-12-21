@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.planck_pilot.s15.vs.v1_occupancy_gate",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.planck_pilot.s15"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e7ccdef65daf9856ab24b532898c5b3bd0a89111e37d45b807aa58c9bea3503a"
+  },
+  "at": "scratchpad/PLANCK_PILOT_PREREG.md, in the words: Any cell of the `b³` histogram holding ≤ 100 counts ⟹ that `(instrument, template, b)` is ungauged and is excluded from the primary grid"
+ },
+ "clause": "V1 occupancy gate",
+ "expected": "Every cell holds more than 100 counts; the gate was expected to pass everywhere.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "21d82daaabf64adc9520747e7fb6db26afed6f78",
+    "path": "scratchpad/PLANCK_PILOT_PREREG.md",
+    "at": "the rule's words, on record 2026-07-27"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "8572256bd83ca7c5a364e6ea6f7f65ffb4fec036",
+    "path": "scratchpad/PLANCK_PILOT_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-27"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 72,
+  "finished": 60
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "why": "12 of 72 cells failed occupancy, mostly WMAP sub-beam cells, leaving 60."
+}

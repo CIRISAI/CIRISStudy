@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.flow_pricing.s14",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-25T16:27:51-05:00",
+  "harvested": "2026-12-21",
+  "says": "The flow reading is more phantom than the stock reading at every redshift tabulated. At lambda = 1.67, w(0) is -0.864 for flow against -0.660 for stock. For lambda at or above about 10^3 H0 the shape saturates.",
+  "about": {
+    "what": "model",
+    "name": "flow w(z)"
+  },
+  "when": "CIRISOntology, scratchpad.flow_pricing, on record 2026-07-25. Uses a new stable integrator that passed its gate: it matched the published w(0) at lambda = 0, 1, 2 to 0.0005, against a bar of 0.005. Tabulated for z = 0 to 3.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4870d5920794592ba004d9d8ecf2154180dd4846875823bad79e03846c340454"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/FLOW_PRICING_RESULTS.md",
+          "at": "line 302"
+        }
+      },
+      "how": "the report says: The extra `1/H` makes it **more phantom at every redshift**"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.flow_pricing S14",
+    "label": "section"
+  }
+}

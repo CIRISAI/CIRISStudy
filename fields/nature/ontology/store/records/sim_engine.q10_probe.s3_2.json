@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sim_engine.q10_probe.s3_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-08-26T11:15:55-05:00",
+  "harvested": "2026-12-21",
+  "says": "Probe 2 passes because the anchors both fire and hold across the sweep. K3b (ANCHOR INERT) does not fire.",
+  "about": {
+    "what": "method",
+    "name": "§9.2 probe / K3b kill"
+  },
+  "when": "CIRISOntology, sim_engine.q10_probe, on record 2026-08-26. Judged on 49 usable readings out of 84 planned. The sweep thins at large N and strong coupling. The whole N=12 U=16 column and N=12 U=4 χ=256 were never attempted, and N=10/12 runs at χ=256 timed out. So the sweep does not reach the operating point that Q10's §1 scope targets.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8df5604354b35664b450bd4057fc960a471ffd14e2cdc7dad4a3d59f8bbaa3ed"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "sim_engine/Q10_PROBE_RESULTS.md",
+          "at": "line 50"
+        }
+      },
+      "how": "the report says: **They both fire and hold**, which is the whole requirement: an anchor that could not fail would certify nothing, and one that always fired would gate nothing. **K3b (ANCHOR INERT) does not fire.**"
+    }
+  ],
+  "native": {
+    "id": "sim_engine.q10_probe S3",
+    "label": "section"
+  }
+}

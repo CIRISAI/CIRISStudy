@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.phys_k11.s4.vs.s6_slice_even_harmonic_check",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.phys_k11.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "4c9e6feab44fd66a55b692e73a08ca12def8e7704c5050efdac63383c33f0e95"
+  },
+  "at": "scratchpad/TRANSITION_MAP/PHYS_K11_PREREG.md, in the words: pair-transfer probabilities' flux dependence, even-harmonic check only."
+ },
+ "clause": "S6-slice even-harmonic check",
+ "expected": "Pair-transfer flux dependence passes an even-harmonic check.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "c5f49ca26b21e4da6197b1c60503866c37d743e8",
+    "path": "scratchpad/TRANSITION_MAP/PHYS_K11_PREREG.md",
+    "at": "the rule's words, on record 2026-08-22"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "2eb730f7559b23207c1f0920985774d2310297b3",
+    "path": "scratchpad/TRANSITION_MAP/PHYS_K11_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-22"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "verdict": "design error",
+ "why": "The check was ill-posed, because only returns are theorem-even and transfers are not."
+}

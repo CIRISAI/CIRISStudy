@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.ising_field.s6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-25T16:24:08-05:00",
+  "harvested": "2026-12-21",
+  "says": "Variance inflation F ran from 3.4 to 5.5e4, so the surrogate was drawn at N_eff rather than nominal N. Midway through the run the sampling gap was changed to scale with L (gap = 3L), because near-critical points were falling below the N_eff floor.",
+  "about": {
+    "what": "method",
+    "name": "Metropolis arm"
+  },
+  "when": "CIRISOntology, scratchpad.ising_field, on record 2026-07-25. Checkerboard Metropolis on GPU, L = 4 to 64",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "977ebc8362b5a80d261d1c7c4a96fa2525372b2d9b5a11792d4d1182ce87c5ad"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/ISING_FIELD_RESULTS.md",
+          "at": "line 138"
+        }
+      },
+      "how": "the report says: measured variance-inflation `F` ran from 3.4 to 5.5e4, so nominal `N` would have understated the floor by up to four orders of magnitude"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.ising_field S6",
+    "label": "section"
+  }
+}

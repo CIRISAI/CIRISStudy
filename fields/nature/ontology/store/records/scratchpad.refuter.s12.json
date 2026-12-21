@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.refuter.s12",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-26T20:54:41-05:00",
+  "harvested": "2026-12-21",
+  "says": "An independent reimplementation that shares no estimator code agrees with the pipeline on the real SGC folded rows. The relative differences are 9.3e-13 and 4.6e-11 for R=10 b=4 and b=6, 2.5e-6 for R=10 b=8, and 5.4e-6 for R=15 b=4.",
+  "about": {
+    "what": "instrument",
+    "name": "order-3 estimator pipeline"
+  },
+  "when": "CIRISOntology, scratchpad.refuter, on record 2026-07-26. SGC folded rows only. The reimplementation uses float64 and a dual L-BFGS maxent solver. The pipeline runs in float32.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bbef5908f2892f3a8fc80dea96dc2232fd269c7f4d98e80991b0c2a79273f811"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/REFUTER_RESULTS.md",
+          "at": "line 376"
+        }
+      },
+      "how": "the report says: the pipeline runs the estimator in float32** and I ran it in float64, so a handful of cells land on the other side of a quantile edge."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.refuter S12",
+    "label": "section"
+  }
+}

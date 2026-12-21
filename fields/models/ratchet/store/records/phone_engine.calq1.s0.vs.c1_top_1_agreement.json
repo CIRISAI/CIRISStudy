@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "phone_engine.calq1.s0.vs.c1_top_1_agreement",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "phone_engine.calq1.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3066ceabb2a209c9bbb1ce6b8965fbf2fb4e9ff29e83a206135f236bafaf4f92"
+  },
+  "at": "experiments/phone_engine/PREREG_CALQ1.md, in the words: the engine's highest logit is the reference's at every position of every text."
+ },
+ "clause": "C1 top-1 agreement",
+ "expected": "Top-1 matches at every position of all six texts.",
+ "chance": "0.85",
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "695dd352bd70e28caa9c9aa9981dd8eea6e8dae9",
+    "path": "experiments/phone_engine/PREREG_CALQ1.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "139356d1c510ce4da47820b5b54bb65a9f018c2a",
+    "path": "experiments/phone_engine/CALQ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "held"
+}

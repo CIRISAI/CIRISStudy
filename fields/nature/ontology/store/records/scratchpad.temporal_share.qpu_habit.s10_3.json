@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.temporal_share.qpu_habit.s10_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "nature",
+  "found": "2026-07-25T21:54:46-05:00",
+  "harvested": "2026-12-21",
+  "says": "The report argues that the drift comes from an overestimated p_exc. p_exc was taken from a saturation point at 784 µs, only 2.8 T1 for qubit 7, which would underestimate κ at late times and inflate the ratio. The fix it names is a dedicated long-idle |0⟩ arm with saturation past 5 T1.",
+  "about": {
+    "what": "method",
+    "name": "p_exc estimate from saturation point"
+  },
+  "when": "CIRISOntology, scratchpad.temporal_share.qpu_habit, on record 2026-07-25. Post-hoc. It assumes about 6 % of the population is still unrelaxed at 784 µs for qubit 7.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "82cf6ff012679f3d25a212ecf1e904ef79f6ab3b99a3c879bafc92fc29112e67"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/temporal-share/QPU_HABIT_RESULTS.md",
+          "at": "line 228"
+        }
+      },
+      "how": "the report says: they drift in exactly the direction an **overestimated p_exc** produces. p_exc was taken from a saturation point at 784 µs, which is only 2.8 T1 for qubit 7"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.temporal_share.qpu_habit S10",
+    "label": "section"
+  }
+}

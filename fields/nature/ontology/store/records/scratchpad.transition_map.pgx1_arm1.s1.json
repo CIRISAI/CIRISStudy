@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.transition_map.pgx1_arm1.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-22T12:33:33-05:00",
+  "harvested": "2026-12-21",
+  "says": "The GPU Chebyshev propagator matched scipy expm_multiply to 8.1e-15 at N=1024 and 4.0e-15 at N=4096, against a bar of 1e-10. The sigma=0 two-state reduction held to 1.32e-14 up to N=262144, against a bar of 1e-12.",
+  "about": {
+    "what": "instrument",
+    "name": "polariton_gpu_ext.py truth gates G1/G2"
+  },
+  "when": "CIRISOntology, scratchpad.transition_map.pgx1_arm1, on record 2026-08-22. One RTX 4090, float64. G1 was checked at N=1024 and 4096. G2 was checked up to N=262144.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f26313b783e2768b84be1c5e7ed13bda5c1074898de0a958c12c38d372370154"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/TRANSITION_MAP/PGX1_ARM1_RESULTS.md",
+          "at": "line 9"
+        }
+      },
+      "how": "the report says: G1 GPU Chebyshev vs scipy `expm_multiply`: 8.1e-15 at N=1024, 4.0e-15 at N=4096 (bar 1e-10). G2 sigma=0 two-state reduction: 1.32e-14 up to N=262144 (bar 1e-12)."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.transition_map.pgx1_arm1 S1",
+    "label": "section"
+  }
+}

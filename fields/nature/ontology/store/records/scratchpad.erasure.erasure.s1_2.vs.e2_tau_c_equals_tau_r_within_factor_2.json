@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.erasure.erasure.s1_2.vs.e2_tau_c_equals_tau_r_within_factor_2",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.erasure.erasure.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2005913b2308eed3c79b3ebd1652a87f59b35333c9f2d0604069311a0dae7c12"
+  },
+  "at": "scratchpad/erasure/ERASURE_PREREG.md, in the words: τ_c during quiescence equals the cantilever's energy relaxation time τ_R = Q/(π f₀) **within a factor of 2**"
+ },
+ "clause": "E2 — tau_c equals tau_R within factor 2",
+ "expected": "tau_c falls within a factor of 2 of tau_R = Q/(pi f0).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "1c33025356d60ad4080a6b5a578fb5bd955c00eb",
+    "path": "scratchpad/erasure/ERASURE_PREREG.md",
+    "at": "the rule's words, on record 2026-08-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "ad08ffdca907b68537e9c78be8f8bdfeb150be43",
+    "path": "scratchpad/erasure/ERASURE_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-26"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "verdict": "void",
+ "why": "No CI reached zero inside the 4 ms window, so only a lower bound tau_c > 1.57 tau_R could be set."
+}

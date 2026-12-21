@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.omega.omega_kill4.s0.vs.f2_one_way",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.omega.omega_kill4.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "374b2cd9a3b88e81054f4153938c6b32d8527de213598eac183ec1c68678b9b1"
+  },
+  "at": "scratchpad/omega/OMEGA_KILL4_PREREG.md, in the words: fwd ≥ 50× floor ∧ fwd ≥ 5× reverse; premise: reverse ≤ 10× floor else VOID"
+ },
+ "clause": "F2 one-way",
+ "expected": "Forward at least 50x floor and 5x reverse, with reverse at most 10x floor or the arm is void.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "5158b3c03a9b7bba32c230956b4804b8e7350897",
+    "path": "scratchpad/omega/OMEGA_KILL4_PREREG.md",
+    "at": "the rule's words, on record 2026-08-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "4991b240c280aa34e19c06cd0dda86aae5825153",
+    "path": "scratchpad/omega/OMEGA_KILL4_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-26"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 1, and the statement does not say how many finished"
+ },
+ "state": "void",
+ "verdict": "VOID",
+ "why": "Premise failed: reverse read 21.0x floor, above the 10x bar."
+}

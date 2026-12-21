@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.glass.s5_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-27T14:43:44-05:00",
+  "harvested": "2026-12-21",
+  "says": "An earlier draft quoted numbers from a different paired-surrogate run, which a second process started ninety seconds later overwrote. The surrogate does not seed its GPU RNG, and this reproducibility defect was not yet fixed.",
+  "about": {
+    "what": "instrument",
+    "name": "paired surrogate RNG seeding"
+  },
+  "when": "CIRISOntology, scratchpad.glass, on record 2026-07-27. as of the report date",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "dcab8daa8b1083c39c3c2b71342b323200f84aa97debbd2db22c908976b79715"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/GLASS_RESULTS.md",
+          "at": "line 156"
+        }
+      },
+      "how": "the report says: The two runs differ only in the GPU RNG, which the surrogate does not seed — a real reproducibility defect, now on the record and not yet fixed."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.glass S5",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sim_engine.q8_mps.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T00:27:13-05:00",
+  "harvested": "2026-12-21",
+  "says": "The two-site Jacobi SVD judged column orthogonality on an absolute Gram cross-term, not one relative to each column's norm. It also treated stagnation as convergence, so the failure was silent. A regression test failed with a defect of 1.8e-5 before the fix and passed at about 9e-15 after it. split_two_site now asserts convergence.",
+  "about": {
+    "what": "instrument",
+    "name": "Jacobi SVD in split_two_site"
+  },
+  "when": "CIRISOntology, sim_engine.q8_mps, on record 2026-08-26. test strong_coupling_sweep_preserves_both_canonical_bases",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d24ca75e5598ece17d5f8cd77a0f4887a3cab753d920acf5399dddde410b60a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "sim_engine/Q8_MPS_RESULTS.md",
+          "at": "line 121"
+        }
+      },
+      "how": "the report says: left block basis lost canonical form: defect=1.7995051073022862e-5"
+    }
+  ],
+  "native": {
+    "id": "sim_engine.q8_mps S5",
+    "label": "section"
+  }
+}

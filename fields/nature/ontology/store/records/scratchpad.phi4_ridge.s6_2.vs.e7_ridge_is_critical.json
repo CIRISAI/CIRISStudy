@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.phi4_ridge.s6_2.vs.e7_ridge_is_critical",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.phi4_ridge.s6_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "34ffce7c262642236016b8db9b9f1ae1e9a8cf4a4d03bc4d4b51e8ab513e0340"
+  },
+  "at": "scratchpad/PHI4_RIDGE_PREREG.md, in the words: peak share at `t = 0` exceeds the peak at `t = ±Δ` by ≥ 3×"
+ },
+ "clause": "E7 ridge is critical",
+ "expected": "Critical peak exceeds off-critical peaks by at least 3x.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "7ea57ea7a9b94404d4ff4b1094836b92d43be962",
+    "path": "scratchpad/PHI4_RIDGE_PREREG.md",
+    "at": "the rule's words, on record 2026-07-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "d54e0155619f44fd96f5000eda100f76f4684516",
+    "path": "scratchpad/PHI4_RIDGE_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-27"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "why": "Ordered leg void as run; re-scored it passes at L=12,16 and fails at L=8."
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.array_cap.s4.vs.void_uncoupled_controls_fire",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.array_cap.s4"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "c8b088c463dd748303cc58debdd78427d9b66f1cbafbff643b10d691d9221051"
+  },
+  "at": "scratchpad/ARRAY_CAP_PREREG.md, in the words: if those controls instead fire at z > 5, the run is **VOID** for the same reason as above (false positive on channels that cannot physically be coupled)."
+ },
+ "clause": "VOID - uncoupled controls fire",
+ "expected": "S3-phase and S5-phase controls stay near zero and do not fire at z > 5.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "05383464cf7a090c62f2294627769e048ac9b436",
+    "path": "scratchpad/ARRAY_CAP_PREREG.md",
+    "at": "the rule's words, on record 2026-07-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "841ec744f5d0fc7cd6fc96809a278f8f5ea2362c",
+    "path": "scratchpad/ARRAY_CAP_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-25"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "VOID"
+}

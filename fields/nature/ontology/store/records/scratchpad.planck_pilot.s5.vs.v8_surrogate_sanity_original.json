@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.planck_pilot.s5.vs.v8_surrogate_sanity_original",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.planck_pilot.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e7ccdef65daf9856ab24b532898c5b3bd0a89111e37d45b807aa58c9bea3503a"
+  },
+  "at": "scratchpad/PLANCK_PILOT_PREREG.md, in the words: If the S1 ensemble's own `C_ℓ` does not match the data's to machine precision, or its measured skewness inside the mask is not consistent with zero at the ensemble's own scatter, the surrogate is fouled"
+ },
+ "clause": "V8 surrogate sanity (original)",
+ "expected": "The surrogate C_ell matches the data's to machine precision and its skewness is consistent with zero.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "21d82daaabf64adc9520747e7fb6db26afed6f78",
+    "path": "scratchpad/PLANCK_PILOT_PREREG.md",
+    "at": "the rule's words, on record 2026-07-27"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "9bb8efa607a47a6eaf21fed7abd0bb6dae46a9c4",
+    "path": "scratchpad/PLANCK_PILOT_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-27"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "fired"
+}

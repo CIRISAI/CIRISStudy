@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.eigen_alignment.s23",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "models",
+  "found": "2026-08-19T19:51:30-05:00",
+  "harvested": "2026-12-21",
+  "says": "Item-level drop rule D-7, which the plan does not contain, removed structural-policy-02 (248 to 247 items). The mask was taken over the union of both embedders, so the primary arm's item set depends on the secondary model. The structural class ended up with exactly 9 items in its smaller half, which is exactly V3's floor.",
+  "about": {
+    "what": "instrument",
+    "name": "run_main.py keep_mask"
+  },
+  "when": "CIRISOntology, scratchpad.eigen_alignment, on record 2026-08-19. Degenerate drop of items whose Δ is exactly zero. Verdicts reportedly unchanged.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4ad1fa7d2d020f93eca5876dd90cde7aec27a6d6d2655d484bcbc00b99069690"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/EIGEN_ALIGNMENT_RESULTS.md",
+          "at": "line 706"
+        }
+      },
+      "how": "the report says: The mask is taken on the UNION over both embedders, so an item is dropped if *either* `bge-large` or `Qwen` returns a zero Δ for it."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.eigen_alignment S23",
+    "label": "section"
+  }
+}

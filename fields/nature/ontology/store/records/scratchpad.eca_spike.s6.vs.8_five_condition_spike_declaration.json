@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.eca_spike.s6.vs.8_five_condition_spike_declaration",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.eca_spike.s6"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "aaa1fddcad8a26ad0ffc4dff365b94cb3c086c0b65065a73a6a85751e5ea7885"
+  },
+  "at": "scratchpad/ECA_SPIKE_PREREG.md, in the words: **A spike is declared only if all five hold:** (i) z_spike > 5; (ii) the peak excess̄ itself exceeds 5 × null_sd"
+ },
+ "clause": "§8 - five-condition spike declaration",
+ "expected": "A spike counts only if z_spike > 5, peak > 5 null_sd, it replicates in 3 seeds, the refuter has |z| < 5, and no slot is frozen.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "421ba25d4723bd2280eff561fae9ed8a34d3b119",
+    "path": "scratchpad/ECA_SPIKE_PREREG.md",
+    "at": "the rule's words, on record 2026-07-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "de11b976b0554a572c008be7027217f39b7a5069",
+    "path": "scratchpad/ECA_SPIKE_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-25"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found"
+}

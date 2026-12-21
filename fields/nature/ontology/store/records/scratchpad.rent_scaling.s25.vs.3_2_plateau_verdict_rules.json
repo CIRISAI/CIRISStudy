@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.rent_scaling.s25.vs.3_2_plateau_verdict_rules",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.rent_scaling.s25"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "29d7ae0199baae8efd7aebfb627064e04c79121e5d4806aef65e0d77362b33d2"
+  },
+  "at": "scratchpad/RENT_SCALING_PREREG.md, in the words: **PLATEAU-WITH-FLOOR** | F2 or F3 beats F1 by `ΔAIC ≥ 4`, **and** `c_lo > 0`, **and** `c_hi < 0.98 × min(measured rent/nat)`"
+ },
+ "clause": "§3.2 plateau verdict rules",
+ "expected": "One of PLATEAU-WITH-FLOOR, CONTINUED DECLINE, SAWTOOTH-DOMINATED or MIXED must hold in at least 4 of 6 conditions; the plan favoured none.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "dbbe1d51d98e78914085343173cfe227f3baf182",
+    "path": "scratchpad/RENT_SCALING_PREREG.md",
+    "at": "the rule's words, on record 2026-07-27"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "f125630c26ef17e2781c17c9998c59c3d074b89b",
+    "path": "scratchpad/RENT_SCALING_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-27"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "found",
+ "verdict": "PLATEAU-WITH-FLOOR with SAWTOOTH-DOMINATED",
+ "why": "Two verdicts meant as alternatives both fired, which the report calls a defect in the rules."
+}

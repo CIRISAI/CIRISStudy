@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.reg_hydro_threebody_memory.s3.vs.mechanical_gates_norm_probability_n_3_al",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.reg_hydro_threebody_memory.s3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "76364b75dcbc4cadc358fe6564c060aa067ecae158e755d8dd2d365415a6b937"
+  },
+  "at": "scratchpad/TRANSITION_MAP/REG_HYDRO_THREEBODY_MEMORY_PREREG.md, in the words: state norm error <1e-10 in every coherent run,\n- probability sum <=1+1e-10 for the marginalized head-on observable,\n- exact total N=3 sector throughout,"
+ },
+ "clause": "Mechanical gates - norm, probability, N=3, all placements",
+ "expected": "Norm error had to stay below 1e-10, the probability sum at or below 1+1e-10, the sector exactly N=3, and every placement had to be present.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "7f7949d73261e037164948bb5f05a38657c97a08",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_THREEBODY_MEMORY_PREREG.md",
+    "at": "the rule's words, on record 2026-08-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "1f19e5c53b3c7a39396f38e6bbebf4e7f17ddbfa",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_THREEBODY_MEMORY_RESULT.md",
+    "at": "the result's words, first on record 2026-08-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 148,
+  "finished": 144
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passed",
+ "why": "The erratum reduced the domain to 144 placements."
+}

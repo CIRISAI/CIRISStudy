@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "sim_engine.q_seam.s12.vs.g_e7_u_0_closed_form",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "sim_engine.q_seam.s12"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "e3d9d84cd3444618513a4383e997993c21bd50d0e4e7816d29012266d24b8093"
+  },
+  "at": "sim_engine/Q_SEAM_PREREG.md, in the words: G-E7 | `U = 0` column against §1.1(i) closed form, and every chart error at `U = 0` | `≤ 1e-12` rel."
+ },
+ "clause": "G-E7 U=0 closed form",
+ "expected": "U=0 energies match closed form within 1e-12 relative at all five N.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "a341856f694a0add87c6fd3ea0ed5f2d5e6f0fe6",
+    "path": "sim_engine/Q_SEAM_PREREG.md",
+    "at": "the rule's words, on record 2026-08-23"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "f303ccb8f9848c6629f6c4b046b57307e8846e1a",
+    "path": "sim_engine/Q_SEAM_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-23"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 5,
+  "finished": 5
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "passed"
+}

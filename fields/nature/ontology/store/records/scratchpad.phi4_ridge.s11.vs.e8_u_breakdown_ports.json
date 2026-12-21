@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.phi4_ridge.s11.vs.e8_u_breakdown_ports",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.phi4_ridge.s11"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "34ffce7c262642236016b8db9b9f1ae1e9a8cf4a4d03bc4d4b51e8ab513e0340"
+  },
+  "at": "scratchpad/PHI4_RIDGE_PREREG.md, in the words: `U/Δτ` does **not** tend to 1 as `h → 0` at `t = 0` (the 2D breakdown ports) | ratio outside `[0.7, 1.4]`"
+ },
+ "clause": "E8 U/Δτ breakdown ports",
+ "expected": "Ratio outside [0.7,1.4].",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "7ea57ea7a9b94404d4ff4b1094836b92d43be962",
+    "path": "scratchpad/PHI4_RIDGE_PREREG.md",
+    "at": "the rule's words, on record 2026-07-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "d54e0155619f44fd96f5000eda100f76f4684516",
+    "path": "scratchpad/PHI4_RIDGE_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-27"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 5,
+  "finished": 5
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "PASS"
+}

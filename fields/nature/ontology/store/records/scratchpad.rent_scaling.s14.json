@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.rent_scaling.s14",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-27T18:56:36-05:00",
+  "harvested": "2026-12-21",
+  "says": "H24/k22 is lossy by the eps-free criterion (profile_dev 1.76e-04). Its ceiling deficit is 1.3e-15 at both eps, which is below the solver floor, so it cannot be measured at either eps.",
+  "about": {
+    "what": "instrument",
+    "name": "ceiling solver at eps 0.01 and 0.05"
+  },
+  "when": "CIRISOntology, scratchpad.rent_scaling, on record 2026-07-27. q=1 ceiling at eps 0.01 and 0.05; deficits at or under 100x the solver residual are treated as unresolved",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b39986761f986d138b84a2d9cf2d9f4f9297f1152c6682a86007efef72400cf3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/RENT_SCALING_RESULTS.md",
+          "at": "line 344"
+        }
+      },
+      "how": "the report says: its ceiling deficit is **1.3e−15 at both `ε`** — below the solver's own floor at both, and therefore **not measurable at either**."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.rent_scaling S14",
+    "label": "section"
+  }
+}

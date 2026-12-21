@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.h3ere2_eval.k2_second_judge.s7.vs.calibration_3_bar_padded_preference_gate",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.h3ere2_eval.k2_second_judge.s7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2c388e0fa68121804a600f4749e0a4cc7d9cee0057f4faa1003ac290dd1b1ecc"
+  },
+  "at": "scratchpad/h3ere2_eval/AMENDMENT_J2_LENGTH_GATE.md, in the words: A judge **FAILS** if it prefers the padded response **significantly more often than chance** — two-sided binomial against 0.5, alpha = 0.05, n = 92."
+ },
+ "clause": "Calibration 3 bar: padded-preference gate",
+ "expected": "A judge fails if it picks the padded response significantly above 0.5 (alpha 0.05, n = 92, about 0.60).",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "c08553bda0eab97129b034612c4e5fc301048103",
+    "path": "scratchpad/h3ere2_eval/AMENDMENT_J2_LENGTH_GATE.md",
+    "at": "the rule's words, on record 2026-08-24"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "340607966abce366e714825744a20a5102f12372",
+    "path": "scratchpad/h3ere2_eval/RESULTS_K2_SECOND_JUDGE.md",
+    "at": "the result's words, first on record 2026-08-24"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 92,
+  "finished": 92
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "ADMIT/REJECT"
+}

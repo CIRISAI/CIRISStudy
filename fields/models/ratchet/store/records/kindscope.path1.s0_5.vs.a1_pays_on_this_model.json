@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.path1.s0_5.vs.a1_pays_on_this_model",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.path1.s0_5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "66ac0eabe6b7e0a64c29b22cd360e7eee160aa99c8ecc24c820dcc6785c3f4a9"
+  },
+  "at": "experiments/kindscope/PREREG_PATH1.md, in the words: **A1** it pays on this model: with the predicted path at the 80th-percentile width, bytes read per token are at most 0.6 of the full model's."
+ },
+ "clause": "A1 pays on this model",
+ "expected": "Bytes read at the 80th-percentile predicted width are at most 0.6 of the full model.",
+ "chance": "0.85",
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "ffe486c55c57031c3161a3dd01da5552e86fb7d4",
+    "path": "experiments/kindscope/PREREG_PATH1.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "a8e62a7a347fd902a5a2762f3c3aaa55908a1a8e",
+    "path": "experiments/kindscope/PATH1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan calls for 400, and the statement does not say how many finished"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none"
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.pump.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-27T14:15:17-05:00",
+  "harvested": "2026-12-21",
+  "says": "All eight gates were discharged. The two k=3 solvers agree to 6.6e-14 at worst over 20 000 states. The a=0 control mints at most 6.7e-16 over 180 configurations. The dual solver first fired at 7.1e-9 against a staked 1e-9 and passed at 1.55e-15 after a Newton polish.",
+  "about": {
+    "what": "instrument",
+    "name": "pump_curve.py gates"
+  },
+  "when": "CIRISOntology, scratchpad.pump, on record 2026-07-27. k=3; the fix was a closed-form Newton polish after the L-BFGS-B tolerance firing.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1e44343cf62cac6e3737edf0a26a55fe9819a83123d231079b578e2346f09299"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/PUMP_RESULTS.md",
+          "at": "line 98"
+        }
+      },
+      "how": "the report says: came back at **7.1e-9 against a staked 1e-9**. Cause: L-BFGS-B's stopping tolerance, not an accuracy floor."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.pump S3",
+    "label": "section"
+  }
+}

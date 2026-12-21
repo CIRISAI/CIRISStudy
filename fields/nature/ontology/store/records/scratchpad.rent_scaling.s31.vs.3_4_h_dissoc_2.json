@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.rent_scaling.s31.vs.3_4_h_dissoc_2",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.rent_scaling.s31"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "29d7ae0199baae8efd7aebfb627064e04c79121e5d4806aef65e0d77362b33d2"
+  },
+  "at": "scratchpad/RENT_SCALING_PREREG.md, in the words: **H-DISSOC-2: `ARM A` ticks up at `k = 28` in ≥ 4 of 6 conditions and `ARM B` in ≤ 1 of 6.**"
+ },
+ "clause": "§3.4 H-DISSOC-2",
+ "expected": "ARM A ticks up in at least 4 of 6 conditions and ARM B in at most 1 of 6.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "dbbe1d51d98e78914085343173cfe227f3baf182",
+    "path": "scratchpad/RENT_SCALING_PREREG.md",
+    "at": "the rule's words, on record 2026-07-27"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "f125630c26ef17e2781c17c9998c59c3d074b89b",
+    "path": "scratchpad/RENT_SCALING_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-27"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "FIRED"
+}

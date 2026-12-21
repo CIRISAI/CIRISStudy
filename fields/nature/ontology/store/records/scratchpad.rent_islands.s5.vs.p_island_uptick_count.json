@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.rent_islands.s5.vs.p_island_uptick_count",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.rent_islands.s5"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "2d4ccd3ce5232b6b256ad42d3f1551c736ae14abb445d831b7497a7c0f237764"
+  },
+  "at": "scratchpad/RENT_ISLANDS_PREREG.md, in the words: ≥ 18 / 20 upticks, **including ≥ 5/8 of the out-of-sample events at k = 16, 20** | **P-ISLAND CONFIRMED** |\n| ≤ 2 / 20 upticks | **P-ISLAND DEAD**"
+ },
+ "clause": "P-ISLAND, uptick count",
+ "expected": "Rent/nat ticks up at every k ≡ 0 mod 4: at least 18 of 20 upticks, including at least 5 of 8 at k=16,20.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "19f80c63773b290de4ae146887a5ca69aa754d28",
+    "path": "scratchpad/RENT_ISLANDS_PREREG.md",
+    "at": "the rule's words, on record 2026-07-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "c2a28649b69c22d23ae1dd1aa93d2fa8652ecbc6",
+    "path": "scratchpad/RENT_ISLANDS_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-25"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 20,
+  "finished": 20
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "unclear",
+ "verdict": "MIXED",
+ "why": "12 of 20 upticks falls between the confirm and kill bars, so the result is mixed."
+}

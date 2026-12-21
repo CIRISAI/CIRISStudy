@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.maintenance_sweep.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-26T19:57:43-05:00",
+  "harvested": "2026-12-21",
+  "says": "All 12 gates passed: 7 spatial and 5 temporal. G7 and TG2 failed on the first run. The report says both failures were bugs in the test code, and the tests were rewritten.",
+  "about": {
+    "what": "instrument",
+    "name": "gates G1-G7, TG1-TG5"
+  },
+  "when": "CIRISOntology, scratchpad.maintenance_sweep, on record 2026-07-26. G7 first compared sets of decode targets, not each x; TG2 first asserted a uniform marginal, not the parity distribution",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "05be15d0caa95edfb0bb6b9718f616b1e71e04d23644a99ff3d0bfb516ff67ec"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/MAINTENANCE_SWEEP_RESULTS.md",
+          "at": "line 58"
+        }
+      },
+      "how": "the report says: Two gates failed on first run and **both failures were bugs in my test code, not in the\nsubstrate**"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.maintenance_sweep S3",
+    "label": "section"
+  }
+}

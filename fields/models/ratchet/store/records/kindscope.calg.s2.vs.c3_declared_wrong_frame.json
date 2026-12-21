@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.calg.s2.vs.c3_declared_wrong_frame",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.calg.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "7281b79e46fd13938de92252851b643a5feac1d2537ba3d24b58131ed2cb1161"
+  },
+  "at": "experiments/kindscope/PREREG_CALG.md, in the words: | C3′ | the declared wrong frame (plain sum, scalars ignored) | reported; must FAIL unless all s_L = 1 |"
+ },
+ "clause": "C3′ declared wrong frame",
+ "expected": "The plain-sum frame that ignores the scalars must fail unless every scalar is 1.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "6459d615756854165aa9ff854abb8ee52b364309",
+    "path": "experiments/kindscope/PREREG_CALG.md",
+    "at": "the rule's words, on record 2026-11-12"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "0452de6b4d7761d87edbebe2e77b5882e6d37fd0",
+    "path": "experiments/kindscope/CALG_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "fails"
+}

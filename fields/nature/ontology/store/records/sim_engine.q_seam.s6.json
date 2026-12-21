@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sim_engine.q_seam.s6",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-23T19:52:22-05:00",
+  "harvested": "2026-12-21",
+  "says": "The first stopping criterion in dense.rs was a real defect. It scaled like √n, so it loosened as the matrix grew, and at dim 400 it allowed an off-diagonal norm of about 6e-14. Fixing it left the results unchanged to every printed digit, because the solver was already stagnating at its arithmetic floor. So the defect was not the cause of the gate miss.",
+  "about": {
+    "what": "instrument",
+    "name": "dense.rs Jacobi solver"
+  },
+  "when": "CIRISOntology, sim_engine.q_seam, on record 2026-08-23. Dense cross-check at N ≤ 6, with dim 400 at N = 6. The fix measures convergence against the full Frobenius norm and adds a stagnation break.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b36bfcc16dd6a22fe4e7bd03708c9a5680103f0515165f89dc8534a952ca1b0f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "sim_engine/Q_SEAM_RESULTS.md",
+          "at": "line 142"
+        }
+      },
+      "how": "the report says: the solver was already stagnating at its arithmetic floor"
+    }
+  ],
+  "native": {
+    "id": "sim_engine.q_seam S6",
+    "label": "section"
+  }
+}

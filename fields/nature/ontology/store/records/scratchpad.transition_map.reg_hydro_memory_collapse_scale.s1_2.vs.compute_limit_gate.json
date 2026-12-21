@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.reg_hydro_memory_collapse_scale.s1_2.vs.compute_limit_gate",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.reg_hydro_memory_collapse_scale.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "1fc10c615072d390b86c68473dba1ae0bc7544bbe9ecf3550d4b87a61a3cbbd0"
+  },
+  "at": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_COLLAPSE_SCALE_PREREG.md, in the words: COMPUTE-LIMIT: more than 10% of the 64 configurations at any N hit the exact sparse support cap before the named read."
+ },
+ "clause": "COMPUTE-LIMIT gate",
+ "expected": "COMPUTE-LIMIT would be declared if more than 10% of the 64 configurations at any N hit the 2,000,000 cap.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "81ae7bd3493424355c2acf05498a62e61a14768c",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_COLLAPSE_SCALE_PREREG.md",
+    "at": "the rule's words, on record 2026-08-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "08ceb8d114d16003a7dd8f1a0c983e5221cc768f",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_MEMORY_COLLAPSE_SCALE_RESULT.md",
+    "at": "the result's words, first on record 2026-08-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 384,
+  "finished": 384
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "no COMPUTE-LIMIT"
+}

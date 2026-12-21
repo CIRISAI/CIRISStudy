@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.reg_hydro_coherent_path_mc.s1_2.vs.density_scaling_classification",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.reg_hydro_coherent_path_mc.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "a9ea3cc436c7561b08ec5b066651ae7c377355b621c144e66c86e4e630d6c7f6"
+  },
+  "at": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_PATH_MC_PREREG.md, in the words: DENSITY-SCALING-SUPPORTED only if LOW is not low-memory and HIGH is low-memory at both L=7 and L=9."
+ },
+ "clause": "Density-scaling classification",
+ "expected": "Density scaling is supported only if LOW is not low-memory and HIGH is low-memory at both L=7 and L=9.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "d9d17e886bdae71583cf6ed335600d7590d1aa4b",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_PATH_MC_PREREG.md",
+    "at": "the rule's words, on record 2026-08-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "72c54f613b3176c0c9bee3c24fdeff30aeacee03",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_PATH_MC_RESULT.md",
+    "at": "the result's words, first on record 2026-08-21"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "void",
+ "verdict": "TARGET-STATISTICALLY-UNCONTROLLED",
+ "why": "The L=9 MID and HIGH cells failed the READABLE gates, so the classification could not be made."
+}

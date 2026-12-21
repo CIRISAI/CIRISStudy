@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "sim_engine.q8_mps.s7.vs.a3_1_sweep_kill_ruled_count_2_not_renego",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "sim_engine.q8_mps.s7"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "07f084480a17bc5b31e4ce6baf1d4108c3cc6f4076928b0e49dfb5da31f84937"
+  },
+  "at": "sim_engine/Q8_MPS_PREREG.md, in the words: both readings (absolute `>2 of the grid`, proportional `>2/12 of the original grid`), monotone in the unread configurations, and the count `>2` is **not renegotiated** against Amendment 2's shrunken grid."
+ },
+ "clause": "A3.1 SWEEP KILL ruled, count >2 not renegotiated on 8-config grid",
+ "expected": "The sweep kill fires if more than 2 of the 8 configurations VOID.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "c6c0f2453e1bf79eb06e2b965313e8d176af2ae2",
+    "path": "sim_engine/Q8_MPS_PREREG.md",
+    "at": "the rule's words, on record 2026-08-24"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "a7ef9b17a0e2ad523478303b7fa0fe88b5c9744d",
+    "path": "sim_engine/Q8_MPS_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-26"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 8
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "sweep kill did not fire"
+}

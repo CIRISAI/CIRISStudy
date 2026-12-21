@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "phone_engine.calq1.s0_2.vs.c5_cached_decode_agreement",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "phone_engine.calq1.s0_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "3066ceabb2a209c9bbb1ce6b8965fbf2fb4e9ff29e83a206135f236bafaf4f92"
+  },
+  "at": "experiments/phone_engine/PREREG_CALQ1.md, in the words: the engine's last-token logits differ from the reference's cached decode by at most 0.01."
+ },
+ "clause": "C5 cached decode agreement",
+ "expected": "Engine last-token logits within 0.01 of the reference cached decode.",
+ "chance": "0.7",
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "695dd352bd70e28caa9c9aa9981dd8eea6e8dae9",
+    "path": "experiments/phone_engine/PREREG_CALQ1.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "139356d1c510ce4da47820b5b54bb65a9f018c2a",
+    "path": "experiments/phone_engine/CALQ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "held"
+}

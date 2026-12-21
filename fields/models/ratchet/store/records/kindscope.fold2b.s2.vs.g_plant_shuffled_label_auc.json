@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.fold2b.s2.vs.g_plant_shuffled_label_auc",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.fold2b.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "edfa7e3e37d836a36360c187f1f243ed0f69c5bea800b46222477e03c41f5f53"
+  },
+  "at": "experiments/kindscope/PREREG_FOLD2B.md, in the words: with shuffled labels the median AUC over cells is between 0.45 and 0.55."
+ },
+ "clause": "G-PLANT, shuffled-label AUC",
+ "expected": "The shuffled-label median AUC falls between 0.45 and 0.55.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "3886471e0e9d29f77db0e5ec764af3ae64481df0",
+    "path": "experiments/kindscope/PREREG_FOLD2B.md",
+    "at": "the rule's words, on record 2026-12-08"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "940611c3f3919c9a7d9a00bcf96907caf8053010",
+    "path": "experiments/kindscope/FOLD2B_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-08"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none",
+ "verdict": "hold"
+}

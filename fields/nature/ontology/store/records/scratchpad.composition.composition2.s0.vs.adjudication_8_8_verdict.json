@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.composition.composition2.s0.vs.adjudication_8_8_verdict",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.composition.composition2.s0"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ee2521a054e7083423c4d600990f82d79b7154ba8e8ea6af4d34167344cecd35"
+  },
+  "at": "scratchpad/composition/COMPOSITION2_PREREG.md, in the words: **Verdict = CONFIDENCE iff 8/8; else FALSIFICATION.**"
+ },
+ "clause": "Adjudication: 8/8 verdict",
+ "expected": "All 8 arms pass for CONFIDENCE, otherwise FALSIFICATION.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "d64124eae563faff1aaeee16fd013fb35c302d1e",
+    "path": "scratchpad/composition/COMPOSITION2_PREREG.md",
+    "at": "the rule's words, on record 2026-08-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "4b2e8cc724fb9f48577a86fbed77c4b9edc32e36",
+    "path": "scratchpad/composition/COMPOSITION2_RESULTS.md",
+    "at": "the result's words, first on record 2026-08-26"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 8,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "FALSIFICATION",
+ "why": "S1 arms were not run because the three S2 misses already decided the verdict."
+}

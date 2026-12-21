@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.kappa_edge.s2.vs.k_void_solver_agreement",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.kappa_edge.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "bdfc1d2e30537c1aa3b935067e6975c4e0ef8b10cd204c2ffab488dae5015d4c"
+  },
+  "at": "scratchpad/KAPPA_EDGE_PREREG.md, in the words: IPF/dual disagreement > 1e-8 in `H(Q)`, or interaction certificate > 1e-9, or `ΔG_{ij0} ≠ 0` to 1e-12"
+ },
+ "clause": "K-VOID solver agreement",
+ "expected": "IPF and dual H(Q) agree within 1e-8, or E1 is void.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "f5fa4b461672d5ee7f7fe6e0a71ff1a7d85c748f",
+    "path": "scratchpad/KAPPA_EDGE_PREREG.md",
+    "at": "the rule's words, on record 2026-07-25"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3026a684bf60c1ccd0df9643b2ffc79762c50df6",
+    "path": "scratchpad/KAPPA_EDGE_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-25"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "fired",
+ "why": "IPF and dual disagreed by more than 1e-8 at b = 4, 6, 8."
+}

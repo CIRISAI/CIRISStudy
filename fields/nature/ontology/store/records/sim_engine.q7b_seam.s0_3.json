@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sim_engine.q7b_seam.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-23T20:42:18-05:00",
+  "harvested": "2026-12-21",
+  "says": "D3 had coverage 0.909, discrimination 21 and 6 FPs. The best baselines had coverage 0.436 (N4), 0.339 (N5) and 0.242 (N3), with zero discrimination and zero FP. Every baseline also failed the joint gate.",
+  "about": {
+    "what": "instrument",
+    "name": "D3 vs baselines N3/N4/N5"
+  },
+  "when": "CIRISOntology, sim_engine.q7b_seam, on record 2026-08-23. N4 has 5 post-hoc parameters; same 56-configuration sweep",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7f4dc2dcac0e40554fcf889951b6ca9a07e664ba03d89cd7f8421d8f6b59e9f1"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "sim_engine/Q7B_SEAM_RESULTS.md",
+          "at": "line 22"
+        }
+      },
+      "how": "the report says: they buy soundness by refusing nearly everything (coverage 0.24–0.44) and never once discriminate within a configuration"
+    }
+  ],
+  "native": {
+    "id": "sim_engine.q7b_seam S0",
+    "label": "section"
+  }
+}

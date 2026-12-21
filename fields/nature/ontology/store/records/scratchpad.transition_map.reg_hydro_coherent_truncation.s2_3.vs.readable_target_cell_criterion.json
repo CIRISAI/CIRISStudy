@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.reg_hydro_coherent_truncation.s2_3.vs.readable_target_cell_criterion",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.reg_hydro_coherent_truncation.s2_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "71302cc5505eb771bdbe0059becb9f017d790b3e7eeb3f47321d7d71786422b8"
+  },
+  "at": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_PREREG.md, in the words: An approximate target cell is READABLE only if:\n- all 16 runs finish under a hard retained-support cap of 2,000,000, and\n- median B <= 0.05 and maximum B <= 0.15 in both coherent and branch arms."
+ },
+ "clause": "READABLE target cell criterion",
+ "expected": "All 16 runs finish under a 2,000,000 support cap, with median B <= 0.05 and max B <= 0.15.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "bbf5d30f12f645caa28201b09ed23c9001e2b100",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_PREREG.md",
+    "at": "the rule's words, on record 2026-08-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3322eeaf169038287425a956cf97b0ade758f6e6",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_RESULT.md",
+    "at": "the result's words, first on record 2026-08-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 16,
+  "finished": 4
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "APPROXIMATION-UNCONTROLLED",
+ "why": "Execution stopped after the first four L=7 HIGH configurations because the cap and B bands were already exceeded."
+}

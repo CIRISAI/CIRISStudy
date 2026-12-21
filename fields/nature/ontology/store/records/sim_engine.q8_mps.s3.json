@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sim_engine.q8_mps.s3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T00:27:13-05:00",
+  "harvested": "2026-12-21",
+  "says": "On the pre-repair instrument, the three N=8 configurations at U=0,1,4 converged in 5 of 20 sweeps with monotone histories, which is outcome (c). The other five (N=8 U=16 and all four N=10 configurations) ran 20 of 20 sweeps without converging and were non-monotone, which is outcome (a).",
+  "about": {
+    "what": "instrument",
+    "name": "full_grid_gates re-run (pre-repair SVD)"
+  },
+  "when": "CIRISOntology, sim_engine.q8_mps, on record 2026-08-26. N∈{8,10}, U∈{0,1,4,16}; run took 30,098 s; later found to have a defective SVD tolerance",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d24ca75e5598ece17d5f8cd77a0f4887a3cab753d920acf5399dddde410b60a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "sim_engine/Q8_MPS_RESULTS.md",
+          "at": "line 58"
+        }
+      },
+      "how": "the report says: | N=8 U=16 | 20/20 | no | **no** | **(a)** oscillation |"
+    }
+  ],
+  "native": {
+    "id": "sim_engine.q8_mps S3",
+    "label": "section"
+  }
+}

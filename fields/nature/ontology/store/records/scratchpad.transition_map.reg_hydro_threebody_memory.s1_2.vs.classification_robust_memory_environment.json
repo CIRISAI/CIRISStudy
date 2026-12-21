@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.reg_hydro_threebody_memory.s1_2.vs.classification_robust_memory_environment",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.reg_hydro_threebody_memory.s1_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "76364b75dcbc4cadc358fe6564c060aa067ecae158e755d8dd2d365415a6b937"
+  },
+  "at": "scratchpad/TRANSITION_MAP/REG_HYDRO_THREEBODY_MEMORY_PREREG.md, in the words: ROBUST-MEMORY: median M3 >= 0.20 and at least 50% of placements have M3>0.20."
+ },
+ "clause": "Classification - ROBUST-MEMORY / ENVIRONMENT-SENSITIVE / ENVIRONMENT-DEPHASED",
+ "expected": "The plan favours none of the three classes; ROBUST-MEMORY needs median M3 >= 0.20 and at least 50% of placements with M3 > 0.20.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "7f7949d73261e037164948bb5f05a38657c97a08",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_THREEBODY_MEMORY_PREREG.md",
+    "at": "the rule's words, on record 2026-08-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "1f19e5c53b3c7a39396f38e6bbebf4e7f17ddbfa",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_THREEBODY_MEMORY_RESULT.md",
+    "at": "the result's words, first on record 2026-08-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 148,
+  "finished": 144
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "ROBUST-MEMORY",
+ "why": "Only 144 placements ran because the pre-execution erratum excluded the origin site."
+}

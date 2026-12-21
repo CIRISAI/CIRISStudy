@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.mlp0_1.s0_3.vs.floor_self_donor_exactly_0",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.mlp0_1.s0_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "cecbbc157e637fc5c62d3a10d0172e4d792bfe17cb32293de72ee8200061af17"
+  },
+  "at": "experiments/kindscope/PREREG_MLP0_1.md, in the words: Floor: self-donor (t's own write) Δ, which must be exactly 0; any |Δ| below 10 × the larger of that floor and 1e-6 nats is VOID for a clause."
+ },
+ "clause": "Floor self-donor exactly 0",
+ "expected": "Self-donor Δ is exactly 0, and any |Δ| below 10 × max(floor, 1e-6) nats is void.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "ab73e23101b134d05d71ad7c6ca6b9227a0720b2",
+    "path": "experiments/kindscope/PREREG_MLP0_1.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "07828158863423df18dce19d15452594ced79986",
+    "path": "experiments/kindscope/MLP0_1_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-11"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "none"
+}

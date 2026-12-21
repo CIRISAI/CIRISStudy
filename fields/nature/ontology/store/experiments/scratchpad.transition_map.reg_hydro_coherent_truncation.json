@@ -1,0 +1,127 @@
+{
+ "answers": [],
+ "asked": "REG+ coherent truncation — target result",
+ "commit": "3322eeaf169038287425a956cf97b0ade758f6e6",
+ "date": "2026-08-21T20:40:55-05:00",
+ "expected": [
+  {
+   "before_the_report": true,
+   "first_on_record": "2026-08-21T20:34:42-05:00",
+   "last_changed": "2026-08-21T20:34:42-05:00",
+   "plan": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_PREREG.md",
+   "sha256": "71302cc5505eb771bdbe0059becb9f017d790b3e7eeb3f47321d7d71786422b8"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "section",
+   "label": "S1",
+   "line": "6",
+   "report": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_RESULT.md",
+   "words": "Frozen budget selection"
+  },
+  {
+   "kind": "section",
+   "label": "S2",
+   "line": "15",
+   "report": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_RESULT.md",
+   "words": "Target verdict"
+  },
+  {
+   "kind": "section",
+   "label": "S3",
+   "line": "36",
+   "report": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_RESULT.md",
+   "words": "Interpretation"
+  }
+ ],
+ "first_on_record": "2026-08-21T20:40:55-05:00",
+ "id": "scratchpad.transition_map.reg_hydro_coherent_truncation",
+ "object": {
+  "missing": "the report says what was studied"
+ },
+ "read_at": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+ "repo": "CIRISAI/CIRISOntology",
+ "report": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_RESULT.md",
+ "report_sha256": "fb32ff2a91fb0fd40f4b9781dd962d25adf6c9d3b099220415dd6f1488f5d0fc",
+ "rerun": {
+  "missing": "it has not been run again here"
+ },
+ "sort": "run",
+ "spec": "ciris/study-experiment/0",
+ "tests": [
+  "scratchpad/TRANSITION_MAP/pgx1_score.py",
+  "scratchpad/TRANSITION_MAP/polariton_gpu_ext.py"
+ ],
+ "traced": {
+  "found": [
+   {
+    "as": "0.21968097798142505",
+    "at": "[5].B_curve[1][1]",
+    "chance": 0.1551,
+    "files": 1,
+    "how": "rounds",
+    "in": "scratchpad/TRANSITION_MAP/pgx1_arm2.json",
+    "line": 23,
+    "number": "0.2197",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "arm"
+    ]
+   },
+   {
+    "as": "0.2141801945643358",
+    "at": "[122].C_curve[6][1]",
+    "chance": 0.1551,
+    "files": 1,
+    "how": "rounds",
+    "in": "scratchpad/TRANSITION_MAP/pgx1_arm2.json",
+    "line": 23,
+    "number": "0.2142",
+    "places": 4,
+    "reach": "beside",
+    "shares": [
+     "arm"
+    ]
+   },
+   {
+    "as": "0.18880461601019904",
+    "at": "results[9].q_coh[4][2]",
+    "chance": 0.3419,
+    "files": 1,
+    "how": "rounds",
+    "in": "scratchpad/TRANSITION_MAP/GPU_MC_BUILD/mc_L9_LOW_N32_W1000000.json",
+    "line": 23,
+    "number": "0.1888",
+    "places": 1,
+    "reach": "below",
+    "shares": []
+   }
+  ],
+  "looked_in": {
+   "below": 256,
+   "beside": 98,
+   "named": 0
+  },
+  "not_found": [
+   {
+    "line": 25,
+    "number": "5626213"
+   },
+   {
+    "line": 25,
+    "number": "2605507"
+   },
+   {
+    "line": 26,
+    "number": "2000000"
+   }
+  ],
+  "not_text": 3,
+  "numbers": 6,
+  "too_big": 0,
+  "too_short": 7
+ },
+ "verdict": ""
+}

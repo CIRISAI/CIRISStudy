@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.edit.s2.vs.p1_readout_fix_matches_fine_tune",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.edit.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "9cdddb2542887c7bd99d99a2062d786330aad882051536f61a129acb08a6d0ae"
+  },
+  "at": "experiments/kindscope/PREREG_EDIT1.md, in the words: A2 − A1 on T_adj, paired over words and seed-matched, has a 95% CI that **includes 0** (the readout fix gets the weight change's target gain)."
+ },
+ "clause": "P1 readout fix matches fine-tune",
+ "expected": "The A2 − A1 T_adj 95% CI includes 0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "22af61b30ead7e69cbf0da50283048033773668f",
+    "path": "experiments/kindscope/PREREG_EDIT1.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "4ee433997155da7ada3ac86d33e3c03c3c143790",
+    "path": "experiments/kindscope/EDIT_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 3,
+  "finished": 3
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "fails"
+}

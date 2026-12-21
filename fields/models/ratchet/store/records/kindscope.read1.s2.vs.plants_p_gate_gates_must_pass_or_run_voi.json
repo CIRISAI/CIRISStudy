@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.read1.s2.vs.plants_p_gate_gates_must_pass_or_run_voi",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.read1.s2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "ec1192077eca7da429fd4399ffc6028f6e337b0a07f2fe6841875fd2449eaa4e"
+  },
+  "at": "experiments/kindscope/PREREG_READ1.md, in the words: must pass on the build used, and the two gates inside the run must hold, or the run is VOID."
+ },
+ "clause": "plants/P-GATE: gates must pass or run VOID",
+ "expected": "The read gate and the two in-run gates pass.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "7406f526066aae0758f406f27fed6d95d0c8780a",
+    "path": "experiments/kindscope/PREREG_READ1.md",
+    "at": "the rule's words, on record 2026-12-07"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "fd42198cb886064d90ea1063decc580f92abb589",
+    "path": "experiments/kindscope/READ1_RESULTS.md",
+    "at": "the result's words, first on record 2026-12-07"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "passed"
+}

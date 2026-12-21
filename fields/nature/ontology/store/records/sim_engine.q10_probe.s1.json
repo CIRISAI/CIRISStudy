@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sim_engine.q10_probe.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T11:15:55-05:00",
+  "harvested": "2026-12-21",
+  "says": "Of 84 planned configurations, 49 gave usable readings, 20 were REFUSED by the engine, 7 hit the 900 s per-config timeout, and 8 were never attempted because of the outer 3 h cap.",
+  "about": {
+    "what": "instrument",
+    "name": "q10_probe sweep"
+  },
+  "when": "CIRISOntology, sim_engine.q10_probe, on record 2026-08-26. 900 s per-config timeout and 3 h outer cap (rc=124). Log output/q10/probe12.log.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8df5604354b35664b450bd4057fc960a471ffd14e2cdc7dad4a3d59f8bbaa3ed"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "sim_engine/Q10_PROBE_RESULTS.md",
+          "at": "line 17"
+        }
+      },
+      "how": "the report says: REFUSED (engine declined; a reading, not a gap)"
+    }
+  ],
+  "native": {
+    "id": "sim_engine.q10_probe S1",
+    "label": "section"
+  }
+}

@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.refuter.s7_2.vs.a9_null_not_two_point_matched_pedestal_a",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.refuter.s7_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "5d261411b49c85d51cfacd817ebd48c4ec4f40e3c881f09863ec32706916ac63"
+  },
+  "at": "scratchpad/REFUTER_PREREG.md, in the words: `Δpedestal` ≥ 10 % of target on a primary row, or `target_m` below `0.9 × target` on a primary row → **WOUND**"
+ },
+ "clause": "A9 - null not two-point matched, pedestal and power-matched null",
+ "expected": "KILL if target_m falls below 5 sigma on all four eligible cells; WOUND if Δpedestal is at least 10% or target_m is below 0.9 times target; CLEAR if both are under 10%.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "94894fc24af15548303c5837908846c0e1a63cba",
+    "path": "scratchpad/REFUTER_PREREG.md",
+    "at": "the rule's words, on record 2026-07-26"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "9e774405eccb7e742c063a510a6dd4db755b9b97",
+    "path": "scratchpad/REFUTER_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-26"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "WOUND"
+}

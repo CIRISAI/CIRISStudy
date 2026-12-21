@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.temporal_share.hw.s1.vs.outcome_positive_control_off",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.temporal_share.hw.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "0792d18b2efbccf83fd61107f18c50c2179c8cf3ab037d083b11a4f8e3afae7b"
+  },
+  "at": "scratchpad/temporal-share/HW_PREREG.md, in the words: **Positive control off** (share outside ln 2 ± 3× its bootstrap spread, either\n    delay): run VOID. No claim in any direction; the instrument failed on hardware."
+ },
+ "clause": "Outcome: positive control off",
+ "expected": "The positive control should read ln 2 (0.693 nat) within 3x its bootstrap spread at both delays, or the run is void.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "403d6dec51921128ba6d3479cdbf1a6b2f4bc8b2",
+    "path": "scratchpad/temporal-share/HW_PREREG.md",
+    "at": "the rule's words, on record 2026-07-24"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "c4e380d529570ece9a942fca9795670ab7629c56",
+    "path": "scratchpad/temporal-share/HW_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-25"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 2,
+  "finished": 2
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "none",
+ "verdict": "VOID"
+}

@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.glass.s23_3.vs.k_pin_headroom_below_3x_share_voids_cell",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.glass.s23_3"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "f6d8ef7181e38f6d2576c25b31585cc5ee49b2bbec676976bb5f4e40683c4e07"
+  },
+  "at": "scratchpad/GLASS_PREREG.md, in the words: If the LP headroom at a read cell is below 3 × the measured share, that cell is VOID"
+ },
+ "clause": "K-PIN - headroom below 3x share voids cell",
+ "expected": "Headroom is at least 3 times the measured share at each read cell.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "39191fdd719f8625985100746d91f55371dce2da",
+    "path": "scratchpad/GLASS_PREREG.md",
+    "at": "the rule's words, on record 2026-07-27"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "16672754c8b7f1eab33d1119440375c42045cfe6",
+    "path": "scratchpad/GLASS_RESULTS.md",
+    "at": "the result's words, first on record 2026-07-27"
+   }
+  }
+ ],
+ "runs": {
+  "missing": "the plan gives no number of runs"
+ },
+ "state": "scored",
+ "match": "unclear",
+ "effect": "unclear",
+ "verdict": "fired, VOID at r = 0.89",
+ "why": "The ratio of 12 clears the bar of 3, but the void was declared on other grounds."
+}

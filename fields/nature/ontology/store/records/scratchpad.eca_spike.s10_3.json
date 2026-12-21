@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.eca_spike.s10_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-25T17:42:34-05:00",
+  "harvested": "2026-12-21",
+  "says": "On rules where both measures are biphasic, their peaks sit at different noise levels. Rule 28 has its Omega peak at P_n = 1.95e-3 and its I_C^(3) peak at 6.25e-2, 32x apart. Rule 19 is 16x apart, rule 163 32x apart, and rule 110 4x apart.",
+  "about": {
+    "what": "instrument",
+    "name": "eca_omega_exact.py"
+  },
+  "when": "CIRISOntology, scratchpad.eca_spike, on record 2026-07-25. Both are computed from the exact 2^17-configuration distribution at 800 steps. The correction says the comparison is not on the same variables: Omega is over all 17 cells and I_C^(3) is over triples. So the gaps may come from that and not only from the measures. The correction also says this disagreement is already in Schneidman et al. 2003 Fig. 1, and that the I_C^(3) peak locations for rules 25/46 track run length (dose).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0031c67c3f7e69c96074c2de1ac50ab799e9541b84581a91071a2c0b19a4a10b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/ECA_SPIKE_RESULTS.md",
+          "at": "line 277"
+        }
+      },
+      "how": "the report says: 28 | yes (+) | 3.60 | +7.14 | 1.95e−3 | TEMPORAL | 8.402e−3 | 6.25e−2 (**32× apart**)"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.eca_spike S10",
+    "label": "section"
+  }
+}

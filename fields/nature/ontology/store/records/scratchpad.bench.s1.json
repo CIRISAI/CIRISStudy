@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.bench.s1",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-25T13:36:35-05:00",
+  "harvested": "2026-12-21",
+  "says": "The demo drove the actual CIRISArray GPU kernel (Ossicle.measure, an r=3.70 coupled logistic lattice) on an RTX 4090. It used 3 groups of 64 ossicles as channels A, B and C. It did not use a numpy reimplementation.",
+  "about": {
+    "what": "instrument",
+    "name": "CIRISArray runtime.py Ossicle.measure"
+  },
+  "when": "CIRISOntology, scratchpad.bench, on record 2026-07-25. Coupling 0.05 modulated by +0.10, sigma=1e-3 additive noise, readout binarized at each channel's median.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bc109f26e163fbc57271ab24b3989b607a29bcb9468564dc875f63e214bd52e3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/bench_results.md",
+          "at": "line 28"
+        }
+      },
+      "how": "the report says: Drove the ACTUAL CIRISArray GPU kernel (`/home/emoore/CIRISArray/src/runtime.py`,"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.bench S1",
+    "label": "section"
+  }
+}

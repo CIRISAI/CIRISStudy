@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "scratchpad.transition_map.reg_hydro_coherent_truncation.s1.vs.budget_acceptance_gate_error_bands_and_c",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "scratchpad.transition_map.reg_hydro_coherent_truncation.s1"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "71302cc5505eb771bdbe0059becb9f017d790b3e7eeb3f47321d7d71786422b8"
+  },
+  "at": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_PREREG.md, in the words: A budget PASSES only if all are true:\n- median absolute M error <= 0.005\n- 90th percentile absolute M error <= 0.010\n- maximum absolute M error <= 0.030\n- LOW remains not LOW-MEMORY\n- MID remains LOW-MEMORY."
+ },
+ "clause": "Budget acceptance gate: error bands and cell classifications",
+ "expected": "A budget passes if median error <= 0.005, p90 <= 0.010, max <= 0.030, and the LOW/MID classifications are kept.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "bbf5d30f12f645caa28201b09ed23c9001e2b100",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_PREREG.md",
+    "at": "the rule's words, on record 2026-08-21"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISOntology",
+    "commit": "3322eeaf169038287425a956cf97b0ade758f6e6",
+    "path": "scratchpad/TRANSITION_MAP/REG_HYDRO_COHERENT_TRUNCATION_RESULT.md",
+    "at": "the result's words, first on record 2026-08-21"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 32,
+  "finished": 32
+ },
+ "state": "scored",
+ "match": "met",
+ "effect": "found",
+ "verdict": "PASS"
+}

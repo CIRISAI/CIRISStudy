@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.pump.s5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-27T14:15:17-05:00",
+  "harvested": "2026-12-21",
+  "says": "A unital channel mints zero share at k=3 (6.7e-16 at worst over 180 configurations). At k ≥ 4 it mints a positive share, for example 1.323e-02 nat at k=4, s=0.1, which is 0.96–1.63% of the ceiling across k=4…7 at s=0.1.",
+  "about": {
+    "what": "instrument",
+    "name": "valve_needs_asymmetry check"
+  },
+  "when": "CIRISOntology, scratchpad.pump, on record 2026-07-27. Sign-symmetric repetition input; output sign-symmetric to 7e-18.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1e44343cf62cac6e3737edf0a26a55fe9819a83123d231079b578e2346f09299"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/PUMP_RESULTS.md",
+          "at": "line 178"
+        }
+      },
+      "how": "the report says: **At four slots and up it is false.** Same input (share exactly 0, measured ≤ 5e-14), same unital channel"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.pump S5",
+    "label": "section"
+  }
+}

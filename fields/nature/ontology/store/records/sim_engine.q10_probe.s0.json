@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "sim_engine.q10_probe.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-08-26T11:15:55-05:00",
+  "harvested": "2026-12-21",
+  "says": "The probe instrument reproduced the grid harness's anchor readings digit for digit (anchor_ph = 3.555534e-10, anchor_mag = 7.111037e-10 at N=8 U=16 χ=256). This is how its anchor conventions were validated.",
+  "about": {
+    "what": "instrument",
+    "name": "crates/q8-mps/examples/q10_probe.rs"
+  },
+  "when": "CIRISOntology, sim_engine.q10_probe, on record 2026-08-26. N=8, U=16, χ=256. Anchor conventions taken from tests/full_grid_gates.rs.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8df5604354b35664b450bd4057fc960a471ffd14e2cdc7dad4a3d59f8bbaa3ed"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "sim_engine/Q10_PROBE_RESULTS.md",
+          "at": "line 7"
+        }
+      },
+      "how": "the report says: validated by reproducing the grid harness's readings digit for digit (`anchor_ph = 3.555534e-10`, `anchor_mag = 7.111037e-10` at N=8 U=16 χ=256)"
+    }
+  ],
+  "native": {
+    "id": "sim_engine.q10_probe S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.maintenance_sweep.s19",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-07-26T19:57:43-05:00",
+  "harvested": "2026-12-21",
+  "says": "For the Hadamard-12 array the nearest-point decoder returned uniform at k=11, 10, 9 but not at k=8, where rows split into classes of 8 and 4 and the deviation was 2.5e-03.",
+  "about": {
+    "what": "instrument",
+    "name": "nearest-point decoder on truncated Hadamard-12 OA"
+  },
+  "when": "CIRISOntology, scratchpad.maintenance_sweep, on record 2026-07-26. Scanned k=8…11 only; a sibling scan finds further lapses at k=16–22, 24; uniform tie-breaking decoder.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "05be15d0caa95edfb0bb6b9718f616b1e71e04d23644a99ff3d0bfb516ff67ec"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/MAINTENANCE_SWEEP_RESULTS.md",
+          "at": "line 390"
+        }
+      },
+      "how": "the report says: **8** | **2 classes: 8 rows {3:1,4:6,5:3,6:1}, 4 rows {3:2,4:3,5:6}** | **8 × 20.625 + 4 × 22.75** | **NO — dev 2.5e−03**"
+    }
+  ],
+  "native": {
+    "id": "scratchpad.maintenance_sweep S19",
+    "label": "section"
+  }
+}

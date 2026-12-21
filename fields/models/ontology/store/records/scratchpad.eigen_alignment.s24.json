@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "scratchpad.eigen_alignment.s24",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "conclusion",
+  "field": "models",
+  "found": "2026-08-19T19:51:30-05:00",
+  "harvested": "2026-12-21",
+  "says": "The report argues that the restarts did not contaminate the result. Its reasons are a warm cache with zero API calls, pinned seeds (20260819), and no patch made after any verdict-bearing number was seen. That the gesvd and gesdd results do not matter is argued from invariance, not shown by a run.",
+  "about": {
+    "what": "method",
+    "name": "restart determinism argument"
+  },
+  "when": "CIRISOntology, scratchpad.eigen_alignment, on record 2026-08-19. Code and timestamps were verified on disk (last edit 17:19, run 17:20–18:20). The count of restarts and their causes rest on the session record only.",
+  "strength": "open",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4ad1fa7d2d020f93eca5876dd90cde7aec27a6d6d2655d484bcbc00b99069690"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISOntology",
+          "commit": "16273e22d46dd53c64dc2b5cdec7cb324cc8ce2f",
+          "path": "scratchpad/EIGEN_ALIGNMENT_RESULTS.md",
+          "at": "line 750"
+        }
+      },
+      "how": "the report says: A reader who wants to check the determinism argument should re-run `run_main.py` against the pinned cache rather than trust this narrative."
+    }
+  ],
+  "native": {
+    "id": "scratchpad.eigen_alignment S24",
+    "label": "section"
+  }
+}

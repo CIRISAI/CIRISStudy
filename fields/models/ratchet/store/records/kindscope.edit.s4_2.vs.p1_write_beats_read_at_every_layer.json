@@ -1,0 +1,48 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "kindscope.edit.s4_2.vs.p1_write_beats_read_at_every_layer",
+ "author": "CIRISStudy harness",
+ "statement": {
+  "record": "kindscope.edit.s4_2"
+ },
+ "stake": {
+  "file": {
+   "alg": "sha-256",
+   "value": "49f3e59fa07b10015edeb199c10c070db97af808e7967304a5729d14435acc14"
+  },
+  "at": "experiments/kindscope/PREREG_EDIT2.md, in the words: at α = ½, for **every** L in 0…5, T_adj(write) − T_adj(read), paired per word, 95% story-bootstrap CI excludes 0 on the positive side."
+ },
+ "clause": "P1 write beats read at every layer",
+ "expected": "At all six layers, write minus read T_adj has a CI entirely above 0.",
+ "chance": {
+  "missing": "the stake gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "5157df50a07d6d51ac635eff4232dfd27bc333fd",
+    "path": "experiments/kindscope/PREREG_EDIT2.md",
+    "at": "the rule's words, on record 2026-11-11"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/RATCHET",
+    "commit": "4ee433997155da7ada3ac86d33e3c03c3c143790",
+    "path": "experiments/kindscope/EDIT_RESULTS.md",
+    "at": "the result's words, first on record 2026-11-12"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 6,
+  "finished": 6
+ },
+ "state": "scored",
+ "match": "missed",
+ "effect": "found",
+ "verdict": "fails"
+}
