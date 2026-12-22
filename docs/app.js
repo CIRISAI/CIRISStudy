@@ -5,7 +5,8 @@
 //   study      one question: the answer so far, what is promised, and every round that led there
 //   needs      only what a person has to settle: a dispute, or a direction
 //   more       the working detail: the harvest runs, a search of everything, the map, what the models are told
-//   engine     one statement and how it was checked; reached from a study
+//   engine     one statement and how it was checked; reached from a study. A project's own record has no checks here, and is
+//              shown as it was written: what it stands on, and what is tied to it
 // Each thing is told in one line first. Picking it opens the panel, and long text there is closed until it is asked for.
 import { card, item, field, fields, chip, doc, action, choice, data, hint, state, metric, esc } from "./ui.js";
 import { boardHtml, drawArrows } from "./board.js";
@@ -18,12 +19,21 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 const day = (d) => `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]}`;
 const when = (iso) => { const d = new Date(iso); return `${d.getDate()} ${MONTHS[d.getMonth()]}, ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
 const many = (n, w, p = w + "s") => `${n.toLocaleString("en")} ${n === 1 ? w : p}`;
-const STRENGTH = { measured: ["somebody looked", "pass"], open: ["argued", "amber"] };
+const STRENGTH = { measured: ["somebody looked", "pass"], open: ["argued", "amber"], proved: ["a proof", "pass"], wager: ["a wager", "amber"] };
 const KIND = { left_out: "Something was left out", wrong: "It was wrong", stronger: "It said more than the report does", unsure: "Unsure", not_split: "Two claims in one", quote: "The quote didn't support it", "the writer": "The writer was unsure" };
 const PLANT = { "number changed": "a number changed", "limit dropped": "a limit dropped", opposite: "a claim reversed", "wrong object": "the wrong thing named", "made general": "a claim made general", "called measured": "an argument called a measurement", "condition dropped": "a condition dropped" };
 const STEP = { write: "Writing", look: "Simple check", conditions: "Check for missing conditions", challenge: "Challenge", mend: "Mending", outside: "Another maker's reading", sides: "Setting out both sides", further: "Going back to the tests" };
 const VIEWS = ["mission", "fields", "study", "needs", "engine", "runs", "questions", "more", "map"], TAB = { study: "fields", engine: "fields", runs: "more", questions: "more", map: "more" };
-const CONF = { high: ["high confidence", "pass"], medium: ["medium confidence", "eval"], low: ["low confidence", "amber"], checking: ["objection open", "unk"], person: ["needs a person", "act"], kept: ["kept by a person", "draft"], out: ["left out by a person", "unk"], unread: ["not read yet", "unk"], drawn: ["no answer yet", "unk"] };
+const CONF = { high: ["high confidence", "pass"], medium: ["medium confidence", "eval"], low: ["low confidence", "amber"], checking: ["objection open", "unk"], person: ["needs a person", "act"], kept: ["kept by a person", "draft"], out: ["left out by a person", "unk"], unread: ["not read yet", "unk"], drawn: ["no answer yet", "unk"], own: ["its project's own record", "draft"] };
+// what a record's own fields mean, in FORMAT.md's words
+const STRONG = { proved: "Proved: a proof that a machine or a person can check.", measured: "Measured: somebody looked and reported what they found.", open: "Open: a conclusion that is not settled.", wager: "A wager." };
+const HELD = { asserted: "Asserted: its author stands behind it.", reported: "Reported: a source says so." };
+const GROUND = { proof: "A proof", run: "The record of a measurement", replay: "A run made again, with the same output", source: "A document that says so", control: "A check on the instrument", rests_on: "It rests on", case_of: "The lesson it is a case of", mentions: "Named, and not relied on" };
+const REL = { tests: ["tests", "is tested by"], supports: ["supports", "is supported by"], contradicts: ["contradicts", "is contradicted by"], qualifies: ["qualifies", "is qualified by"], corrects: ["corrects", "is corrected by"], repeats: ["repeats", "is repeated by"], same_evidence: ["has the same evidence as", "has the same evidence as"],
+  led_to: ["led to", "came from"], part_of: ["is part of", "has as a part"], spoils: ["spoils", "is spoiled by"], credits: ["credits", "is credited by"], replaces: ["replaces", "is replaced by"], related: ["is related to", "is related to"] };
+const SEALED = { before: ["sealed before the result", "pass"], after: ["sealed after the result", "amber"], unknown: ["order not known", "unk"] };
+const MATCH = { met: ["met", "pass"], missed: ["missed", "fail"], unclear: ["unclear", "amber"], "none favoured": ["no answer favoured", "unk"], void: ["void", "unk"], not_run: ["not run", "unk"], unfinished: ["not finished", "unk"] };
+const ROLE = { premise: "premise", test: "test", limit: "limit", lesson: "lesson", background: "background" };
 const STATUS = { yes: ["yes", "pass"], no: ["no", "fail"], partly: ["partly", "amber"], open: ["not settled", "unk"] };
 const ROUND = { broken: ["broken", "fail"], faults: ["faults found", "amber"], held: ["held", "pass"], declined: ["not attacked", "unk"] };
 const FOUND = { break: ["a break", "fail"], critical: ["a break", "fail"], high: ["serious", "fail"], fault: ["a fault", "amber"], medium: ["a fault", "amber"], "state machine": ["a fault", "amber"], overstated: ["said too much", "unk"], gap: ["left unsaid", "unk"], doc: ["wording", "unk"], wording: ["wording", "unk"], low: ["minor", "unk"] };
@@ -31,7 +41,7 @@ const BY = { machine: ["proved by machine", "pass"], paper: ["proved on paper", 
 
 const $ = (id) => document.getElementById(id);
 const S = { view: "", study: null, say: null, box: null, cross: null, ver: null, col: 0, run: null, topic: null, sub: null, more: null, q: "", mode: "questions", field: "", shown: 40, leaving: false, open: new Set(), sheet: false };
-let D, H = null, byId = new Map(), topics = new Map(), topicOf = new Map(), says = new Map(), uses = new Map(), near = new Map(), map = null, M = null, list = [];
+let D, H = null, O = null, K = null, byId = new Map(), topics = new Map(), topicOf = new Map(), says = new Map(), uses = new Map(), near = new Map(), map = null, M = null, list = [];
 
 // what a person has decided in this browser: {id: {keep, why, says, when}}. A decision is about the wording that was on the screen, so it
 // lapses when a later run words the statement differently.
@@ -57,12 +67,15 @@ const why = (x) => ({ high: "It was tried, the tests pass when run again, and mo
   low: x.strength === "open" ? "The report argues it. Nobody ran it." : x.again === "failed" ? "It was tried, but not every test of that study passes today." : "It was tried, but the tests haven't been run again, and no other maker's model has read it.",
   checking: "Another maker's model objected. The objection hasn't been checked against the report yet.", person: "The models still disagree about it.",
   kept: `A person kept it${x.decided && x.decided.at ? ` on ${day(x.decided.at)}` : ""}. ${x.pile === "disputed" ? "The models still disagreed about it." : "It was sent on for another reading, and that reading did not happen."}`,
-  out: `A person left it out${x.decided && x.decided.why ? `: ${x.decided.why}` : "."}` })[x.conf];
+  out: `A person left it out${x.decided && x.decided.why ? `: ${x.decided.why}` : "."}`,
+  own: `It is its project's own record, taken in as it was written there. ${x.fails ? `The format's checker answers that it fails: ${x.fails.map((w) => w.replaceAll("_", " ")).join(", ")}.` : "The format's checker answers that it holds: it is well formed and its parts agree."} No harvest here read it against its sources, and nothing was run again.` })[x.conf];
 
 // ------------------------------------------------------------------ a study: its answer, and the rounds that led there
 const attacked = (T) => T.rounds.filter((r) => r.result !== "declined");
+const ofMission = (T) => D.missions.find((m) => m.id === T.mission);
 function answer(T) {
   if (T.end) return esc(T.end.answer);
+  if (T.conf === "own") return `No answer is drawn here. These are ${esc(ofMission(T).name)}'s own records of its work, shown as they were written.`;
   if (T.conf === "drawn") return "The reports have been read. The answer hasn't been drawn yet.";
   if (!T.rounds) return toRead(T) < T.reports.length ? `No answer yet. ${toRead(T)} of ${many(T.reports.length, "report")} ${toRead(T) === 1 ? "is" : "are"} still to be read.` : `Not read yet. ${many(T.reports.length, "report is", "reports are")} waiting.`;
   const last = attacked(T).at(-1), n = T.rounds.filter((r) => r.result === "broken" && r !== last).length;
@@ -70,21 +83,32 @@ function answer(T) {
 }
 // the reports of a study that nobody has drawn a statement from yet
 const toRead = (T) => D.studies.filter((s) => T.reports.includes(s.id) && !s.says.length && !s.read).length;
-const short = (T) => (T.end ? esc(T.end.short) : T.conf === "drawn" ? "The reports have been read" : T.rounds ? `${attacked(T).at(-1).result === "held" ? "Held" : "Failed"} the last of ${attacked(T).length} attacks` : toRead(T) < T.reports.length ? `${toRead(T)} of ${many(T.reports.length, "report")} still to read` : `${many(T.reports.length, "report")} to read`);
+const short = (T) => (T.end ? esc(T.end.short) : T.conf === "own" ? `${many(T.reports.reduce((n, i) => n + byId.get(i).says.length, 0), "statement")} in ${many(T.reports.length, "folder")}, as written there` : T.conf === "drawn" ? "The reports have been read" : T.rounds ? `${attacked(T).at(-1).result === "held" ? "Held" : "Failed"} the last of ${attacked(T).length} attacks` : toRead(T) < T.reports.length ? `${toRead(T)} of ${many(T.reports.length, "report")} still to read` : `${many(T.reports.length, "report")} to read`);
 const topicRow = (T) => item(esc(T.asks), { pick: { topic: T.id }, cls: "topic", sub: short(T), flag: flagOf(T) });
 const flagOf = (T) => (T.end ? chip(...STATUS[T.end.status]) + " " : "") + (T.end && T.end.status === "open" && T.conf !== "person" ? "" : conf(T.conf));
+// a project's own studies come after the ones a harvest read, under a line that says what they are
+const topicRows = (L) => { const a = L.filter((T) => !T.own), b = L.filter((T) => T.own); return a.map(topicRow).join("") + (b.length ? `<p class="note ownline">Its own records of work going forward, as it wrote them:</p>${b.map(topicRow).join("")}` : ""); };
 const spread = (L) => Object.keys(CONF).map((c) => [c, L.filter((x) => x.conf === c).length]).filter(([, n]) => n);
 function viewMission() {
   const fresh = seenBefore ? D.news.filter((n) => n.at > seenBefore) : [], n = waiting();
   return `<h2>What is all this for?</h2>${card("", `<p class="sentence">${esc(D.meta.says)}</p><p class="note">${link(D.meta.at, D.meta.name)}, the CIRIS mission.</p>`, { cls: "head" })}
     ${fresh.length ? `<p>${chip("new", "draft")} ${many(fresh.length, "run")} finished since the last visit. ${action("See what changed", { data: { to: "runs" } })}</p>` : ""}
     ${n ? `<p>${chip(String(n), "act")} ${n === 1 ? "thing needs" : "things need"} a person. ${action("See them", { data: { to: "needs" } })}</p>` : ""}
-    ${D.missions.map((m) => card(esc(m.name), `<p class="why-line data">${esc(m.why[0].toUpperCase() + m.why.slice(1))}</p>${D.topics.filter((T) => T.mission === m.id).map(topicRow).join("")}${doc("How it goes about it", `<p class="data">${esc(m.how[0].toUpperCase() + m.how.slice(1))}</p><p class="note">Both lines are from ${link(`https://github.com/${m.repo}/blob/${m.at}/README.md`, "its own README")}.</p>`)}`, { cls: "mission" })).join("")}`;
+    ${D.missions.map((m) => card(esc(m.name), `<p class="why-line data">${esc(m.why[0].toUpperCase() + m.why.slice(1))}</p>${topicRows(D.topics.filter((T) => T.mission === m.id))}${doc("How it goes about it", `<p class="data">${esc(m.how[0].toUpperCase() + m.how.slice(1))}</p><p class="note">Both lines are from ${link(`https://github.com/${m.repo}/blob/${m.at}/README.md`, "its own README")}.</p>`)}`, { cls: "mission" })).join("")}`;
 }
-const viewFields = () => `<h2>Fields</h2>${hint("The same studies, by the kind of question they ask.")}${FIELDS.map(([k, n, , q]) => card(esc(n), `<p>${esc(q)}</p>${D.topics.filter((T) => T.field === k).map(topicRow).join("")}`, { cls: "battery b-" + k })).join("")}`;
+const viewFields = () => `<h2>Fields</h2>${hint("The same studies, by the kind of question they ask.")}${FIELDS.map(([k, n, , q]) => card(esc(n), `<p>${esc(q)}</p>${topicRows(D.topics.filter((T) => T.field === k))}`, { cls: "battery b-" + k })).join("")}`;
 const promiseChips = (p) => p.by.map((b) => chip(...BY[b])).join("");
 function viewStudy() {
   const T = topics.get(S.topic), m = D.missions.find((x) => x.id === T.mission), back = `<p class="crumb">${action(`← ${FNAME[T.field]}`, { data: { to: "fields" } })}</p>`;
+  if (T.conf === "own") {
+    const R = T.reports.map((i) => byId.get(i)), L = R.flatMap((s) => s.says), n = (k) => R.reduce((a, s) => a + (s.records[k] || 0), 0), up = R[0].report.split("/").slice(0, -1).join("/");
+    const kinds = Object.entries(L.reduce((o, x) => { o[x.kind] = (o[x.kind] || 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]);
+    return `${back}<h2>${esc(T.asks)}</h2>
+    ${card("", `<p class="sentence">${answer(T)}</p><p>${conf("own")} No harvest here read them against their sources, and nothing was run again. What is known of each is what its record says.</p><p class="note">${many(R.length, "folder")} of ${link(`https://github.com/${R[0].repo}/tree/${R[0].commit}/${up}`, up)} in ${esc(m.name)}, read at <span class="mono">${esc(R[0].commit.slice(0, 8))}</span>: ${many(n("statement"), "statement")}, ${many(n("comparison"), "comparison")}, ${many(n("link"), "link")} and ${many(n("use"), "tie")} to tasks. The folders were grouped, and the question worded, by an AI model.</p>`, { cls: "head" })}
+    ${doc(`What its ${many(L.length, "statement")} are`, `${kinds.map(([k, c]) => field(k, String(c))).join("")}${action("See them", { data: { conf: "own" } })}`)}
+    ${tied(T.ties)}
+    ${doc(`The ${many(R.length, "folder")}`, R.map(studyRow).join(""), { open: true })}`;
+  }
   if (T.end) {
     const E = T.end, L = T.reports.flatMap((i) => byId.get(i).says), row = (k) => (p, n) => item(words(p.says), { pick: { point: k + n }, sel: S.sub === k + n, flag: chip(many(p.from.length, "statement"), "draft") });
     return `${back}<h2>${esc(T.asks)}</h2>
@@ -94,9 +118,11 @@ function viewStudy() {
     <h3>What would settle it</h3><p class="data next">${words(E.next)}</p>
     ${E.said[0].length ? doc(`What ${esc(E.by[1])} objected to at first: ${E.said[0].length}`, `<ul>${E.said[0].map((q) => `<li class="data">${words(q.what)}</li>`).join("")}</ul><p class="note">Each was mended, and it then found ${E.said.at(-1).length ? `${E.said.at(-1).length} still open` : "nothing left to object to"}.</p>`) : ""}
     ${doc(`What was drawn out of it: ${many(L.length, "statement")}`, spread(L).map(([c, n]) => field(many(n, "statement"), `${conf(c)} ${esc(why(L.find((x) => x.conf === c)))} ${action("See them", { data: { conf: c } })}`)).join(""))}
+    ${tied(T.ties)}
     ${doc(`The ${many(T.reports.length, "report")}`, T.reports.map((i) => studyRow(byId.get(i))).join(""))}`;
   }
   if (!T.rounds) return `${back}<h2>${esc(T.asks)}</h2>${card("", `<p class="sentence">${answer(T)}</p><p class="note">Written from ${day(T.since)} to ${day(T.to)}. The answer comes once the harvest has read ${toRead(T) < T.reports.length ? "the rest" : "them"}.</p>`, { cls: "head" })}
+    ${tied(T.ties)}
     ${doc(`The ${many(T.reports.length, "report")}`, T.reports.map((i) => studyRow(byId.get(i))).join(""))}`;
   const L = T.reports.flatMap((i) => byId.get(i).says), last = T.rounds.length - 1;
   return `${back}<h2>${esc(T.asks)}</h2>
@@ -107,7 +133,18 @@ function viewStudy() {
     ${hint("Each round, a reader tried to break one version. What they found shaped the next.")}
     <p class="trail rounds">${T.rounds.map((r) => chip(`${r.version} ${ROUND[r.result][0]}`, ROUND[r.result][1] + (S.sub === "r" + r.version ? " on" : ""), { pick: { round: r.version }, title: `Version ${r.version}, ${day(r.date)}` })).join('<span aria-hidden="true">→</span>')}</p>
     ${doc(`What was drawn out of it: ${many(L.length, "statement")}`, spread(L).map(([c, n]) => field(many(n, "statement"), `${conf(c)} ${esc(why(L.find((x) => x.conf === c)))} ${action("See them", { data: { conf: c } })}`)).join(""))}
+    ${tied(T.ties)}
     ${doc("Where this comes from", `<p>${link(`https://github.com/${T.file.repo}/blob/${T.file.commit}/${T.file.page}`, `${m.name}'s ${T.file.page}`)} states the promises, and ${link(`https://github.com/${T.file.repo}/blob/${T.file.commit}/${T.file.code}`, T.file.code)} is the code that was attacked.</p>${T.reports.map((i) => studyRow(byId.get(i))).join("")}`)}`;
+}
+// what is tied to a study's statements, each record counted once
+const total = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0);
+function tied(t) {
+  if (!t || !(t.c || t.l || t.u || t.back)) return "";
+  const nc = Object.values(t.c || {}).reduce((a, o) => a + total(o), 0), nl = total(t.l), nu = total(t.u);
+  return `<h3>What is tied to its statements</h3>
+    ${nc ? doc(`${many(nc, "rule")} of a plan set beside what was found`, `${Object.entries(t.c).map(([k, o]) => field(SEALED[k][0][0].toUpperCase() + SEALED[k][0].slice(1), Object.entries(o).map(([w, n]) => chip(`${n} ${MATCH[w][0]}`, MATCH[w][1])).join(" "))).join("")}<p class="note">Met says the result is what the rule expected. It never says the claim is true. A rule sealed after its result is tentative, and is counted apart.</p>${action("See the statements", { data: { conf: "compared" } })}`) : ""}
+    ${nl || t.back ? doc(`${many(nl, "link")} between statements`, `${Object.entries(t.l || {}).map(([k, n]) => field(REL[k] ? REL[k][0] : k, String(n))).join("")}${t.back ? `<p class="note">${many(t.back, "more link")} ${t.back === 1 ? "was" : "were"} taken back by a decision after the run that wrote ${t.back === 1 ? "it" : "them"}.</p>` : ""}<p class="note">A link says how two statements stand to each other. It doesn't say which is right.</p>${action("See the statements", { data: { conf: "linked" } })}`) : ""}
+    ${nu ? doc(`${many(nu, "tie")} to tasks`, `${Object.entries(t.u).map(([k, n]) => field(ROLE[k] || k, String(n))).join("")}<p class="note">A tie says where to read. It is not a finding.</p>${action("See the statements", { data: { conf: "tasks" } })}`) : ""}`;
 }
 const inFile = (T, line, w) => link(`https://github.com/${T.file.repo}/blob/${T.file.commit}/${T.file.code}#L${line}`, w);
 function panelPromise(n) {
@@ -174,9 +211,10 @@ function model(s, x) {
       .filter(([a, b]) => B[a].ran !== false && B[b].ran !== false).map(([from, to]) => ({ from, to })) };
 }
 const versions = (m) => m.past.filter((p) => p.says);
-const against = (x) => (x.against ? doc(`${chip(`${many(x.against.length, "record")} ${x.against.length === 1 ? "counts" : "count"} against it`, "amber")}`, x.against.map((a) => `<h3>${a.relation === "contradicts" ? "It is contradicted by" : "It is corrected by"}</h3>${says.has(a.by) ? item(words(says.get(a.by).x.says), { pick: { goto: a.by }, cls: "say", sub: esc(topicOf.get(says.get(a.by).s.id).asks) }) : `<p class="mono">${esc(a.by)}</p>`}<p class="data">${words(a.because)}</p>${/\b[AB]\b/.test(a.because) ? `<p class="note">${a.a ? `Where that reason says A, it means ${a.a === x.id ? "this statement, and B the other" : "the other statement, and B this one"}.` : "Where that reason says A or B, it means the two statements, in an order the record does not keep."}</p>` : ""}<p class="note">The tie between the two: ${esc(a.read)}. A tie says how two statements stand to each other. It doesn't say which is right.</p>`).join("")) : "");
+const against = (x) => (x.against ? doc(`${chip(`${many(x.against.length, "record")} ${x.against.length === 1 ? "counts" : "count"} against it`, "amber")}`, x.against.map((a) => `<h3>${a.relation === "contradicts" ? "It is contradicted by" : "It is corrected by"}</h3>${says.has(a.by) ? item(words(says.get(a.by).x.says), { pick: { goto: a.by }, cls: "say", sub: esc(topicOf.get(says.get(a.by).s.id).asks) }) : `<p class="mono">${esc(a.by)}</p>`}<p class="data">${words(a.because)}</p>${!a.own && /\b[AB]\b/.test(a.because) ? `<p class="note">${a.a ? `Where that reason says A, it means ${a.a === x.id ? "this statement, and B the other" : "the other statement, and B this one"}.` : "Where that reason says A or B, it means the two statements, in an order the record does not keep."}</p>` : ""}<p class="note">The tie between the two: ${esc(a.read)}.${a.own ? " The tie is its project's own record, and no reader here was shown it." : ""} A tie says how two statements stand to each other. It doesn't say which is right.</p>`).join("")) : "");
 function viewEngine() {
   const s = byId.get(S.study), x = S.say ? says.get(S.say).x : null;
+  if (s.own) return viewOwn(s, x);
   if (x && !H) return `${state("loading", hint("Loading what happened to this statement."))}`;
   M = model(s, x);
   const i = x ? list.indexOf(x.id) : -1, V = versions(M), v = S.ver === null ? V.length - 1 : S.ver, shown = V[v], T = topicOf.get(s.id);
@@ -185,7 +223,7 @@ function viewEngine() {
   const c = x && chosen[x.id];
   const head = x ? card("", `<p class="sentence says data">${words(shown.says)}</p><p class="holds"><b>Holds when:</b> <span class="data">${words(conditions(shown.when.split(". ").length > 1 && shown !== V[V.length - 1] ? shown.when.split(". ").slice(1).join(". ") : shown === V[V.length - 1] ? x.when : shown.when))}</span></p>${trail}
       ${v < V.length - 1 ? `<p class="note">This is an earlier wording. It was changed after a check.</p>` : S.leaving ? `<p class="why"><label for="why">Why leave it out?</label><input id="why" type="text" autocomplete="off" value="${esc((c && c.why) || "")}"></p>${action("Leave it out", { cls: "primary", data: { refuse: 1 } })}${action("Cancel", { data: { cancel: 1 } })}`
-      : x.conf !== "person" ? `<p class="conf">${conf(x.conf)} ${esc(why(x))}</p>` : `<div class="links-row">${c ? `<span class="done">${chip(c.keep ? "keep" : "leave out", c.keep ? "pass" : "fail")} ${c.keep ? "" : esc(c.why)}</span>${action("Change the decision", { data: { undo: 1 } })}` : action("Keep", { cls: "primary", data: { keep: 1 } }) + action("Leave out", { data: { leave: 1 } })}</div>`}${against(x)}`, { cls: "head" })
+      : x.conf !== "person" ? `<p class="conf">${conf(x.conf)} ${esc(why(x))}</p>` : `<div class="links-row">${c ? `<span class="done">${chip(c.keep ? "keep" : "leave out", c.keep ? "pass" : "fail")} ${c.keep ? "" : esc(c.why)}</span>${action("Change the decision", { data: { undo: 1 } })}` : action("Keep", { cls: "primary", data: { keep: 1 } }) + action("Leave out", { data: { leave: 1 } })}</div>`}${against(x)}${tiesHtml(x)}`, { cls: "head" })
     : card("", `<p class="sentence data">${words(s.asked)}</p><p>${s.read ? "This report was read. It has no finding in it, such as when it only sets out a plan." : "This report is listed, with its files. Its statements haven't been drawn out yet."}</p>${s.parts.length ? doc("The report's own headings", `<ul>${s.parts.map((p) => `<li class="data">${words(p)}</li>`).join("")}</ul>`) : ""}`, { cls: "head" });
   return `${controls}${head}${hint(x ? "How this statement got here, left to right. Pick a step to see what it was given and what it said." : "What's on record so far. Grey steps haven't happened.")}${boardHtml(M, { sel: S.box, cross: S.cross, col: S.col, crossBody })}`;
 }
@@ -219,10 +257,82 @@ function panelBox(k) {
   if (k === "decide") { const c = chosen[x.id]; return side(`${top}<p>${c ? (c.keep ? "It's marked to keep." : `It's marked to leave out: ${esc(c.why)}`) : "A person decides whether this counts as a finding."}</p><p class="note">Decisions stay in this browser until they're saved as a file. The harness reads that file, and only then does anything change.</p>${Object.keys(chosen).length ? action("Save the decisions as a file", { data: { save: 1 } }) : ""}`); }
 }
 const kin = (s) => (near.get(s.id).size ? `<h3>Reports that share a file</h3>${[...near.get(s.id)].map((i) => studyRow(byId.get(i))).join("")}` : "");
-const ceg = (s, x) => doc("The CEG row", `${fields([["Type", data(x.row.type)], ["Dimension", data(x.row.dimension)], ["Statement", data(x.id)], ["Signed", "not yet"]])}<h3>Evidence it points to</h3>${x.refs.map((r) => `<p><span class="mono">${esc(r)}</span><br><span class="note">${r === s.digest ? "the study's record" : D.files[r] ? esc(D.files[r].at) : "a stored file"}</span></p>`).join("")}`, { cls: "tech" });
+const ceg = (s, x) => doc("The CEG row", x.row ? `${fields([["Type", data(x.row.type)], ["Dimension", data(x.row.dimension)], x.conf === "own" && ["Score", x.row.score > 0 ? "+1: the checker's answer is holds. It never says the claim is true." : "−1: the checker's answer is fails."], ["Statement", data(x.id)], ["Signed", "not yet"]])}<h3>Evidence it points to</h3>${x.refs.map((r) => `<p><span class="mono">${esc(r)}</span><br><span class="note">${r === s.digest ? "the study's record" : O && O[x.id] && r === `sha-256:${O[x.id].sha256}` ? "this record's own file" : D.files[r] ? esc(D.files[r].at) : x.conf === "own" ? "a record or a file that a store holds" : "a stored file"}</span></p>`).join("")}` : `<p>It has no row yet${x.waits ? `: ${esc(x.waits.join(", ").replaceAll("_", " "))}` : ""}.</p>`, { cls: "tech" });
 function panelFile(d) {
   const f = D.files[d], L = [...uses.get(d)].map((i) => byId.get(i));
   side(`<h2 class="data">${esc(base(f.at))}</h2>${action("Open it on GitHub", { href: gh(f), cls: "primary" })}<h3>${L.length === 1 ? "In one report" : `In ${L.length} reports`}</h3>${L.map(studyRow).join("")}${doc("The record", fields([["Where", data(f.at)], ["Repository", esc(f.repo)], ["Date", esc(f.date || "not recorded")], ["Fingerprint", `<span class="mono">${esc(d)}</span>`], ["Commit", `<span class="mono">${esc(f.commit)}</span>`]]), { cls: "tech" })}`);
+}
+
+// ------------------------------------------------------------------ what is tied to a statement: rules compared, links, ties to tasks
+// ties.json keeps each store's comparisons, links and uses. A link is put under each of its ends; where an end is a comparison or a
+// use, under the statement that record is about.
+function tiesIndex(j) {
+  const m = new Map(), at = (i) => { if (!m.has(i)) m.set(i, { c: [], l: [], u: [] }); return m.get(i); };
+  for (const st of j.stores) {
+    const tag = (r) => Object.assign(r, { by: r.by || st.by, own: st.own });
+    for (const c of st.comparisons) if (says.has(c.of)) at(c.of).c.push(tag(c));
+    for (const u of st.uses) if (says.has(u.of)) at(u.of).u.push(tag(u));
+    for (const l of st.links) for (const e of new Set([l.from, l.to].filter((e) => typeof e === "string").map((e) => (l.via && l.via[e]) || e))) if (says.has(e)) at(e).l.push(tag(l));
+  }
+  m.tasks = j.tasks || {};
+  return m;
+}
+const clip = (t) => (t.length > 140 ? `${t.slice(0, 137).replace(/\s+\S*$/, "")}…` : t);
+const where = (p) => `${link(gh({ repo: p.repo, commit: p.commit, at: p.path }, /^line \d+$/.test(p.at || "") ? p.at.slice(5) : 0), base(p.path))}${p.at ? `, <span class="data">${words(p.at)}</span>` : ""}`;
+const ref = (p) => (p.path ? where(p) : p.file ? `${D.files[p.file] ? link(gh(D.files[p.file]), base(D.files[p.file].at)) : `<span class="mono">${esc(p.file)}</span>`}${p.at ? `, <span class="data">${words(p.at)}</span>` : ""}` : p.record ? `<span class="mono">${esc(p.record)}</span>` : `not on record${p.missing ? `: <span class="data">${words(p.missing)}</span>` : ""}`);
+function cmpHtml(c) {
+  const m = MATCH[c.match || (c.state === "scored" ? "none favoured" : c.state)] || [c.state, "unk"], f = c.stake.file && D.files[c.stake.file];
+  return doc(`${chip(...m)} ${chip(...SEALED[c.sealed])} <span class="data">${words(c.clause)}</span>`,
+    `${fields([["The rule expected", `<span class="data">${words(c.expected)}</span>`], c.verdict && ["The source's own word", `<span class="data">${words(c.verdict)}</span>`], c.effect && ["The effect itself", esc(c.effect === "none" ? "none seen" : c.effect)], c.runs && ["Runs", `${c.runs[1]} finished of ${c.runs[0]} planned`], c.chance && ["The chance the plan gave this answer", esc(c.chance)], ["Written by", esc(c.by)]])}
+    ${c.why ? `<p class="data">${words(c.why)}</p>` : ""}
+    ${c.stake.missing !== undefined ? `<p class="note">The plan the rule is from is not on record: <span class="data">${words(c.stake.missing)}</span></p>` : `<p class="note">The rule is in ${c.stake.place ? where(c.stake.place) : f ? `${link(gh(f), base(f.at))}: <span class="data">${words(c.stake.at)}</span>` : `<span class="data">${words(c.stake.at)}</span>`}</p>`}
+    ${Array.isArray(c.sealed_by) ? (c.sealed_by.length ? `<p class="note">How the order is known: ${c.sealed_by.map(ref).join("; ")}</p>` : "") : `<p class="note">Sealed by a freeze of the plan: ${ref(c.sealed_by.freeze)}.${c.sealed_by.reads.length ? ` Read before the freeze by ${c.sealed_by.reads.map(([w, v]) => `${esc(w)} (${esc(v.replaceAll("_", " "))})`).join(", ")}.` : ""}</p>`}`);
+}
+function linkHtml(l, x) {
+  const at = (e) => (typeof e === "string" ? (l.via && l.via[e]) || e : null), out = at(l.from) === x.id, far = out ? l.to : l.from, i = at(far), o = i && says.get(i), rel = REL[l.rel] || [l.rel, l.rel];
+  const there = o ? item(words(o.x.says), { pick: { goto: i }, cls: "say", sub: esc(topicOf.get(o.s.id).asks), flag: conf(o.x.conf) }) : typeof far === "string" ? `<p class="mono">${esc(far)}</p>` : `<p>${where(far)}</p>`;
+  return doc(`${chip(`it ${rel[out ? 0 : 1]}`, l.back ? "unk" : l.against ? "amber" : "draft")} <span class="data">${o ? words(clip(o.x.says)) : esc(typeof far === "string" ? far : base(far.path))}</span>`,
+    `${there}<p class="data">${words(l.because)}</p>${!l.own && /\b[AB]\b/.test(l.because) ? `<p class="note">${l.a && (l.a === x.id || l.a === i) ? `Where that reason says A, it means ${l.a === x.id ? "this statement, and B the other" : "the other statement, and B this one"}.` : "Where that reason says A or B, it means the two statements, in an order the record does not keep."}</p>` : ""}
+    ${l.back ? `<p class="note">A decision took this link back${l.back === "mend" ? ", and wrote it again in another relation" : ""}: <span class="data">${words(l.why)}</span></p>` : ""}${l.against === false ? `<p class="note">It is kept as historical context: the record it points at already carries the correction, so it does not count against it.</p>` : ""}
+    <p class="note">${l.read ? `How it was read: ${esc(l.read)}. ` : ""}${l.native ? `The source's own word for it: <span class="data">${words(l.native)}</span>. ` : ""}Written by ${esc(l.by)}.${l.own ? " It is its project's own record, and no reader here was shown it." : ""}</p>`);
+}
+const useHtml = (u) => field(K.tasks[u.task] ? `${u.task}: ${K.tasks[u.task]}` : u.task, `${chip(ROLE[u.role] || u.role, "draft")} <span class="data">${words(u.why)}</span>`);
+function tiesHtml(x) {
+  if (!x.t) return "";
+  if (!K) return `<p class="note">Loading what is tied to it.</p>`;
+  if (K.failed) return `<p class="note">What is tied to it didn't load. Reload the page to try again.</p>`;
+  const t = K.get(x.id) || { c: [], l: [], u: [] }, live = t.l.filter((l) => !l.back), back = t.l.filter((l) => l.back), miss = t.c.filter((c) => c.match === "missed").length;
+  return `${t.c.length ? doc(`${chip(many(t.c.length, "rule"), "draft")} of a plan set beside it${miss ? ` ${chip(`${miss} missed`, "fail")}` : ""}`, `<p class="note">Met says the result is what the rule expected. It never says the claim is true.</p>${t.c.map(cmpHtml).join("")}`) : ""}
+    ${live.length ? doc(`${chip(many(live.length, "link"), "draft")} to other statements`, `<p class="note">A link says how two statements stand to each other. It doesn't say which is right.</p>${live.map((l) => linkHtml(l, x)).join("")}`) : ""}
+    ${back.length ? doc(`${chip(many(back.length, "link"), "unk")} taken back by a decision`, back.map((l) => linkHtml(l, x)).join("")) : ""}
+    ${t.u.length ? doc(`${chip(many(t.u.length, "tie"), "draft")} to a task`, `<p class="note">A tie says where to read. It is not a finding. No method is signed yet, so a tie has no row. Written by ${[...new Set(t.u.map((u) => u.by))].map(esc).join("; ")}.</p>${t.u.map(useHtml).join("")}`) : ""}`;
+}
+
+// ------------------------------------------------------------------ a project's own record: what it says, what it stands on, what is tied to it
+function groundHtml(g) {
+  const r = g.ref, how = g.how ? `<span class="data">${words(g.how)}</span>` : "";
+  if (r.record) { const o = says.get(r.record); return o ? item(words(o.x.says), { pick: { goto: r.record }, cls: "say", sub: how || esc(topicOf.get(o.s.id).asks), flag: conf(o.x.conf) }) : `<p><span class="mono">${esc(r.record)}</span>${how ? `<br>${how}` : ""}</p>`; }
+  if (r.place) return `<p>${where(r.place)}${how ? `<br>${how}` : ""}</p>`;
+  const d = r.file ? `sha-256:${r.file.value}` : "", f = D.files[d];
+  return f ? `${fileRow([d, f])}${how ? `<p>${how}</p>` : ""}` : `<p><span class="mono">${esc(d || JSON.stringify(r))}</span>${r.at ? `<br><span class="data">${esc(r.at)}</span>` : ""}${how ? `<br>${how}` : ""}</p>`;
+}
+function viewOwn(s, x) {
+  M = null;
+  const T = topicOf.get(s.id), path = (t) => t.split("/").map(encodeURIComponent).join("/"), n = s.records;
+  const crumb = `<div class="crumb">${action(`← ${esc(T.asks)}`, { data: { back: T.id } })}${x ? `<span class="nav"><span class="note">${s.says.indexOf(x) + 1} of ${s.says.length} in this folder</span>${s.says[0] !== x ? action("◀ Previous", { data: { step: -1 } }) : ""}${s.says.at(-1) !== x ? action("Next ▶", { data: { step: 1 } }) : ""}</span>` : ""}</div>`;
+  const folder = `<p>${link(`https://github.com/${s.repo}/tree/${s.commit}/${path(s.report)}`, s.report)} in ${esc(ofMission(T).name)}, read at <span class="mono">${esc(s.commit.slice(0, 8))}</span>. ${many(total(n), "record")}: ${many(n.statement || 0, "statement")}, ${many(n.comparison || 0, "comparison")}, ${many(n.link || 0, "link")} and ${many(n.use || 0, "tie")} to tasks.</p>
+    ${fields([["Rows", `${s.rows[0]} hold${s.rows[1] ? `, ${s.rows[1]} fail` : ""}${s.rows[2] ? `, and ${s.rows[2]} have none yet (${Object.entries(s.waits).map(([w, c]) => `${esc(w.replaceAll("_", " "))}: ${c}`).join(", ")})` : ""}`], ["Written by", s.by.map(([w, c]) => `${esc(w)} (${c})`).join("; ")], s.tasks.length && ["Tied to tasks", s.tasks.map(([w, c]) => `${esc(w)} (${c})`).join(", ")], ["Latest result on record", esc(day(s.date))]])}`;
+  if (!x) return `${crumb}${card("", `<p class="sentence data">${esc(s.asked)}</p><p>${conf("own")} This folder holds no statement, only ties between statements kept in other folders.</p>${folder}`, { cls: "head" })}`;
+  if (!O) return `${crumb}${state("loading", hint("Loading the record."))}`;
+  const r = O[x.id], G = Object.keys(GROUND).map((k) => [k, r.grounds.filter((g) => g.role === k)]).filter(([, L]) => L.length), odd = r.grounds.filter((g) => !GROUND[g.role]);
+  return `${crumb}${card("", `<p class="sentence says data">${words(x.says)}</p><p class="holds"><b>Holds when:</b> <span class="data">${words(conditions(x.when))}</span></p><p class="conf">${conf("own")} ${esc(why(x))}</p>${against(x)}${tiesHtml(x)}`, { cls: "head" })}
+    ${card("What it stands on", `${G.map(([k, L]) => `<h3>${GROUND[k]}${L.length > 1 ? `: ${L.length}` : ""}</h3>${L.map(groundHtml).join("")}`).join("")}${odd.map(groundHtml).join("")}`, { cls: "grounds" })}
+    ${r.wrong_if ? card("What would show it wrong", `<p class="data">${words(r.wrong_if)}</p>`, { cls: "grounds" }) : ""}
+    ${r.numbers ? doc(`Its numbers: ${r.numbers.length}`, r.numbers.map((q) => field(q.name, `<span class="data">${esc(q.value)}${q.unit ? ` ${esc(q.unit)}` : ""}${q.out_of ? ` of ${esc(q.out_of)}` : ""}${q.low || q.high ? ` (${esc(q.low ?? "")} to ${esc(q.high ?? "")})` : ""}</span>`)).join("")) : ""}
+    ${doc("The record", `${fields([["Kind", esc(x.kind)], ["Strength, as the record gives it", x.strength ? STRONG[x.strength] || esc(x.strength) : `None. A ${esc(x.kind)} has no strength, because nobody measures it.`], ["Held", HELD[x.held] || esc(x.held)], ["About", `${esc(r.about.what)}: <span class="data">${esc(r.about.name)}</span>`], ["Field", esc(r.field || s.field)], r.found && ["Result on record", esc(r.found)],
+      r.harvested && ["Written from a finished record on", `${esc(r.harvested)}. It came after the result, so it is not a prediction.`], r.native && ["The source's own name for it", esc([r.native.id, r.native.label].filter(Boolean).join(", "))], ["Written by", esc(r.author)], ["Id", `<span class="mono">${esc(x.id)}</span>`]])}${action("Read the record's file", { href: `https://github.com/${s.repo}/blob/${s.commit}/${path(`${s.report}/records/${r.file}`)}` })}`)}
+    ${ceg(s, x)}
+    ${doc(`The folder, and its ${many(s.says.length, "statement")}`, `${folder}${s.says.map((y) => item(words(y.says), { pick: { goto: y.id }, cls: "say", sel: y === x, sub: esc(y.kind) })).join("")}`)}`;
 }
 
 // ------------------------------------------------------------------ the runs
@@ -245,23 +355,25 @@ function panelRun(id) {
 }
 
 // ------------------------------------------------------------------ questions and statements, to search
-const MODES = [["questions", "reports"], ["all", "every statement"], ["high", "high confidence"], ["medium", "medium confidence"], ["low", "low confidence"], ["checking", "objection open"], ["person", "needs a person"], ["kept", "kept by a person"], ["out", "left out by a person"], ["against", "a record counts against it"]];
-const modes = () => MODES.filter(([k]) => !["kept", "out", "against"].includes(k) || [...says.values()].some(({ x }) => (k === "against" ? x.against : x.conf === k)));
+const MODES = [["questions", "reports"], ["all", "every statement"], ["high", "high confidence"], ["medium", "medium confidence"], ["low", "low confidence"], ["checking", "objection open"], ["person", "needs a person"], ["kept", "kept by a person"], ["out", "left out by a person"], ["own", "a project's own record"], ["against", "a record counts against it"], ["compared", "a rule was set beside it"], ["missed", "it missed a rule"], ["linked", "linked to another statement"], ["tasks", "tied to a task"], ["fails", "its row fails"]];
+const IN = { all: () => true, against: (x) => !!x.against, compared: (x) => !!(x.t && x.t.c), missed: (x) => !!(x.t && x.t.missed), linked: (x) => !!(x.t && x.t.l), tasks: (x) => !!(x.t && x.t.u), fails: (x) => !!x.fails };
+const inMode = (k, x) => (IN[k] ? IN[k](x) : x.conf === k);
+const modes = () => MODES.filter(([k]) => ["questions", "all", "high", "medium", "low", "checking", "person"].includes(k) || [...says.values()].some(({ x }) => inMode(k, x)));
 function studyRow(s) {
   const n = s.says.length;
-  return item(data(s.asked).replace(/`([^`]+)`/g, "$1"), { pick: { study: s.id }, sub: `${day(s.date)}${D.studies.filter((u) => u.asked === s.asked).length > 1 ? `, ${esc(s.id.split(".").pop().replaceAll("_", " "))}` : ""}`, flag: (s.planned ? chip("planned first", "eval") : "") + (n ? chip(many(n, "statement"), "draft") : chip(s.read ? "no finding" : "not read yet", "unk")) });
+  return item(data(s.asked).replace(/`([^`]+)`/g, "$1"), { pick: { study: s.id }, sub: `${day(s.date)}${D.studies.filter((u) => u.asked === s.asked).length > 1 ? `, ${esc(s.id.split(".").pop().replaceAll("_", " "))}` : ""}`, flag: (s.own ? chip("own records", "draft") : "") + (s.planned ? chip(s.own ? "a rule sealed first" : "planned first", "eval") : "") + (n ? chip(many(n, "statement"), "draft") : chip(s.own ? "ties only" : s.read ? "no finding" : "not read yet", "unk")) });
 }
 const sayRow = ({ x, s }) => item(words(x.says), { pick: { goto: x.id }, cls: "say", sub: `${esc(topicOf.get(s.id).asks)}, ${day(s.date)}`, flag: conf(x.conf) });
 function found() {
   const q = S.q.toLowerCase().split(/\s+/).filter(Boolean), hit = (t) => q.every((w) => t.toLowerCase().includes(w));
   if (S.mode === "questions") return D.studies.filter((s) => (!S.field || s.field === S.field) && hit(`${s.asked} ${s.id} ${s.parts.join(" ")} ${s.says.map((x) => x.says).join(" ")}`));
-  return [...says.values()].filter(({ x, s }) => (!S.field || s.field === S.field) && hit(`${x.says} ${x.when} ${s.asked} ${x.id}`) && (S.mode === "all" || (S.mode === "against" ? !!x.against : x.conf === S.mode)) && (!S.topic || topicOf.get(s.id).id === S.topic));
+  return [...says.values()].filter(({ x, s }) => (!S.field || s.field === S.field) && hit(`${x.says} ${x.when} ${s.asked} ${x.id}`) && inMode(S.mode, x) && (!S.topic || topicOf.get(s.id).id === S.topic));
 }
 function resultsHtml() {
   const L = found(), Q = S.mode === "questions", row = Q ? studyRow : sayRow;
   const count = `<p class="note" role="status">${Q ? many(L.length, "report") : many(L.length, "statement")}</p>`;
   if (!L.length) return count + state("empty", hint("Nothing matches. Try fewer words, or show something else."));
-  if (Q && !S.q && !S.field) return FIELDS.map(([k, n, , q]) => { const I = L.filter((s) => s.field === k); return card(esc(n), `<p>${esc(q)}</p>${doc(`${many(I.length, "report")} <span class="dim">${I.filter((s) => s.says.length).length || "none"} read so far</span>`, I.slice().reverse().map(row).join(""), { cls: "runs-group", id: "g-" + k, open: S.open.has("g-" + k) })}`, { cls: "battery b-" + k }); }).join("");
+  if (Q && !S.q && !S.field) return FIELDS.map(([k, n, , q]) => { const I = L.filter((s) => s.field === k); return card(esc(n), `<p>${esc(q)}</p>${doc(`${many(I.length, "report")} <span class="dim">${I.filter((s) => s.says.length && !s.own).length || "none"} read so far${I.some((s) => s.own) ? `, ${I.filter((s) => s.own).length} a project's own` : ""}</span>`, I.slice().reverse().map(row).join(""), { cls: "runs-group", id: "g-" + k, open: S.open.has("g-" + k) })}`, { cls: "battery b-" + k }); }).join("");
   return count + L.slice(0, S.shown).map(row).join("") + (L.length > S.shown ? action(`Show ${Math.min(40, L.length - S.shown)} more`, { data: { more: 1 } }) : "");
 }
 const viewQuestions = () => `<p class="crumb">${action("← More", { data: { to: "more" } })}</p><h2>Search everything</h2>${S.topic ? `<p>Only: ${esc(topics.get(S.topic).asks)} ${action("Show all studies", { data: { alltopics: 1 } })}</p>` : ""}<div class="find"><input id="q" type="search" placeholder="Search the reports and statements" aria-label="Search the reports and statements" value="${esc(S.q)}">${choice("Show", "mode", modes(), S.mode)}${choice("Field", "q-field", [["", "all"], ...FIELDS.map(([k, n]) => [k, n])], S.field)}</div><div id="list">${resultsHtml()}</div>`;
@@ -304,7 +416,7 @@ function panel() {
 }
 function panelStudy(id) {
   const s = byId.get(id);
-  side(`<h2 class="data">${words(s.asked)}</h2><p>${chip(s.says.length ? many(s.says.length, "statement") : s.read ? "no finding in it" : "not read yet", s.says.length ? "draft" : "unk")} ${s.planned ? chip("planned first", "eval") : ""}</p>${action("Open it in the Engine", { cls: "primary", data: { study: id } })}${fields([["Field", esc(FNAME[s.field])], ["Report written", esc(day(s.date))]])}${s.says.length ? `<h3>What it found</h3>${s.says.slice(0, 4).map((x) => item(words(x.says), { pick: { goto: x.id } })).join("")}${s.says.length > 4 ? `<p class="note">And ${s.says.length - 4} more, in the Engine.</p>` : ""}` : ""}${kin(s)}`);
+  side(`<h2 class="data">${words(s.asked)}</h2><p>${s.own ? `${chip("own records", "draft")} ` : ""}${chip(s.says.length ? many(s.says.length, "statement") : s.own ? "ties only" : s.read ? "no finding in it" : "not read yet", s.says.length ? "draft" : "unk")} ${s.planned ? chip(s.own ? "a rule sealed first" : "planned first", "eval") : ""}</p>${action("Open it in the Engine", { cls: "primary", data: { study: id } })}${fields([["Field", esc(FNAME[s.field])], ["Report written", esc(day(s.date))]])}${s.says.length ? `<h3>What it found</h3>${s.says.slice(0, 4).map((x) => item(words(x.says), { pick: { goto: x.id } })).join("")}${s.says.length > 4 ? `<p class="note">And ${s.says.length - 4} more, in the Engine.</p>` : ""}` : ""}${kin(s)}`);
 }
 function url(push) {
   const u = new URL(location.href), p = new URLSearchParams(); p.set("view", S.view);
@@ -330,8 +442,16 @@ async function go(view, o = {}, push = true) {
   if (canvas && !map) map = createMap($("stage"), $("tip"), { studies: D.studies, near, fields: FIELDS, pick: (id) => { S.study = id; S.say = null; panelStudy(id); } });
   if (view === "mission") { lastSeen = D.news[D.news.length - 1].at; store.set("seen", lastSeen); }
   render(!moved);
-  if ((view === "engine" && S.say || view === "needs") && !H) { H = await (await fetch("data/history.json")).json(); render(false); }
+  await need();
   panel();
+}
+// what a view needs beyond the first file: a harvested statement's past, a project's own record, and what is tied to a statement
+async function need() {
+  const own = S.view === "engine" && byId.get(S.study).own, get = async (f) => { const r = await fetch(`data/${f}.json`); if (!r.ok) throw new Error(`data/${f}.json: ${r.status}`); return r.json(); }, jobs = [];
+  if ((S.view === "engine" && S.say && !own || S.view === "needs") && !H) jobs.push(get("history").then((j) => { H = j; }));
+  if (own && S.say && !O) jobs.push(get("own").then((j) => { O = j; }));
+  if (S.view === "engine" && S.say && !K) jobs.push(get("ties").then((j) => { K = tiesIndex(j); }, (e) => { console.error(e); K = tiesIndex({ stores: [] }); K.failed = true; }));
+  if (jobs.length) { await Promise.all(jobs); render(false); }
 }
 function badge() {
   const n = waiting(), b = document.querySelector('#tabs [data-view="needs"] .n');
@@ -421,7 +541,7 @@ try {
   for (const set of uses.values()) for (const p of set) for (const q of set) if (p !== q) near.get(p).add(q);
   list = [...says.keys()]; chosen = current();
   FIELDS.sort((a, b) => D.studies.some((s) => s.field === b[0] && s.says.length) - D.studies.some((s) => s.field === a[0] && s.says.length));
-  $("about").innerHTML = `<p>Everything here comes from public files at fixed versions in ${esc(D.missions.slice(0, -1).map((m) => m.name).join(", "))} and ${esc(D.missions.at(-1).name)}. The studies are those repositories' own. The statements are drafts drawn out by AI models. Each has a confidence, set by how far the checks on it reach. None is signed. The studies are grouped, and their questions worded, by AI too.</p><p class="note">Written ${when(D.built)}. The look and the building blocks are ${link("https://cirisai.github.io/RATCHET/explorer/", "RATCHET's explorer")}, the drawing is holon-draw, and the statement of what's in the way follows ${link("https://github.com/CIRISAI/CIRISGrace", "CIRISGrace")}. How statements are drawn out is in ${link("https://github.com/CIRISAI/CIRISStudy/blob/main/HARVEST.md", "HARVEST.md")}.</p>`;
+  $("about").innerHTML = `<p>Everything here comes from public files at fixed versions in ${esc(D.missions.slice(0, -1).map((m) => m.name).join(", "))} and ${esc(D.missions.at(-1).name)}. The studies are those repositories' own. The statements are drafts drawn out by AI models. Each has a confidence, set by how far the checks on it reach. None is signed. The studies are grouped, and their questions worded, by AI too.${D.studies.some((s) => s.own) ? ` ${many(D.studies.filter((s) => s.own).reduce((n, s) => n + s.says.length, 0), "statement")} are a project's own Study records, taken in as they were written there. No harvest here read them, so they have no confidence.` : ""} The rules of a plan set beside a statement, its links to other statements and its ties to tasks are shown under it.</p><p class="note">Written ${when(D.built)}. The look and the building blocks are ${link("https://cirisai.github.io/RATCHET/explorer/", "RATCHET's explorer")}, the drawing is holon-draw, and the statement of what's in the way follows ${link("https://github.com/CIRISAI/CIRISGrace", "CIRISGrace")}. How statements are drawn out is in ${link("https://github.com/CIRISAI/CIRISStudy/blob/main/HARVEST.md", "HARVEST.md")}.</p>`;
   $("status").textContent = ""; await fromUrl();
 } catch (e) { console.error(e); $("status").textContent = `The page didn't load (${e.message}). Reload it to try again.`; }
 window.__study = S;

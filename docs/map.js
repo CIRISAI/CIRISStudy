@@ -73,9 +73,9 @@ function drawMap(W, H) {
   for (const s of D.studies) {
     const [x, y] = at(s.id); if (x < -20 || x > W + 20) continue;
     const lit = !on || s.id === on || kin.has(s.id), c = alpha(COL[s.field], lit ? 1 : 0.35);
-    if (s.says.length) stage.disc(x, y, 8, c); else { stage.disc(x, y, 8, C.bg); stage.strokeCircle(x, y, 7, 2, c); }
+    if (s.own) { stage.disc(x, y, 8, c); stage.disc(x, y, 3, C.bg); } else if (s.says.length) stage.disc(x, y, 8, c); else { stage.disc(x, y, 8, C.bg); stage.strokeCircle(x, y, 7, 2, c); }
     if (s.id === on) stage.strokeCircle(x, y, 11.5, 2, C.white);
-    if (y > HEAD - 8) hit(x - STEP / 2, y - STEP / 2, STEP, STEP, { id: s.id, tip: `${plain(s.asked)}\n${day(s.date)}, ${FNAME[s.field].toLowerCase()}. ${s.says.length ? `${s.says.length} statements` : "Not read yet"}` });
+    if (y > HEAD - 8) hit(x - STEP / 2, y - STEP / 2, STEP, STEP, { id: s.id, tip: `${plain(s.asked)}\n${day(s.date)}, ${FNAME[s.field].toLowerCase()}. ${s.says.length ? `${s.says.length} statements` : s.own ? "Ties only" : "Not read yet"}${s.own ? ". Its project's own records" : ""}` });
   }
   stage.rect(0, 0, W, HEAD, C.bg);
   for (const [d, x, w] of L.cols) if (x - sc.x > -w && x - sc.x < W) text(day(d), T.s12, x - sc.x + 6, 58, C.dim, w);
@@ -89,6 +89,7 @@ function drawMap(W, H) {
   key((a) => stage.disc(a, 23, 7, D8), "read", 170);
   key((a) => stage.strokeCircle(a, 23, 6, 2, D8), "not read yet", 80);
   key((a) => stage.line(a - 9, 23, a + 8, 23, 2, C.file), "share a file", 150);
+  if (D.studies.some((s) => s.own)) key((a) => { stage.disc(a, 23, 7, D8); stage.disc(a, 23, 2.5, C.bg); }, "a project's own records", 210);
 }
 
 

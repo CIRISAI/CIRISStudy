@@ -1757,5 +1757,96 @@ with tempfile.TemporaryDirectory() as t:                 # what a plan said befo
         Path.home, flow.HOME, stakes.FLIP, flow.ask = home, flow_home, flip, real
         if "again" in sys.modules and "plant" in dir():
             again.PLANT = plant
+# The page: a project's own records, shown as they were written, and every comparison, link and tie to a task under the statement it
+# is about. The format's examples stand in for the project's records. Nothing is asked of a model.
+with tempfile.TemporaryDirectory() as t:
+    import page, shutil
+    t = Path(t)
+    EXS = Path(__file__).resolve().parent.parent / "format" / "examples"
+    ex, rec = lambda i: json.loads((EXS / (i + ".json")).read_text(encoding="utf-8")), lambda i: {"record": i}
+    tie = lambda i, a, rel, b: {"spec": "ciris/study/0", "type": "link", "id": i, "author": "CIRISStudy examples", "from": a, "relation": rel, "to": b, "because": "A says more than B found."}
+    held, place = "ab" * 32, ex("ratchet.classifier")["grounds"][0]["ref"]["place"]
+    made = [ex("ontology.repair_proof") | {"id": "proj.rests", "grounds": ex("ontology.repair_proof")["grounds"] + [{"role": "rests_on", "ref": rec("holon.thirds_are_charge")}]},
+            ex("ratchet.classifier") | {"id": "proj.filed", "found": "2026-03-04T05:06:07Z", "grounds": ex("ratchet.classifier")["grounds"] + [{"role": "run", "ref": {"file": {"alg": "sha-256", "value": held}}}]},
+            tie("proj.fixes", rec("ontology.repair_proof"), "corrects", rec("ontology.repair_hardware")),
+            tie("proj.rule_led", rec("ratchet.authority_uptake.frozen"), "led_to", rec("ratchet.authority_uptake.amended")) | {"author": "another hand"},
+            tie("proj.elsewhere", rec("ratchet.classifier"), "credits", {"place": place})]
+    theirs_at, other = t / "fields" / "nature" / "proj-forward", t / "fields" / "nature" / "proj"
+    (t / "in").mkdir(); (t / "in2").mkdir()
+    for f in EXS.glob("*.json"):
+        shutil.copy(f, t / "in")
+    for r in made:
+        (t / "in" / (r["id"] + ".json")).write_text(json.dumps(r), encoding="utf-8")
+    for r in [ex("ratchet.classifier") | {"id": "other.a"}, ex("ratchet.veto_feedback") | {"id": "other.b"}, ex("agent.veto_feedback") | {"id": "other.c"},
+              tie("other.fix", rec("other.a"), "corrects", rec("other.b")), tie("other.loose", rec("other.c"), "credits", {"place": place})]:
+        (t / "in2" / (r["id"] + ".json")).write_text(json.dumps(r), encoding="utf-8")
+    (theirs_at / "store").mkdir(parents=True)
+    (theirs_at / "store" / "files.jsonl").write_text(json.dumps({"digest": "sha-256:" + held, "kind": "evidence", "at": "data/a.txt", "repo": "Org/Proj", "commit": "c" * 40, "date": "2026-01-02T03:04:05Z"}) + "\n", encoding="utf-8")
+    kept = Store(theirs_at / "store").add(t / "in")
+    Store(other / "store").add(t / "in2")
+    (theirs_at / "read.json").write_text(json.dumps({"repo": "Org/Proj", "commit": "c" * 40, "date": "2026-01-02T03:04:05Z", "forward": "fwd"}), encoding="utf-8")
+    into = lambda i: "only.ties" if i == "proj.rule_led" else "e1" if i.startswith("holon.") else "e0"
+    (theirs_at / "records.tsv").write_text("record\tfolder\tfile\ttype\tauthor\tsha256\n" + "".join(
+        "\t".join([i, into(i), i + ".json", r["type"], r["author"], hashlib.sha256(kept.bytes[i]).hexdigest()]) + "\n" for i, r in sorted(kept.records.items())), encoding="utf-8")
+    real = page.FIELDS, page.PLAN, page.shown
+    page.FIELDS, page.PLAN, page.shown = t / "fields", t / "studies.json", lambda repo, at, path: "Proj. why it is, and how it goes."
+    try:
+        files = {}
+        theirs, more = page.own(files)
+        by, X = {s["id"]: s for s in theirs}, {x["id"]: x for s in theirs for x in s["says"]}
+        n = sum(r["type"] == "statement" for r in kept.records.values())
+        say(sorted(by) == ["e0", "e1", "only.ties"] and all(s["own"] and s["repo"] == "Org/Proj" and s["report"] == "fwd/" + s["id"] for s in theirs) and len(X) == n == 20
+            and all(x["conf"] == "own" and x["run"] is None and x["outside"] is None and x["again"] is None and x["says"] == kept.records[i]["says"] and x["when"] == kept.records[i]["when"] for i, x in X.items()),
+            "a project's own records give one report for each of its folders and one statement for each statement record, in the record's words, with no run, no reader and no confidence")
+        say(X["proj.rests"]["fails"] == ["rests_on_something_weaker"] and X["proj.rests"]["row"]["score"] < 0 and "fails" not in X["ontology.repair_proof"] and X["ontology.repair_proof"]["row"]["score"] > 0
+            and by["e0"]["rows"][1:] == [1, 1] and by["e0"]["waits"] == {"no_method_yet": 1} and by["e1"]["rows"][1:] == [0, 0],
+            "a row that fails is shown with the checker's reason, and a record with no row is counted with why it waits")
+        say(more["proj.filed"]["grounds"] == kept.records["proj.filed"]["grounds"] and more["proj.filed"]["file"] == "proj.filed.json" and more["proj.filed"]["sha256"] == hashlib.sha256(kept.bytes["proj.filed"]).hexdigest()
+            and "says" not in more["proj.filed"] and files == {"sha-256:" + held: {"kind": "evidence", "at": "data/a.txt", "repo": "Org/Proj", "commit": "c" * 40, "date": "2026-01-02"}}
+            and by["e0"]["refs"] == [["evidence", "sha-256:" + held]] and by["e1"]["refs"] == [],
+            "the rest of a record is kept for when it is opened, and a file it names is listed where the store says where it is")
+        say(by["e0"]["date"] == "2026-03-04" and by["e1"]["date"] == "2026-01-02" and by["only.ties"]["says"] == [] and by["only.ties"]["records"] == {"link": 1},
+            "a folder is dated by its latest result on record, or by the commit read where it gives none, and a folder of ties only has no statement")
+        S = theirs + [{"id": "e0.report", "field": "nature", "repo": "Org/Proj", "commit": "d" * 40, "date": "2026-01-01", "read": True, "says": [{"id": "other.a", "conf": "low"}, {"id": "other.b", "conf": "low"}]}]
+        tied, per, loose = page.ties(S)
+        T, L = {s["source"]: s for s in tied["stores"]}, {l["id"]: l for s in tied["stores"] for l in s["links"]}
+        under = lambda i, k: sorted(r["id"] for r in per[i][k])
+        say(set(T) == {"proj-forward", "proj"} and T["proj-forward"]["own"] and not T["proj"]["own"] and [len(T["proj-forward"][k]) for k in ("comparisons", "links", "uses")] == [5, 7, 1]
+            and under("ratchet.authority_uptake", "c") == ["ratchet.authority_uptake.amended", "ratchet.authority_uptake.frozen"] and under("ratchet.classifier", "u") == ["example.classifier_use"]
+            and "holon.thirds_are_charge.test.tests" in under("holon.thirds_are_charge", "l") and "holon.thirds_are_charge.test.tests" in under("holon.thirds_are_charge.test", "l"),
+            "every comparison, link and tie to a task of every store is kept for the page: a comparison and a tie under the statement they are about, a link under each of its ends")
+        say(under("ratchet.authority_uptake", "l") == ["proj.rule_led"] and L["proj.rule_led"]["via"] == {"ratchet.authority_uptake.frozen": "ratchet.authority_uptake", "ratchet.authority_uptake.amended": "ratchet.authority_uptake"}
+            and L["proj.rule_led"]["by"] == "another hand" and "by" not in L["proj.fixes"] and under("ratchet.classifier", "l") == ["proj.elsewhere"] and L["proj.elsewhere"]["to"] == place and loose == ["other.loose"],
+            "a link between two comparisons is under the statement they are about, once; one that ends at a place is under its other end; one that reaches no statement on the page is named")
+        C = {c["id"]: c for s in tied["stores"] for c in s["comparisons"]}
+        say(C["ontology.grammar_question.t5"]["stake"] == {"missing": "not looked up"} and C["ontology.grammar_question.t5"]["sealed_by"] == [] and "match" not in C["ontology.grammar_question.t5"]
+            and C["holon.local_state.content.frozen"]["sealed_by"]["freeze"]["path"] == "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md" and C["holon.local_state.content.frozen"]["sealed_by"]["reads"][0] == ["reader 1 of draft 2", "fix_first"]
+            and C["ratchet.authority_uptake.frozen"]["sealed_by"][0]["path"].endswith("RESULT.md") and C["ratchet.authority_uptake.frozen"]["runs"] == [1, 1] and "chance" not in C["ratchet.authority_uptake.frozen"],
+            "a comparison keeps where its rule is, or that the plan is not on record, and how the order is known: a list of places, or the freeze with each reading before it")
+        say(X["ratchet.authority_uptake"]["t"] == {"c": 2, "met": 1, "missed": 1, "l": 1} and X["ratchet.classifier"]["t"] == {"l": 1, "u": 1} and "t" not in X["proj.filed"] and "t" not in by["only.ties"]
+            and by["e0"]["t"] == {"c": {"after": {"met": 1}, "before": {"missed": 1}, "unknown": {"void": 1, "missed": 1}}, "l": {"same_evidence": 1, "tests": 1, "corrects": 1, "led_to": 1, "credits": 1}, "u": {"lesson": 1}},
+            "each statement counts what is tied to it, and a report counts each record once, however many of its statements it is under")
+        say(X["ontology.repair_hardware"]["against"] == [{"by": "ontology.repair_proof", "relation": "corrects", "because": "A says more than B found.", "read": "no decision on record", "a": None, "own": True}]
+            and L["proj.fixes"]["against"] is True and L["other.fix"]["against"] is True and "against" not in S[-1]["says"][1] and "against" not in X["ontology.repair_proof"],
+            "a link among a project's own records that corrects a statement counts against it, with no decision on record; a harvest's link is left to the harvest's own count")
+        g = {x["id"]: x for x in page.own_gates(theirs, tied, loose)}
+        say(g["own"]["is"] == "no" and g["own"]["why"] == "1 of 20 statements have a row that fails (rests on something weaker: 1), and 1 of their 13 other records have no row yet (no method yet: 1)"
+            and g["ties"]["is"] == "no" and g["ties"]["why"].endswith("1 of them name no statement on this page") and [x["is"] for x in page.own_gates([], tied, [])] == ["yes"],
+            "the checks say how many of a project's own records fail or wait, and whether every tie is under a statement")
+        plan = {"missions": [{"id": "m", "name": "Proj", "repo": "Org/Proj", "why": "why it is", "how": "how it goes"}],
+                "studies": [{"id": "read", "mission": "m", "field": "nature", "asks": "?", "from": ["e0"]}, {"id": "theirs", "mission": "m", "field": "nature", "own": True, "asks": "?", "from": ["e0", "e1", "only"]}]}
+        page.PLAN.write_text(json.dumps(plan), encoding="utf-8")
+        got = page.topics(S)
+        say([x["reports"] for x in got["studies"]] == [["e0.report"], ["e0", "e1", "only.ties"]] and got["studies"][1]["conf"] == "own" and "end" not in got["studies"][1] and got["studies"][0]["conf"] != "own"
+            and got["missions"][0]["at"] == "d" * 40, "a study marked as a project's own holds its own folders only, and one that is not holds none of them; no answer is drawn for it; a mission is read at the commit a harvest read")
+        page.PLAN.write_text(json.dumps(plan | {"studies": plan["studies"] + [{"id": "none", "mission": "m", "field": "nature", "own": True, "asks": "?", "from": ["e0.report"]}]}), encoding="utf-8")
+        try:
+            page.topics(S); refused = ""
+        except SystemExit as e:
+            refused = str(e)
+        say(refused == "none has no report", "a study marked as a project's own that names no such folder is refused")
+    finally:
+        page.FIELDS, page.PLAN, page.shown = real
+
 print("\n%s" % ("everything passed" if not bad else "%d WRONG" % bad))
 sys.exit(1 if bad else 0)

@@ -12,11 +12,19 @@ from its log, where the log is kept. What is carried is held beside the stores: 
 record there, with the row there. The page says which runs were carried, and from the data built when.
 
     docs/data/index.json     the missions, the studies under them, the reports, their files, the statements and the runs. A statement
-                             that a link on record counts against carries those links, each with how it was read (retie.py against)
+                             that a link on record counts against carries those links, each with how it was read (retie.py against).
+                             Each statement, report and study carries the counts of what is tied to it
     docs/data/history.json   for each statement: how it was first put, who checked it, what they said, how it was mended
+    docs/data/ties.json      every comparison, link and use the stores hold, with what was decided about a link after its run
+    docs/data/own.json       for each statement that is a project's own record: the rest of the record, as it was written
     docs/data/news.json      when this was written, and what finished; small, so an open page can ask for it again
+
+A repository may keep Study records of its own, and forward.py takes them into a store byte for byte. Each of its folders is a
+report here, marked `own`, and each statement record a statement, in the record's words. No harvest read them: they have no run,
+no quote and no reader, and the page gives them no confidence. A study in studies.json marked `own` holds such folders and no
+harvested report, so no answer is drawn across the two kinds.
 """
-import collections, difflib, json, re, shutil, subprocess, sys, tempfile
+import collections, csv, difflib, json, re, shutil, subprocess, sys, tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,7 +33,10 @@ sys.path.insert(0, str(HERE))
 import conclude
 import flow
 import retie
+import store as _store
 from store import Store
+
+study = _store.study                        # the format's checker, as the store module loads it
 
 OUT = HERE.parent / "docs" / "data"
 RUNS = HERE / "runs"
@@ -255,7 +266,7 @@ def reports(told, was=None, gone=None):
                 files.setdefault(r, {"kind": WORDS.get(k["kind"], k["kind"]), "at": k.get("at") or k.get("path"), "repo": e["repo"], "commit": k.get("commit") or e["read_at"], "date": k.get("date", "")[:10]})
             says = [{**{k: v for k, v in x.items() if k != "_row"}, "refs": row[x["id"]]["evidence_refs"], "row": {k: row[x["id"]].get(k) for k in ("type", "dimension", "score") if k in row[x["id"]]}} for x in told.get(d[8:], [])]
             old = before.get((field, source, e["id"]))
-            lent = [x for x in old["says"] if x["run"] in gone] if old else []
+            lent = [{k: v for k, v in x.items() if k not in ("against", "t")} for x in old["says"] if x["run"] in gone] if old else []        # what is tied to it is worked out again each time
             if lent and says:
                 raise SystemExit("%s was read by %s, whose working state is not here, and by %s, whose is. The page needs both, or neither" % (e["id"], lent[0]["run"], says[0]["run"]))
             if lent and old["digest"] != d:
@@ -282,6 +293,179 @@ def reports(told, was=None, gone=None):
                         "_e": e, "read": bool(says) or empty, "parts": [] if says else [f["words"] for f in e["findings"]]})
     out.sort(key=lambda s: (s["date"], s["field"], s["id"]))
     return out, files, store_bad, rows, quotes, carried
+
+
+def is_own(folder):
+    """Whether a folder under fields/ holds a repository's own records, taken in by forward.py."""
+    at = Path(folder) / "read.json"
+    return at.exists() and "forward" in json.loads(at.read_text(encoding="utf-8"))
+
+
+def own(files):
+    """The Study records a repository keeps of its own: one report for each of its folders, and one statement for each statement
+    record, in the record's words. files gets the files their records name. Returns the reports, and for each statement the rest
+    of its record, which the page loads only when the statement is opened. A row keeps the checker's answer and not its reason,
+    so where a row fails the checker is asked again."""
+    out, more = [], {}
+    for folder in sorted(p.parent for p in FIELDS.glob("*/*/read.json") if is_own(p.parent)):
+        info = json.loads((folder / "read.json").read_text(encoding="utf-8"))
+        kept = Store(folder / "store")
+        recs, rowed, waits = kept.records, {r["payload"]["record"]: r["payload"] for r in kept.rows}, {w["record"]: w["why"] for w in kept.waiting}
+        fails = {i: why for i, (answer, why) in study.check(kept.dir, [a / "records" for a in kept.also]).items() if answer == "fails"} if any(r["score"] < 0 for r in rowed.values()) else {}
+        folders = collections.defaultdict(list)
+        with (folder / "records.tsv").open(encoding="utf-8", newline="") as h:
+            for x in csv.DictReader(h, delimiter="\t"):
+                folders[x["folder"]].append(x)
+        for name, listed in folders.items():
+            mine = [recs[x["record"]] for x in listed]
+            sha, named_as = {x["record"]: x["sha256"] for x in listed}, {x["record"]: x["file"] for x in listed}
+            named = [g for g in dict.fromkeys("sha-256:" + x["file"]["value"] for r in mine for x in study.refs(r) if "file" in x) if g in kept.files]
+            for g in named:
+                k = kept.files[g]
+                files.setdefault(g, {"kind": "evidence", "at": k["at"], "repo": k["repo"], "commit": k["commit"], "date": k.get("date", "")[:10]})
+            says = []
+            for r in sorted((r for r in mine if r["type"] == "statement"), key=lambda r: r["id"]):
+                pay, i = rowed.get(r["id"]), r["id"]
+                says.append({"id": i, "says": r["says"], "when": r["when"], "strength": r.get("strength"), "kind": r["kind"], "held": r["held"], "run": None, "conf": "own", "again": None, "outside": None,
+                             "mended": 0, "refs": pay["evidence_refs"] if pay else [], "row": {k: pay[k] for k in ("type", "dimension", "score")} if pay else None,
+                             **({"fails": fails[i]} if i in fails else {}), **({"waits": waits[i]} if i in waits else {})})
+                more[i] = {k: v for k, v in r.items() if k not in ("spec", "type", "id", "says", "when", "kind", "strength", "held")} | {"sha256": sha[i], "file": named_as[i]}
+            found = sorted(str(r["found"])[:10] for r in mine if r["type"] == "statement" and r.get("found"))
+            ids = [r["id"] for r in mine]
+            out.append({"id": name, "field": folder.parts[-2], "source": folder.parts[-1], "own": True, "asked": name, "date": found[-1] if found else info["date"][:10], "digest": None,
+                        "repo": info["repo"], "commit": info["commit"], "report": info["forward"] + "/" + name, "refs": [["evidence", g] for g in named],
+                        "planned": any(r["type"] == "comparison" and r["sealed"] == "before" for r in mine), "says": says, "read": True, "parts": [],
+                        "records": dict(collections.Counter(r["type"] for r in mine)), "rows": [sum(i in rowed and rowed[i]["score"] > 0 for i in ids), sum(i in rowed and rowed[i]["score"] < 0 for i in ids), sum(i in waits for i in ids)],
+                        "waits": dict(collections.Counter(w for i in ids for w in waits.get(i, [])).most_common()),
+                        "by": collections.Counter(r["author"] for r in mine).most_common(), "tasks": collections.Counter(r["task"] for r in mine if r["type"] == "use").most_common()})
+    return out, more
+
+
+def summed(L, per):
+    """What is tied to a set of statements, each record counted once: comparisons by when the rule was sealed and how it came out,
+    links by relation, and ties to tasks by role. A link that a decision took back is counted apart."""
+    c, l, u = {}, {}, {}
+    for x in L:
+        for k, into in (("c", c), ("l", l), ("u", u)):
+            into.update({r["id"]: r for r in per.get(x["id"], {}).get(k, [])})
+    out = {}
+    if c:
+        table = collections.defaultdict(collections.Counter)
+        for r in c.values():
+            table[r["sealed"]][r.get("match") or ("none favoured" if r["state"] == "scored" else r["state"])] += 1
+        out["c"] = {k: dict(v) for k, v in sorted(table.items())}
+    live = collections.Counter(r["rel"] for r in l.values() if "back" not in r)
+    if live:
+        out["l"] = dict(live.most_common())
+    if any("back" in r for r in l.values()):
+        out["back"] = sum("back" in r for r in l.values())
+    if u:
+        out["u"] = dict(collections.Counter(r["role"] for r in u.values()).most_common())
+    return out
+
+
+def ties(S):
+    """Every comparison, link and use that a store holds, for the page to show under the statement it is about. A link is shown
+    under each of its ends. Where an end is a comparison or a use, it is shown under the statement that record is about. A link
+    that a decision took back stays, marked so, and is counted apart. Each statement gets the counts of what is tied to it, and a
+    link among a project's own records that counts against a statement is put on that statement, as reports() does for the links
+    of a harvest. Returns what ties.json holds, the records under each statement, and the ids that no statement here shows."""
+    says = {x["id"]: x for s in S for x in s["says"]}
+    words, held, stores = {}, {}, []
+    for q in sorted(FIELDS.glob("*/*/questions.json")):
+        for k, v in json.loads(q.read_text(encoding="utf-8")).get("questions", {}).items():
+            words.setdefault(k, v["words"])
+    for store in sorted(FIELDS.glob("*/*/store")):
+        recs = Store(store).records
+        held.update(recs)
+        if any(r["type"] != "statement" for r in recs.values()):
+            stores.append((store.parent, recs))
+
+    def about(i):
+        r = held.get(i)
+        i = r["statement"].get("record") if r and r["type"] in ("comparison", "use") else i
+        return i if i in says else None
+
+    def place(e):
+        return {k: e[k] for k in ("repo", "commit", "path", "at") if k in e}
+
+    def ref(e):
+        """What the page shows of a ref: a place, a file by its digest, a record, or why there is none."""
+        if "place" in e:
+            return place(e["place"])
+        if "file" in e:
+            return {"file": "sha-256:" + e["file"]["value"], **({"at": e["at"]} if "at" in e else {})}
+        return {k: e[k] for k in ("record", "missing") if k in e}
+
+    def seal(by):
+        """How the order of rule and result is known: a list of refs, or the freeze of the plan with each reading made before it."""
+        if isinstance(by, dict) and "freeze" in by:
+            return {"freeze": ref(by["freeze"]), "reads": [[x.get("by", ""), x.get("verdict", "")] for x in by.get("reads", [])]}
+        return [ref(e) for e in by] if isinstance(by, list) else []
+
+    out, loose, tasks, per = [], [], {}, collections.defaultdict(lambda: {"c": [], "l": [], "u": []})
+    for folder, recs in stores:
+        done, (counted, context, _) = retie.decisions(folder), retie.against(folder)
+        how, context = {r["id"]: h for L in counted.values() for r, h in L}, {r["id"] for r in context}
+        theirs, by = is_own(folder), collections.Counter(r["author"] for r in recs.values() if r["type"] != "statement").most_common(1)[0][0]
+        first = {} if theirs else retie.order(folder)        # which end a harvest's reason calls "A": only its run keeps that
+        got = {"field": folder.parts[-2], "source": folder.parts[-1], "own": theirs, "by": by, "comparisons": [], "links": [], "uses": []}
+        for i, r in sorted(recs.items()):
+            who = {} if r["author"] == by else {"by": r["author"]}
+            if r["type"] == "comparison":
+                x = {"id": i, "of": r["statement"].get("record"), "clause": r["clause"], "expected": r["expected"], "sealed": r["sealed"], "state": r["state"], **{k: r[k] for k in ("match", "effect", "verdict", "why") if k in r},
+                     "stake": {"file": "sha-256:" + r["stake"]["file"]["value"], "at": r["stake"].get("at", "")} if "file" in r["stake"] else {"place": place(r["stake"]["place"])} if "place" in r["stake"]
+                     else {"missing": r["stake"].get("missing", "")}, "sealed_by": seal(r.get("sealed_by")), **who}
+                if isinstance(r["chance"], str):
+                    x["chance"] = r["chance"]
+                if "planned" in r["runs"]:
+                    x["runs"] = [r["runs"]["planned"], r["runs"]["finished"]]
+                at, kind = [about(i)], "c"
+                got["comparisons"].append(x)
+            elif r["type"] == "use":
+                x = {"id": i, "of": r["statement"].get("record"), "task": r["task"], "role": r["role"], "why": r["why"], **who}
+                if r["task"] in words:
+                    tasks[r["task"]] = words[r["task"]]
+                at, kind = [about(i)], "u"
+                got["uses"].append(x)
+            elif r["type"] == "link":
+                ends = [e.get("record") for e in (r["from"], r["to"])]
+                x = {"id": i, "from": ends[0] or place(r["from"]["place"]), "to": ends[1] or place(r["to"]["place"]), "rel": r["relation"], "because": r["because"], **({"native": r["native"]} if r.get("native") else {}), **who}
+                d = done.get(i)
+                if i in first:
+                    x["a"] = first[i]
+                if d and d["do"] in ("mend", "withdraw"):
+                    x.update({"back": d["do"], "why": d.get("why", "")})
+                elif i in how or i in context:
+                    x.update({"against": i in how, "read": how[i] if i in how else retie.how(d or {})})
+                elif d:
+                    x["read"] = retie.how(d)
+                at, kind = [about(e) for e in ends if e], "l"
+                via = {e: about(e) for e in ends if e and about(e) and about(e) != e}
+                if via:
+                    x["via"] = via
+                got["links"].append(x)
+                if theirs and i in how and ends[1] in says:        # it counts against a statement here, by FORMAT's rule
+                    says[ends[1]].setdefault("against", []).append({"by": ends[0], "relation": r["relation"], "because": r["because"], "read": how[i], "a": None, "own": True})
+            else:
+                continue
+            at = [a for a in dict.fromkeys(at) if a]
+            if not at:
+                loose.append(i)
+            for a in at:
+                per[a][kind].append(x)
+        out.append(got)
+    for i, x in says.items():
+        mine = per.get(i)
+        if mine:
+            t = {"c": len(mine["c"]), "met": sum(c.get("match") == "met" for c in mine["c"]), "missed": sum(c.get("match") == "missed" for c in mine["c"]),
+                 "l": sum("back" not in l for l in mine["l"]), "back": sum("back" in l for l in mine["l"]), "u": len(mine["u"])}
+            x["t"] = {k: n for k, n in t.items() if n}
+    for s in S:
+        t = summed(s["says"], per)
+        if t:
+            s["t"] = t
+    return {"stores": out, "tasks": tasks}, per, loose
 
 
 def shown(repo, at, path):
@@ -379,19 +563,24 @@ def topics(S):
     told = json.loads(conclude.OUT.read_text(encoding="utf-8")) if conclude.OUT.exists() else {}
     left = {s["id"] for s in S}
     for m in plan["missions"]:
-        at = next(s["commit"] for s in S if s["repo"] == m["repo"])
+        at = next(s["commit"] for s in sorted(S, key=lambda s: bool(s.get("own"))) if s["repo"] == m["repo"])        # the commit a harvest read, where there was one
         page = re.sub(r"[*_`]", "", re.sub(r"\s+", " ", shown(m["repo"], at, "README.md")))
         for k in ("why", "how"):
             if m[k] not in page:
                 raise SystemExit("%s's README doesn't say: %s" % (m["name"], m[k]))
         m["at"] = at
     for t in plan["studies"]:
-        mine = [s for s in S if any(s["id"] == f or s["id"].startswith(f + ".") for f in t["from"])]
+        mine = [s for s in S if bool(s.get("own")) == bool(t.get("own")) and any(s["id"] == f or s["id"].startswith(f + ".") for f in t["from"])]
+        if not mine:
+            raise SystemExit(t["id"] + " has no report")
         left -= {s["id"] for s in mine}
         t["reports"] = [s["id"] for s in mine]
         t["to"], t["since"] = max(s["date"] for s in mine), min(s["date"] for s in mine)
         if any(s["field"] != t["field"] for s in mine):
             raise SystemExit(t["id"] + " has reports from another field")
+        if t.get("own"):                    # a project's own records: nothing here was read by a harvest, and no answer is drawn
+            t["conf"] = "own"
+            continue
         t["conf"] = "unread"
         if not all(s["says"] or s["read"] for s in mine):
             continue
@@ -427,8 +616,10 @@ def directions(plan):
              "options": ["Find a person from outside", "Ask another maker's model", "Leave it for now"]}]
 
 
-def gates(S, runs, store_bad, quotes):
-    """Grace's rule: ask it as a question, and never let a question nobody asked look like a pass."""
+def gates(S, runs, store_bad, quotes, tied=None, loose=()):
+    """Grace's rule: ask it as a question, and never let a question nobody asked look like a pass. The checks on the harvest are
+    over what a harvest read. A project's own records have a check of their own, and so does what is tied to a statement."""
+    theirs, S = [s for s in S if s.get("own")], [s for s in S if not s.get("own")]
     says = [x for s in S for x in s["says"]]
     used = {x["run"] for x in says}
     planted = [x for r in runs if r["id"] in used for x in r["planted"]]
@@ -444,7 +635,26 @@ def gates(S, runs, store_bad, quotes):
         {"id": "disputed", "ask": "Is every dispute settled?", "is": "you" if split else "yes", "why": "%d statement%s still disputed%s" % (split, "" if split == 1 else "s", ", and a person has decided %d" % settled if settled else ""), "go": {"view": "needs"}},
         {"id": "harvested", "ask": "Have all the listed reports been read this way?", "is": "later", "why": "%d of %d so far" % (done, len(S)), "go": {"view": "fields"}},
         {"id": "signed", "ask": "Are the records signed?", "is": "later", "why": "none yet"},
-    ]
+    ] + own_gates(theirs, tied, loose)
+
+
+def own_gates(theirs, tied, loose):
+    out = []
+    if theirs:
+        mine = [x for s in theirs for x in s["says"]]
+        fails, waits = [x for x in mine if x.get("fails")], collections.Counter()
+        for s in theirs:
+            waits.update(s["waits"])
+        told = lambda c: " (%s)" % ", ".join("%s: %d" % (w.replace("_", " "), n) for w, n in c.most_common()) if c else ""
+        out.append({"id": "own", "ask": "Do the projects' own records hold?", "is": "no" if fails else "later" if waits else "yes",
+                    "why": "%d of %d statements have a row that fails%s, and %d of their %d other records have no row yet%s" % (
+                        len(fails), len(mine), told(collections.Counter(w for x in fails for w in x["fails"])), sum(s["rows"][2] for s in theirs), sum(sum(s["records"].values()) for s in theirs) - len(mine), told(waits)),
+                    "next": "A record that rests on something weaker is its project's to mend. Nothing here changes a record that was taken in.", "go": {"view": "say", "only": "fails", "topic": None}})
+    if tied:
+        n = {k: sum(len(s[k]) for s in tied["stores"]) for k in ("comparisons", "links", "uses")}
+        out.append({"id": "ties", "ask": "Is every comparison, link and tie to a task shown under a statement?", "is": "no" if loose else "yes",
+                    "why": "%d comparisons, %d links and %d ties to tasks are in the stores, and %s" % (n["comparisons"], n["links"], n["uses"], "%d of them name no statement on this page" % len(loose) if loose else "each is shown under a statement")})
+    return out
 
 
 def main(names):
@@ -453,15 +663,23 @@ def main(names):
     gone = {r["id"]: r["field"] for r in runs if "carried" in r}
     told, history = statements(runs, last, first)
     S, files, bad, rows, quotes, carried = reports(told, was, gone)
+    theirs, more = own(files)
+    twice = sorted({s["id"] for s in S} & {s["id"] for s in theirs}) + sorted({x["id"] for s in S for x in s["says"]} & set(more))
+    if twice:
+        raise SystemExit("a project's own record and a harvested one have the same id: " + ", ".join(twice[:10]))
+    S = sorted(S + theirs, key=lambda s: (s["date"], s["field"], s["id"]))
     if carried["statements"]:
         past = json.loads((OUT / "history.json").read_text(encoding="utf-8"))
         lent = [x["id"] for s in S for x in s["says"] if x["run"] in gone]
         if [i for i in lent if i not in past]:
             raise SystemExit("history.json has nothing for a statement that is carried: " + ", ".join([i for i in lent if i not in past][:10]))
         history.update({i: past[i] for i in lent})
+    tied, per, loose = ties(S)
     plan = topics(S)
+    for t in plan["studies"]:
+        t["ties"] = summed([x for s in S if s["id"] in t["reports"] for x in s["says"]], per)
     for s in S:
-        s.pop("_e")
+        s.pop("_e", None)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for r in runs:
         r.pop("_outside"), r.pop("_decided")
@@ -470,13 +688,16 @@ def main(names):
         ("Writing the statements", "writer", flow.taught(flow.WRITE, "write")), ("The simple check", "checker", flow.taught(flow.LOOK, "look")), ("The check for missing conditions", "checker", flow.taught(flow.CONDITIONS, "look")),
         ("Mending", "senior", flow.MEND), ("The challenge", "challenger", flow.taught(flow.CHALLENGE, "look")), ("Setting out both sides", "third", flow.SIDES))]
     OUT.mkdir(parents=True, exist_ok=True)
-    index = {"built": now, "meta": plan["meta"], "missions": plan["missions"], "directions": directions(plan), "topics": plan["studies"], "studies": S, "files": files, "runs": runs, "gates": gates(S, runs, bad, quotes), "news": news, "lessons": flow.LESSONS, "prompts": prompts}
+    index = {"built": now, "meta": plan["meta"], "missions": plan["missions"], "directions": directions(plan), "topics": plan["studies"], "studies": S, "files": files, "runs": runs, "gates": gates(S, runs, bad, quotes, tied, loose), "news": news, "lessons": flow.LESSONS, "prompts": prompts}
     if gone:
         index["carried"] = {"runs": {r["id"]: r["carried"] for r in runs if "carried" in r}, **carried}
-    for f, x in (("index", index), ("history", history), ("news", {"built": now, "news": news})):
+    for f, x in (("index", index), ("history", history), ("ties", {"built": now, **tied}), ("own", more), ("news", {"built": now, "news": news})):
         (OUT / (f + ".json")).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         print("%-13s %5d KB" % (f + ".json", (OUT / (f + ".json")).stat().st_size // 1024))
     print("%d studies, %d files, %d statements, %d rows, %d problems" % (len(S), len(files), sum(len(s["says"]) for s in S), rows, len(bad)))
+    if theirs:
+        print("a project's own records: %d folders, %d statements, %d of them with a row that fails" % (len(theirs), len(more), sum(bool(x.get("fails")) for s in theirs for x in s["says"])))
+    print("tied to a statement: %d comparisons, %d links, %d uses. %d name no statement on the page" % (*(sum(len(s[k]) for s in tied["stores"]) for k in ("comparisons", "links", "uses")), len(loose)))
     if gone:
         print("carried from the page data built before, for want of their working state: %d runs, %d statements. %d of those are in a store, each the record and the row there, and %d are in no store" % (
             len(gone), carried["statements"], carried["held"], carried["statements"] - carried["held"] - sum("what the page carries" in b for b in bad)))
