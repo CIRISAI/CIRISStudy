@@ -15,6 +15,11 @@ FOLDER is a source's folder under fields/. FOLDER/source.json says where to look
 It writes evidence.tsv, changes.tsv, experiments.json, findings.tsv and the store, as Lock's collector and loader do. A report's
 sections stand where Lock's reports have labelled findings. A plan with no report is listed in unread.tsv, and so is why. With trace,
 traced.tsv lists every number looked for and where it was found, and each experiment carries the same under "traced".
+
+A source can be listed again at a later commit. A record names the experiment it was drawn from by the digest of that experiment's
+file in the store, so a file that a record stands on is kept byte for byte, as it was read: the records keep their rows. What has
+changed in the source since is listed in as_read.tsv, and reading it again is a person's decision. A new report gets a new file. If a
+record that had a row has none after the listing, that is said, each with its reason, and the listing ends as failed.
 """
 import csv, hashlib, json, re, subprocess, sys
 from pathlib import Path
@@ -22,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from store import Store, digest, write
 from trace import trace, LUCK
+import study                                # the checker, on the path once store is loaded
 
 DULL = re.compile(r"^\W*(\d+[.)]?\s*)?(files?|artifacts?|reproduc\w*|provenance|references?|how to (run|reproduce)|commands?|scripts?|see also|contents|sources?|data files)\b.{0,25}$", re.I)
 STOP = {"results", "result", "report", "prereg", "preregistration", "registration", "summary", "readme", "findings", "verdict", "md", "protocol", "notes"}
@@ -59,6 +65,19 @@ def plans_for(report, plans, named):
     tag = lambda p: {w for w in re.split(r"[^a-z0-9]+", p.rsplit("/", 1)[-1].lower()) if w} - STOP - {"amendment", "amend", "amend1", "1"}
     mine = tag(report)
     return [p for p in near if tag(p) and tag(p) <= mine] if mine else [p for p in near if not tag(p)] or near
+
+
+def stood_on(store):
+    """The digests of the files that a record names: a record of this store, or of a store that stands on this one."""
+    folders = [store / "records"]
+    store = store.resolve()
+    for a in store.parents[2].glob("*/*/store/also.json"):
+        if any((a.parent / x).resolve() == store for x in json.loads(a.read_text(encoding="utf-8"))):
+            folders.append(a.parent / "records")
+    return {"sha-256:" + x["file"]["value"] for d in folders for p in sorted(d.glob("*.json")) for x in study.refs(json.loads(p.read_bytes())) if "file" in x}
+
+
+SINCE = (("report_sha256", "the report"), ("expected", "its plans"), ("traced", "where its numbers are found"), ("tests", "the scripts named"))
 
 
 def main(folder):
@@ -164,19 +183,41 @@ def main(folder):
             files[d].setdefault("also", []).append({"kind": kind, "commit": commit, "date": date, "at": path})
         else:
             files[d] = {"digest": d, "kind": kind, "repo": src["repo"], "commit": commit, "date": date, "at": path}
+    had = {r["payload"]["record"] for r in Store(store).rows}
+    stood, as_read = stood_on(store), []
     for e in ex:
         full = {"spec": "ciris/study-experiment/0", "repo": src["repo"], "read_at": head, **e, "rerun": {"missing": "it has not been run again here"},
                 "findings": [{"label": a, "kind": k, "report": r, "line": str(n), "words": w} for i, a, k, r, n, w in flat if i == e["id"]]}
         b = (json.dumps(full, ensure_ascii=False, indent=1, sort_keys=True) + "\n").encode()
-        (store / "experiments" / (e["id"] + ".json")).write_bytes(b)
-        files[digest(b)] = {"digest": digest(b), "kind": "experiment", "date": e["date"], "path": "experiments/%s.json" % e["id"]}
+        at, date = store / "experiments" / (e["id"] + ".json"), e["date"]
+        was = at.read_bytes() if at.exists() else b
+        if was != b and digest(was) in stood:       # a record stands on it as it was read: it is kept, and what changed since is listed
+            old = json.loads(was)
+            as_read.append([e["id"], old.get("read_at", ""), ", ".join(w for k, w in SINCE if old.get(k) != full.get(k)) or "nothing"])
+            b, date = was, old.get("date", date)
+        else:
+            at.write_bytes(b)
+        files[digest(b)] = {"digest": digest(b), "kind": "experiment", "date": date, "path": "experiments/%s.json" % e["id"]}
+    if as_read:
+        with (folder / "as_read.tsv").open("w", encoding="utf-8", newline="") as h:
+            csv.writer(h, delimiter="\t", lineterminator="\n").writerows([["experiment", "read_at", "changed in the source since"]] + as_read)
+    elif (folder / "as_read.tsv").exists():
+        (folder / "as_read.tsv").unlink()
     gone = [p.name for p in (store / "experiments").glob("*.json") if p.stem not in seen]
     if gone:
         raise SystemExit("no longer found, look before it goes: " + ", ".join(gone))
     write(store / "files.jsonl", sorted(files.values(), key=lambda f: (f["kind"], f.get("path") or f["at"], f["digest"])))
-    bad = Store(store).make().check()
+    now = Store(store).make()
+    bad = now.check()
+    lost = [w for w in now.waiting if w["record"] in had]
+    bad += ["%s had a row before this listing and has none now: %s" % (w["record"], ", ".join(w["why"])) for w in lost]
     print("at %s: %d experiments, %d with a plan on record first, %d sections, %d plans with no report, %d wrong" % (
         head[:12], len(ex), sum(isinstance(e["expected"], list) and any(p["before_the_report"] for p in e["expected"]) for e in ex), len(flat), len(unread), len(bad)))
+    if as_read:
+        print("kept as read, because records stand on them: %d experiment files. %d of them have changed in the source since, and all are listed in as_read.tsv" % (
+            len(as_read), sum(x[2] != "nothing" for x in as_read)))
+    for x in bad[:20]:
+        print("  WRONG  " + x)
     if src.get("trace"):
         t = [e["traced"] for e in ex]
         firm = lambda x: [r for r in x["found"] if r["chance"] <= LUCK]

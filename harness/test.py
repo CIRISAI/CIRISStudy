@@ -435,6 +435,53 @@ with tempfile.TemporaryDirectory() as t:                 # a plan that both side
     say(x["expected"][0]["sha256"] == hashlib.sha256((plan + "A note that neither side wrote.\n").encode()).hexdigest() and [h["at"] for h in held if h["digest"] == now] == ["X_PREREG.md"]
         and sum(h.get("at") == "X_PREREG.md" for h in held) == 4 and "0 wrong" in o.getvalue(),
         "a version that only a merge made is listed with the others: it is the one that is read")
+with tempfile.TemporaryDirectory() as t:                 # a source listed again at a later commit, after records were written from it
+    from store import Store
+    r, f = Path(t) / "Again", Path(t) / "fields" / "models" / "again"
+    r.mkdir(); f.mkdir(parents=True)
+    g = lambda *a: subprocess.run(["git", "-C", str(r), "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True).stdout.decode().strip()
+    plan = "# The plan\n\nThe bar is 0.1 per step, set before the run.\n"
+    g("init", "-q", "-b", "main"); (r / "X_PREREG.md").write_text(plan); g("add", "."); g("commit", "-q", "-m", "the plan")
+    (r / "X_RESULTS.md").write_text(text); (r / "Y_RESULTS.md").write_text(text.replace("A run", "Another run")); g("add", "."); g("commit", "-q", "-m", "two reports")
+    src = {"repo": "CIRISAI/Again", "branch": "main", "report": ["_RESULTS\\.md$"], "plan": ["_PREREG\\.md$"], "take": ["."], "plans": {"X_RESULTS.md": ["X_PREREG.md"]}}
+
+    def listed():
+        (f / "source.json").write_text(json.dumps(src))
+        home, Path.home = Path.home, classmethod(lambda c: Path(t))
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as o:
+                return gather.main(f), o.getvalue()
+        finally:
+            Path.home = home
+
+    listed()
+    one_, store = g("rev-parse", "HEAD"), f / "store"
+    was = (store / "experiments" / "x.json").read_bytes()
+    file = lambda b: {"ref": {"file": {"alg": "sha-256", "value": hashlib.sha256(b).hexdigest()}}}
+    for i, more in (("x.s1", []), ("x.s2", [{"role": "source", **file(plan.encode()), "how": "the plan, as it was when the report was read"}])):
+        (store / "records" / (i + ".json")).write_text(json.dumps({"spec": "ciris/study/0", "type": "statement", "id": i, "author": "a test", "held": "reported", "kind": "fact", "field": "models",
+            "says": "The measured drift was 0.25 per step.", "about": {"what": "instrument", "name": "x"}, "when": "forty trials on one machine", "strength": "measured",
+            "grounds": [{"role": "run", **file(was), "how": "the experiment"}, {"role": "source", "ref": {"place": {"repo": "CIRISAI/Again", "commit": one_, "path": "X_RESULTS.md", "at": "line 4"}},
+                         "how": "the report says: The measured drift was 0.25 per step"}] + more}, indent=2) + "\n")
+    rows = lambda: sorted(x["payload"]["record"] for x in Store(store).make().rows)
+    say(rows() == ["x.s1", "x.s2"], "two records written from a listed experiment each get a row")
+    (r / "notes.txt").write_text("nothing to do with any report\n"); g("add", "."); g("commit", "-q", "-m", "other work")
+    two = g("rev-parse", "HEAD")
+    code, out = listed()
+    read_at = lambda i: json.loads((store / "experiments" / (i + ".json")).read_bytes())["read_at"]
+    say(code == 0 and rows() == ["x.s1", "x.s2"] and (store / "experiments" / "x.json").read_bytes() == was and read_at("y") == two and json.loads((f / "experiments.json").read_text())["commit"] == two,
+        "listed again at a later commit, an experiment that records stand on is kept as it was read and they keep their rows; one with no record is listed afresh")
+    say((f / "as_read.tsv").read_text().splitlines()[1:] == ["x\t%s\tnothing" % one_] and "kept as read" in out, "and the listing says which were kept, at which commit, and that nothing in them has changed")
+    (r / "X_RESULTS.md").write_text(text + "\n## Later\nA later run gave 0.31 per step over 40 more trials, on the same machine and with the same seed as before.\n")
+    (r / "Z_RESULTS.md").write_text(text.replace("A run", "A third run")); g("add", "."); g("commit", "-q", "-m", "the report changed, and a new one")
+    code, out = listed()
+    say(code == 0 and rows() == ["x.s1", "x.s2"] and (store / "experiments" / "x.json").read_bytes() == was and (f / "as_read.tsv").read_text().splitlines()[1:] == ["x\t%s\tthe report" % one_]
+        and read_at("z") == g("rev-parse", "HEAD") and len(json.loads((f / "experiments.json").read_text())["experiments"]) == 3,
+        "when the report itself changes, the reading the records were made from is still kept, the change is listed, and a new report is listed beside it")
+    src.update(plan=["_NOPE\\.md$"], plans={})
+    code, out = listed()
+    say(code == 1 and rows() == ["x.s1"] and "x.s2 had a row before this listing and has none now: file_not_held" in out and "1 wrong" in out,
+        "a record that loses its row in a listing is named with the reason, and the listing ends as failed")
 
 import survey, path as way
 with tempfile.TemporaryDirectory() as t:                 # a small repository with a plan of work, to survey and to find the path in
