@@ -140,5 +140,19 @@ with tempfile.TemporaryDirectory() as t:                 # forward.py: the recor
     finally:
         forward.HOME = home
 
+# what was brought from CIRISHolon, byte for byte: forward/from_holon.tsv names each file and its digest
+import csv, hashlib, shutil, subprocess
+FWD = Path(__file__).resolve().parent.parent / "forward"
+listed = list(csv.DictReader((FWD / "from_holon.tsv").open(encoding="utf-8"), delimiter="\t"))
+here = sorted(str(p.relative_to(FWD)) for p in FWD.rglob("*") if p.is_file() and p.name not in ("README.md", "from_holon.tsv"))
+say(here == sorted(x["file"] for x in listed), "every file under forward/ is one the list of what came from CIRISHolon names, and every file it names is there")
+say(all((FWD / x["file"]).is_file() and hashlib.sha256((FWD / x["file"]).read_bytes()).hexdigest() == x["sha256"] for x in listed), "and each is still the bytes that came: none was edited here")
+if shutil.which("node"):
+    with tempfile.TemporaryDirectory() as t:
+        out = subprocess.run(["node", str(FWD / "tools" / "evidence" / "test.mjs")], capture_output=True, text=True, env={**__import__("os").environ, "TMPDIR": t})
+    say(out.returncode == 0 and "# fail 0" in out.stdout and "# pass 81" in out.stdout, "the evidence tools' own 81 tests pass from the copy here")
+else:
+    print("not run: the evidence tools' own tests, because node is not on this machine")
+
 print("\n%s" % ("everything passed" if not bad else "%d WRONG" % bad))
 sys.exit(1 if bad else 0)

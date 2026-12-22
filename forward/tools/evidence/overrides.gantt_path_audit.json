@@ -1,0 +1,15 @@
+{
+ "about": "Proposed Requires edges, read from GANTT_PATH_AUDIT.md (2026-12-18): each STRICTER edge narrowed, each UNSUPPORTED edge removed. A proposal beside the tree's own table, not the plan.",
+ "source": "GANTT_PATH_AUDIT.md",
+ "nodes": [{"id": "A14a", "requires": ["A9b"], "title": "Fix U_RCA by kernel digest"}],
+ "changes": [
+  {"why": "A14 → A11 etc. narrowed to A14a (U_RCA fixed by digest)", "add": [["A14a", "A14"]], "narrow": {"from": "A14", "to": "A14a", "for": ["A11", "A12", "A7a", "A7b", "A13a", "B6", "B7a", "B17a", "B12a", "B15a"]}},
+  {"why": "A6 → A13a removed (unsupported)", "remove": [["A6", "A13a"]]},
+  {"why": "A13a → B7b removed (unsupported)", "remove": [["A13a", "B7b"]]},
+  {"why": "A8a, A8b → B11 narrowed to A6, A7a, A7b (the instrument)", "remove": [["A8a", "B11"], ["A8b", "B11"]], "add": [["A6", "B11"], ["A7a", "B11"], ["A7b", "B11"]]},
+  {"why": "B13 → B15b narrowed to B8, B10", "remove": [["B13", "B15b"]], "add": [["B8", "B15b"], ["B10", "B15b"]]},
+  {"why": "B6 → B8, B6 → B10 removed (unsupported)", "remove": [["B6", "B8"], ["B6", "B10"]]},
+  {"why": "A8b → B5 removed (B5 needs A8a, the milestone text)", "remove": [["A8b", "B5"]]},
+  {"why": "B17a → A7b added (A7b asks for the local current, B17a's deliverable)", "add": [["B17a", "A7b"]]}
+ ]
+}

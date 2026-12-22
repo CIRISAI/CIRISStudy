@@ -1,0 +1,45 @@
+{
+  "about": "MET ties: each clause of a run task's plan row (its words quoted from GANTT.md in the plan tree) tied to what covers it. Forms of 'by': 'lean/CIRISHolon/F.lean#name' (a declaration of that name in that file, in a tree given, with no sorry in its code), 'root:lean/CIRISHolon/F.lean' (the file is in its tree's root import list and has no sorry in its code), 'rule:NAME' (the run's results give the stake's rule NAME an answer), 'gate:ID' (the run's gate table holds ID, gating and green), 'file:PATH' (the file exists in a tree given). A clause with an empty 'by' is owed; its 'note' says why, in the record's words. Written by reading each row, stake and results document on 2026-12-19; the tool checks every tie by code (met.mjs).",
+  "tasks": {
+    "A9a": [
+      { "clause": "Fix the local state space", "by": ["lean/CIRISHolon/LocalState.lean#CellIdx", "lean/CIRISHolon/LocalState.lean#cellEquiv", "lean/CIRISHolon/LocalState.lean#card_cell_oneWord"], "note": "the state of the set of occupants with its reader (CellIdx), N fixed inside a cell; a sum over occupancies is handed to A9b (LocalState.lean:52-53)" },
+      { "clause": "the statistics (labelled, fermionic or bosonic)", "by": ["lean/CIRISHolon/LocalState.lean#IndexRule", "lean/CIRISHolon/LocalState.lean#Sign", "lean/CIRISHolon/LocalState.lean#card_labelled", "lean/CIRISHolon/LocalState.lean#card_multiset", "lean/CIRISHolon/LocalState.lean#card_exclusion", "lean/CIRISHolon/LocalState.lean#sector_rank_plus", "lean/CIRISHolon/LocalState.lean#sector_rank_minus"], "note": "each is defined and counted, and the plus and minus sectors have the multiset and exclusion counts; none is selected: 'No requirement in this file selects a sign' (LocalState.lean:59), Q1 is the research lead's" },
+      { "clause": "spin × copy", "by": ["lean/CIRISHolon/LocalState.lean#Mode", "lean/CIRISHolon/LocalState.lean#card_cell_oneWord", "lean/CIRISHolon/LocalState.lean#table_walk", "lean/CIRISHolon/ForcedThree.lean#classPlace"], "note": "a mode is a fine site, a spin and a word; the copy is the site modulo 3 and is not carried (LocalState.lean:45); the walk's cell is three fine sites, one of each copy (table_walk: 1728, 364, 220 per walker)" },
+      { "clause": "word", "by": [], "note": "every count tied to the type is at one word (card_cell_oneWord with the word type Unit); the several-word rows are jointCount's formula: 'The multi-word rows are the formula only' (A9A_LOCAL_STATE_STAKE_2.md:87)" },
+      { "clause": "with the largest occupancy each choice allows", "by": ["lean/CIRISHolon/LocalState.lean#card_exclusion", "lean/CIRISHolon/LocalState.lean#card_exclMode", "lean/CIRISHolon/LocalState.lean#table_fine", "lean/CIRISHolon/LocalState.lean#table_walk"], "note": "exclusion's count is (card C) choose N, zero past card C (fine cell, N = 3: 0); labelled and multiset have no bound" },
+      { "clause": "in Lean", "by": ["root:lean/CIRISHolon/LocalState.lean"] }
+    ],
+    "A4a": [
+      { "clause": "Without a state, compute the pair-transfer bound layer by layer at L = 12, 18, 24, density 1/72, one beat", "by": ["rule:DSTAR", "gate:G-COMPLETE"] },
+      { "clause": "the smallest depth `d*` that brings all nine components within `1e-6`", "by": ["rule:DSTAR", "lean/CIRISHolon/A5OmittedBound.lean#nine_from_one"], "note": "DSTAR-15, DSTAR-17, DSTAR-17: the depth of the trivial cap 2 times a binomial weight; 'It is not a depth of history needed' (A5_OMITTED_BOUND_RESULTS.md, DSTAR)" },
+      { "clause": "with the layer sizes at `d*`", "by": [], "note": "upper counts only: 'The layer at d* for n = 19 cannot be built here (pairSizes refuses it)'; 'The run gives these upper counts and no lower count' (A5_OMITTED_BOUND_RESULTS.md, DSTAR)" },
+      { "clause": "Its answer sets how much A1–A3 buy", "by": [], "note": "the results state no amount: 'Between d = 1 and d = 4 the row rises from 0.11 to 44-52, so no tighter depth was shown' (What A4 takes)" }
+    ],
+    "A5": [
+      { "clause": "Bound the omitted pair-transfer layers' return and both source derivatives", "by": ["rule:LEAN", "rule:CLOSED", "lean/CIRISHolon/A5OmittedBound.lean#return_bound_mono", "lean/CIRISHolon/A5OmittedBound.lean#nine_from_one"] },
+      { "clause": "at a cost that does not grow with the omitted layer", "by": ["gate:G-COST"], "note": "K2 2 evaluations at every d = 0..8, stored 0" },
+      { "clause": "from closed-form or streamed counts and never by building layer `d+1`", "by": ["rule:CLOSED", "gate:G-COST"] },
+      { "clause": "Prove it at least the enumerated `h_d` wherever that is enumerable", "by": ["rule:ENUM", "lean/CIRISHolon/A5OmittedBound.lean#first_trial_le"], "note": "ENUM compares K2 on every enumerable (box, j) pair of the stake, 55, none below; the smallest hhat - h is 1.50" },
+      { "clause": "convict a planted under-bound", "by": ["gate:G-ENUM"] },
+      { "clause": "report its looseness on held-out boxes", "by": [], "note": "'LOOSE. HELD on column E only: the bound formed from the enumerated norms'; 'column K was read on no box'; 'it tests no candidate's counts' (A5_OMITTED_BOUND_RESULTS.md, LOOSE)" },
+      { "clause": "The excitation-rank bound is on record", "by": ["file:conformance/unify/RCA_COLLECTIVE1_RESULTS.md"] }
+    ],
+    "A12": [
+      { "clause": "Construct the map from physical observables (normalized charge, word, copy, interaction) to RCA observables on `U_RCA`", "by": [], "note": "SO10-FORCED-1 answers the SO(10) question the research lead put to A12; 'GANTT.md:131 gives A12 a different row' (SO10_FORCED_STAKE.md head); its MAP rule maps the walk's states to the code's four-bit prefixes" },
+      { "clause": "prove `⟨O⟩_phys = ⟨ι(O)⟩_RCA` in A11's state, exactly or within a bound", "by": [], "note": "no statement of it on record; A11 is not run" }
+    ],
+    "B14a": [
+      { "clause": "Define `S` in Lean", "by": ["lean/CIRISHolon/Species.lean#Species", "root:lean/CIRISHolon/Species.lean"] },
+      { "clause": "as the species whose poles are identified: the charged pole of B5 and the transverse pole of B8", "by": [], "note": "MEMBER NONE-FILLED by script, the by-hand second reading owed; OBLIG item 1 OWED-TO B5, B8 (B14A_SPECIES_RESULTS.md)" },
+      { "clause": "so `S` is never empty", "by": ["lean/CIRISHolon/Species.lean#species_card"] },
+      { "clause": "each pole identified later, C-lane ones included, adds its own B13 and B14 line", "by": ["rule:EXTEND", "lean/CIRISHolon/Species.lean#cone_sum_iff"], "note": "EXTEND-NO-EDIT; 'close to a property of Sum' (stake :723)" }
+    ],
+    "B16a": [
+      { "clause": "Prove the quantitative cone theorem: `|R_s| ≤ ε` with symmetry residuals within `δ` gives `‖D_s − c² I‖ ≤ f(ε, δ)`", "by": ["lean/CIRISHolon/ConeQuant.lean#cone_within", "rule:MAIN"] }
+    ],
+    "F3a": [
+      { "clause": "prove in Lean what a contact must do to be the turn of `kick_proportional_is_turn` at every mode", "by": ["lean/CIRISHolon/ContactTurn.lean#constant_kick_iff", "lean/CIRISHolon/ContactTurn.lean#affine_kick_iff", "lean/CIRISHolon/ContactTurn.lean#delocal_frame_turn_iff", "rule:CONST", "rule:AFFL", "rule:MEMBER", "rule:DELOC"] },
+      { "clause": "whether a contact acting only where two things meet does it", "by": ["lean/CIRISHolon/ContactTurn.lean#meet_frame_turn_iff", "lean/CIRISHolon/ContactTurn.lean#meet_transfer_only_identity", "rule:MEET", "rule:TAG"], "note": "applied once; the pair read on the tagged walker alone (F3A_G6_AMEND2.md, THE SENTENCE); the repeated contact is F3b's" }
+    ]
+  }
+}

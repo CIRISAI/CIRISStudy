@@ -1,0 +1,252 @@
+{
+ "about": "What tools/evidence/chains.mjs needs to know that is true of CIRISHolon and its CIRISStudy field only. The code reads the formats ciris/study/0 and ciris/study-store/0; everything named here is a choice of this repository.",
+ "store_default": "../CIRISStudy/fields/nature/holon",
+ "also": [
+  "../holon-documents"
+ ],
+ "task_pattern": "(?:^|GANTT(?:\\.md)?\\s+)([A-G]\\d+[a-z]?)\\b",
+ "questions": "questions.json",
+ "focus": {
+  "group": "M4",
+  "order": "brief/M4.json",
+  "words": "M4 and the 35 tasks it needs, in the order the plan needs them"
+ },
+ "group_order": [
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5"
+ ],
+ "disputed": [
+  {
+   "record": "comparison",
+   "path": "harness/runs/holon_stakes/again/disputed.tsv",
+   "tie": [
+    "experiment",
+    "statement",
+    "clause"
+   ]
+  },
+  {
+   "record": "link",
+   "path": "harness/runs/holon_links/again-contradicts-corrects/disputed.tsv",
+   "tie": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "record": "use",
+   "path": "harness/runs/holon_uses/again/settle/disputed.tsv",
+   "tie": [
+    "task",
+    "statement"
+   ]
+  },
+  {
+   "record": "use",
+   "path": "harness/runs/holon_documents_uses/again/settle/disputed.tsv",
+   "tie": [
+    "task",
+    "statement"
+   ]
+  }
+ ],
+ "claim_rows": "standard/rows/claims.json",
+ "luck": 0.05,
+ "forward_default": "../study-fwd/study/forward",
+ "graph_file": "graph.jsonl",
+ "task_lists": [
+  {
+   "path": "gantt_reevaluation.json",
+   "field": "task",
+   "words": "the tasks re-evaluated in the forward store, read only for their ids"
+  }
+ ],
+ "short_chain": {
+  "about": "the chain on one page and the theorem that proves it; the tool's first view",
+  "page": "conformance/unify/END_TO_END_SHORT.md",
+  "lean": "lean/CIRISHolon/EndToEndShort.lean",
+  "theorem": "short_chain",
+  "entry_points": [
+   {
+    "name": "rca_end_to_end",
+    "file": "lean/CIRISHolon/RelationalEndToEnd.lean"
+   },
+   {
+    "name": "contact_end_to_end",
+    "file": "lean/CIRISHolon/ContactEndToEnd.lean"
+   },
+   {
+    "name": "end_to_end",
+    "file": "lean/CIRISHolon/EndToEnd.lean"
+   }
+  ],
+  "audit": "conformance/unify/END_TO_END_AUDIT_M4.md",
+  "evaluation": "steelman_evaluation.json",
+  "gantt": "GANTT.md"
+ },
+ "path": {
+  "about": "the plan's route to a milestone; the tool's first view",
+  "plan": "GANTT.md",
+  "target": "M4",
+  "reevaluation": "gantt_reevaluation.json"
+ },
+ "picture": {
+  "delta": "steelman_gantt_delta.json",
+  "evaluation": "steelman_evaluation.json",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+ },
+ "clusters": {
+  "about": "what --clusters and --claim need: the claim records' id prefix, names too generic to join on, the machines named in conditions, where the Lean tree and its duplicates list are",
+  "claim_prefix": "steelman.",
+  "generic_names": [
+   "plants",
+   "gates and plants",
+   "plants (i) and (ii)",
+   "frame walk",
+   "walk symmetries",
+   "removable gate",
+   "joining relation"
+  ],
+  "machines": [
+   "old box",
+   "new box",
+   "M4",
+   "GPU",
+   "CPU"
+  ],
+  "lean_dir": "lean/CIRISHolon",
+  "lean_duplicates": {
+   "branch": "lean/derived-bars",
+   "json": "conformance/unify/lean_duplicates/dups.json"
+  },
+  "links_dir": "graph.clusters/records",
+  "author": "CIRISHolon forward study, by code",
+  "sealed_rows": "sealed.tsv",
+  "lean_inputs": {
+   "Ruled": "ruled",
+   "Measured": "measured",
+   "EngineRead": "measured",
+   "Rows": "measured",
+   "Owed": "owed"
+  },
+  "chain_theorem": "EndToEndShort.short_chain"
+ },
+ "legs": {
+  "about": "how --weak and the picture weigh a leg; the rules are printed with every view",
+  "grey_classes": "theory|definition|ruled|ruling|identification|prior art",
+  "claim_source": "STEELMAN.md",
+  "observation_what": [
+   "value"
+  ],
+  "weak_links": "weak_links.json",
+  "width_cap": 6
+ },
+ "chain2": {
+  "page": "conformance/unify/END_TO_END_SHORT_2.md",
+  "lean": "lean/CIRISHolon/ShortChain2.lean"
+ },
+ "goals": {
+  "about": "--goals: the Study mission this repository is, and the Study study that holds the papers (the milestones hang under it)",
+  "study_mission": "holon",
+  "papers_study": "holon-papers"
+ },
+ "closeouts": [
+  {
+   "milestone": "M1",
+   "dir": "conformance/m1",
+   "page": "M1_STANDING.md"
+  }
+ ],
+ "met": {
+  "file": "met.json",
+  "about": "MET ties, clause by clause, checked by met.mjs"
+ },
+ "predictions": {
+  "about": "--predictions: a stake is NATURE when its deciding sections name one of these words (a measurement of nature); otherwise INSTRUMENT",
+  "nature_words": [
+   "arXiv",
+   "NuFIT",
+   "PDG",
+   "CODATA",
+   "Planck 2018",
+   "Planck PR3",
+   "Planck PR4",
+   "Planck data",
+   "DESI",
+   "KATRIN",
+   "JUNO",
+   "DUNE",
+   "Hyper-K",
+   "Euclid",
+   "LHAASO",
+   "Fermi-LAT",
+   "collaboration",
+   "survey",
+   "experiment",
+   "experiments",
+   "dataset",
+   "searches",
+   "measured value",
+   "measured ratio",
+   "measured mass",
+   "observed"
+  ]
+ },
+ "paper_statements": {
+  "about": "--paper PAPER.md or PAPER.tex: the Study records written for a paper's numbered results, PREFIX.<kind>.<number>; paper: the paper make_records.mjs reads",
+  "prefix": "paper.clean",
+  "paper": "papers/one_walk/one_walk.tex"
+ },
+ "appendix": {
+  "about": "--appendix: questions gives each registration's plain question for Appendix P, keyed by file; a file not listed prints its title without the freeze notice",
+  "questions": {
+   "conformance/omega/BELL1_STAKE.md": "How non-local is the walk, in correlation and in reach?",
+   "conformance/omega/FRAME_DERIVE1_STAKE.md": "Does one rule give the offset between the matter and antimatter sectors, and is the recorded energy an identity?",
+   "conformance/omega/FRAME_ORIENT1_STAKE.md": "What are the lattice's orientation and rest frame, read from the walk's own dispersion, against the published bounds?",
+   "conformance/omega/HELD_READS2_STAKE.md": "How does a held state sit on the spinor, and what momentum does the read exchange with it?",
+   "conformance/omega/NU_GAPS1_STAKE.md": "What is the ratio of the two neutrino mass gaps, registered before the next measurement?",
+   "conformance/omega/READ1_STAKE.md": "Which rule, with its reader traced out, gives the read the record holds?",
+   "conformance/omega/RIPPLES1_STAKE.md": "Which state at the walk's first frame carries the large-scale scalar spectrum, and with what slope?",
+   "conformance/omega/RIPPLES2_STAKE.md": "What ladder of ripples does a tripling turn give?",
+   "conformance/omega/RIPPLES3_STAKE.md": "What ladder of ripples does the doubling history the walk can carry give?",
+   "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md": "What is the local state of a cell: the state of its occupants together with their readers?",
+   "conformance/unify/A9B_ENCOUNTER1_STAKE.md": "What does the lone beat do at the engine's cadence, and what do two walkers hold under one meeting rule?",
+   "conformance/unify/B14A_SPECIES_STAKE.md": "What is the species set: its members, how it is extended, and how it enters the cone theorem?",
+   "conformance/unify/B16A_CONE_THEOREM_STAKE.md": "Do bounds on each species' residuals put every species within a stated distance of one cone?",
+   "conformance/unify/BANDPRICE_DIAL1_STAKE.md": "What is the band price under a drive along one direction, applied everywhere, to the electron only, and in a window?",
+   "conformance/unify/CELL_BEAT3_STAKE.md": "Does a pump equal to the turn hold the wall, at the standing strengths and at small strength, against the recorded cells?",
+   "conformance/unify/CELL1B_STAKE.md": "What are the boson weights of the species total, computed on the engine?",
+   "conformance/unify/COSMO_POINT1_STAKE.md": "Does the frame's background universe, as one point, fit a survey's distances?",
+   "conformance/unify/F3A_G6_STAKE.md": "What must a contact do to turn the walk, and can a meeting of two do it?",
+   "conformance/unify/HAND3_STAKE.md": "How does light respond on the beat with the read in the loop?",
+   "conformance/unify/HIGGS2_STAKE.md": "Where is the light Higgs with stops of several TeV, and do the heavy-Higgs and rare-decay limits hold, at the split spectrum's root and over 3,851 surviving spectra?",
+   "conformance/unify/HOP_READ1_STAKE.md": "Which member of the third pair does the read take from on the beat, with the reader turned at every step?",
+   "conformance/unify/JOIN_RATE2_STAKE.md": "What is the reader's rate at the join, from its own loop integrals at the join's coupling, and what one tan beta does it give?",
+   "conformance/unify/LORENTZ3D_STAKE.md": "How do the partners move on the beat, with light on the beat's first band?",
+   "conformance/unify/NU_DOSE1_STAKE.md": "Which member of the third orbit does the moving read take more from, and how does the take grow with the dose?",
+   "conformance/unify/PRICE_FORM2_STAKE.md": "Does the frame's own cut pay the coefficient 32/9 to one part in a million, with every setting of the computation taken to its limit?",
+   "conformance/unify/RANK_JOIN1_STAKE.md": "Does rank one close the join with one coupling and one crossing?",
+   "conformance/unify/SO10_FORCED_STAKE.md": "How much of one generation's Spin(10) sixteen does the walk force, and how much is chosen or inherited?",
+   "conformance/unify/THIRD_JOIN1_STAKE.md": "Read as one share of three, does the unified coupling give the top quark and close the join?",
+   "conformance/unify/TURN_ONE2_STAKE.md": "What are the ratios of the light levels of the six copies, each read from a start on the mass form's own vector?",
+   "conformance/unify/WEAK1_STAKE.md": "Does the reversal amplitude carry SU(2) x U(1) charge?",
+   "conformance/unify/WEAK1B_STAKE.md": "What do the two readings of the reversal amplitude give with the different setting of the instrument they need?",
+   "conformance/unify/WORD_COST1_STAKE.md": "Does a closed set of words cost the same per word to hold?",
+   "conformance/unify/WORD_COST2_STAKE.md": "Is the cost of a word its held squared charge?",
+   "conformance/unify/WORD_COST3_STAKE.md": "What does a closed set cost, read as one group?",
+   "conformance/unify/WORLDS_CENSUS1_STAKE.md": "What price does every cut of the beat into smaller steps pay, read from every starting step?",
+   "engine/kernel/KBENCH1_STAKE.md": "How does the hand-written kernel compare with its Rust reference, side by side, tier by tier?"
+  }
+ },
+ "paper_land": {
+  "about": "how paper_land.mjs lands a paper: the folder of its Study records, the step that rebuilds and checks them, and the gates that must pass on the papers as they would land before anything is committed",
+  "records": "study/forward/paper.clean/records",
+  "statements": "tools/evidence/paper_statements.sh",
+  "gates": [
+   "python3 -B Audit/claims_audit.py"
+  ]
+ }
+}
