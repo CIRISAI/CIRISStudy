@@ -38,4 +38,6 @@ The process grew in [CIRISHolon](https://github.com/CIRISAI/CIRISHolon), whose m
 GPT-6.3 Astra reviewed the design, and its review is kept whole in [`design/ASTRA_REVIEW.md`](design/ASTRA_REVIEW.md).
 The six additions to the format of 2026-12-21, and the lines added to the steps that day, come from CIRISHolon's
 [`study/proposal/`](https://github.com/CIRISAI/CIRISHolon/tree/main/study/proposal), read in whole at `0aa4577b`.
+The tools and workflows in [`forward/`](forward) are CIRISHolon's, brought byte for byte from its `main` at `5c405b3f` on
+2026-12-22. They were run from here and read in part.
 Claude drafted these pages with Eric Moore, who decides what they say.

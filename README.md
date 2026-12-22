@@ -50,7 +50,7 @@ That needs Python and nothing else.
 | [`format/`](format/FORMAT.md) | the record format, its checker, and real findings written in it |
 | [`harness/`](harness) | the workflow that writes and challenges records, and the store that keeps them |
 | [`fields/`](fields) | what each harvest has found so far |
-| [`forward/`](forward) | CIRISHolon's account of going forward, and its checklist, copied with where they came from |
+| [`forward/`](forward) | what CIRISHolon wrote for going forward: its account, its checklist, its proposal, and the tools and workflows it runs them with, each copied with where it came from |
 | [`docs/`](docs) | the page for exploring it: <https://cirisai.github.io/CIRISStudy/> |
 | [`CREDITS.md`](CREDITS.md) | whose ideas these are, and which credits have been checked |
 | [`design/`](design) | the working papers: what's missing, what exists already, and an outside review |

@@ -65,6 +65,10 @@ Decisions already made, so that they aren't reopened by accident:
 - A request in a batch is the request a direct call makes, and a test compares the two.
 - A `corrects` link may point at a record that also reflects the correction: the correction was carried back into it, and
   the link becomes historical context. It does not count against that record. Decided by the research lead on 2026-12-21.
+- Study's tools are to move to Rust, and Study is in time to become a module of CIRISServer, as CIRISStatus is today. Set by
+  the research lead on 2026-12-22. Nothing is ported yet: the harness and the checker are Python, the page is JavaScript, and
+  the tools brought from CIRISHolon are JavaScript for Node. CIRISStatus, read at `a2048f2`, is its own crate. It depends on
+  `ciris-server`, implements that crate's `Adapter` and starts the node with `serve_with_adapter`.
 
 ## Resolution and search
 
@@ -178,6 +182,25 @@ Open, for the research lead: whether Ontology's split into Models and Nature sta
 CIRISOntology and RATCHET; and when to freeze `ciris/study/0`. The page was rebuilt on 2026-12-21. CIRISOntology is on it as a
 fifth mission, with 16 studies whose questions are drafts. 13 earlier runs are carried from the page data of 2026-12-18.
 
+Where it stands on 2026-12-22, at CIRISHolon `5c405b3f`:
+
+- CIRISHolon's tools for going forward were brought, byte for byte: `forward/tools/evidence/`, four workflows, its proposal
+  and its note on the tooling. With the two documents brought the day before, that is 41 files. `forward/from_holon.tsv`
+  names each with its digest, and `harness/test_store.py` holds them to it. The tools' own 81 tests pass from here, and 14 of
+  their views ran against a checkout of CIRISHolon. What the views printed was checked against nothing, and the workflows
+  were not tried.
+- Asked what is new since 2026-12-01, those tools list 5,757 forward records where the store holds 5,874. Of the 117 left
+  out, 101 are in `paper.clean` and 16 are in files named in another letter case than their ids. Why was not looked into.
+- CIRISHolon's own records are on the page, under 12 studies that `studies.json` marks `own`. Their questions are drafts.
+  They are shown as they were written, with no confidence, and no answer is drawn for them. 28 of the 2,416 statements have
+  a row that fails.
+- Every comparison, link and tie to a task that a store holds is on the page, under the statement it is about: 2,412
+  comparisons, 2,951 links and 2,298 ties to tasks.
+- 98 of CIRISHolon's own links count against a statement by the format's rule: 96 against 64 of its own statements, and 2
+  against 2 that a harvest wrote. No reader here was shown them, and none has a decision on record.
+- `harness/gather.py` keeps the rows of the records written from a source when that source is listed again. Before, listing
+  again could take them away.
+
 Counted by code on 2026-12-17, at CIRISHolon `fd430a56` and CIRISOntology `16273e2`:
 
 - Holon has 1,672 documents, 26 MB. Ontology has 496, 6.7 MB. The kernel's 21 listed documents are 0.49 MB. `survey.py` makes
@@ -217,7 +240,7 @@ it to a document. Proposed for the second: no.
 | `harness/retie.py` | what was decided about a run's links after it ended, and the links that count against a record. Code only |
 | `harness/compare.py` | gives another challenger the statements an earlier run's challenger judged |
 | `harness/wf.py`, `.claude/agents/study-reader.md`, `.claude/skills/harvest-workflow/` | Claude's calls answered by workflow agents in a Claude Code session: `next` for a harvest, `tie` for uses, comparisons and links, `conclude` for answers. Set aside, and used on 2026-12-21: see the decisions above |
-| `harness/forward.py`, `forward/` | copies the Study records a repository keeps of its own into a store, byte for byte, and lists what they name that no store holds. Code only. `forward/` holds CIRISHolon's account of going forward and its checklist |
+| `harness/forward.py`, `forward/` | copies the Study records a repository keeps of its own into a store, byte for byte, and lists what they name that no store holds. Code only. `forward/` holds what CIRISHolon wrote for going forward: its account, its checklist, its proposal, and its tools and workflows as they came, in JavaScript |
 | `harness/conclude.py` | draws a study's answer from its statements, with the evidence under each point |
 | `harness/replay.py` | makes a harvest's working state again from its log, with no call. Code only |
 | `harness/page.py`, `harness/studies.json` | builds the data behind the page. `studies.json` says which reports belong to which study |
