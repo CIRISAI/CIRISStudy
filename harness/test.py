@@ -603,6 +603,11 @@ topic = {"id": "t", "asks": "Does it pass?"}
 say(conclude.seal(topic, says) != conclude.seal(topic, {**says, "a.2": {**says["a.2"], "says": "It failed twice."}}), "a conclusion shows when a statement under it has changed")
 say(set(conclude.study({"topics": [{"id": "t", "reports": ["a"]}], "studies": [{"id": "a", "date": "2026-12-01", "says": [{"id": c, "conf": c} for c in ("low", "kept", "out", "person", "checking")]}]}, "t")[1]) == {"low", "kept"},
     "an answer is drawn from what a person kept, and never from what a person left out or what still waits")
+try:
+    conclude.study({"topics": [{"id": "t", "own": True, "reports": ["a"]}], "studies": [{"id": "a", "date": "2026-12-01", "says": [{"id": "low", "conf": "own"}]}]}, "t"); refused = ""
+except SystemExit as e:
+    refused = str(e)
+say("t holds a project's own records" in refused, "no answer is drawn for a study of a project's own records, which no harvest here read")
 real, calls = flow.ask, []
 def stand_in(log, i, step, *rest):
     calls.append(step)

@@ -94,6 +94,8 @@ def study(d, i):
     t = next((x for x in d["topics"] if x["id"] == i), None)
     if not t:
         raise SystemExit("no study called " + i)
+    if t.get("own"):
+        raise SystemExit("%s holds a project's own records. No harvest here read them, so no answer is drawn from them" % i)
     of = {s["id"]: s for s in d["studies"]}
     return t, {x["id"]: {**x, "date": of[r]["date"], "report": r} for r in t["reports"] for x in of[r]["says"] if x["conf"] not in ("person", "checking", "out")}
 
