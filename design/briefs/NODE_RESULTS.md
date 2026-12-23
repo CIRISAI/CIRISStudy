@@ -9,8 +9,11 @@ the tag gave.
 **Found after the build, on 2026-12-23: a row's `sub` is wrong.** CIRISConstitution's table of a study row's payload
 (CC 2.6.1.4) says "The CWT sub is the record's id as text". The brief read the entry, which does not say it, and
 missed the table. So every row the module signed has the signer as `sub`, and a row's id is taken over `sub`. No
-such row left a test machine. The part "Found after the build" says what this touches. The mend is not in this
-commit.
+such row left a test machine. The part "Found after the build" says what this touches.
+
+**Mended the same day.** The part "The mend of a row's `sub`" says what changed and what was run again. Its numbers
+are of the mended build. Every other part is as it was written for the build before the mend, whose rows have the
+signer as `sub`.
 
 ## The finding
 
@@ -377,8 +380,207 @@ Found on 2026-12-23, while the originals were read again for the posts below.
   the read gave one head for each. So the door seats a study row with either `sub`.
 - **No row was published.** Every row was signed in a home made for a test, on loopback, in a network namespace with
   no way out.
-- **The mend is not in this commit.** It is the module's argument, the brief's choice 1 and part 4.2, the referee by
-  its own author, new fixed rows and pins, and then the gate, the planted faults and the measurements again.
+- **The mend** is the next part. When this part was written it was not made: it was to be the module's argument,
+  the brief's choice 1 and part 4.2, the referee by its own author, new fixed rows and pins, and then the gate, the
+  planted faults and the measurements again.
+
+## The mend of a row's `sub`
+
+Made on 2026-12-23, the day the fault was found. Every number in this part is of the mended build, on the tag
+`v0.7.7`. The brief's part 4.14 lists each change to its words.
+
+**What the originals say.** Two places in CIRISConstitution's grammar, read at `rc24` `38b1742`, each unchanged since
+`5134916d`:
+
+- CC 2.6.1.4, in each of the four tables and in the CDDL: "The CWT sub is the record's id as text."
+- CC 2.6.1.1: "A `withdraws` or a `recants` carries the family id of its target and no `dimension`, and its `sub` is
+  its target's. A `supersedes` is a row of its own family and carries its own."
+
+The first is the fault found. The second was found while the first was mended, and the build had not read it. The
+build took an ending row's record from the row it names, since CIRISPersist's draft of such a row holds no `record`. By the
+grammar the record is the row's own `sub`. The entry says "Such a row acts within its own group only". Read so,
+CIRISKernel's case "a recants of another record acts in its own group only" is a `recants` whose `sub` is not its
+target's: its two rows have the records `r1` and `r2`.
+
+**What the store does with a `sub`.** A twentieth probe was added to the trial, and the file was run at CIRISPersist
+`v63.4.2`: 360 lines, the last 64 the probe's. Two runs of the probe alone printed the same 64. The door took every
+row it was given, 32 of 32, each under the `sub` it was signed with. Seven of them have a `sub` the grammar does not
+give them: a plain row under the signer's name, one under another record's id, one under an empty text and one under
+a text of 130 bytes that is not its record; a `withdraws` under the signer's name; a `recants` under another record's
+id; and a `supersedes` under the signer's name. One payload under two `subs` is two rows with two ids. So nothing in
+the store holds a study row to its `sub`, and the module does it for what it reads.
+`design/briefs/node_trial/vectors_sub.py` makes all 32 row ids again in Python with no CIRIS code, and the payload's
+bytes of the 14 rows whose bytes the probe printed.
+
+**What changed.**
+
+| what | the change |
+|---|---|
+| the module | where a row is signed its `sub` is the line's `record`, and was the signer's `iss`. A held row's `sub` is read. A plain row or a `supersedes` is in order on the wire only where its `sub` is its payload's `record`. An ending row's `record` is its own `sub`, and the step that took it from the row it names is gone. Three files |
+| the referee | changed by an author of its own: an agent started fresh for it. It was given the amended brief, the shape of the pins, the trial's lines and the referee's own files. It was told not to open the module, the gate, the planted faults, the links driver or the Python that makes the trial's rows again, and reports that it opened none. Seven files. Its test of row ids was written again, and holds it to the 32 rows the store printed in `p20` |
+| the scripts | 45, and were 41. Six rows signed by hand that have no `record` are given a `sub`. Four scripts are new: `another sub`, `an end under another sub`, `an own row under another sub` and `an end that waits` |
+| the gate | N5 reads the `sub` of every row the module signed from the signed statement itself, with a CBOR reader of its own, and holds it to the payload's `record`. A row signed by hand takes the `sub` its call gives |
+| the planted faults | 225, and were 219: eight are new, two are gone, and one was written again. Those nine are of the mend. Three of them are the build before the mend: the signer given as `sub`, a row read whatever its `sub`, and an ending row's record taken from its target. One more was written again after the run of the whole list, which is said under "Planted faults" below |
+| the trial | `p20`, the run at `v63.4.2`, and `vectors_sub.py` |
+
+**What was run.** On the machine of the first build: Linux x86-64, 4 cores, 15 GB of memory, Rust 1.97.0, Python
+3.13.18. The lock is unchanged: 822 packages, with CIRISServer `v0.7.7`, CIRISPersist `v63.4.2`, CIRISEdge `v47.7.0`
+and CIRISKernel `kernel-v0.9.0`.
+
+Read from the remotes at 23:33 UTC on 2026-12-23, those are still the newest tags of CIRISServer, CIRISPersist and
+CIRISEdge. CIRISKernel has two tags more: `kernel-v0.9.1`, and `kernel-v0.10.0` at `f5616dea`, made at 21:09 UTC that
+day. Nothing was built on either. At `kernel-v0.10.0` the five files with `study` in their names have the git ids
+they have at `kernel-v0.9.0`, and so have `blob.rs`, `planes.rs`, `audience.rs`, `copy.rs` and `content.rs` of its
+crate.
+
+| command | what it printed last |
+|---|---|
+| `python3 harness/pin_node.py` | `45 scripts, 652 calls, 8 keys, 265 files in stores/` |
+| `referee pins`, the program of `rust/node/referee` | `45 scripts, 652 calls, 250 rows signed`, and the SHA-256 of `cases.json` and of `pins.sha256` |
+| `cargo test --release --locked --offline -p study-node-referee` | 52 tests passed: 32 in its source, 7 of its CBOR, 3 of its commands, 4 that hold its read to the Kernel's 35 cases, 6 that hold its rows to the trial's |
+| `cargo fmt --check` and `cargo clippy --release --all-targets --locked --offline`, in `rust/node/` | nothing: no difference and no warning |
+| `gate --root . --referee REFEREE`, twice | `11 tests: 11 green, 0 red, 0 skipped` |
+| `plants`, its list in three parts, one after another | `75 plants: 75 caught, 0 missed, 0 that do not build, 0 that end the gate another way` for the first part and the third, and `75 plants: 74 caught, 0 missed, 1 that do not build, 0 that end the gate another way` for the second |
+| `plants --only record_prev_of_a_supersedes_is_its_target`, once that fault was written again | `1 plants: 1 caught, 0 missed, 0 that do not build, 0 that end the gate another way` |
+| `python3 -I harness/links_node.py`, by pairing | F5, F1 and F2: every bar met |
+| the same with `--only F1`, twice more, after the planted faults | the bar met both times: 4.5 s and 4.0 s |
+| the same with `--join claim-remote` | F1 missed, as before the mend: none of 119 rows after 300 s |
+| `python3 -I design/briefs/node_trial/vectors_sub.py design/briefs/node_trial/at_v63.4.2.txt` | `rows of p20 made again from 4.2 as mended: 32 of 32 ; with the payload's bytes beside the id: 14` |
+
+The gate's lines, the first run:
+
+    N1 the pins are the referee's: green: cases.json and pins.sha256 byte for byte; 268 files summed
+    N2 the referee against what it does not compute: green: 52 tests of the referee's passed
+    N3 the scripts: green: 45 scripts, 652 calls, 190 rows signed by the module, 4668 things held
+    N4 the stores: green: 12 stores, 12156 rows signed, 3494 lines that lack a file or a cited row
+    N5 the gate's own count: green: 74243 things held, 72937 of them of the stores
+    N6 concluded: green: 49776 things held, 48624 of them of the stores; 11 times a row was not concluded
+    N7 a second node: green: 15 things held
+    N8 the commons: green: 714 things held
+    N9 refusals: green: 26 codes and words, 471 things held
+    N10 the adapter: green: 32 rows signed by the lifecycle's one round, 32 records served through the router
+    N11 the cost: green: F3 77.0 s (the bar is 110 s), F4 15.1 s (the bar is 20 s): the medians of 5 processes
+    11 tests: 11 green, 0 red, 0 skipped
+
+The second run printed the same lines but N11's: `F3 70.5 s` and `F4 12.5 s`. N4's counts are those of the build
+before the mend, with its statement in its store. N5 holds 12,156 things more of the stores than it did: the `sub`
+of each row.
+
+One character of a comment in the module's source was corrected after the gate's two runs and the links: the number
+of a section. Built again from the corrected tree, the gate, the node's program, the plants program and the owner's
+tool have the bytes they had, by SHA-256, and so has the referee, built by itself as before. The planted faults were
+run after the correction.
+
+Of the 652 calls, 192 ask a route, 173 make a round, 105 start the module, 60 sign a row by hand, 57 ask the read,
+43 edit a store, 15 bring what is held up to date, 5 carry what one node holds to another, and 2 put a signed row
+through a door again. 16 of the 60 give a `sub`. The referee counts 250 rows signed: the module's 190 and those 60.
+
+**Planted faults.** In the one run made of the whole list, 224 of 225 turned a test red and one did not build.
+`record_prev_of_a_supersedes_is_its_target` called `Entry::target`, and the mend took that function out of the
+module with the step that read an ending row's record from the row it names. A fault that does not build tests
+nothing. The list was checked when the mend changed it, but only that every edit matches once: no fault was built
+then. The fault was written again to plant the same thing without that function, the plants program was built again,
+and run alone the fault turned N3 red: `1 wrong of 4668; the first: a supersedes at the head, call 4: the body is
+not the pin`. Between the two runs the module, the gate, the referee, the scripts and the pins did not change, and
+of the list that one entry did. The whole list was not run again after it.
+
+A fault is first read by the gate's tests of the scripts, and by its tests of the stores only where those are
+green. The test named first, over the 225: N3 for 222, N5 for 2, N10 for 1.
+
+The nine of the mend, and the first thing the gate said of each:
+
+| fault | part | what the gate said first |
+|---|---|---|
+| `sub_is_the_signer` | 4.2 sub | N3 what a head says, call 11: no row 0 was signed in call 10 |
+| `sub_is_the_dimension` | 4.2 sub | N3 what a head says, call 11: no row 0 was signed in call 10 |
+| `sub_is_taken_from_the_signer` | 4.6 sub | N3 what a head says, call 11: no row 0 was signed in call 10 |
+| `wire_in_order_whatever_the_sub` | 4.6 the wire is in order | N3 59 wrong of 4672 |
+| `ending_row_has_no_record` | 4.6 the record of an ending row | N3 102 wrong of 4668 |
+| `ending_row_is_read_under_its_signers_name` | 4.6 the record of an ending row | N3 102 wrong of 4668 |
+| `ending_rows_record_is_its_targets` | 4.6 the record of an ending row | N3 10 wrong of 4668 |
+| `ending_row_with_an_empty_sub_has_no_record` | 4.6 the record of an ending row | N3 3 wrong of 4668 |
+| `ending_row_has_a_record_only_once_its_target_is_held` | 4.6 the record of an ending row | N3 8 wrong of 4668 |
+
+**The links.** `harness/links_node.py`, with processes of the mended program in a network namespace with loopback
+alone:
+
+- **F5.** A node in a new home answered `/health` and `/study/v1/status` after 0.5 s. The bar was 60 s.
+- **F1, by pairing.** Node a signed the store's 119 rows within 8 s of its claim. Node b held and concluded all 119
+  4.0 s after it was joined, and its read of them was node a's own, line for line. The bar was 120 s. Two runs
+  more of F1 alone gave 4.5 s and 4.0 s, each with all 119 held and concluded and the same lines read at both nodes.
+- **F2.** A stranger's node held and concluded the 3 rows at `federation` 25.5 s after the two were linked, and
+  after 300 s it held none of the 3 at `self`.
+- **F1, by `claim-remote`.** None of 119 after 300 s, as before the mend and as CIRISServer #678 says. F2 in that
+  run took 26.0 s.
+
+So rows signed under their records' ids travelled as the rows before them did.
+
+The two later runs of F1 alone, as printed:
+
+    sealed: the namespace has the interface lo alone, and 192.0.2.1 is unreachable from it
+    F1 node a, before it has an owner: the round is refused {"code": "study_no_owner", "words": ""}
+    F1 node a is claimed by an owner whose key is in its home
+    F1 node a signed the store within 12 s of the claim: 119 lines, 119 with a row, 0 not held, 0 that cite a line with no row; its report gives its own key 119 rows, 119 concluded
+    F1 node b's join ended 0.5 s after the owner's confirm: {"node_owner": "bound", "node_owner_reason_id": null, "seated_at_owner": true, "state": "seated"}
+    F1 node b is joined to node a's owner by add-device: the clock starts
+    F1      4.5 s: node b's report gives node a's key 119 rows, 119 concluded
+    F1 node a: /v1/mesh/node answers 200, with 1 routes, 1 in force
+    F1 node b: /v1/mesh/node answers 200, with 1 routes, 1 in force
+    F1 node b's own read gives node a's key 119 answers, and node a's gives it 119: the same lines
+    F1 node b's store file, read once node b had stopped, holds of node a's key's study rows: {"self": 119}
+    F1 every row node a signed at self is held and concluded at node b 4.5 s after node b was joined: 119 rows
+    F1 the bar was all of them within 120 s: met
+
+and
+
+    sealed: the namespace has the interface lo alone, and 192.0.2.1 is unreachable from it
+    F1 node a, before it has an owner: the round is refused {"code": "study_no_owner", "words": ""}
+    F1 node a is claimed by an owner whose key is in its home
+    F1 node a signed the store within 12 s of the claim: 119 lines, 119 with a row, 0 not held, 0 that cite a line with no row; its report gives its own key 119 rows, 119 concluded
+    F1 node b's join ended 1.0 s after the owner's confirm: {"node_owner": "bound", "node_owner_reason_id": null, "seated_at_owner": true, "state": "seated"}
+    F1 node b is joined to node a's owner by add-device: the clock starts
+    F1      4.0 s: node b's report gives node a's key 119 rows, 119 concluded
+    F1 node a: /v1/mesh/node answers 200, with 1 routes, 1 in force
+    F1 node b: /v1/mesh/node answers 200, with 1 routes, 1 in force
+    F1 node b's own read gives node a's key 119 answers, and node a's gives it 119: the same lines
+    F1 node b's store file, read once node b had stopped, holds of node a's key's study rows: {"self": 119}
+    F1 every row node a signed at self is held and concluded at node b 4.0 s after node b was joined: 119 rows
+    F1 the bar was all of them within 120 s: met
+
+**What the mend showed besides.**
+
+- **An ending row can hold up its line.** An ending row of the node's own key is among its line's own rows from the
+  time it is held, since its `sub` names the line. Until the store concludes it, the line is unsettled. Before the
+  mend such a row had no record until its target was held, and the line was planned as if the row were not there.
+  The script `an end that waits` holds it. The referee's author named it as a thing no pin showed.
+- **`gone` can list a `sub` that never was a record.** An ending row of the node's own key under the signer's name,
+  or under an empty text, is an entry for a record that no store has. The script `an end under another sub` holds
+  both.
+- **The referee's author named six places in the amended brief and one in the shape of the pins.** In the brief:
+  the `record` of a row whose type is none of the four, the door's word for a plain row with no `record` that is a
+  text, what `gone` lists, a sentence that still gave the rule of before the mend, a count of facts, and the count
+  of the referee's own marked readings. Each is settled in the brief now, the first as the author and the module
+  had both taken it. The shape of the pins now says outright that a `sub` a call gives is the row's, whatever its
+  `record` is.
+
+**What is weak in the mend.**
+
+- The referee's new author and the module's author read the same amended brief. A wrong reading that both took
+  from it is green, and that is how the fault got through the first time. What stands against it now: the referee's
+  rows are held to 32 rows the store itself printed under each `sub`, a Python check with no CIRIS code makes the
+  same 32, and the gate reads each signed row's `sub` from the statement with a reader of its own.
+- That a study row's `sub` is its record's id rests on one sentence of CC 2.6.1.4, and an ending row's on one of CC
+  2.6.1.1. CIRISConstitution #296 had no answer when this was written.
+- The store holds no row to its `sub`. The module leaves a row under another `sub` unread, and another reader need
+  not.
+- F1 by pairing was read three times, on one machine, and the last two while another trial's two nodes ran
+  beside them.
+- The list of planted faults was not run whole after its last change. One fault was written again and run alone.
+- No row of the build before the mend is carried over. A node that ran it holds rows the mended module does not
+  read, and each of their lines is unsettled until the node starts again with an empty store. No such node is known
+  outside the machine this was built on.
+- The four new scripts and the nine faults of the mend were written by the module's author.
+- Every run was on one machine, on loopback, with software keys.
 
 ## The statement
 
@@ -401,6 +603,34 @@ With the statement in its store there is one row more: a node now signs 12,156 o
 ground are of the tree before it. The three files are what the programs printed, byte for byte. One line of the
 planted faults' file names a folder of the machine it was run on: the copy that fault was built in, under the
 checkout's own `target/`.
+
+**The mended build has a statement of its own**, `study.rows_under_their_record`, in the same store. It says:
+
+> The module `ciris-study-node`, as mended on 2026-12-23, signs each row of a store under the record's id as the
+> row's `sub`, which is what CC 2.6.1.4 gives a study row, and reads a plain row or a `supersedes` only where its
+> `sub` is its payload's `record`. A CIRISServer node with it, given this repository's twelve stores at `self`,
+> signs 12,156 of their 15,650 rows and holds back the other 3,494; run again, it signs none. On loopback, a second
+> node of the same owner, joined by pairing, held and concluded all 119 rows the first had signed for one store
+> within 5 s of joining, in each of three runs.
+
+Its grounds are three files kept beside it, one record and one place: the gate's lines of the first run after the
+mend, the lines of the planted faults, the lines of the links by pairing, `study.rows_in_rust`, which it rests on,
+and the grammar at `rc24` `38b1742`, which it mentions.
+
+The three files are what the programs printed, byte for byte. The file of the planted faults is four runs' lines,
+one after another: the three parts of the list, and the one fault run alone once it was written again. So it has a
+line that says a fault did not build and a later line that says the same fault was caught. One of its lines names a
+folder of the machine it was run on: the copy that fault was built in, under the checkout's own `target/`.
+
+A link ties it to the first statement, `study.rows_under_their_record.qualifies.rows_on_a_node`, with the relation
+`qualifies`: the first statement's counts were found again, and its rows' ids were not, since a row's id is taken
+over its `sub`. `study.rows_on_a_node` is unchanged, byte for byte. It says nothing of `sub`, and no number in it is
+wrong, so the link narrows it and does not count against it. Whether `qualifies` or `corrects` is the right word is
+the research lead's to say.
+
+With the two in the store there are two rows more. A third run of the gate, made on that tree, was green in all 11
+tests. Its N4 read `12 stores, 12158 rows signed, 3494 lines that lack a file or a cited row`: a node now signs
+12,158 of 15,652. Its N11 read F3 at 70.4 s and F4 at 13.4 s.
 
 ## Asked of other repositories
 
@@ -431,18 +661,37 @@ What changed between the drafts and the posts:
 Each post says what is weak in it, and says that the rows this build signed have the wrong `sub`. None names a
 person.
 
+**After the mend, two follow-ups are written and not posted.** They wait for the research lead's word.
+
+- For CIRISConstitution #296: its second question was asked without CC 2.6.1.1, which gives an ending row its
+  target's `sub`. With CC 2.6.1.4 that is the record's id, so the entry, the grammar, CIRISPersist's own `withdraws`
+  and CIRISKernel's case fit together, and the module now reads an ending row by its own `sub`. What is left to ask
+  is whether that reading is the one meant, since CC 2.6.1.4's table says `record` is required always. Its third note
+  is mended.
+- For CIRISPersist #1365: the mend is made; the comment's paragraph on a `withdraws` and a `recants` is corrected
+  the same way; and at `v63.4.2` the door takes a study row under any `sub`, and an ending row under a `sub` that is
+  not its target's. Is that the door's to hold, or a reader's?
+
+Their words are in [`NODE_FOLLOWUPS.md`](NODE_FOLLOWUPS.md).
+
 ## What waits for the research lead
 
 - Given on 2026-12-23: the lead's word to push this branch, to merge it into `main`, and to open the issues above.
-- The mend of a row's `sub`, set out above. It changes choice 1 of the brief.
+- The mend of a row's `sub`, set out above. It changes choice 1 of the brief. It is committed and not pushed: `main`
+  is at `6a705c29`, the commit before it.
+- What the mend chose, each for the lead to overrule (the brief's 4.14): a row under a `sub` that is not its record
+  is held and left unread; such a row of the node's own key makes its line unsettled; and no row of the build before
+  the mend is carried over.
+- Whether the link between the two statements is `qualifies`.
+- The two follow-ups, for CIRISConstitution #296 and CIRISPersist #1365.
 - The brief's 19 choices, each for the lead to overrule. The first decides the most: the node's key signs a row, and
   not a person's.
 - Placing a store of this repository at `federation`. That publishes it, and none was placed there.
 - Lines for `CLAUDE.md`: build mode, the two Rust workspaces, the two gates as tests. Those words are the lead's.
 - Lines for `CREDITS.md`: the copy of CIRISKernel's 35 cases under `rust/node/referee/tests/fixtures/`, and
   CIRISServer, which the module is built on. A note beside the copy credits it where it lies.
-- Whether the statement stands as written, and whether its store goes into `harness/studies.json` and onto the page.
-  It is in neither.
+- Whether the two statements of this build stand as written, and whether their store goes into
+  `harness/studies.json` and onto the page. It is in neither.
 - What a node is to do with a record that has left its store. The module reports it, and signs nothing on its own.
 
 ## What is not claimed
@@ -455,12 +704,14 @@ person.
 - **A record's words do not travel.** A second node holds the row and its digests, and not the record's file.
 - **A node signs, and not a person.** A row says its signer ran the checks. Whether that is the signer wanted is
   choice 1.
-- **That a row is as the Constitution's grammar gives it.** Its `sub` is the signer, and the table says the
-  record's id.
+- **That a row is as the Constitution's grammar gives it in every member.** Its `sub` was the signer and is mended.
+  The grammar was read again for `sub` alone, CC 2.6.1.1 and CC 2.6.1.4, and no payload was held to the
+  Constitution's CDDL by a tool.
 - **3,494 rows are not signed**, for want of 802 files that no store holds. Gathering them is brief 3.
 - **The referee is not independent of the brief.** It and the module were written from the same words, and both take a
-  store's lines from the crate of brief 1. A wrong reading that both took from the brief is green. Four of the
-  referee's marked readings are reached by no script.
+  store's lines from the crate of brief 1. A wrong reading that both took from the brief is green: a row's `sub` was
+  one. Four of the referee's marked readings are reached by no script, and a fifth, left by the mend, by a script
+  whose pins do not show it.
 - **The scripts are not every input.** Six places had no script until a planted fault showed it. The faults planted
   are single edits, written by the author of the module, and ten changes were found that no script can show. A clause
   nobody thought to plant has no test.

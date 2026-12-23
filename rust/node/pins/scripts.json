@@ -1179,7 +1179,7 @@
   },
   {
    "name": "ends and splits",
-   "about": "A withdraws and a recants, each with its target alone, a supersedes, and a second head, each signed by hand with the node's own key: reported, and nothing signed but after the supersedes, which the next round follows.",
+   "about": "A withdraws and a recants, each with its target alone and its target's sub, a supersedes, and a second head, each signed by hand with the node's own key: reported, and nothing signed but after the supersedes, which the next round follows.",
    "nodes": [
     {
      "name": "a",
@@ -1211,7 +1211,8 @@
        1,
        0
       ]
-     }
+     },
+     "sub": "s.a"
     },
     {
      "sign": 81,
@@ -1227,7 +1228,8 @@
        1,
        1
       ]
-     }
+     },
+     "sub": "s.b"
     },
     {
      "sign": 81,
@@ -3072,7 +3074,8 @@
        1,
        3
       ]
-     }
+     },
+     "sub": "s.a"
     },
     {
      "sign": 85,
@@ -3248,7 +3251,8 @@
       "evidence_refs": [
        "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
       ]
-     }
+     },
+     "sub": "k.record"
     },
     {
      "sign": 85,
@@ -3937,7 +3941,8 @@
        1,
        0
       ]
-     }
+     },
+     "sub": "s.a"
     },
     {
      "round": "a",
@@ -3984,7 +3989,8 @@
        8,
        0
       ]
-     }
+     },
+     "sub": "s.a"
     },
     {
      "edit": "b",
@@ -4725,6 +4731,481 @@
       "store": "s2",
       "text": "{\"cites\":[\"p.a\"],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:32a589bde95d532cdc988e0b0f41a9e81c1a6613da7f2320971080d03bc47b9e\"],\"record\":\"q.a\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
      }
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "another sub",
+   "about": "Rows of a second key signed by hand at federation under a sub that is not their record: the signer's name, as the build before the mend of 2026-12-23 had it, another record's id, and an empty one; and a supersedes of a row that is read, under the signer's name. Each is held, and none is read or served. The row the supersedes names stays the record's one head.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "one"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"blobs\": [\"blobs\"], \"stores\": [{\"path\": \"s\", \"place\": \"federation\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "q.good",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "q.signer",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     },
+     "sub": "urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc"
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "q.other",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     },
+     "sub": "q.elsewhere"
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "q.empty",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     },
+     "sub": ""
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "supersedes",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000020,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "q.good",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "6e6176123002c64f2cee6a957b9843ae01a38f075f25d4816bb83aa21b946323"
+      ],
+      "target": [
+       2,
+       0
+      ]
+     },
+     "sub": "urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc"
+    },
+    {
+     "refresh": "a"
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "read": "a",
+     "view": "commons"
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/status"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=q.good"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=q.signer"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=q.other"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=q.elsewhere"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=q.empty"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        2,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        3,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        4,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        5,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        6,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "an end under another sub",
+   "about": "Ending rows of the node's own key signed by hand whose sub is not their target's. A withdraws under the signer's name, as the build before the mend had it: the record it names is not ended, and the read has an end for a record with that name for its id. A recants under the id of another record of the store: the record it names is not ended, and that other record is split. A withdraws under an empty sub: held, and not read. A recants under its target's sub ends the record.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "five"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "withdraws",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "target": [
+       1,
+       0
+      ]
+     },
+     "sub": "urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78"
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "recants",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "target": [
+       1,
+       1
+      ]
+     },
+     "sub": "s.c"
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "withdraws",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "target": [
+       1,
+       3
+      ]
+     },
+     "sub": ""
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "recants",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "target": [
+       1,
+       4
+      ]
+     },
+     "sub": "s.e"
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/status"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "an own row under another sub",
+   "about": "A row of the node's own key for a line's record, signed by hand under the signer's name before the module's first round, as the build before the mend signed it. It says what the line says. The line is unsettled, and nothing is signed for it. The store's other line is signed.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "pair"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000000,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "56091f4e631157185bee9b966554aa9a554d4ea3edc2907c186c31dce7491ed7"
+      ]
+     },
+     "sub": "urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78"
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    }
+   ]
+  },
+  {
+   "name": "an end that waits",
+   "about": "A withdraws of the node's own key, signed by hand under a line's record, that names a row the node does not hold. It is held and not concluded: the line is unsettled, and nothing is signed for it. Once the row it names is held, it is the record's end.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "pair"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 81,
+     "to": [],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "56091f4e631157185bee9b966554aa9a554d4ea3edc2907c186c31dce7491ed7"
+      ],
+      "prev": [
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "withdraws",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000020,
+      "cohort_scope": "self",
+      "target": [
+       2,
+       0
+      ]
+     },
+     "sub": "s.a"
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "put": "a",
+     "row": [
+      2,
+      0
+     ]
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
     },
     {
      "read": "a",

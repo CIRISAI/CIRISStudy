@@ -117,7 +117,8 @@ pub struct Entry {
     pub act: k5::study::Act,
     /// The family and `:v1`.
     pub dimension: String,
-    /// The record the row is of. An ending row takes it from the row it names under `target`.
+    /// The record the row is of. A plain row's payload says it, and so does a `supersedes`'s. An ending row carries
+    /// none, and its `sub` says it.
     pub record: Option<String>,
     pub wire_ok: bool,
     pub score: Option<i64>,
@@ -150,11 +151,13 @@ pub fn digests_of(payload: Option<&Value>) -> Option<Vec<[u8; 32]>> {
 }
 
 impl Entry {
-    /// The facts of a row, from its type, its family, what it names and its payload: the table of 4.6. The two the
-    /// store answers, `commons` and `concluded`, start as no.
+    /// The facts of a row, from its type, its family, its `sub`, what it names and its payload: the table of 4.6.
+    /// The `sub` is what the row is about: for a row of the four families the record's id (CC 2.6.1.4), and for an
+    /// ending row its target's (CC 2.6.1.1). The two facts the store answers, `commons` and `concluded`, start as no.
     pub fn of(
         id: RowId,
         signer: &str,
+        sub: &str,
         family: &str,
         row_type: &str,
         refs: Vec<(String, RowId)>,
@@ -169,9 +172,12 @@ impl Entry {
         };
         let dimension = format!("{family}:v1");
         let states = matches!(act, k5::study::Act::Plain | k5::study::Act::Supersedes);
+        let stated = text_of(payload.as_ref(), "record");
         let wire_ok = known
             && FAMILIES.contains(&family)
-            && (!states || text_of(payload.as_ref(), "dimension").as_deref() == Some(dimension.as_str()));
+            && (!states
+                || (text_of(payload.as_ref(), "dimension").as_deref() == Some(dimension.as_str())
+                    && stated.as_deref().is_none_or(|record| record == sub)));
         // A `score` that is there and is no integer is divided exactly by nothing.
         let score = payload.as_ref().and_then(|p| p.get_text("score")).map(|score| match score.as_i64() {
             Some(s) if s % 1_000_000 == 0 => s / 1_000_000,
@@ -192,7 +198,7 @@ impl Entry {
             refs,
             act,
             dimension,
-            record: text_of(payload.as_ref(), "record"),
+            record: if states { stated } else { Some(sub.to_owned()) },
             wire_ok,
             score,
             evidence: payload
@@ -210,17 +216,7 @@ impl Entry {
     /// The facts of a row as `load_row` presents it.
     pub fn of_row(row: &PRow) -> Entry {
         let refs = row.refs.iter().map(|n| (n.role.clone(), n.row)).collect();
-        Entry::of(row.id, &row.signer, &row.family, &row.row_type, refs, row.payload.clone())
-    }
-
-    /// Whether the row ends a record: a `recants` or a `withdraws`.
-    pub fn ends(&self) -> bool {
-        matches!(self.act, k5::study::Act::Recants | k5::study::Act::Withdraws)
-    }
-
-    /// The row it names under `target`.
-    pub fn target(&self) -> Option<&RowId> {
-        self.refs.iter().find(|(role, _)| role == "target").map(|(_, row)| row)
+        Entry::of(row.id, &row.signer, &row.sub, &row.family, &row.row_type, refs, row.payload.clone())
     }
 
     /// The row it names under `prev`.
@@ -231,11 +227,6 @@ impl Entry {
     /// The rows it cites: those under `also:cites`.
     pub fn cites(&self) -> impl Iterator<Item = &RowId> {
         self.refs.iter().filter(|(role, _)| role == "also:cites").map(|(_, row)| row)
-    }
-
-    /// The payload's own `record`, where it is a text.
-    pub fn own_record(&self) -> Option<String> {
-        text_of(self.payload.as_ref(), "record")
     }
 
     /// Whether the Kernel's door answers nothing for the row: it is presented.
@@ -285,7 +276,7 @@ impl k5::study::StudyRow for Entry {
 /// What the Kernel's door answers for the row a line would become: its word, or none. The facts are those 4.6 would
 /// give the row once it is held.
 pub fn door_of_line(line: &Line, iss: &str, at: u64, scope: &str) -> Option<&'static str> {
-    let would =
-        Entry::of(RowId([0; 32]), iss, line.family(), "scores", vec![], Some(payload(line, iss, at, scope, &[], None)));
+    let payload = Some(payload(line, iss, at, scope, &[], None));
+    let would = Entry::of(RowId([0; 32]), iss, &line.record, line.family(), "scores", vec![], payload);
     k5::study::door(&would).map(|d| d.as_str())
 }

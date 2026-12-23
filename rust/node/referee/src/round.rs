@@ -198,7 +198,7 @@ fn says(held: &Held, head: &Entry, line: &Line, iss: &str) -> bool {
     }
     let mut records: Vec<&str> = Vec::new();
     for cited in head.row.named(Role::Cites) {
-        match held.entry(cited).filter(|e| e.row.signer == iss).and_then(|e| e.record.as_deref()) {
+        match held.entry(cited).filter(|e| e.row.signer == iss).and_then(|e| e.facts.record.as_deref()) {
             Some(record) => records.push(record),
             None => return false,
         }
@@ -316,9 +316,13 @@ impl Going<'_> {
         let mut lacked: Vec<Hash> = Vec::new();
         {
             let looked = self.held.look(View::Node);
+            // `mine`: the entries signed by the node's `iss`, by their `dimension` and `record` (4.6). A plain row
+            // or a `supersedes` is there under its payload's `record`, whatever its `sub`: a row of the node's own
+            // key for a line's record that was signed under another `sub` is not presented, and its line is
+            // unsettled (4.14). A `recants` or a `withdraws` is there under its own `sub`.
             let mut mine: HashMap<(&str, &str), Vec<&Entry>> = HashMap::new();
             for entry in self.held.entries().filter(|e| e.row.signer == self.iss) {
-                if let Some(record) = &entry.record {
+                if let Some(record) = &entry.facts.record {
                     mine.entry((entry.facts.dimension.as_str(), record.as_str())).or_default().push(entry);
                 }
             }
@@ -386,10 +390,11 @@ impl Going<'_> {
                     plan.push(Planned::No);
                     continue;
                 }
-                // Then the Kernel's door, asked of the facts 4.6 would give the row, answers nothing.
-                let facts =
-                    facts_from("scores", family_of(&line.dimension), &payload(self.iss, &self.members(line, place)));
-                if let Some(word) = door(&facts.for_door(Some(&line.record))) {
+                // Then the Kernel's door, asked of the facts 4.6 would give the row, answers nothing. The row would
+                // be signed under the line's `record` (4.2), which is its payload's `record` too.
+                let would_be = payload(self.iss, &self.members(line, place));
+                let facts = facts_from("scores", family_of(&line.dimension), &line.record, &would_be);
+                if let Some(word) = door(&facts.for_door()) {
                     report.refuse_before_signing(word, &line.record);
                     return Ok(report);
                 }
@@ -429,7 +434,8 @@ impl Going<'_> {
             let cites = cites.ok_or(format!("the line of {:?} cites a line that has no row", line.record))?;
             let members =
                 Members { cites: (!cites.is_empty()).then_some(cites), prev: *prev, ..self.members(line, place) };
-            let row = Rc::new(sign("scores", family_of(&line.dimension), self.iss, &members));
+            // 4.2: the row's `sub` is the line's `record`, the record's id as text.
+            let row = Rc::new(sign("scores", family_of(&line.dimension), self.iss, &line.record, &members));
             if let Some(rule) = self.options.door.iter().find(|rule| rule.record == line.record) {
                 // the put is not made: the door answers as the rule says, and the pass stops here. A `Row` with
                 // another id than the statement's is among the other answers (4.4, step 5)
@@ -586,9 +592,10 @@ pub fn round(node: &mut Node, t: u64, options: &Options, schema: &Schema) -> Res
 
     // What the report keeps of the round. `gone` is null where a store did not reach step 4 of its pass.
     let gone = planned.iter().all(|reached| *reached).then(|| {
+        // an ending row always has a `record`, its `sub`, an empty one too (4.6): it is listed under it
         let own = module.held.entries().filter(|e| e.row.signer == iss);
         let keys: BTreeSet<(String, String)> =
-            own.filter_map(|e| Some((e.facts.dimension.clone(), e.record.clone()?))).collect();
+            own.filter_map(|e| Some((e.facts.dimension.clone(), e.facts.record.clone()?))).collect();
         keys.into_iter().filter(|key| !lines.contains(key)).collect::<Vec<_>>()
     });
     let mut wanted_text = String::new();

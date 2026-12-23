@@ -241,8 +241,11 @@ class Script:
         call["rows"] = rows
         return self._add(call)
 
-    def sign(self, seed, to, kind, family, row, known=None):
+    def sign(self, seed, to, kind, family, row, known=None, sub=None):
+        """A row signed by hand. Its sub is its record where none is given, and a row with no record is given one."""
         call = {"sign": seed, "to": list(to), "type": kind, "family": family, "row": row}
+        if sub is not None:
+            call["sub"] = sub
         if known is not None:
             call["known"] = known
         return self._add(call)
@@ -540,13 +543,14 @@ def scripts(out):
     five = Home(out, "five")
     five.store("s", [st("s.%s" % x) for x in "abcde"])
     five.make()
-    s = Script("ends and splits", "A withdraws and a recants, each with its target alone, a supersedes, and a second head, each "
-               "signed by hand with the node's own key: reported, and nothing signed but after the supersedes, which the next "
-               "round follows.", [node("a", A, home="five")])
+    s = Script("ends and splits", "A withdraws and a recants, each with its target alone and its target's sub, a supersedes, "
+               "and a second head, each signed by hand with the node's own key: reported, and nothing signed but after the "
+               "supersedes, which the next round follows.", [node("a", A, home="five")])
     s.start("a", cfg("s"))
     r = s.round("a", T0)
-    withdrawn = s.sign(A, ["a"], "withdraws", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "self", "target": [r, 0]})
-    s.sign(A, ["a"], "recants", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "self", "target": [r, 1]})
+    withdrawn = s.sign(A, ["a"], "withdraws", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "self", "target": [r, 0]},
+                       sub="s.a")
+    s.sign(A, ["a"], "recants", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "self", "target": [r, 1]}, sub="s.b")
     s.sign(A, ["a"], "supersedes", "study:statement", full("s.c", [five.record("s", "s.c")], T0 + 10, target=[r, 2]))
     second = s.sign(A, ["a"], "scores", "study:statement", full("s.d", [five.record("s", "s.d")], T0 + 10))
     s.round("a", T0 + 1000)
@@ -800,7 +804,8 @@ def scripts(out):
     r = s.round("a", T0)
     at = lambda i: [r, order.index(i)]
     s.sign(A, ["a"], "scores", "study:statement", full("f.a", [second.record("p", "f.a")], T0 + 10, "species", prev=at("f.a")))
-    s.sign(A, ["a"], "withdraws", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "federation", "target": at("s.a")})
+    s.sign(A, ["a"], "withdraws", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "federation", "target": at("s.a")},
+           sub="s.a")
     s.sign(LOOSE, ["a"], "scores", "study:statement", full("x.species", [sha(b"at species\n")], T0 + 10, "species"))
     s.sign(LOOSE, ["a"], "scores", "study:link", full("x.biosphere", [sha(b"at biosphere\n")], T0 + 10, "biosphere", dimension=LINK))
     s.round("a", T0 + 1000)
@@ -832,9 +837,10 @@ def scripts(out):
     s.start("a", cfg(fed("s"), blobs=["blobs"]))
     s.round("a", T0)
     plain = lambda i: full(i, [d1], T0 + 10, "federation")
-    unread = [s.sign(LOOSE, ["a"], "scores", "study:statement", row) for row in [
-        without(plain("k.score"), "score"), without(plain("k.record"), "record"), plain(""), plain(two_bytes),
-        without(plain("k.dimension"), "dimension"), without(plain("k.evidence"), "evidence_refs")]]
+    unread = [s.sign(LOOSE, ["a"], "scores", "study:statement", row, sub=sub) for row, sub in [
+        (without(plain("k.score"), "score"), None), (without(plain("k.record"), "record"), "k.record"), (plain(""), None),
+        (plain(two_bytes), None), (without(plain("k.dimension"), "dimension"), None),
+        (without(plain("k.evidence"), "evidence_refs"), None)]]
     unread.append(s.sign(LOOSE, ["a"], "delegates_to", "study:statement", plain("k.type")))
     spec = s.sign(LOOSE, ["a"], "scores", "study:statement", without(plain("k.spec"), "spec"))
     s.refresh("a")
@@ -917,14 +923,16 @@ def scripts(out):
     turned = rec(link("l.ab", "s.b", "s.a"))
     s.start("a", cfg("s"))
     r = s.round("a", T0)
-    s.sign(A, ["a"], "withdraws", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "self", "target": [r, order.index("s.a")]})
+    s.sign(A, ["a"], "withdraws", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "self", "target": [r, order.index("s.a")]},
+           sub="s.a")
     s.round("a", T0 + 1000)
     s.edit("a", "s", put=[turned], rows=True)
     s.round("a", T0 + 2000)
     s.read("a")
     s.start("b", cfg("upper", "ground"))
     r = s.round("b", T0)
-    s.sign(B, ["b"], "withdraws", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "self", "target": [r, across.index("s.a")]})
+    s.sign(B, ["b"], "withdraws", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "self", "target": [r, across.index("s.a")]},
+           sub="s.a")
     s.edit("b", "upper", put=[turned], rows=True)
     s.round("b", T0 + 1000)
     s.read("b")
@@ -1082,6 +1090,72 @@ def scripts(out):
     s.round("a", T0 + 1000, lines=lines("s2", line("q.a", STATEMENT, [door3.record("s2", "q.a")], cites=["p.a"])))
     s.read("a")
 
+    # ---- another sub
+    s = Script("another sub", "Rows of a second key signed by hand at federation under a sub that is not their record: the "
+               "signer's name, as the build before the mend of 2026-12-23 had it, another record's id, and an empty one; and a "
+               "supersedes of a row that is read, under the signer's name. Each is held, and none is read or served. The row "
+               "the supersedes names stays the record's one head.", [node("a", A, home="one")])
+    s.start("a", cfg(fed("s"), blobs=["blobs"]))
+    s.round("a", T0)
+    plain = lambda i: full(i, [d1], T0 + 10, "federation")
+    good = s.sign(LOOSE, ["a"], "scores", "study:statement", plain("q.good"))
+    unread = [s.sign(LOOSE, ["a"], "scores", "study:statement", plain(i), sub=sub)
+              for i, sub in [("q.signer", iss(LOOSE)), ("q.other", "q.elsewhere"), ("q.empty", "")]]
+    unread.append(s.sign(LOOSE, ["a"], "supersedes", "study:statement",
+                         full("q.good", [d2], T0 + 20, "federation", target=[good, 0]), sub=iss(LOOSE)))
+    s.refresh("a")
+    s.read("a")
+    s.read("a", "commons")
+    s.get("a", "/study/v1/status")
+    s.records("a", LOOSE)
+    for i in ["q.good", "q.signer", "q.other", "q.elsewhere", "q.empty"]:
+        s.record("a", LOOSE, i)
+    for c in [good] + unread:
+        s.row("a", [c, 0])
+
+    # ---- an end under another sub
+    order = five.order("s")
+    s = Script("an end under another sub", "Ending rows of the node's own key signed by hand whose sub is not their target's. A "
+               "withdraws under the signer's name, as the build before the mend had it: the record it names is not ended, and "
+               "the read has an end for a record with that name for its id. A recants under the id of another record of the "
+               "store: the record it names is not ended, and that other record is split. A withdraws under an empty sub: held, "
+               "and not read. A recants under its target's sub ends the record.", [node("a", A, home="five")])
+    s.start("a", cfg("s"))
+    r = s.round("a", T0)
+    end = lambda i: {"asserted_at": T0 + 10, "cohort_scope": "self", "target": [r, order.index(i)]}
+    s.sign(A, ["a"], "withdraws", "study:statement", end("s.a"), sub=iss(A))
+    s.sign(A, ["a"], "recants", "study:statement", end("s.b"), sub="s.c")
+    s.sign(A, ["a"], "withdraws", "study:statement", end("s.d"), sub="")
+    s.sign(A, ["a"], "recants", "study:statement", end("s.e"), sub="s.e")
+    s.round("a", T0 + 1000)
+    s.read("a")
+    s.get("a", "/study/v1/status")
+
+    # ---- an own row under another sub
+    s = Script("an own row under another sub", "A row of the node's own key for a line's record, signed by hand under the "
+               "signer's name before the module's first round, as the build before the mend signed it. It says what the line "
+               "says. The line is unsettled, and nothing is signed for it. The store's other line is signed.",
+               [node("a", A, home="pair")])
+    s.start("a", cfg("s"))
+    s.sign(A, ["a"], "scores", "study:statement", full("s.a", [pair.record("s", "s.a")], T0), sub=iss(A))
+    s.round("a", T0 + 1000)
+    s.read("a")
+    s.round("a", T0 + 2000)
+
+    # ---- an end that waits
+    s = Script("an end that waits", "A withdraws of the node's own key, signed by hand under a line's record, that names a row "
+               "the node does not hold. It is held and not concluded: the line is unsettled, and nothing is signed for it. "
+               "Once the row it names is held, it is the record's end.", [node("a", A, home="pair")])
+    s.start("a", cfg("s"))
+    r = s.round("a", T0)
+    x = s.sign(A, [], "scores", "study:statement", full("s.a", [pair.record("s", "s.a")], T0 + 10, prev=[r, 0]))
+    s.sign(A, ["a"], "withdraws", "study:statement", {"asserted_at": T0 + 20, "cohort_scope": "self", "target": [x, 0]}, sub="s.a")
+    s.round("a", T0 + 1000)
+    s.read("a")
+    s.put("a", [x, 0])
+    s.round("a", T0 + 2000)
+    s.read("a")
+
 
 def main(a):
     out = ROOT / "rust" / "node" / "pins"
@@ -1093,6 +1167,10 @@ def main(a):
     if (out / "stores").exists():
         shutil.rmtree(out / "stores")
     scripts(out)
+    for script in SCRIPTS:
+        for call in script["calls"]:
+            if "sign" in call and "sub" not in call and not isinstance(call["row"].get("record"), str):
+                raise SystemExit("%s: a row signed by hand has neither a sub nor a record" % script["name"])
     used = sorted({k for s in SCRIPTS for n in s["nodes"] for k in (n["key"], n["owner"]) if k is not None}
                   | {c["sign"] for s in SCRIPTS for c in s["calls"] if "sign" in c})
     doc = {"spec": PINS, "keys": {str(k): iss(k) for k in used}, "scripts": SCRIPTS}

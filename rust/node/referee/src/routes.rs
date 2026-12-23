@@ -166,7 +166,7 @@ fn record(held: &Held, key: &Key, answer: &Answer<Id>, whole: bool) -> Json {
                 let entry = held.entry(id);
                 Json::obj([
                     ("dimension", Json::text_or_null(entry.map(|e| e.facts.dimension.as_str()))),
-                    ("record", Json::text_or_null(entry.and_then(|e| e.record.as_deref()))),
+                    ("record", Json::text_or_null(entry.and_then(|e| e.facts.record.as_deref()))),
                     ("row", Json::text(&hex(id))),
                     ("signer", Json::text_or_null(entry.map(|e| e.row.signer.as_str()))),
                 ])

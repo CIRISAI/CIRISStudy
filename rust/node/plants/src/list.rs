@@ -43,20 +43,24 @@ pub const PLANTS: &[Plant] = &[
         old: r#"let digests = line.evidence.iter().map(|d| Value::Array(vec![Value::Nint(15), Value::Bytes(d.to_vec())]));"#,
         new: r#"let digests = line.evidence.iter().map(|d| Value::Array(vec![Value::Nint(43), Value::Bytes(d.to_vec())]));"# },
     Plant { name: "kid_is_nothing", covers: "4.2 kid", file: "pass.rs",
-        old: r#"draft_row(&round.kid, round.iss, round.iss, "scores", line.family(), payload)"#,
-        new: r#"draft_row(&[0u8; 32], round.iss, round.iss, "scores", line.family(), payload)"# },
+        old: r#"draft_row(&round.kid, round.iss, &line.record, "scores", line.family(), payload)"#,
+        new: r#"draft_row(&[0u8; 32], round.iss, &line.record, "scores", line.family(), payload)"# },
     Plant { name: "iss_is_the_kid_in_hex", covers: "4.2 iss", file: "pass.rs",
-        old: r#"draft_row(&round.kid, round.iss, round.iss, "scores", line.family(), payload)"#,
-        new: r#"draft_row(&round.kid, &json::hex(&round.kid), round.iss, "scores", line.family(), payload)"# },
-    Plant { name: "sub_is_the_record", covers: "4.2 sub", file: "pass.rs",
-        old: r#"draft_row(&round.kid, round.iss, round.iss, "scores", line.family(), payload)"#,
-        new: r#"draft_row(&round.kid, round.iss, &line.record, "scores", line.family(), payload)"# },
+        old: r#"draft_row(&round.kid, round.iss, &line.record, "scores", line.family(), payload)"#,
+        new: r#"draft_row(&round.kid, &json::hex(&round.kid), &line.record, "scores", line.family(), payload)"# },
+    // The build before the mend of 2026-12-23: a row under its signer's name.
+    Plant { name: "sub_is_the_signer", covers: "4.2 sub", file: "pass.rs",
+        old: r#"draft_row(&round.kid, round.iss, &line.record, "scores", line.family(), payload)"#,
+        new: r#"draft_row(&round.kid, round.iss, round.iss, "scores", line.family(), payload)"# },
+    Plant { name: "sub_is_the_dimension", covers: "4.2 sub", file: "pass.rs",
+        old: r#"draft_row(&round.kid, round.iss, &line.record, "scores", line.family(), payload)"#,
+        new: r#"draft_row(&round.kid, round.iss, &line.dimension, "scores", line.family(), payload)"# },
     Plant { name: "row_type_is_another", covers: "4.2 row type", file: "pass.rs",
-        old: r#"draft_row(&round.kid, round.iss, round.iss, "scores", line.family(), payload)"#,
-        new: r#"draft_row(&round.kid, round.iss, round.iss, "delegates_to", line.family(), payload)"# },
+        old: r#"draft_row(&round.kid, round.iss, &line.record, "scores", line.family(), payload)"#,
+        new: r#"draft_row(&round.kid, round.iss, &line.record, "delegates_to", line.family(), payload)"# },
     Plant { name: "family_keeps_its_v1", covers: "4.2 family", file: "pass.rs",
-        old: r#"draft_row(&round.kid, round.iss, round.iss, "scores", line.family(), payload)"#,
-        new: r#"draft_row(&round.kid, round.iss, round.iss, "scores", &line.dimension, payload)"# },
+        old: r#"draft_row(&round.kid, round.iss, &line.record, "scores", line.family(), payload)"#,
+        new: r#"draft_row(&round.kid, round.iss, &line.record, "scores", &line.dimension, payload)"# },
     Plant { name: "family_cut_one_short", covers: "4.2 family", file: "row.rs",
         old: r#"self.dimension.strip_suffix(":v1").unwrap_or(&self.dimension)"#,
         new: r#"self.dimension.strip_suffix("v1").unwrap_or(&self.dimension)"# },
@@ -465,8 +469,11 @@ pub const PLANTS: &[Plant] = &[
         old: r#"signer: signer.to_owned(),"#,
         new: r#"signer: signer.to_lowercase(),"# },
     Plant { name: "every_row_is_of_the_type_scores", covers: "4.6 id, signer, family, row type", file: "row.rs",
-        old: r#"Entry::of(row.id, &row.signer, &row.family, &row.row_type, refs, row.payload.clone())"#,
-        new: r#"Entry::of(row.id, &row.signer, &row.family, "scores", refs, row.payload.clone())"# },
+        old: r#"Entry::of(row.id, &row.signer, &row.sub, &row.family, &row.row_type, refs, row.payload.clone())"#,
+        new: r#"Entry::of(row.id, &row.signer, &row.sub, &row.family, "scores", refs, row.payload.clone())"# },
+    Plant { name: "sub_is_taken_from_the_signer", covers: "4.6 sub", file: "row.rs",
+        old: r#"Entry::of(row.id, &row.signer, &row.sub, &row.family, &row.row_type, refs, row.payload.clone())"#,
+        new: r#"Entry::of(row.id, &row.signer, &row.signer, &row.family, &row.row_type, refs, row.payload.clone())"# },
     Plant { name: "names_leave_out_what_is_cited", covers: "4.6 the rows it names", file: "row.rs",
         old: r#"let refs = row.refs.iter().map(|n| (n.role.clone(), n.row)).collect();"#,
         new: r#"let refs = row.refs.iter().filter(|n| n.role != "also:cites").map(|n| (n.role.clone(), n.row)).collect();"# },
@@ -486,13 +493,15 @@ pub const PLANTS: &[Plant] = &[
         old: r#"let dimension = format!("{family}:v1");"#,
         new: r#"let dimension = family.to_owned();"# },
     Plant { name: "record_is_its_files_name_where_held", covers: "4.6 record", file: "row.rs",
-        old: r#"record: text_of(payload.as_ref(), "record"),"#,
-        new: r#"record: text_of(payload.as_ref(), "record").map(|record| format!("{record}.json")),"# },
+        old: r#"record: if states { stated } else { Some(sub.to_owned()) },"#,
+        new: r#"record: if states { stated.map(|record| format!("{record}.json")) } else { Some(sub.to_owned()) },"# },
     Plant { name: "wire_in_order_whatever_the_dimension", covers: "4.6 the wire is in order", file: "row.rs",
-        old: r#"            && FAMILIES.contains(&family)
-            && (!states || text_of(payload.as_ref(), "dimension").as_deref() == Some(dimension.as_str()));"#,
-        new: r#"            && FAMILIES.contains(&family)
-            && (!states || !dimension.is_empty());"# },
+        old: r#"                || (text_of(payload.as_ref(), "dimension").as_deref() == Some(dimension.as_str())"#,
+        new: r#"                || (!dimension.is_empty()"# },
+    // The build before the mend of 2026-12-23 asked nothing of a row's `sub`.
+    Plant { name: "wire_in_order_whatever_the_sub", covers: "4.6 the wire is in order", file: "row.rs",
+        old: r#"                    && stated.as_deref().is_none_or(|record| record == sub)));"#,
+        new: r#"                    && stated.as_deref().is_none_or(|_| true)));"# },
     Plant { name: "score_not_divided", covers: "4.6 score", file: "row.rs",
         old: r#"Some(s) if s % 1_000_000 == 0 => s / 1_000_000,"#,
         new: r#"Some(s) if s % 1_000_000 == 0 => s,"# },
@@ -519,15 +528,48 @@ pub const PLANTS: &[Plant] = &[
     Plant { name: "concluded_whatever_the_store_says", covers: "4.6 concluded by the store", file: "read.rs",
         old: r#"entry.concluded = matches!(row_concluded(dir, id).await, Ok(true));"#,
         new: r#"entry.concluded = true;"# },
-    Plant { name: "ending_row_has_no_record", covers: "4.6 the record of an ending row", file: "read.rs",
-        old: r#"            let record = entry
-                .own_record()
-                .or_else(|| entry.target().and_then(|t| self.entries.get(t)).and_then(|target| target.own_record()));"#,
-        new: r#"            let record = entry.own_record();"# },
-    Plant { name: "ending_rows_record_taken_only_when_a_row_is_signed", covers: "4.6 the record of an ending row", file: "read.rs",
-        old: r#"        self.take_records();
-        Ok(())"#,
-        new: r#"        Ok(())"# },
+    Plant { name: "ending_row_has_no_record", covers: "4.6 the record of an ending row", file: "row.rs",
+        old: r#"record: if states { stated } else { Some(sub.to_owned()) },"#,
+        new: r#"record: stated,"# },
+    Plant { name: "ending_row_is_read_under_its_signers_name", covers: "4.6 the record of an ending row", file: "row.rs",
+        old: r#"record: if states { stated } else { Some(sub.to_owned()) },"#,
+        new: r#"record: if states { stated } else { Some(signer.to_owned()) },"# },
+    Plant { name: "ending_row_with_an_empty_sub_has_no_record", covers: "4.6 the record of an ending row", file: "row.rs",
+        old: r#"record: if states { stated } else { Some(sub.to_owned()) },"#,
+        new: r#"record: if states { stated } else { (!sub.is_empty()).then(|| sub.to_owned()) },"# },
+    // The build before the mend of 2026-12-23: an ending row's record is that of the row it names under `target`.
+    Plant { name: "ending_rows_record_is_its_targets", covers: "4.6 the record of an ending row", file: "read.rs",
+        old: r#"        self.unread = unread;"#,
+        new: r#"        self.unread = unread;
+        let theirs: Vec<(RowId, Option<String>)> = self
+            .entries
+            .values()
+            .filter(|e| matches!(e.act, k5::study::Act::Recants | k5::study::Act::Withdraws))
+            .map(|e| {
+                let target = e.refs.iter().find(|(role, _)| role == "target").and_then(|(_, row)| self.entries.get(row));
+                (e.id, target.and_then(|target| target.record.clone()))
+            })
+            .collect();
+        for (id, record) in theirs {
+            if let Some(entry) = self.entries.get_mut(&id) {
+                Arc::make_mut(entry).record = record;
+            }
+        }"# },
+    Plant { name: "ending_row_has_a_record_only_once_its_target_is_held", covers: "4.6 the record of an ending row", file: "read.rs",
+        old: r#"        self.unread = unread;"#,
+        new: r#"        self.unread = unread;
+        let lone: Vec<RowId> = self
+            .entries
+            .values()
+            .filter(|e| matches!(e.act, k5::study::Act::Recants | k5::study::Act::Withdraws))
+            .filter(|e| !e.refs.iter().any(|(role, row)| role == "target" && self.entries.contains_key(row)))
+            .map(|e| e.id)
+            .collect();
+        for id in lone {
+            if let Some(entry) = self.entries.get_mut(&id) {
+                Arc::make_mut(entry).record = None;
+            }
+        }"# },
     Plant { name: "presented_whatever_the_kernels_door_says", covers: "4.6 presented", file: "read.rs",
         old: r#"entries.values().filter(|e| e.presented()).map(|e| e.id).collect();"#,
         new: r#"entries.values().map(|e| e.id).collect();"# },
@@ -698,7 +740,7 @@ pub const PLANTS: &[Plant] = &[
         new: r#"members.insert("evidence".to_owned(), Json::List(digests.into_iter().skip(1).collect()));"# },
     Plant { name: "record_prev_of_a_supersedes_is_its_target", covers: "4.8 record: prev", file: "http.rs",
         old: r#"let prev = entry.and_then(|entry| entry.prev());"#,
-        new: r#"let prev = entry.and_then(|entry| entry.prev().or(entry.target()));"# },
+        new: r#"let prev = entry.and_then(|entry| entry.prev().or(entry.refs.iter().find(|(role, _)| role == "target").map(|(_, row)| row)));"# },
     Plant { name: "record_cites_every_row_named", covers: "4.8 record: cites", file: "http.rs",
         old: r#"entry.map(|entry| entry.cites().collect()).unwrap_or_default()"#,
         new: r#"entry.map(|entry| entry.names.iter().collect()).unwrap_or_default()"# },

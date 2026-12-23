@@ -641,8 +641,13 @@ impl World {
         let (kid, iss) = key.pen.clone().ok_or("a key that signs by hand has both halves")?;
         let payload = self.payload(&iss, &call["row"])?;
         let (kind, family) = (call["type"].as_str().ok_or("no type")?, call["family"].as_str().ok_or("no family")?);
+        // The row's `sub`: the one the call gives, and otherwise the row's `record` (`PINS_SHAPE.md`).
+        let sub = match call.get("sub") {
+            Some(given) => given.as_str().ok_or("sub is no text")?,
+            None => call["row"]["record"].as_str().ok_or("a row signed by hand has neither a sub nor a record")?,
+        };
         let draft =
-            draft_row(&kid, &iss, &iss, kind, family, &payload).map_err(|e| format!("the draft is refused: {e:?}"))?;
+            draft_row(&kid, &iss, sub, kind, family, &payload).map_err(|e| format!("the draft is refused: {e:?}"))?;
         let statement = key.engine.sign_draft(&draft).await.map_err(words)?;
         let id = RowId::of_statement(&statement).ok_or("a statement signed by hand is no row's")?;
         let payload = cbor::payload_of(&statement).ok_or("a statement signed by hand could not be read")?;

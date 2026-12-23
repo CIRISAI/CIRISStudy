@@ -43,8 +43,8 @@ pub struct Plant {
     pub new: &'static str,
 }
 
-/// Every part that the table of part 5 asks a plant for: 148.
-const PARTS: [&str; 148] = [
+/// Every part that the table of part 5 asks a plant for: 149.
+const PARTS: [&str; 149] = [
     // 4.2: the nine members; the five things given to `draft_row` beside the payload; and five of `refs`
     "4.2 refs",
     "4.2 spec",
@@ -120,8 +120,9 @@ const PARTS: [&str; 148] = [
     "4.5 the order of the sources",
     "4.5 the hash",
     "4.5 the hash when served",
-    // 4.6: the twelve facts; the record of an ending row; presented and the views; made, asked again
+    // 4.6: the thirteen facts; the record of an ending row; presented and the views; made, asked again
     "4.6 id, signer, family, row type",
+    "4.6 sub",
     "4.6 the rows it names",
     "4.6 act",
     "4.6 dimension",

@@ -90,8 +90,12 @@ home's own path, with every link resolved, in its place. In the three files of 4
 **`{"sign": SEED, "to": [NODE, ...]}`** A statement is signed by hand with the key SEED and put through the door of
 each node named, in order. `to` may be empty. It has:
 
-- `type` and `family`: the row type and the family given to `draft_row`. `kid`, `iss` and `sub` are the key's, as 4.2
-  gives them for a node's.
+- `type` and `family`: the row type and the family given to `draft_row`. `kid` and `iss` are the key's, as 4.2 gives
+  them for a node's.
+- `sub`: a text, the `sub` given to `draft_row`. It may be left out where `row` has a `record`, and the `sub` is then
+  that text. A call whose `row` has no `record` has a `sub`. Where a call has both, the `sub` given is the row's,
+  whatever its `record` is. Until the mend of 2026-12-23 a call had no such member, and the `sub` was the key's
+  `iss`.
 - `row`: the payload's members, as below.
 - `known`: true or false, and true where it is left out. Where true and the key is loose, the key's record is put
   through each node's door before the statement. A loose key's record is a `user`'s, from 0 and with no end.

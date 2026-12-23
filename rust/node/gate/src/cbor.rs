@@ -44,6 +44,11 @@ impl Cbor {
         self.map()?.iter().find(|(_, k, _)| k.text() == Some(name)).map(|(_, _, v)| v)
     }
 
+    /// The entry of a map whose name is this unsigned integer.
+    pub fn at(&self, label: u64) -> Option<&Cbor> {
+        self.map()?.iter().find(|(_, k, _)| *k == Cbor::Uint(label)).map(|(_, _, v)| v)
+    }
+
     /// The names of a map's entries, where each is a text.
     pub fn names(&self) -> Option<Vec<&str>> {
         self.map()?.iter().map(|(_, k, _)| k.text()).collect()
@@ -149,6 +154,19 @@ pub fn payload_of(statement: &[u8]) -> Option<Vec<u8>> {
     }
 }
 
+/// The `sub` of a signed statement. The first of the four parts of a COSE_Sign1 is its protected header, a map
+/// written as bytes. Under the label 15 that map holds the statement's claims, and claim 2 is the subject.
+pub fn sub_of(statement: &[u8]) -> Option<String> {
+    let whole = match read(statement)? {
+        Cbor::Tag(18, inner) => *inner,
+        other => other,
+    };
+    match whole.array()? {
+        [Cbor::Bytes(protected), _, _, _] => read(protected)?.at(15)?.at(2)?.text().map(str::to_owned),
+        _ => None,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -161,6 +179,16 @@ mod tests {
         assert_eq!(read(&[0x5f, 0xff]), None);
         assert_eq!(read(&[0x00, 0x00]), None);
         assert_eq!(read(&[0x2f]), Some(Cbor::Nint(15)));
+    }
+
+    #[test]
+    fn the_sub_of_a_statement() {
+        // [h'a10fa1026161', {}, h'', h'']: a protected header whose claims have 2 => "a".
+        let statement = [0x84, 0x46, 0xa1, 0x0f, 0xa1, 0x02, 0x61, b'a', 0xa0, 0x40, 0x40];
+        assert_eq!(sub_of(&statement), Some("a".to_owned()));
+        // The same with no claim 2, and with a subject that is no text.
+        assert_eq!(sub_of(&[0x84, 0x46, 0xa1, 0x0f, 0xa1, 0x01, 0x61, b'a', 0xa0, 0x40, 0x40]), None);
+        assert_eq!(sub_of(&[0x84, 0x45, 0xa1, 0x0f, 0xa1, 0x02, 0x01, 0xa0, 0x40, 0x40]), None);
     }
 
     #[test]

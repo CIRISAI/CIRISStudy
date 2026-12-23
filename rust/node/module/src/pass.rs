@@ -730,11 +730,12 @@ impl Module {
     }
 }
 
-/// One row signed and put: `draft_row`, the door's sign, the door's put. The put answers `Row` with the id of the
-/// statement signed, or the words of `study_door` are given: the error's own text, `pending`, or `other`.
+/// One row signed and put: `draft_row`, the door's sign, the door's put. The row's `sub` is the line's record, as
+/// CC 2.6.1.4 gives a study row's. The put answers `Row` with the id of the statement signed, or the words of
+/// `study_door` are given: the error's own text, `pending`, or `other`.
 async fn sign(round: &Round<'_>, line: &Line, payload: &Value) -> Result<RowId, String> {
     let draft =
-        draft_row(&round.kid, round.iss, round.iss, "scores", line.family(), payload).map_err(|e| e.to_string())?;
+        draft_row(&round.kid, round.iss, &line.record, "scores", line.family(), payload).map_err(|e| e.to_string())?;
     let statement = round.door.sign(&draft).await?;
     let signed = RowId::of_statement(&statement);
     match round.door.put(&statement).await? {

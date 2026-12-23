@@ -5,6 +5,8 @@
 //! `tests/ask_claims.rs`, and the room follows its `tests/blobs_gather_rooms.rs`. The owner and its two nodes are made
 //! with `Engine::with_signer`, `register_self_federation_key`, `owner_binding_draft` and `submit_owner_binding`. The run
 //! at `v63.4.0` had the first thirteen probes. `p14` to `p17` were added for the runs at `v63.4.1`, and `p18` and `p19` after them.
+//! `p20` was added on 2026-12-23, after the build: CC 2.6.1.4 says a study row's `sub` is the record's id, every probe
+//! above gives the signer, and `p20` gives the record's id.
 #![cfg(feature = "sqlite")]
 
 use ciris_keyring::MlDsa65SoftwareSigner;
@@ -1442,4 +1444,222 @@ async fn p19_listed_and_classical() {
             println!("TRIAL classical: owner_of its own federation id: {:?}", ciris_persist::ask::accord_root::owner_of(dir.as_ref(), &classical.federation_id().await, ciris_persist::ask::seats::Reader::Everyone).await.map(|o| format!("{o:?}").chars().take(40).collect::<String>()).map_err(|x| x.to_string()));
         }
     }
+}
+
+/// CC 2.6.1.4 says of a study row: "The CWT sub is the record's id as text." Every probe above gave the signer as `sub`.
+/// This one gives the record's id: the six rows of `p17` again, under the same signer; the row of `p02` and the two of
+/// `p04` that a second reader is held to; one payload under both subs; and what the draft and the door do with a `sub`
+/// that is empty, one of 130 bytes, and one that is not the row's `record`. Then the acts. CC 2.6.1.1 says: "A
+/// `withdraws` or a `recants` carries the family id of its target and no `dimension`, and its `sub` is its target's. A
+/// `supersedes` is a row of its own family and carries its own." Each is signed with its target's `sub` and with
+/// another, and the store is asked what it holds.
+#[tokio::test(flavor = "multi_thread")]
+async fn p20_sub_is_the_record() {
+    fn hex(b: &[u8]) -> String {
+        b.iter().map(|x| format!("{x:02x}")).collect()
+    }
+    /// One `scores` row signed under `sub` and put through the signer's own door: its id, and what the door said.
+    async fn one(p: &Party, sub: &str, family: &str, pl: &Value) -> (Option<RowId>, String) {
+        any(p, sub, "scores", family, pl).await
+    }
+    /// The same for a row of any type.
+    async fn any(p: &Party, sub: &str, row_type: &str, family: &str, pl: &Value) -> (Option<RowId>, String) {
+        let d = match draft_row(&p.pen.kid, &p.pen.iss, sub, row_type, family, pl) {
+            Ok(d) => d,
+            Err(e) => return (None, format!("the draft is refused: {e:?}")),
+        };
+        let st = p.engine.sign_draft(&d).await.expect("sign");
+        let id = RowId::of_statement(&st);
+        let door = match p.engine.put_edition2_statement(&st, None).await {
+            Ok(o) => format!("{o:?}").split(' ').next().unwrap_or("").to_string(),
+            Err(e) => format!("refused: {e}"),
+        };
+        let state = match p.engine.submit_voice(&st).await {
+            Ok(v) => format!("{v:?}").split(' ').next().unwrap_or("").to_string(),
+            Err(e) => format!("not read: {e}"),
+        };
+        (id, format!("the door: {door}; its state: {state}"))
+    }
+    fn id_of(id: &Option<RowId>) -> String {
+        id.as_ref().map(|i| hex(&i.0)).unwrap_or_else(|| "none".into())
+    }
+
+    // The six rows of p17, with the same signer, each under its own record's id.
+    let p = party(41, "sqlite::memory:", &["user"]).await;
+    p.engine.put_edition2_statement(&p.record, None).await.expect("record");
+    println!("TRIAL sub vector: the signer's iss and author: {}; each row's sub is its record", p.pen.iss);
+    let mut ids: Vec<[u8; 32]> = vec![];
+    for (name, blob) in [("trial.vector.a", &b"a"[..]), ("trial.vector.b", &b"b"[..]), ("trial.vector.c", &b"c"[..])] {
+        let pl = payload(&good(name, blob), &p.pen.iss);
+        let (id, said) = one(&p, name, "study:statement", &pl).await;
+        println!("TRIAL sub vector: {name}, study:statement: payload {}", hex(&ciris_verify_core::cde::encode(&pl)));
+        println!("TRIAL sub vector: {name}, study:statement: row id {}; {said}", id_of(&id));
+        ids.push(id.expect("an id").0);
+    }
+    let mut link = good("trial.vector.d", b"d1");
+    link.dimension = Some("study:link:v1".into());
+    link.score = Some(-1_000_000);
+    link.evidence = vec![b"d1".to_vec(), b"d2".to_vec()];
+    link.cites = vec![ids[0], ids[1], ids[2]];
+    let mut follows = good("trial.vector.a", b"a2");
+    follows.prev = Some(ids[0]);
+    follows.cites = vec![ids[1]];
+    follows.at = T0 + 1;
+    let mut alone = good("trial.vector.b", b"b2");
+    alone.prev = Some(ids[1]);
+    alone.at = T0 + 1;
+    for (label, record, family, r) in [
+        ("trial.vector.d", "trial.vector.d", "study:link", link),
+        ("trial.vector.a, the row that follows and cites one", "trial.vector.a", "study:statement", follows),
+        ("trial.vector.b, the row that follows and cites nothing", "trial.vector.b", "study:statement", alone),
+    ] {
+        let pl = payload(&r, &p.pen.iss);
+        let (id, said) = one(&p, record, family, &pl).await;
+        println!("TRIAL sub vector: {label}, {family}: payload {}", hex(&ciris_verify_core::cde::encode(&pl)));
+        println!("TRIAL sub vector: {label}, {family}: row id {}; {said}", id_of(&id));
+    }
+    println!("TRIAL sub vector: every row above has asserted_at {T0}, but the two that follow, which have {}", T0 + 1);
+    println!("TRIAL sub vector: a digest is the SHA-256 of the bytes a, b, c, d1, d2, a2 or b2; d cites a, b and c");
+
+    // One payload under both subs: two rows.
+    let pl = payload(&good("trial.sub.both", b"both"), &p.pen.iss);
+    let (as_signer, said_signer) = one(&p, &p.pen.iss, "study:statement", &pl).await;
+    let (as_record, said_record) = one(&p, "trial.sub.both", "study:statement", &pl).await;
+    println!("TRIAL sub: one payload, sub the signer: row id {}; {said_signer}", id_of(&as_signer));
+    println!("TRIAL sub: one payload, sub the record: row id {}; {said_record}", id_of(&as_record));
+    let dir = p.engine.federation_directory();
+    if let Some(id) = &as_record {
+        match load_row(dir.as_ref(), id).await {
+            Ok(Loaded::Row(row)) => {
+                let s = format!("{row:?}");
+                let at = s.find("sub: ").unwrap_or(0);
+                let end = s[at..].find(", ").map(|n| at + n).unwrap_or(s.len().min(at + 80));
+                println!("TRIAL sub: one payload, sub the record: load_row gives {}", &s[at..end]);
+            }
+            Ok(other) => println!("TRIAL sub: one payload, sub the record: load_row gives {other:?}"),
+            Err(e) => println!("TRIAL sub: one payload, sub the record: load_row refused: {e}"),
+        }
+    }
+
+    // A sub that is not the record's id.
+    let long: String = "\u{e9}".repeat(65);
+    for (what, sub, record) in [
+        ("an empty sub", String::new(), "trial.sub.empty".to_string()),
+        ("a sub of 130 bytes, the record the same text", long.clone(), long.clone()),
+        ("a sub of 130 bytes, the record another", long.clone(), "trial.sub.long".to_string()),
+        ("a sub that is another record's id", "trial.sub.elsewhere".to_string(), "trial.sub.other".to_string()),
+        ("a sub with a colon and a space", "trial: sub".to_string(), "trial: sub".to_string()),
+    ] {
+        let pl = payload(&good(&record, what.as_bytes()), &p.pen.iss);
+        let (id, said) = one(&p, &sub, "study:statement", &pl).await;
+        println!("TRIAL sub: {what}: row id {}; {said}", id_of(&id));
+    }
+
+    // The row of p02, and the two of p04, each under its record's id.
+    let q = party(11, "sqlite::memory:", &["user"]).await;
+    q.engine.put_edition2_statement(&q.record, None).await.expect("record");
+    let blob = br#"{"spec":"ciris/study/0","type":"statement","id":"trial.one"}"#;
+    let pl = payload(&good("trial.one", blob), &q.pen.iss);
+    let (id, said) = one(&q, "trial.one", "study:statement", &pl).await;
+    println!("TRIAL sub: the signer of p02 is {}", q.pen.iss);
+    println!("TRIAL sub: trial.one at self, as in p02: row id {}; {said}", id_of(&id));
+
+    let w = party(13, "sqlite::memory:", &["user"]).await;
+    w.engine.put_edition2_statement(&w.record, None).await.expect("record");
+    println!("TRIAL sub: the signer of p04 is {}", w.pen.iss);
+    let wdir = w.engine.federation_directory();
+    for (i, scope) in [(1, "self"), (2, "federation")] {
+        let record = format!("trial.place{i}");
+        let mut r = good(&record, format!("blob {i}").as_bytes());
+        r.scope = Some(scope.to_owned());
+        let pl = payload(&r, &w.pen.iss);
+        let (id, said) = one(&w, &record, "study:statement", &pl).await;
+        println!("TRIAL sub: {record} at {scope}, as in p04: row id {}; {said}", id_of(&id));
+        if let Some(id) = &id {
+            println!(
+                "TRIAL sub: {record} at {scope}: placement_of = {}; may_receive(a stranger) = {:?}",
+                placement_of(wdir.as_ref(), id).await.map(|pl| format!("{pl:?}")).unwrap_or_else(|e| format!("refused: {e}")),
+                may_receive(wdir.as_ref(), id, &"ed25519:stranger".to_string()).await.map_err(|e| e.to_string())
+            );
+        }
+    }
+
+    // The acts, on rows whose sub is their record.
+    let a = party(45, "sqlite::memory:", &["user"]).await;
+    a.engine.put_edition2_statement(&a.record, None).await.expect("record");
+    let adir = a.engine.federation_directory();
+    println!("TRIAL sub act: the signer is {}", a.pen.iss);
+    let names = ["trial.act.a", "trial.act.b", "trial.act.c", "trial.act.d", "trial.act.e", "trial.act.f", "trial.act.g", "trial.act.h"];
+    let mut targets: Vec<RowId> = vec![];
+    for name in names {
+        let pl = payload(&good(name, name.as_bytes()), &a.pen.iss);
+        let (id, said) = one(&a, name, "study:statement", &pl).await;
+        println!("TRIAL sub act: {name}, a plain row under its record: row id {}; {said}", id_of(&id));
+        targets.push(id.expect("an id"));
+    }
+    let base = |at: u64| vec![(t("asserted_at"), Value::Uint(at)), (t("author"), t(&a.pen.iss)), (t("cohort_scope"), t("self"))];
+    let target = |id: &RowId| (t("refs"), sorted_map(vec![(t("target"), row_ref(&id.0))]));
+    let iss = a.pen.iss.clone();
+    let mut acts: Vec<(String, &str, String, Value)> = vec![];
+    for (label, row_type, n, sub) in [
+        ("a withdraws of a, its sub its target's", "withdraws", 0usize, names[0].to_string()),
+        ("a withdraws of b, its sub the signer", "withdraws", 1, iss.clone()),
+        ("a recants of c, its sub its target's", "recants", 2, names[2].to_string()),
+        ("a recants of d, its sub the id of another record", "recants", 3, "trial.act.elsewhere".to_string()),
+    ] {
+        let mut m = base(T0 + 3);
+        m.push(target(&targets[n]));
+        acts.push((label.to_string(), row_type, sub, sorted_map(m)));
+    }
+    for (label, n, record, sub) in [
+        ("a supersedes of e that states e again, its sub its record", 4usize, names[4], names[4].to_string()),
+        ("a supersedes of f that states f again, its sub the signer", 5, names[5], iss.clone()),
+        ("a supersedes of g that states another record, its sub that record", 6, "trial.act.other", "trial.act.other".to_string()),
+    ] {
+        let mut r = good(record, b"again");
+        r.at = T0 + 5;
+        let Value::Map(mut m) = payload(&r, &a.pen.iss) else { panic!("a map") };
+        m.push(target(&targets[n]));
+        acts.push((label.to_string(), "supersedes", sub, sorted_map(m)));
+    }
+    for (label, row_type, sub, pl) in &acts {
+        let (id, said) = any(&a, sub, row_type, "study:statement", pl).await;
+        println!("TRIAL sub act: {label}: payload {}", hex(&ciris_verify_core::cde::encode(pl)));
+        println!("TRIAL sub act: {label}: row id {}; {said}", id_of(&id));
+        if let Some(id) = &id {
+            match load_row(adir.as_ref(), id).await {
+                Ok(Loaded::Row(r)) => println!(
+                    "TRIAL sub act: {label}: held as type {}, sub {:?}, under {:?}; concluded: {:?}",
+                    r.row_type,
+                    r.sub,
+                    r.refs.iter().map(|n| n.role.clone()).collect::<Vec<_>>(),
+                    ciris_persist::ask::seats::row_concluded(adir.as_ref(), id).await.map_err(|e| e.to_string())
+                ),
+                Ok(_) => println!("TRIAL sub act: {label}: load_row gives no row"),
+                Err(e) => println!("TRIAL sub act: {label}: load_row: {e}"),
+            }
+        }
+    }
+    // The engine's own draft of a withdrawal, given its target's sub.
+    let kid_hex = hex(&a.pen.kid);
+    match a.engine.statement_draft("withdraws", &serde_json::json!({}), &a.pen.iss, &kid_hex, names[7], T0 + 3, Some(&targets[7].hex())).await {
+        Ok(d) => {
+            let st = a.engine.sign_draft(&d).await.expect("sign");
+            let id = RowId::of_statement(&st).expect("an id");
+            let out = a.engine.put_edition2_statement(&st, None).await.map(|o| format!("{o:?}").split(' ').next().unwrap_or("").to_string()).map_err(|e| e.to_string());
+            println!("TRIAL sub act: the engine's own withdraws of h, given its target's sub: row id {}; the door: {out:?}", hex(&id.0));
+            if let Ok(Loaded::Row(r)) = load_row(adir.as_ref(), &id).await {
+                println!(
+                    "TRIAL sub act: the engine's own withdraws of h: type {}, family {}, sub {:?}, payload {}",
+                    r.row_type,
+                    r.family,
+                    r.sub,
+                    r.payload.as_ref().map(|v| hex(&ciris_verify_core::cde::encode(v))).unwrap_or_default()
+                );
+            }
+        }
+        Err(e) => println!("TRIAL sub act: the engine's own withdraws of h: the draft is refused: {e}"),
+    }
+    println!("TRIAL sub act: a plain row has asserted_at {T0}, a withdraws and a recants {}, a supersedes {}", T0 + 3, T0 + 5);
+    println!("TRIAL sub act: a plain row's digest is the SHA-256 of its record's id as bytes, and a supersedes has the one of the bytes again");
 }

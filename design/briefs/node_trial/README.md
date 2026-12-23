@@ -5,13 +5,15 @@ is the measured part of the basis of [`../NODE.md`](../NODE.md). It is no part o
 
 | file | what |
 |---|---|
-| `study_trial.rs` | the trial: 19 probes. Nothing is asserted. Every finding is a line that starts with `TRIAL` |
+| `study_trial.rs` | the trial: 20 probes. Nothing is asserted. Every finding is a line that starts with `TRIAL` |
 | `at_v63.4.0.txt` | the 240 lines one run printed at CIRISPersist `v63.4.0`: the first 13 probes, 2,000 rows in the cost probe |
 | `at_v63.4.0_15649.txt` | the 6 lines of the cost probe alone at `v63.4.0`, with as many rows as the stores hold |
 | `at_v63.4.1.txt` | the 274 lines one run printed at `v63.4.1`: all 17 probes, 2,000 rows in the two cost probes |
 | `at_v63.4.1_15649.txt` | the 7 lines of the two cost probes alone at `v63.4.1`, with as many rows as the stores hold |
 | `at_9832cee6.txt` | the 296 lines one run printed at CIRISPersist `9832cee6`, one commit after `v63.4.1`: all 19 probes |
-| `vectors.py` | 50 lines of Python with no CIRIS code: it makes the six rows of `p17` again from the words of the brief's 4.2 |
+| `at_v63.4.2.txt` | the 360 lines one run printed at `v63.4.2`: all 20 probes. The last 64 are `p20`'s |
+| `vectors.py` | 50 lines of Python with no CIRIS code: it makes the six rows of `p17` again from the words of the brief's 4.2 as they stood before the mend of 2026-12-23, with the signer for a row's `sub` |
+| `vectors_sub.py` | 98 lines of Python with no CIRIS code: it makes the 32 rows of `p20` again from the words of the brief's 4.2 as mended, with the record's id for a row's `sub` |
 | `seam.rs` | 74 lines that were compiled and never run: a crate outside CIRISServer that implements its `Adapter` |
 
 ## How it was run
@@ -43,6 +45,15 @@ The file grew twice, each time at its end, and nothing above the new probes chan
 - `p18` and `p19` were added when the build began: how a gate can sign a `withdraws`, a `recants` and a `supersedes` by
   hand, and what a store lists of a row whose signer's key record it does not hold. They were run at `9832cee6` only,
   and their 22 lines are the last of that file.
+- `p20` was added later the same day, after the build. CC 2.6.1.4 says a study row's `sub` is its record's id, and
+  CC 2.6.1.1 that a `withdraws` or a `recants` has its target's `sub`. Every probe above gives a row its signer for a
+  `sub`, as the brief then did. `p20` signs rows under the record's id, under the signer's name, under another
+  record's id, under an empty text and under one of 130 bytes: plain rows, the rows of `p02`, `p04` and `p17` again,
+  four ending rows, three `supersedes` and the store's own draft of a `withdraws`. It prints what the door answers and
+  what the store then holds for each. Nothing above it changed but the head comment. The whole file was built at
+  `v63.4.2` (`e43d5a782e6b9135dc3bbee946cfbdadaf2ba147`), in 4 m 06 s on what the earlier builds had left, and run once.
+  `p20` was also run alone, twice. One character of the file was changed after those runs, and the file was not built
+  again: the comment above `p20` gave the section of the sentence it quotes as CC 2.6.1.3, and it is CC 2.6.1.1.
 
 The files with 15,649 rows are the same program run with `TRIAL_ROWS=15649` and the cost probes named after the
 options: `p09` at `v63.4.0`, and `p09` and `p15` at `v63.4.1`, with the file of 16 probes. Each time, the store file was
@@ -65,6 +76,11 @@ change to the API". The file was built there and run, and the run kept is the on
 kept at `v63.4.1`, 25 of its first 274 lines differ: 5 in a time, and the same 20 in an id or a room's name. So the
 seventeen probes read the same there.
 
+CIRISPersist's `v63.4.2` has the files of `9832cee6`: `git diff --stat` between the two printed nothing. Against the
+run kept at `9832cee6`, 26 of the first 296 lines of the run at `v63.4.2` differ: 6 in a time, and the same 20 in an id
+or a room's name. So the nineteen probes read the same there. The 64 lines of `p20` are the same in its two runs alone
+and in the run of the whole file: every input of its rows is fixed, the clock included.
+
 The times at 15,649 rows are one run at each release. Each of the 14 is higher at `v63.4.0`, by 5% to 27%. That is one
 run on a shared machine and no finding.
 
@@ -78,6 +94,20 @@ It writes each payload in CBOR and takes each row's id as the brief's 4.2 says, 
 `hashlib`, and compares them with the lines `p17` printed. Run on 2026-12-23: 6 of 6, the payload's bytes and the row's
 id each time. The six cover a row that names nothing, a score of −1, two digests, three cites in order, `also` with
 `prev`, and `prev` alone. It does not check a signature, a placement other than `self`, or a comparison or a use.
+
+That file holds the brief to the rows as they were signed before the mend: `sub` is the signer. For the rows as mended:
+
+```
+python3 -I design/briefs/node_trial/vectors_sub.py design/briefs/node_trial/at_v63.4.2.txt
+```
+
+Run on 2026-12-23: 32 of 32 row ids, and for the 14 rows whose payload `p20` printed, the payload's bytes too. The 32
+are the six rows of `p17` under their records' ids, one payload under two `subs`, five rows under an odd `sub` (an
+empty one, two of 130 bytes, another record's id, and one with a colon and a space), the rows of `p02` and `p04`
+again, eight plain rows, and eight that end or replace one of those: four ending rows and three `supersedes` signed by
+hand, and the store's own draft of a `withdraws`. A row's id is taken
+over its `sub` with the rest, so one payload under two `subs` is two rows. It does not check a signature, a comparison
+or a use.
 
 ## The seam
 
@@ -119,5 +149,7 @@ guard nothing and are on no node.
 - No CIRISServer ran. The trial calls the engine a server holds, and `seam.rs` was compiled and never run.
 - The store was SQLite, in memory or in one file. PostgreSQL was not tried.
 - A private room was not tried, nor a row signed in a room by a node's key.
-- `supersedes` was not tried.
+- The store's own draft of a `supersedes` was not tried. `p18` and `p20` sign one by hand.
+- A store that holds a study row to its `sub` was not at hand: at `v63.4.2` the door takes a study row under any `sub`
+  (`p20`). What such a store would answer for the rows of `p20` is not known.
 - A row's placement, and whether the store concludes it, were timed with the store in memory only.

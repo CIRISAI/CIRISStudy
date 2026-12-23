@@ -235,7 +235,8 @@ impl Running<'_> {
         Ok(())
     }
 
-    /// `sign`: a statement signed by hand with a key, and put through the door of each node named.
+    /// `sign`: a statement signed by hand with a key, under the `sub` the call gives or the row's `record`, and put
+    /// through the door of each node named.
     fn sign(&mut self, call: &Value) -> Result<Rc<Row>, String> {
         let seed = member(call, "sign")?;
         let iss = self.iss_of(seed)?.to_string();
@@ -286,7 +287,14 @@ impl Running<'_> {
             prev: id_of("prev")?,
             target: id_of("target")?,
         };
-        let signed = Rc::new(sign(text(call, "type")?, text(call, "family")?, &iss, &members));
+        // The `sub` given to `draft_row`: the one the call gives, and where it gives none, the text of the row's
+        // `record`. A call whose row has no `record` has a `sub`: one with neither is an error of the script. Until
+        // the mend of 2026-12-23 a call had no such member, and the `sub` was the key's `iss`.
+        let sub = match call.get("sub") {
+            Some(given) => given.as_str().ok_or("sub is no text")?.to_string(),
+            None => members.record.clone().ok_or("a row signed by hand has no sub, and no record to take one from")?,
+        };
+        let signed = Rc::new(sign(text(call, "type")?, text(call, "family")?, &iss, &sub, &members));
         // a loose key's record is put through each node's door before the statement, unless the script says no
         let with_key = flag(call, "known", true)? && !self.bound.contains(&number(seed)?);
         for name in list(call, "to")? {
@@ -529,4 +537,93 @@ pub fn run(scripts: &[u8], stores: &Path) -> Result<(String, Counted), String> {
         };
     }
     Ok((line(&Json::obj([("scripts", Json::List(pins)), ("spec", Json::text(PINS))])), counted))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const ISS: &str = "the-key";
+    const STATED: &str = "\"asserted_at\":7,\"cohort_scope\":\"self\",\"dimension\":\"study:statement:v1\",\
+                          \"record\":\"a.b\",\"score\":1000000,\"spec\":\"ciris/study/0\"";
+
+    /// One script of one node with an empty home and these calls, run: the id and the payload of each row signed, as
+    /// the pins write them, or why the script could not be run.
+    fn signed(calls: &str) -> Result<Vec<(String, String)>, String> {
+        let scripts = format!(
+            "{{\"spec\":\"{PINS}\",\"keys\":{{\"1\":\"{ISS}\"}},\"scripts\":[{{\"name\":\"s\",\"about\":\"\",\
+             \"nodes\":[{{\"name\":\"a\",\"key\":1,\"owner\":null,\"home\":null}}],\"calls\":[{calls}]}}]}}"
+        );
+        let (pins, _) = run(scripts.as_bytes(), Path::new("no-stores"))?;
+        let pins = read(pins.as_bytes()).ok_or("the pins are not JSON")?;
+        let mut rows = Vec::new();
+        for script in list(&pins, "scripts")? {
+            for call in list(script, "calls")? {
+                for row in list(call, "signed")? {
+                    rows.push((text(row, "id")?.to_string(), text(row, "payload")?.to_string()));
+                }
+            }
+        }
+        Ok(rows)
+    }
+
+    /// A `sign` with the node's own key, in the statement family: the row type, what else the call has, and the
+    /// members of its `row`.
+    fn sign_call(row_type: &str, more_of_call: &str, row: &str) -> String {
+        format!(
+            "{{\"sign\":1,\"to\":[\"a\"],\"type\":\"{row_type}\",\"family\":\"study:statement\"{more_of_call},\
+             \"row\":{{{row}}}}}"
+        )
+    }
+
+    fn stated() -> Members {
+        Members {
+            spec: Some("ciris/study/0".into()),
+            score: Some(1_000_000),
+            record: Some("a.b".into()),
+            dimension: Some("study:statement:v1".into()),
+            asserted_at: Some(7),
+            cohort_scope: Some("self".into()),
+            ..Members::default()
+        }
+    }
+
+    #[test]
+    fn a_sign_has_the_sub_it_gives_or_its_record() {
+        // no `sub`: the text of the row's `record`
+        let own = signed(&sign_call("scores", "", STATED)).expect("signed");
+        let want = sign("scores", "study:statement", ISS, "a.b", &stated());
+        assert_eq!(own, [(hex(&want.id), hex(&want.bytes))]);
+        // a `sub` given: that one, whatever it is, and the payload is the same bytes
+        for sub in [ISS, "a.c", "", "a.b"] {
+            let given = signed(&sign_call("scores", &format!(",\"sub\":\"{sub}\""), STATED)).expect("signed");
+            let want = sign("scores", "study:statement", ISS, sub, &stated());
+            assert_eq!(given, [(hex(&want.id), hex(&want.bytes))], "{sub:?}");
+            assert_eq!(given[0].1, own[0].1, "{sub:?}");
+            assert_eq!(given[0].0 == own[0].0, sub == "a.b", "{sub:?}");
+        }
+    }
+
+    #[test]
+    fn a_sign_whose_row_has_no_record_has_a_sub() {
+        let ends = "\"asserted_at\":9,\"cohort_scope\":\"self\",\"target\":[0,0]";
+        let first = sign_call("scores", "", STATED);
+        let both = format!("{first},{}", sign_call("withdraws", ",\"sub\":\"a.b\"", ends));
+        let rows = signed(&both).expect("signed");
+        let target = sign("scores", "study:statement", ISS, "a.b", &stated());
+        let members = Members {
+            asserted_at: Some(9),
+            cohort_scope: Some("self".into()),
+            target: Some(target.id),
+            ..Members::default()
+        };
+        let want = sign("withdraws", "study:statement", ISS, "a.b", &members);
+        assert_eq!(rows[1], (hex(&want.id), hex(&want.bytes)));
+        // with neither, the script is in error, and so it is where `sub` is no text
+        let neither = format!("{first},{}", sign_call("withdraws", "", ends));
+        let why = signed(&neither).expect_err("no sub and no record");
+        assert!(why.contains("call 1") && why.contains("no sub"), "{why}");
+        let no_text = signed(&sign_call("scores", ",\"sub\":5", STATED)).expect_err("a sub that is a number");
+        assert!(no_text.contains("sub is no text"), "{no_text}");
+    }
 }

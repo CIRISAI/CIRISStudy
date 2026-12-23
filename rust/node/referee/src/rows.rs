@@ -3,6 +3,11 @@
 //! `design/briefs/NODE.md`, 4.2 for the payload and the id, and 4.6 for the facts. A row a script signs by hand has
 //! the members `rust/node/pins/PINS_SHAPE.md` lists under "sign", and is written by the same rules. No signature is
 //! made: the pins hold a row's id and its payload, and not its statement (4.12).
+//!
+//! A row's `sub` is the id of its record (CC 2.6.1.4), and since the mend of 2026-12-23 (4.14) it is no longer the
+//! signer. A row the module signs for a line has the line's `record` for it, and a row a script signs by hand has
+//! the `sub` the script gives. The `sub` is no member of the payload. It is in what a row's id is the digest of, so
+//! one payload under two `subs` is two rows.
 
 use crate::cbor::{encode, Value};
 use crate::hash::{sha256, Hash};
@@ -96,7 +101,8 @@ pub fn payload(author: &str, m: &Members) -> Value {
 /// A row's id: the SHA-256 of the encoding of `["CEG-row/2", row type, family, sub, author, payload]`, the payload
 /// as a byte string.
 pub fn row_id(row_type: &str, family: &str, sub: &str, author: &str, payload: &[u8]) -> Id {
-    // 4.2: a row a script signs by hand with another type has that type where `scores` is written.
+    // 4.2: a row a script signs by hand with another type has that type where `scores` is written, and the `sub`
+    // the script gives it.
     let named = Value::Array(vec![
         Value::text("CEG-row/2"),
         Value::text(row_type),
@@ -114,8 +120,10 @@ pub struct Row {
     pub id: Id,
     pub row_type: String,
     pub family: String,
-    /// The signer's `iss`, which is also the row's `sub` and its `author`.
+    /// The signer's `iss`, which is also the payload's `author`.
     pub signer: String,
+    /// The `sub` the row was signed under. A store's reader gives it back as it was given (4.6).
+    pub sub: String,
     pub payload: Value,
     /// The payload's encoding.
     pub bytes: Vec<u8>,
@@ -123,9 +131,10 @@ pub struct Row {
     pub names: Vec<(Role, Id)>,
 }
 
-/// A row drafted for a key and signed: the row type, the family, and the members of its payload. `kid`, `iss` and
-/// `sub` are the key's, and `author` is its `iss`.
-pub fn sign(row_type: &str, family: &str, iss: &str, m: &Members) -> Row {
+/// A row drafted for a key and signed: the row type, the family, the `sub`, and the members of its payload. `kid`
+/// and `iss` are the key's, and `author` is its `iss`. The `sub` is the one given: the line's `record` for a row the
+/// module signs (4.2), and what the script gives for a row signed by hand.
+pub fn sign(row_type: &str, family: &str, iss: &str, sub: &str, m: &Members) -> Row {
     let payload = payload(iss, m);
     let bytes = encode(&payload);
     let mut cites: Vec<Id> = m.cites.clone().unwrap_or_default();
@@ -134,10 +143,11 @@ pub fn sign(row_type: &str, family: &str, iss: &str, m: &Members) -> Row {
     names.extend(m.prev.map(|id| (Role::Prev, id)));
     names.extend(m.target.map(|id| (Role::Target, id)));
     Row {
-        id: row_id(row_type, family, iss, iss, &bytes),
+        id: row_id(row_type, family, sub, iss, &bytes),
         row_type: row_type.to_string(),
         family: family.to_string(),
         signer: iss.to_string(),
+        sub: sub.to_string(),
         payload,
         bytes,
         names,
@@ -173,8 +183,8 @@ impl Row {
     }
 }
 
-/// What 4.6 says of a held row, from the row alone. Its `record` is not here: an ending row takes it from the row it
-/// names.
+/// What 4.6 says of a held row. Every fact is from the row alone: its type, its family, its `sub` and its payload.
+/// None is taken from another row.
 #[derive(Clone, Debug)]
 pub struct Facts {
     /// `scores` is plain, and `supersedes`, `recants` and `withdraws` are themselves. None for any other type: the
@@ -182,8 +192,12 @@ pub struct Facts {
     pub act: Option<Act>,
     /// The family and `:v1`.
     pub dimension: String,
-    /// The family is one of the four, and for a plain row or a `supersedes` the payload's `dimension` is the family
-    /// and `:v1`.
+    /// For a plain row or a `supersedes`, the payload's `record` where it is a text, and otherwise none. For a
+    /// `recants` or a `withdraws`, the row's `sub`, whatever text it is, an empty one too: such a row always has a
+    /// `record`, and nothing is taken from the row it names.
+    pub record: Option<String>,
+    /// The family is one of the four; and for a plain row or a `supersedes`, the payload's `dimension` is the family
+    /// and `:v1`, and where the payload's `record` is a text the row's `sub` is that text.
     pub wire_ok: bool,
     /// The payload's `score` divided by 1,000,000 where that is exact, and otherwise 0. None where it is absent.
     pub score: Option<i64>,
@@ -194,12 +208,12 @@ pub struct Facts {
 }
 
 pub fn facts(row: &Row) -> Facts {
-    facts_from(&row.row_type, &row.family, &row.payload)
+    facts_from(&row.row_type, &row.family, &row.sub, &row.payload)
 }
 
-/// The same facts from a row type, a family and a payload: a round asks the Kernel's door of the facts a row would
-/// have before the row is signed (4.4, step 4 of a pass).
-pub fn facts_from(row_type: &str, family: &str, payload: &Value) -> Facts {
+/// The same facts from a row type, a family, a `sub` and a payload: a round asks the Kernel's door of the facts a
+/// row would have before the row is signed (4.4, step 4 of a pass).
+pub fn facts_from(row_type: &str, family: &str, sub: &str, payload: &Value) -> Facts {
     let text_of = |name: &str| payload.get(name).and_then(Value::as_text);
     let act = match row_type {
         "scores" => Some(Act::Plain),
@@ -209,8 +223,24 @@ pub fn facts_from(row_type: &str, family: &str, payload: &Value) -> Facts {
         _ => None,
     };
     let dimension = format!("{family}{LEAF}");
-    let said = matches!(act, Some(Act::Recants | Act::Withdraws)) || text_of("dimension") == Some(dimension.as_str());
-    let wire_ok = act.is_some() && FAMILIES.contains(&family) && said;
+    let ends = act.is_some_and(Act::ends);
+    let record = if ends {
+        // the row's `sub`, whatever text it is. A `record` of its own in the payload is not read: the node's door
+        // refuses an ending row that has one (4.6), and no script signs one.
+        Some(sub.to_string())
+    } else {
+        // CHOICE: 4.6 gives the `record` of a row of each of the four types, and says nothing of a row of another
+        // type. Such a row is read here as a plain row is: the payload's `record` where it is a text. So it was
+        // before the mend, and 4.14 lists no change to it. The other reading gives such a row no `record`: a line
+        // whose record it carries, under the node's own key, would then be signed and not reported unsettled, and
+        // `gone` would not list it. Its wire is not in order under either, so it is never read. The one such row a
+        // script signs is a loose key's, and no pin shows its `record`.
+        text_of("record").map(str::to_string)
+    };
+    // For a plain row or a `supersedes`: the payload says its family, and where it says a record, the row is signed
+    // under that record's id (CC 2.6.1.4). Where the payload's `record` is no text, nothing is asked of the `sub`.
+    let said = text_of("dimension") == Some(dimension.as_str()) && text_of("record").is_none_or(|said| said == sub);
+    let wire_ok = act.is_some() && FAMILIES.contains(&family) && (ends || said);
     // CHOICE: a `score` that is there and is no integer is 0, as one that a million does not divide is. No script
     // signs such a row.
     let score = payload.get("score").map(|v| match v.as_int() {
@@ -219,19 +249,19 @@ pub fn facts_from(row_type: &str, family: &str, payload: &Value) -> Facts {
     });
     let evidence = payload.get("evidence_refs").and_then(Value::as_array).map_or(0, <[Value]>::len);
     let scope = text_of("cohort_scope").map(str::to_string);
-    Facts { act, dimension, wire_ok, score, evidence, scope }
+    Facts { act, dimension, record, wire_ok, score, evidence, scope }
 }
 
 impl Facts {
-    /// The facts the Kernel's door is asked of, with the row's `record`.
-    pub fn for_door<'a>(&'a self, record: Option<&str>) -> DoorFacts<'a> {
+    /// The facts the Kernel's door is asked of. The length of `record` is its bytes, or none where there is none.
+    pub fn for_door(&self) -> DoorFacts<'_> {
         DoorFacts {
             wire_ok: self.wire_ok,
             dimension: &self.dimension,
             // a type that is no act has a wire that is not in order, and the door reads nothing more of it
             act: self.act.unwrap_or(Act::Plain),
             score: self.score,
-            record_len: record.map(str::len),
+            record_len: self.record.as_deref().map(str::len),
             evidence: self.evidence,
         }
     }
@@ -266,7 +296,7 @@ mod tests {
         let table =
             ["refs", "spec", "score", "author", "record", "dimension", "asserted_at", "cohort_scope", "evidence_refs"];
         assert_eq!(names, table);
-        let row = sign("scores", "study:statement", "x", &m);
+        let row = sign("scores", "study:statement", "x", "a.b", &m);
         assert_eq!(row.names, [(Role::Cites, [3; 32]), (Role::Cites, [9; 32]), (Role::Prev, [5; 32])]);
         let refs = row.payload.get("refs").expect("refs");
         let cites = refs.get("also").and_then(|also| also.get("cites")).and_then(Value::as_array).expect("cites");
@@ -282,30 +312,110 @@ mod tests {
         assert_eq!(entries.len(), 2, "author and refs");
     }
 
+    /// A statement signed under its own record's id, with what a case changes.
+    fn stated(m: &Members) -> Facts {
+        facts(&sign("scores", "study:statement", "x", "a.b", m))
+    }
+
     #[test]
     fn the_facts_of_a_row() {
-        let row = sign("scores", "study:statement", "x", &full());
-        let f = facts(&row);
+        let f = stated(&full());
         assert_eq!((f.act, f.wire_ok, f.score, f.evidence), (Some(Act::Plain), true, Some(1), 1));
         assert_eq!((f.dimension.as_str(), f.scope.as_deref()), ("study:statement:v1", Some("self")));
-        assert_eq!(door(&f.for_door(Some("a.b"))), None);
+        assert_eq!(f.record.as_deref(), Some("a.b"));
+        assert_eq!(door(&f.for_door()), None);
 
-        let one = facts(&sign("scores", "study:statement", "x", &Members { score: Some(1), ..full() }));
+        let one = stated(&Members { score: Some(1), ..full() });
         assert_eq!(one.score, Some(0), "a score of 1 where a million is meant");
-        let none = facts(&sign("scores", "study:statement", "x", &Members { score: None, ..full() }));
+        let none = stated(&Members { score: None, ..full() });
         assert_eq!(none.score, None);
-        let minus = facts(&sign("scores", "study:statement", "x", &Members { score: Some(-1_000_000), ..full() }));
+        let minus = stated(&Members { score: Some(-1_000_000), ..full() });
         assert_eq!(minus.score, Some(-1));
 
         let leaf = Members { dimension: Some("study:statement".into()), ..full() };
-        assert!(!facts(&sign("scores", "study:statement", "x", &leaf)).wire_ok);
-        assert!(!facts(&sign("scores", "study:other", "x", &full())).wire_ok);
-        assert!(!facts(&sign("endorses", "study:statement", "x", &full())).wire_ok);
-        let ends = Members { target: Some([2; 32]), cohort_scope: Some("self".into()), ..Members::default() };
-        let f = facts(&sign("withdraws", "study:statement", "x", &ends));
-        assert!(f.wire_ok && f.score.is_none() && f.evidence == 0);
-        assert_eq!(door(&f.for_door(Some("a.b"))), None);
-        assert_eq!(door(&f.for_door(None)), Some("study_row_record"));
+        assert!(!stated(&leaf).wire_ok);
+        assert!(!facts(&sign("scores", "study:other", "x", "a.b", &full())).wire_ok);
+        // a type that is none of the four: the wire is not in order, and its `record` is read as a plain row's is
+        let other = facts(&sign("endorses", "study:statement", "x", "a.b", &full()));
+        assert!(!other.wire_ok && other.act.is_none());
+        assert_eq!(other.record.as_deref(), Some("a.b"));
+        assert_eq!(door(&other.for_door()), Some("study_row_family"));
+    }
+
+    #[test]
+    fn the_sub_is_in_the_id_and_not_in_the_payload() {
+        let under_record = sign("scores", "study:statement", "x", "a.b", &full());
+        let under_signer = sign("scores", "study:statement", "x", "x", &full());
+        assert_eq!(under_record.bytes, under_signer.bytes, "one payload");
+        assert_ne!(under_record.id, under_signer.id, "two rows");
+        assert_eq!((under_record.sub.as_str(), under_signer.sub.as_str()), ("a.b", "x"));
+        assert_eq!((under_record.signer.as_str(), under_signer.signer.as_str()), ("x", "x"));
+        assert_eq!(under_record.id, row_id("scores", "study:statement", "a.b", "x", &under_record.bytes));
+        assert_eq!(under_signer.id, row_id("scores", "study:statement", "x", "x", &under_record.bytes));
+        assert_eq!(under_record.text_of("author"), Some("x"));
+        assert!(under_record.payload.get("sub").is_none());
+    }
+
+    #[test]
+    fn a_plain_row_and_a_supersedes_are_in_order_only_under_their_record() {
+        for row_type in ["scores", "supersedes"] {
+            let m = Members { target: (row_type == "supersedes").then_some([2; 32]), ..full() };
+            let own = facts(&sign(row_type, "study:statement", "x", "a.b", &m));
+            assert!(own.wire_ok, "{row_type}");
+            assert_eq!(door(&own.for_door()), None, "{row_type}");
+            // the signer's name, another record's id, an empty text, and the record with a byte more
+            for sub in ["x", "a.c", "", "a.b "] {
+                let f = facts(&sign(row_type, "study:statement", "x", sub, &m));
+                assert!(!f.wire_ok, "{row_type} under {sub:?}");
+                assert_eq!(f.record.as_deref(), Some("a.b"), "the record stays the payload's");
+                assert_eq!(door(&f.for_door()), Some("study_row_family"), "{row_type} under {sub:?}");
+            }
+            // where the payload's `record` is no text, nothing is asked of the `sub`
+            let none = Members { record: None, ..m.clone() };
+            let f = facts(&sign(row_type, "study:statement", "x", "anything", &none));
+            assert!(f.wire_ok && f.record.is_none(), "{row_type}");
+            assert_eq!(door(&f.for_door()), Some("study_row_record"), "{row_type}");
+            // and an empty `record` is a text: the row is in order under an empty `sub`, and the door refuses it
+            let empty = Members { record: Some(String::new()), ..m.clone() };
+            let f = facts(&sign(row_type, "study:statement", "x", "", &empty));
+            assert!(f.wire_ok && f.record.as_deref() == Some(""), "{row_type}");
+            assert_eq!(door(&f.for_door()), Some("study_row_record"), "{row_type}");
+            assert!(!facts(&sign(row_type, "study:statement", "x", "a.b", &empty)).wire_ok, "{row_type}");
+        }
+    }
+
+    #[test]
+    fn an_ending_row_has_its_sub_for_its_record() {
+        let ends = Members {
+            target: Some([2; 32]),
+            asserted_at: Some(7),
+            cohort_scope: Some("self".into()),
+            ..Members::default()
+        };
+        let (longest, too_long) = ("r".repeat(128), "r".repeat(129));
+        for row_type in ["recants", "withdraws"] {
+            let cases = [
+                ("a.b", None),
+                ("x", None),
+                (longest.as_str(), None),
+                ("", Some("study_row_record")),
+                (too_long.as_str(), Some("study_row_record")),
+            ];
+            for (sub, refused) in cases {
+                let f = facts(&sign(row_type, "study:statement", "x", sub, &ends));
+                assert!(f.wire_ok && f.score.is_none() && f.evidence == 0, "{row_type} under {sub:?}");
+                assert_eq!(f.record.as_deref(), Some(sub), "whatever text it is");
+                assert_eq!(f.dimension, "study:statement:v1");
+                assert_eq!(door(&f.for_door()), refused, "{row_type} under {sub:?}");
+            }
+            // a `record` of its own is not read, and neither is a `dimension`
+            let own = Members { record: Some("a.c".into()), dimension: Some("study:link:v1".into()), ..ends.clone() };
+            let f = facts(&sign(row_type, "study:statement", "x", "a.b", &own));
+            assert!(f.wire_ok);
+            assert_eq!((f.record.as_deref(), f.dimension.as_str()), (Some("a.b"), "study:statement:v1"));
+            // its family is still one of the four
+            assert!(!facts(&sign(row_type, "study:other", "x", "a.b", &ends)).wire_ok);
+        }
     }
 
     #[test]

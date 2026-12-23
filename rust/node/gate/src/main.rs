@@ -1128,6 +1128,11 @@ fn own_count(world: &World, n: usize, seen: &Seen, before: &[RowId], handed: boo
         found.hold(read.author.as_deref() == node.key.iss(), || {
             format!("{at}: row {i} has another author than the node")
         });
+        // CC 2.6.1.4: a study row's `sub` is the record's id. It is read from the statement as it was signed.
+        let sub = cbor::sub_of(&row.statement);
+        found.hold(sub.is_some() && sub == read.record, || {
+            format!("{at}: row {i} is signed under the sub {sub:?} and its record is {:?}", read.record)
+        });
         if !handed {
             let record = read.record.clone().unwrap_or_default();
             let files = stores.iter().map(|store| store.join("records").join(format!("{record}.json")));

@@ -80,16 +80,28 @@ the node's home: the report, the read, and the list of files wanted.
 The entry does not say what a row's `sub` is.
 
 Found on 2026-12-23, after the build: the grammar does. CC 2.6.1.4's table of a study row's payload says "The CWT sub
-is the record's id as text", in the same commit as the entry. This brief did not read that table. Choice 1 and part
-4.2 give `sub` as the signer, and by that table they are wrong. The results say what it touches.
+is the record's id as text", in the same commit as the entry, and so does the comment over each of the four families
+in `manifests/family_payloads_v2.cddl`. This brief read neither. Choice 1 and part 4.2 gave `sub` as the signer, and
+by that table they were wrong.
+
+CC 2.6.1.1 says what the `sub` of the other rows is: "A `withdraws` or a `recants` carries the family id of its target
+and no `dimension`, and its `sub` is its target's. A `supersedes` is a row of its own family and carries its own." So
+a row that ends a record names the record itself, in its `sub`. That is what gives it the group of its own that the
+entry speaks of: "Such a row acts within its own group only. One that names a row of another group changes nothing
+there, and it is not refused for that." Until the mend this brief took an ending row's record from the row it names,
+and so could give no meaning to that sentence.
+
+The brief and the build were mended the same day. Part 4.14 lists every change, and the results say what was run
+again.
 
 **The trial.** One test file, run inside a checkout of CIRISPersist with SQLite, test keys made from fixed bytes, and
 nothing asserted: [`node_trial/study_trial.rs`](node_trial/study_trial.rs). It was run at `v63.4.0` with thirteen
 probes, 240 lines, and at `v63.4.1` with four more, 274 lines. On the thirteen the two releases read the same: 25 lines
 differ, 5 in a time and 20 only in the id of a row that carries the clock or in a room's name, and two runs at one
 release differ by the same counts. Two more probes were added when the build began and run at `9832cee6` only, the
-commit the server's branch pinned by then. No bar was set before it. What brief 1 wrote down beforehand is said after
-the table.
+commit the server's branch pinned by then. A twentieth was added with the mend of a row's `sub`, and the whole file
+was run at `v63.4.2`, whose files are those of `9832cee6`: 360 lines. No bar was set before it. What brief 1 wrote
+down beforehand is said after the table.
 
 | probe | what was done | what was read |
 |---|---|---|
@@ -112,6 +124,7 @@ the table.
 | p17 | six rows whose every input is fixed: three that name nothing, a link at −1 with two digests that cites the three, a row that follows and cites one, and a row that follows and cites nothing | the payload's bytes and the row's id for each. The door takes each, and two runs printed the same 15 lines. Made again from the words of 4.2 by Python with no CIRIS code, all six come out the same, bytes and ids ([`vectors.py`](node_trial/vectors.py)) |
 | p18 | rows of the acts, drafted member by member as a gate signs one by hand | CIRISPersist's own draft of a `withdraws` has four members: `refs` with `target`, `author`, `asserted_at` and `cohort_scope`. The same four by hand are taken and concluded, and so is a `recants`. **A `withdraws` that carries its own `record` is refused by the draft**: "`record` is not a member of this family's payload". A `supersedes` names the row it replaces under `target`, and under `prev` the draft refuses it. `load_row` gives what a row names under `prev`, `target` and `also:cites` |
 | p19 | a row put in a store that does not hold its signer's key record; and an engine whose signer has no ML-DSA half | the door answers `Pending`. `rows_by_family` lists the row, `load_row` gives `Unproven`, and `row_concluded` answers with an error. Once the key record is put, `load_row` gives a row and it is concluded. The engine with no ML-DSA half is made: `composite_signer` and `signer_identity` each answer with an error, its door takes a statement, and `owner_of` answers no owner |
+| p20 | added on 2026-12-23, after the build: rows signed with their record's id as `sub`. The six rows of p17 again, the rows of p02 and p04, one payload under two `subs`, a `sub` that is empty, one of 130 bytes and one that is another record's id; and a `withdraws`, a `recants` and a `supersedes`, each with the `sub` CC 2.6.1.1 gives it and with another | **the store asks nothing of a study row's `sub`.** The door takes every one, each is held under the `sub` it was signed with, and every act is concluded, whatever its `sub`. One payload under two `subs` is two rows. Three runs printed the same 64 lines: one of the whole file, and two of the probe alone. Made again from the words of 4.2 by Python with no CIRIS code, all 32 rows have the id the store printed, and the 14 whose bytes it printed have those bytes ([`vectors_sub.py`](node_trial/vectors_sub.py)) |
 
 Of the ten rows the door seats in p05, the Kernel's `study::door` refuses eight by its text. The trial asked it of one.
 
@@ -198,11 +211,12 @@ feature's name and a private module. The trial was run at `9832cee6` and its sev
 
 Each is for the research lead to overrule. The first six decide what the build is; the rest decide how.
 
-1. **The node's key signs, and the row's `sub` is the signer.** A row says that its signer ran the checks, and it is the
-   node that runs them. The module holds no person's key and asks for none. CIRISPersist's own producer of a content row
-   gives `sub` as the author, and the trial did the same. A row a person signs in their own client, drafted by the node,
-   is a later brief. Found wrong on `sub` on 2026-12-23: CC 2.6.1.4 gives a study row's `sub` as the record's id.
-   That the node's key signs is not touched by it.
+1. **The node's key signs, and the row's `sub` is the record's id.** A row says that its signer ran the checks, and it
+   is the node that runs them. The module holds no person's key and asks for none. CC 2.6.1.4 gives a study row's
+   `sub`: "The CWT sub is the record's id as text". A row a person signs in their own client, drafted by the node, is a
+   later brief. Until 2026-12-23 this choice gave `sub` as the signer, as CIRISPersist's own producer of a content row
+   gives the author and as the trial did. That was wrong, and it is mended (4.14). That the node's key signs is not
+   touched by it.
 2. **The node signs only where it has an owner.** The entry says a node's key signs under its owner binding. The door
    seats a row from a node with none (p03), so the module asks `owner_of` first (p14), as CIRISServer's own code does,
    and signs nothing where it answers no owner.
@@ -334,7 +348,7 @@ gives for the engine's composite signer. `draft_row` of CIRISPersist is given:
 |---|---|
 | `kid` | the key's thumbprint |
 | `iss` | the node's identity reference: `urn:ietf:params:oauth:ckt:sha-256:` and 43 characters |
-| `sub` | the same text as `iss`. Wrong, found on 2026-12-23: CC 2.6.1.4 says the record's id as text |
+| `sub` | the line's `payload.record`: the record's id as text (CC 2.6.1.4). Until the mend of 2026-12-23, the same text as `iss` |
 | row type | `scores` |
 | family | the line's `payload.dimension` without the `:v1` it ends with, or as it is where it does not end so |
 | payload | the map below |
@@ -365,13 +379,16 @@ no `further_prev`.
 record names its own. The line's `payload.type`, its `needs`, its `checks` and its own `spec` are not members.
 
 A row's id is the SHA-256 of the encoding of the array `["CEG-row/2", "scores", family, sub, author, payload]`, the
-payload as a byte string: CIRISVerify's `edition2::row_id`. A row a script signs by hand with another type (4.11) has
-that type where `scores` is written. The gate signs such a row with `draft_row` itself, and the referee's id for it
-is held to the one that gives.
+payload as a byte string: CIRISVerify's `edition2::row_id`. `sub` is in what is hashed, so one payload under two
+`subs` is two rows (p20). A row a script signs by hand (4.11) has its own type where `scores` is written, and the
+`sub` the script gives it. The gate signs such a row with `draft_row` itself, and the referee's id for it is held to
+the one that gives.
 
-The trial prints these bytes and ids for six rows whose every input is fixed (p17): three that name nothing, one with
-two digests and three cites, one with `also` and `prev`, and one with `prev` alone. This section was held to them:
-[`node_trial/vectors.py`](node_trial/vectors.py) makes all six again from its words.
+The trial prints these bytes and ids for six rows whose every input is fixed, each under its record's id (p20): three
+that name nothing, one with two digests and three cites, one with `also` and `prev`, and one with `prev` alone. This
+section was held to them: [`node_trial/vectors_sub.py`](node_trial/vectors_sub.py) makes all six again from its
+words, and the 26 other rows of p20. Before the mend the same was done for the six rows of p17, which have the signer
+as `sub`: [`node_trial/vectors.py`](node_trial/vectors.py).
 
 ### 4.3 The configuration
 
@@ -515,8 +532,9 @@ reach step 5 serves what it served before, which is nothing where it has had no 
 
 The module keeps, in memory and nowhere else, one entry for each row the node holds in the four families. Bringing
 what is held up to date is, in this order: `rows_by_family` for each of the four families; an entry dropped where its
-id is no longer listed; an entry made for each id listed that has none; `row_concluded` asked again of each entry for
-which it has not yet answered true; and the `record` of each ending row taken anew, as the table says.
+id is no longer listed; an entry made for each id listed that has none; and `row_concluded` asked again of each entry
+for which it has not yet answered true. Until the mend of 2026-12-23 the `record` of each ending row was then taken
+anew from the row it names. It is the row's own `sub` now, and no fact of an entry is taken from another entry.
 
 No script has an id go from the list, because no door of the pinned store drops a study row. `drop_held_row` drops a
 row whose fold state gives a reason, and the store keeps no fold state for a study row: asked on 2026-12-23, at
@@ -530,12 +548,12 @@ row's payload, which 4.4 and 4.8 read for its `spec`, its `asserted_at` and its 
 
 | fact | from |
 |---|---|
-| id, signer, family, row type | the row as `load_row` presents it |
+| id, signer, family, row type, `sub` | the row as `load_row` presents it |
 | the rows it names, each with its role | its `refs`, as `load_row` gives them: `prev`, `target` and `also:cites` (p18). The rows it cites are those under `also:cites` |
-| act | the row type: `scores` is plain, and `supersedes`, `recants` and `withdraws` are themselves. Any other type: the wire is not in order |
+| act | the row type: `scores` is plain, and `supersedes`, `recants` and `withdraws` are themselves. Any other type: the wire is not in order, and for the facts below the row is read as a plain row |
 | `dimension` | the family and `:v1` |
-| `record` | the payload's `record`, where it is a text. Otherwise, for a `recants` or a `withdraws`, which CIRISPersist lets carry none (p18), the payload's `record` of the row it names under `target`, where that row has an entry and its payload has one. Otherwise none |
-| the wire is in order | the family is one of the four, and for a plain row or a `supersedes` the payload's `dimension` is the family and `:v1` |
+| `record` | for a plain row or a `supersedes`, the payload's `record` where it is a text, and otherwise none. For a `recants` or a `withdraws`, the row's `sub`, whatever text it is, an empty one too: CC 2.6.1.1 says it is its target's, which is the record's id, and CIRISPersist lets such a row carry no `record` (p18). Nothing is taken from the row it names, and such a row always has a `record` |
+| the wire is in order | the family is one of the four; and for a plain row or a `supersedes`, the payload's `dimension` is the family and `:v1`, and where the payload's `record` is a text the row's `sub` is that text (CC 2.6.1.4) |
 | score | the payload's `score` divided by 1,000,000 where that is exact, and otherwise 0. None where it is absent |
 | length of `record` | the bytes of `record`, or none where there is none |
 | count of evidence | the entries of the payload's `evidence_refs`, or 0 |
@@ -545,7 +563,9 @@ row's payload, which 4.4 and 4.8 read for its `spec`, its `asserted_at` and its 
 
 Which rows these facts are ever asked of is the node's door's to say, and the build tried it at CIRISPersist
 `9832cee6`. It takes a plain row with no `score`, no `record`, no `dimension`, no `evidence_refs` or no `spec`, a
-`spec` of any text, a `record` of any length, and a row of the type `delegates_to`. It refuses a study row with no
+`spec` of any text, a `record` of any length, and a row of the type `delegates_to`. At `v63.4.2` it takes a study
+row under any `sub`: an empty one, one of 130 bytes, one that is not the row's `record`, and on an ending row one
+that is not its target's (p20). So that a row's `sub` is its record is the module's to hold. It refuses a study row with no
 `cohort_scope` or one that is none of the seven, a `score` outside ±1,000,000, a `dimension` that is not the family
 and `:v1`, an `evidence_refs` that is empty, a family that is not one of the four, a `supersedes` with no target, an
 ending row with a `record` of its own, and a row that cites one row twice. `placement_of` answers the commons, for
@@ -571,6 +591,13 @@ For a view, `k5::study::read` is given the rows presented, each with its facts, 
 answers for each signer, `dimension` and `record`: one head, an end with the row that ends it, or no answer with its
 heads. The module adds nothing to the answer and takes nothing from it. A round reads the node's view. The routes read
 the commons view.
+
+A `recants` or a `withdraws` is read in the group its own `sub` names. Where that is the group of the row it names, and
+it is that group's one head, it is the record's end. Where it is another, it ends nothing of the row it names: it is a
+head of the group it names itself, and the Kernel's case "a recants of another record acts in its own group only" is
+that. A plain row or a `supersedes` whose payload's `record` is a text other than its `sub` is in no group: the wire
+is not in order, the Kernel's door answers `study_row_family`, and the row is held and not read. One whose payload
+has no `record` that is a text has no `record`, whatever its `sub`: the Kernel's door answers `study_row_record`.
 
 **A read, written** is one line for each answer, in the bytewise order of signer, then `dimension`, then `record`:
 `{"answer", "dimension", "record", "rows", "signer"}`. `answer` is `one`, `ended` or `no_answer`. `rows` is a list: the
@@ -632,7 +659,7 @@ were. Starting the module writes none and removes none: a refused configuration 
 | `stopped` | true where the last round was stopped, and false otherwise |
 | `stores` | a list in the configuration's order, each as below. Empty where the configuration was refused |
 | `signers` | a list in the bytewise order of `iss`, each `{"concluded", "iss", "rows"}`: the count of that signer's entries, and of those presented and concluded in the node's view |
-| `gone` | a list of `{"dimension", "record"}`, in the bytewise order of `dimension` and then `record`: each one the node's own key has an entry for and no line of a store has. Null where the configuration or the last round was refused, or a store did not reach step 4 of its pass in it |
+| `gone` | a list of `{"dimension", "record"}`, in the bytewise order of `dimension` and then `record`: each one the node's own key has an entry for and no line of a store has. An ending row's `record` is its `sub` (4.6), so a `sub` that never was a record of a store is listed too, an empty one among them. Null where the configuration or the last round was refused, or a store did not reach step 4 of its pass in it |
 | `unread` | the count of ids listed that have no entry |
 | `names_no_entry` | the count of entries that name a row that has no entry |
 
@@ -695,8 +722,10 @@ them into the node's home, and a script names them by paths from there. A call i
 - an edit of a store: files written or removed, and then its two row files made again by `ciris-study`, or left as
   they were where the script says so;
 - a statement signed by hand with a named key, for the rows the module never signs. It is drafted with `draft_row`
-  from a payload the script gives member by member (p18), so its id can be made again. It is put through the door of
-  the nodes the script names, with the key's record first or without it;
+  from a payload the script gives member by member (p18), so its id can be made again. Its `sub` is its `record`
+  where the script gives no other, and a row with no `record` is given one. An ending row is given its target's,
+  but in a script that is about another `sub`. It is put through the door of the nodes the script names, with the
+  key's record first or without it;
 - a statement signed earlier in the script, put through a node's door;
 - what one node holds carried to another: its key records, and then every statement the first says the second may
   receive, in the order they were put;
@@ -718,7 +747,7 @@ them into the node's home, and a script names them by paths from there. A call i
 | twice | a record's id in two stores |
 | the configuration | no file; each of the eight words; each of the three left out; a path from the home and an absolute one; one folder under two names |
 | no key, no owner | a node with no composite key, and a node with no owner binding: each signs nothing |
-| ends and splits | a `withdraws` and a `recants`, each with its target alone, a `supersedes`, and a second head, each signed by hand: reported, and nothing signed but after the `supersedes`, which the next round follows |
+| ends and splits | a `withdraws` and a `recants`, each with its target alone and its target's `sub`, a `supersedes`, and a second head, each signed by hand: reported, and nothing signed but after the `supersedes`, which the next round follows |
 | unsettled | a row of the node's own, signed by hand, that waits on a row not held: its line is not signed again. Once that row is held, the line is unchanged |
 | gone | a record removed from its store: reported |
 | the Kernel's door | each of its four refusals, on a line written by hand; and a row the node's door seats and the Kernel refuses, signed by hand: held, and not read |
@@ -747,6 +776,10 @@ them into the node's home, and a script names them by paths from there. A call i
 | no longer served | a record of a store at `federation` stops naming a file: the next round signs the record again, and the store no longer serves the file, which is still where it was |
 | a refresh before a round | what is held is brought up to date before the module has made a round: no file is written. After a round it is. A module started again writes none until its own first round |
 | unchanged in a refused store | a line handed to a store cites a line of an earlier store, whose plan found that line unchanged before the store was refused for a placement: the line has no row in the round, and the handed line is reported as citing a line with no row |
+| another sub | rows of a second key signed by hand at `federation` under a `sub` that is not their record: the signer's name, as the build before the mend had it; another record's id; an empty one; and a `supersedes` of a row that is read, under the signer's name. Each is held, and none is read or served. The row the `supersedes` names stays the record's one head |
+| an end under another sub | ending rows of the node's own key signed by hand whose `sub` is not their target's. A `withdraws` under the signer's name: the record it names is not ended, and the read has an end for a record with that name for its id. A `recants` under the id of another record of the store: the record it names is not ended, and that other record is split. A `withdraws` under an empty `sub`: held, and not read. A `recants` under its target's `sub` ends the record |
+| an own row under another sub | a row of the node's own key for a line's record, signed by hand under the signer's name, which says what the line says: the line is unsettled, and nothing is signed for it. The store's other line is signed |
+| an end that waits | a `withdraws` of the node's own key, signed by hand under a line's record, that names a row the node does not hold: it is held and not concluded, and the line is unsettled. Once the row it names is held, it is the record's end. Before the mend such a row had no record until its target was held, and its line was read as if it were not there |
 
 ### 4.12 What the referee is
 
@@ -767,10 +800,13 @@ owner. No script signs a row at any other scope, has an owner sign a study row, 
 refuses (4.6).
 
 Its test files hold it to things it does not compute: the encodings of RFC 8949's appendix A that use the forms 4.2
-uses; nine row ids the trial printed, three made again from the trial's inputs (p02, p04) and six that have the
-payload's bytes beside them, three of those with `refs` (p17); and, for its read, the 35 cases of the Kernel's
+uses; the 32 row ids p20 printed at `v63.4.2`, each made again from the trial's inputs under the `sub` it was signed
+with, 14 of them with the payload's bytes beside the id: the six of p17, three of those with `refs`, seven acts
+signed by hand, and the store's own draft of a `withdraws`; and, for its read, the 35 cases of the Kernel's
 `tests/fixtures/study.json`, kept beside it byte for byte with the commit it came from (`54c3d513`; SHA-256
 `16a45fde…118d29351`).
+
+Until the mend of 2026-12-23 the referee was held to nine row ids of p02, p04 and p17, each with the signer as `sub`.
 
 A signature is not pinned: the pins hold a statement's row id and its payload, and not its bytes.
 
@@ -825,8 +861,8 @@ whether a line that a plan found `unchanged` keeps its row where its store is th
 that it does not, and so had the module. The words now say it (4.4), and a script holds it: the forty-first. The
 author also tried 56 handed texts that are not a store's lines, or are so only in a corner. The words said the
 module refuses each. The referee refused some and took others, and the module did the same with every one, so the
-words now say which (4.4). Four of the referee's marks are left, in places that no script reaches, and its `README.md`
-names them.
+words now say which (4.4). Four of the referee's marks were left then, in places that no script reaches, and its
+`README.md` names them. The mend of a row's `sub` left a fifth (4.14).
 
 Found by the first measurements: F1 was first read with the second node joined by `claim-remote`, and no row reached
 it. Joined by pairing, every row did. The brief had not said which, and part 6 now names both. The driver and the
@@ -835,6 +871,48 @@ node given the twelve stores as they are committed signs 12,156 of 15,650 rows, 
 stores before it: 12,155 of 15,649. CIRISServer tagged `v0.7.7` while the last runs were made, at `213aa37c`, with the
 `src/` of the commit built on. By choice 13 the module then names the tag. It was moved in the commit after the
 build's, and the results say what the tag gave.
+
+### 4.14 The mend of a row's `sub`
+
+Found on 2026-12-23, after the build was pushed and before any row left a test machine: the build gave every row
+the signer as its `sub`. The grammar gives the record's id (CC 2.6.1.4), and an ending row its target's (CC
+2.6.1.1). Part 2 has the words. What the mend changes, each marked in place above:
+
+- **What is signed (choice 1, 4.2).** A row's `sub` is the line's `record`. Every row id changes with it, since `sub`
+  is in what is hashed, and no payload does but through the ids of the rows it names.
+- **What is read (4.6, 4.7).** A row has the fact `sub`. For a plain row or a `supersedes` the wire is in order only
+  where the `sub` is the payload's `record`. The `record` of a `recants` or a `withdraws` is its own `sub`, and is no
+  longer taken from the row it names. So nothing is taken anew when what is held is brought up to date.
+- **What a script signs by hand (4.11, `PINS_SHAPE.md`).** A `sign` gives a `sub`, or has its `record` for one.
+- **What the referee is held to (4.12).** The rows of p20, which the store printed under these `subs`.
+- **Four scripts more (4.11):** `another sub`, `an end under another sub`, `an own row under another sub` and
+  `an end that waits`.
+- **What `gone` lists (4.9).** An ending row of the node's own key has its `sub` for a `record`, so `gone` lists a
+  `sub` that is no line's: the signer's name, an empty text. The script `an end under another sub` holds both.
+- **A line can be unsettled by an ending row that waits (4.4).** Such a row of the node's own key is among the line's
+  own rows from the time it is held, and until the store concludes it the line is unsettled: the script
+  `an end that waits`. Before the mend it had no record until its target was held.
+- **A mark of the referee's.** The table of 4.6 gave no `record` for a row whose type is none of the four. The
+  referee's author took the payload's `record` where it is a text, as for a plain row, and marked the place. The
+  module did the same. The table now says it. A script signs such a row with another key (`not read`), and no pin
+  shows the choice: it would show for such a row of the node's own key, as an unsettled line or in `gone`.
+- **The gate's own count (N5)** asks of every row the module signed that the `sub` the node holds it under is its
+  payload's `record`.
+
+What the mend does not do:
+
+- **It carries no row over.** A node that ran the build before the mend holds rows of its own key under its own name.
+  The mended module reads none of them, reports each of their lines as unsettled, and signs nothing for those
+  lines: the script `an own row under another sub` is that. No node outside one test machine ran that build, so
+  nothing was built to carry such rows over, and such a node starts again with an empty store.
+- **It asks nothing of an ending row's `sub` but to read it.** An ending row whose `sub` is not its target's is held
+  and read, in the group it names. The entry says such a row is not refused.
+- **It does not wait for the store.** CIRISPersist asks nothing of a study row's `sub` at `v63.4.2` (p20). Whether
+  its door will come to hold a study row to its `sub` is not known here. A door that does will refuse what the module
+  already leaves unread.
+
+Whether a `recants` or a `withdraws` also carries a `record` of its own in its payload is asked in CIRISConstitution
+#296 and is open. The mend reads the same under either answer: the row's `sub` is its target's in both.
 
 ## 5. Done when
 
@@ -850,7 +928,7 @@ and an owner binding as the trial made them, joined to nothing. Nothing it signs
 | N2 the referee against what it does not compute | 4.12 |
 | N3 the scripts | after every call, the rows the module signed have the pinned payload bytes and ids in the pinned order, the door took each, and each file of 4.9, each read and each route's status, content type and body are the pinned bytes. For `row/ID` the body is the statement the node holds, and its row id is the pinned one |
 | N4 the stores | all twelve at `self` on one node, named by paths from a home made for it: for each store the records signed, `not_held` and `cites_unsigned` are the lists the gate takes itself from the stores' files; a second round signs nothing, and every line signed in the first is `unchanged`; the three files after each round have the SHA-256 the referee gives |
-| N5 the gate's own count | with a CBOR reader of the gate's own, for every row N3 and N4 signed: the payload has the members of 4.2 and no other; its first digest is the SHA-256 the gate takes of the record file; every digest's bytes are found by the gate's own search; every row it cites was signed above it or held before; none is in the commons while a row it names is not. And wherever a script starts the module: the interval it takes is the one the gate reads in the configuration, and none where the configuration is refused or gives 0 |
+| N5 the gate's own count | with a CBOR reader of the gate's own, for every row N3 and N4 signed: the payload has the members of 4.2 and no other; its first digest is the SHA-256 the gate takes of the record file; every digest's bytes are found by the gate's own search; every row it cites was signed above it or held before; the `sub` the node holds it under is the payload's `record`; none is in the commons while a row it names is not. And wherever a script starts the module: the interval it takes is the one the gate reads in the configuration, and none where the configuration is refused or gives 0 |
 | N6 concluded | for every row of every script, and of N4: the entry says concluded exactly where `row_concluded` answers true, asked after every round and every refresh, and at a script's end exactly where the door's `submit_voice` answers `Seated`. It is red where no script shows a row that is not concluded |
 | N7 a second node | what the first node holds, carried to the second: the same owner's node holds and concludes every row at `self`; a stranger's holds none at `self` and every one at `federation`. The second node's read for the first's `iss` is the first node's own: of its node's view at the same owner's node, and of its commons view at a stranger's |
 | N8 the commons | for a row at `self`, its statement and its bytes, each route's status and body are byte for byte those for an id that was never signed; no body of any route holds a row id, a record id or a digest that only rows outside the commons hold; and `blob` gives no bytes of a store at `self` though a stranger's row in the commons names their digest |
@@ -861,7 +939,7 @@ and an owner binding as the trial made them, joined to nothing. Nothing it signs
 **Planted faults.** One program, `rust/node/plants`. Each fault is an edit of the module's text that matches exactly
 once, built into a copy of the workspace and read by the scripts' tests, and by N4 where those are green. N1 and N2 do
 not read the module, and N11 is not asked. A plant is caught when any test is red. A plant that nothing catches is a
-missing script, and one is added until it is caught. At the least one plant for each of these, 148 in all:
+missing script, and one is added until it is caught. At the least one plant for each of these, 149 in all:
 
 | part | what | plants |
 |---|---|---|
@@ -870,7 +948,7 @@ missing script, and one is added until it is caught. At the least one plant for 
 | 4.4, a round | the key, the owner, `also`, `ring`, the order, T | 6 |
 | 4.4, a pass | `wider`, `refused`; the four ways to `study_store`; `study_twice`; the first three clauses of the plan, the third in both its halves; the six parts of saying what L says; following h; `not_held`; `cites_unsigned`; the Kernel's door; the stop; the answer `Row`; its id; the entry made at once; the bytes served | 26 |
 | 4.5 | the three sources, their order, the hash, the hash when served | 6 |
-| 4.6 | the twelve facts; the record of an ending row; presented, the node's view, the two rules of the commons view; made, asked again | 19 |
+| 4.6 | the twelve facts, and `sub` apart from the four it is listed with; the record of an ending row; presented, the node's view, the two rules of the commons view; made, asked again | 20 |
 | 4.7 | the three answers and the order | 4 |
 | 4.8 | not ready; the eight ways to be ill-formed; not found; the three members of `status`; the order, `after`, the limit, `next`, `digest` and `score` of `records`; the four members more of `record`; a row served; a store serving, and the hash again | 26 |
 | 4.9 | the ten members of the report; the fifteen of a store; the read's file; a digest once and in order, its store, and what the store says of it | 29 |
@@ -965,6 +1043,8 @@ what each holds and what changed between the drafts and the posts.
   commits past the commit built on.
 - **CIRISConstitution.** #296 asks how a signer shares a record more widely after its first row, and whether a
   `recants` or a `withdraws` carries a `record` of its own. Each of the Kernel's ten such rows has a `dimension` and
-  a `record`, and CIRISPersist's draft refuses a `record` on one (p18), so the module takes it from the target. What
-  a study row's `sub` is was no open question: CC 2.6.1.4 says it, and this brief missed it.
+  a `record`, and CIRISPersist's draft refuses a `record` on one (p18). When the issue was written the module took
+  it from the target. CC 2.6.1.1 gives such a row its target's `sub`, which the issue did not read, and since the
+  mend the module reads the `record` there (4.14). That is not yet said in the issue. What a study row's `sub` is
+  was no open question: CC 2.6.1.4 says it, and this brief missed it.
 - **CIRISKernel.** Nothing was posted. Its read and its cases agree with the entry.

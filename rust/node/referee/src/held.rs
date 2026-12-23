@@ -4,10 +4,13 @@
 //! takes as given are its functions. [`Held`] is what the module keeps in memory: one entry for each row the store
 //! gives in the four families. A view is a set of entries, and [`Held::look`] gives what is presented and concluded
 //! in one, with the read of 4.7.
+//!
+//! A store asks nothing of a study row's `sub` (p20): it takes a row under any, and gives it back under the one it
+//! was signed with. That a row's `sub` is its record is the module's to hold, in the facts of an entry.
 
 use crate::json::{line, Json};
 use crate::kernel::{door, read, Answer, Key, StudyRow};
-use crate::rows::{facts, Facts, Id, Role, Row, FAMILIES};
+use crate::rows::{facts, Facts, Id, Row, FAMILIES};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::rc::Rc;
 
@@ -127,10 +130,10 @@ impl Shelf {
 #[derive(Clone, Debug)]
 pub struct Entry {
     pub row: Rc<Row>,
+    /// The row's facts, its `record` among them. Each is from the row alone, so none changes once the entry is
+    /// made: until the mend of 2026-12-23 the `record` of an ending row was taken from the row it names, and taken
+    /// anew each time what is held was brought up to date.
     pub facts: Facts,
-    /// The payload's `record`, or for a `recants` or a `withdraws` that has none, the one of the row it names under
-    /// `target`. That one is taken anew each time what is held is brought up to date.
-    pub record: Option<String>,
     /// Asked once, when the entry is made.
     pub in_commons: bool,
     /// Whether the store concludes the row. Asked again each time, until it is true.
@@ -222,27 +225,15 @@ impl Held {
         self.entries.values().filter(lacks).count()
     }
 
-    /// The `record` of an entry's row: the table of 4.6.
-    fn record_of(&self, row: &Row, facts: &Facts) -> Option<String> {
-        if let Some(record) = row.text_of("record") {
-            return Some(record.to_string());
-        }
-        if !facts.act.is_some_and(|act| act.ends()) {
-            return None;
-        }
-        let target = self.entries.get(row.named(Role::Target).next()?)?;
-        target.row.text_of("record").map(str::to_string)
-    }
-
-    fn make(&self, row: &Rc<Row>) -> Entry {
-        let facts = facts(row);
-        let record = self.record_of(row, &facts);
-        Entry { row: Rc::clone(row), facts, record, in_commons: Shelf::in_commons(row), concluded: false }
+    /// An entry of a row, with the facts of 4.6. No fact is taken from another entry.
+    fn make(row: &Rc<Row>) -> Entry {
+        Entry { row: Rc::clone(row), facts: facts(row), in_commons: Shelf::in_commons(row), concluded: false }
     }
 
     /// What is held, brought up to date: the rows of the four families listed; an entry dropped where its id is no
-    /// longer listed; an entry made for each id listed that has none; whether the store concludes a row asked again
-    /// of each entry for which it has not yet answered true; and the `record` of each ending row taken anew.
+    /// longer listed; an entry made for each id listed that has none; and whether the store concludes a row asked
+    /// again of each entry for which it has not yet answered true. Nothing is taken anew: the `record` of an ending
+    /// row is its own `sub`.
     pub fn bring_up_to_date(&mut self, shelf: &mut Shelf) {
         let listed: HashSet<Id> = shelf.listed().map(|row| row.id).collect();
         self.entries.retain(|id, _| listed.contains(id));
@@ -253,8 +244,7 @@ impl Held {
             // counted, and is tried again the next time
             match shelf.load(&id) {
                 Some(row) => {
-                    let entry = self.make(row);
-                    self.entries.insert(id, entry);
+                    self.entries.insert(id, Held::make(row));
                 }
                 None => self.unread += 1,
             }
@@ -264,14 +254,6 @@ impl Held {
                 entry.concluded = shelf.concludes(&entry.row.id);
             }
         }
-        let ending: Vec<Id> =
-            self.entries.values().filter(|e| e.facts.act.is_some_and(|a| a.ends())).map(|e| e.row.id).collect();
-        for id in ending {
-            let anew = self.record_of(&self.entries[&id].row, &self.entries[&id].facts);
-            if let Some(entry) = self.entries.get_mut(&id) {
-                entry.record = anew;
-            }
-        }
         self.ready = true;
     }
 
@@ -279,7 +261,7 @@ impl Held {
     pub fn make_at_once(&mut self, shelf: &mut Shelf, row: &Rc<Row>) {
         if shelf.load(&row.id).is_some() && FAMILIES.contains(&row.family.as_str()) {
             // 4.6: the store is asked whether it concludes the row when the entry is made, in step 5 of a pass too.
-            let mut entry = self.make(row);
+            let mut entry = Held::make(row);
             entry.concluded = shelf.concludes(&row.id);
             self.entries.insert(row.id, entry);
         }
@@ -294,11 +276,8 @@ impl Held {
     pub fn look(&self, view: View) -> Looked {
         let within = |e: &Entry| view == View::Node || e.in_commons;
         let members: Vec<&Entry> = self.entries.values().filter(|e| within(e)).collect();
-        let presented: HashSet<Id> = members
-            .iter()
-            .filter(|e| door(&e.facts.for_door(e.record.as_deref())).is_none())
-            .map(|e| e.row.id)
-            .collect();
+        let presented: HashSet<Id> =
+            members.iter().filter(|e| door(&e.facts.for_door()).is_none()).map(|e| e.row.id).collect();
 
         // how many rows each row still waits on, and which rows wait on each
         let mut waits: HashMap<Id, usize> = HashMap::new();
@@ -336,6 +315,9 @@ impl Held {
             }
         }
 
+        // 4.7: a row is read in the group its facts name. For a `recants` or a `withdraws` that is the group its own
+        // `sub` names, which need not be the group of the row it names. A row the door let through has a `record`
+        // and an act.
         let rows: Vec<StudyRow<Id>> = members
             .iter()
             .filter(|e| presented.contains(&e.row.id))
@@ -344,7 +326,7 @@ impl Held {
                     id: e.row.id,
                     signer: e.row.signer.clone(),
                     dimension: e.facts.dimension.clone(),
-                    record: e.record.clone()?,
+                    record: e.facts.record.clone()?,
                     act: e.facts.act?,
                     names: e.row.names.iter().map(|(_, named)| *named).collect(),
                 })
@@ -363,8 +345,9 @@ mod tests {
     const A: &str = "node-a";
     const OTHER: &str = "someone";
 
-    fn plain(signer: &str, record: &str, scope: &str, m: Members) -> Rc<Row> {
-        let m = Members {
+    /// The members of a statement's payload, with what a case adds.
+    fn members(record: &str, scope: &str, m: Members) -> Members {
+        Members {
             spec: Some("ciris/study/0".into()),
             score: Some(1_000_000),
             record: Some(record.into()),
@@ -373,8 +356,23 @@ mod tests {
             cohort_scope: Some(scope.into()),
             evidence_refs: Some(vec![[7; 32]]),
             ..m
+        }
+    }
+
+    /// A plain row, signed under its record's id.
+    fn plain(signer: &str, record: &str, scope: &str, m: Members) -> Rc<Row> {
+        Rc::new(sign("scores", "study:statement", signer, record, &members(record, scope, m)))
+    }
+
+    /// A `recants` or a `withdraws` of a row, signed by hand under a `sub`: its payload has no `record`.
+    fn ending(row_type: &str, signer: &str, sub: &str, target: &Row) -> Rc<Row> {
+        let m = Members {
+            target: Some(target.id),
+            asserted_at: Some(3),
+            cohort_scope: Some("self".into()),
+            ..Members::default()
         };
-        Rc::new(sign("scores", "study:statement", signer, &m))
+        Rc::new(sign(row_type, "study:statement", signer, sub, &m))
     }
 
     fn key(signer: &str, record: &str) -> Key {
@@ -436,20 +434,86 @@ mod tests {
     }
 
     #[test]
-    fn an_ending_row_takes_its_record_from_its_target() {
+    fn an_ending_row_has_its_own_sub_for_its_record() {
         let (mut shelf, mut held) = (Shelf::default(), Held::default());
         shelf.give_key(A);
         let first = plain(A, "r", "self", Members::default());
-        let ends = Members { target: Some(first.id), cohort_scope: Some("self".into()), ..Members::default() };
-        let end = Rc::new(sign("withdraws", "study:statement", A, &ends));
+        let end = ending("withdraws", A, "r", &first);
         shelf.put(&end);
         held.bring_up_to_date(&mut shelf);
-        assert_eq!(held.entry(&end.id).and_then(|e| e.record.clone()), None);
-        assert!(held.look(View::Node).presented.is_empty());
+        // its record is its `sub` while the row it names is not held: nothing is taken from that row. It is
+        // presented, and it waits
+        assert_eq!(held.entry(&end.id).and_then(|e| e.facts.record.clone()), Some("r".to_string()));
+        let looked = held.look(View::Node);
+        assert!(looked.presented.contains(&end.id) && !looked.concluded.contains(&end.id));
+        assert!(looked.answers.is_empty());
         shelf.put(&first);
         held.bring_up_to_date(&mut shelf);
-        assert_eq!(held.entry(&end.id).and_then(|e| e.record.clone()), Some("r".to_string()));
+        assert_eq!(held.entry(&end.id).and_then(|e| e.facts.record.clone()), Some("r".to_string()));
         assert_eq!(held.look(View::Node).answers.get(&key(A, "r")), Some(&Answer::Ended(end.id)));
+    }
+
+    #[test]
+    fn an_ending_row_under_another_sub_ends_nothing_of_the_row_it_names() {
+        let (mut shelf, mut held) = (Shelf::default(), Held::default());
+        shelf.give_key(A);
+        let rows: Vec<Rc<Row>> = ["r", "s", "t", "u"].iter().map(|r| plain(A, r, "self", Members::default())).collect();
+        // a `withdraws` of r under the signer's name, a `recants` of s under the id of t, and a `withdraws` of u
+        // under an empty `sub`
+        let by_name = ending("withdraws", A, A, &rows[0]);
+        let elsewhere = ending("recants", A, "t", &rows[1]);
+        let empty = ending("withdraws", A, "", &rows[3]);
+        for row in rows.iter().chain([&by_name, &elsewhere, &empty]) {
+            shelf.put(row);
+        }
+        held.bring_up_to_date(&mut shelf);
+        let looked = held.look(View::Node);
+        // the rows named are not ended
+        for n in [0, 1, 3] {
+            let record = rows[n].text_of("record").expect("a record");
+            assert_eq!(looked.answers.get(&key(A, record)), Some(&Answer::One(rows[n].id)), "{record}");
+        }
+        // the read has an end for a record with the signer's name for its id
+        assert_eq!(looked.answers.get(&key(A, A)), Some(&Answer::Ended(by_name.id)));
+        // the record whose id the `recants` was signed under has two heads
+        let mut heads = vec![rows[2].id, elsewhere.id];
+        heads.sort_unstable();
+        assert_eq!(looked.answers.get(&key(A, "t")), Some(&Answer::NoAnswer(heads)));
+        // an empty `sub` is a record of no bytes: the row is held, and the door does not let it through
+        assert_eq!(held.entry(&empty.id).and_then(|e| e.facts.record.clone()), Some(String::new()));
+        assert!(!looked.presented.contains(&empty.id));
+        assert_eq!((looked.answers.len(), held.entries().count()), (5, 7));
+    }
+
+    #[test]
+    fn a_plain_row_and_a_supersedes_under_another_sub_are_held_and_not_read() {
+        let (mut shelf, mut held) = (Shelf::default(), Held::default());
+        shelf.give_key(A);
+        let good = plain(A, "r", "federation", Members::default());
+        // a plain row under the signer's name, as the build before the mend signed one, and a `supersedes` of the
+        // row that is read, under the signer's name too
+        let named = Rc::new(sign("scores", "study:statement", A, A, &members("q", "federation", Members::default())));
+        let over = members("r", "federation", Members { target: Some(good.id), ..Members::default() });
+        let over = Rc::new(sign("supersedes", "study:statement", A, A, &over));
+        for row in [&good, &named, &over] {
+            shelf.put(row);
+        }
+        held.bring_up_to_date(&mut shelf);
+        assert_eq!(held.entries().count(), 3);
+        assert_eq!(held.entry(&named.id).and_then(|e| e.facts.record.clone()), Some("q".to_string()));
+        for view in [View::Node, View::Commons] {
+            let looked = held.look(view);
+            assert_eq!(looked.presented, HashSet::from([good.id]));
+            // the row the `supersedes` names stays the record's one head
+            assert_eq!(looked.answers.keys().collect::<Vec<_>>(), [&key(A, "r")]);
+            assert_eq!(looked.answers.get(&key(A, "r")), Some(&Answer::One(good.id)));
+        }
+        // under its record's id the `supersedes` is read, and is the head
+        let over = members("r", "federation", Members { target: Some(good.id), ..Members::default() });
+        let over = Rc::new(sign("supersedes", "study:statement", A, "r", &over));
+        shelf.put(&over);
+        held.bring_up_to_date(&mut shelf);
+        assert_eq!(held.look(View::Commons).answers.get(&key(A, "r")), Some(&Answer::One(over.id)));
     }
 
     #[test]

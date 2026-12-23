@@ -69,7 +69,6 @@ impl Held {
                 }
             }
         }
-        self.take_records();
         Ok(())
     }
 
@@ -78,29 +77,9 @@ impl Held {
         match make(dir, id).await {
             Some(entry) => {
                 self.entries.insert(*id, Arc::new(entry));
-                self.take_records();
                 true
             }
             None => false,
-        }
-    }
-
-    /// The `record` of each ending row, taken anew: its payload's own, or that of the payload of the row it names
-    /// under `target`, where that row has an entry.
-    fn take_records(&mut self) {
-        let mut changed: Vec<(RowId, Option<String>)> = vec![];
-        for entry in self.entries.values().filter(|e| e.ends()) {
-            let record = entry
-                .own_record()
-                .or_else(|| entry.target().and_then(|t| self.entries.get(t)).and_then(|target| target.own_record()));
-            if record != entry.record {
-                changed.push((entry.id, record));
-            }
-        }
-        for (id, record) in changed {
-            if let Some(entry) = self.entries.get_mut(&id) {
-                Arc::make_mut(entry).record = record;
-            }
         }
     }
 
