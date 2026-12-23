@@ -1,0 +1,17 @@
+# The owner's side of the measurements F1 and F2 of design/briefs/NODE.md, part 6.
+[package]
+name = "study-node-links"
+version = "0.1.0"
+description = "CIRISServer's own command line for what an owner does in the measurements of design/briefs/NODE.md: identity create, claim, login."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "owner"
+path = "src/main.rs"
+
+[dependencies]
+# The same commit as the module's: the owner's words are those of the server the nodes run.
+ciris-server = { git = "https://github.com/CIRISAI/CIRISServer", rev = "d3c60c8dbe621b266f6fbb55b7237936c0da8f26" }
+anyhow = "1"

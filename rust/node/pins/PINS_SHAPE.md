@@ -7,7 +7,7 @@
 | `scripts.json` | `harness/pin_node.py` | the scripts: what is done, call by call |
 | `stores/` | `harness/pin_node.py` | the folders a script copies into a node's home. Their row files are made by `harness/store.py` |
 | `cases.json` | the referee, `rust/node/referee` | the pins: every value after every call |
-| `pins.sha256` | the referee | the SHA-256 of every other file in this folder, as `sha256sum` writes them, in the bytewise order of their paths |
+| `pins.sha256` | the referee | the SHA-256 of every other file under this folder, at any depth, as `sha256sum` writes them, in the bytewise order of their paths. A path is written from this folder, with no `./` before it |
 
 Do not edit `scripts.json`, `stores/` or `cases.json` by hand: run the program that writes them.
 
@@ -70,10 +70,12 @@ home's own path, with every link resolved, in its place. In the three files of 4
 
 **`{"round": NODE, "at": T}`** A round (4.4) on the node, whose clock gives T. It may have:
 
-- `door`: a list of rules. A rule is `{"record": R, "answer": A}`, where A is `error`, `pending` or `other`, and with
-  `error` it has a `text`. In this round the put of a row whose payload's `record` is R is not made: the door answers
-  as the rule says, an error with the text given. A rule answers every such put of the round.
-- `stop_after`: a number N. The flag says stop once N puts have been made in the round.
+- `door`: a list of rules. A rule is `{"record": R, "answer": A}`, where A is `error`, `pending`, `other` or `row`,
+  and with `error` it has a `text`. In this round the put of a row whose payload's `record` is R is not made: the door
+  answers as the rule says, an error with the text given, and with `row` a row whose id is 32 bytes each 0x07, which
+  is no statement's. A rule answers every such put of the round.
+- `stop_after`: a number N. The flag says stop once N puts have been made in the round, and with 0 from its start. A
+  put that a rule answers is not made, and is not counted.
 - `lines`: `{"store": P, "text": TEXT}`. TEXT is handed to the round for the store whose path the configuration
   writes as P (4.4, "Lines handed to a round").
 
@@ -115,11 +117,11 @@ order of their encoded names.
 
 **`{"put": NODE, "row": [C, I]}`** The statement of that row, as it was signed, is put through the node's door.
 
-**`{"carry": NODE, "to": NODE}`** What the first node holds is carried to the second. First every key record the
-first holds is put through the second's door. Then, for each study row put through the first's door in this script,
-in the order of its first put there, and once each: where the first node's store says the second node may receive it
-(`may_receive`, asked for the second node's `iss`), its statements as the first holds them are put through the
-second's door.
+**`{"carry": NODE, "to": NODE}`** What the first node holds is carried to the second. First every key record the first
+holds is put through the second's door. Then, for each study row put through the first's door in this script, in the
+order of its first put there, and once each in this carry: where the first node's store says the second node may
+receive it (`may_receive`, asked for the second node's `iss`), its statements as the first holds them are put through
+the second's door.
 
 **`{"refresh": NODE}`** What is held is brought up to date (4.6), outside a round.
 

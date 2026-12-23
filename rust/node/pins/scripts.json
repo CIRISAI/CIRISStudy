@@ -3002,6 +3002,1735 @@
      ]
     }
    ]
+  },
+  {
+   "name": "another placement",
+   "about": "Rows the module never signs, signed by hand at a placement that is neither self nor federation. A row of the node's own key at species for a record of a store at federation, and an end at federation of a record of a store at self: each store is then refused for the placement, and the second is not reported as ended. A loose key's rows at species and at biosphere: in the commons, and a stranger's node may receive them.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "second"
+    },
+    {
+     "name": "b",
+     "key": 82,
+     "owner": 86,
+     "home": null
+    },
+    {
+     "name": "c",
+     "key": 83,
+     "owner": 87,
+     "home": null
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"p\", \"place\": \"federation\"}, {\"path\": \"q\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "species",
+      "dimension": "study:statement:v1",
+      "record": "f.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "b83ea1fa60142ced92c63616dcf4e984b5ec450caf09808fb49b0a7b72ddfd42"
+      ],
+      "prev": [
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "withdraws",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "target": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "species",
+      "dimension": "study:statement:v1",
+      "record": "x.species",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "29669aaaff835f1b4ea44ff787e278df6961a231465a474b8e4735346ab81819"
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:link",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "biosphere",
+      "dimension": "study:link:v1",
+      "record": "x.biosphere",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "611d56e00956bdbe8d1b75f10341a5b411bc7d71d9af4cc23419e077c0ea647a"
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "read": "a",
+     "view": "commons"
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/status"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=s.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=x.species"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:link:v1&record=x.biosphere"
+     ]
+    },
+    {
+     "start": "b"
+    },
+    {
+     "start": "c"
+    },
+    {
+     "carry": "a",
+     "to": "b"
+    },
+    {
+     "carry": "a",
+     "to": "c"
+    },
+    {
+     "refresh": "b"
+    },
+    {
+     "refresh": "c"
+    },
+    {
+     "read": "b",
+     "view": "node"
+    },
+    {
+     "read": "c",
+     "view": "node"
+    },
+    {
+     "read": "c",
+     "view": "commons"
+    },
+    {
+     "get": "c",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.a"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "not read",
+   "about": "Rows the node's door seats and the Kernel's door refuses, signed by hand at federation: a plain row with no score, with no record, with a record that is empty, with a record of 65 characters that is 130 bytes, with no dimension and with no evidence, and a row of a type that is none of the four. Each is held, and none is read or served. A row with no spec is read. A record of 64 such characters may be asked for, and one of 65 may not.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "one"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"blobs\": [\"blobs\"], \"stores\": [{\"path\": \"s\", \"place\": \"federation\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "k.score",
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "record": "k.dimension",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "k.evidence",
+      "score": 1000000,
+      "spec": "ciris/study/0"
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "delegates_to",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "k.type",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "k.spec",
+      "score": 1000000,
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "refresh": "a"
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "read": "a",
+     "view": "commons"
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/status"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=k.spec"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        2,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        3,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        4,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        5,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        6,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        7,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        8,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        9,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&after=%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&after=%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9%C3%A9"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a supersedes at the head",
+   "about": "A record whose head is a supersedes, signed by hand at federation: the route gives it with no prev, since it names its row under target. The next round follows it, and the route gives that.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "one"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\", \"place\": \"federation\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "supersedes",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "s.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "56091f4e631157185bee9b966554aa9a554d4ea3edc2907c186c31dce7491ed7"
+      ],
+      "target": [
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "refresh": "a"
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=s.a"
+     ]
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=s.a"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "what a head says",
+   "about": "A head signed by hand with the node's own key that differs from its line in one thing: it has no spec, another spec, a cited row of another signer, one cited record fewer. Each line is signed again, following that head. A head that differs in nothing is left, and is the line's row.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "basic"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.a",
+      "score": 1000000,
+      "evidence_refs": [
+       "56091f4e631157185bee9b966554aa9a554d4ea3edc2907c186c31dce7491ed7"
+      ],
+      "prev": [
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000001010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.b",
+      "score": 1000000,
+      "spec": "ciris/study/1",
+      "evidence_refs": [
+       "bef609e8b89be77bbd86fe9e5c0c41249bb87798957b013f5da723999a02ab95"
+      ],
+      "prev": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:link",
+     "row": {
+      "asserted_at": 1790000002010,
+      "cohort_scope": "self",
+      "dimension": "study:link:v1",
+      "record": "l.ab",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "7ee28b48a435813a9a15a86efacffef83c3efcbbe0d5eee29936ffd99d3ae2bf"
+      ],
+      "prev": [
+       1,
+       2
+      ],
+      "cites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000003000
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000003010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "56091f4e631157185bee9b966554aa9a554d4ea3edc2907c186c31dce7491ed7"
+      ]
+     }
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:link",
+     "row": {
+      "asserted_at": 1790000003020,
+      "cohort_scope": "self",
+      "dimension": "study:link:v1",
+      "record": "l.ab",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "7ee28b48a435813a9a15a86efacffef83c3efcbbe0d5eee29936ffd99d3ae2bf"
+      ],
+      "prev": [
+       6,
+       0
+      ],
+      "cites": [
+       [
+        8,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000004000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:link",
+     "row": {
+      "asserted_at": 1790000004010,
+      "cohort_scope": "self",
+      "dimension": "study:link:v1",
+      "record": "l.ab",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "7ee28b48a435813a9a15a86efacffef83c3efcbbe0d5eee29936ffd99d3ae2bf"
+      ],
+      "prev": [
+       10,
+       0
+      ],
+      "cites": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000005000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "an own row not read",
+   "about": "Rows of the node's own key that the Kernel's door refuses, signed by hand: one with no evidence and one with a score of 1. Each line is unsettled, and nothing is signed for it.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "pair"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "prev": [
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.b",
+      "score": 1,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "bef609e8b89be77bbd86fe9e5c0c41249bb87798957b013f5da723999a02ab95"
+      ],
+      "prev": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "a score turns alone",
+   "about": "A conclusion whose ground is replaced by a weaker record: its own file is as it was and its score turns to -1. Both lines are signed again, each following its row.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "weaker"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "edit": "a",
+     "in": "s",
+     "put": [
+      {
+       "path": "records/c.base.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"c.base\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"place\": {\n     \"repo\": \"CIRISAI/CIRISHolon\",\n     \"commit\": \"323e325d4298d1af61113c3ffb19ac9096db1c0f\",\n     \"path\": \"conformance/gravity/MISFITS.md\",\n     \"at\": \"line 73, M-CONTROL-CANNOT-FAIL\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    }
+   ]
+  },
+  {
+   "name": "cites a line with no row",
+   "about": "A link whose file changes after one of the records it cites was ended: that record's line has no row in the round, so the link is reported and not signed. In one store, and with the record in a store the link's store stands on. Until its file changes the link is left as it is.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "basic"
+    },
+    {
+     "name": "b",
+     "key": 82,
+     "owner": 86,
+     "home": "stands"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "withdraws",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "target": [
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "edit": "a",
+     "in": "s",
+     "put": [
+      {
+       "path": "records/l.ab.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"link\",\n \"id\": \"l.ab\",\n \"author\": \"CIRISStudy examples\",\n \"from\": {\n  \"record\": \"s.b\"\n },\n \"relation\": \"same_evidence\",\n \"to\": {\n  \"record\": \"s.a\"\n },\n \"because\": \"Both report one count of one set of prompts, so they are not two confirmations.\"\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "start": "b",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"upper\"}, {\"path\": \"ground\"}]}"
+    },
+    {
+     "round": "b",
+     "at": 1790000000000
+    },
+    {
+     "sign": 82,
+     "to": [
+      "b"
+     ],
+     "type": "withdraws",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "target": [
+       8,
+       0
+      ]
+     }
+    },
+    {
+     "edit": "b",
+     "in": "upper",
+     "put": [
+      {
+       "path": "records/l.ab.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"link\",\n \"id\": \"l.ab\",\n \"author\": \"CIRISStudy examples\",\n \"from\": {\n  \"record\": \"s.b\"\n },\n \"relation\": \"same_evidence\",\n \"to\": {\n  \"record\": \"s.a\"\n },\n \"because\": \"Both report one count of one set of prompts, so they are not two confirmations.\"\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "b",
+     "at": 1790000001000
+    },
+    {
+     "read": "b",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "refused and still standing",
+   "about": "A store whose also.json names a configured store and a folder that is none, in a ring with that store: it is refused for its also.json, and the other for the ring.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "stands"
+    }
+   ],
+   "calls": [
+    {
+     "edit": "a",
+     "in": "r1",
+     "put": [
+      {
+       "path": "also.json",
+       "text": "[\"../r2\", \"../nowhere\"]\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"r1\"}, {\"path\": \"r2\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    }
+   ]
+  },
+  {
+   "name": "served when stopped",
+   "about": "A store at federation serves the bytes of its lines that have a row, where its pass was stopped and where the door refused a put. A put that a rule of the door answers is not counted toward the stop.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "stopped"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\", \"place\": \"federation\"}, {\"path\": \"t\", \"place\": \"federation\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000,
+     "stop_after": 1
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/56091f4e631157185bee9b966554aa9a554d4ea3edc2907c186c31dce7491ed7"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/bef609e8b89be77bbd86fe9e5c0c41249bb87798957b013f5da723999a02ab95"
+     ]
+    },
+    {
+     "round": "a",
+     "at": 1790000001000,
+     "door": [
+      {
+       "record": "s.c",
+       "answer": "error",
+       "text": "the script refuses s.c"
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/bef609e8b89be77bbd86fe9e5c0c41249bb87798957b013f5da723999a02ab95"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/3204ba006966028d5b3f3340fde1650a50ac9ff694c6adaf20e1958d74b300e6"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/89085a7771cb94e0effe2185e3cd926e24917ca22fa1b6b9d32f3429002a601d"
+     ]
+    },
+    {
+     "edit": "a",
+     "in": "t",
+     "put": [
+      {
+       "path": "records/t.b.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"t.b\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"place\": {\n     \"repo\": \"CIRISAI/CIRISHolon\",\n     \"commit\": \"323e325d4298d1af61113c3ffb19ac9096db1c0f\",\n     \"path\": \"conformance/gravity/MISFITS.md\",\n     \"at\": \"line 73, M-CONTROL-CANNOT-FAIL\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000002000,
+     "door": [
+      {
+       "record": "s.c",
+       "answer": "pending"
+      }
+     ],
+     "stop_after": 1
+    },
+    {
+     "round": "a",
+     "at": 1790000003000
+    }
+   ]
+  },
+  {
+   "name": "a row with another id",
+   "about": "The gate's door answers a put with a row whose id is not the statement's: the pass stops there, and the next round signs the row.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "pair"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000,
+     "door": [
+      {
+       "record": "s.b",
+       "answer": "row"
+      }
+     ]
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    }
+   ]
+  },
+  {
+   "name": "wanted when refused",
+   "about": "A store with lines that lack a file. Where the door refuses a put, they are reported and their files are wanted. Where the Kernel's door refuses a line below them, nothing of the store is reported or wanted.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "nothold"
+    },
+    {
+     "name": "b",
+     "key": 82,
+     "owner": 86,
+     "home": "one"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"blobs\": [\"blobs\"], \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000,
+     "door": [
+      {
+       "record": "n.blob",
+       "answer": "error",
+       "text": "the script refuses n.blob"
+      }
+     ]
+    },
+    {
+     "start": "b",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"blobs\": [\"blobs\"], \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "round": "b",
+     "at": 1790000000000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:98d2e2452c694800be6e2fd9bbbc54a1433dc4c7201502da3433b9fb85e5e932\"],\"record\":\"h.lacks\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:6e6176123002c64f2cee6a957b9843ae01a38f075f25d4816bb83aa21b946323\"],\"record\":\"h.bad\",\"score\":3000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    }
+   ]
+  },
+  {
+   "name": "wanted by two stores",
+   "about": "Two stores lack one file, and the store named first in the configuration is passed second: the file is wanted once, for the store named first.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "wanted2"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"upper\"}, {\"path\": \"ground\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    }
+   ]
+  },
+  {
+   "name": "served from two files",
+   "about": "A digest that two lines of a store at federation hold from two files: a record's own file, and a copy of it listed as another record's source. It is served while either file still has the bytes.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "twofiles"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"p\", \"place\": \"federation\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/89085a7771cb94e0effe2185e3cd926e24917ca22fa1b6b9d32f3429002a601d"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/4b9be09472353931c5e8ae173e783659290066ca36e207e486752f334f78a910"
+     ]
+    },
+    {
+     "edit": "a",
+     "in": "p",
+     "put": [
+      {
+       "path": "records/t.a.json",
+       "text": "changed\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "edit": "a",
+     "in": "p",
+     "put": [
+      {
+       "path": "evidence/u.json",
+       "text": "changed\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/89085a7771cb94e0effe2185e3cd926e24917ca22fa1b6b9d32f3429002a601d"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/4b9be09472353931c5e8ae173e783659290066ca36e207e486752f334f78a910"
+     ]
+    },
+    {
+     "edit": "a",
+     "in": "p",
+     "put": [
+      {
+       "path": "evidence/t.json",
+       "text": "changed\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "edit": "a",
+     "in": "p",
+     "put": [
+      {
+       "path": "records/u.a.json",
+       "text": "changed\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/89085a7771cb94e0effe2185e3cd926e24917ca22fa1b6b9d32f3429002a601d"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/4b9be09472353931c5e8ae173e783659290066ca36e207e486752f334f78a910"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "evidence in another order",
+   "about": "A head signed by hand with the node's own key whose digests are its line's in another order: the line is signed again, following that head. A head with them in the line's order is left.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "twofiles"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"p\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "t.b",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "89085a7771cb94e0effe2185e3cd926e24917ca22fa1b6b9d32f3429002a601d",
+       "432aa16f5f1feb441ffac46fc22f7b16f7088e4e46772534b1cdc86bd95cc15d"
+      ],
+      "prev": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "u.b",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "0302be20af2bcc9e6798727a2b667c3adbca32735ac80c04c6d52765e3f7c8bf",
+       "4b9be09472353931c5e8ae173e783659290066ca36e207e486752f334f78a910"
+      ],
+      "prev": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "lacks a file and cites a line with no row",
+   "about": "A line that lacks a file and cites a line with no row: it is reported as lacking the file, and the file is wanted.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "both"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    }
+   ]
+  },
+  {
+   "name": "also with an entry that is no text",
+   "about": "An also.json whose texts each name a configured store, with an entry that is no text: the store is refused for it, and the store it names is passed.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "stands"
+    }
+   ],
+   "calls": [
+    {
+     "edit": "a",
+     "in": "lone",
+     "put": [
+      {
+       "path": "also.json",
+       "text": "[\"../ground\", 7]\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"lone\"}, {\"path\": \"ground\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    }
+   ]
+  },
+  {
+   "name": "a second blob folder",
+   "about": "A file that only the second blob folder holds: its line is signed, and a store at federation serves it.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "one"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"blobs\": [\"blobs\", \"more\"], \"stores\": [{\"path\": \"s\", \"place\": \"federation\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291\"],\"record\":\"h.first\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:46e1d3395d78c09f03c693c4408a8b3201531bf415b9dc01f4aad51b1574ed3a\"],\"record\":\"h.second\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/46e1d3395d78c09f03c693c4408a8b3201531bf415b9dc01f4aad51b1574ed3a"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "no longer served",
+   "about": "A record of a store at federation stops naming a file: the next round signs the record again, and the store no longer serves the file, which is still where it was.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "stale"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s4\", \"place\": \"federation\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/02b115e9e200f824d50bce2056cb211215ef7b8f45f68c04f6b2821a1ccf2533"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/8d3256f305ed70423eac43e0ebe5385a752d4bbcec7ebda2acd2f362570a4d6e"
+     ]
+    },
+    {
+     "edit": "a",
+     "in": "s4",
+     "put": [
+      {
+       "path": "records/d.1.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"d.1\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"place\": {\n     \"repo\": \"CIRISAI/CIRISHolon\",\n     \"commit\": \"323e325d4298d1af61113c3ffb19ac9096db1c0f\",\n     \"path\": \"conformance/gravity/MISFITS.md\",\n     \"at\": \"line 73, M-CONTROL-CANNOT-FAIL\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/02b115e9e200f824d50bce2056cb211215ef7b8f45f68c04f6b2821a1ccf2533"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/8d3256f305ed70423eac43e0ebe5385a752d4bbcec7ebda2acd2f362570a4d6e"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/a09fc228a56826b15d1115b85dcfe3e63842a130a693f67b13ff248201a68954"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a refresh before a round",
+   "about": "What is held is brought up to date before the module has made a round: no file is written. After a round it is. A module started again writes none until its own first round.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "one"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "x.first",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "refresh": "a"
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000020,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "x.second",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "6e6176123002c64f2cee6a957b9843ae01a38f075f25d4816bb83aa21b946323"
+      ]
+     }
+    },
+    {
+     "refresh": "a"
+    },
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s\"}]}"
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000030,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "x.third",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "refresh": "a"
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    }
+   ]
+  },
+  {
+   "name": "unchanged in a refused store",
+   "about": "A line handed to a store cites a line of an earlier store. That store's plan found the line unchanged, and the store was then refused for a placement: the line has no row in the round, and the handed line is reported as citing a line with no row.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "door3"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config_text": "{\"spec\": \"ciris/study-node/0\", \"stores\": [{\"path\": \"s1\"}, {\"path\": \"s2\"}]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "p.b",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a819e54ba88f480518c6238cbdf3d6887abf63aa93dcf9763d8d3739506273a3"
+      ],
+      "prev": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000001000,
+     "lines": {
+      "store": "s2",
+      "text": "{\"cites\":[\"p.a\"],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:32a589bde95d532cdc988e0b0f41a9e81c1a6613da7f2320971080d03bc47b9e\"],\"record\":\"q.a\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
   }
  ]
 }

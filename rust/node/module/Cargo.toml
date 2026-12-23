@@ -1,0 +1,30 @@
+[package]
+name = "ciris-study-node"
+version = "0.1.0"
+description = "Study as a module of CIRISServer: signs the rows of a store with the node's key, and serves the ones in the commons"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "ciris_study_node"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ciris-study-node"
+path = "src/main.rs"
+
+[dependencies]
+# CIRISServer's branch next/0.7.7 at the head found on 2026-12-23: no release can hold a study row yet (NODE.md,
+# choice 13). CIRISPersist and the Kernel are reached through it and have no pin of their own here.
+ciris-server = { git = "https://github.com/CIRISAI/CIRISServer", rev = "d3c60c8dbe621b266f6fbb55b7237936c0da8f26" }
+# The server's own tag of CIRISVerify, for one type: the CBOR value.
+ciris-verify-core = { git = "https://github.com/CIRISAI/CIRISVerify", tag = "v26.1.0" }
+ciris-study = { path = "../../study" }
+anyhow = "1"
+async-trait = "0.1"
+axum = "0.8"
+form_urlencoded = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"

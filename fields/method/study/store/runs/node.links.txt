@@ -1,0 +1,25 @@
+sealed: the namespace has the interface lo alone, and 192.0.2.1 is unreachable from it
+F5 a node started in a new home with --bootstrap none answered /health after 1.8 s and /study/v1/status after 1.8 s: {"iss":"urn:ietf:params:oauth:ckt:sha-256:Sk8vS6XQcIRR3GzKQlB8mFh8d3nWSgpWaFAstcBw_Mg","rows":0,"spec":"ciris/study-node/0"}
+F5 the bar was 60 s: met
+F1 node a, before it has an owner: the round is refused {"code": "study_no_owner", "words": ""}
+F1 node a is claimed by an owner whose key is in its home
+F1 node a signed the store within 12 s of the claim: 119 lines, 119 with a row, 0 not held, 0 that cite a line with no row; its report gives its own key 119 rows, 119 concluded
+F1 node b's join ended 1.0 s after the owner's confirm: {"node_owner": "bound", "node_owner_reason_id": null, "seated_at_owner": true, "state": "seated"}
+F1 node b is joined to node a's owner by add-device: the clock starts
+F1      3.5 s: node b's report gives node a's key 119 rows, 119 concluded
+F1 node a: /v1/mesh/node answers 200, with 1 routes, 1 in force
+F1 node b: /v1/mesh/node answers 200, with 1 routes, 1 in force
+F1 node b's own read gives node a's key 119 answers, and node a's gives it 119: the same lines
+F1 node b's store file, read once node b had stopped, holds of node a's key's study rows: {"self": 119}
+F1 every row node a signed at self is held and concluded at node b 3.5 s after node b was joined: 119 rows
+F1 the bar was all of them within 120 s: met
+F2 node a and node c are each claimed by an owner of its own, whose key is in its home
+F2 node a signed 3 rows at federation and 3 at self
+F2 each node's mesh shows a route in force: the clock starts
+F2      0.0 s: node c's read gives node a's key 0 of the records at federation and 0 of those at self; its report gives that key 0 rows, 0 concluded
+F2     25.5 s: node c's read gives node a's key 3 of the records at federation and 0 of those at self; its report gives that key 3 rows, 3 concluded
+F2     25.5 s: every row at federation is held and concluded at node c, with node a's own answers
+F2 node c's route `records` gives node a's key, for statements: ["p.a", "p.b", "p.c"]
+F2 node c's store file, read once node c had stopped, holds of node a's key's study rows: {"federation": 3}
+F2 after 300 s node c's read gives node a's key 0 records at self, and its store file holds 0 rows of that key at any place but federation. The bar was none: met
+F2 every row at federation was held and concluded at node c 25.5 s after the two were linked. The bar was 120 s: met

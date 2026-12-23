@@ -91,6 +91,13 @@ def with_files(i, datas):
     return r
 
 
+def on_files(i, ids, datas):
+    """A conclusion that rests on the records named and has files among its sources."""
+    r = on(i, ids)
+    r["grounds"] += with_files(i, datas)["grounds"]
+    return r
+
+
 def held(data, path):
     return {"date": "2026-12-23T00:00:00+00:00", "digest": "sha-256:" + sha(data), "kind": "data", "path": path}
 
@@ -187,6 +194,11 @@ def line(record, dimension, digests, score=ONE, cites=()):
 
 def lines(store, *ls):
     return {"store": store, "text": "".join(json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n" for x in ls)}
+
+
+def without(row, *names):
+    """A row signed by hand, with members left out."""
+    return {k: v for k, v in row.items() if k not in names}
 
 
 def full(record, digests, at, scope="self", dimension=STATEMENT, score=ONE, **refs):
@@ -477,6 +489,8 @@ def scripts(out):
     b1, b2 = b"a file in a blob folder\n", b"another file in a blob folder\n"
     one.file("blobs/" + sha(b1), b1)
     one.file("blobs/" + sha(b2), b2)
+    b3 = b"a file in a second blob folder\n"
+    one.file("more/" + sha(b3), b3)
     one.file("notafolder", b"a file where a folder is asked for\n")
     one.store("s", [st("s.a")])
     one.make()
@@ -774,6 +788,299 @@ def scripts(out):
     s.blob("a", commons.record("pub", "f.a"))
     s.record("a", A, "f.a")
     s.row("a", at("f.a"))
+
+    # ---- another placement
+    order = second.order("p", "q")
+    s = Script("another placement", "Rows the module never signs, signed by hand at a placement that is neither self nor federation. "
+               "A row of the node's own key at species for a record of a store at federation, and an end at federation of a record "
+               "of a store at self: each store is then refused for the placement, and the second is not reported as ended. A "
+               "loose key's rows at species and at biosphere: in the commons, and a stranger's node may receive them.",
+               [node("a", A, home="second"), node("b", B), node("c", C, owner=OTHER_OWNER)])
+    s.start("a", cfg(fed("p"), "q"))
+    r = s.round("a", T0)
+    at = lambda i: [r, order.index(i)]
+    s.sign(A, ["a"], "scores", "study:statement", full("f.a", [second.record("p", "f.a")], T0 + 10, "species", prev=at("f.a")))
+    s.sign(A, ["a"], "withdraws", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "federation", "target": at("s.a")})
+    s.sign(LOOSE, ["a"], "scores", "study:statement", full("x.species", [sha(b"at species\n")], T0 + 10, "species"))
+    s.sign(LOOSE, ["a"], "scores", "study:link", full("x.biosphere", [sha(b"at biosphere\n")], T0 + 10, "biosphere", dimension=LINK))
+    s.round("a", T0 + 1000)
+    s.read("a")
+    s.read("a", "commons")
+    s.get("a", "/study/v1/status")
+    s.record("a", A, "f.a")
+    s.record("a", A, "s.a")
+    s.record("a", LOOSE, "x.species")
+    s.record("a", LOOSE, "x.biosphere", LINK)
+    s.start("b")
+    s.start("c")
+    s.carry("a", "b")
+    s.carry("a", "c")
+    s.refresh("b")
+    s.refresh("c")
+    s.read("b")
+    s.read("c")
+    s.read("c", "commons")
+    s.record("c", A, "f.a")
+
+    # ---- not read
+    two_bytes = "\u00e9" * 65
+    s = Script("not read", "Rows the node's door seats and the Kernel's door refuses, signed by hand at federation: a plain row "
+               "with no score, with no record, with a record that is empty, with a record of 65 characters that is 130 bytes, "
+               "with no dimension and with no evidence, and a row of a type that is none of the four. Each is held, and none "
+               "is read or served. A row with no spec is read. A record of 64 such characters may be asked for, and one of 65 "
+               "may not.", [node("a", A, home="one")])
+    s.start("a", cfg(fed("s"), blobs=["blobs"]))
+    s.round("a", T0)
+    plain = lambda i: full(i, [d1], T0 + 10, "federation")
+    unread = [s.sign(LOOSE, ["a"], "scores", "study:statement", row) for row in [
+        without(plain("k.score"), "score"), without(plain("k.record"), "record"), plain(""), plain(two_bytes),
+        without(plain("k.dimension"), "dimension"), without(plain("k.evidence"), "evidence_refs")]]
+    unread.append(s.sign(LOOSE, ["a"], "delegates_to", "study:statement", plain("k.type")))
+    spec = s.sign(LOOSE, ["a"], "scores", "study:statement", without(plain("k.spec"), "spec"))
+    s.refresh("a")
+    s.read("a")
+    s.read("a", "commons")
+    s.get("a", "/study/v1/status")
+    s.records("a", LOOSE)
+    s.record("a", LOOSE, "k.spec")
+    for c in unread + [spec]:
+        s.row("a", [c, 0])
+    good = "signer=%s&dimension=%s" % (iss(LOOSE), STATEMENT)
+    s.get("a", "/study/v1/record?%s&record=%s" % (good, "%C3%A9" * 65))
+    s.get("a", "/study/v1/record?%s&record=%s" % (good, "%C3%A9" * 64))
+    s.get("a", "/study/v1/records?%s&after=%s" % (good, "%C3%A9" * 65))
+    s.get("a", "/study/v1/records?%s&after=%s" % (good, "%C3%A9" * 64))
+
+    # ---- a supersedes at the head
+    s = Script("a supersedes at the head", "A record whose head is a supersedes, signed by hand at federation: the route gives "
+               "it with no prev, since it names its row under target. The next round follows it, and the route gives that.",
+               [node("a", A, home="one")])
+    s.start("a", cfg(fed("s")))
+    r = s.round("a", T0)
+    s.sign(A, ["a"], "supersedes", "study:statement", full("s.a", [one.record("s", "s.a")], T0 + 10, "federation", target=[r, 0]))
+    s.refresh("a")
+    s.record("a", A, "s.a")
+    s.round("a", T0 + 1000)
+    s.record("a", A, "s.a")
+
+    # ---- what a head says
+    order = basic.order("s")
+    s = Script("what a head says", "A head signed by hand with the node's own key that differs from its line in one thing: it "
+               "has no spec, another spec, a cited row of another signer, one cited record fewer. Each line is signed again, "
+               "following that head. A head that differs in nothing is left, and is the line's row.", [node("a", A, home="basic")])
+    s.start("a", cfg("s"))
+    r = s.round("a", T0)
+    at = lambda i: [r, order.index(i)]
+    sa, sb, lab = (basic.record("s", i) for i in ("s.a", "s.b", "l.ab"))
+    s.sign(A, ["a"], "scores", "study:statement", without(full("s.a", [sa], T0 + 10, prev=at("s.a")), "spec"))
+    s.round("a", T0 + 1000)
+    s.sign(A, ["a"], "scores", "study:statement", {**full("s.b", [sb], T0 + 1010, prev=at("s.b")), "spec": "ciris/study/1"})
+    s.round("a", T0 + 2000)
+    same = s.sign(A, ["a"], "scores", "study:link", full("l.ab", [lab], T0 + 2010, dimension=LINK, prev=at("l.ab"), cites=[at("s.a"), at("s.b")]))
+    s.round("a", T0 + 3000)
+    loose = s.sign(LOOSE, ["a"], "scores", "study:statement", full("s.a", [sa], T0 + 3010))
+    s.sign(A, ["a"], "scores", "study:link", full("l.ab", [lab], T0 + 3020, dimension=LINK, prev=[same, 0], cites=[[loose, 0], at("s.b")]))
+    again = s.round("a", T0 + 4000)
+    s.sign(A, ["a"], "scores", "study:link", full("l.ab", [lab], T0 + 4010, dimension=LINK, prev=[again, 0], cites=[at("s.b")]))
+    s.round("a", T0 + 5000)
+    s.read("a")
+
+    # ---- an own row not read
+    s = Script("an own row not read", "Rows of the node's own key that the Kernel's door refuses, signed by hand: one with no "
+               "evidence and one with a score of 1. Each line is unsettled, and nothing is signed for it.", [node("a", A, home="pair")])
+    s.start("a", cfg("s"))
+    r = s.round("a", T0)
+    s.sign(A, ["a"], "scores", "study:statement", without(full("s.a", [pair.record("s", "s.a")], T0 + 10, prev=[r, 0]), "evidence_refs"))
+    s.sign(A, ["a"], "scores", "study:statement", full("s.b", [pair.record("s", "s.b")], T0 + 10, score=1, prev=[r, 1]))
+    s.round("a", T0 + 1000)
+    s.read("a")
+
+    # ---- a score turns alone
+    weaker = Home(out, "weaker")
+    weaker.store("s", [meas("c.base"), on("c.top", ["c.base"])])
+    weaker.make()
+    s = Script("a score turns alone", "A conclusion whose ground is replaced by a weaker record: its own file is as it was and "
+               "its score turns to -1. Both lines are signed again, each following its row.", [node("a", A, home="weaker")])
+    s.start("a", cfg("s"))
+    s.round("a", T0)
+    s.edit("a", "s", put=[rec(st("c.base"))], rows=True)
+    s.round("a", T0 + 1000)
+    s.read("a")
+    s.round("a", T0 + 2000)
+
+    # ---- cites a line with no row
+    order, across = basic.order("s"), stands.order("ground", "upper")
+    s = Script("cites a line with no row", "A link whose file changes after one of the records it cites was ended: that record's "
+               "line has no row in the round, so the link is reported and not signed. In one store, and with the record in a "
+               "store the link's store stands on. Until its file changes the link is left as it is.",
+               [node("a", A, home="basic"), node("b", B, home="stands")])
+    turned = rec(link("l.ab", "s.b", "s.a"))
+    s.start("a", cfg("s"))
+    r = s.round("a", T0)
+    s.sign(A, ["a"], "withdraws", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "self", "target": [r, order.index("s.a")]})
+    s.round("a", T0 + 1000)
+    s.edit("a", "s", put=[turned], rows=True)
+    s.round("a", T0 + 2000)
+    s.read("a")
+    s.start("b", cfg("upper", "ground"))
+    r = s.round("b", T0)
+    s.sign(B, ["b"], "withdraws", "study:statement", {"asserted_at": T0 + 10, "cohort_scope": "self", "target": [r, across.index("s.a")]})
+    s.edit("b", "upper", put=[turned], rows=True)
+    s.round("b", T0 + 1000)
+    s.read("b")
+
+    # ---- refused and still standing
+    s = Script("refused and still standing", "A store whose also.json names a configured store and a folder that is none, in a "
+               "ring with that store: it is refused for its also.json, and the other for the ring.", [node("a", A, home="stands")])
+    s.edit("a", "r1", put=[text("also.json", "[\"../r2\", \"../nowhere\"]\n")])
+    s.start("a", cfg("r1", "r2"))
+    s.round("a", T0)
+
+    # ---- served when stopped
+    s = Script("served when stopped", "A store at federation serves the bytes of its lines that have a row, where its pass was "
+               "stopped and where the door refused a put. A put that a rule of the door answers is not counted toward the stop.",
+               [node("a", A, home="stopped")])
+    s.start("a", cfg(fed("s"), fed("t")))
+    s.round("a", T0, stop_after=1)
+    s.blob("a", stopped.record("s", "s.a"))
+    s.blob("a", stopped.record("s", "s.b"))
+    s.round("a", T0 + 1000, door=[{"record": "s.c", "answer": "error", "text": "the script refuses s.c"}])
+    s.blob("a", stopped.record("s", "s.b"))
+    s.blob("a", stopped.record("s", "s.c"))
+    s.blob("a", stopped.record("t", "t.a"))
+    s.edit("a", "t", put=[rec(st("t.b"))], rows=True)
+    s.round("a", T0 + 2000, door=[{"record": "s.c", "answer": "pending"}], stop_after=1)
+    s.round("a", T0 + 3000)
+
+    # ---- a row with another id
+    s = Script("a row with another id", "The gate's door answers a put with a row whose id is not the statement's: the pass "
+               "stops there, and the next round signs the row.", [node("a", A, home="pair")])
+    s.start("a", cfg("s"))
+    s.round("a", T0, door=[{"record": "s.b", "answer": "row"}])
+    s.round("a", T0 + 1000)
+
+    # ---- wanted when refused
+    s = Script("wanted when refused", "A store with lines that lack a file. Where the door refuses a put, they are reported and "
+               "their files are wanted. Where the Kernel's door refuses a line below them, nothing of the store is reported or "
+               "wanted.", [node("a", A, home="nothold"), node("b", B, home="one")])
+    s.start("a", cfg("s", blobs=["blobs"]))
+    s.round("a", T0, door=[{"record": "n.blob", "answer": "error", "text": "the script refuses n.blob"}])
+    s.start("b", cfg("s", blobs=["blobs"]))
+    s.round("b", T0, lines=lines("s", line("h.lacks", STATEMENT, [sha(b"held nowhere at all\n")]), line("h.bad", STATEMENT, [d2], 3 * ONE)))
+
+    # ---- wanted by two stores
+    wanted2 = Home(out, "wanted2")
+    lacked = b"a file two stores name and neither holds\n"
+    wanted2.store("ground", [with_files("g.x", [lacked])], listed=[named(lacked, "docs/ground.txt")])
+    wanted2.store("upper", [with_files("u.x", [lacked])], listed=[named(lacked, "docs/upper.txt")], also=["../ground"])
+    wanted2.make()
+    s = Script("wanted by two stores", "Two stores lack one file, and the store named first in the configuration is passed "
+               "second: the file is wanted once, for the store named first.", [node("a", A, home="wanted2")])
+    s.start("a", cfg("upper", "ground"))
+    s.round("a", T0)
+
+    # ---- served from two files
+    twofiles = Home(out, "twofiles")
+    ta, ua = dump(st("t.a")), dump(st("u.a"))
+    twofiles.file("p/evidence/t.json", ta)
+    twofiles.file("p/evidence/u.json", ua)
+    twofiles.store("p", [st("t.a"), with_files("t.b", [ta]), st("u.a"), with_files("u.b", [ua])],
+                   listed=[held(ta, "evidence/t.json"), held(ua, "evidence/u.json")])
+    twofiles.make()
+    s = Script("served from two files", "A digest that two lines of a store at federation hold from two files: a record's own "
+               "file, and a copy of it listed as another record's source. It is served while either file still has the bytes.",
+               [node("a", A, home="twofiles")])
+    s.start("a", cfg(fed("p")))
+    s.round("a", T0)
+    s.blob("a", sha(ta))
+    s.blob("a", sha(ua))
+    s.edit("a", "p", put=[text("records/t.a.json", "changed\n")])
+    s.edit("a", "p", put=[text("evidence/u.json", "changed\n")])
+    s.blob("a", sha(ta))
+    s.blob("a", sha(ua))
+    s.edit("a", "p", put=[text("evidence/t.json", "changed\n")])
+    s.edit("a", "p", put=[text("records/u.a.json", "changed\n")])
+    s.blob("a", sha(ta))
+    s.blob("a", sha(ua))
+
+    # ---- evidence in another order
+    order = twofiles.order("p")
+    s = Script("evidence in another order", "A head signed by hand with the node's own key whose digests are its line's in "
+               "another order: the line is signed again, following that head. A head with them in the line's order is left.",
+               [node("a", A, home="twofiles")])
+    s.start("a", cfg("p"))
+    r = s.round("a", T0)
+    at = lambda i: [r, order.index(i)]
+    s.sign(A, ["a"], "scores", "study:statement", full("t.b", [sha(ta), twofiles.record("p", "t.b")], T0 + 10, prev=at("t.b")))
+    s.sign(A, ["a"], "scores", "study:statement", full("u.b", [twofiles.record("p", "u.b"), sha(ua)], T0 + 10, prev=at("u.b")))
+    s.round("a", T0 + 1000)
+    s.read("a")
+
+    # ---- lacks a file and cites a line with no row
+    both = Home(out, "both")
+    m1, m2 = b"a file the ground lacks\n", b"a file the conclusion lacks\n"
+    both.store("s", [with_files("b.none", [m1]), on_files("b.top", ["b.none"], [m2])],
+               listed=[named(m1, "docs/m1.txt"), named(m2, "docs/m2.txt")])
+    both.make()
+    s = Script("lacks a file and cites a line with no row", "A line that lacks a file and cites a line with no row: it is "
+               "reported as lacking the file, and the file is wanted.", [node("a", A, home="both")])
+    s.start("a", cfg("s"))
+    s.round("a", T0)
+
+    # ---- also with an entry that is no text
+    s = Script("also with an entry that is no text", "An also.json whose texts each name a configured store, with an entry that "
+               "is no text: the store is refused for it, and the store it names is passed.", [node("a", A, home="stands")])
+    s.edit("a", "lone", put=[text("also.json", "[\"../ground\", 7]\n")])
+    s.start("a", cfg("lone", "ground"))
+    s.round("a", T0)
+
+    # ---- a second blob folder
+    s = Script("a second blob folder", "A file that only the second blob folder holds: its line is signed, and a store at "
+               "federation serves it.", [node("a", A, home="one")])
+    s.start("a", cfg(fed("s"), blobs=["blobs", "more"]))
+    s.round("a", T0, lines=lines("s", line("h.first", STATEMENT, [d1]), line("h.second", STATEMENT, [sha(b3)])))
+    s.blob("a", d1)
+    s.blob("a", sha(b3))
+
+    # ---- no longer served
+    s = Script("no longer served", "A record of a store at federation stops naming a file: the next round signs the record "
+               "again, and the store no longer serves the file, which is still where it was.", [node("a", A, home="stale")])
+    s.start("a", cfg(fed("s4")))
+    s.round("a", T0)
+    s.blob("a", sha(g))
+    s.blob("a", stale.record("s4", "d.1"))
+    s.edit("a", "s4", put=[rec(st("d.1"))], rows=True)
+    s.round("a", T0 + 1000)
+    s.blob("a", sha(g))
+    s.blob("a", stale.record("s4", "d.1"))
+    s.blob("a", sha(dump(st("d.1"))))
+
+    # ---- a refresh before a round
+    s = Script("a refresh before a round", "What is held is brought up to date before the module has made a round: no file is "
+               "written. After a round it is. A module started again writes none until its own first round.",
+               [node("a", A, home="one")])
+    s.start("a", cfg("s"))
+    s.sign(LOOSE, ["a"], "scores", "study:statement", full("x.first", [d1], T0 + 10))
+    s.refresh("a")
+    s.read("a")
+    s.round("a", T0)
+    s.sign(LOOSE, ["a"], "scores", "study:statement", full("x.second", [d2], T0 + 20))
+    s.refresh("a")
+    s.start("a", cfg("s"))
+    s.sign(LOOSE, ["a"], "scores", "study:statement", full("x.third", [d1], T0 + 30))
+    s.refresh("a")
+    s.read("a")
+    s.round("a", T0 + 1000)
+
+    # ---- unchanged in a refused store
+    s = Script("unchanged in a refused store", "A line handed to a store cites a line of an earlier store. That store's plan "
+               "found the line unchanged, and the store was then refused for a placement: the line has no row in the round, "
+               "and the handed line is reported as citing a line with no row.", [node("a", A, home="door3")])
+    s.start("a", cfg("s1", "s2"))
+    r = s.round("a", T0)
+    s.sign(A, ["a"], "scores", "study:statement", full("p.b", [door3.record("s1", "p.b")], T0 + 10, "federation", prev=[r, 1]))
+    s.round("a", T0 + 1000, lines=lines("s2", line("q.a", STATEMENT, [door3.record("s2", "q.a")], cites=["p.a"])))
+    s.read("a")
 
 
 def main(a):

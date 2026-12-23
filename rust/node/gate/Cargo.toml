@@ -1,0 +1,29 @@
+# The gate of design/briefs/NODE.md, part 5.
+[package]
+name = "study-node-gate"
+version = "0.1.0"
+description = "The gate of design/briefs/NODE.md: holds the module ciris-study-node to the referee's pins and to the node under it."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "gate"
+path = "src/main.rs"
+
+[dependencies]
+ciris-study-node = { path = "../module" }
+ciris-study = { path = "../../study" }
+# The same commit and tag as the module's, so that one engine and one CBOR value are meant on both sides.
+ciris-server = { git = "https://github.com/CIRISAI/CIRISServer", rev = "d3c60c8dbe621b266f6fbb55b7237936c0da8f26" }
+ciris-verify-core = { git = "https://github.com/CIRISAI/CIRISVerify", tag = "v26.1.0" }
+# A key made from fixed bytes: CIRISVerify's software signer for the ML-DSA-65 half, as CIRISPersist's own tests use it.
+ciris-keyring = { git = "https://github.com/CIRISAI/CIRISVerify", tag = "v26.1.0", features = ["software", "pqc-ml-dsa"] }
+ed25519-dalek = "2"
+async-trait = "0.1"
+axum = "0.8"
+http-body-util = "0.1"
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tower = { version = "0.5", features = ["util"] }

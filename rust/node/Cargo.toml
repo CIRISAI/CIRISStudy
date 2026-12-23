@@ -1,0 +1,16 @@
+# The workspace of brief 2 (design/briefs/NODE.md): the module, its gate and its planted faults. It is apart from the
+# workspace of brief 1 because CIRISServer brings some hundreds of crates and a system library.
+[workspace]
+resolver = "2"
+members = ["module", "referee", "gate", "plants", "links"]
+
+[workspace.package]
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[profile.release]
+debug = false
+lto = false
+codegen-units = 16
+incremental = false

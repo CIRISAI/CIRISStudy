@@ -1,0 +1,132 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "study.rows_on_a_node",
+  "author": "CIRISStudy build",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "method",
+  "found": "2026-12-23",
+  "says": "A CIRISServer node with the module `ciris-study-node`, given this repository's twelve stores at `self`, signs 12,155 of their 15,649 rows as CEG statements with its own key and holds back the other 3,494, each for want of a file or of a cited row; run again, it signs none. On loopback, a second node of the same owner, joined by pairing, held and concluded all 119 rows the first had signed for one store within 25 s of joining.",
+  "about": {
+    "what": "instrument",
+    "name": "the module `ciris-study-node` of CIRISServer, in `rust/node/module`"
+  },
+  "when": "CIRISServer's branch `next/0.7.7` at `d3c60c8d`, with CIRISPersist `9832cee6` and CIRISEdge `d6e1587c`, built in release mode by Rust 1.97.0 on Linux x86-64. The twelve stores under `fields/` on 2026-12-23, before this record was added to the twelfth, holding 17947 record files. For the first sentence the node is an engine in memory with a key made from fixed bytes, an owner and an owner binding, joined to nothing. For the second, two processes of the program on one machine, in a network namespace with the loopback interface alone, with software keys, the store `agreement/ratchet` at `self`, and the second node joined by CIRISServer's pairing.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0da010fa7fe10a01995d4eba2e7669039ac44576676799944a7b46d07daf3f56"
+        }
+      },
+      "how": "The lines of `rust/node/gate`, run with nothing skipped: 11 tests, all green. N4 is the twelve stores on one node: for each store the records signed and the two lists of those held back are the lists the gate takes itself from the store's files, and a second round signs nothing. N3 holds the module to a referee's pins on 41 scripts."
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fe002ef7cab6a4c93fe15a06e489108c454f3326e77c99dd23696acd5870acc3"
+        }
+      },
+      "how": "The lines of `rust/node/plants`, its list given in three parts, one after another: 219 faults planted in the module one at a time, each read by the gate without N1, N2 and N11. Each turned a test red."
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fb0f1b3ced9db785d7bed9c63ac0fd0dc7575b00ab433ccee71d4738a1584396"
+        }
+      },
+      "how": "The lines `harness/links_node.py` printed for F5, F1 and F2, with nodes that are processes of the program. F1 is the second sentence: 3.5 s in this run, and 24.0 s and 24.5 s in two runs before it, whose lines are in `design/briefs/NODE_RESULTS.md`. F2 is a node of another owner, which held every row placed at `federation` and none placed at `self`."
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "study.rows_in_rust"
+      },
+      "how": "The module and the referee both take a store's lines from the crate `ciris-study`."
+    },
+    {
+      "role": "mentions",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISServer",
+          "commit": "d3c60c8dbe621b266f6fbb55b7237936c0da8f26",
+          "path": "src/adapter.rs"
+        }
+      }
+    }
+  ],
+  "wrong_if": "A row of those stores that the node signs while it lacks the bytes of a digest in the row or a row the row cites; a row it holds back while it holds them all; a signed row whose payload bytes or id are not the ones the referee gives; a second round over the same stores that signs a row; or the run of the second sentence made again as described, with a row signed at `self` that the second node does not hold and conclude within 120 s of joining.",
+  "numbers": [
+    {
+      "name": "rows signed, of the rows of the twelve stores",
+      "value": "12155",
+      "unit": "rows",
+      "out_of": "15649"
+    },
+    {
+      "name": "rows held back for want of a file",
+      "value": "2662",
+      "unit": "rows"
+    },
+    {
+      "name": "rows held back because they cite a row held back",
+      "value": "832",
+      "unit": "rows"
+    },
+    {
+      "name": "rows signed by a second round",
+      "value": "0",
+      "unit": "rows"
+    },
+    {
+      "name": "scripts on which the module does what the pins ask",
+      "value": "41",
+      "unit": "scripts",
+      "out_of": "41"
+    },
+    {
+      "name": "planted faults that turned a test red",
+      "value": "219",
+      "unit": "faults",
+      "out_of": "219"
+    },
+    {
+      "name": "rows signed at `self` that the owner's second node held and concluded",
+      "value": "119",
+      "unit": "rows",
+      "out_of": "119"
+    },
+    {
+      "name": "time from the second node's joining until it held and concluded them all, in the run kept",
+      "value": "3.5",
+      "unit": "s",
+      "low": "3.5",
+      "high": "24.5"
+    },
+    {
+      "name": "rows at `federation` that a node of another owner held and concluded",
+      "value": "3",
+      "unit": "rows",
+      "out_of": "3"
+    },
+    {
+      "name": "time from the two nodes' link until it held and concluded them all",
+      "value": "25.5",
+      "unit": "s"
+    },
+    {
+      "name": "rows at `self` that a node of another owner held after 300 s",
+      "value": "0",
+      "unit": "rows",
+      "out_of": "3"
+    }
+  ]
+}
