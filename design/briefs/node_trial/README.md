@@ -10,6 +10,7 @@ is the measured part of the basis of [`../NODE.md`](../NODE.md). It is no part o
 | `at_v63.4.0_15649.txt` | the 6 lines of the cost probe alone at `v63.4.0`, with as many rows as the stores hold |
 | `at_v63.4.1.txt` | the 274 lines one run printed at `v63.4.1`: all 17 probes, 2,000 rows in the two cost probes |
 | `at_v63.4.1_15649.txt` | the 7 lines of the two cost probes alone at `v63.4.1`, with as many rows as the stores hold |
+| `at_9832cee6.txt` | the 274 lines one run printed at CIRISPersist `9832cee6`, one commit after `v63.4.1`: all 17 probes |
 | `vectors.py` | 50 lines of Python with no CIRIS code: it makes the six rows of `p17` again from the words of the brief's 4.2 |
 | `seam.rs` | 74 lines that were compiled and never run: a crate outside CIRISServer that implements its `Adapter` |
 
@@ -54,6 +55,11 @@ both of its runs: a row's id is taken from what is signed and not from the signa
 Between the run kept at `v63.4.0` and the first 240 lines of the run kept at `v63.4.1`, the count is the same: 25 lines,
 5 in a time and 20 only in such an id or name. So the thirteen probes read the same at both releases. Between the 259
 lines of the file of 16 probes and the first 259 kept now, it is the same again.
+
+By 09:20 UTC the same day CIRISServer's branch pinned CIRISPersist at `9832cee69316f9aa9a4b51216bab81a91e729517`, one
+commit after `v63.4.1`, which its changelog calls 63.4.2: it changes how `ask::audience` reads a room, and says "no
+change to the API". The file was built there and run once. Against the run kept at `v63.4.1`, 26 lines differ: 6 in a
+time, and the same 20 in an id or a room's name. So the seventeen probes read the same there.
 
 The times at 15,649 rows are one run at each release. Each of the 14 is higher at `v63.4.0`, by 5% to 27%. That is one
 run on a shared machine and no finding.

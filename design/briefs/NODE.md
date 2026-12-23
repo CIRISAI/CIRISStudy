@@ -165,10 +165,15 @@ door for each row's state costs 3.8 ms a row, nine times what `row_concluded` co
 | CIRISEdge at `a52e7469` | replication reads the store's own feed and asks the store whether this peer may receive each row. It names no family | read in `src/mesh/replicate.rs`, and not run |
 | CIRISStatus `a2048f2` | the pattern: a crate of its own, a program of twenty lines that starts the node with its adapter | it stands on server `v0.5.206` |
 
-The branch `next/0.7.7` moved twice on 2026-12-23. Brief 1 read it at `0cef7e4`, pinning CIRISPersist `v63.3.0`. At
-`b43c4026` it pinned `v63.4.0`, and a crate of 74 lines outside it that implements `Adapter`, takes the node's key,
-drafts, signs, puts and reads was compiled against it and never run ([`node_trial/seam.rs`](node_trial/seam.rs)). From
-there to `81369eac` nothing under its `src/` changed, and the same crate was compiled against it again.
+The branch `next/0.7.7` moved three times on 2026-12-23 while this was written. Brief 1 read it at `0cef7e4`, pinning
+CIRISPersist `v63.3.0`. At `b43c4026` it pinned `v63.4.0`, and a crate of 74 lines outside it that implements `Adapter`,
+takes the node's key, drafts, signs, puts and reads was compiled against it and never run
+([`node_trial/seam.rs`](node_trial/seam.rs)). From there to `81369eac` nothing under its `src/` changed, and the same
+crate was compiled against it again. By 09:20 UTC it was at `d3c60c8d`, which pins CIRISPersist at `9832cee6`, one
+commit after `v63.4.1` that changes how a room is read and, by its changelog, no API, and CIRISEdge at `d6e1587c`, which
+was not read. Under the server's `src/` that head adds a layer that reads a small request body before a route runs, a
+feature's name and a private module. The trial was run once at `9832cee6` and its seventeen probes read the same
+([`at_9832cee6.txt`](node_trial/at_9832cee6.txt)). The crate of 74 lines was not compiled against `d3c60c8d`.
 
 **What is not known.**
 
