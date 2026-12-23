@@ -87,7 +87,7 @@ part 6 gives it a bar.
 | CIRISPersist `v63.3.0` (`ec5b228f`), 2026-12-21 | `schema::study`: `check_row` (a row's own members), `check_record` and `check_blob` (a node's report on a record it holds), and a schema it vendored | no producer of a study row, no read of one, nothing that serves a record's bytes, and nothing that calls the three checks. Its Kernel is 0.8.3 |
 | CIRISKernel `0.9.0` (`54c3d51`), 2026-12-22 | `study::door`: four refusals of a row. `study::read`: one signer's record for each `dimension` and `record`, as one head, ended, or no answer. The four families may be placed at self, a family, a room or the commons, and any registered key signs | 0.8.3 and 0.8.4 hold none of it. There `place` answers `FamilyUnknown` for a family its table lacks |
 | CIRISPersist `v63.4.0` (`9467cc96`), released on 2026-12-23. When this brief was first written it was the branch `pin-63.4.0` (`cbd59f5`) | pins Kernel 0.9.0 and CIRISVerify 26.1.0. Its own claim `CLM-study-rows` says the row check is not wired into the statement door, and that it waits for the Kernel to place the four families | `schema::study` is the same bytes as at `v63.3.0`, and nothing calls it, nor the Kernel's `study::door` and `study::read`. It presents a row as naming a blob only where the row is a file's or one of the two manifests'. Still no producer |
-| CIRISServer | the module seam is in the 0.7 line as in 0.5: `Adapter`, `AdapterContext`, `serve_with_adapter` | `main` is 0.5.255 on persist `v61.4.4`. The newest release, `v0.7.6`, pins `v63.2.1`. Branch `next/0.7.7` (`0cef7e4`) pins `v63.3.0`: the first server that carries the study checks, on a Kernel that does not place a study row |
+| CIRISServer | the module seam is in the 0.7 line as in 0.5: `Adapter`, `AdapterContext`, `serve_with_adapter` | `main` is 0.5.255 on persist `v61.4.4`. The newest release, `v0.7.6`, pins `v63.2.1`. Branch `next/0.7.7` (`0cef7e4`) pins `v63.3.0`: the first server that carries the study checks, on a Kernel that does not place a study row. Later the same day the branch was at `81369eac`, on the files of `v63.4.1`: [brief 2](NODE.md) stands on that |
 | CIRISStatus `a2048f2` | the pattern: a module in a crate of its own | it stands on server `v0.5.206`, where a row is a JSON envelope written by `emit_attestation_self`. From persist 62 that call answers `Unsupported`. A row is drafted, signed (`Engine::sign_draft`) and put through `Engine::put_edition2_statement` |
 | CIRISHolon branch `claude/laughing-heisenberg-jrdlp6` (`932ffe3b`) | `BUILD_MODE.md`, its first brief (`engine/kernel/briefs/CLOCK.md`), five results files | no new Study record. `study/forward` holds the 5,874 records copied here at `0aa4577b`, and two new folders of review notes. The water tiers are in its register, in `ciris/hsl/0` |
 
@@ -538,15 +538,20 @@ A brief each. None is written.
    later takes a row of `study:statement:v1` drafted from this crate's payload; whether that row reaches a second node of
    the same owner under the owner's replication; whether the record's bytes reach it. From reading, the first two are
    expected to pass, and the third to fail until CIRISPersist serves the bytes a study row cites.
+   [It is written](NODE.md), and it has the node's key sign. A trial ran before it: the door takes the row; the store
+   says the owner's second node may receive it, and nothing was sent over a link; and no bytes are kept for a study row.
 3. **The page**, built from the rows a node holds and served by the module.
 4. **CIRISHolon's forward tools**, as reads of the module.
 5. **The harvest tools**, if the research lead moves them.
+
+Brief 2 puts one brief before the page: a record's words, carried between nodes.
 
 ## Asked of other repositories
 
 - **CIRISPersist.** Three issues, opened on 2026-12-23 at the research lead's word, against `v63.4.0`.
   - #1363: `jsonschema` is built without `arbitrary-precision`, and an integer too large for `f64` panics a type check.
-    It asks for the feature, or for a refusal of an over-long number before a schema is asked.
+    It asks for the feature, or for a refusal of an over-long number before a schema is asked. Closed the same day by
+    `v63.4.1`, which builds the library with the feature.
   - #1364: three of the six additions have another form in this repository's schema. It asks CIRISPersist to take the
     schema, the four rule names and the three rules from here at a named commit, or to depend on this crate.
   - #1365: study rows on a node. The door, the bytes a row names, the read, and a producer.
