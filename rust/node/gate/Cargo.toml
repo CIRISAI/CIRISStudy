@@ -14,8 +14,8 @@ path = "src/main.rs"
 [dependencies]
 ciris-study-node = { path = "../module" }
 ciris-study = { path = "../../study" }
-# The same commit and tag as the module's, so that one engine and one CBOR value are meant on both sides.
-ciris-server = { git = "https://github.com/CIRISAI/CIRISServer", rev = "d3c60c8dbe621b266f6fbb55b7237936c0da8f26" }
+# The same two tags as the module's, so that one engine and one CBOR value are meant on both sides.
+ciris-server = { git = "https://github.com/CIRISAI/CIRISServer", tag = "v0.7.7" }
 ciris-verify-core = { git = "https://github.com/CIRISAI/CIRISVerify", tag = "v26.1.0" }
 # A key made from fixed bytes: CIRISVerify's software signer for the ML-DSA-65 half, as CIRISPersist's own tests use it.
 ciris-keyring = { git = "https://github.com/CIRISAI/CIRISVerify", tag = "v26.1.0", features = ["software", "pqc-ml-dsa"] }

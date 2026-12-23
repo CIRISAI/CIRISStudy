@@ -15,9 +15,10 @@ name = "ciris-study-node"
 path = "src/main.rs"
 
 [dependencies]
-# CIRISServer's branch next/0.7.7 at the head found on 2026-12-23: no release can hold a study row yet (NODE.md,
-# choice 13). CIRISPersist and the Kernel are reached through it and have no pin of their own here.
-ciris-server = { git = "https://github.com/CIRISAI/CIRISServer", rev = "d3c60c8dbe621b266f6fbb55b7237936c0da8f26" }
+# CIRISServer by its tag. v0.7.7 is the first that can hold a study row: until it was tagged, on 2026-12-23, this
+# named a commit of the branch next/0.7.7 (NODE.md, choice 13). CIRISPersist and the Kernel are reached through it
+# and have no pin of their own here.
+ciris-server = { git = "https://github.com/CIRISAI/CIRISServer", tag = "v0.7.7" }
 # The server's own tag of CIRISVerify, for one type: the CBOR value.
 ciris-verify-core = { git = "https://github.com/CIRISAI/CIRISVerify", tag = "v26.1.0" }
 ciris-study = { path = "../../study" }

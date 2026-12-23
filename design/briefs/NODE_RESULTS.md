@@ -2,6 +2,10 @@
 
 2026-12-23. The brief is [`NODE.md`](NODE.md). Run in build mode, as CIRISHolon's `BUILD_MODE.md` sets it out.
 
+It was built on CIRISServer's commit `d3c60c8d`, and moved the same day to the tag `v0.7.7`, which came while the
+build ran. Every number is of the commit unless it is said to be of the tag. The part "On the tag `v0.7.7`" says what
+the tag gave.
+
 ## The finding
 
 The crate `ciris-study-node` is a module of CIRISServer. A node started with it signs a store's rows as CEG statements
@@ -30,6 +34,10 @@ own replication, and a stranger's node received only what was placed in the comm
   and the bar was 20 s. Both estimates were too low. The node's file for the 12,155 rows is 74.6 MB, where 72 MB was
   estimated.
 
+- **On the release.** The module now names CIRISServer's tag `v0.7.7`. No source file differs from the commit built
+  on. The gate printed the same lines, twice. Pairing moved all 119 rows again, a stranger's node got the 3 rows at
+  `federation` and none at `self`, `claim-remote` moved none in 300 s, and all 219 planted faults turned a test red.
+
 A record's words do not move. A second node gets the row, and not the record the row is about. That is brief 3.
 
 ## What was run
@@ -51,6 +59,13 @@ lock holds 822 packages. The 35 cases the referee's read is held to are a copy f
 | with this build's statement in the Method store: `rust/target/release/gate`, the gate of brief 1, twice | `389 tests: 389 green, 0 red` |
 | the same tree: `gate --root . --referee REFEREE`, twice | `11 tests: 11 green, 0 red, 0 skipped` |
 | the same tree: `python3 format/test.py`, `python3 harness/test_store.py`, `harness/.venv/bin/python harness/test.py` | `everything passed`, three times: 64, 23 and 270 checks |
+| with the tag `v0.7.7` named: `cargo build --release --locked --offline` | `Finished`, after 24 minutes |
+| at the tag: `gate --root . --referee REFEREE`, twice | `11 tests: 11 green, 0 red, 0 skipped` |
+| at the tag: `python3 -I harness/links_node.py --program PROGRAM --owner OWNER` | F5, F1 and F2, each with `met` |
+| at the tag: the same, with `--only F1 --join claim-remote` | `F1 MISSED: after 300 s node b's report gives node a's key 0 rows, 0 concluded, of 119 and 119` |
+| at the tag: `plants`, its list in three parts | `73 plants: 73 caught, 0 missed, 0 that do not build, 0 that end the gate another way`, three times |
+| at the tag: `cargo fmt --check` and `cargo clippy --release --all-targets --locked --offline` | nothing: no difference and no warning |
+| at the tag: the three tests | `everything passed`, three times: 64, 23 and 270 checks |
 
 The runs are in the order they were made. The gate takes eleven to thirteen minutes, most of it the cost. The planted
 faults took 33 to 35 minutes in three parts side by side.
@@ -66,7 +81,8 @@ python3 -I ../../harness/links_node.py --program target/release/ciris-study-node
 ```
 
 The first build fetches CIRISServer and what it stands on: 1.9 GB here, and a folder of 3.9 GB once built. The
-planted faults build a copy without optimisation, 5.4 GB to 5.9 GB more. The gate's N2 runs `cargo test` on the
+planted faults build a copy without optimisation, 5.4 GB to 5.9 GB more, and that build took 9.7 GB of memory at its
+highest. The gate's N2 runs `cargo test` on the
 referee. The last command needs Linux, Python 3.12 or later and the right to make a network namespace: it was run as
 root.
 
@@ -208,9 +224,17 @@ F1 MISSED: after 300 s node b's report gives node a's key 0 rows, 0 concluded, o
 Node b's own log says it holds the owner binding "with both statements (owner's and node's)". Node a's log says of its
 own copy, a row with another id: `owner binding held, not seated … reason=waits_on_node_voice`, then `claim-remote:
 local owner-binding persist FAILED (non-fatal)`, then `added target RNS seed to net.bootstrap_peers (mesh-reachable next
-boot) addr=127.0.0.1:4242`. Node b listened on port 24300. Neither log has a line about replication in the 300 s. The
-mesh link between the two was in force throughout. Nothing was built round it, as the brief says: an issue for
-CIRISServer is drafted below, for the research lead.
+boot) addr=127.0.0.1:4242`. Node b's mesh listened on port 24300. Neither log has a line about a row sent or
+received, and that is no sign either way: the logs of a run in which every row arrives have none. The mesh link
+between the two was in force throughout.
+
+One difference does show in the logs. Joined by pairing, node a logs that the person's voice of a device occurrence
+is written for node b, then `add-device: SEATED — the device is a live device of the person`, and node b logs
+`add-device: this node is now the person's`. Joined by `claim-remote`, the only device occurrence in either log is the
+one node a wrote when its owner claimed it, before node b was claimed. Whether that is why no row moves was not
+tried.
+
+Nothing was built round it, as the brief says: an issue for CIRISServer is drafted below, for the research lead.
 
 **F2.** Node a2 is given two stores made for the gate, `door3/s1` at `federation` and `door3/s2` at `self`, three
 statements each. Node c names no store. Each is claimed by an owner of its own. The clock starts when each node's
@@ -284,8 +308,44 @@ The brief was first committed at `c168a899`, and mended twice before any code, t
     CIRISEdge by tag. CIRISPersist's `v63.4.2` holds the same files as the commit built on. CIRISEdge's `v47.7.0`
     differs from the commit built on in five files: its manifest, its lock and three documents. The branch
     `next/0.7.7` is one commit past the tag, a workflow file. Choice 13 says the module stands on the branch until
-    `v0.7.7` is released. So the next step is to name the tag and run all of this again. It is not in this build:
-    every number here is of `d3c60c8d`.
+    `v0.7.7` is released. So the module was moved to the tag in the commit after the build's, and everything was run
+    again: the next part says what it gave.
+
+## On the tag `v0.7.7`
+
+The tag names `213aa37c`. The three manifests that named the commit now name the tag. The lock changed in three
+lines, and still holds 822 packages: CIRISServer by `v0.7.7`, CIRISPersist by `v63.4.2` (`e43d5a78`) and CIRISEdge by
+`v47.7.0` (`c1ba362c`), where each was named by a commit.
+
+The trees were compared file by file, as cargo fetched them. CIRISPersist's two are the same. CIRISEdge's differ in
+five files: its manifest, its lock, its change log and two documents. CIRISServer's differ in seven: its manifest, its
+lock, a tool's manifest and lock, a workflow and two tests. No file under a `src/` differs. The build took 24 minutes:
+the three crates were built again, and what stands on them.
+
+| | at `d3c60c8d` | at `v0.7.7` |
+|---|---|---|
+| the gate, twice | 11 green | 11 green, every line the same as the last runs at the commit but N11's |
+| N11: F3, the bar 110 s | 77.3 s, 75.7 s, 96.6 s, 71.8 s | 75.7 s and 77.9 s |
+| N11: F4, the bar 20 s | 13.8 s, 13.0 s, 17.4 s, 13.0 s | 12.5 s and 12.6 s |
+| F5 | 0.5 s, 0.5 s, 1.8 s | 0.5 s |
+| F1 by pairing | all 119 after 24.0 s, 24.5 s, 3.5 s | all 119 after 3.5 s |
+| F1 by `claim-remote` | none of 119 after 240 s, and after 300 s | none of 119 after 300 s |
+| F2 | 3 of 3 at `federation` after 26.0 s, 26.0 s, 25.5 s; none at `self` | 3 of 3 after 25.5 s; none at `self` after 300 s |
+| planted faults | 219 of 219 | 219 of 219, every line the same as at the commit but for one process number |
+
+The first try of the planted faults at the tag built its three copies side by side, and the kernel stopped a compiler
+in each for lack of memory: building one copy took 9.7 GB at its highest, read every 5 s, and the machine has 15 GB.
+No plant had been read. They were started again one after another, each once the one before was past its build.
+
+Each measurement was made once at the tag. With `claim-remote` node a's log has the same words as at the commit: it
+holds the owner binding "not seated", for `waits_on_node_voice`.
+
+The statement is not changed. It says what was read at the commit, and its three files are of the commit.
+
+One program was changed with the move: `harness/links_node.py` now ends with 1 where a bar was missed. Before, it
+ended with 0 whatever it found, and only its lines said so. Tried both ways: a run of F5 ended with 0, and a run of F1
+by `claim-remote` with a limit of 20 s ended with 1. The kept run was made before the change, and the change touches
+no line it prints.
 
 ## The statement
 
@@ -329,10 +389,9 @@ Nothing was posted anywhere by this build.
 > **After `claim-remote`, nothing replicates to the claimed node, and the claiming node holds its owner binding "not
 > seated"**
 >
-> At `d3c60c8d` of `next/0.7.7`, three commits before `v0.7.7`, which has the same `src/`. Two processes on loopback,
-> software keys, each in a new home. Node A is started with
-> `--bootstrap none`, an owner's key is made in its home with `identity create`, and the owner claims A with `claim`.
-> Node B is started with `--bootstrap` naming A. Then `POST /v1/setup/claim-remote` on A, with the owner's session,
+> At `v0.7.7` (`213aa37c`), and first at `d3c60c8d`, three commits before it. Two processes on loopback, software
+> keys, each in a new home. Node A is started with `--bootstrap none`, an owner's key is made in its home with
+> `identity create`, and the owner claims A with `claim`. Node B is started with `--bootstrap` naming A. Then `POST /v1/setup/claim-remote` on A, with the owner's session,
 > B's node code and claim PIN, `cohort_scope` `self` and B's `target_url`.
 >
 > A answers 200 with `local_directory_updated: false`, and logs:
@@ -344,14 +403,17 @@ Nothing was posted anywhere by this build.
 > B logs `owner binding held with both statements (owner's and node's)`, for a row with another id than A's.
 >
 > Each node's `/v1/mesh/node` then shows one route in force. A holds 119 `scores` rows at `self` under its own key. After
-> 300 s B holds none of them, and neither log has a line about replication. B was listening on port 24300, and not on
-> 4242.
+> 300 s B holds none of them. B's mesh was listening on port 24300, and not on 4242. Neither log has a line about a
+> row sent or received, and nor has a log of a run where the rows do arrive.
 >
-> With the same two nodes joined by `POST /v1/self/add-device`, `POST /v1/setup/add-device` and the owner's confirm,
-> as `tests/add_device_v62.rs` does, B holds and concludes all 119 within 25 s.
+> With two nodes started the same way and joined by `POST /v1/self/add-device`, `POST /v1/setup/add-device` and the
+> owner's confirm, as `tests/add_device_v62.rs` does, B holds and concludes all 119 within 25 s. In that run A logs `add-device: the
+> person's voice of the device occurrence is written; the device's voice is awaited`, then `add-device: SEATED — the
+> device is a live device of the person`, and B logs `add-device: this node is now the person's`. After
+> `claim-remote` the only device occurrence in either log is the one A wrote when its owner claimed it.
 >
-> Read in the source at that commit, and not known to be the cause: `compose::kick_replication` returns false with
-> the comment "0.6 rev1: no replication runtime, so there is no round to kick". The comment in the `claim-remote`
+> Read in the source, which is the same at both, and not known to be the cause: `compose::kick_replication` returns
+> false with the comment "0.6 rev1: no replication runtime, so there is no round to kick". The comment in the `claim-remote`
 > handler still says the device is linked at once through `replication_reconcile::own_device_peers`, and there is no
 > `src/replication_reconcile.rs`.
 >
@@ -376,7 +438,7 @@ Nothing was posted anywhere by this build.
 - **Nothing left one machine.** Two processes on loopback, with the network shut out. No second machine, no relay, no
   address translation, no node of the real mesh, and no key in hardware.
 - **Replication is CIRISServer's and CIRISEdge's.** The module adds nothing to it. F1 by pairing and F2 were each
-  read three times, on one machine, at one commit: `d3c60c8d`, three commits before the one tagged `v0.7.7`.
+  read three times at `d3c60c8d` and once at the tag `v0.7.7`, all on one machine.
 - **The gate's nodes are joined to nothing.** N7 carries rows by hand. Only F1 and F2 say that rows travel.
 - **A record's words do not travel.** A second node holds the row and its digests, and not the record's file.
 - **A node signs, and not a person.** A row says its signer ran the checks. Whether that is the signer wanted is

@@ -16,8 +16,8 @@ loopback interface and no other, and it stops if an address outside can still be
 dial anyone, whatever it would do elsewhere. A node is given none of the caller's environment.
 
 It prints what was measured, and never a key, a PIN or a session. Where a run is kept, its folder is named on the
-error stream, so that no line printed names a folder of the machine. Code only: no model is called, nothing is
-fetched and nothing is paid for.
+error stream, so that no line printed names a folder of the machine. It ends with 1 where a bar was missed, and else
+with 0. Code only: no model is called, nothing is fetched and nothing is paid for.
 """
 import errno
 import fcntl
@@ -457,6 +457,20 @@ class Run:
                   "The bar was 120 s: %s" % (full, "met" if full <= 120 else "MISSED"))
 
 
+class Lines:
+    """What is printed, passed on as it comes. It remembers whether a line said that a bar was missed."""
+
+    def __init__(self, out):
+        self.out, self.missed = out, False
+
+    def write(self, text):
+        self.missed = self.missed or "MISSED" in text
+        return self.out.write(text)
+
+    def flush(self):
+        self.out.flush()
+
+
 def main(argv):
     args = {"--only": "F5,F1,F2", "--limit": "300", "--join": "add-device"}
     it = iter(argv)
@@ -472,6 +486,7 @@ def main(argv):
     work = Path(tempfile.mkdtemp(prefix="study-links-")) if made else Path(args["--work"]).resolve()
     work.mkdir(parents=True, exist_ok=True)
     run = Run(program, owner, work, int(args["--limit"]), args["--join"])
+    lines = sys.stdout = Lines(sys.stdout)
     try:
         for which in args["--only"].split(","):
             if which == "F5":
@@ -484,13 +499,15 @@ def main(argv):
             else:
                 raise SystemExit("no measurement is named %s" % which)
     finally:
+        sys.stdout = lines.out
         for node in NODES:
             node.stop()
         if made:
             shutil.rmtree(work, ignore_errors=True)
         else:
             print("the homes and every node's own words are kept in %s" % work, file=sys.stderr)
+    return 1 if lines.missed else 0
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))

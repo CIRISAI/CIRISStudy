@@ -828,7 +828,8 @@ it. Joined by pairing, every row did. The brief had not said which, and part 6 n
 program `owner` were not in the list of files (4.1). The build's own statement adds a row to the twelfth store, so a
 node given the twelve stores as they are committed signs 12,156 of 15,650 rows, where every number above is of the
 stores before it: 12,155 of 15,649. CIRISServer tagged `v0.7.7` while the last runs were made, at `213aa37c`, with the
-`src/` of the commit built on. By choice 13 the module is then to name the tag. That move is not in this build.
+`src/` of the commit built on. By choice 13 the module then names the tag. It was moved in the commit after the
+build's, and the results say what the tag gave.
 
 ## 5. Done when
 
