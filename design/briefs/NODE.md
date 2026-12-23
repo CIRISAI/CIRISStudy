@@ -274,7 +274,8 @@ rust/node/module/src/read.rs    what is held, the two views, the read (4.6, 4.7)
 rust/node/module/src/http.rs    the routes (4.8)
 rust/node/module/src/main.rs    the program: a node with the adapter
 rust/node/referee/              4.12
-rust/node/pins/                 cases.json, PINS_SHAPE.md, pins.sha256, and the stores the scripts use
+rust/node/pins/                 scripts.json, cases.json, PINS_SHAPE.md, pins.sha256, and the stores the scripts use
+harness/pin_node.py             writes the scripts and their stores
 rust/node/gate/src/main.rs      part 5
 rust/node/plants/src/main.rs    part 5
 rust/study/src/store.rs         one function more: Store::made
@@ -302,9 +303,9 @@ A file is one value and a line feed. A `.jsonl` file is a value and a line feed 
 value and no line feed. A row's id and a digest's bytes are written as 64 hex digits in lower case.
 
 **The library** gives each of these as a function, and the adapter and the gate call the same ones: the configuration
-read (4.3); what is held brought up to date (4.6); a round at an instant, given a door and a flag that stops it (4.4);
-a pass over lines handed to it, in place of the lines a store makes (4.4, from step 4); the read of a view, written
-(4.7); the router (4.8).
+read (4.3); what is held brought up to date (4.6); a round at an instant, given a door, a flag that stops it and,
+from the gate alone, lines to take in place of those a named store makes (4.4); the read of a view, written (4.7); the
+router (4.8).
 
 **The door.** The module signs and puts through a trait of its own with those two functions. Its put answers a row
 with its id, pending, or other, or an error with its text. The node's engine implements it with `Engine::sign_draft`
@@ -327,7 +328,7 @@ gives for the engine's composite signer. `draft_row` of CIRISPersist is given:
 | `iss` | the node's identity reference: `urn:ietf:params:oauth:ckt:sha-256:` and 43 characters |
 | `sub` | the same text as `iss` |
 | row type | `scores` |
-| family | the line's `payload.dimension` without its `:v1` |
+| family | the line's `payload.dimension` without the `:v1` it ends with, or as it is where it does not end so |
 | payload | the map below |
 
 The payload is one CBOR map in CIRISVerify's deterministic encoding. Every name is text. Entries are in the bytewise
@@ -373,14 +374,15 @@ two digests and three cites, one with `also` and `prev`, and one with `prev` alo
  "stores": [{"path": "/a/checkout/fields/nature/holon/store", "place": "self"}]}
 ```
 
-`every_seconds` is a whole number from 0 to 86,400, and 0, which is no interval, where it is left out. `blobs` is a
+`every_seconds` is a whole number from 0 to 86,400, written with no fraction and no exponent, and 0, which is no
+interval, where it is left out. `blobs` is a
 list of texts, and empty where it is left out. A store has `path`, a text, and may have `place`, which is `self` or
 `federation`, and `self` where it is left out. A path is taken as written where it is absolute, and from the node's home
 otherwise. A store is known by its folder with every link, `.` and `..` resolved, as `std::fs::canonicalize` gives it.
 
-Where the file is not there, the module signs nothing, writes nothing, and still answers the routes. Otherwise the
-first of these that holds refuses the configuration, with `study_config` and the word given, and no round signs
-anything:
+Where the file is not there, the module signs nothing, writes nothing, and still answers the routes: a round is then
+its first step alone. Otherwise the first of these that holds refuses the configuration, with `study_config` and the
+word given, and no round signs anything: a round is then its first step and its last, and the report gives the refusal.
 
 | word | when |
 |---|---|
@@ -435,7 +437,8 @@ refusal before it leaves the node as it was.
    3. A is an end: L is `ended`. A is no answer: L is `split`.
    4. A is one head h, and h says what L says: L is `unchanged`, and h is L's row. It says so where h is a plain
       row; its payload's `score`, `spec` and `evidence_refs`, in order, are L's; every row it cites has an entry
-      signed by the node's `iss`; and the `record`s of those entries are exactly the records L cites.
+      signed by the node's `iss`; and the `record`s of those entries, put in bytewise order, are the list of records
+      L cites.
    5. Otherwise L is to be signed, following h where there is one. First every digest of L is held (4.5), or L is
       `not_held`. Then every record L cites has a row in this round, or L is `cites_unsigned`: the row of its line,
       which is above L or in a store passed earlier in this round, where that line is `unchanged` or to be signed.
@@ -448,6 +451,13 @@ refusal before it leaves the node as it was.
    other answer. The row's entry is made at once (4.6), and it is L's row.
 6. Where P is `federation` and the pass reached step 5, the bytes the store serves are set (4.5).
 
+Where a round is stopped, no later store is passed. Where a put is not answered `Row`, `stopped_at` is L's record,
+as it is where the flag stops the pass.
+
+**Lines handed to a round.** The gate can hand a round the text of a `rows.jsonl` for one store. Step 2 of that store's
+pass is as written, and where it passes, the lines of the text take the place of the lines made, from step 3 on. The
+report's counts stay those of the lines made. A handed line has every member a store's line has, each of its kind.
+
 `Store::check` holds that a line a line cites is above it or in a store this one stands on. No line of the twelve
 stores cites a line below it.
 
@@ -457,7 +467,8 @@ A source has a digest where its file is there and the SHA-256 of the file's byte
 named. For a digest D of a line of a store, the sources are asked in this order, and D is held where one has it:
 
 1. the store's `records/RECORD.json`, where D is the line's first digest;
-2. the file at the `path` the store's `files.jsonl` gives for D, taken from the store's folder;
+2. the file at the `path` that the last line of the store's `files.jsonl` with the digest D gives, taken from the
+   store's folder;
 3. the file named by D's 64 hex digits in each blob folder, in the configuration's order.
 
 A file is read and hashed each time it is asked.
@@ -475,7 +486,8 @@ id is no longer listed; an entry made for each id listed that has none; `row_con
 which it has not yet answered true; and the `record` of each ending row taken anew, as the table says.
 
 An entry is made with `load_row`. Where that gives anything but a row, the id has no entry, is counted as unread, and
-is tried again the next time. A row's facts:
+is tried again the next time: a row whose signer's key record the store does not hold is one (p19). An entry keeps the
+row's payload, which 4.4 and 4.8 read for its `spec`, its `asserted_at` and its digests. A row's facts:
 
 | fact | from |
 |---|---|
@@ -518,9 +530,13 @@ head, the row that ends the record, or the heads in bytewise order.
 ### 4.8 The routes
 
 All under `/study/v1/`, all `GET`, on the node's read listener. They answer from the commons view as it was when what
-is held was last brought up to date. Until that has been done once, every route answers 503 with
-`{"refused":"not_ready"}`. A row is served where it is presented and concluded in the commons view. JSON is
-`application/json`.
+is held was last brought up to date. Until that has been done once, every request under `/study/v1/` is answered
+503 with `{"refused":"not_ready"}`, whatever its path. A row is served where it is presented and concluded in the
+commons view. JSON is `application/json`.
+
+A path is a route's where it is `/study/v1/status`, `/study/v1/records` or `/study/v1/record`, or `/study/v1/row/` or
+`/study/v1/blob/` and one piece more that is not empty and has no `/` in it. The piece is read as the request writes
+it, with nothing decoded. Every other path is no route, and is answered before its query is read.
 
 A query is read with `form_urlencoded`. A request is ill-formed, and is answered 400 with `{"refused":"bad_request"}`,
 where a parameter is there twice, a parameter is not named for its route, one that is not in square brackets below is
@@ -545,9 +561,11 @@ that is no route, a record with no answer in the view, a row that is not served,
 
 ### 4.9 The files written
 
-Three files in the node's `study` folder. They are written at the end of each round, and each time what is held is
-brought up to date outside a round and an entry was made, dropped or newly concluded. Each is written under another
-name in that folder and then moved into place. Where there is no `stores.json`, none is written.
+Three files in the node's `study` folder. They are written at the end of each round. Once the module has made a
+round, each is written again when what is held is brought up to date outside a round and its bytes would differ.
+Outside a round the report keeps what the last round gave for `at`, `refused`, `stopped`, `stores` and `gone`, and
+`wanted.jsonl` stays as that round left it. Each file is written under another name in that folder and then moved into
+place. Where there is no `stores.json`, none is written.
 
 **`report.json`**, one object:
 
@@ -560,7 +578,7 @@ name in that folder and then moved into place. Where there is no `stores.json`, 
 | `stopped` | true where the last round was stopped, and false otherwise |
 | `stores` | a list in the configuration's order, each as below. Empty where the configuration was refused |
 | `signers` | a list in the bytewise order of `iss`, each `{"concluded", "iss", "rows"}`: the count of that signer's entries, and of those presented and concluded in the node's view |
-| `gone` | a list of `{"dimension", "record"}`, in the bytewise order of `dimension` and then `record`: each one the node's own key has an entry for and no line of a store has. Null where a store did not reach step 4 in the last round |
+| `gone` | a list of `{"dimension", "record"}`, in the bytewise order of `dimension` and then `record`: each one the node's own key has an entry for and no line of a store has. Null where the last round was refused, or a store did not reach step 4 of its pass in it |
 | `unread` | the count of ids listed that have no entry |
 | `names_no_entry` | the count of entries that name a row that has no entry |
 
@@ -576,14 +594,16 @@ A store:
 | `unchanged` | a count |
 | `ended`, `split`, `unsettled`, `not_held`, `cites_unsigned` | the records of those lines, in the store's order |
 
-Where a store is refused before step 5, each of its lists is empty and `unchanged` is 0.
+Where a store is refused before step 5, or is not passed, each of its lists is empty and `unchanged` is 0. Where it
+is not passed, its counts and its `refused` are null.
 
 **`records.jsonl`**: the read of the node's view, written (4.7).
 
 **`wanted.jsonl`**: one line for each digest that a line `not_held` lacked in the last round, once, in the bytewise
 order of the digests: `{"at", "commit", "digest", "repo", "store"}`. `store` is the path, as written, of the first
-store in the configuration's order with such a line. `repo`, `commit` and `at` are the texts that store's `files.jsonl`
-gives for the digest, each null where it gives none. `digest` is `sha-256:` and 64 hex.
+store in the configuration's order with such a line. `repo`, `commit` and `at` are the texts that the last line of
+that store's `files.jsonl` with the digest gives, each null where it gives none or there is no such line. `digest` is
+`sha-256:` and 64 hex.
 
 ### 4.10 Refusals
 
@@ -606,18 +626,21 @@ it. A refusal of a round is the report's, and a refusal of a store is that store
 
 A script is a list of calls on one, two or three nodes, and the pins hold every value after every call: the payload
 bytes and the id of each row signed in it, in order; the bytes of each file of 4.9; and for a read or a request, the
-answer. The stores a script uses are small and are made for it, under `rust/node/pins/stores/`. The gate copies them
-into the node's home, and a script names them by paths from there. A call is one of:
+answer. [`PINS_SHAPE.md`](../../rust/node/pins/PINS_SHAPE.md) says how each is written, and `harness/pin_node.py` writes
+the scripts. The stores a script uses are small and are made for it, under `rust/node/pins/stores/`. The gate copies
+them into the node's home, and a script names them by paths from there. A call is one of:
 
 - the module started on a node, with a configuration or with none. Started again, it holds nothing from before but
   what the node's store holds;
 - a round at an instant: with the node's door, with the gate's door told how to answer the put of a named record, or
   with a stop after a number of rows;
-- a pass over lines written by hand, in place of the lines a named store makes;
+- a round in which the lines of a named store are written by hand (4.4);
 - an edit of a store: files written or removed, and then its two row files made again by `ciris-study`, or left as
   they were where the script says so;
-- a statement signed by hand with a named key and put through a node's door, for the rows the module never signs. It
-  is drafted with `draft_row` from a payload the script gives member by member (p18), so its id can be made again;
+- a statement signed by hand with a named key, for the rows the module never signs. It is drafted with `draft_row`
+  from a payload the script gives member by member (p18), so its id can be made again. It is put through the door of
+  the nodes the script names, with the key's record first or without it;
+- a statement signed earlier in the script, put through a node's door;
 - what one node holds carried to another: its key records, and then every statement the first says the second may
   receive, in the order they were put;
 - what is held brought up to date;
@@ -636,7 +659,7 @@ into the node's home, and a script names them by paths from there. A call is one
 | placement | `federation` on `self`; a placement changed after the first round |
 | stale | a store whose `rows.jsonl` is not what its records make; one whose `waiting.jsonl` is not; one the crate refuses; one its check faults |
 | twice | a record's id in two stores |
-| the configuration | no file; each of the eight words; each of the three left out; a path from the home; one folder under two names |
+| the configuration | no file; each of the eight words; each of the three left out; a path from the home and an absolute one; one folder under two names |
 | no key, no owner | a node with no composite key, and a node with no owner binding: each signs nothing |
 | ends and splits | a `withdraws` and a `recants`, each with its target alone, a `supersedes`, and a second head, each signed by hand: reported, and nothing signed but after the `supersedes`, which the next round follows |
 | unsettled | a row of the node's own, signed by hand, that waits on a row not held: its line is not signed again. Once that row is held, the line is unchanged |
@@ -657,10 +680,11 @@ the round, the bytes, the two views, the read, every route's answer and the thre
 written a second time. It writes CBOR and JSON, and takes a row's id, with code of its own. It runs every script and
 writes the pins.
 
-Its model takes three things as given, and the gate's tests hold the node to each: the door takes every row the module
-signs; a store concludes a row once it holds every row the row names and its signer's key record; and a node may
-receive a row at `federation` whoever it is, and a row at `self` where it is the signer or a node of the signer's
-owner.
+Its model takes four things as given, and the gate's tests hold the node to each: the door takes every row the module
+signs and every row a script signs by hand; a store lists a row it was given, and gives it as a row once it holds the
+key record of its signer (p19); a store concludes a row where it gives it as a row and holds and concludes every row
+the row names; and a node may receive a row at `federation` whoever it is, and a row at `self` where it is the signer
+or a node of the signer's owner. No script has an owner sign a study row.
 
 Its test file holds it to things it does not compute: the encodings of RFC 8949's appendix A that use the forms 4.2
 uses; nine row ids the trial printed, three made again from the trial's inputs (p02, p04) and six that have the

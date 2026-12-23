@@ -1,0 +1,3556 @@
+{
+ "spec": "ciris/study-node-pins/0",
+ "keys": {
+  "81": "urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78",
+  "82": "urn:ietf:params:oauth:ckt:sha-256:1ettTc0C0tNHrdor8p8wvwv6GW1URvxm_IUNUzLMuuA",
+  "83": "urn:ietf:params:oauth:ckt:sha-256:ACQkFN6NvVxnNthI4rgPzwsAHIZJLGSJwQlT3QtmNJ8",
+  "84": "urn:ietf:params:oauth:ckt:sha-256:8z7bHlMTkVTsSk76xpr10Tg-xeuBh_p9KMN2x0cpEig",
+  "85": "urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc",
+  "86": "urn:ietf:params:oauth:ckt:sha-256:FCBGE98c3uHyrhFY0fjYGqE_-oUgIBcULIvOCi49hXk",
+  "87": "urn:ietf:params:oauth:ckt:sha-256:ICQnK8_RhY0YhTtCcUIikjEoZlyY2ZLV_o-k_38riZs",
+  "88": "urn:ietf:params:oauth:ckt:sha-256:dQzOEt-g4ndGmTfsIDaNH-v8kePDgi_AGapsBCdb0Ms"
+ },
+ "scripts": [
+  {
+   "name": "three",
+   "about": "Two statements and a link that cites both. A round signs three rows, a second signs none, and so does a third after the module is started again.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "basic"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "read": "a",
+     "view": "commons"
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "a mend",
+   "about": "A record's bytes change: one row that follows the record's last. The link that cites it is not signed again.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "basic"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "edit": "a",
+     "in": "s",
+     "put": [
+      {
+       "path": "records/s.a.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"s.a\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened. Nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"place\": {\n     \"repo\": \"CIRISAI/CIRISHolon\",\n     \"commit\": \"323e325d4298d1af61113c3ffb19ac9096db1c0f\",\n     \"path\": \"conformance/gravity/MISFITS.md\",\n     \"at\": \"line 73, M-CONTROL-CANNOT-FAIL\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    },
+    {
+     "edit": "a",
+     "in": "s",
+     "put": [
+      {
+       "path": "records/s.a.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"s.a\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"place\": {\n     \"repo\": \"CIRISAI/CIRISHolon\",\n     \"commit\": \"323e325d4298d1af61113c3ffb19ac9096db1c0f\",\n     \"path\": \"conformance/gravity/MISFITS.md\",\n     \"at\": \"line 73, M-CONTROL-CANNOT-FAIL\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000003000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "a score turns",
+   "about": "A record fails a rule and is signed at -1, is mended, and is followed at +1.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "turn"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "edit": "a",
+     "in": "s",
+     "put": [
+      {
+       "path": "records/s.g.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"s.g\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"place\": {\n     \"repo\": \"CIRISAI/CIRISHolon\",\n     \"commit\": \"323e325d4298d1af61113c3ffb19ac9096db1c0f\",\n     \"path\": \"conformance/gravity/MISFITS.md\",\n     \"at\": \"line 73, M-CONTROL-CANNOT-FAIL\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "edit": "a",
+     "in": "s",
+     "put": [
+      {
+       "path": "records/s.g.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"s.g\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"asserted\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"place\": {\n     \"repo\": \"CIRISAI/CIRISHolon\",\n     \"commit\": \"323e325d4298d1af61113c3ffb19ac9096db1c0f\",\n     \"path\": \"conformance/gravity/MISFITS.md\",\n     \"at\": \"line 73, M-CONTROL-CANNOT-FAIL\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    }
+   ]
+  },
+  {
+   "name": "a store on a store",
+   "about": "Cites across two stores, named in the configuration in the other order. A store whose ground was refused. A ring. An also.json that names no configured store, that is no list, and that cannot be read.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "stands"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "upper"
+       },
+       {
+        "path": "ground"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "edit": "a",
+     "in": "ground",
+     "put": [
+      {
+       "path": "records/s.c.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"s.c\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"place\": {\n     \"repo\": \"CIRISAI/CIRISHolon\",\n     \"commit\": \"323e325d4298d1af61113c3ffb19ac9096db1c0f\",\n     \"path\": \"conformance/gravity/MISFITS.md\",\n     \"at\": \"line 73, M-CONTROL-CANNOT-FAIL\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "edit": "a",
+     "in": "ground",
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "r1"
+       },
+       {
+        "path": "r2"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000003000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "r1"
+       },
+       {
+        "path": "ground"
+       },
+       {
+        "path": "r2"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000004000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "lone"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000005000
+    },
+    {
+     "edit": "a",
+     "in": "lone",
+     "put": [
+      {
+       "path": "also.json",
+       "text": "{\"a\": 1}\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "round": "a",
+     "at": 1790000006000
+    },
+    {
+     "edit": "a",
+     "in": "lone",
+     "put": [
+      {
+       "path": "also.json",
+       "text": "[\"../ground\", 7]\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "round": "a",
+     "at": 1790000007000
+    },
+    {
+     "edit": "a",
+     "in": "lone",
+     "put": [
+      {
+       "path": "also.json",
+       "text": "[\"../nowhere\"]\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "round": "a",
+     "at": 1790000008000
+    },
+    {
+     "edit": "a",
+     "in": "lone",
+     "put": [
+      {
+       "path": "also.json",
+       "text": "["
+      }
+     ],
+     "rows": false
+    },
+    {
+     "round": "a",
+     "at": 1790000009000
+    },
+    {
+     "edit": "a",
+     "in": "lone",
+     "put": [
+      {
+       "path": "also.json",
+       "text": "[\"../ground\"]\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "lone"
+       },
+       {
+        "path": "ground"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000010000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "the extremes",
+   "about": "A row with 24 cites, a row with 17 digests and a chain of six, in a store placed at federation.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "extremes"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s",
+        "place": "federation"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "read": "a",
+     "view": "commons"
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=5"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=5&after=c.5"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=1000&after=e.22"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=g.top"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.17"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=c.6"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/da2bc74f0325f8ee219f85b73e5d5f34015ef72665a81edc7753227d85f80f6e"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/d0ce373a5a7cb29da8d22b294ffc1df040df0849a657ca8e993648fa72615fa0"
+     ]
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    }
+   ]
+  },
+  {
+   "name": "waiting",
+   "about": "A record that waits gets no row, and gets one once what it names is held.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "waiting"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "edit": "a",
+     "in": "s",
+     "put": [
+      {
+       "path": "records/s.x.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"s.x\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"place\": {\n     \"repo\": \"CIRISAI/CIRISHolon\",\n     \"commit\": \"323e325d4298d1af61113c3ffb19ac9096db1c0f\",\n     \"path\": \"conformance/gravity/MISFITS.md\",\n     \"at\": \"line 73, M-CONTROL-CANNOT-FAIL\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "not held",
+   "about": "A cited file in the store, in a blob folder, in neither, and in a blob folder under the right name with other bytes. A file listed with no place, and one listed twice. A line that cites a line not held. The list of files wanted.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "nothold"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "blobs": [
+       "blobs"
+      ],
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "edit": "a",
+     "in": "blobs",
+     "put": [
+      {
+       "path": "4ee2a5143ebbf99b96ea81baaa2389cf289b58a7eb2455ac55c78fdfca5a58bb",
+       "text": "held nowhere\n"
+      },
+      {
+       "path": "e12ef8a14151ea0ff7032fca95a9b5c236b6c07f2a167ed2c78c07828a9c9bfe",
+       "text": "named rightly, with other bytes\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "edit": "a",
+     "in": "blobs",
+     "put": [
+      {
+       "path": "1d42cacbd7c9219692b240b1c5178c98b7462d56ad75a84e15df193143523d15",
+       "hex": "6c69737465642074776963652c20746865206c6173742074696d652077697468206e6f20706174680a"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "placement",
+   "about": "A store at federation on a store at self. A placement changed after the first round, each way.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "stands"
+    },
+    {
+     "name": "b",
+     "key": 82,
+     "owner": 86,
+     "home": "stands"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "ground"
+       },
+       {
+        "path": "upper",
+        "place": "federation"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "ground",
+        "place": "federation"
+       },
+       {
+        "path": "upper",
+        "place": "federation"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "ground"
+       },
+       {
+        "path": "upper"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "ground",
+        "place": "federation"
+       },
+       {
+        "path": "upper"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000003000
+    },
+    {
+     "start": "b",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "ground",
+        "place": "federation"
+       },
+       {
+        "path": "upper",
+        "place": "federation"
+       }
+      ]
+     }
+    },
+    {
+     "round": "b",
+     "at": 1790000000000
+    },
+    {
+     "read": "b",
+     "view": "commons"
+    },
+    {
+     "start": "b",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "ground"
+       },
+       {
+        "path": "upper",
+        "place": "federation"
+       }
+      ]
+     }
+    },
+    {
+     "round": "b",
+     "at": 1790000001000
+    },
+    {
+     "start": "b",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "ground"
+       },
+       {
+        "path": "upper"
+       }
+      ]
+     }
+    },
+    {
+     "round": "b",
+     "at": 1790000002000
+    }
+   ]
+  },
+  {
+   "name": "stale",
+   "about": "A store whose rows.jsonl is not what its records make, one whose waiting.jsonl is not, three the crate refuses, one its check faults, one whose rows.jsonl is gone, and one that has no row and no rows.jsonl.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "stale"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s1"
+       },
+       {
+        "path": "s2"
+       },
+       {
+        "path": "s3"
+       },
+       {
+        "path": "s4"
+       },
+       {
+        "path": "s5"
+       },
+       {
+        "path": "s6"
+       },
+       {
+        "path": "s7"
+       },
+       {
+        "path": "s8"
+       },
+       {
+        "path": "s9"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "edit": "a",
+     "in": "s1",
+     "put": [
+      {
+       "path": "rows.jsonl",
+       "text": ""
+      }
+     ],
+     "rows": false
+    },
+    {
+     "edit": "a",
+     "in": "s2",
+     "put": [
+      {
+       "path": "waiting.jsonl",
+       "text": ""
+      }
+     ],
+     "rows": false
+    },
+    {
+     "edit": "a",
+     "in": "s3",
+     "put": [
+      {
+       "path": "records/c.1.json",
+       "text": "{"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "edit": "a",
+     "in": "s4",
+     "put": [
+      {
+       "path": "evidence/g.txt",
+       "text": "other bytes\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "edit": "a",
+     "in": "s6",
+     "put": [
+      {
+       "path": "records/f.1.json",
+       "text": "{\"spec\": \"ciris/study/0\", \"type\": \"statement\", \"id\": \"f.1\"}\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "edit": "a",
+     "in": "s7",
+     "put": [
+      {
+       "path": "records/No Id.json",
+       "text": "{}\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "edit": "a",
+     "in": "s8",
+     "remove": [
+      "rows.jsonl"
+     ],
+     "rows": false
+    },
+    {
+     "edit": "a",
+     "in": "s9",
+     "remove": [
+      "rows.jsonl"
+     ],
+     "rows": false
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "edit": "a",
+     "in": "s1",
+     "rows": true
+    },
+    {
+     "edit": "a",
+     "in": "s2",
+     "rows": true
+    },
+    {
+     "edit": "a",
+     "in": "s8",
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    }
+   ]
+  },
+  {
+   "name": "twice",
+   "about": "A record's id in two stores: the second store is refused, and is signed once the id is in one.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "twice"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "t1"
+       },
+       {
+        "path": "t2"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "edit": "a",
+     "in": "t2",
+     "remove": [
+      "records/s.a.json",
+      "records/s.b.json"
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "t2"
+       },
+       {
+        "path": "t1"
+       }
+      ]
+     }
+    },
+    {
+     "edit": "a",
+     "in": "t2",
+     "put": [
+      {
+       "path": "records/s.b.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"s.b\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"place\": {\n     \"repo\": \"CIRISAI/CIRISHolon\",\n     \"commit\": \"323e325d4298d1af61113c3ffb19ac9096db1c0f\",\n     \"path\": \"conformance/gravity/MISFITS.md\",\n     \"at\": \"line 73, M-CONTROL-CANNOT-FAIL\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    }
+   ]
+  },
+  {
+   "name": "the configuration",
+   "about": "No file. Each of the eight words, and which comes first. Each of the three left out. A path from the home and an absolute one. One folder under two names.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "one"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a"
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/status"
+     ]
+    },
+    {
+     "start": "a",
+     "config_text": "{"
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "start": "a",
+     "config_text": "[]"
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    },
+    {
+     "start": "a",
+     "config_text": "{\"spec\":\"ciris/study-node/0\",\"spec\":\"ciris/study-node/0\",\"stores\":[]}"
+    },
+    {
+     "round": "a",
+     "at": 1790000003000
+    },
+    {
+     "start": "a",
+     "config_text": ""
+    },
+    {
+     "round": "a",
+     "at": 1790000004000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [],
+      "more": 1
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000005000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s",
+        "more": 1
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000006000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "other",
+      "more": 1,
+      "stores": 5
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000007000
+    },
+    {
+     "start": "a",
+     "config": {
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000008000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/1",
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000009000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": 1,
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000010000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "other",
+      "every_seconds": -1,
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000011000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "every_seconds": -1,
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000012000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "every_seconds": 86401,
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000013000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "every_seconds": "60",
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000014000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "every_seconds": 1.5,
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000015000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "every_seconds": null,
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000016000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "every_seconds": -1,
+      "blobs": 5,
+      "stores": 5
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000017000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "blobs": "blobs",
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000018000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "blobs": [
+       1
+      ],
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000019000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "blobs": 5,
+      "stores": 5
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000020000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000021000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": {}
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000022000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       "s"
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000023000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "place": "self"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000024000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": 1
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000025000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s",
+        "place": "commons"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000026000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s",
+        "place": null
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000027000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "nowhere"
+       },
+       {
+        "path": "s",
+        "place": "x"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000028000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "nowhere"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000029000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "notafolder"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000030000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "blobs": [
+       "nowhere"
+      ],
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000031000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "blobs": [
+       "blobs",
+       "notafolder"
+      ],
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000032000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       },
+       {
+        "path": "./s/../s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000033000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       },
+       {
+        "path": "{home}/s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000034000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "nowhere"
+       },
+       {
+        "path": "s"
+       },
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000035000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000100000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "every_seconds": 86400,
+      "blobs": [
+       "blobs",
+       "{home}/blobs"
+      ],
+      "stores": [
+       {
+        "path": "{home}/s",
+        "place": "self"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000101000
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "every_seconds": 0,
+      "blobs": [],
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000102000
+    },
+    {
+     "start": "a"
+    },
+    {
+     "round": "a",
+     "at": 1790000103000
+    }
+   ]
+  },
+  {
+   "name": "no key, no owner",
+   "about": "A node with no composite key, and a node with no owner binding: each signs nothing.",
+   "nodes": [
+    {
+     "name": "n1",
+     "key": 84,
+     "owner": null,
+     "home": "one",
+     "composite": false
+    },
+    {
+     "name": "n2",
+     "key": 83,
+     "owner": null,
+     "home": "one"
+    }
+   ],
+   "calls": [
+    {
+     "start": "n1",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "get": "n1",
+     "path": [
+      "/study/v1/status"
+     ]
+    },
+    {
+     "round": "n1",
+     "at": 1790000000000
+    },
+    {
+     "get": "n1",
+     "path": [
+      "/study/v1/status"
+     ]
+    },
+    {
+     "start": "n2",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "n2",
+     "at": 1790000000000
+    },
+    {
+     "get": "n2",
+     "path": [
+      "/study/v1/status"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ends and splits",
+   "about": "A withdraws and a recants, each with its target alone, a supersedes, and a second head, each signed by hand with the node's own key: reported, and nothing signed but after the supersedes, which the next round follows.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "five"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "withdraws",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "target": [
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "recants",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "target": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "supersedes",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.c",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "3204ba006966028d5b3f3340fde1650a50ac9ff694c6adaf20e1958d74b300e6"
+      ],
+      "target": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.d",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "c6ca517de2b4eb8c928bda0672c5d11fc015ac05be9b97b257b5d02a130bfe49"
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000002010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.d",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "c6ca517de2b4eb8c928bda0672c5d11fc015ac05be9b97b257b5d02a130bfe49"
+      ],
+      "cites": [
+       [
+        1,
+        3
+       ],
+       [
+        5,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000003000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000003010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "56091f4e631157185bee9b966554aa9a554d4ea3edc2907c186c31dce7491ed7"
+      ],
+      "prev": [
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000004000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "unsettled",
+   "about": "A row of the node's own, signed by hand, that waits on a row not held: its line is not signed again. Once that row is held, the line is unchanged.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "chain2"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 81,
+     "to": [],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "41445b1d022589f41fbc4086e799b49841ac0c298a9ec457b4d858b1d6342573"
+      ],
+      "prev": [
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.b",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "c89ba5f846365fc089bb6a285b6409583120821e4e3ebff039862a40195f6d1d"
+      ],
+      "prev": [
+       1,
+       1
+      ],
+      "cites": [
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "put": "a",
+     "row": [
+      2,
+      0
+     ]
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "gone",
+   "about": "A record removed from its store: reported, and its row is neither ended nor signed again.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "pair"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "edit": "a",
+     "in": "s",
+     "remove": [
+      "records/s.b.json"
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": []
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    }
+   ]
+  },
+  {
+   "name": "the Kernel's door",
+   "about": "Each of its four refusals, on a line written by hand, and which comes first. A line that lacks a file is not asked. A row the node's door seats and the Kernel refuses, signed by hand: held, and not read.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "one"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "blobs": [
+       "blobs"
+      ],
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000001000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:other:v1\",\"evidence_refs\":[\"sha-256:a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291\"],\"record\":\"h.family\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000002000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement\",\"evidence_refs\":[\"sha-256:a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291\"],\"record\":\"h.leaf\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000003000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291\"],\"record\":\"h.score\",\"score\":2000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000004000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291\"],\"record\":\"h.zero\",\"score\":0,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000005000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291\"],\"record\":\"h.one\",\"score\":1,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000006000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291\"],\"record\":\"\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000007000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291\"],\"record\":\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000008000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[],\"record\":\"h.evidence\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000009000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[],\"record\":\"\",\"score\":0,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000010000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[],\"record\":\"\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000011000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291\"],\"record\":\"h.good\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:6e6176123002c64f2cee6a957b9843ae01a38f075f25d4816bb83aa21b946323\"],\"record\":\"h.bad\",\"score\":3000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000012000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:98d2e2452c694800be6e2fd9bbbc54a1433dc4c7201502da3433b9fb85e5e932\"],\"record\":\"h.lacks\",\"score\":2000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000013000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[\"h.nothing\"],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291\"],\"record\":\"h.cites\",\"score\":2000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000050000,
+     "lines": {
+      "store": "s",
+      "text": "{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:statement:v1\",\"evidence_refs\":[\"sha-256:a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291\"],\"record\":\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\",\"score\":1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n{\"cites\":[],\"needs\":[\"author\",\"asserted_at\",\"cohort_scope\",\"signature\"],\"payload\":{\"dimension\":\"study:link:v1\",\"evidence_refs\":[\"sha-256:6e6176123002c64f2cee6a957b9843ae01a38f075f25d4816bb83aa21b946323\"],\"record\":\"h.minus\",\"score\":-1000000,\"spec\":\"ciris/study/0\",\"type\":\"scores\"},\"spec\":\"ciris/study-store/0\"}\n"
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "k.low",
+      "score": 1,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "k.cites",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "6e6176123002c64f2cee6a957b9843ae01a38f075f25d4816bb83aa21b946323"
+      ],
+      "cites": [
+       [
+        15,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "refresh": "a"
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "round": "a",
+     "at": 1790000060000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "the door refuses",
+   "about": "The gate's door answers one row's put with an error, one with pending and one with other: each time the row before it stays, the report names the record, and the next round signs the rest.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "door3"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s1"
+       },
+       {
+        "path": "s2"
+       },
+       {
+        "path": "s3"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000,
+     "door": [
+      {
+       "record": "p.b",
+       "answer": "error",
+       "text": "the script refuses p.b: no row is kept"
+      },
+      {
+       "record": "q.b",
+       "answer": "pending"
+      },
+      {
+       "record": "r.b",
+       "answer": "other"
+      }
+     ]
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "round": "a",
+     "at": 1790000001000,
+     "door": [
+      {
+       "record": "p.b",
+       "answer": "pending"
+      }
+     ]
+    },
+    {
+     "round": "a",
+     "at": 1790000002000
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "stopped",
+   "about": "A round stopped after its second row; the next signs the rest.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "stopped"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       },
+       {
+        "path": "t"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000,
+     "stop_after": 2
+    },
+    {
+     "round": "a",
+     "at": 1790000001000,
+     "stop_after": 1
+    },
+    {
+     "round": "a",
+     "at": 1790000002000,
+     "stop_after": 1
+    },
+    {
+     "round": "a",
+     "at": 1790000003000,
+     "stop_after": 0
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "another signer",
+   "about": "Rows of a second key at the node: read apart. A row whose signer's key record is not held: unread, until the record is.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "one"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "s"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "s.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "56091f4e631157185bee9b966554aa9a554d4ea3edc2907c186c31dce7491ed7"
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "x.other",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "sign": 88,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "y.unread",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "6e6176123002c64f2cee6a957b9843ae01a38f075f25d4816bb83aa21b946323"
+      ]
+     },
+     "known": false
+    },
+    {
+     "refresh": "a"
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "sign": 88,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000001010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "y.read",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "a2df0219f2941afcf8394f0f9b073826ad615a81df5967bad5eef20060d02291"
+      ]
+     }
+    },
+    {
+     "refresh": "a"
+    },
+    {
+     "read": "a",
+     "view": "node"
+    }
+   ]
+  },
+  {
+   "name": "a second node",
+   "about": "What a node holds, carried to a node of the same owner and to a stranger's: the first holds and concludes every row, the second every row at federation and none at self.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "second"
+    },
+    {
+     "name": "b",
+     "key": 82,
+     "owner": 86,
+     "home": null
+    },
+    {
+     "name": "c",
+     "key": 83,
+     "owner": 87,
+     "home": null
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "stores": [
+       {
+        "path": "p",
+        "place": "federation"
+       },
+       {
+        "path": "q"
+       }
+      ]
+     }
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "start": "b"
+    },
+    {
+     "start": "c"
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "x.loose",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "14308cffe0335cd20f8922fec5b80ebf5fab77f89dd6f8e6a72d3cc45c492bd9"
+      ]
+     }
+    },
+    {
+     "carry": "a",
+     "to": "b"
+    },
+    {
+     "carry": "a",
+     "to": "c"
+    },
+    {
+     "refresh": "b"
+    },
+    {
+     "refresh": "c"
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "read": "b",
+     "view": "node"
+    },
+    {
+     "read": "a",
+     "view": "commons"
+    },
+    {
+     "read": "c",
+     "view": "commons"
+    },
+    {
+     "read": "c",
+     "view": "node"
+    },
+    {
+     "read": "b",
+     "view": "commons"
+    },
+    {
+     "get": "c",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "b",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "c",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:link:v1&record=f.ab"
+     ]
+    },
+    {
+     "get": "c",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "b",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "get": "c",
+     "path": [
+      "/study/v1/blob/b83ea1fa60142ced92c63616dcf4e984b5ec450caf09808fb49b0a7b72ddfd42"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/b83ea1fa60142ced92c63616dcf4e984b5ec450caf09808fb49b0a7b72ddfd42"
+     ]
+    },
+    {
+     "edit": "a",
+     "in": "p",
+     "put": [
+      {
+       "path": "records/f.a.json",
+       "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"f.a\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened. Nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"place\": {\n     \"repo\": \"CIRISAI/CIRISHolon\",\n     \"commit\": \"323e325d4298d1af61113c3ffb19ac9096db1c0f\",\n     \"path\": \"conformance/gravity/MISFITS.md\",\n     \"at\": \"line 73, M-CONTROL-CANNOT-FAIL\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+      }
+     ],
+     "rows": true
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "carry": "a",
+     "to": "c"
+    },
+    {
+     "refresh": "c"
+    },
+    {
+     "read": "c",
+     "view": "commons"
+    },
+    {
+     "get": "c",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.a"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the commons",
+   "about": "Every route, and every way a request is ill-formed, on a node that holds rows at self and at federation, a row that waits, a row at federation signed by hand that cites a row at self, a row at self that follows a row at federation, and a stranger's row at federation that names a digest of a store at self.",
+   "nodes": [
+    {
+     "name": "a",
+     "key": 81,
+     "owner": 86,
+     "home": "commons"
+    }
+   ],
+   "calls": [
+    {
+     "start": "a",
+     "config": {
+      "spec": "ciris/study-node/0",
+      "blobs": [
+       "blobs"
+      ],
+      "stores": [
+       {
+        "path": "pub",
+        "place": "federation"
+       },
+       {
+        "path": "priv"
+       }
+      ]
+     }
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/status"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/nothing"
+     ]
+    },
+    {
+     "round": "a",
+     "at": 1790000000000
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "w.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "50e721e49c013f00c62cf59f2163542a9d8df02464efeb615d31051b0fddc326"
+      ],
+      "cites": [
+       "0707070707070707070707070707070707070707070707070707070707070707"
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "x.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+      ],
+      "cites": [
+       [
+        4,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "sign": 81,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "self",
+      "dimension": "study:statement:v1",
+      "record": "f.b",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "40457324d1454e6cd75dbbe8aa6cfa3383569b8f459380c4cc6bce9759c5f8a3"
+      ],
+      "prev": [
+       4,
+       1
+      ]
+     }
+    },
+    {
+     "sign": 85,
+     "to": [
+      "a"
+     ],
+     "type": "scores",
+     "family": "study:statement",
+     "row": {
+      "asserted_at": 1790000000010,
+      "cohort_scope": "federation",
+      "dimension": "study:statement:v1",
+      "record": "z.a",
+      "score": 1000000,
+      "spec": "ciris/study/0",
+      "evidence_refs": [
+       "56091f4e631157185bee9b966554aa9a554d4ea3edc2907c186c31dce7491ed7",
+       "2ab5b8dd78e32692494f75b60f7b3bb9cf44607710d1846d1a7c86767df58e52"
+      ]
+     }
+    },
+    {
+     "refresh": "a"
+    },
+    {
+     "read": "a",
+     "view": "node"
+    },
+    {
+     "read": "a",
+     "view": "commons"
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/status"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=2"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=2&after=f.b"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&after=f.e"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=0001"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=1000"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:link:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:use:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:comparison:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:ICQnK8_RhY0YhTtCcUIikjEoZlyY2ZLV_o-k_38riZs&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?dimension=study:statement:v1&signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn%3Aietf%3Aparams%3Aoauth%3Ackt%3Asha-256%3AdVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study%3astatement%3av1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.e"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.b"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=s.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=s.b"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=never.signed"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:link:v1&record=f.ab"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.ab"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=z.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=x.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:6lfGm6_s8GJk9xEGZDfqtA5CwpWwddfuqXS4JpHxOTc&dimension=study:statement:v1&record=w.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        4,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        4,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        4,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        5,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        6,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        7,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        8,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": "0707070707070707070707070707070707070707070707070707070707070707"
+      }
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/b83ea1fa60142ced92c63616dcf4e984b5ec450caf09808fb49b0a7b72ddfd42"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/9eaea5abcb1acfb44bd9db132db9a274b56c93dd72daa7618a95ae7a9ce8761d"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/726ef9f1c3f972ec14489f05566e11ffc66f6554b472bdec72376e7b2e0d539c"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/cabada1db633927a78172f1bc3a976b78d1068bf4bec6ebed0c6d47e9b23b275"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/bd728b75ec0e7f368182add6f9c5abe67d9d42292d8844084c13cd8a227df9ba"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/79e80b7391947ba18123ade2de4d9e4ccec53058a96ac7210a53784e701626fc"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/56091f4e631157185bee9b966554aa9a554d4ea3edc2907c186c31dce7491ed7"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/a9f5f86c8a04d04943b88782b75e03cd65636ee8413e28126aebd4f95df7c183"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/2ab5b8dd78e32692494f75b60f7b3bb9cf44607710d1846d1a7c86767df58e52"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/50e721e49c013f00c62cf59f2163542a9d8df02464efeb615d31051b0fddc326"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/0707070707070707070707070707070707070707070707070707070707070707"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/status?x=1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/status?"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=1&limit=1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&after=f.a&after=f.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&x="
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=a+b&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=a%20b&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=a%7Fb&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=%C3%A9&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:other:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension="
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=STUDY:STATEMENT:V1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&after="
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&after=rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&after=rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=0"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=1001"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=00001"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit="
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=%2B1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=1.0"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=-1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&limit=ten"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record="
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.a&record=f.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.a&limit=1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.a&after=f.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?record=f.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/000000000000000000000000000000000000000000000000000000000000000"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/00000000000000000000000000000000000000000000000000000000000000000"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/0707070707070707070707070707070707070707070707070707070707070707?x=1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/000000000000000000000000000000000000000000000000000000000000000"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/sha-256:0000000000000000000000000000000000000000000000000000000000000000"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/0707070707070707070707070707070707070707070707070707070707070707?x=1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/nothing"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/0707070707070707070707070707070707070707070707070707070707070707/more"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/status/"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/records/"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/Status"
+     ]
+    },
+    {
+     "round": "a",
+     "at": 1790000001000
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/b83ea1fa60142ced92c63616dcf4e984b5ec450caf09808fb49b0a7b72ddfd42"
+     ]
+    },
+    {
+     "edit": "a",
+     "in": "pub",
+     "put": [
+      {
+       "path": "evidence/e2.txt",
+       "text": "changed\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/bd728b75ec0e7f368182add6f9c5abe67d9d42292d8844084c13cd8a227df9ba"
+     ]
+    },
+    {
+     "edit": "a",
+     "in": "blobs",
+     "put": [
+      {
+       "path": "79e80b7391947ba18123ade2de4d9e4ccec53058a96ac7210a53784e701626fc",
+       "text": "changed\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/79e80b7391947ba18123ade2de4d9e4ccec53058a96ac7210a53784e701626fc"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/cabada1db633927a78172f1bc3a976b78d1068bf4bec6ebed0c6d47e9b23b275"
+     ]
+    },
+    {
+     "edit": "a",
+     "in": "pub",
+     "put": [
+      {
+       "path": "records/f.a.json",
+       "text": "changed\n"
+      }
+     ],
+     "rows": false
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/blob/b83ea1fa60142ced92c63616dcf4e984b5ec450caf09808fb49b0a7b72ddfd42"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/record?signer=urn:ietf:params:oauth:ckt:sha-256:dVzAkAZNarWoFBz5dJuVBbZpAHE7WovkwYzewd3aw78&dimension=study:statement:v1&record=f.a"
+     ]
+    },
+    {
+     "get": "a",
+     "path": [
+      "/study/v1/row/",
+      {
+       "row": [
+        4,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
