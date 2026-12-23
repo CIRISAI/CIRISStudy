@@ -683,8 +683,9 @@ writes the pins.
 Its model takes four things as given, and the gate's tests hold the node to each: the door takes every row the module
 signs and every row a script signs by hand; a store lists a row it was given, and gives it as a row once it holds the
 key record of its signer (p19); a store concludes a row where it gives it as a row and holds and concludes every row
-the row names; and a node may receive a row at `federation` whoever it is, and a row at `self` where it is the signer
-or a node of the signer's owner. No script has an owner sign a study row.
+the row names; and a row is in the commons where its `cohort_scope` is `federation`, and a node may receive such a row
+whoever it is, and a row at `self` where it is the signer or a node of the signer's owner. No script has an owner sign
+a study row.
 
 Its test file holds it to things it does not compute: the encodings of RFC 8949's appendix A that use the forms 4.2
 uses; nine row ids the trial printed, three made again from the trial's inputs (p02, p04) and six that have the

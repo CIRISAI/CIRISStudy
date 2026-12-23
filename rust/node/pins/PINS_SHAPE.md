@@ -11,6 +11,11 @@
 
 Do not edit `scripts.json`, `stores/` or `cases.json` by hand: run the program that writes them.
 
+The referee has two commands. `referee pins [--pins DIR] [--to OUT]` runs the scripts of `DIR/scripts.json` with the
+homes of `DIR/stores` and writes `cases.json` and `pins.sha256` in DIR, or in OUT where it is given. DIR is this folder
+unless given. `referee run SCRIPTS --stores DIR --to FILE` runs the scripts of any such file with the homes of DIR and
+writes their pins to FILE. Neither changes a file under `stores/`: a node's home is a new folder elsewhere.
+
 ## `scripts.json`
 
 One object, written with an indent of one space.
@@ -42,7 +47,7 @@ reference as given. A key is a node's, a node's owner's, or loose.
 | `key` | the seed of its key |
 | `composite` | false where the node's signer has no ML-DSA-65 half: such a node has no `iss`. True where it is left out |
 | `owner` | the seed of its owner's key, or null: a node with no owner binding |
-| `home` | the folder under `stores/` whose files are copied into the node's new and empty home before the first call, or null |
+| `home` | the folder under `stores/` whose files are copied into the node's new and empty home before the first call, a link followed and never copied as a link. Null: the home starts empty |
 
 When a script begins, each node holds its own key record, where it has an `iss`, and its owner's key record and its
 own owner binding, where it has an owner. It also holds the key record and the owner binding of every other node of
@@ -57,12 +62,11 @@ in `p14`. A key's record is made as that file's `party` makes one.
 Every call is an object. Its first member says what it is. A PATH is written with `/` and is taken from the node's
 home. `T0` below is 1790000000000.
 
-**`{"start": NODE, "config": VALUE}`** The file `study/stores.json` is written in the node's home, and the module is
-made anew on the node: it reads its configuration (4.3) and holds nothing. `config` is a JSON value, written as any
-JSON text of it. In its place `config_text` gives the file's own text. With neither, the file is removed where it is
-there. In a text inside `config`, a leading `{home}` stands for the node's home, and the files of 4.9 are pinned with
-`{home}` in its place: the gate puts the home's own path into the configuration it writes, and takes it out of the
-files it reads.
+**`{"start": NODE, "config_text": TEXT}`** The file `study/stores.json` is written in the node's home with TEXT, and
+the module is made anew on the node: it reads its configuration (4.3) and holds nothing. Without `config_text` the
+file is removed where it is there. In TEXT, `{home}` stands for the node's home: whoever writes the file puts the
+home's own path, with every link resolved, in its place. In the three files of 4.9 that path is written back as
+`{home}` before a file is pinned or compared. A home's path has no character that JSON writes with a backslash.
 
 **`{"round": NODE, "at": T}`** A round (4.4) on the node, whose clock gives T. It may have:
 

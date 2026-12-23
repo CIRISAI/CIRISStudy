@@ -207,7 +207,7 @@ class Script:
     def start(self, n, config=None, config_text=None):
         call = {"start": n}
         if config is not None:
-            call["config"] = config
+            call["config_text"] = json.dumps(config)
         if config_text is not None:
             call["config_text"] = config_text
         return self._add(call)
