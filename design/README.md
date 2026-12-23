@@ -22,3 +22,7 @@ Written here, and not copied:
   once, and what the lead's word then did to the 16 that waited. Its last two sections read the two links from the runs
   for the 68 that counted against a record, and say what the lead's word did to them. `harness/retie.py` puts the
   decisions on record.
+- [`briefs/`](briefs): the brief of each build, one file a capability, as CIRISHolon's `BUILD_MODE.md` has it: what the
+  capability does, what it stands on, the choices the record does not force, the build word for word, when it is done, and the
+  numbers nobody has read. They are not the files `harness/brief.py` writes for a question.
+  [`briefs/ROWS.md`](briefs/ROWS.md) is the first: a store's rows, made in Rust. Written on 2026-12-23, nothing built.
