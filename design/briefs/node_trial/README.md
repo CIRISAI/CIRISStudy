@@ -5,11 +5,12 @@ is the measured part of the basis of [`../NODE.md`](../NODE.md). It is no part o
 
 | file | what |
 |---|---|
-| `study_trial.rs` | the trial: 16 probes. Nothing is asserted. Every finding is a line that starts with `TRIAL` |
+| `study_trial.rs` | the trial: 17 probes. Nothing is asserted. Every finding is a line that starts with `TRIAL` |
 | `at_v63.4.0.txt` | the 240 lines one run printed at CIRISPersist `v63.4.0`: the first 13 probes, 2,000 rows in the cost probe |
 | `at_v63.4.0_15649.txt` | the 6 lines of the cost probe alone at `v63.4.0`, with as many rows as the stores hold |
-| `at_v63.4.1.txt` | the 259 lines one run printed at `v63.4.1`: all 16 probes, 2,000 rows in the two cost probes |
+| `at_v63.4.1.txt` | the 274 lines one run printed at `v63.4.1`: all 17 probes, 2,000 rows in the two cost probes |
 | `at_v63.4.1_15649.txt` | the 7 lines of the two cost probes alone at `v63.4.1`, with as many rows as the stores hold |
+| `vectors.py` | 50 lines of Python with no CIRIS code: it makes the six rows of `p17` again from the words of the brief's 4.2 |
 | `seam.rs` | 74 lines that were compiled and never run: a crate outside CIRISServer that implements its `Adapter` |
 
 ## How it was run
@@ -29,25 +30,44 @@ load was not measured. The release build took 10 m 54 s the first time, and 8 m 
 The lines kept are every part of the output from `TRIAL` to the end of its line. The test harness puts the first line of
 each probe after the probe's name, on one line.
 
-The run at `v63.4.0` was made with this file as it was before three probes were added. The text of `p01` to `p13`, and
-of everything they call, is the same in both, byte for byte: the head comment grew by a line, and `p14`, `p15` and `p16`
-were added at the end.
+The file grew twice, each time at its end, and nothing above the new probes changed but the head comment.
+
+- The run at `v63.4.0` was made with 13 probes.
+- `p14`, `p15` and `p16` were added for `v63.4.1`. That file of 16 probes is in this repository's history at commit
+  `c168a899`, with the 259 lines it printed.
+- `p17` was added the same day, after an independent read of the brief found that nothing outside the brief held the
+  bytes of a row that cites or follows. It prints the payload bytes and the row id of six rows whose every input is
+  fixed. The whole file was then built again at `v63.4.1` and run twice, and the 274 lines kept are the first of those
+  runs.
 
 The files with 15,649 rows are the same program run with `TRIAL_ROWS=15649` and the cost probes named after the
-options: `p09` at `v63.4.0`, `p09` and `p15` at `v63.4.1`. Each time, the store file was 93,106,176 bytes when the run
-ended, with a write-ahead log of 4,680,352 bytes beside it, read with `ls`.
+options: `p09` at `v63.4.0`, and `p09` and `p15` at `v63.4.1`, with the file of 16 probes. Each time, the store file was
+93,106,176 bytes when the run ended, with a write-ahead log of 4,680,352 bytes beside it, read with `ls`.
 
 ## How far a run repeats
 
-Each was run twice at its release. Between the two runs, 25 lines differ: 5 in a time, and 20 only in the id of a row
-or in a room's name: 5 lines of `p10` and 15 of `p13`, the two probes whose rows carry the clock. An owner binding and a
-room each hold the instant they were made. Nothing else differs.
+Each file was run twice at its release. Between two runs of one file, 25 lines differ: 5 in a time, and 20 only in the
+id of a row or in a room's name: 5 lines of `p10` and 15 of `p13`, the two probes whose rows carry the clock. An owner
+binding and a room each hold the instant they were made. Nothing else differs. The 15 lines of `p17` are the same in
+both of its runs: a row's id is taken from what is signed and not from the signature.
 
 Between the run kept at `v63.4.0` and the first 240 lines of the run kept at `v63.4.1`, the count is the same: 25 lines,
-5 in a time and 20 only in such an id or name. So the thirteen probes read the same at both releases.
+5 in a time and 20 only in such an id or name. So the thirteen probes read the same at both releases. Between the 259
+lines of the file of 16 probes and the first 259 kept now, it is the same again.
 
 The times at 15,649 rows are one run at each release. Each of the 14 is higher at `v63.4.0`, by 5% to 27%. That is one
 run on a shared machine and no finding.
+
+## The brief's 4.2, held to the node
+
+```
+python3 -I design/briefs/node_trial/vectors.py design/briefs/node_trial/at_v63.4.1.txt
+```
+
+It writes each payload in CBOR and takes each row's id as the brief's 4.2 says, with code of its own and Python's
+`hashlib`, and compares them with the lines `p17` printed. Run on 2026-12-23: 6 of 6, the payload's bytes and the row's
+id each time. The six cover a row that names nothing, a score of −1, two digests, three cites in order, `also` with
+`prev`, and `prev` alone. It does not check a signature, a placement other than `self`, or a comparison or a use.
 
 ## The seam
 

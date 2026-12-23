@@ -1,45 +1,51 @@
 # Brief 2: a store's rows, signed on a node
 
 Build mode, as for [brief 1](ROWS.md): CIRISHolon's `BUILD_MODE.md`, read on its branch
-`claude/laughing-heisenberg-jrdlp6` at `932ffe3b`, and this brief has its seven parts. The direction is the research lead's.
-On 2026-12-22: Study's tools move to Rust, and Study becomes a module of CIRISServer. On 2026-12-23: the statements are to
-live as CEG statements on the mesh, replicated by their owner's usual replication, and able to be shared.
+`claude/laughing-heisenberg-jrdlp6` at `932ffe3b`, and this brief has its seven parts. The direction is the research
+lead's. On 2026-12-22: Study's tools move to Rust, and Study becomes a module of CIRISServer. On 2026-12-23: the
+statements are to live as CEG statements on the mesh, replicated by their owner's usual replication, and able to be
+shared.
 
 This file is the second capability's basis, its exact build and its tests. It is edited in place as the build learns.
-**Nothing of it is built.** A trial was run for its basis on 2026-12-23, and it is kept beside this file with every line it
-printed: [`node_trial/`](node_trial/README.md).
+**Nothing of it is built.** A trial was run for its basis on 2026-12-23, and it is kept beside this file with every line
+it printed: [`node_trial/`](node_trial/README.md).
+
+The brief was read once, the day it was written, by a fresh session that had no part in writing it and was not told what
+to expect. It found 6 findings or numbers stated wrongly, 12 places where two parts disagreed and 12 where two builders
+could differ. Each was checked against the files and mended here, and parts 4 and 5 were written again. The mended brief
+has not been read a second time.
 
 ## 1. What it does
 
-A crate, `ciris-study-node`, that is a module of CIRISServer: it implements that server's `Adapter`, as CIRISStatus does. A
-file in the node's home names stores and says where each is placed. For each store the module has the crate of brief 1 make
-the rows, and for each row it signs one CEG statement of the row's family with the node's own key and puts it through the
-node's own door. A row is signed after the rows it cites. Run again, the module signs only what has changed in the store,
-and a changed record gets a row that follows its last one. For any signer whose rows the node holds, the module answers
-what CIRISKernel's study read says of each record. To anyone who asks the node, it serves the rows that are placed in the
-commons, and the bytes they cite.
+A crate, `ciris-study-node`, that is a module of CIRISServer: it implements that server's `Adapter`, as CIRISStatus
+does. A file in the node's home names stores and says where each is placed. For each store the module has the crate of
+brief 1 make the rows, and for each row it signs one CEG statement of the row's family with the node's own key and puts
+it through the node's own door. A row is signed after the rows it cites. Run again, the module signs only what has
+changed in the store, and a changed record gets a row that follows its last one. For every signer whose rows the node
+holds, the module writes what CIRISKernel's study read says of each record, in a file in the node's home. To anyone who
+asks the node, it serves the rows that are placed in the commons, and the bytes of the stores this node placed there.
 
 **How far this goes toward the lead's sentence.** After this build a node holds a store's rows as signed statements, and
 the owner's other nodes may receive them. A record's words stay in the store's folder: another node gets the row and not
 the record. Brief 3 moves the words.
 
 **Its demo.** A node made for the gate is given this repository's twelve stores at `self`. Its `study/report.json` then
-says, for each store, how many rows were signed and how many wait for a file the node does not hold: 12,155 and 3,494 as
-the stores are today. Started again, it signs none. On a second node made for the gate, with the one store `method/study`
-at `federation`, `GET /study/v1/records?signer=ISS&dimension=study:statement:v1` lists `study.rows_in_rust` with one head,
-and `GET /study/v1/blob/DIGEST` gives the record's bytes.
+names, for each store, the records whose rows were signed and those held back: as the stores are today, 12,155 signed,
+2,662 that lack a file, and 832 that cite a row held back. Started again, it signs none. On a second node made for the
+gate, with a store made for the gate at `federation`, `GET /study/v1/records?signer=ISS&dimension=study:statement:v1`
+lists that store's statements, each with one head, and `GET /study/v1/blob/DIGEST` gives a record's bytes.
 
 **Its exports.** The library `ciris_study_node`: the adapter, and the functions it is made of, each taking an engine. A
-program, `ciris-study-node`, that starts a node with the adapter: `--home`, `--listen`, `--bootstrap`. Two files in the
-node's home: the report, and the list of files wanted.
+program, `ciris-study-node`, that starts a node with the adapter: `--home`, `--listen`, `--bootstrap`. Three files in
+the node's home: the report, the read, and the list of files wanted.
 
 **What is not in it.**
 
 - A person's own signature on a row. The node signs.
 - A route that writes. Nothing a caller sends is signed.
 - A record's bytes moving between nodes, and a store placed in a room: brief 3. The trial shows a way that works today.
-- The files a row cites that no store holds. 5,202 are named by repository, commit and path, and gathering them is
-  brief 3. Until then 12,155 of the 15,649 rows can be signed.
+- The files a row cites that no store holds: 802, each named by repository, commit and path. Gathering them is brief 3.
+  Until then 12,155 of the 15,649 rows can be signed.
 - The acts on a record: `supersedes`, `recants`, `withdraws`. A record that has left its store is reported.
 - A node's own report on a record it holds, which the registered entry allows: brief 3.
 - Sharing a store more widely after its first row is signed. The trial shows why a following row cannot do it.
@@ -73,10 +79,10 @@ node's home: the report, and the list of files wanted.
 The entry does not say what a row's `sub` is.
 
 **The trial.** One test file, run inside a checkout of CIRISPersist with SQLite, test keys made from fixed bytes, and
-nothing asserted: [`node_trial/study_trial.rs`](node_trial/study_trial.rs). It was run at `v63.4.0` with thirteen probes,
-240 lines, and at `v63.4.1` with three more, 259 lines. On the thirteen the two releases read the same: 25 lines differ,
-5 in a time and 20 only in the id of a row that carries the clock or in a room's name, and two runs at one release differ
-by the same counts. No bar was set before it. What brief 1 wrote down beforehand is said after the table.
+nothing asserted: [`node_trial/study_trial.rs`](node_trial/study_trial.rs). It was run at `v63.4.0` with thirteen
+probes, 240 lines, and at `v63.4.1` with four more, 274 lines. On the thirteen the two releases read the same: 25 lines
+differ, 5 in a time and 20 only in the id of a row that carries the clock or in a room's name, and two runs at one
+release differ by the same counts. No bar was set before it. What brief 1 wrote down beforehand is said after the table.
 
 | probe | what was done | what was read |
 |---|---|---|
@@ -84,27 +90,28 @@ by the same counts. No bar was set before it. What brief 1 wrote down beforehand
 | p02 | a person's key signs a row at `self` | the door takes it and its state is `Seated`. The statement is 3,930 bytes. `rows_by_family` and `rows_by_signer` list it, `load_row` gives its members, the signer may receive it and a stranger may not. Put again it is not new |
 | p03 | a node's key with no owner binding signs, at `self` and at `federation` | both taken and seated. At `federation` the placement is the commons and a stranger may receive it |
 | p04 | each `cohort_scope` | `self` and `federation` are taken. None, `commons` and a word that is no scope are refused. `family`, `community` and `affiliations` are refused for want of the id of the group |
-| p05 | sixteen rows that are wrong in one member | the door refuses 5: a score of +2, no `author`, a `dimension` with no `:v1`, a comparison's `dimension` in the statement family, a digest written as hex. It takes and seats 10 that the entry does not allow or does not name: a score of 0, a score of 1 where a million is meant, no score, no `record`, an empty one, one of 129 bytes, no `evidence_refs`, no `spec`, no `dimension`, a member the entry does not name. A score of −1 is taken, as it should be |
+| p05 | fifteen rows that are wrong in one member, and one that is right | the draft refuses one before the door is asked: a digest written as hex. The door refuses 4: a score of +2, no `author`, a `dimension` with no `:v1`, a comparison's `dimension` in the statement family. It takes and seats 10 that the entry does not allow or does not name: a score of 0, a score of 1 where a million is meant, no score, no `record`, an empty one, one of 129 bytes, no `evidence_refs`, no `spec`, no `dimension`, a member the entry does not name. A score of −1 is taken, as it should be |
 | p06 | rows that cite and follow | a row that cites a held row is seated. One that cites a row not held is kept and waits (`waits_on_rows`), and `load_row` still gives it as a row. A row naming its record's earlier row in `refs.prev` is seated. A second row for the same record that names nothing is seated too. A `withdraws` of a study row, drafted with an empty payload, is taken |
 | p07 | `Engine::statement_draft` from JSON | the same payload bytes, 254, and the same protected header as the row built member by member. With `refs` in the JSON the draft is refused (`malformed:also`) |
 | p08 | the statement put in another store | without the signer's key record it waits (`waits_on_key`) and `load_row` calls it `Unproven`. With the key record it is seated |
 | p09 | the cost | below |
 | p10 | an owner, and two nodes each with an owner binding | a row a node signs at `self` may be received by that node and by the owner's other node, and not by the owner's own key nor by a stranger. A row the owner signs at `self` may be received by both nodes and by the owner |
-| p11 | the Kernel's `study::read`, reached through `ciris_persist::present::k5`, over the rows held | one row: one head. A following row: that row is the head. Two rows that name nothing: no answer. A `withdraws`: ended. The row with a score of 1 is refused by the Kernel's door (`study_row_score`). The row that cites a row not held is not read |
+| p11 | the Kernel's `study::read`, reached through `ciris_persist::present::k5`, over the rows held | one row: one head. A following row: that row is the head. A third row for the record, which names nothing: no answer, with two heads. A `withdraws`: ended. The row with a score of 1 is refused by the Kernel's door (`study_row_score`). The row that cites a row not held is not read |
 | p12 | a record signed at `self`, then shared | **a row at `federation` that follows the row at `self` waits for ever in a stranger's store**: the stranger may receive the new row and not the row it names. A row at `federation` that cites a row at `self` waits the same way. A second row at `federation` that names nothing is read as the record by the stranger, and the signer's own node then reads no answer for it |
-| p13 | a room of two people | a study row placed in the room with `community_id`, naming no head, is seated: the member may receive it and a stranger may not. **A `file:v1` row in the room carries the record's bytes inside it, and with nothing but the signed statements put into the member's own store, that store gives the record's bytes back by their digest.** Asked for the same bytes under the study row alone, a store answers that no file row names them (`NoFileRow`, in p02) |
+| p13 | a room of two people | a study row placed in the room with `community_id`, naming no head, is seated: the member may receive it and a stranger may not. **A `file:v1` row in the room carries the record's bytes inside it, and with nothing but the signed statements put into the member's own store, that store gives the record's bytes back by their digest.** Given a record's bytes under a study row alone, at `self`, a store refuses them, since no file row names them (`NoFileRow`, in p02), and asked for them by their digest it has none |
 | p14 | `accord_root::owner_of`, asked of a node's own store | a node with no owner binding: no owner. A binding drafted and not yet signed by the owner: no owner. The binding signed by the owner and submitted: that owner, one live binding. The name a node signs under is its own reference |
 | p15 | where each held row is placed, and whether it is concluded | below, with the cost |
 | p16 | `seats::row_concluded`, the store's own word | for a row that waits on a row it cites, it answers with an error that names the row waited for, and not with false. Once the cited row is held it answers true for both |
+| p17 | six rows whose every input is fixed: three that name nothing, a link at −1 with two digests that cites the three, a row that follows and cites one, and a row that follows and cites nothing | the payload's bytes and the row's id for each. The door takes each, and two runs printed the same 15 lines. Made again from the words of 4.2 by Python with no CIRIS code, all six come out the same, bytes and ids ([`vectors.py`](node_trial/vectors.py)) |
 
 Of the ten rows the door seats in p05, the Kernel's `study::door` refuses eight by its text. The trial asked it of one.
 
-Brief 1's queue named three things beforehand for this brief. The door of a node on CIRISPersist `v63.4.0` takes a row of
-`study:statement:v1`: expected to pass, and it does, in the trial's own rows, which were made by hand with a store's
+Brief 1's queue named three things beforehand for this brief. The door of a node on CIRISPersist `v63.4.0` takes a row
+of `study:statement:v1`: expected to pass, and it does, in the trial's own rows, which were made by hand with a store's
 members and are not a store's. A row reaches a second node of the same owner under the owner's replication: expected to
 pass. The store says the second node may receive it, and nothing was sent over a link. The record's bytes reach it:
-expected to fail, and at `self` and `federation` no bytes are kept for a study row at all. In a room they travel inside a
-file row.
+expected to fail. At `self` a store refuses a record's bytes given under a study row, and has none to give. At
+`federation` that was not tried. In a room the bytes travel inside a file row.
 
 **What a signed row costs**, on this machine, a shared one whose load was not measured, in a release build at `v63.4.1`.
 One run with 15,649 rows, as many as the stores hold ([`at_v63.4.1_15649.txt`](node_trial/at_v63.4.1_15649.txt)). Each
@@ -132,21 +139,22 @@ A statement is 3,937 bytes on average. The store's file was 93,106,176 bytes at 
 | rows | 15,649: 10,286 statements, 2,951 links, 2,412 comparisons, no use. 2,298 records wait and have no row |
 | members | every `spec` is `ciris/study/0`. The score is +1,000,000 on 15,621 rows and −1,000,000 on 28. The longest `record` is 108 bytes |
 | rows that cite a row | 5,867, with 9,260 cites. The most on one row is 24. 671 cites are of a row in another store. None is of a record with no row |
-| order | no ring of cites. The longest chain is 6 rows: 9,782 rows cite nothing, then 5,138, 475, 168, 65 and 21 |
+| order | no ring of cites, and no line cites a line below it in its store. The longest chain is 6 rows: 9,782 rows cite nothing, then 5,138, 475, 168, 65 and 21 |
 | a record's id in two stores | none |
 | digests on a row | 26,977 in all: 5,117 rows have the record's alone, 10,255 have one more, 277 have three or more. The most is 17 |
-| record files | 17,947, 24,688,525 bytes. The mean is 1,375 and the longest 14,224 |
-| cited files the stores hold | 617 of the 5,819 listed, 7,266,110 bytes. 124 are over 16,384 bytes, and the largest is 124,260 |
-| cited files the stores only name | 5,202, each by repository, commit and path: CIRISHolon 3,194 at 1,328 commits, CIRISOntology 1,022, coherence-ratchet 511, RATCHET 239, CIRISLock 236 |
-| rows whose every digest is held by its store | 12,987. The other 2,662 cite a file their store only names: 1,923 comparisons cite their plan, and 739 of CIRISHolon's own statements cite evidence |
+| record files | 17,947, 24,688,525 bytes. The mean is 1,376 and the longest 14,224 |
+| files the stores list | 5,819: 617 with a path in their store, 7,266,110 bytes, and 5,202 named by repository, commit and path |
+| listed files a row cites, held | 571 of the 617, 6,946,327 bytes. 122 are over 16,384 bytes, and the largest is 124,260 |
+| listed files a row cites, only named | 802 of the 5,202: 687 named in CIRISHolon at 280 commits, 105 in CIRISOntology at 104 and 17 in RATCHET at 16, 7 of them in two. No row cites the other 4,391 lines, 236 of them in `secrecy/lock`, a store with no record |
+| rows whose every digest is held by its store | 12,987. The other 2,662 cite a file their store only names: 1,923 comparisons cite one of 388 plans, and 739 of CIRISHolon's own statements cite some of 416 files of evidence |
 | rows a node can sign from the stores alone | **12,155 of 15,649**: 9,489 of the statements, 2,551 of the links and 115 of the comparisons. 832 rows are held back only because a row they cite is |
 
 **The arithmetic that sizes it.** 12,155 rows at 0.71 ms to sign and 2.64 ms through a door on a file are 9 s and 32 s.
 Reading a row back, with where it is placed and whether it is concluded, is 0.10, 0.12 and 0.42 ms: 8 s for 12,155.
-Making the rows of all twelve stores takes the crate of brief 1 about 1.2 s, and hashing the 32 MB of files a row can
-cite takes less. So a first pass over everything is under a minute, a start that finds nothing to sign is about 10 s, and
-part 6 gives both a bar. Asking the door for each row's state costs 3.8 ms a row, nine times what `row_concluded` costs,
-so the module does not ask it.
+Making the rows of all twelve stores takes the crate of brief 1 about 1.2 s. A first pass asks for 23,520 files, 176 MB,
+counting a file each time a row names it, and reading and hashing them took 1.3 s in Python. So a first pass over
+everything is under a minute, a start that finds nothing to sign is about 10 s, and part 6 gives both a bar. Asking the
+door for each row's state costs 3.8 ms a row, nine times what `row_concluded` costs, so the module does not ask it.
 
 **What is already built elsewhere**, read on 2026-12-23.
 
@@ -158,9 +166,9 @@ so the module does not ask it.
 | CIRISStatus `a2048f2` | the pattern: a crate of its own, a program of twenty lines that starts the node with its adapter | it stands on server `v0.5.206` |
 
 The branch `next/0.7.7` moved twice on 2026-12-23. Brief 1 read it at `0cef7e4`, pinning CIRISPersist `v63.3.0`. At
-`b43c4026` it pinned `v63.4.0`, and a crate of 74 lines outside it that implements `Adapter`, takes the node's key, drafts,
-signs, puts and reads was compiled against it and never run ([`node_trial/seam.rs`](node_trial/seam.rs)). From there to
-`81369eac` nothing under its `src/` changed, and the same crate was compiled against it again.
+`b43c4026` it pinned `v63.4.0`, and a crate of 74 lines outside it that implements `Adapter`, takes the node's key,
+drafts, signs, puts and reads was compiled against it and never run ([`node_trial/seam.rs`](node_trial/seam.rs)). From
+there to `81369eac` nothing under its `src/` changed, and the same crate was compiled against it again.
 
 **What is not known.**
 
@@ -169,6 +177,7 @@ signs, puts and reads was compiled against it and never run ([`node_trial/seam.r
 - Whether the door should seat the ten rows of p05 is CIRISPersist's to say. The module signs none of them.
 - How two nodes of different owners come to replicate with each other was not read.
 - A node's key signing a row in a room, a private room, and PostgreSQL were not tried.
+- Whether a store takes a record's bytes for a study row at `federation` was not tried. At `self` it does not.
 - The costs are one run on a shared machine.
 
 ## 3. Choices made here
@@ -191,8 +200,8 @@ Each is for the research lead to overrule. The first six decide what the build i
    made for the gate, on nodes joined to nothing.
 5. **A row is signed only where the node holds the bytes of every digest in it**, which is the entry's sentence on
    digests. Bytes are looked for in the store, and then in folders the configuration names, where a file is named by its
-   digest. A row that lacks one is not signed and is reported, and so is a row that cites it. From the stores alone that
-   leaves 3,494 rows unsigned today, 2,297 of them comparisons.
+   digest. A row that lacks one is not signed and is reported, and so is a row that cites its record. From the stores
+   alone that leaves 3,494 rows unsigned today, 2,297 of them comparisons, for want of 802 files.
 6. **The record's bytes stay where they are.** Three ways were weighed. The module serves them over HTTP for rows in the
    commons and moves nothing between nodes: that is this brief. A `file:v1` row in a room carries a record of up to
    16,384 bytes inside it, and every record held is under that: it works today for a person's key (p13), it needs a room,
@@ -204,8 +213,9 @@ Each is for the research lead to overrule. The first six decide what the build i
 8. **The module asks the Kernel's door about each row before it signs it.** CIRISPersist's door does not (p05). The
    crate of brief 1 makes no such row, so this is a second line, with planted faults of its own.
 9. **Run again, it signs only what changed, as a row that follows.** It ends no record and mends no split: a record
-   that has left its store, a record whose head is an end, and a record with two heads are reported, and a person
-   decides. The entry gives the answer for the first, a `withdraws`, and the module does not sign one on its own.
+   that has left its store, a record whose head is an end, a record with two heads, and a record with a row of the
+   node's own that the node has not concluded are reported, and a person decides. The entry gives the answer for the
+   first, a `withdraws`, and the module does not sign one on its own.
 10. **A row is not signed again because a row it cites was replaced.** The entry says such a row keeps its own state. So a
     link signed before a mend still cites the row before the mend, and a reader can see that.
 11. **The read is the Kernel's function, over the rows the store concludes.** The module asks the store which rows are
@@ -213,25 +223,30 @@ Each is for the research lead to overrule. The first six decide what the build i
     routes: a row counts for a stranger only if every row it names does. When CIRISPersist offers the read (#1365), this
     part becomes one call.
 12. **The routes serve the commons and nothing else**, and what they answer is the read a node would have that held the
-    commons alone. A row at `self` is answered exactly as a row that is not held. The owner reads the node's own stores
-    in the report file. A route for the owner needs the server's owner check to be public.
+    commons alone. A row at `self` is answered exactly as a row that is not held. Bytes are served only for a store
+    this node itself placed at `federation`, whoever else names their digest. The owner reads the node's own stores in
+    the files the module writes in the node's home. A route for the owner needs the server's owner check to be public.
 13. **It stands on CIRISServer's branch `next/0.7.7`, named by its commit, until `v0.7.7` is released.** No release can
     hold a study row. The build takes the head it finds and says which. CIRISPersist is reached through the server and
     has no pin of its own here. CIRISVerify is pinned at the server's tag for one type, the CBOR value. If the two pins
     part, the build stops with a type error.
 14. **A workspace of its own, `rust/node/`.** The server brings some 330 crates and a system library. The workspace of
     brief 1 keeps its two dependencies, and its gate its three minutes.
-15. **The referee is new Rust with no CIRIS crate under it.** It writes CBOR and takes a row's id with code of its own,
-    and is held to row ids the trial printed and to the Kernel's 35 cases, a copy of which is kept beside it with its
-    commit.
-16. **The crate of brief 1 gains one function**, the lines `rows` would write, given back and not written. Its gate
-    holds the function to the files.
+15. **The referee is new Rust with nothing of CIRISServer, CIRISPersist, CIRISVerify or CIRISKernel under it.** It takes
+    a store's lines from the crate of brief 1, as the module does. It writes CBOR and takes a row's id with code of its
+    own, and is held to nine row ids the trial printed and to the Kernel's 35 cases, a copy of which is kept beside it
+    with its commit.
+16. **The crate of brief 1 gains one function**, `Store::made`: the text `rows` would write, given back and not written.
+    Its gate holds the function to the files.
 17. **The measurements that need a link are run on loopback, as CIRISServer's own tests run.** Each node is started in
     a new home with `--listen` on `127.0.0.1` and `--bootstrap` naming the other node or `none`. Nothing of this
     repository's stores is placed at `federation` in them. If the research lead would have no node started outside their
     own machines, the three wait and the results say so.
 18. **The build's result is written as a Study record too**, as brief 1's was: `study.rows_on_a_node`, in the field
     Method.
+19. **A store is signed only as its row files say.** Where `rows.jsonl` or `waiting.jsonl` is not what the store's
+    records make, nothing of the store is signed. So what a node signs is what this repository's tests have read, and a
+    record edited by hand is not signed until its rows are made again.
 
 ## 4. Build, precisely
 
@@ -242,9 +257,10 @@ rust/node/Cargo.toml            a workspace of its own: module, referee, gate, p
 rust/node/Cargo.lock
 rust/node/rust-toolchain.toml   1.97.0, as CIRISServer's
 rust/node/module/src/lib.rs     the adapter, and the configuration (4.3)
+rust/node/module/src/json.rs    the writer (below)
 rust/node/module/src/row.rs     a store's line to a payload (4.2); a held row to its facts (4.6)
 rust/node/module/src/bytes.rs   the bytes a digest names (4.5)
-rust/node/module/src/pass.rs    a round and a pass (4.4), and the report (4.9)
+rust/node/module/src/pass.rs    a round and a pass (4.4), and the files written (4.9)
 rust/node/module/src/read.rs    what is held, the two views, the read (4.6, 4.7)
 rust/node/module/src/http.rs    the routes (4.8)
 rust/node/module/src/main.rs    the program: a node with the adapter
@@ -256,13 +272,40 @@ rust/study/src/store.rs         one function more: Store::made
 ```
 
 The module depends on `ciris-server` at the commit of choice 13, on `ciris-verify-core` at the tag `v26.1.0`, on
-`ciris-study` by path, and on `async-trait`, `anyhow`, `axum` 0.8, `tokio` and `sha2`. It writes JSON with the writer of
-`ciris-study`: names sorted, no space. CIRISServer's build needs the system's `libudev` headers.
+`ciris-study` by path, and on `async-trait`, `anyhow`, `axum` 0.8, `tokio`, `form_urlencoded` and `sha2`. CIRISServer's
+build needs the system's `libudev` headers.
 
-The adapter's `start` reads the configuration and always answers `Ok`: a refusal is written in the report and the log,
-and never stops the node. Its `run_lifecycle` builds what is held (4.6), makes a round (4.4), and then brings what is
-held up to date every 60 seconds, and makes a round at each interval where one is given, until it is told to stop. It
-stops between two rows.
+**`Store::made`.** `pub fn made(&mut self, schema: &Schema) -> Result<(String, String), Refusal>`: the text that `make`
+would write to `rows.jsonl` and to `waiting.jsonl`, in that order, and nothing written. After it, `check` reads the
+rows made, as it does after `make`.
+
+**JSON.** The module reads JSON with the reader of `ciris-study` (`json::read`), which takes no name twice. It writes
+with a writer of its own, by this rule and no other:
+
+- a value has no space and no line break in it;
+- an object's members are in the bytewise order of their names;
+- a text is its UTF-8 bytes between two `"`, with `"` written `\"`, `\` written `\\`, and a byte below 0x20 written
+  `\u00` and its two hex digits in lower case;
+- an integer is in decimal, with `-` before it where it is below zero. No other number is written;
+- `null`, `true` and `false`.
+
+A file is one value and a line feed. A `.jsonl` file is a value and a line feed for each line. A route's body is one
+value and no line feed. A row's id and a digest's bytes are written as 64 hex digits in lower case.
+
+**The library** gives each of these as a function, and the adapter and the gate call the same ones: the configuration
+read (4.3); what is held brought up to date (4.6); a round at an instant, given a door and a flag that stops it (4.4);
+a pass over lines handed to it, in place of the lines a store makes (4.4, from step 4); the read of a view, written
+(4.7); the router (4.8).
+
+**The door.** The module signs and puts through a trait of its own with those two functions. Its put answers a row
+with its id, pending, or other, or an error with its text. The node's engine implements it with `Engine::sign_draft`
+and `Engine::put_edition2_statement`. The gate has a second door, which wraps an engine and answers the put of a named
+record as a script says.
+
+**The adapter.** Its `start` reads the configuration and always answers `Ok`: a refusal is written in the report and
+the log, and never stops the node. Its `run_lifecycle` brings what is held up to date, makes a round, and then brings
+what is held up to date every 60 seconds, and makes a round at each interval where one is given, until it is told to
+stop.
 
 ### 4.2 A row's payload
 
@@ -275,11 +318,12 @@ gives for the engine's composite signer. `draft_row` of CIRISPersist is given:
 | `iss` | the node's identity reference: `urn:ietf:params:oauth:ckt:sha-256:` and 43 characters |
 | `sub` | the same text as `iss` |
 | row type | `scores` |
-| family | the line's `dimension` without its `:v1` |
+| family | the line's `payload.dimension` without its `:v1` |
 | payload | the map below |
 
 The payload is one CBOR map in CIRISVerify's deterministic encoding. Every name is text. Entries are in the bytewise
-order of their encoded names, which here is the order of the table. Every length is definite and every head the shortest.
+order of their encoded names, which here is the order of the table. Every length is definite and every head the
+shortest.
 
 | name | value | from |
 |---|---|---|
@@ -289,24 +333,29 @@ order of their encoded names, which here is the order of the table. Every length
 | `author` | text | `iss` |
 | `record` | text | the line's `payload.record` |
 | `dimension` | text | the line's `payload.dimension` |
-| `asserted_at` | an unsigned integer | the pass's instant, in milliseconds since 1970 |
+| `asserted_at` | an unsigned integer | the round's instant, in milliseconds since 1970 |
 | `cohort_scope` | text | the store's placement, `self` or `federation` |
 | `evidence_refs` | an array with one `[-16, 32 bytes]` for each digest | the line's `payload.evidence_refs`, each `sha-256:` and 64 hex, in the line's order |
 
 `refs` has at most two entries, in this order. `also` is a map with the one entry `cites`: an array with one row
-reference for each record the line cites, in the bytewise order of their encodings, none twice. `prev` is one row
-reference, to the row this one follows. A row reference is `[2, [-16, 32 bytes]]`, the bytes a row's id. There is no
-`head`, no `target` and no `further_prev`.
+reference for each record in the line's `cites`, in the bytewise order of the references' encodings. It is left out
+where the line cites nothing. `prev` is one row reference, to the row this one follows. It is left out where the row
+follows nothing. A row reference is `[2, [-16, 32 bytes]]`, the bytes a row's id. There is no `head`, no `target` and
+no `further_prev`.
 
 `author` is the row's, which CIRISPersist asks of every authored family (p05). It is not the record's author: the
-record names its own. The line's `payload.type`, its `needs` and its `checks` are not members.
+record names its own. The line's `payload.type`, its `needs`, its `checks` and its own `spec` are not members.
 
 A row's id is the SHA-256 of the encoding of the array `["CEG-row/2", "scores", family, sub, author, payload]`, the
 payload as a byte string: CIRISVerify's `edition2::row_id`.
 
+The trial prints these bytes and ids for six rows whose every input is fixed (p17): three that name nothing, one with
+two digests and three cites, one with `also` and `prev`, and one with `prev` alone. This section was held to them:
+[`node_trial/vectors.py`](node_trial/vectors.py) makes all six again from its words.
+
 ### 4.3 The configuration
 
-`study/stores.json` in the node's home, read once when the node starts.
+`study/stores.json` in the node's home, read once when the module starts.
 
 ```
 {"spec": "ciris/study-node/0",
@@ -315,188 +364,298 @@ payload as a byte string: CIRISVerify's `edition2::row_id`.
  "stores": [{"path": "/a/checkout/fields/nature/holon/store", "place": "self"}]}
 ```
 
-`every_seconds` and `blobs` may be left out, and are then 0 and none. A path is absolute. `place` is `self` or
-`federation`, and `self` where it is left out. No file is no store: the module signs nothing and still answers the
-routes. Anything else is refused with `study_config`, and the module signs nothing: a member not named here, a store
-twice, a path that is no folder, an entry of a store's `also.json` that is not the path of a named store, a ring of
-stores standing on each other.
+`every_seconds` is a whole number from 0 to 86,400, and 0, which is no interval, where it is left out. `blobs` is a
+list of texts, and empty where it is left out. A store has `path`, a text, and may have `place`, which is `self` or
+`federation`, and `self` where it is left out. A path is taken as written where it is absolute, and from the node's home
+otherwise. A store is known by its folder with every link, `.` and `..` resolved, as `std::fs::canonicalize` gives it.
 
-A blob folder holds files named by the 64 hex of their SHA-256, directly in it.
+Where the file is not there, the module signs nothing, writes nothing, and still answers the routes. Otherwise the
+first of these that holds refuses the configuration, with `study_config` and the word given, and no round signs
+anything:
+
+| word | when |
+|---|---|
+| `unreadable` | the reader refuses the file, or its value is no object |
+| `member` | the object, or a store, has a member that is not named here |
+| `spec` | `spec` is absent, or is not the text `ciris/study-node/0` |
+| `every_seconds` | it is there and is no whole number from 0 to 86,400 |
+| `blobs` | it is there and is no list of texts |
+| `stores` | it is absent or no list, or an entry is no object, has no text `path`, or has a `place` that is neither word |
+| `folder` | a store's path, or a blob folder, is no folder |
+| `twice` | two stores are one folder |
+
+A blob folder holds files named by the 64 hex digits of their SHA-256, directly in it.
 
 ### 4.4 A round and a pass
 
-A round is one pass over each store, in an order in which a store comes after every store it stands on, and otherwise in
-the file's order. One round at a time. Before the first pass of a round: the node has a composite key, or `study_key`;
-and `owner_of`, asked for the node's `iss` as everyone reads it, answers an owner, or `study_no_owner`. Either refusal
-ends the round.
-
-A pass over one store, with its placement P, is these steps in this order. Nothing is signed before step 7, and a
-refusal before it leaves the node as it was.
+One round at a time. A round at the instant T is these steps in this order.
 
 1. What is held is brought up to date (4.6).
-2. Every store this one stands on was passed in this round without a refusal, and none of them is at `self` while this
-   one is at `federation`. Or `study_stands`.
-3. `ciris-study` opens the store, makes its lines (`Store::made`) and checks it. A refusal of the crate's, or anything
-   its check finds wrong, is `study_store`.
-4. No line's `record` is the `record` of a line of a store passed earlier in this round. Or `study_twice`. So a cited
-   id names one line: a line above in this store, or a line of a store this one stands on.
-5. The instant T is read from the node's clock, once.
-6. The plan. For each line L, in the store's order, with K its `dimension` and `record`, and A the answer of the read
-   (4.7) in the node's view for the node's own `iss` and K:
-   - A is an end: L is `ended`. A is no answer: L is `split`. Neither is signed.
-   - A is one head h, and h's `cohort_scope` is not P: `study_placement`, for the store.
-   - A is one head h that says what L says: L is `unchanged`. It says so where h is a `scores` row, its `score`, its
-     `spec` and its `evidence_refs`, in order, are L's, and the rows it cites are signed by this node and are rows of
-     exactly the records L cites.
-   - Otherwise L is to be signed, with `prev` h where there is an h. First, the bytes of every digest of L are held
-     (4.5), or L is `not_held`. Then every record L cites has a row to cite: the row to be signed for a line above, or
-     the one head the read gives for it. Or L is `cites_unsigned`. Then the Kernel's `study::door`, asked of the row's
-     facts as 4.6 gives them, answers nothing, or the store is refused with the door's own word.
-7. Signing. For each line to be signed, in order: the payload of 4.2; `draft_row`; `Engine::sign_draft`;
-   `Engine::put_edition2_statement`. The door answers `Row` with the id of 4.2, or the pass stops there with
-   `study_door` and the door's words.
-8. The report is written (4.9).
+2. `Engine::composite_signer` answers a signer, or the round is refused `study_key`. Then `owner_of`, asked of the
+   node's own store for the node's `iss` as everyone reads it, answers an owner, or the round is refused
+   `study_no_owner`. An error is no owner.
+3. T is the node's clock, in milliseconds since 1970, read here once. A script gives it.
+4. Standing. Each store's `also.json` is read: no file is no entry. An entry is a folder, taken from the store's
+   folder and resolved as 4.3 resolves one, and it names the configured store that is that folder. Where the file is
+   unreadable, is no list of texts, or has an entry that names no configured store, the store is refused
+   `study_stands` with the word `also`.
+5. The order. Over and over, the first store in the configuration's order that is not yet in the order, and stands on
+   no configured store that is not yet in it, is put in it. A store this never reaches is refused `study_stands` with
+   the word `ring`.
+6. A pass over each store in the order that step 4 did not refuse.
+7. The files are written (4.9). They are written too where the round is refused or stopped.
+
+A pass over a store S with its placement P is these steps in this order. Nothing is signed before step 5, and a
+refusal before it leaves the node as it was.
+
+1. No store S stands on is at `self` while P is `federation`, or `study_stands` with the word `wider`. Then every
+   store S stands on was passed in this round with no refusal and was not stopped, or `study_stands` with the word
+   `refused`.
+2. `Store::open`, `Store::made` and `Store::check`, in that order. A refusal of the crate's is `study_store` with the
+   refusal's text up to its first `:`. Anything the check finds is `study_store` with the word `check`. Then the
+   store's `rows.jsonl` and `waiting.jsonl`, a file that is not there read as empty, are byte for byte the two texts
+   made, or `study_store` with the word `stale`. The crate's whole words go in the node's log.
+3. No line's `record` is the `record` of a line of a store that reached this step earlier in the round, or
+   `study_twice` with the first such record. So a record's id names one line among the stores of a round.
+4. The plan, made for every line before anything is signed. For each line L, in the store's order, K is L's
+   `dimension` and `record`, `mine` is the entries (4.6) signed by the node's `iss` whose `dimension` and `record`
+   are K, and A is what the read (4.7) of the node's view answers for the node's `iss` and K. The first of these that
+   holds decides L:
+   1. An entry of `mine` has a `cohort_scope` that is not P: the store is refused `study_placement` with L's record.
+   2. An entry of `mine` is not presented, or is not concluded in the node's view: L is `unsettled`.
+   3. A is an end: L is `ended`. A is no answer: L is `split`.
+   4. A is one head h, and h says what L says: L is `unchanged`, and h is L's row. It says so where h is a plain
+      row; its payload's `score`, `spec` and `evidence_refs`, in order, are L's; every row it cites has an entry
+      signed by the node's `iss`; and the `record`s of those entries are exactly the records L cites.
+   5. Otherwise L is to be signed, following h where there is one. First every digest of L is held (4.5), or L is
+      `not_held`. Then every record L cites has a row in this round, or L is `cites_unsigned`: the row of its line,
+      which is above L or in a store passed earlier in this round, where that line is `unchanged` or to be signed.
+      Then the Kernel's `study::door`, asked of the facts 4.6 would give the row, answers nothing, or the store is
+      refused with the door's own word and L's record.
+5. Signing, for each line to be signed, in order. Where the flag says stop, the pass is stopped here, and so is the
+   round. Otherwise: the payload of 4.2, citing the rows step 4 found; `draft_row`; the door's sign; the door's put.
+   The put answers `Row` with the id of the statement signed (`RowId::of_statement`), or the pass stops here, refused
+   `study_door`: with the error's own text, with `pending` where the answer is `Pending`, and with `other` for any
+   other answer. The row's entry is made at once (4.6), and it is L's row.
+6. Where P is `federation` and the pass reached step 5, the bytes the store serves are set (4.5).
+
+`Store::check` holds that a line a line cites is above it or in a store this one stands on. No line of the twelve
+stores cites a line below it.
 
 ### 4.5 The bytes a digest names
 
-For a digest of a line of a store, in this order, the first that is there:
+A source has a digest where its file is there and the SHA-256 of the file's bytes is the digest, whatever the file is
+named. For a digest D of a line of a store, the sources are asked in this order, and D is held where one has it:
 
-1. the store's record file, where the digest is the line's first;
-2. the file at the `path` the store's `files.jsonl` gives for the digest;
-3. the file named by the digest's hex in a blob folder, in the configuration's order.
+1. the store's `records/RECORD.json`, where D is the line's first digest;
+2. the file at the `path` the store's `files.jsonl` gives for D, taken from the store's folder;
+3. the file named by D's 64 hex digits in each blob folder, in the configuration's order.
 
-The bytes are read and hashed each time they are asked for. They are held where their SHA-256 is the digest, and not
-otherwise, whatever the file is named. The module remembers where a pass found each digest. A route asks there first,
-and then in the blob folders.
+A file is read and hashed each time it is asked.
+
+**The bytes a store serves.** At step 6 of a pass over a store at `federation`: for each line that has a row, and each
+digest of it that is held, the file of the first source that has it. That replaces what the store served before. A
+store at `self` serves nothing. A store whose pass did not reach step 5 serves what it served before, which is nothing
+where it has had no such pass since the module started.
 
 ### 4.6 What is held, and the two views
 
-The module keeps, in memory and nowhere else, one entry for each row the node holds in the four families. It is built
-when the node starts and brought up to date as 4.1 and 4.4 say: `rows_by_family` for each family, an entry made for
-each id that has none, and an entry dropped where the node no longer lists the id.
+The module keeps, in memory and nowhere else, one entry for each row the node holds in the four families. Bringing
+what is held up to date is, in this order: `rows_by_family` for each of the four families; an entry dropped where its
+id is no longer listed; an entry made for each id listed that has none; `row_concluded` asked again of each entry for
+which it has not yet answered true; and the `record` of each ending row taken anew, as the table says.
 
-An entry is made with `load_row`. Where that gives anything but a row, the id is counted as unread, has no entry, and
+An entry is made with `load_row`. Where that gives anything but a row, the id has no entry, is counted as unread, and
 is tried again the next time. A row's facts:
 
 | fact | from |
 |---|---|
 | id, signer, family, row type | the row as `load_row` presents it |
 | the rows it names, each with its role | its `refs` |
-| act | from the row type: `scores` is plain, and `supersedes`, `recants` and `withdraws` are themselves. Any other type: the wire is not in order |
+| act | the row type: `scores` is plain, and `supersedes`, `recants` and `withdraws` are themselves. Any other type: the wire is not in order |
 | `dimension` | the family and `:v1` |
-| `record` | the payload's. Where a `recants` or a `withdraws` has none, that of the row it names under `target`, where that row has an entry |
+| `record` | the payload's `record`, where it is a text. Otherwise, for a `recants` or a `withdraws`, the payload's `record` of the row it names under `target`, where that row has an entry and its payload has one. Otherwise none |
 | the wire is in order | the family is one of the four, and for a plain row or a `supersedes` the payload's `dimension` is the family and `:v1` |
 | score | the payload's `score` divided by 1,000,000 where that is exact, and otherwise 0. None where it is absent |
-| length of `record` | its bytes, or none where there is no record |
-| count of evidence | the entries of `evidence_refs`, or 0 |
-| scope | the payload's `cohort_scope` |
-| in the commons | `placement_of` answers the commons, for everyone. An error is no. Asked once |
-| concluded by the store | `seats::row_concluded` answers true. False or an error is no. Asked when the entry is made, and again each time what is held is brought up to date, until it is true |
+| length of `record` | the bytes of `record`, or none where there is none |
+| count of evidence | the entries of the payload's `evidence_refs`, or 0 |
+| scope | the payload's `cohort_scope` where it is a text, or none |
+| in the commons | `placement_of` answers the commons, for everyone. An error is no. Asked once, when the entry is made |
+| concluded by the store | `seats::row_concluded` answers true. False or an error is no |
 
 A view is a set of entries. In a view, the rows presented are those for which the Kernel's `study::door` answers
 nothing.
 
 - **The node's view** is every entry. A presented row is concluded there where the store concludes it and every row it
-  names that has an entry is presented and concluded.
+  names that has an entry is presented and concluded there.
 - **The commons view** is the entries in the commons. A presented row is concluded there where the store concludes it
-  and every row it names has an entry in this view, presented and concluded.
+  and every row it names has an entry in this view that is presented and concluded there.
 
-Each rule is taken to its fixed point from the rows that name nothing. In the commons view a study row that names a row
-of another family is not concluded, though a node that held the commons alone might conclude it. The module signs no
-such row, and the report counts the rows held that name one.
+Each rule starts with no row concluded, and a row is added where the rule holds, until none can be added. In the
+commons view a study row that names a row with no entry there is not concluded, though a node that held the commons
+alone might conclude one that names a row of another family. The module signs no such row.
 
 ### 4.7 The read
 
-For a view, `k5::study::read` is given the graph of the rows presented and which of them are concluded, and answers for
-each signer, `dimension` and `record`: one head, an end, or no answer with its heads. The module adds nothing to the
-answer and takes nothing from it. A pass reads the node's view. The routes read the commons view.
+For a view, `k5::study::read` is given the rows presented, each with its facts, and which of them are concluded, and
+answers for each signer, `dimension` and `record`: one head, an end with the row that ends it, or no answer with its
+heads. The module adds nothing to the answer and takes nothing from it. A round reads the node's view. The routes read
+the commons view.
+
+**A read, written** is one line for each answer, in the bytewise order of signer, then `dimension`, then `record`:
+`{"answer", "dimension", "record", "rows", "signer"}`. `answer` is `one`, `ended` or `no_answer`. `rows` is a list: the
+head, the row that ends the record, or the heads in bytewise order.
 
 ### 4.8 The routes
 
-All under `/study/v1/`, all `GET`, on the node's read listener. They read the commons view, so a row at `self`, its
-statement and its bytes are answered exactly as an id the node does not hold. An answer is JSON as 4.1 writes it. Until
-what is held has been built once, every route answers 503 with `{"refused":"not_ready"}`.
+All under `/study/v1/`, all `GET`, on the node's read listener. They answer from the commons view as it was when what
+is held was last brought up to date. Until that has been done once, every route answers 503 with
+`{"refused":"not_ready"}`. A row is served where it is presented and concluded in the commons view. JSON is
+`application/json`.
+
+A query is read with `form_urlencoded`. A request is ill-formed, and is answered 400 with `{"refused":"bad_request"}`,
+where a parameter is there twice, a parameter is not named for its route, one that is not in square brackets below is
+missing, or:
+
+- `signer` is not 1 to 256 bytes, each from 0x21 to 0x7e;
+- `dimension` is not one of the four names with `:v1`;
+- `record` or `after` is not 1 to 128 bytes;
+- `limit` is not 1 to 4 decimal digits that name a number from 1 to 1000;
+- ID or DIGEST is not 64 hex digits in lower case.
+
+Everything else that cannot be answered is 404 with `{"refused":"not_found"}`, the same bytes for every cause: a path
+that is no route, a record with no answer in the view, a row that is not served, a digest with nothing to serve.
 
 | route | answers |
 |---|---|
-| `status` | `{"iss", "rows", "spec"}`: the node's `iss`, the count of entries in the commons view, and `ciris/study-node/0` |
-| `records?signer=ISS&dimension=DIMENSION&after=RECORD&limit=N` | `{"next", "records"}`: that signer's records of that dimension in the commons view, by `record` in bytewise order, after RECORD where one is given, at most N, 100 where none is given and never over 1,000. `next` is the last record given where more follow, and null otherwise. Each record is `{"answer", "dimension", "record", "rows"}`: `answer` is `one`, `ended` or `no_answer`, and `rows` the head or heads as hex, in bytewise order. For `one` it has `score`, 1 or −1, and `digest`, the head's first digest as `sha-256:` and hex |
-| `record?signer=ISS&dimension=DIMENSION&record=RECORD` | `{"record"}`: one such record. For `one` it also has `asserted_at`, `evidence`, every digest in order, `prev`, hex or null, and `cites`: for each row the head cites, in bytewise order, `{"dimension", "iss", "record", "row"}` |
-| `row/ID` | the signed statement of a row in the commons view, as the node holds it: `application/cose` |
-| `blob/DIGEST` | the bytes, as `application/octet-stream`, where a row in the commons view has the digest in its `evidence_refs` and 4.5 finds them |
+| `status` | `{"iss", "rows", "spec"}`: the node's `iss`, or null where it has no key; the count of entries in the commons view; and `ciris/study-node/0` |
+| `records?signer=S&dimension=D[&after=R][&limit=N]` | `{"next", "records"}`: the answers of the read for that signer and dimension, by `record` in bytewise order, those after R where it is given, at most N, and 100 where it is not given. `next` is the `record` of the last one given where more follow, and null otherwise. A signer with nothing in the view gets no record, and 200. Each record is `{"answer", "dimension", "record", "rows"}`, as 4.7 writes them. For `one` it has also `score`, 1 or −1, and `digest`, the head's first digest as `sha-256:` and 64 hex |
+| `record?signer=S&dimension=D&record=R` | `{"record"}`: one such record. For `one` it has also `asserted_at`; `evidence`, every digest in order; `prev`, the row the head follows, or null; and `cites`, for each row the head cites, in the bytewise order of their ids, `{"dimension", "record", "row", "signer"}` |
+| `row/ID` | the signed statement of a served row, as the node holds it: `application/cose` |
+| `blob/DIGEST` | the bytes, as `application/octet-stream`, where a store serves the digest (4.5) and its file, read and hashed again, still has it |
 
-A parameter that is missing or ill-formed is 400 with `{"refused":"bad_request"}`. Everything else that cannot be
-answered is 404 with `{"refused":"not_found"}`, the same bytes for every cause.
+### 4.9 The files written
 
-### 4.9 The report
+Three files in the node's `study` folder. They are written at the end of each round, and each time what is held is
+brought up to date outside a round and an entry was made, dropped or newly concluded. Each is written under another
+name in that folder and then moved into place. Where there is no `stores.json`, none is written.
 
-After each round, and each time an entry is made or changed outside one, two files are written in the node's `study`
-folder, each under another name first and then moved into place.
+**`report.json`**, one object:
 
-`report.json`: the node's `iss`, the instant, and what refused the round, or null. For each store: its path, its
-placement, the counts of records, lines and waiting lines, the count of each of `signed`, `followed`, `unchanged`,
-`ended`, `split`, `not_held` and `cites_unsigned`, the record ids of each but `unchanged`, a refusal with its code and
-words, or null, and the record the pass stopped at, or null. Then, for each signer the node holds rows of, the count of
-entries and of those concluded in the node's view. Then every `dimension` and `record` the node's own key has a head
-for that no named store has a line for. Then the counts of ids unread, and of rows that name a row of another family.
+| member | value |
+|---|---|
+| `spec` | `ciris/study-node/0` |
+| `iss` | the node's `iss`, or null where it has no key |
+| `at` | the T of the last round that reached step 3, or null |
+| `refused` | null, or `{"code", "words"}` where the configuration or the last round was refused |
+| `stopped` | true where the last round was stopped, and false otherwise |
+| `stores` | a list in the configuration's order, each as below. Empty where the configuration was refused |
+| `signers` | a list in the bytewise order of `iss`, each `{"concluded", "iss", "rows"}`: the count of that signer's entries, and of those presented and concluded in the node's view |
+| `gone` | a list of `{"dimension", "record"}`, in the bytewise order of `dimension` and then `record`: each one the node's own key has an entry for and no line of a store has. Null where a store did not reach step 4 in the last round |
+| `unread` | the count of ids listed that have no entry |
+| `names_no_entry` | the count of entries that name a row that has no entry |
 
-`wanted.jsonl`: one line for each digest a line lacked, once, with what the store's `files.jsonl` says of it: its
-repository, commit and path.
+A store:
+
+| member | value |
+|---|---|
+| `path`, `place` | the path as the configuration writes it, and `self` or `federation` |
+| `records`, `lines`, `waiting` | the counts of record files, of lines made and of waiting lines made. Null where the store did not pass step 2 |
+| `refused` | null, or `{"code", "words"}` |
+| `stopped_at` | null, or the record of the first line that was to be signed and was not |
+| `signed`, `followed` | the records of the lines signed, in the order signed: those that follow nothing, and those that follow a row |
+| `unchanged` | a count |
+| `ended`, `split`, `unsettled`, `not_held`, `cites_unsigned` | the records of those lines, in the store's order |
+
+Where a store is refused before step 5, each of its lists is empty and `unchanged` is 0.
+
+**`records.jsonl`**: the read of the node's view, written (4.7).
+
+**`wanted.jsonl`**: one line for each digest that a line `not_held` lacked in the last round, once, in the bytewise
+order of the digests: `{"at", "commit", "digest", "repo", "store"}`. `store` is the path, as written, of the first
+store in the configuration's order with such a line. `repo`, `commit` and `at` are the texts that store's `files.jsonl`
+gives for the digest, each null where it gives none. `digest` is `sha-256:` and 64 hex.
 
 ### 4.10 Refusals
 
-| code | when | what is left |
-|---|---|---|
-| `study_config` | 4.3 | nothing is signed |
-| `study_key` | the node has no composite key | nothing is signed |
-| `study_no_owner` | `owner_of` answers no owner, or an error | nothing is signed |
-| `study_stands` | step 2 | nothing of this store is signed |
-| `study_store` | step 3 | nothing of this store is signed |
-| `study_twice` | step 4 | nothing of this store is signed |
-| `study_placement` | step 6 | nothing of this store is signed |
-| `study_row_family`, `study_row_score`, `study_row_record`, `study_row_evidence` | step 6, the Kernel's own words | nothing of this store is signed |
-| `study_door` | step 7 | the rows signed before it stay, and the next round goes on from them |
+| code | words | when | what is left |
+|---|---|---|---|
+| `study_config` | one of the eight of 4.3 | the module starts | no round signs anything |
+| `study_key` | none | step 2 of a round | nothing is signed |
+| `study_no_owner` | none | step 2 of a round | nothing is signed |
+| `study_stands` | `also`, `ring`, `wider` or `refused` | steps 4 and 5 of a round, step 1 of a pass | nothing of this store is signed |
+| `study_store` | the crate's word, `check` or `stale` | step 2 of a pass | nothing of this store is signed |
+| `study_twice` | the record | step 3 | nothing of this store is signed |
+| `study_placement` | the record | step 4 | nothing of this store is signed |
+| `study_row_family`, `study_row_score`, `study_row_record`, `study_row_evidence` | the record | step 4, the Kernel's own codes | nothing of this store is signed |
+| `study_door` | the error's text, `pending` or `other` | step 5 | the rows signed before it stay, and the next round goes on from them |
 
-A refusal of a store stops no other store but those that stand on it.
+Words that are none are written as an empty text. A refusal of a store stops no other store but those that stand on
+it. A refusal of a round is the report's, and a refusal of a store is that store's.
 
 ### 4.11 The scripts
 
-A script is a list of calls on one or two nodes, and the pins hold every value after every call. The stores a script
-uses are small and are made for it, under `rust/node/pins/stores/`. A call is one of: a round at an instant; an edit of
-a store, as a list of files written or removed; a statement signed by hand and put through the door, for the rows the
-module never signs; every statement one node holds that the other may receive, put there in the order it was signed; a
-read; a request to a route.
+A script is a list of calls on one, two or three nodes, and the pins hold every value after every call: the payload
+bytes and the id of each row signed in it, in order; the bytes of each file of 4.9; and for a read or a request, the
+answer. The stores a script uses are small and are made for it, under `rust/node/pins/stores/`. The gate copies them
+into the node's home, and a script names them by paths from there. A call is one of:
+
+- the module started on a node, with a configuration or with none. Started again, it holds nothing from before but
+  what the node's store holds;
+- a round at an instant: with the node's door, with the gate's door told how to answer the put of a named record, or
+  with a stop after a number of rows;
+- a pass over lines written by hand, in place of the lines a named store makes;
+- an edit of a store: files written or removed, and then its two row files made again by `ciris-study`, or left as
+  they were where the script says so;
+- a statement signed by hand with a named key and put through a node's door, for the rows the module never signs;
+- what one node holds carried to another: its key records, and then every statement the first says the second may
+  receive, in the order they were put;
+- what is held brought up to date;
+- a read of a view, written;
+- a request to a route.
 
 | script | what it covers |
 |---|---|
-| three | two statements and a link that cites both. A round signs three rows. A second signs none |
+| three | two statements and a link that cites both. A round signs three rows. A second signs none. Started again, a third signs none |
 | a mend | a record's bytes change: one row with `prev`. The link that cites it is not signed again |
 | a score turns | a record fails a rule and is signed at −1, is mended, and is followed at +1 |
-| a store on a store | cites across two stores; a store whose ground was refused is refused |
+| a store on a store | cites across two stores, named in the configuration in the other order; a store whose ground was refused; a ring; an `also.json` that names no configured store |
 | the extremes | a row with 24 cites, a row with 17 digests, a chain of six |
 | waiting | a record that waits gets no row |
-| not held | a cited file is in the store, in a blob folder, in neither, and in a blob folder under a name that is not its digest |
-| placement | `federation` on `self` is refused; a placement changed after the first round is refused |
-| ends and splits | a `withdraws` with an empty payload, one that carries its own `record`, and a second head, each signed by hand: reported, and nothing signed |
+| not held | a cited file in the store, in a blob folder, in neither, and in a blob folder under the right name with other bytes; a line that cites a line not held; the list of files wanted |
+| placement | `federation` on `self`; a placement changed after the first round |
+| stale | a store whose `rows.jsonl` is not what its records make; one whose `waiting.jsonl` is not; one the crate refuses; one its check faults |
+| twice | a record's id in two stores |
+| the configuration | no file; each of the eight words; each of the three left out; a path from the home; one folder under two names |
+| no key, no owner | a node with no composite key, and a node with no owner binding: each signs nothing |
+| ends and splits | a `withdraws` with an empty payload, one that carries its own `record`, a `recants` and a second head, each signed by hand: reported, and nothing signed |
+| unsettled | a row of the node's own, signed by hand, that waits on a row not held: its line is not signed again. Once that row is held, the line is unchanged |
 | gone | a record removed from its store: reported |
-| no owner | a node with no owner binding signs nothing |
-| the door | each of the Kernel's four refusals, on a line made wrong by hand; and a row the door would seat and the Kernel refuses, signed by hand: held, and not read |
+| the Kernel's door | each of its four refusals, on a line written by hand; and a row the node's door seats and the Kernel refuses, signed by hand: held, and not read |
+| the door refuses | the gate's door answers the second row's put with an error, with pending, and with other: each time one row stays, the report names the record, and the next round signs the rest |
+| stopped | a round stopped after its second row; the next signs the rest |
 | another signer | rows of a second key at the node: read apart; and a row whose signer's key record is not held: unread |
 | a second node | the same owner's node, and a stranger's, at `self` and at `federation` |
-| the commons | every route, on a node that holds rows at `self` and at `federation`, a row that waits, a row at `federation` that cites a row at `self`, and a row at `self` that follows a row at `federation` |
-| stopped | a round stopped after its second row; the next signs the rest |
+| the commons | every route, and every way a request is ill-formed, on a node that holds rows at `self` and at `federation`, a row that waits, a row at `federation` signed by hand that cites a row at `self`, a row at `self` that follows a row at `federation`, and a stranger's row at `federation` that names a digest of a store at `self` |
 
 ### 4.12 What the referee is
 
-`rust/node/referee`: a crate that depends on `ciris-study` and `sha2`, and on nothing of CIRISServer, CIRISPersist,
-CIRISVerify or CIRISKernel. It holds a model of a node in structures of its own: the keys held; the rows held, each
-with its payload bytes, its id, its placement and the rows it names; which of them a store would conclude; and the
-plan, the two views, the read and every route's answer as 4.4 to 4.9 state them, written a second time. It writes CBOR
-and takes a row's id with code of its own. It runs every script and writes the pins.
+`rust/node/referee`: a crate that depends on `ciris-study`, for a store's lines, and on `sha2`, and on nothing of
+CIRISServer, CIRISPersist, CIRISVerify or CIRISKernel. It holds a model of a node in structures of its own: the keys
+held; the rows held, each with its payload bytes, its id, its placement and the rows it names; and the configuration,
+the round, the bytes, the two views, the read, every route's answer and the three files as 4.3 to 4.9 state them,
+written a second time. It writes CBOR and JSON, and takes a row's id, with code of its own. It runs every script and
+writes the pins.
+
+Its model takes three things as given, and the gate's tests hold the node to each: the door takes every row the module
+signs; a store concludes a row once it holds every row the row names and its signer's key record; and a node may
+receive a row at `federation` whoever it is, and a row at `self` where it is the signer or a node of the signer's
+owner.
 
 Its test file holds it to things it does not compute: the encodings of RFC 8949's appendix A that use the forms 4.2
-uses; the ids of rows the trial printed, made again from the trial's inputs; and, for its read, the 35 cases of the
-Kernel's `tests/fixtures/study.json`, kept beside it byte for byte with the commit it came from (`54c3d513`; SHA-256
+uses; nine row ids the trial printed, three made again from the trial's inputs (p02, p04) and six that have the
+payload's bytes beside them, three of those with `refs` (p17); and, for its read, the 35 cases of the Kernel's
+`tests/fixtures/study.json`, kept beside it byte for byte with the commit it came from (`54c3d513`; SHA-256
 `16a45fde…118d29351`).
 
 A signature is not pinned: the pins hold a statement's row id and its payload, and not its bytes.
@@ -512,25 +671,36 @@ them, joined to nothing. Nothing it signs leaves the process.
 |---|---|
 | N1 the pins are the referee's | the referee, run again, writes the committed pins byte for byte, and `pins.sha256` checks |
 | N2 the referee against what it does not compute | 4.12 |
-| N3 the scripts | after every call, the rows the module signed have the pinned payload bytes and ids in the pinned order, the door took each, and the report, the read in both views and each route's status and body are the pinned bytes. For `row/ID` the bytes are the statement the node holds, and its row id is the pinned one |
-| N4 the stores | all twelve at `self` on one node: the counts of rows signed, `not_held` and `cites_unsigned` for each store are the counts the gate takes itself from the stores' files; a second round signs nothing; for each store, a digest over its records and their row ids is the referee's |
+| N3 the scripts | after every call, the rows the module signed have the pinned payload bytes and ids in the pinned order, the door took each, and each file of 4.9, each read and each route's status, content type and body are the pinned bytes. For `row/ID` the body is the statement the node holds, and its row id is the pinned one |
+| N4 the stores | all twelve at `self` on one node, named by paths from a home made for it: for each store the records signed, `not_held` and `cites_unsigned` are the lists the gate takes itself from the stores' files; a second round signs nothing, and every line signed in the first is `unchanged`; the three files after each round have the SHA-256 the referee gives |
 | N5 the gate's own count | with a CBOR reader of the gate's own, for every row N3 and N4 signed: the payload has the members of 4.2 and no other; its first digest is the SHA-256 the gate takes of the record file; every digest's bytes are found by the gate's own search; every row it cites was signed above it or held before; none is in the commons while a row it names is not |
 | N6 concluded | for every row of every script, and of N4: the entry says concluded exactly where `row_concluded` answers true, and exactly where the door's `submit_voice` answers `Seated` |
-| N7 a second node | the statements the first node says the second may receive, put there in order: for the same owner's node every row at `self`; for a stranger none at `self` and every one at `federation`. The second node's read for the first's `iss` is the first node's own: of its node's view at the same owner's node, and of its commons view at a stranger's |
-| N8 the commons | for a row at `self`, its statement and its bytes, each route's status and body are byte for byte those for an id that was never signed; and no body of any route holds a row id, a record id or a digest that only rows outside the commons hold |
-| N9 refusals | each row of 4.10 is given by a script, and leaves what the table says |
+| N7 a second node | what the first node holds, carried to the second: the same owner's node holds and concludes every row at `self`; a stranger's holds none at `self` and every one at `federation`. The second node's read for the first's `iss` is the first node's own: of its node's view at the same owner's node, and of its commons view at a stranger's |
+| N8 the commons | for a row at `self`, its statement and its bytes, each route's status and body are byte for byte those for an id that was never signed; no body of any route holds a row id, a record id or a digest that only rows outside the commons hold; and `blob` gives no bytes of a store at `self` though a stranger's row in the commons names their digest |
+| N9 refusals | each code of 4.10, with each of its words, is given by a script, and leaves what the table says |
 | N10 the adapter | a context made by hand, with an engine in memory and a home in a new folder: `routers` answers each route through `tower`'s `oneshot`, with no socket; `run_lifecycle` makes one round and stops when told |
 | N11 the cost | part 6, F3 and F4 |
 
 **Planted faults.** One program, `rust/node/plants`. Each fault is an edit of the module's text that matches exactly
-once, built into a copy of the workspace and read by the whole gate but N1 and N2, which do not read the module, and
-N11. A plant is caught when any test is red. A plant that nothing catches is a missing script, and one is added until
-it is caught. At the least one plant for each: member and name of 4.2 (17), fact of 4.6 (12), rule of a view (5), clause
-of the plan (13), step of a round (7), source of 4.5 (4), check at the door (3), rule of bringing up to date (4), route
-and its rules (12), part of the report (7), refusal of 4.3 (6). That is 90. The program checks its own list first.
+once, built into a copy of the workspace and read by the scripts' tests, and by N4 where those are green. N1 and N2 do
+not read the module, and N11 is not asked. A plant is caught when any test is red. A plant that nothing catches is a
+missing script, and one is added until it is caught. At the least one plant for each of these, 149 in all:
 
-No plant writes outside the copy, starts a node, or changes a store of the repository. The plants are built one at a
-time in one copy with one target folder: the one build of the server made here took 17 GB.
+| part | what | plants |
+|---|---|---|
+| 4.2 | the nine members; the five things given to `draft_row` beside the payload; `also` left out, the order of `cites`, `prev`, `prev` left out, the form of a row reference | 19 |
+| 4.3 | the eight words; the three left out; a path from the home; a store known by its resolved folder | 13 |
+| 4.4, a round | the key, the owner, `also`, `ring`, the order, T | 6 |
+| 4.4, a pass | `wider`, `refused`; the four ways to `study_store`; `study_twice`; the first three clauses of the plan, the third in both its halves; the six parts of saying what L says; following h; `not_held`; `cites_unsigned`; the Kernel's door; the stop; the answer `Row`; its id; the entry made at once; the bytes served | 26 |
+| 4.5 | the three sources, their order, the hash, the hash when served | 6 |
+| 4.6 | the twelve facts; the record of an ending row; presented, the node's view, the two rules of the commons view; made, dropped, asked again | 20 |
+| 4.7 | the three answers and the order | 4 |
+| 4.8 | not ready; the eight ways to be ill-formed; not found; the three members of `status`; the order, `after`, the limit, `next`, `digest` and `score` of `records`; the four members more of `record`; a row served; a store serving, and the hash again | 26 |
+| 4.9 | the ten members of the report; the fifteen of a store; the read's file; a digest once and in order, its store, and what the store says of it | 29 |
+
+The program checks its own list first. No plant writes outside the copy, starts a node, or changes a store of the
+repository. The plants are built one at a time in one copy with one target folder: the one build of the server made
+here took 17 GB. How long one plant takes to build was not measured.
 
 ## 6. First measurements
 
@@ -560,10 +730,10 @@ The store's file for 12,155 rows is estimated at 72 MB. It is a price and has no
 
 A brief each. None is written.
 
-3. **The words.** The files a row cites, gathered from their repositories by commit and path into a blob folder, so
-   that the other 3,494 rows can be signed. A store placed in a room, each record carried in a `file:v1` row, so that a
-   member's node holds the words as well as the row (p13): 124 of the 617 cited files held are too large to ride in
-   one. A node's own report on a record it holds, by the Kernel's four findings.
+3. **The words.** The 802 files a row cites and no store holds, gathered from three repositories by commit and path
+   into a blob folder, so that the other 3,494 rows can be signed. A store placed in a room, each record carried in a
+   `file:v1` row, so that a member's node holds the words as well as the row (p13): 122 of the 571 cited files held
+   are too large to ride in one. A node's own report on a record it holds, by the Kernel's four findings.
 4. **The page**, built from the rows a node holds and served by the module.
 5. **CIRISHolon's forward tools**, as reads of the module.
 6. **The harvest tools**, if the research lead moves them.
@@ -575,7 +745,7 @@ With no place in the order yet: the acts on a record, by the owner's word; and a
 - **CIRISPersist.** Of the three issues of brief 1, #1363 was closed on 2026-12-23 by `v63.4.1`, which answers a number
   too large for a float and no longer stops. #1364 and #1365 are open, with no answer. The trial answers one line of
   #1365, which said that whether the door takes a study row was not tried: it does, it does not ask the Kernel's door,
-  and it keeps no bytes for the row. Posting that there waits for the research lead.
+  and at `self` it takes no bytes for the row. Posting that there waits for the research lead.
 - **CIRISServer.** Nothing is posted. Three things would make the module smaller or reach further: a release of the
   0.7.7 line; `owner_gate::owner_caller` made public, for a route the owner alone can read; and `ciris_verify_core`
   re-exported beside `ciris_persist`, so that a module has one pin.

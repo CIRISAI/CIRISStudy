@@ -539,7 +539,8 @@ A brief each. None is written.
    the same owner under the owner's replication; whether the record's bytes reach it. From reading, the first two are
    expected to pass, and the third to fail until CIRISPersist serves the bytes a study row cites.
    [It is written](NODE.md), and it has the node's key sign. A trial ran before it: the door takes the row; the store
-   says the owner's second node may receive it, and nothing was sent over a link; and no bytes are kept for a study row.
+   says the owner's second node may receive it, and nothing was sent over a link; and at `self` a store takes no bytes
+   for a study row.
 3. **The page**, built from the rows a node holds and served by the module.
 4. **CIRISHolon's forward tools**, as reads of the module.
 5. **The harvest tools**, if the research lead moves them.

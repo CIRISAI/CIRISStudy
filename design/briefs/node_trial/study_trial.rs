@@ -4,7 +4,7 @@
 //! from fixed bytes and guard nothing. The helper `party` follows CIRISPersist's own `tests/ask_scoring.rs` and
 //! `tests/ask_claims.rs`, and the room follows its `tests/blobs_gather_rooms.rs`. The owner and its two nodes are made
 //! with `Engine::with_signer`, `register_self_federation_key`, `owner_binding_draft` and `submit_owner_binding`. The run
-//! at `v63.4.0` had the first thirteen probes. `p14`, `p15` and `p16` were added for the run at `v63.4.1`.
+//! at `v63.4.0` had the first thirteen probes. `p14` to `p17` were added for the runs at `v63.4.1`.
 #![cfg(feature = "sqlite")]
 
 use ciris_keyring::MlDsa65SoftwareSigner;
@@ -1264,4 +1264,58 @@ async fn p16_a_row_that_waits() {
         Err(e) => println!("TRIAL waits: the citing row, the cited row now held: its state could not be read: {e}"),
     }
     println!("TRIAL waits: the citing row, the cited row now held: row_concluded = {}", say(row_concluded(dir.as_ref(), &citing_id).await));
+}
+
+/// Vectors for a second reader: the payload bytes and the row id of rows whose every input is fixed, with the name they
+/// were signed under. Three rows that name nothing; a link with a score of -1, two digests and three cites; a row that
+/// follows and cites one; and a row that follows and cites nothing.
+#[tokio::test(flavor = "multi_thread")]
+async fn p17_vectors() {
+    let p = party(41, "sqlite::memory:", &["user"]).await;
+    p.engine.put_edition2_statement(&p.record, None).await.expect("record");
+    println!("TRIAL vector: the signer's iss, sub and author: {}", p.pen.iss);
+    let hex = |b: &[u8]| b.iter().map(|x| format!("{x:02x}")).collect::<String>();
+    let mut ids: Vec<[u8; 32]> = vec![];
+    let mut rows: Vec<(&str, &str, Row)> = vec![];
+    for (name, blob) in [("trial.vector.a", &b"a"[..]), ("trial.vector.b", &b"b"[..]), ("trial.vector.c", &b"c"[..])] {
+        rows.push((name, "study:statement", good(name, blob)));
+    }
+    for (n, (name, family, r)) in rows.iter().enumerate() {
+        let _ = n;
+        let pl = payload(r, &p.pen.iss);
+        let d = draft_row(&p.pen.kid, &p.pen.iss, &p.pen.iss, "scores", family, &pl).expect("draft");
+        let st = p.engine.sign_draft(&d).await.expect("sign");
+        let id = RowId::of_statement(&st).expect("an id");
+        let door = p.engine.put_edition2_statement(&st, None).await.map(|o| format!("{o:?}").split(' ').next().unwrap_or("").to_string()).map_err(|e| e.to_string());
+        println!("TRIAL vector: {name}, {family}: payload {}", hex(&ciris_verify_core::cde::encode(&pl)));
+        println!("TRIAL vector: {name}, {family}: row id {}; the door: {door:?}", hex(&id.0));
+        ids.push(id.0);
+    }
+    let mut link = good("trial.vector.d", b"d1");
+    link.dimension = Some("study:link:v1".into());
+    link.score = Some(-1_000_000);
+    link.evidence = vec![b"d1".to_vec(), b"d2".to_vec()];
+    link.cites = vec![ids[0], ids[1], ids[2]];
+    let mut follows = good("trial.vector.a", b"a2");
+    follows.prev = Some(ids[0]);
+    follows.cites = vec![ids[1]];
+    follows.at = T0 + 1;
+    let mut alone = good("trial.vector.b", b"b2");
+    alone.prev = Some(ids[1]);
+    alone.at = T0 + 1;
+    for (name, family, r) in [
+        ("trial.vector.d", "study:link", link),
+        ("trial.vector.a, the row that follows and cites one", "study:statement", follows),
+        ("trial.vector.b, the row that follows and cites nothing", "study:statement", alone),
+    ] {
+        let pl = payload(&r, &p.pen.iss);
+        let d = draft_row(&p.pen.kid, &p.pen.iss, &p.pen.iss, "scores", family, &pl).expect("draft");
+        let st = p.engine.sign_draft(&d).await.expect("sign");
+        let id = RowId::of_statement(&st).expect("an id");
+        let door = p.engine.put_edition2_statement(&st, None).await.map(|o| format!("{o:?}").split(' ').next().unwrap_or("").to_string()).map_err(|e| e.to_string());
+        println!("TRIAL vector: {name}, {family}: payload {}", hex(&ciris_verify_core::cde::encode(&pl)));
+        println!("TRIAL vector: {name}, {family}: row id {}; the door: {door:?}", hex(&id.0));
+    }
+    println!("TRIAL vector: every row above has asserted_at {T0}, but the two that follow, which have {}", T0 + 1);
+    println!("TRIAL vector: a digest is the SHA-256 of the bytes a, b, c, d1, d2, a2 or b2; d cites a, b and c");
 }

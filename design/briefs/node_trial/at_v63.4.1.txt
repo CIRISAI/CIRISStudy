@@ -103,28 +103,28 @@ TRIAL moved: the statement put at B again: Ok(Row { row_id: RowId(cf0e15c3b8fb),
 TRIAL moved: state at B: Seated { row_id: "cf0e15c3b8fb460a5dea6264cba3d35b4997b3f2cc35400e7f05aae5bc173f96" }
 TRIAL moved: B holds rows of the family: Ok(1)
 TRIAL moved: at B, may_receive(B's own key) = Ok(No)
-TRIAL cost (memory): 2000 rows: draft 0.008 s, sign 1.406 s, door 4.374 s; 2000 taken; 2.19 ms a row through the door; a statement is 3936 bytes on average
+TRIAL cost (memory): 2000 rows: draft 0.008 s, sign 1.416 s, door 4.283 s; 2000 taken; 2.14 ms a row through the door; a statement is 3936 bytes on average
 TRIAL cost (memory): rows_by_family = Ok(2000) in 0.000 s
-TRIAL cost (memory): reading back 2000 rows: load_row each 0.194 s (2000 loaded); the state of each asked of the door 7.532 s (2000 seated); all four families presented 0.200 s; the Kernel's read 0.002 s (2000 groups, 2000 with one head)
-TRIAL cost (file): 2000 rows: draft 0.007 s, sign 1.413 s, door 5.142 s; 2000 taken; 2.57 ms a row through the door; a statement is 3936 bytes on average
+TRIAL cost (memory): reading back 2000 rows: load_row each 0.191 s (2000 loaded); the state of each asked of the door 7.304 s (2000 seated); all four families presented 0.207 s; the Kernel's read 0.002 s (2000 groups, 2000 with one head)
+TRIAL cost (file): 2000 rows: draft 0.008 s, sign 1.440 s, door 5.066 s; 2000 taken; 2.53 ms a row through the door; a statement is 3936 bytes on average
 TRIAL cost (file): rows_by_family = Ok(2000) in 0.000 s
-TRIAL cost (file): reading back 2000 rows: load_row each 0.209 s (2000 loaded); the state of each asked of the door 7.536 s (2000 seated); all four families presented 0.213 s; the Kernel's read 0.002 s (2000 groups, 2000 with one head)
+TRIAL cost (file): reading back 2000 rows: load_row each 0.202 s (2000 loaded); the state of each asked of the door 7.502 s (2000 seated); all four families presented 0.204 s; the Kernel's read 0.002 s (2000 groups, 2000 with one head)
 TRIAL owner: registers as user: Ok("urn:ietf:params:oauth:ckt:sha-256:j9zzfMfByy9rpv6l3UmEqkxQXwO8KaqPSQZM1Fw2yGo")
 TRIAL owner: 1 statement(s) of the owner's key record
 TRIAL owner: node 0x32 registers as node: Ok("ok")
-TRIAL owner: binding of node 0x32: Ok(Seated { row_id: "a2123423049b2052bb4e4ff1488da0e93ea7f026bb6ae6427ca146684633d4bc" })
+TRIAL owner: binding of node 0x32: Ok(Seated { row_id: "c6949992523aa1d8eb0371785ad7a6809f99b001365ffa65864090b0df02379c" })
 TRIAL owner: node 0x33 registers as node: Ok("ok")
-TRIAL owner: binding of node 0x33: Ok(Seated { row_id: "14dfb67e4cc2fc6b9ac3dcfe07c26be8628e941bb341427e571ad9e820968536" })
-TRIAL owner: node 2's key:record at node 1: Ok(KeyPlane { row_id: RowId(8765b15f050d), new: true })
+TRIAL owner: binding of node 0x33: Ok(Seated { row_id: "8a5636d05059114c024fab2b204e63716b8c6f7fef1381c0ba56c66fe2fd5350" })
+TRIAL owner: node 2's key:record at node 1: Ok(KeyPlane { row_id: RowId(f5e27ecb2411), new: true })
 TRIAL owner: 3 statement(s) of rows the owner signed at node 2, put at node 1
 TRIAL owner: node 1 signs as iss urn:ietf:params:oauth:ckt:sha-256:mLEY_BB8pY_TQBx2RM3Qat3Oj8gGun0hAMQ79RPcf0Y (its own reference is urn:ietf:params:oauth:ckt:sha-256:mLEY_BB8pY_TQBx2RM3Qat3Oj8gGun0hAMQ79RPcf0Y; the owner is urn:ietf:params:oauth:ckt:sha-256:j9zzfMfByy9rpv6l3UmEqkxQXwO8KaqPSQZM1Fw2yGo)
-TRIAL owner: node 1's row at self: Row { row_id: RowId(76df4368d9d1), new: true }
+TRIAL owner: node 1's row at self: Row { row_id: RowId(4c274cf83e0d), new: true }
 TRIAL owner: node 1's row at self: placement_of = Placed(SelfCollective, Keys({"urn:ietf:params:oauth:ckt:sha-256:mLEY_BB8pY_TQBx2RM3Qat3Oj8gGun0hAMQ79RPcf0Y"}))
 TRIAL owner: node 1's row at self: may_receive(node 1) = Ok(Yes)
 TRIAL owner: node 1's row at self: may_receive(the owner) = Ok(No)
 TRIAL owner: node 1's row at self: may_receive(node 2) = Ok(Yes)
 TRIAL owner: node 1's row at self: may_receive(a stranger) = Ok(No)
-TRIAL owner: the owner's row at self, put at node 1: Row { row_id: RowId(35b9a5ea652b), new: true }
+TRIAL owner: the owner's row at self, put at node 1: Row { row_id: RowId(33d1e0a591c5), new: true }
 TRIAL owner: the owner's row at self: placement_of = Placed(SelfCollective, Keys({"urn:ietf:params:oauth:ckt:sha-256:j9zzfMfByy9rpv6l3UmEqkxQXwO8KaqPSQZM1Fw2yGo"}))
 TRIAL owner: the owner's row at self: may_receive(node 1) = Ok(Yes)
 TRIAL owner: the owner's row at self: may_receive(the owner) = Ok(Yes)
@@ -208,34 +208,34 @@ TRIAL wider, at the stranger's store: signer ..FiP2zI, study:statement:v1, recor
 TRIAL setup: key record of a ["user"] key: KeyPlane { row_id: RowId(cb422f5f7a0e), new: true }
 TRIAL room: the key record of a member at the signer's store: Ok(KeyPlane { row_id: RowId(3165f31987e5), new: true })
 TRIAL room: the key record of a stranger at the signer's store: Ok(KeyPlane { row_id: RowId(f81aabfa5076), new: true })
-TRIAL room: the founding, signed by the signer: Ok(Row { row_id: RowId(2377fe4d7c98), new: true })
-TRIAL room: the member's voice on the founding: Ok(Row { row_id: RowId(2377fe4d7c98), new: true })
-TRIAL room: a study row in the room, naming no head: the door took it: Row { row_id: RowId(892ba95999ff), new: true }
-TRIAL room: a study row in the room, naming no head: its state: Seated { row_id: "892ba95999ff54c69ab60cd3450b38f39d40171dfa4dfe2b769a5c338f79124d" }
-TRIAL room: a study row in the room, naming no head: placement_of refused: row RowId(892ba95999ff) names room "group-fOLpKRTUFbDQY3v3EqJZB_IFUahGfA7wILZJeLj1KBs", which this read does not resolve
+TRIAL room: the founding, signed by the signer: Ok(Row { row_id: RowId(c7f08789e665), new: true })
+TRIAL room: the member's voice on the founding: Ok(Row { row_id: RowId(c7f08789e665), new: true })
+TRIAL room: a study row in the room, naming no head: the door took it: Row { row_id: RowId(0e0442fa484b), new: true }
+TRIAL room: a study row in the room, naming no head: its state: Seated { row_id: "0e0442fa484b78ddd2bd43c7c034a451038ace1f16c80b83f298f0a377935752" }
+TRIAL room: a study row in the room, naming no head: placement_of refused: row RowId(0e0442fa484b) names room "group-AAAgR3xvVSiqYPDtmzSSf9HTVQhkqH9wQDjhxEqndCY", which this read does not resolve
 TRIAL room: a study row in the room, naming no head: may_receive(the signer) = Ok(Yes)
 TRIAL room: a study row in the room, naming no head: may_receive(the member) = Ok(Yes)
 TRIAL room: a study row in the room, naming no head: may_receive(the stranger) = Ok(No)
-TRIAL room: a study row in the room, naming the room's head: the door took it: Row { row_id: RowId(88041014ee77), new: true }
-TRIAL room: a study row in the room, naming the room's head: its state: Seated { row_id: "88041014ee777c4278e5e20391954506c2cbe81348af21da190e42bb875d55cf" }
-TRIAL room: a study row in the room, naming the room's head: placement_of refused: row RowId(88041014ee77) names room "group-fOLpKRTUFbDQY3v3EqJZB_IFUahGfA7wILZJeLj1KBs", which this read does not resolve
+TRIAL room: a study row in the room, naming the room's head: the door took it: Row { row_id: RowId(6aef5ba926bd), new: true }
+TRIAL room: a study row in the room, naming the room's head: its state: Seated { row_id: "6aef5ba926bd3b56543b89dc73768cb135632b8f7380193178c1a4a65fbae7b6" }
+TRIAL room: a study row in the room, naming the room's head: placement_of refused: row RowId(6aef5ba926bd) names room "group-AAAgR3xvVSiqYPDtmzSSf9HTVQhkqH9wQDjhxEqndCY", which this read does not resolve
 TRIAL room: a study row in the room, naming the room's head: may_receive(the signer) = Ok(Yes)
 TRIAL room: a study row in the room, naming the room's head: may_receive(the member) = Ok(Yes)
 TRIAL room: a study row in the room, naming the room's head: may_receive(the stranger) = Ok(No)
 TRIAL room: a file row with the record's 97 bytes in it is a statement of 4197 bytes
-TRIAL room: the file row at the signer's store: the door took it: Row { row_id: RowId(81a0919f859e), new: true }
-TRIAL room: the file row at the signer's store: its state: Seated { row_id: "81a0919f859e1fc922725400473fa7f62caa1b7eb9179802e1712d660ebc0d19" }
+TRIAL room: the file row at the signer's store: the door took it: Row { row_id: RowId(7143eae18f10), new: true }
+TRIAL room: the file row at the signer's store: its state: Seated { row_id: "7143eae18f1067b201e123ead41e0c9e1053b719444da8941795531557991361" }
 TRIAL room: at the signer's store, file_bytes(the record's digest) = Ok(Some(97))
 TRIAL room: at the signer's store, blob_len(the record's digest) = Ok(None)
 TRIAL room: the file row: may_receive(the member) = Ok(Yes)
 TRIAL room: the file row: may_receive(the stranger) = Ok(No)
 TRIAL room: at the member's store, the signer's key record: Ok(KeyPlane { row_id: RowId(cb422f5f7a0e), new: true })
 TRIAL room: at the member's store, the member's key record: Ok(KeyPlane { row_id: RowId(3165f31987e5), new: true })
-TRIAL room: at the member's store, the founding: Ok(Row { row_id: RowId(2377fe4d7c98), new: true })
-TRIAL room: at the member's store, the member's voice: Ok(Row { row_id: RowId(2377fe4d7c98), new: true })
-TRIAL room: at the member's store, the study row: Ok(Row { row_id: RowId(88041014ee77), new: true })
-TRIAL room: at the member's store, the file row: Ok(Row { row_id: RowId(81a0919f859e), new: true })
-TRIAL room: at the member's store, the study row's state: Seated { row_id: "88041014ee777c4278e5e20391954506c2cbe81348af21da190e42bb875d55cf" }
+TRIAL room: at the member's store, the founding: Ok(Row { row_id: RowId(c7f08789e665), new: true })
+TRIAL room: at the member's store, the member's voice: Ok(Row { row_id: RowId(c7f08789e665), new: true })
+TRIAL room: at the member's store, the study row: Ok(Row { row_id: RowId(6aef5ba926bd), new: true })
+TRIAL room: at the member's store, the file row: Ok(Row { row_id: RowId(7143eae18f10), new: true })
+TRIAL room: at the member's store, the study row's state: Seated { row_id: "6aef5ba926bd3b56543b89dc73768cb135632b8f7380193178c1a4a65fbae7b6" }
 TRIAL room: at the member's store, file_bytes(the record's digest) gives 97 bytes; the record's own: true
 TRIAL room, at the member's store: 1 rows presented, 1 pass the Kernel's door, 0 concluded, 0 groups answered
 TRIAL owns: the owner registers as user: Ok("ok")
@@ -247,7 +247,7 @@ TRIAL owns: the second node, a binding drafted and not yet signed by the owner: 
 TRIAL owns: the binding, signed by the owner and submitted at the node: Ok("Seated")
 TRIAL owns: the second node, bound: owner = the owner, 1 live binding(s)
 TRIAL owns: the second node, asked of a store that does not hold the binding: owner = none, 0 live binding(s)
-TRIAL placed: 2000 rows held, every second one at federation: placement_of each 0.252 s (1000 in the commons for everyone); may_receive(a stranger) each 0.396 s (1000 yes); row_concluded each 0.819 s (2000 concluded)
+TRIAL placed: 2000 rows held, every second one at federation: placement_of each 0.249 s (1000 in the commons for everyone); may_receive(a stranger) each 0.411 s (1000 yes); row_concluded each 0.864 s (2000 concluded)
 TRIAL waits: the citing row, the cited row not held: the door took it: Pending { row_id: RowId(b5424fab267a), new: true }
 TRIAL waits: the citing row, the cited row not held: its state: Waiting { row_id: "b5424fab267aa10c96377feb1111b2d42a32ff08ce0637eb307f79968d50ff73", reason: "waits_on_rows", detail: "2e45e465ae62a65809f6944bc1ffad75de38354678c69504204e4753a24608d5" }
 TRIAL waits: the citing row, the cited row not held: load_row gives a row; row_concluded = refused: waiting on [RowId(2e45e465ae62)] (not presentable: [])
@@ -257,3 +257,18 @@ TRIAL waits: the cited row: its state: Seated { row_id: "2e45e465ae62a65809f6944
 TRIAL waits: the cited row, held: row_concluded = true
 TRIAL waits: the citing row, the cited row now held: its state: Seated
 TRIAL waits: the citing row, the cited row now held: row_concluded = true
+TRIAL vector: the signer's iss, sub and author: urn:ietf:params:oauth:ckt:sha-256:p6aBvGzGtH2Z_LvrtbjEm6YfmkpUqXVQ9dTZbFiP2zI
+TRIAL vector: trial.vector.a, study:statement: payload a864737065636d63697269732f73747564792f306573636f72651a000f424066617574686f72784d75726e3a696574663a706172616d733a6f617574683a636b743a7368612d3235363a7036614276477a477448325a5f4c767274626a456d3659666d6b7055715856513964545a62466950327a49667265636f72646e747269616c2e766563746f722e616964696d656e73696f6e7273747564793a73746174656d656e743a76316b61737365727465645f61741b000001a0c4506c006c636f686f72745f73636f70656473656c666d65766964656e63655f7265667381822f5820ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb
+TRIAL vector: trial.vector.a, study:statement: row id 9cd501fc9bec8c268ea9331c7108f589e43e31ffe0df785f342f92eb741ef6b4; the door: Ok("Row")
+TRIAL vector: trial.vector.b, study:statement: payload a864737065636d63697269732f73747564792f306573636f72651a000f424066617574686f72784d75726e3a696574663a706172616d733a6f617574683a636b743a7368612d3235363a7036614276477a477448325a5f4c767274626a456d3659666d6b7055715856513964545a62466950327a49667265636f72646e747269616c2e766563746f722e626964696d656e73696f6e7273747564793a73746174656d656e743a76316b61737365727465645f61741b000001a0c4506c006c636f686f72745f73636f70656473656c666d65766964656e63655f7265667381822f58203e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+TRIAL vector: trial.vector.b, study:statement: row id bba426c291e24b97725fe9dc9c9f9257d61244e00c48c186a25b770ff6a216dd; the door: Ok("Row")
+TRIAL vector: trial.vector.c, study:statement: payload a864737065636d63697269732f73747564792f306573636f72651a000f424066617574686f72784d75726e3a696574663a706172616d733a6f617574683a636b743a7368612d3235363a7036614276477a477448325a5f4c767274626a456d3659666d6b7055715856513964545a62466950327a49667265636f72646e747269616c2e766563746f722e636964696d656e73696f6e7273747564793a73746174656d656e743a76316b61737365727465645f61741b000001a0c4506c006c636f686f72745f73636f70656473656c666d65766964656e63655f7265667381822f58202e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6
+TRIAL vector: trial.vector.c, study:statement: row id 0bcb2fcc2d384d59943cae98053a4721911e9757480ff7aa35c3805e3b5aee65; the door: Ok("Row")
+TRIAL vector: trial.vector.d, study:link: payload a96472656673a164616c736fa1656369746573838202822f58200bcb2fcc2d384d59943cae98053a4721911e9757480ff7aa35c3805e3b5aee658202822f58209cd501fc9bec8c268ea9331c7108f589e43e31ffe0df785f342f92eb741ef6b48202822f5820bba426c291e24b97725fe9dc9c9f9257d61244e00c48c186a25b770ff6a216dd64737065636d63697269732f73747564792f306573636f72653a000f423f66617574686f72784d75726e3a696574663a706172616d733a6f617574683a636b743a7368612d3235363a7036614276477a477448325a5f4c767274626a456d3659666d6b7055715856513964545a62466950327a49667265636f72646e747269616c2e766563746f722e646964696d656e73696f6e6d73747564793a6c696e6b3a76316b61737365727465645f61741b000001a0c4506c006c636f686f72745f73636f70656473656c666d65766964656e63655f7265667382822f58208b53639f152c8fc6ef30802fde462ba0be9cf085f7580dc69efd72e002abbb35822f5820e788103ee15318fcd2af9b73b4ebbb33a903b020de7b307d71f5fed0f433e548
+TRIAL vector: trial.vector.d, study:link: row id dd4809f42da1f0cfaa4d4f8678bf5f9a94ce437f214a8d4e17af7a0cd8db7f5d; the door: Ok("Row")
+TRIAL vector: trial.vector.a, the row that follows and cites one, study:statement: payload a96472656673a264616c736fa1656369746573818202822f5820bba426c291e24b97725fe9dc9c9f9257d61244e00c48c186a25b770ff6a216dd64707265768202822f58209cd501fc9bec8c268ea9331c7108f589e43e31ffe0df785f342f92eb741ef6b464737065636d63697269732f73747564792f306573636f72651a000f424066617574686f72784d75726e3a696574663a706172616d733a6f617574683a636b743a7368612d3235363a7036614276477a477448325a5f4c767274626a456d3659666d6b7055715856513964545a62466950327a49667265636f72646e747269616c2e766563746f722e616964696d656e73696f6e7273747564793a73746174656d656e743a76316b61737365727465645f61741b000001a0c4506c016c636f686f72745f73636f70656473656c666d65766964656e63655f7265667381822f58202c3a4249d77070058649dbd822dcaf7957586fce428cfb2ca88b94741eda8b07
+TRIAL vector: trial.vector.a, the row that follows and cites one, study:statement: row id 40b9811b2c052e4cb4caf82546335ac55b6c52ba28abb063844367e2cbe145e9; the door: Ok("Row")
+TRIAL vector: trial.vector.b, the row that follows and cites nothing, study:statement: payload a96472656673a164707265768202822f5820bba426c291e24b97725fe9dc9c9f9257d61244e00c48c186a25b770ff6a216dd64737065636d63697269732f73747564792f306573636f72651a000f424066617574686f72784d75726e3a696574663a706172616d733a6f617574683a636b743a7368612d3235363a7036614276477a477448325a5f4c767274626a456d3659666d6b7055715856513964545a62466950327a49667265636f72646e747269616c2e766563746f722e626964696d656e73696f6e7273747564793a73746174656d656e743a76316b61737365727465645f61741b000001a0c4506c016c636f686f72745f73636f70656473656c666d65766964656e63655f7265667381822f58204814d92093ac8a0f4a2163ab87dee509ba306a58f5888be0edcb2fcd0712028b
+TRIAL vector: trial.vector.b, the row that follows and cites nothing, study:statement: row id 0243957efdd77c362d1a20ed49530ecf1f678551b12dbd632e6ca289ddbe240f; the door: Ok("Row")
+TRIAL vector: every row above has asserted_at 1790000000000, but the two that follow, which have 1790000000001
+TRIAL vector: a digest is the SHA-256 of the bytes a, b, c, d1, d2, a2 or b2; d cites a, b and c
