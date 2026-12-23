@@ -7,7 +7,8 @@ direction. On 2026-12-22: Study's tools move to Rust, and Study becomes a module
 are to live as CEG statements on the mesh, replicated by their owner's usual replication, and able to be shared.
 
 This file is the first capability's basis, its exact build and its tests. It is edited in place as the build learns. Nothing of
-it is built when it is first written.
+it is built when it is first written. It was built on 2026-12-23: [`ROWS_RESULTS.md`](ROWS_RESULTS.md) holds what was read, and
+what the build changed here after it began.
 
 ## 1. What it does
 
@@ -71,6 +72,7 @@ Not in this capability:
 | all ten | 17,946 | 15,648 | 28 | 2,298 | 22.5 |
 
 `secrecy/lock` has a store with 277 files listed, no record and no `records` folder. It is the eleventh store the gate reads.
+The build's own statement (choice 11) made a twelfth on 2026-12-23, `method/study`, with one record.
 
 **The arithmetic that sizes it.** Profiled on the largest store, about 70% of the Python's time is one rule,
 `scored_twice_under_one_rule`, which reads every record for each of 1,157 comparisons and writes a key for each pair: 2.7
@@ -84,7 +86,7 @@ part 6 gives it a bar.
 |---|---|---|
 | CIRISPersist `v63.3.0` (`ec5b228f`), 2026-12-21 | `schema::study`: `check_row` (a row's own members), `check_record` and `check_blob` (a node's report on a record it holds), and a schema it vendored | no producer of a study row, no read of one, nothing that serves a record's bytes, and nothing that calls the three checks. Its Kernel is 0.8.3 |
 | CIRISKernel `0.9.0` (`54c3d51`), 2026-12-22 | `study::door`: four refusals of a row. `study::read`: one signer's record for each `dimension` and `record`, as one head, ended, or no answer. The four families may be placed at self, a family, a room or the commons, and any registered key signs | 0.8.3 and 0.8.4 hold none of it. There `place` answers `FamilyUnknown` for a family its table lacks |
-| CIRISPersist branch `pin-63.4.0` (`cbd59f5`), not released | pins Kernel 0.9.0 and CIRISVerify 26.1.0 | its notes serve a blob's bytes for four families, and none is a study family. `schema::study` is unchanged. Still no producer and no read |
+| CIRISPersist `v63.4.0` (`9467cc96`), released on 2026-12-23. When this brief was first written it was the branch `pin-63.4.0` (`cbd59f5`) | pins Kernel 0.9.0 and CIRISVerify 26.1.0. Its own claim `CLM-study-rows` says the row check is not wired into the statement door, and that it waits for the Kernel to place the four families | `schema::study` is the same bytes as at `v63.3.0`, and nothing calls it, nor the Kernel's `study::door` and `study::read`. It presents a row as naming a blob only where the row is a file's or one of the two manifests'. Still no producer |
 | CIRISServer | the module seam is in the 0.7 line as in 0.5: `Adapter`, `AdapterContext`, `serve_with_adapter` | `main` is 0.5.255 on persist `v61.4.4`. The newest release, `v0.7.6`, pins `v63.2.1`. Branch `next/0.7.7` (`0cef7e4`) pins `v63.3.0`: the first server that carries the study checks, on a Kernel that does not place a study row |
 | CIRISStatus `a2048f2` | the pattern: a module in a crate of its own | it stands on server `v0.5.206`, where a row is a JSON envelope written by `emit_attestation_self`. From persist 62 that call answers `Unsupported`. A row is drafted, signed (`Engine::sign_draft`) and put through `Engine::put_edition2_statement` |
 | CIRISHolon branch `claude/laughing-heisenberg-jrdlp6` (`932ffe3b`) | `BUILD_MODE.md`, its first brief (`engine/kernel/briefs/CLOCK.md`), five results files | no new Study record. `study/forward` holds the 5,874 records copied here at `0aa4577b`, and two new folders of review notes. The water tiers are in its register, in `ciris/hsl/0` |
@@ -111,9 +113,10 @@ bar was set beforehand, and the guess made before the first run, hundreds of ref
   The Python reads half of a surrogate pair written as an escape, and CIRISPersist's refuses it.
 - **An integer of 310 digits stops CIRISPersist's checker with a panic.** The panic is in the `jsonschema` library
   (`keywords/type_.rs:497`, "Numbers always fit in u64/i64/f64 without arbitrary-precision"): `serde_json` is built with
-  `arbitrary_precision` and `jsonschema` without it. With 300 digits the record is taken. The Python reads both, as it reads
-  any integer of up to 4,300 digits. At `v63.3.0` nothing in CIRISPersist calls `check_record`, and this was not tried
-  inside CIRISPersist.
+  `arbitrary_precision` and `jsonschema` without it. With 309 digits, which still fit `f64`, the record is taken. The
+  Python reads both, as it reads any integer of up to 4,300 digits. At `v63.4.0` nothing in CIRISPersist calls
+  `check_record`, and this was not tried inside CIRISPersist. The library is asked the same question on the path of its
+  trace doors (`check_trace_format`). That was read and not tried.
 
 **Three faults in the Python store**, each tried on 2026-12-23 in a store made for it. None touches a store held: no record
 held is of these kinds.
@@ -144,14 +147,17 @@ Each is for the research lead to overrule.
 5. **Where the Python stops with an error, the crate refuses, and writes nothing.** The three faults of part 2:
    - `add` reads every file it is given before it writes one, and writes all of them or none;
    - a record that cannot be read, or does not fit the format, is refused by `add` and by `rows`;
-   - an entry of `records` that is not a file named for its record's id is refused.
-6. **Four more differences from the Python, on input no store holds.** In each the crate refuses.
+   - an entry of `records` that is not a file named for its record's id is refused. Four cases pin it: a file whose
+     name does not end in `.json`, a folder, a name that is no id, and two records each in the file named for the other.
+6. **Five more differences from the Python, on input no store holds.** In each the crate refuses.
    - Half of a surrogate pair written as an escape makes a file unreadable. The Python reads it. CIRISPersist's checker
      refuses it too.
    - More than 512 lists and objects open at once make a file unreadable. Python 3.13.18 reads 9,998 and calls the file
      `shape`. The file fails either way.
    - A line of `files.jsonl`, `rows.jsonl` or `waiting.jsonl` that uses a name twice is refused. The Python keeps the last.
-   - A file name that is not UTF-8 is refused.
+   - A line of those files, or an `also.json`, with a member of another kind than a store writes is refused: a `digest`
+     that is a number, an `evidence_refs` that is text. The Python goes on. Added on 2026-12-23, when the build met it.
+   - A file name that is not UTF-8 is refused, and so is an argument that is not. The Python reads both.
 7. **`rows` can write somewhere else** (`--to DIR`), so a gate reads a store without changing it. The Python writes in place.
 8. **The program ends with 2 for a command it does not know and 3 for a refusal.** The Python's store ends with 1 for both,
    the second with a traceback.
@@ -162,14 +168,16 @@ Each is for the research lead to overrule.
     in the harness and one loader under `fields/`. They move with their own briefs.
 11. **The build's result is written as Study records too**, in the field Method: one statement that the two programs write
     the same bytes, with the run as its ground. It is the register's statement of `BUILD_MODE.md`, in this format, and the
-    first rows the module of brief 2 would sign for Study itself.
+    first rows the module of brief 2 would sign for Study itself. It is `study.rows_in_rust`, in
+    `fields/method/study/store`. The lines of the gate and of the planted faults are kept beside it, under `runs/`, as the
+    two files it names. They are of the run on eleven stores, made before that store was there.
 
 ## 4. Build, precisely
 
 ### 4.1 The files
 
 ```
-rust/Cargo.toml             the workspace: study, gate, plants
+rust/Cargo.toml             the workspace: study, gate, gate/stand-in, plants
 rust/rust-toolchain.toml    1.97.0, as CIRISServer, CIRISPersist and CIRISStatus pin it. Edition 2021
 rust/study/                 the crate ciris-study: the library ciris_study and the program study
   src/lib.rs
@@ -179,11 +187,18 @@ rust/study/                 the crate ciris-study: the library ciris_study and t
   src/store.rs              the store (4.8)
   src/main.rs               the commands and the refusals (4.10, 4.11)
 rust/gate/                  the gate: a program of its own, with a JSON reader that is not the crate's
-rust/gate/persist/          CIRISPersist's checker file and schema, and where they came from (choice 9)
-rust/plants/                the planted faults
-rust/pins/                  the cases, and what the reference says of each
-harness/pin_rows.py         runs the reference: writes the cases' pins, and says what it makes of each store now
+rust/gate/persist/          CIRISPersist's checker file and schema, and FROM.md, which says where they came from (choice 9)
+rust/gate/stand-in/         a few lines in place of the one type that CIRISPersist's file names from CIRISVerify
+rust/plants/                the planted faults: the program, and the list
+rust/pins/                  cases.json, PINS_SHAPE.md and pins.sha256: the cases, and what the reference says of each
+harness/pin_rows.py         runs the reference: writes the pins, says what it makes of each store now, and times it
+harness/sweep_rows.py       asks both programs about a set of files made by rule: the second first measurement (part 6)
+fields/method/study/store/  the build's own statement, and the two runs it names (choice 11)
+design/briefs/ROWS_RESULTS.md   what was read, and what the build changed after it began
 ```
+
+The crate depends on `sha2` and `regex-lite`. The gate depends on the crate, on the stand-in, and on `serde_json` and
+`jsonschema` at the versions of CIRISPersist's lock file, with `sha2` and `hex`. The plants program depends on nothing.
 
 The schema is `format/study.schema.json`, read into the crate when it is built. There is one copy, the format's.
 
@@ -325,8 +340,10 @@ A store is a folder: `records/ID.json`, `files.jsonl`, optional `also.json`, and
 
 **Reading its parts.**
 
-- A `.jsonl` file is read a line at a time, a line ending at a line feed. An empty line is passed over. Every other line is
-  one value by 4.2. A file that is not there has no line.
+- A `.jsonl` file is read a line at a time. A line ends where Python's `str.splitlines` ends one: at a line feed, at a
+  carriage return, and at U+000B, U+000C, U+001C, U+001D, U+001E, U+0085, U+2028 and U+2029. An empty line is passed over.
+  Every other line is one value by 4.2. A file that is not there has no line. Neither has one the system will not say is
+  there, as for Python's `Path.exists`: a store given as the path of a file has no `files.jsonl`.
 - `files` is `files.jsonl`, kept by `digest` in the order first seen. A later line with the same digest replaces the earlier
   one's value and keeps its place.
 - `also` is the list in `also.json`. Each is a path from the store's folder, or, where it starts with `/`, a path as it is.
@@ -335,12 +352,18 @@ A store is a folder: `records/ID.json`, `files.jsonl`, optional `also.json`, and
   `files.jsonl`.
 - The records are the files of `records`, each under the id its name gives. `add` and `rows` read each one (4.2), and it
   must fit the schema and give that id as its `id`. `check` reads names and bytes only.
+- The rows and the waiting lines as they are found: every command reads each line of `rows.jsonl` and `waiting.jsonl`
+  (4.2). Only `check` uses them. It requires of a row its `payload.record`, and its `payload.evidence_refs` and its `cites`
+  as lists of text, and of a waiting line its `record` and its `why`. A row with no digest at all is refused where its
+  record is held: there the reference stops with an error of its own.
 
 **Adding.** For each folder given, in the order given, each entry directly in it whose name ends in `.json`, in the order
 of their names by code point: it must be a file; its bytes are read (4.2); the value must be an object whose `id` fits
 `$defs/id`; it must fit the schema; and a record already here under that id, or given earlier in this call, must have the
-same bytes. When every file has passed, `records` is made if it is not there, each file is written as `records/ID.json`, and
-the rows are made.
+same bytes. A folder that is not there has no entry. When every file has passed, the rows are made, with nothing written
+yet. Then `records` is made if it is not there, each file is written as `records/ID.json`, and the two files are written.
+So a refusal met while the rows are made leaves the store as it was. `add` may be given no folder: it then writes the rows
+again, and makes the store's folder and `records` where they are not there.
 
 **Making the rows.**
 
@@ -399,19 +422,24 @@ has a character outside `a` to `z`, `0` to `9` and `_ . : / -`. No rows makes a 
 
 ### 4.11 Refusals
 
-Each stops the command before anything is written, prints one line to standard error and ends with 3.
+Each stops the command, prints one line to standard error and ends with 3. But for the last, nothing has been written when
+it comes.
 
 | the line | when |
 |---|---|
-| `unreadable: NAME` | `add`: an entry given that is no file, or that 4.2 cannot read. `rows`: a record file of the store. Any command: a line of a `.jsonl` file or an `also.json` that cannot be read, or that lacks a member the command uses |
+| `unreadable: NAME` | `add`: an entry given that is no file, or that 4.2 cannot read. `add`, `rows`: a record file of the store. Any command: a `.jsonl` file that is not UTF-8, a line of one or an `also.json` that cannot be read, or one that lacks a member the command uses or has it in another kind |
 | `NAME has no proper id` | `add`: the value is no object, or its `id` does not fit `$defs/id` |
 | `does_not_fit: NAME` | `add`, `rows`: the value does not fit the schema |
 | `ID is already here and says something else: take the old one back first` | `add`: a record of that id is held, or was given earlier in the call, with other bytes |
-| `not_a_record_file: NAME` | any command: an entry of `records` that is not a file named for an id and `.json`. `rows`: a record file whose `id` is not its name's |
-| `not_a_store: PATH` | `rows`: the store's folder is not there. `check` reads such a store as empty, as the Python does, and `add` makes it |
-| `name_not_utf8: PATH` | any command: a file name that is not UTF-8 |
+| `not_a_record_file: NAME` | any command: an entry of `records` that is not a file named for an id and `.json`. `add`, `rows`: a record file whose `id` is not its name's |
+| `not_a_store: PATH` | `rows`: the store's path is no folder: nothing is there, or a file is. `check` reads such a store as empty, as the Python does, and `add` makes the folder where nothing is there |
+| `name_not_utf8: PATH` | any command: a file name that is not UTF-8, or an argument that is not |
+| `cannot_read: PATH: WORDS` | any command: the system would not read or write something that is there, such as a `files.jsonl` that is a folder. `WORDS` are the system's own, so a pin holds only how the line begins |
 
 `NAME` is the file's name for a file given to `add`, and its path inside the store for a file of the store.
+
+The eighth was added on 2026-12-23, when the build met it. A `cannot_read` met while files are being written can leave some
+of them written.
 
 ### 4.12 What the referee is
 
@@ -421,46 +449,68 @@ it equals the referee with no tolerance: bytes of files and bytes of printed lin
 
 `harness/pin_rows.py` runs the reference in two ways.
 
-- `pin_rows.py cases` writes `rust/pins/`: `cases/`, small folders and stores made from the 28 examples, one edit each;
-  `cases.json`, with the lines each command prints for each case, the digest of each file it writes and the number it ends
-  with; `PINS_SHAPE.md`, which says what each field is; and `pins.sha256`, the digests of `cases.json`, of the three
-  reference files and of every file under `cases/`. Every name of 4.6 is given by at least one case and withheld by at
-  least one. Every line of 4.2 and of checking, every step of 4.3 and of making the rows, and every refusal has a case.
-- `pin_rows.py stores` writes nothing in the repository. For each of the eleven stores it says what the reference makes of
-  it now: the digests of the two files, the lines `study.py check` prints for its records with its also stores, and the lines
-  `store.py check` prints.
+- `pin_rows.py cases` writes `rust/pins/`: `cases.json`, `PINS_SHAPE.md` and `pins.sha256`. A case is its steps: the files
+  to put in a new and empty folder, most of them made from the 28 examples with one edit each, and the commands to run
+  there. With each command comes what the reference did: the lines it printed, the digest of each file it wrote and the
+  number it ended with. No folder of cases is kept. `PINS_SHAPE.md` says what each member is. `pins.sha256` gives the
+  digests of the other two, of the three reference files and of the 28 examples. Every name of 4.6 is given by at least
+  one case and withheld by at least one. Every line of 4.2 and of checking, every step of 4.3 and of making the rows, and
+  every refusal has a case. The program holds itself to that, and stops where a name or a part has none. On 2026-12-23
+  there are 337 cases with 400 commands. An argument that is not UTF-8 is written as its bytes.
+- `pin_rows.py stores --to DIR` writes nothing in the repository. For each store it writes under `DIR` what
+  the reference makes of it now: the two files, the lines `study.py check` prints for its records with its also stores, and
+  the lines `store.py check` prints. The gate runs it, or reads a folder it wrote (`--reference DIR`).
+- `pin_rows.py time` gives the reference's time for F1.
+
+`pin_rows.py` never runs the program being held. `harness/sweep_rows.py` runs both, for F2.
 
 Where the reference ends with an error of its own, the pin says only that it did. For such a case the contract is 4.11: the
 crate's line, its 3, and nothing written.
 
 ## 5. Done when
 
-The gate is one program, `rust/gate`. It prints a line a test and a last line with the count. It is green twice, every line
-equal across the two runs but the cost's.
+The gate is one program, `rust/gate`: `gate [--root DIR] [--study PROGRAM] [--python PROGRAM] [--reference DIR] [--skip
+G1,G8]`. It prints a line a test, `green  G5  NAME` or `RED    G5  NAME: why`, and a last line with the count, and it ends
+with 1 where a test is red. A test of many parts is a line a part: G2, G3, G4 and G6 a line a store, and G5 a line a case.
+It is green twice, every line equal across the two runs but the cost's.
 
 | test | green when |
 |---|---|
 | G1 the pins are the reference's | `pin_rows.py cases`, run again, writes the committed `rust/pins/` byte for byte, and `pins.sha256` checks |
-| G2 the stores' rows | for each of the eleven stores, three things are the same bytes: what the reference makes now, the committed `rows.jsonl` and `waiting.jsonl`, and what `study store rows STORE --to DIR` writes |
+| G2 the stores' rows | for each store, three things are the same bytes: what the reference makes now, the committed `rows.jsonl` and `waiting.jsonl`, and what `study store rows STORE --to DIR` writes |
 | G3 the stores' answers | for each store, and for `format/examples`, `study check` prints the lines the reference prints now |
 | G4 the stores hold | for each store, `study store check` prints the lines the reference prints now, and nothing is wrong in any |
 | G5 the cases | for each case, each command prints the pinned lines, writes the pinned files and ends with the pinned number; or, where the reference ended with an error, refuses as 4.11 says |
 | G6 the gate's own count | read with the gate's own reader, for each store: the rows and the waiting lines together are its record files, one each; each row's first digest is the SHA-256 the gate takes of that record's bytes; every cited id has a row above it or in a store it stands on; each score is +1000000 or −1000000, and −1000000 exactly where the row has `checks` |
-| G7 the second opinion | CIRISPersist's `check_record`, compiled from the copy of choice 9, takes exactly the record files that this crate, reading each alone, neither calls unreadable nor ill-shaped nor fails on a rule both have; but for the files `cases.json` lists as known differences, which today are the two examples of part 2. The gate prints the count and each difference. The one type that file names from CIRISVerify is stood in for by a few lines that only its `check_row` reads |
+| G7 the second opinion | CIRISPersist's `check_record`, compiled from the copy of choice 9, takes exactly the record files that this crate, reading each alone, neither calls unreadable nor ill-shaped nor fails on a rule both have; but for the files `cases.json` lists as known differences, which today are the two examples of part 2. The gate prints the count and each difference. The one type that file names from CIRISVerify is stood in for by a few lines that only its `check_row` reads. Here, and nowhere else, the gate calls the crate as a library |
 | G8 the cost | part 6, F1 |
 
 **Planted faults.** One program, `rust/plants`. Each fault is an edit of the crate's text that matches exactly once, built into
-a copy of the crate, and read by the whole gate. A plant is caught when any test is red. A plant that nothing catches is a
-missing case, and a case is added until it is caught. At least one plant for each row of the tables of 4.6 (33), each line
-of 4.2 (7), each step of 4.3 (8), each step of making the rows (6), each line of checking (4) and each refusal (7): 65 at
-the least.
+a copy of the workspace, and read by the whole gate but G1, which does not read the crate, and G8, the cost. A plant is
+caught when any test is red. A plant that nothing catches is a missing case, and a case is added until it is caught. At
+least one plant for each row of the tables of 4.6 (33), each line of 4.2 (7), each step of 4.3 (8), each step of making the
+rows (6), each line of checking (4) and each refusal (8): 66 at the least. The program checks its own list first: every
+edit matches once, no name is used twice, and each of the 66 has a plant. After each plant it compares every store's two
+files with what they were, and stops if one has changed. On 2026-12-23 the list holds 255 plants.
+
+No plant is written for a clause that no input can show. With the schema as it is there are four: `oneOf` asked as "at
+least one"; a string's length counted in bytes; a number that is no integer inside a comparison's rule; and a line feed
+at the end of a string that a pattern is asked of, which the pattern's own `$` already refuses. A fifth was planted, missed
+and taken out: a folder's files sorted by the path the system gives, which the system compares part by part, as the crate
+does. And three kinds of fault
+are not planted because they could write into the repository's stores or never end: one that changes where `rows --to`
+writes, one that makes `store check` write, and a loop without its end.
 
 ## 6. First measurements
 
 | | the number nobody has read | estimate | bar, written before the run | if it is missed |
 |---|---|---|---|---|
-| F1 | the time for one process to make the rows of all eleven stores: the median of five processes, each alone, with nothing else of the session running. The Python's by the same protocol | under 2 s against about 22 s | a tenth of the Python's median, or less | the result is reported with where the time goes. The contract is not changed for speed |
-| F2 | how many files, of a set made by rule, the two programs answer differently. The set: each of the 28 examples under each single edit of a fixed list, and the files of 4.2 one by one. The list: each member removed; a member added to each object; each value exchanged for each of `null`, `true`, `0`, `1`, `-1`, `1.0`, `""`, `"x"`, `[]` and `{}`; each word of an `enum` exchanged for each other; a line feed added to each string | none but the two kinds choice 6 names | no difference outside those two kinds | each new kind is mended, or named in part 3 on the research lead's word, before the build ships |
+| F1 | the time to make the rows of all eleven stores: the median of five passes, each alone, with nothing else of the session running. A pass of the crate is the eleven commands `study store rows STORE --to DIR`, one after another. A pass of the Python is one process that makes the rows of all eleven and checks each store, as `store.py rows` does (`pin_rows.py time`) | under 2 s against about 22 s | a tenth of the Python's median, or less | the result is reported with where the time goes. The contract is not changed for speed |
+| F2 | how many files, of a set made by rule, the two programs answer differently. The set: each of the 28 examples under each single edit of a fixed list, and the files of 4.2 one by one. The list: each member removed; a member added to each object; each value exchanged for each of `null`, `true`, `0`, `1`, `-1`, `1.0`, `""`, `"x"`, `[]` and `{}`; each word of an `enum` exchanged for each other; a line feed added to each string | none but the first two kinds of choice 6: half of a pair, and the depth | no difference outside those two kinds | each new kind is mended, or named in part 3 on the research lead's word, before the build ships |
+
+`harness/sweep_rows.py` makes F2's set and asks both programs. An edited example is asked about twice: alone in a folder,
+and in a folder with the other 27 examples as they are. The files of 4.2 are the files of the pinned cases that cover a
+line of 4.2. Both numbers were read on 2026-12-23, and both bars were met: [`ROWS_RESULTS.md`](ROWS_RESULTS.md).
 
 ## 7. Tasks
 
@@ -473,6 +523,9 @@ the least.
 7. Ship in one batch: the results, with the finding first and what is not claimed last; the statement in the field Method
    (choice 11); the gate as a fourth test in `CLAUDE.md`, in the research lead's words. Then a push on the lead's word.
 
+Tasks 1 to 6 are done, and of 7 the results and the statement. The line in `CLAUDE.md` and the push wait for the research
+lead.
+
 ## The queue
 
 A brief each. None is written.
@@ -481,7 +534,7 @@ A brief each. None is written.
    and for each row, in the store's order, drafts the statement with the signer's name, the instant, the placement and the
    row ids of the rows it cites, has the node's key or its owner's sign it, puts it through the door, and keeps the record's
    bytes under it. It reads a signer's records back through the Kernel's `study::read`. Its first measurements, named now so
-   that they are on record before anything of it is written: whether the door of a node on CIRISPersist `pin-63.4.0` or
+   that they are on record before anything of it is written: whether the door of a node on CIRISPersist `v63.4.0` or
    later takes a row of `study:statement:v1` drafted from this crate's payload; whether that row reaches a second node of
    the same owner under the owner's replication; whether the record's bytes reach it. From reading, the first two are
    expected to pass, and the third to fail until CIRISPersist serves the bytes a study row cites.
@@ -491,10 +544,10 @@ A brief each. None is written.
 
 ## Asked of other repositories
 
-Nothing here is posted. Each is an issue to write on the research lead's word.
-
-- **CIRISPersist.** Take the schema, the rule names and a set of vectors from this repository at a named commit, or depend on
-  this crate, so that one text decides whether a record fits. Add a producer for the four families. Present held study rows to
-  the Kernel's `study::door` and `study::read`. Serve the bytes a study row cites, as Kernel 0.9.0's notes ask. And the panic
-  of part 2: build `jsonschema` with its `arbitrary-precision`, or refuse an over-long integer before the schema is asked.
-- **CIRISServer.** Nothing yet. The module needs a release on a CIRISPersist that does the four things above.
+- **CIRISPersist.** Three issues, opened on 2026-12-23 at the research lead's word, against `v63.4.0`.
+  - #1363: `jsonschema` is built without `arbitrary-precision`, and an integer too large for `f64` panics a type check.
+    It asks for the feature, or for a refusal of an over-long number before a schema is asked.
+  - #1364: three of the six additions have another form in this repository's schema. It asks CIRISPersist to take the
+    schema, the four rule names and the three rules from here at a named commit, or to depend on this crate.
+  - #1365: study rows on a node. The door, the bytes a row names, the read, and a producer.
+- **CIRISServer.** Nothing yet. The module needs a release on a CIRISPersist that does the four things of #1365.

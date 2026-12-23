@@ -1,0 +1,13 @@
+# Study's tools in Rust. design/briefs/ROWS.md is the brief this workspace is built to.
+[workspace]
+resolver = "2"
+members = ["study", "gate", "gate/stand-in", "plants"]
+
+[workspace.package]
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[profile.release]
+opt-level = 3
+debug = false

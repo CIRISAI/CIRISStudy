@@ -1,0 +1,19 @@
+[package]
+name = "ciris-study"
+version = "0.1.0"
+description = "Checks records of the Study format, ciris/study/0, and writes the row each one becomes"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "ciris_study"
+path = "src/lib.rs"
+
+[[bin]]
+name = "study"
+path = "src/main.rs"
+
+[dependencies]
+regex-lite = "0.1"
+sha2 = "0.10"

@@ -1,0 +1,74 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "study.rows_in_rust",
+  "author": "CIRISStudy build",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "method",
+  "found": "2026-12-23",
+  "says": "For each of eleven stores, the Rust program `study store rows` writes `rows.jsonl` and `waiting.jsonl` byte for byte as the Python `harness/store.py rows` does, and as the repository holds them: 15,648 rows and 2,298 waiting lines.",
+  "about": {
+    "what": "instrument",
+    "name": "the program `study` of the crate `ciris-study`, in `rust/study`"
+  },
+  "when": "The eleven stores under `fields/` on 2026-12-23, before this record's own store, holding 17,946 record files. `harness/store.py` and `format/study.py` as at CIRISStudy `e2bc0e7d`, run by Python 3.13.18. The crate built in release mode by Rust 1.97.0 on Linux x86-64.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2f94c69d71c4ee3351eb8f1d26a91f8d54c01f8915b3106a35ab8968a1d47778"
+        }
+      },
+      "how": "The lines of `rust/target/release/gate`, run with nothing skipped: 383 tests, all green. Each G2 line is one store, and is green where what the Python makes now, what the repository holds and what `study store rows` writes are the same bytes."
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e9ad505760a56a883d6bdfdc3b7e117707c1a664e89799bbeb1030f7a23e42d5"
+        }
+      },
+      "how": "The lines of `rust/target/release/plants`: 255 faults planted in the crate one at a time, each read by the gate without G1 and G8. Each turned a test red."
+    },
+    {
+      "role": "mentions",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISStudy",
+          "commit": "e2bc0e7d83536d26780b105d27d8d25ed41244f9",
+          "path": "harness/store.py"
+        }
+      }
+    }
+  ],
+  "wrong_if": "One of those stores for which the two programs, given the same files, write a `rows.jsonl` or a `waiting.jsonl` that differs in a byte.",
+  "numbers": [
+    {
+      "name": "stores for which the two programs write the same bytes",
+      "value": "11",
+      "unit": "stores",
+      "out_of": "11"
+    },
+    {
+      "name": "rows",
+      "value": "15648",
+      "unit": "rows"
+    },
+    {
+      "name": "waiting lines",
+      "value": "2298",
+      "unit": "lines"
+    },
+    {
+      "name": "planted faults that turned a test red",
+      "value": "255",
+      "unit": "faults",
+      "out_of": "255"
+    }
+  ]
+}

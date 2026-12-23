@@ -1,0 +1,23 @@
+[package]
+name = "study-gate"
+version = "0.1.0"
+description = "The gate of design/briefs/ROWS.md: holds the program study to the Python reference."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "gate"
+path = "src/main.rs"
+# The copy under persist/ brings CIRISPersist's own tests, written for CIRISVerify's type and not for the stand-in.
+test = false
+
+[dependencies]
+ciris-study = { path = "../study" }
+# The stand-in is used under the name the copied file asks for.
+ciris-verify-core = { package = "study-gate-stand-in", path = "stand-in" }
+# The versions of CIRISPersist's lock file at v63.3.0, and the features of its manifest.
+hex = "=0.4.3"
+jsonschema = { version = "=0.46.10", default-features = false }
+serde_json = { version = "=1.0.157", features = ["arbitrary_precision", "raw_value"] }
+sha2 = "=0.10.9"
