@@ -82,7 +82,9 @@ The entry does not say what a row's `sub` is.
 nothing asserted: [`node_trial/study_trial.rs`](node_trial/study_trial.rs). It was run at `v63.4.0` with thirteen
 probes, 240 lines, and at `v63.4.1` with four more, 274 lines. On the thirteen the two releases read the same: 25 lines
 differ, 5 in a time and 20 only in the id of a row that carries the clock or in a room's name, and two runs at one
-release differ by the same counts. No bar was set before it. What brief 1 wrote down beforehand is said after the table.
+release differ by the same counts. Two more probes were added when the build began and run at `9832cee6` only, the
+commit the server's branch pinned by then. No bar was set before it. What brief 1 wrote down beforehand is said after
+the table.
 
 | probe | what was done | what was read |
 |---|---|---|
@@ -103,6 +105,8 @@ release differ by the same counts. No bar was set before it. What brief 1 wrote 
 | p15 | where each held row is placed, and whether it is concluded | below, with the cost |
 | p16 | `seats::row_concluded`, the store's own word | for a row that waits on a row it cites, it answers with an error that names the row waited for, and not with false. Once the cited row is held it answers true for both |
 | p17 | six rows whose every input is fixed: three that name nothing, a link at −1 with two digests that cites the three, a row that follows and cites one, and a row that follows and cites nothing | the payload's bytes and the row's id for each. The door takes each, and two runs printed the same 15 lines. Made again from the words of 4.2 by Python with no CIRIS code, all six come out the same, bytes and ids ([`vectors.py`](node_trial/vectors.py)) |
+| p18 | rows of the acts, drafted member by member as a gate signs one by hand | CIRISPersist's own draft of a `withdraws` has four members: `refs` with `target`, `author`, `asserted_at` and `cohort_scope`. The same four by hand are taken and concluded, and so is a `recants`. **A `withdraws` that carries its own `record` is refused by the draft**: "`record` is not a member of this family's payload". A `supersedes` names the row it replaces under `target`, and under `prev` the draft refuses it. `load_row` gives what a row names under `prev`, `target` and `also:cites` |
+| p19 | a row put in a store that does not hold its signer's key record; and an engine whose signer has no ML-DSA half | the door answers `Pending`. `rows_by_family` lists the row, `load_row` gives `Unproven`, and `row_concluded` answers with an error. Once the key record is put, `load_row` gives a row and it is concluded. The engine with no ML-DSA half is made: `composite_signer` and `signer_identity` each answer with an error, its door takes a statement, and `owner_of` answers no owner |
 
 Of the ten rows the door seats in p05, the Kernel's `study::door` refuses eight by its text. The trial asked it of one.
 
@@ -172,7 +176,7 @@ takes the node's key, drafts, signs, puts and reads was compiled against it and 
 crate was compiled against it again. By 09:20 UTC it was at `d3c60c8d`, which pins CIRISPersist at `9832cee6`, one
 commit after `v63.4.1` that changes how a room is read and, by its changelog, no API, and CIRISEdge at `d6e1587c`, which
 was not read. Under the server's `src/` that head adds a layer that reads a small request body before a route runs, a
-feature's name and a private module. The trial was run once at `9832cee6` and its seventeen probes read the same
+feature's name and a private module. The trial was run at `9832cee6` and its seventeen probes read the same
 ([`at_9832cee6.txt`](node_trial/at_9832cee6.txt)). The crate of 74 lines was not compiled against `d3c60c8d`.
 
 **What is not known.**
@@ -476,10 +480,10 @@ is tried again the next time. A row's facts:
 | fact | from |
 |---|---|
 | id, signer, family, row type | the row as `load_row` presents it |
-| the rows it names, each with its role | its `refs` |
+| the rows it names, each with its role | its `refs`, as `load_row` gives them: `prev`, `target` and `also:cites` (p18). The rows it cites are those under `also:cites` |
 | act | the row type: `scores` is plain, and `supersedes`, `recants` and `withdraws` are themselves. Any other type: the wire is not in order |
 | `dimension` | the family and `:v1` |
-| `record` | the payload's `record`, where it is a text. Otherwise, for a `recants` or a `withdraws`, the payload's `record` of the row it names under `target`, where that row has an entry and its payload has one. Otherwise none |
+| `record` | the payload's `record`, where it is a text. Otherwise, for a `recants` or a `withdraws`, which CIRISPersist lets carry none (p18), the payload's `record` of the row it names under `target`, where that row has an entry and its payload has one. Otherwise none |
 | the wire is in order | the family is one of the four, and for a plain row or a `supersedes` the payload's `dimension` is the family and `:v1` |
 | score | the payload's `score` divided by 1,000,000 where that is exact, and otherwise 0. None where it is absent |
 | length of `record` | the bytes of `record`, or none where there is none |
@@ -612,7 +616,8 @@ into the node's home, and a script names them by paths from there. A call is one
 - a pass over lines written by hand, in place of the lines a named store makes;
 - an edit of a store: files written or removed, and then its two row files made again by `ciris-study`, or left as
   they were where the script says so;
-- a statement signed by hand with a named key and put through a node's door, for the rows the module never signs;
+- a statement signed by hand with a named key and put through a node's door, for the rows the module never signs. It
+  is drafted with `draft_row` from a payload the script gives member by member (p18), so its id can be made again;
 - what one node holds carried to another: its key records, and then every statement the first says the second may
   receive, in the order they were put;
 - what is held brought up to date;
@@ -633,7 +638,7 @@ into the node's home, and a script names them by paths from there. A call is one
 | twice | a record's id in two stores |
 | the configuration | no file; each of the eight words; each of the three left out; a path from the home; one folder under two names |
 | no key, no owner | a node with no composite key, and a node with no owner binding: each signs nothing |
-| ends and splits | a `withdraws` with an empty payload, one that carries its own `record`, a `recants` and a second head, each signed by hand: reported, and nothing signed |
+| ends and splits | a `withdraws` and a `recants`, each with its target alone, a `supersedes`, and a second head, each signed by hand: reported, and nothing signed but after the `supersedes`, which the next round follows |
 | unsettled | a row of the node's own, signed by hand, that waits on a row not held: its line is not signed again. Once that row is held, the line is unchanged |
 | gone | a record removed from its store: reported |
 | the Kernel's door | each of its four refusals, on a line written by hand; and a row the node's door seats and the Kernel refuses, signed by hand: held, and not read |
@@ -755,6 +760,6 @@ With no place in the order yet: the acts on a record, by the owner's word; and a
   0.7.7 line; `owner_gate::owner_caller` made public, for a route the owner alone can read; and `ciris_verify_core`
   re-exported beside `ciris_persist`, so that a module has one pin.
 - **CIRISConstitution and CIRISKernel.** Nothing is posted. Three questions the entry leaves open: what a study row's
-  `sub` is; how a signer shares a record more widely after its first row; and whether a `recants` or a `withdraws` of a
-  study row carries its own `dimension` and `record`, as each of the Kernel's ten such cases does, or its target alone,
-  as the one CIRISPersist drafted in the trial does.
+  `sub` is; how a signer shares a record more widely after its first row; and whether the caller is meant to give a
+  `recants` or a `withdraws` the record of its target. Each of the Kernel's ten such cases has a `dimension` and a
+  `record`, and CIRISPersist's draft refuses a `record` on one (p18), so the module takes it from the target.

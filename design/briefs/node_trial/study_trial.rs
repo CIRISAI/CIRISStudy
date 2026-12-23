@@ -4,7 +4,7 @@
 //! from fixed bytes and guard nothing. The helper `party` follows CIRISPersist's own `tests/ask_scoring.rs` and
 //! `tests/ask_claims.rs`, and the room follows its `tests/blobs_gather_rooms.rs`. The owner and its two nodes are made
 //! with `Engine::with_signer`, `register_self_federation_key`, `owner_binding_draft` and `submit_owner_binding`. The run
-//! at `v63.4.0` had the first thirteen probes. `p14` to `p17` were added for the runs at `v63.4.1`.
+//! at `v63.4.0` had the first thirteen probes. `p14` to `p17` were added for the runs at `v63.4.1`, and `p18` and `p19` after them.
 #![cfg(feature = "sqlite")]
 
 use ciris_keyring::MlDsa65SoftwareSigner;
@@ -1318,4 +1318,128 @@ async fn p17_vectors() {
     }
     println!("TRIAL vector: every row above has asserted_at {T0}, but the two that follow, which have {}", T0 + 1);
     println!("TRIAL vector: a digest is the SHA-256 of the bytes a, b, c, d1, d2, a2 or b2; d cites a, b and c");
+}
+
+/// The acts, drafted member by member with `draft_row`, as a gate makes a row by hand: what the door does with each,
+/// and how `load_row` presents it. First the engine's own draft of a withdrawal, for its payload.
+#[tokio::test(flavor = "multi_thread")]
+async fn p18_acts_by_hand() {
+    let p = party(43, "sqlite::memory:", &["user"]).await;
+    p.engine.put_edition2_statement(&p.record, None).await.expect("record");
+    let dir = p.engine.federation_directory();
+    let hexs = |b: &[u8]| b.iter().map(|x| format!("{x:02x}")).collect::<String>();
+    let mut ids: Vec<RowId> = vec![];
+    for (name, blob) in [("trial.hand.a", &b"ha"[..]), ("trial.hand.b", &b"hb"[..]), ("trial.hand.c", &b"hc"[..]), ("trial.hand.d", &b"hd"[..]), ("trial.hand.e", &b"he"[..]), ("trial.hand.f", &b"hf"[..])] {
+        let pl = payload(&good(name, blob), &p.pen.iss);
+        let d = draft_row(&p.pen.kid, &p.pen.iss, &p.pen.iss, "scores", "study:statement", &pl).expect("draft");
+        let st = p.engine.sign_draft(&d).await.expect("sign");
+        ids.push(RowId::of_statement(&st).expect("an id"));
+        p.engine.put_edition2_statement(&st, None).await.expect("put");
+    }
+    let base = |at: u64| vec![(t("asserted_at"), Value::Uint(at)), (t("author"), t(&p.pen.iss)), (t("cohort_scope"), t("self"))];
+    let with = |mut m: Vec<(Value, Value)>, more: Vec<(Value, Value)>| { m.extend(more); sorted_map(m) };
+    let refs = |role: &str, id: &RowId| (t("refs"), sorted_map(vec![(t(role), row_ref(&id.0))]));
+    let mut full = |record: &str, blob: &[u8]| {
+        let mut r = good(record, blob);
+        r.at = T0 + 5;
+        payload(&r, &p.pen.iss)
+    };
+    let own = vec![(t("record"), t("trial.hand.c")), (t("dimension"), t("study:statement:v1"))];
+    let mut cases: Vec<(String, &str, Value)> = vec![
+        ("a withdraws of b with its target alone".into(), "withdraws", with(base(T0 + 3), vec![refs("target", &ids[1])])),
+        ("a withdraws of c that carries its own record and dimension".into(), "withdraws", with(base(T0 + 3), [vec![refs("target", &ids[2])], own].concat())),
+        ("a recants of d with its target alone".into(), "recants", with(base(T0 + 3), vec![refs("target", &ids[3])])),
+    ];
+    for (role, n, name) in [("target", 4usize, "trial.hand.e"), ("prev", 5usize, "trial.hand.f")] {
+        let pl = full(name, b"again");
+        let Value::Map(mut m) = pl else { panic!("a map") };
+        m.push(refs(role, &ids[n]));
+        cases.push((format!("a supersedes that names its row under {role}"), "supersedes", sorted_map(m)));
+    }
+    // the engine's own draft of a withdrawal of a
+    let kid_hex = hex::encode(p.pen.kid);
+    match p.engine.statement_draft("withdraws", &serde_json::json!({}), &p.pen.iss, &kid_hex, &p.pen.iss, T0 + 3, Some(&ids[0].hex())).await {
+        Ok(d) => {
+            let st = p.engine.sign_draft(&d).await.expect("sign");
+            let id = RowId::of_statement(&st).expect("an id");
+            let out = p.engine.put_edition2_statement(&st, None).await.map(|o| format!("{o:?}")).map_err(|e| e.to_string());
+            println!("TRIAL by hand: the engine's own withdraws of a: the door: {:?}", out.map(|o| o.split(' ').next().unwrap_or("").to_string()));
+            if let Ok(Loaded::Row(r)) = load_row(dir.as_ref(), &id).await {
+                println!("TRIAL by hand: the engine's own withdraws of a: type {}, family {}, payload {}", r.row_type, r.family, r.payload.as_ref().map(|v| hexs(&ciris_verify_core::cde::encode(v))).unwrap_or_default());
+                println!("TRIAL by hand: the engine's own withdraws of a: names {} row(s), under {:?}", r.names.len(), r.refs.iter().map(|n| n.role.clone()).collect::<Vec<_>>());
+            }
+        }
+        Err(e) => println!("TRIAL by hand: the engine's own withdraws of a: the draft is refused: {e}"),
+    }
+    for (label, row_type, pl) in cases {
+        match draft_row(&p.pen.kid, &p.pen.iss, &p.pen.iss, row_type, "study:statement", &pl) {
+            Err(e) => println!("TRIAL by hand: {label}: the draft is refused: {e:?}"),
+            Ok(d) => {
+                let st = p.engine.sign_draft(&d).await.expect("sign");
+                let id = RowId::of_statement(&st).expect("an id");
+                let out = p.engine.put_edition2_statement(&st, None).await.map(|o| format!("{o:?}").split(' ').next().unwrap_or("").to_string()).map_err(|e| e.to_string());
+                println!("TRIAL by hand: {label}: the door: {out:?}; payload {} bytes", ciris_verify_core::cde::encode(&pl).len());
+                match load_row(dir.as_ref(), &id).await {
+                    Ok(Loaded::Row(r)) => println!("TRIAL by hand: {label}: held as type {}, names {} row(s), under {:?}; concluded: {:?}", r.row_type, r.names.len(), r.refs.iter().map(|n| n.role.clone()).collect::<Vec<_>>(), ciris_persist::ask::seats::row_concluded(dir.as_ref(), &id).await.map_err(|e| e.to_string())),
+                    Ok(_) => println!("TRIAL by hand: {label}: load_row gives no row"),
+                    Err(e) => println!("TRIAL by hand: {label}: load_row: {e}"),
+                }
+            }
+        }
+    }
+    // how a plain row's cites and prev are presented
+    let mut r = good("trial.hand.a", b"ha2");
+    r.prev = Some(ids[0].0);
+    r.cites = vec![ids[1].0, ids[2].0];
+    r.at = T0 + 6;
+    let pl = payload(&r, &p.pen.iss);
+    let d = draft_row(&p.pen.kid, &p.pen.iss, &p.pen.iss, "scores", "study:statement", &pl).expect("draft");
+    let st = p.engine.sign_draft(&d).await.expect("sign");
+    let id = RowId::of_statement(&st).expect("an id");
+    let out = p.engine.put_edition2_statement(&st, None).await.map(|o| format!("{o:?}").split(' ').next().unwrap_or("").to_string()).map_err(|e| e.to_string());
+    if let Ok(Loaded::Row(r)) = load_row(dir.as_ref(), &id).await {
+        println!("TRIAL by hand: a plain row that follows a and cites b and c: the door: {out:?}; names {} row(s), under {:?}", r.names.len(), r.refs.iter().map(|n| n.role.clone()).collect::<Vec<_>>());
+    }
+}
+
+/// What a store lists of a row whose signer's key record it does not hold, and what an engine with no ML-DSA half does.
+#[tokio::test(flavor = "multi_thread")]
+async fn p19_listed_and_classical() {
+    let a = with_record(45, &["user"]).await;
+    let b = with_record(46, &["user"]).await;
+    let pl = payload(&good("trial.listed.a", b"la"), &a.pen.iss);
+    let d = draft_row(&a.pen.kid, &a.pen.iss, &a.pen.iss, "scores", "study:statement", &pl).expect("draft");
+    let st = a.engine.sign_draft(&d).await.expect("sign");
+    let id = RowId::of_statement(&st).expect("an id");
+    let out = b.engine.put_edition2_statement(&st, None).await.map(|o| format!("{o:?}").split(' ').next().unwrap_or("").to_string()).map_err(|e| e.to_string());
+    let dir = b.engine.federation_directory();
+    let listed = rows_by_family(dir.as_ref(), "study:statement").await.map(|v| v.contains(&id)).map_err(|e| e.to_string());
+    let loaded = match load_row(dir.as_ref(), &id).await {
+        Ok(Loaded::Row(_)) => "a row".to_string(),
+        Ok(other) => format!("{other:?}").split(' ').next().unwrap_or("").to_string(),
+        Err(e) => format!("error: {e}"),
+    };
+    println!("TRIAL listed: a row whose signer's key record is not held: the door: {out:?}; rows_by_family lists it: {listed:?}; load_row: {loaded}");
+    println!("TRIAL listed: the same row: placement_of: {:?}; row_concluded: {:?}", placement_of(dir.as_ref(), &id).await.map(|p| format!("{p:?}").split(' ').next().unwrap_or("").to_string()).map_err(|e| e.to_string()), ciris_persist::ask::seats::row_concluded(dir.as_ref(), &id).await.map_err(|e| e.to_string().chars().take(60).collect::<String>()));
+    let rec = b.engine.put_edition2_statement(&a.record, None).await.map(|o| format!("{o:?}").split(' ').next().unwrap_or("").to_string()).map_err(|e| e.to_string());
+    let loaded = match load_row(dir.as_ref(), &id).await {
+        Ok(Loaded::Row(_)) => "a row".to_string(),
+        Ok(other) => format!("{other:?}").split(' ').next().unwrap_or("").to_string(),
+        Err(e) => format!("error: {e}"),
+    };
+    println!("TRIAL listed: then the key record is put: {rec:?}; load_row: {loaded}; row_concluded: {:?}", ciris_persist::ask::seats::row_concluded(dir.as_ref(), &id).await.map_err(|e| e.to_string().chars().take(60).collect::<String>()));
+
+    // an engine whose signer has no ML-DSA half
+    let classical = Arc::new(LocalSigner::from_parts(SigningKey::from_bytes(&[47u8; 32]), "study-trial-47".to_string(), None, None));
+    match Engine::with_signer_pre_genesis(classical.clone(), "sqlite::memory:").await {
+        Err(e) => println!("TRIAL classical: the engine is refused: {e}"),
+        Ok(e) => {
+            println!("TRIAL classical: the engine is made; composite_signer: {:?}", e.composite_signer("study").map(|_| "a signer").map_err(|x| x.to_string()));
+            println!("TRIAL classical: signer_identity: {:?}", signer_identity(&classical).await.map(|(_, iss)| iss.len()).map_err(|x| x.to_string()));
+            let dir = e.federation_directory();
+            println!("TRIAL classical: rows_by_family: {:?}", rows_by_family(dir.as_ref(), "study:statement").await.map(|v| v.len()).map_err(|x| x.to_string()));
+            println!("TRIAL classical: the door takes another's row: {:?}", e.put_edition2_statement(&a.record, None).await.map(|o| format!("{o:?}").split(' ').next().unwrap_or("").to_string()).map_err(|x| x.to_string()));
+            println!("TRIAL classical: owner_of its own federation id: {:?}", ciris_persist::ask::accord_root::owner_of(dir.as_ref(), &classical.federation_id().await, ciris_persist::ask::seats::Reader::Everyone).await.map(|o| format!("{o:?}").chars().take(40).collect::<String>()).map_err(|x| x.to_string()));
+        }
+    }
 }

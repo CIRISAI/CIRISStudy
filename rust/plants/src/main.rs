@@ -106,7 +106,8 @@ const PARTS: [&str; 66] = [
 ];
 
 /// Parts of the brief that it asks no plant for, and that have some here.
-const OTHER_PARTS: [&str; 7] = ["4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "4.10"];
+/// `made` is `Store::made`, which brief 2 added (`design/briefs/NODE.md`, 4.1).
+const OTHER_PARTS: [&str; 8] = ["4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "4.10", "made"];
 const SOURCES: [&str; 6] = ["lib.rs", "json.rs", "schema.rs", "check.rs", "store.rs", "main.rs"];
 const USAGE: &str = "plants [--root DIR] [--work DIR] [--jobs N] [--python PROGRAM] [--only NAME,NAME]";
 

@@ -10,7 +10,7 @@ Python does: 15,648 rows and 2,298 waiting lines, from 17,946 record files.
 - The gate's 383 tests were green on two runs on eleven stores, every line the same across the two but the cost's. With
   the build's own statement in a twelfth store and two more cases there are 389, green on two more runs.
 - On 337 pinned cases with 400 commands the program prints, writes and ends as the pins ask.
-- 255 of 255 planted faults turned a test red.
+- 255 of 255 planted faults turned a test red. With the one function brief 2 added, 258 of 258.
 - Making the rows took the program 1.03 to 1.37 s where the Python took 23.0 to 28.1 s: one part in 19.7 to 25.5, over six
   readings. The bar was a tenth.
 - Of 11,494 files made by rule, the two programs answer 4 differently. Each of the 4 is a difference the brief names. The bar
@@ -34,6 +34,10 @@ at `e2bc0e7d`.
 | `rust/target/release/gate`, twice, on twelve stores and 335 cases | `387 tests: 387 green, 0 red` |
 | `rust/target/release/gate`, twice, on twelve stores and 337 cases: the tree as committed | `389 tests: 389 green, 0 red` |
 | `python3 format/test.py`, `python3 harness/test_store.py`, `harness/.venv/bin/python harness/test.py` | `everything passed`, three times: 64, 23 and 270 checks |
+| with `Store::made` added, on 2026-12-23: `cargo fmt --check`, `cargo clippy --release --all-targets`, `cargo test --release` | no difference, no warning, 11 tests pass |
+| the same tree: `rust/target/release/gate`, twice | `389 tests: 389 green, 0 red` |
+| the same tree: `rust/target/release/plants --jobs 3` | `258 plants: 258 caught, 0 missed, 0 that do not build` |
+| the same tree: the three tests | `everything passed`, three times |
 
 The runs are in the order they were made. Each pair of runs of the gate printed the same lines but the cost's. The gate
 takes about three minutes, and the planted faults under twenty with four at a time.
@@ -71,7 +75,8 @@ of the brief:
 ## Planted faults
 
 255 faults, each an edit of the crate's text that matches exactly once, built into a copy of the workspace and read by the
-gate without G1 and G8.
+gate without G1 and G8. The table is of those 255. The three added with `Store::made` (item 11 below) are of that
+function alone.
 
 | part of the brief | plants |
 |---|---|
@@ -168,6 +173,9 @@ What the build learned:
    crate's text was not changed after the first full run.
 10. **CIRISPersist `v63.4.0` was released while the build ran.** The copy of its checker is of `v63.3.0`. Both copied files
     are the same bytes at `v63.4.0`.
+11. **One function was added for brief 2 on 2026-12-23**: `Store::made`, which gives the text of the two row files and
+    writes nothing ([`NODE.md`](NODE.md), 4.1). `make` now writes exactly what `made` gives, so the gate's tests of the
+    row files hold both. Three planted faults were added for it, 258 in all, and each was caught.
 
 ## The statement
 

@@ -5,12 +5,12 @@ is the measured part of the basis of [`../NODE.md`](../NODE.md). It is no part o
 
 | file | what |
 |---|---|
-| `study_trial.rs` | the trial: 17 probes. Nothing is asserted. Every finding is a line that starts with `TRIAL` |
+| `study_trial.rs` | the trial: 19 probes. Nothing is asserted. Every finding is a line that starts with `TRIAL` |
 | `at_v63.4.0.txt` | the 240 lines one run printed at CIRISPersist `v63.4.0`: the first 13 probes, 2,000 rows in the cost probe |
 | `at_v63.4.0_15649.txt` | the 6 lines of the cost probe alone at `v63.4.0`, with as many rows as the stores hold |
 | `at_v63.4.1.txt` | the 274 lines one run printed at `v63.4.1`: all 17 probes, 2,000 rows in the two cost probes |
 | `at_v63.4.1_15649.txt` | the 7 lines of the two cost probes alone at `v63.4.1`, with as many rows as the stores hold |
-| `at_9832cee6.txt` | the 274 lines one run printed at CIRISPersist `9832cee6`, one commit after `v63.4.1`: all 17 probes |
+| `at_9832cee6.txt` | the 296 lines one run printed at CIRISPersist `9832cee6`, one commit after `v63.4.1`: all 19 probes |
 | `vectors.py` | 50 lines of Python with no CIRIS code: it makes the six rows of `p17` again from the words of the brief's 4.2 |
 | `seam.rs` | 74 lines that were compiled and never run: a crate outside CIRISServer that implements its `Adapter` |
 
@@ -40,6 +40,9 @@ The file grew twice, each time at its end, and nothing above the new probes chan
   bytes of a row that cites or follows. It prints the payload bytes and the row id of six rows whose every input is
   fixed. The whole file was then built again at `v63.4.1` and run twice, and the 274 lines kept are the first of those
   runs.
+- `p18` and `p19` were added when the build began: how a gate can sign a `withdraws`, a `recants` and a `supersedes` by
+  hand, and what a store lists of a row whose signer's key record it does not hold. They were run at `9832cee6` only,
+  and their 22 lines are the last of that file.
 
 The files with 15,649 rows are the same program run with `TRIAL_ROWS=15649` and the cost probes named after the
 options: `p09` at `v63.4.0`, and `p09` and `p15` at `v63.4.1`, with the file of 16 probes. Each time, the store file was
@@ -58,8 +61,9 @@ lines of the file of 16 probes and the first 259 kept now, it is the same again.
 
 By 09:20 UTC the same day CIRISServer's branch pinned CIRISPersist at `9832cee69316f9aa9a4b51216bab81a91e729517`, one
 commit after `v63.4.1`, which its changelog calls 63.4.2: it changes how `ask::audience` reads a room, and says "no
-change to the API". The file was built there and run once. Against the run kept at `v63.4.1`, 26 lines differ: 6 in a
-time, and the same 20 in an id or a room's name. So the seventeen probes read the same there.
+change to the API". The file was built there and run, and the run kept is the one with all 19 probes. Against the run
+kept at `v63.4.1`, 25 of its first 274 lines differ: 5 in a time, and the same 20 in an id or a room's name. So the
+seventeen probes read the same there.
 
 The times at 15,649 rows are one run at each release. Each of the 14 is higher at `v63.4.0`, by 5% to 27%. That is one
 run on a shared machine and no finding.

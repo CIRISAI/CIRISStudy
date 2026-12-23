@@ -289,22 +289,37 @@ impl Store {
 
     /// Write `rows.jsonl` and `waiting.jsonl` again from what is there: in the store, or in `to`.
     pub fn make(&mut self, schema: &Schema, to: Option<&str>) -> Result<(), Refusal> {
+        let (rows, waiting) = self.made(schema)?;
+        self.put(&rows, &waiting, to)
+    }
+
+    /// The text `make` writes to `rows.jsonl` and to `waiting.jsonl`, in that order, and nothing written. After it,
+    /// `check` reads the rows made, as it does after `make`. `design/briefs/NODE.md`, 4.1.
+    pub fn made(&mut self, schema: &Schema) -> Result<(String, String), Refusal> {
         if !Path::new(&self.given).is_dir() {
             return Err(Refusal(format!("not_a_store: {}", self.given)));
         }
-        let made = self.plan(schema)?;
-        self.write(made, to)
+        let Made { rows, waiting, rows_text, waiting_text } = self.plan(schema)?;
+        self.rows = rows;
+        self.waiting = waiting;
+        Ok((rows_text, waiting_text))
     }
 
     fn write(&mut self, made: Made, to: Option<&str>) -> Result<(), Refusal> {
+        self.put(&made.rows_text, &made.waiting_text, to)?;
+        self.rows = made.rows;
+        self.waiting = made.waiting;
+        Ok(())
+    }
+
+    /// The two files, written in the store or in `to`.
+    fn put(&self, rows: &str, waiting: &str, to: Option<&str>) -> Result<(), Refusal> {
         let dir = PathBuf::from(to.unwrap_or(&self.given));
         std::fs::create_dir_all(&dir).map_err(|e| cannot_read(&dir, e))?;
-        for (name, text) in [("rows.jsonl", &made.rows_text), ("waiting.jsonl", &made.waiting_text)] {
+        for (name, text) in [("rows.jsonl", rows), ("waiting.jsonl", waiting)] {
             let at = dir.join(name);
             std::fs::write(&at, text).map_err(|e| cannot_read(&at, e))?;
         }
-        self.rows = made.rows;
-        self.waiting = made.waiting;
         Ok(())
     }
 
