@@ -6,6 +6,12 @@ It was built on CIRISServer's commit `d3c60c8d`, and moved the same day to the t
 build ran. Every number is of the commit unless it is said to be of the tag. The part "On the tag `v0.7.7`" says what
 the tag gave.
 
+**Found after the build, on 2026-12-23: a row's `sub` is wrong.** CIRISConstitution's table of a study row's payload
+(CC 2.6.1.4) says "The CWT sub is the record's id as text". The brief read the entry, which does not say it, and
+missed the table. So every row the module signed has the signer as `sub`, and a row's id is taken over `sub`. No
+such row left a test machine. The part "Found after the build" says what this touches. The mend is not in this
+commit.
+
 ## The finding
 
 The crate `ciris-study-node` is a module of CIRISServer. A node started with it signs a store's rows as CEG statements
@@ -347,6 +353,33 @@ ended with 0 whatever it found, and only its lines said so. Tried both ways: a r
 by `claim-remote` with a limit of 20 s ended with 1. The kept run was made before the change, and the change touches
 no line it prints.
 
+## Found after the build: a row's `sub`
+
+Found on 2026-12-23, while the originals were read again for the posts below.
+
+- **What the Constitution says.** CC 2.6.1.4, "A study statement: the payload of a `study:statement` row", says of
+  `author`: "The signer, under its own name. The CWT sub is the record's id as text." The tables of the other three
+  families say the same. The lines are in `5134916d`, the commit that published the entry, and are unchanged on
+  `rc24` at `38b1742`. The entry itself, CC 3.1.12, does not say what `sub` is, and CIRISConstitution's family model
+  lists `subject_rule` for the four families as a gap.
+- **What the brief did.** Its part 2 says "The entry does not say what a row's `sub` is", which is so. Choice 1 then
+  made `sub` the signer, as CIRISPersist's producer of a content row does. The table was not read. That is this
+  build's error.
+- **What it touches.** The module gives `draft_row` the signer as `sub`, in one place. A row's id is the digest of
+  `["CEG-row/2", type, family, sub, author, payload]`, so every row id the module made is another than a producer
+  that follows the table would make. The referee was written from the same brief and makes the same ids, so the gate
+  is green on it. This is the case named under "What is not claimed": a wrong reading that both took from the brief.
+  The 41 scripts and the six fixed rows of the trial hold those ids.
+- **What it does not touch.** The counts: which rows are signed, held back, concluded and read, and what reached a
+  second node. The statement `study.rows_on_a_node` says nothing of `sub` and is left as it is.
+- **What was tried.** In a copy outside the repository, the one argument was changed to the record's id and the
+  gate's script `three` was run. CIRISPersist's door at `v63.4.2` took and seated all three rows, under other ids, and
+  the read gave one head for each. So the door seats a study row with either `sub`.
+- **No row was published.** Every row was signed in a home made for a test, on loopback, in a network namespace with
+  no way out.
+- **The mend is not in this commit.** It is the module's argument, the brief's choice 1 and part 4.2, the referee by
+  its own author, new fixed rows and pins, and then the gate, the planted faults and the measurements again.
+
 ## The statement
 
 `study.rows_on_a_node`, in `fields/method/study/store`, is the build's result in the format's own terms (choice 18 of
@@ -371,60 +404,39 @@ checkout's own `target/`.
 
 ## Asked of other repositories
 
-Nothing was posted anywhere by this build.
+Posted on 2026-12-23, by the research lead's word, after the originals were read again.
 
-- **CIRISPersist.** #1363 is closed, by `v63.4.1`. #1364 and #1365 are open, with no answer on 2026-12-23. The trial
-  answers one line of #1365, which said that whether the door takes a study row was not tried: it does. Posting that
-  there waits for the research lead.
-- **CIRISServer.** The draft below, for what F1 found. The brief also wanted a release of the 0.7.7 line, and the tag
-  came while the build ran. Two smaller things would still make the module smaller or let it reach further:
-  `owner_gate::owner_caller` made public, for a route the owner alone can read; and `ciris_verify_core` re-exported
-  beside `ciris_persist`, so that a module has one pin.
-- **CIRISConstitution and CIRISKernel.** Three questions the entry leaves open, as in the brief: what a study row's
-  `sub` is; how a signer shares a record more widely after its first row; and whether the caller is meant to give a
-  `recants` or a `withdraws` the record of its target.
+| where | what |
+|---|---|
+| CIRISConstitution [#296](https://github.com/CIRISAI/CIRISConstitution/issues/296), a new issue | two questions on CC 3.1.12 and two notes. A record signed at one scope cannot be placed more widely by a row that follows it. Does a `recants` or a `withdraws` carry a `record` of its own? `sub` is said in the table and not in the entry. The list of where CIRISPersist differs has no line for the four families |
+| CIRISPersist [#1365](https://github.com/CIRISAI/CIRISPersist/issues/1365#issuecomment-8007880651), a comment | what was measured for each of that issue's four items: the door takes a study row and does not ask the Kernel's door, it seats a row with either `sub`, an ending row has no `record`, a store takes no bytes for a row at `self`, and what the read costs. With them, what travelled over a link |
+| CIRISServer [#678](https://github.com/CIRISAI/CIRISServer/issues/678#issuecomment-8007881119), a comment | what F1 found by `claim-remote`, at `v0.7.7` |
+| CIRISServer [#1105](https://github.com/CIRISAI/CIRISServer/issues/1105), a new issue | the owner gate is private to the crate, and `ciris_verify_core` is not re-exported |
 
-**The draft for CIRISServer. Not posted.**
+What changed between the drafts and the posts:
 
-> **After `claim-remote`, nothing replicates to the claimed node, and the claiming node holds its owner binding "not
-> seated"**
->
-> At `v0.7.7` (`213aa37c`), and first at `d3c60c8d`, three commits before it. Two processes on loopback, software
-> keys, each in a new home. Node A is started with `--bootstrap none`, an owner's key is made in its home with
-> `identity create`, and the owner claims A with `claim`. Node B is started with `--bootstrap` naming A. Then `POST /v1/setup/claim-remote` on A, with the owner's session,
-> B's node code and claim PIN, `cohort_scope` `self` and B's `target_url`.
->
-> A answers 200 with `local_directory_updated: false`, and logs:
->
-> - `WARN ciris_server::auth::ownership: owner binding held, not seated row=… reason=waits_on_node_voice lacks=[B's key]`
-> - `WARN ciris_server::claim_remote: claim-remote: local owner-binding persist FAILED (non-fatal) … error=auth.claim.waits_on_node_voice`
-> - `INFO ciris_server::claim_remote: claim-remote: added target RNS seed to net.bootstrap_peers (mesh-reachable next boot) addr=127.0.0.1:4242`
->
-> B logs `owner binding held with both statements (owner's and node's)`, for a row with another id than A's.
->
-> Each node's `/v1/mesh/node` then shows one route in force. A holds 119 `scores` rows at `self` under its own key. After
-> 300 s B holds none of them. B's mesh was listening on port 24300, and not on 4242. Neither log has a line about a
-> row sent or received, and nor has a log of a run where the rows do arrive.
->
-> With two nodes started the same way and joined by `POST /v1/self/add-device`, `POST /v1/setup/add-device` and the
-> owner's confirm, as `tests/add_device_v62.rs` does, B holds and concludes all 119 within 25 s. In that run A logs `add-device: the
-> person's voice of the device occurrence is written; the device's voice is awaited`, then `add-device: SEATED — the
-> device is a live device of the person`, and B logs `add-device: this node is now the person's`. After
-> `claim-remote` the only device occurrence in either log is the one A wrote when its owner claimed it.
->
-> Read in the source, which is the same at both, and not known to be the cause: `compose::kick_replication` returns
-> false with the comment "0.6 rev1: no replication runtime, so there is no round to kick". The comment in the `claim-remote`
-> handler still says the device is linked at once through `replication_reconcile::own_device_peers`, and there is no
-> `src/replication_reconcile.rs`.
->
-> Is `claim-remote` meant to link the owner's two nodes at 0.7.7, or is pairing the one way to add a device?
+- **CIRISServer already had the issue.** #678, open since 2026-09-25, says in its second item that `claim-remote`
+  creates no replication link. The draft that stood here was posted there as a comment, with the lines measured at
+  `v0.7.7`, and not as a new issue. The handler's own comment at the tag names #678 and says the device is linked at
+  once. The draft is in this file at commit `46b8970e`.
+- **Two of the three questions for CIRISConstitution and CIRISKernel changed.** What a study row's `sub` is was no
+  open question: the Constitution says it, and this build missed it. The question about a `recants` or a `withdraws`
+  became sharper. CIRISKernel's fixture has an ending row whose `record` is not its target's, so the Kernel reads the
+  act's own `record`, and CIRISPersist's draft refuses one.
+- **Nothing was posted on CIRISKernel.** Its read and its cases agree with the entry. The questions are for the
+  Constitution and for the store.
+- **CIRISPersist.** #1363 is closed, by `v63.4.1`. #1364 and #1365 were open, with no answer, when the comment was
+  posted.
+
+Each post says what is weak in it, and says that the rows this build signed have the wrong `sub`. None names a
+person.
 
 ## What waits for the research lead
 
-- A push. Everything here is committed locally and nothing is pushed.
+- Given on 2026-12-23: the lead's word to push this branch, to merge it into `main`, and to open the issues above.
+- The mend of a row's `sub`, set out above. It changes choice 1 of the brief.
 - The brief's 19 choices, each for the lead to overrule. The first decides the most: the node's key signs a row, and
   not a person's.
-- Whether the draft above is posted on CIRISServer, and whether the trial's line is posted on CIRISPersist #1365.
 - Placing a store of this repository at `federation`. That publishes it, and none was placed there.
 - Lines for `CLAUDE.md`: build mode, the two Rust workspaces, the two gates as tests. Those words are the lead's.
 - Lines for `CREDITS.md`: the copy of CIRISKernel's 35 cases under `rust/node/referee/tests/fixtures/`, and
@@ -443,6 +455,8 @@ Nothing was posted anywhere by this build.
 - **A record's words do not travel.** A second node holds the row and its digests, and not the record's file.
 - **A node signs, and not a person.** A row says its signer ran the checks. Whether that is the signer wanted is
   choice 1.
+- **That a row is as the Constitution's grammar gives it.** Its `sub` is the signer, and the table says the
+  record's id.
 - **3,494 rows are not signed**, for want of 802 files that no store holds. Gathering them is brief 3.
 - **The referee is not independent of the brief.** It and the module were written from the same words, and both take a
   store's lines from the crate of brief 1. A wrong reading that both took from the brief is green. Four of the

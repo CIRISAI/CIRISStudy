@@ -79,6 +79,10 @@ the node's home: the report, the read, and the list of files wanted.
 
 The entry does not say what a row's `sub` is.
 
+Found on 2026-12-23, after the build: the grammar does. CC 2.6.1.4's table of a study row's payload says "The CWT sub
+is the record's id as text", in the same commit as the entry. This brief did not read that table. Choice 1 and part
+4.2 give `sub` as the signer, and by that table they are wrong. The results say what it touches.
+
 **The trial.** One test file, run inside a checkout of CIRISPersist with SQLite, test keys made from fixed bytes, and
 nothing asserted: [`node_trial/study_trial.rs`](node_trial/study_trial.rs). It was run at `v63.4.0` with thirteen
 probes, 240 lines, and at `v63.4.1` with four more, 274 lines. On the thirteen the two releases read the same: 25 lines
@@ -197,7 +201,8 @@ Each is for the research lead to overrule. The first six decide what the build i
 1. **The node's key signs, and the row's `sub` is the signer.** A row says that its signer ran the checks, and it is the
    node that runs them. The module holds no person's key and asks for none. CIRISPersist's own producer of a content row
    gives `sub` as the author, and the trial did the same. A row a person signs in their own client, drafted by the node,
-   is a later brief.
+   is a later brief. Found wrong on `sub` on 2026-12-23: CC 2.6.1.4 gives a study row's `sub` as the record's id.
+   That the node's key signs is not touched by it.
 2. **The node signs only where it has an owner.** The entry says a node's key signs under its owner binding. The door
    seats a row from a node with none (p03), so the module asks `owner_of` first (p14), as CIRISServer's own code does,
    and signs nothing where it answers no owner.
@@ -329,7 +334,7 @@ gives for the engine's composite signer. `draft_row` of CIRISPersist is given:
 |---|---|
 | `kid` | the key's thumbprint |
 | `iss` | the node's identity reference: `urn:ietf:params:oauth:ckt:sha-256:` and 43 characters |
-| `sub` | the same text as `iss` |
+| `sub` | the same text as `iss`. Wrong, found on 2026-12-23: CC 2.6.1.4 says the record's id as text |
 | row type | `scores` |
 | family | the line's `payload.dimension` without the `:v1` it ends with, or as it is where it does not end so |
 | payload | the map below |
@@ -946,17 +951,20 @@ With no place in the order yet: the acts on a record, by the owner's word; and a
 
 ## Asked of other repositories
 
+Posted on 2026-12-23, by the research lead's word: CIRISConstitution #296, a comment on CIRISPersist #1365, a comment
+on CIRISServer #678, and CIRISServer #1105. [`NODE_RESULTS.md`](NODE_RESULTS.md), "Asked of other repositories", says
+what each holds and what changed between the drafts and the posts.
+
 - **CIRISPersist.** Of the three issues of brief 1, #1363 was closed on 2026-12-23 by `v63.4.1`, which answers a number
-  too large for a float and no longer stops. #1364 and #1365 are open, with no answer. The trial answers one line of
-  #1365, which said that whether the door takes a study row was not tried: it does, it does not ask the Kernel's door,
-  and at `self` it takes no bytes for the row. Posting that there waits for the research lead.
-- **CIRISServer.** Nothing is posted. An issue is drafted in the results for what F1 found: after `claim-remote` the
-  claiming node holds the second node's owner binding as not seated, and no row reaches the second node. Whether it is
-  posted waits for the research lead. Three things would make the module smaller or reach further: a release of the
-  0.7.7 line; `owner_gate::owner_caller` made public, for a route the owner alone can read; and `ciris_verify_core`
-  re-exported beside `ciris_persist`, so that a module has one pin. The first came while the build ran: the tag
-  `v0.7.7` names `213aa37c`, three commits past the commit built on.
-- **CIRISConstitution and CIRISKernel.** Nothing is posted. Three questions the entry leaves open: what a study row's
-  `sub` is; how a signer shares a record more widely after its first row; and whether the caller is meant to give a
-  `recants` or a `withdraws` the record of its target. Each of the Kernel's ten such cases has a `dimension` and a
-  `record`, and CIRISPersist's draft refuses a `record` on one (p18), so the module takes it from the target.
+  too large for a float and no longer stops. #1364 and #1365 are open. The comment on #1365 gives what the trial and
+  the module measured for each of its four items.
+- **CIRISServer.** What F1 found by `claim-remote` was already an open issue, #678, and went there as a comment. #1105
+  asks for two things that would make the module smaller or let it reach further: `owner_gate::owner_caller` made
+  public, for a route the owner alone can read, and `ciris_verify_core` re-exported beside `ciris_persist`, so that a
+  module has one pin. The release the brief wanted came while the build ran: the tag `v0.7.7` names `213aa37c`, three
+  commits past the commit built on.
+- **CIRISConstitution.** #296 asks how a signer shares a record more widely after its first row, and whether a
+  `recants` or a `withdraws` carries a `record` of its own. Each of the Kernel's ten such rows has a `dimension` and
+  a `record`, and CIRISPersist's draft refuses a `record` on one (p18), so the module takes it from the target. What
+  a study row's `sub` is was no open question: CC 2.6.1.4 says it, and this brief missed it.
+- **CIRISKernel.** Nothing was posted. Its read and its cases agree with the entry.
