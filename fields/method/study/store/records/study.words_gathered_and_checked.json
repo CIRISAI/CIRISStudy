@@ -1,0 +1,180 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "study.words_gathered_and_checked",
+  "author": "CIRISStudy build",
+  "held": "asserted",
+  "kind": "fact",
+  "field": "method",
+  "found": "2026-12-24",
+  "says": "The program `study-words` fetches by git each file that a store's records reference and the store does not hold, from a place the store's own `files.jsonl` names for it, and keeps a file only where its SHA-256 is the digest the record gives. Given this repository's twelve stores and three public repositories as its sources, it fetched all 802 such files. A CIRISServer node with the module `ciris-study-node`, given the twelve stores at `self` and the folder the program filled, signs all 15,652 of their rows, where it signs 12,158 without that folder; run again, it signs none. For each record whose head row it holds, the node writes a line in `words.jsonl`: how many of the row's files it holds, whether it holds the record's own bytes, and what the crate `ciris-study` finds in that record alone. For the twelve stores each of the 15,652 lines has every file held and its record checked, and none has a finding. On loopback, a second node of the same owner, joined by pairing, with no store and the same folder, held and concluded all 15,652 rows 1,072 s after its first, and its `words.jsonl` was the first node's byte for byte.",
+  "about": {
+    "what": "instrument",
+    "name": "the program `study-words` in `rust/node/words`, and the module `ciris-study-node` of CIRISServer in `rust/node/module`"
+  },
+  "when": "This repository at its commit `61e240f3`, and for the planted faults also at `a208e84a`, which differs from it in one plant of the list and a paragraph of the brief. The twelve stores under `fields/` on 2026-12-24, before this record was added to the twelfth, holding 17,950 record files and 15,652 rows. CIRISServer's tag `v0.7.7` at `213aa37c`, with CIRISPersist `v63.4.2` at `e43d5a78`, CIRISEdge `v47.7.0` and CIRISKernel `kernel-v0.9.0`, built in release mode by Rust 1.97.0 on Linux x86-64, with git 2.43.0. The sources were `CIRISAI/RATCHET`, `CIRISAI/CIRISOntology` and `CIRISAI/CIRISHolon`, each at its address at github.com, read on 2026-12-24. The rows were signed at two kinds of node: one made as the gate makes a node for the cost, with a key made from fixed bytes and its store in a new file, joined to nothing, in five processes; and a process of the program that an owner had claimed. For the last sentence, two processes of the program on one machine, in a network namespace with the loopback interface alone, with software keys, the second joined by CIRISServer's pairing, and both configurations naming one blob folder.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5521cc51dee8e0bca1c52ae0fbe9776404f0a54f93a20ea24404767c603732d2"
+        }
+      },
+      "how": "The lines of `rust/node/gate`, run with nothing skipped: 18 tests, all green, and green again on a second run with the same lines but the cost's. W3 runs `study-words` once for each of 157 cases, against sources the gate makes with git from a description, and holds what it prints, the number it ends with and the blob folder it leaves to a referee's pins. W4 holds the module to the referee's pins on 9 scripts: the four files of each node after every call. W5 is a count of the gate's own, made without asking git: `digests`, `held` and `words` of every line of `words.jsonl`, and the four counts of `gather` for every case. W6 is a store whose lines lack a named file: a round reports them not held, and after `gather` the next round signs each. W7 is the twelve stores at three nodes with no gathered file, where each line's findings are those the gate takes itself from the crate `ciris-study`. N4 is the twelve stores with no blob folder: 12,158 rows signed and 3,494 held back. The referee was grown for this build by an author of its own, which was given the brief and reports that it opened no file of the program or of the module. After its last file was written it saw two lines of the program by accident: `design/briefs/WORDS_RESULTS.md` says which."
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ee4ed5371265fb4641ba66c0532d2bcbe5d9cd737364e2d5f32ef9addd19c81a"
+        }
+      },
+      "how": "The lines of `rust/node/plants`, run on the tree of commit `a208e84a`: 373 faults planted one at a time, brief 2's 225 and 148 of this build, 100 of them in the program and 48 in the module. Each is built into a copy of the workspace and read by the gate: a fault in the program by W2, W3, W5 and W6, a fault in the module by N3, N5 to N10 and W2 to W6, and the twelve stores, N4 and W7, only where those are all green. The list was given in three parts side by side. Each of the 373 turned a test red, none failed to build, and none needed the twelve stores."
+    },
+    {
+      "role": "control",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "9108f537b78389a09f45e575918fdf7ff5b70701b36dcc781bbe526f65e36a74"
+        }
+      },
+      "how": "The same program's lines on the tree of commit `61e240f3`, where one plant of the list was another: 372 of 373 turned a test red, and `the_callers_git_dir_stays` did not, on the cases or on the twelve stores. It left the caller's `GIT_DIR` in the environment of the program's git, alone, and that changes nothing the program does: every call but `init` names its repository with `--git-dir`, and `init` is given the folder. So no case can show it. It was replaced by a plant that leaves `GIT_WORK_TREE` in, and the whole list was run again: the ground above."
+    },
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "0dafcda5d9ca87af8ef333354141f2d525c136ac30fa670a8976e235e2e208ad"
+        }
+      },
+      "how": "The lines of the six first measurements. `harness/words_node.py gather` printed G1: it counts what the stores want by `format/study.py`, without the program, runs `gather`, and hashes each file of the folder itself. `rust/node/gate --measure` printed G3 and G6, each the median of five processes, with the count each process made: that is the second sentence at the gate's node. `harness/words_node.py nodes` printed G2, G4 and G5, with nodes that are processes of the program: the second sentence again, and the last. Each bar was written in `design/briefs/WORDS.md` before the run, and each was met."
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "study.rows_under_their_record"
+      },
+      "how": "The rows are signed by the module that statement describes, each under its record's id. This build adds the folder the module reads and a fourth file it writes."
+    },
+    {
+      "role": "rests_on",
+      "ref": {
+        "record": "study.rows_in_rust"
+      },
+      "how": "The program and the module both take a store's lines from the crate `ciris-study`, and the node's check of a record is that crate's."
+    },
+    {
+      "role": "mentions",
+      "ref": {
+        "place": {
+          "repo": "CIRISAI/CIRISKernel",
+          "commit": "54c3d5139fc5274ad23b19a7b8629d1a264f3baa",
+          "path": "crates/ciris-kernel/src/study.rs"
+        }
+      }
+    }
+  ],
+  "wrong_if": "A file that `gather` keeps whose SHA-256 is not the name it is kept under; a file of those stores that it reports missing while a source it was given has it at a place the store names; a row of those stores that the node holds back while its blob folder holds every file the row names and it has signed every row the row cites; a second round over the same stores that signs a row; a line of `words.jsonl` whose `digests`, `held` or `words` is not what a count made apart from the module gives, or whose findings are not what the crate `ciris-study` gives for that record alone; or the run of the last sentence made again as described, with a row the second node does not hold and conclude within 2,400 s of its first, or with a `words.jsonl` at the second node, 120 s after its last row, that is not the first node's.",
+  "numbers": [
+    {
+      "name": "files `gather` fetched, of the files the twelve stores' records reference and their own store does not hold",
+      "value": "802",
+      "unit": "files",
+      "out_of": "802"
+    },
+    {
+      "name": "bytes of those files",
+      "value": "13906705",
+      "unit": "bytes"
+    },
+    {
+      "name": "time `gather` took, from three sources at github.com",
+      "value": "14",
+      "unit": "s"
+    },
+    {
+      "name": "rows signed with the folder, of the rows of the twelve stores",
+      "value": "15652",
+      "unit": "rows",
+      "out_of": "15652"
+    },
+    {
+      "name": "rows signed without the folder",
+      "value": "12158",
+      "unit": "rows",
+      "out_of": "15652"
+    },
+    {
+      "name": "rows signed by a second round",
+      "value": "0",
+      "unit": "rows"
+    },
+    {
+      "name": "lines of `words.jsonl` with every file held and the record checked",
+      "value": "15652",
+      "unit": "lines",
+      "out_of": "15652"
+    },
+    {
+      "name": "lines of `words.jsonl` with a finding",
+      "value": "0",
+      "unit": "lines",
+      "out_of": "15652"
+    },
+    {
+      "name": "cases on which `study-words` does what the pins ask",
+      "value": "157",
+      "unit": "cases",
+      "out_of": "157"
+    },
+    {
+      "name": "scripts of the words on which the module does what the pins ask",
+      "value": "9",
+      "unit": "scripts",
+      "out_of": "9"
+    },
+    {
+      "name": "planted faults that turned a test red, on the tree as it is committed",
+      "value": "373",
+      "unit": "faults",
+      "out_of": "373"
+    },
+    {
+      "name": "planted faults that turned a test red in the run before, where one plant was a change no case can show",
+      "value": "372",
+      "unit": "faults",
+      "out_of": "373"
+    },
+    {
+      "name": "time of the first round with every file held, the median of five processes",
+      "value": "103.1",
+      "unit": "s",
+      "low": "97.6",
+      "high": "109.9"
+    },
+    {
+      "name": "time of one writing of `words.jsonl`, the median of five processes",
+      "value": "1.3",
+      "unit": "s",
+      "low": "1.2",
+      "high": "1.4"
+    },
+    {
+      "name": "rows the owner's second node held and concluded",
+      "value": "15652",
+      "unit": "rows",
+      "out_of": "15652"
+    },
+    {
+      "name": "time from the second node's first row until it held and concluded them all",
+      "value": "1072.3",
+      "unit": "s"
+    }
+  ]
+}

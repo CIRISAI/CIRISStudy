@@ -1,0 +1,44 @@
+G1 12 stores, 17950 records; by the repository's own checker they reference 802 files that their store does not hold
+G1 the folder had 0 of them before the run
+G1 `gather` with 3 sources ended with 0 after 14 s. Its last line: 802 wanted: 0 already there, 0 copied, 802 fetched, 0 missing
+G1 the folder now has 802 files named by their own SHA-256, each hashed here, and 0 other entries; of the 802 wanted it has 802, 13906705 bytes
+G1 the bar was every wanted file, each with its digest: met
+pack ended with 0 after 1 s, with 0 lines for a wrong entry. Its last line: 17950 records and 623 files of 12 stores: 18573 written, 0 already there
+pack the folder now has 19375 files named by their own SHA-256, 46004704 bytes, and 0 other entries
+G3 the first round, with every file held: 103.1 s (the bar is 145 s), the median of 5 processes that read 97.6, 101.3, 109.9, 105.8, 103.1 s; each counted 15652 rows signed, 0 of them after a row they cite, 0 lines with a row already, and 0 lines not held
+G6 one writing of words.jsonl: 1.3 s (the bar is 4 s), the median of 5 processes that read 1.2, 1.3, 1.4, 1.3, 1.2 s; each counted 15652 lines, each with every digest held and its record checked
+the next round: 21.0 s (it has no bar here), the median of 5 processes that read 19.2, 22.2, 21.2, 21.0, 19.1 s; each counted 0 rows signed, 0 of them after a row they cite, 15652 lines with a row already, and 0 lines not held
+sealed: the namespace has the interface lo alone, and 192.0.2.1 is unreachable from it
+G2 node a has 12 stores at self and one blob folder, and is claimed by an owner whose key is in its home
+G2 192 s after the claim, the first round that signed: 15652 lines, 15652 signed, 0 of them after a row they cite, 0 with a row already, 0 not held, 0 that cite a line with no row
+G2 200 s after the claim, the next round: 15652 lines, 0 signed, 15652 with a row already, 0 not held, 0 that cite a line with no row
+G2 node a's report gives its own key 15652 rows, 15652 concluded
+G2 the bar was every line, then none: met
+G2 node a's words.jsonl has 15652 lines: 15652 with every digest held, 15652 whose record was checked, 0 with a finding, 0 whose record fails
+G4 node b's join ended 1.0 s after the owner's confirm: {"node_owner": "bound", "node_owner_reason_id": null, "seated_at_owner": true, "state": "seated"}
+G4 node b, which has no store, is joined to node a's owner by pairing
+G4     3.5 s after the join, node b's report first gives node a's key a row: the clock starts
+G4      11.5 s after the first row: node b's report gives node a's key 743 rows, 743 concluded
+G4      28.5 s after the first row: node b's report gives node a's key 1447 rows, 1447 concluded
+G4      45.5 s after the first row: node b's report gives node a's key 2151 rows, 2151 concluded
+G4      63.0 s after the first row: node b's report gives node a's key 2869 rows, 2869 concluded
+G4      80.6 s after the first row: node b's report gives node a's key 3640 rows, 3640 concluded
+G4      99.6 s after the first row: node b's report gives node a's key 4680 rows, 4680 concluded
+G4     114.6 s after the first row: node b's report gives node a's key 6062 rows, 6062 concluded
+G4     129.6 s after the first row: node b's report gives node a's key 7505 rows, 7492 concluded
+G4     145.1 s after the first row: node b's report gives node a's key 9049 rows, 8956 concluded
+G4     162.6 s after the first row: node b's report gives node a's key 10764 rows, 10535 concluded
+G4     188.6 s after the first row: node b's report gives node a's key 11512 rows, 11243 concluded
+G4     212.7 s after the first row: node b's report gives node a's key 11527 rows, 11272 concluded
+G4     536.4 s after the first row: node b's report gives node a's key 12073 rows, 11869 concluded
+G4     551.4 s after the first row: node b's report gives node a's key 13075 rows, 12896 concluded
+G4     569.4 s after the first row: node b's report gives node a's key 13191 rows, 13044 concluded
+G4    1012.3 s after the first row: node b's report gives node a's key 13471 rows, 13345 concluded
+G4    1029.3 s after the first row: node b's report gives node a's key 15295 rows, 15171 concluded
+G4    1054.3 s after the first row: node b's report gives node a's key 15631 rows, 15610 concluded
+G4    1072.3 s after the first row: node b's report gives node a's key 15652 rows, 15652 concluded
+G4 every row node a signed is held and concluded at node b 1072.3 s after its first: 15652 rows
+G4 the bar was all of them within 2400 s of the first: met
+G5 120 s after the last row, node b's words.jsonl has 15652 lines, 15652 with every digest held; node a's has 15652 lines
+G5 the bar was a line for each row, each with every digest held, and the first node's findings: the two files are the same bytes: met
+G5 node b's store file, read once node b had stopped, holds of node a's key's study rows: {"self": 15652}

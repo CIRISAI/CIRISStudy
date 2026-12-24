@@ -5,9 +5,11 @@ seven parts. The direction is the research lead's: Study's tools move to Rust, S
 and the statements are to live as CEG statements on the mesh, replicated by their owner's usual replication, and able
 to be shared.
 
-**Nothing of this brief is built.** It is written for the research lead to read before any code, and part 3 holds
-what is theirs to overrule. A trial was run for its basis on 2026-12-23 and 2026-12-24, and it is kept beside this
-file with the lines each part printed: [`words_trial/`](words_trial/README.md).
+**Built on 2026-12-24.** [`WORDS_RESULTS.md`](WORDS_RESULTS.md) has what was found, and what the build changed in
+this brief after it began. Each such change is also in its place below, and the brief as it stood before the build is
+at this repository's commit `2072422e`. It was written for the research lead to read before any code, and part 3
+holds what is theirs to overrule. A trial was run for its basis on 2026-12-23 and 2026-12-24, and it is kept beside
+this file with the lines each part printed: [`words_trial/`](words_trial/README.md).
 
 The brief was read once, on 2026-12-24, by a fresh session that had no part in writing it and was not told what to
 expect. It named 39 things: 7 stated wrongly or beyond their source, 5 where two parts disagreed, 10 where two
@@ -689,10 +691,10 @@ and no case can show that: every call but `init` names its repository with `--gi
 folder, which stands over the variable in git 2.43.0. So the part of 4.4 named "the caller's `GIT_DIR` taken out"
 is held for the variables beside it and not for `GIT_DIR` itself. The plant in its place leaves `GIT_WORK_TREE` in,
 with which git makes no repository to fetch into, and another leaves every variable in. An earlier pass, on a tree
-that was not committed, had counted the missed plant caught. Its line for that plant was not kept. Lines kept from
-the same pass show the race in git's own upkeep (4.4) turning a case red beside what a plant had done, and that is
-the likely cause. The list is committed again with that one plant changed, and the whole list is run again on that
-tree: the results say what it caught.
+that was not committed, had counted the missed plant caught. It stopped early, and never printed what had turned
+red. Lines kept from the passes of the next minutes show the race in git's own upkeep (4.4) turning a case red
+beside what a plant had done, in 7 of 60, and that is the likely cause. The list was committed again with that one
+plant changed, as `a208e84a`, and the whole list was run again on that tree: the results say what it caught.
 
 ## 6. First measurements
 
@@ -721,6 +723,8 @@ is run apart, before anything is shut in.
 7. G1 to G6.
 8. Ship in one batch: the results, with the finding first and what is not claimed last; the statement in the field
    Method. Then a push on the lead's word.
+
+Tasks 2 to 8 were done on 2026-12-24, but for the push.
 
 ## The queue
 
