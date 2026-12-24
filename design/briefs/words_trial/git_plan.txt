@@ -1,0 +1,40 @@
+the source: commits fc0071557a9a178a52dd0005db85ac246891c795 and 510a5c0bff0c642e4594f7b29ae6c7c9d18dae64; no branch and no tag names either
+git lists 15 variables that belong to one repository, GIT_DIR among them: 1
+init: 0
+the caller's repository: its configuration is unchanged: yes; objects in it: 0
+the work repository's object format: sha1
+a setting the caller gave through the environment, as the program's git reads it: yes
+a source named only through the caller's setting: fetch 0, the object is: commit
+the same with the setting taken out: fetch 128
+step 1, one call with a commit the source lacks: 128
+step 1, alone, c1: fetch 0, the object is: commit
+step 1, alone, c2: fetch 0, the object is: commit
+step 1, alone, an id the source lacks: fetch 128, the object is: nothing
+step 1, alone, a tree's id: fetch 0, the object is: tree
+held after step 1:  2 commit; 3 tree;
+step 2, c1 at 'top.txt': ls-tree 0: 100644 blob 
+step 2, c1 at 'run.sh': ls-tree 0: 100755 blob 
+step 2, c1 at 'a/one.txt': ls-tree 0: 100644 blob 
+step 2, c1 at 'a/two.txt': ls-tree 0: 100644 blob 
+step 2, c1 at 'a': ls-tree 0: 040000 tree 
+step 2, c1 at 'link': ls-tree 0: 120000 blob 
+step 2, c1 at 'sub': ls-tree 0: 160000 commit 
+step 2, c1 at 'nope.txt': ls-tree 0:  
+step 2, c1 at 'a/nope': ls-tree 0:  
+step 2, c1 at 'a/*': ls-tree 0:  
+step 2, c1 at ':(glob)*': ls-tree 0:  
+step 2, c1 at ':/top.txt': ls-tree 0:  
+step 3, one call with an id the source lacks: 128
+held after it:  2 commit; 3 tree;
+step 3, alone: 0
+step 3, alone: 0
+step 3, alone: 0
+step 3, alone: 128
+held after step 3:  3 blob; 2 commit; 3 tree;
+step 4, top.txt: the bytes are those written: yes
+step 4, a/two.txt: the bytes are those written: yes
+step 4, top.txt at c2: the bytes are those written: yes
+step 4, an id the source lacks: cat-file 128
+at the end, the caller's repository: its configuration is unchanged: yes; objects in it: 0
+git itself, in a submodule: the setting is yes; GIT_DIR is .git and no longer the one given; GIT_WORK_TREE is not handed on
+git: git version 2.43.0

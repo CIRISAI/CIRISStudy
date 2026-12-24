@@ -1,0 +1,68 @@
+sealed: the namespace has the interface lo alone, and 192.0.2.1 is unreachable from it
+node a is claimed by an owner whose key is in its home
+node a, GET /v1/drive before any file: 200 {"files": [], "self_rooms": [], "total": 0}
+node a, POST /v1/communities, a room that is not private: 403 {"error": "Public rooms aren't available yet. You can use a private room instead.", "reason_id": "community.public_rooms_off"}
+node a, POST /v1/files, 103 bytes, no room named: 201 {"attestation_id": "6d6eed01f959a19ec98ef6f6c27216eb13d6dac07236a4ae6e288f1a130e551e", "bytes_in_row": true, "community_id": "group-S4PEMmFJBc0427uNe5H22nbd1h5w1jz3RuSVfLwkueY", "inline": false, "size": 103}
+node a, POST /v1/files, 20013 bytes, no room named: 201 {"attestation_id": "b67b125756e0196f8b4953afe1cc9c208410394197232e1eed346cf3e232acbc", "bytes_in_row": false, "community_id": "group-S4PEMmFJBc0427uNe5H22nbd1h5w1jz3RuSVfLwkueY", "inline": false, "size": 20013}
+node a, POST /v1/files, 582678 bytes, no room named: 201 {"attestation_id": "901bac4c2f4d467235904de320210148d7ce77fb17f9d0d6b43fef726b0006b0", "bytes_in_row": false, "community_id": "group-S4PEMmFJBc0427uNe5H22nbd1h5w1jz3RuSVfLwkueY", "inline": false, "size": 582678}
+node a, POST /v1/files, 118 bytes, the room that is not private: 201 {"attestation_id": "e4d8c4483aae35b57dc2b8d9ad75ce8d5fe1a274ce1dc28bf5c60fa3826b1b1d", "bytes_in_row": true, "community_id": "group-S4PEMmFJBc0427uNe5H22nbd1h5w1jz3RuSVfLwkueY", "inline": false, "size": 118}
+node a, POST /v1/files, 20028 bytes, the room that is not private: 201 {"attestation_id": "d244ea1bb1eeba9da7594b5ad5a24d154d773ddaa7229b95b841da0ba0f0dc42", "bytes_in_row": false, "community_id": "group-S4PEMmFJBc0427uNe5H22nbd1h5w1jz3RuSVfLwkueY", "inline": false, "size": 20028}
+node a, POST /v1/files, 582693 bytes, the room that is not private: 201 {"attestation_id": "3b600700e4da8223902b0bbf0a9cdd6939f19ea65536f7259609a3e700547906", "bytes_in_row": false, "community_id": "group-S4PEMmFJBc0427uNe5H22nbd1h5w1jz3RuSVfLwkueY", "inline": false, "size": 582693}
+the files went to 1 room(s)
+node a, GET /v1/files/ROW for no room named, words.small.json: 200, 103 bytes, the same bytes: True
+node a, GET /v1/files/ROW/custody for no room named, words.small.json: 200 {"attestation_id": "6d6eed01f959a19ec98ef6f6c27216eb13d6dac07236a4ae6e288f1a130e551e", "copies_here": 0, "devices": [], "receipts_consulted": false, "sha256": "7f5cb3d63b194c309aca1794a1868c3a02ed2c2bdf871e24b921f1953d8668a0", "size": 133}
+    the digest it gives is the SHA-256 of the bytes written: False; its size 133, the bytes written 103
+node a, GET /v1/files/ROW for no room named, words.blob.bin: 200, 20013 bytes, the same bytes: True
+node a, GET /v1/files/ROW/custody for no room named, words.blob.bin: 200 {"attestation_id": "b67b125756e0196f8b4953afe1cc9c208410394197232e1eed346cf3e232acbc", "copies_here": 0, "devices": [], "receipts_consulted": false, "sha256": "751b9aed7ae1a6b175093b268968a80c696a42a0a95211c3cbafd890e11bc0c0", "size": 20044}
+    the digest it gives is the SHA-256 of the bytes written: False; its size 20044, the bytes written 20013
+node a, GET /v1/files/ROW for no room named, words.large.bin: 200, 582678 bytes, the same bytes: True
+node a, GET /v1/files/ROW/custody for no room named, words.large.bin: 200 {"attestation_id": "901bac4c2f4d467235904de320210148d7ce77fb17f9d0d6b43fef726b0006b0", "copies_here": 0, "devices": [], "receipts_consulted": false, "sha256": "c83d083eb112ebee1d4480d40f3a73a8bd9147fff53533245d4893859e3d858e", "size": 582711}
+    the digest it gives is the SHA-256 of the bytes written: False; its size 582711, the bytes written 582678
+node a, GET /v1/files/ROW for the room that is not private, words.small.json: 200, 118 bytes, the same bytes: True
+node a, GET /v1/files/ROW/custody for the room that is not private, words.small.json: 200 {"attestation_id": "e4d8c4483aae35b57dc2b8d9ad75ce8d5fe1a274ce1dc28bf5c60fa3826b1b1d", "copies_here": 0, "devices": [], "receipts_consulted": false, "sha256": "a5119743ab8c640c74068a17cd075016a6c3ebbc5ad52c4437288a2c6d044c63", "size": 148}
+    the digest it gives is the SHA-256 of the bytes written: False; its size 148, the bytes written 118
+node a, GET /v1/files/ROW for the room that is not private, words.blob.bin: 200, 20028 bytes, the same bytes: True
+node a, GET /v1/files/ROW/custody for the room that is not private, words.blob.bin: 200 {"attestation_id": "d244ea1bb1eeba9da7594b5ad5a24d154d773ddaa7229b95b841da0ba0f0dc42", "copies_here": 0, "devices": [], "receipts_consulted": false, "sha256": "9eadf5a4999e1254c2658a78d3d9e866e83c16c723c80f409c00d660c5cc3517", "size": 20059}
+    the digest it gives is the SHA-256 of the bytes written: False; its size 20059, the bytes written 20028
+node a, GET /v1/files/ROW for the room that is not private, words.large.bin: 200, 582693 bytes, the same bytes: True
+node a, GET /v1/files/ROW/custody for the room that is not private, words.large.bin: 200 {"attestation_id": "3b600700e4da8223902b0bbf0a9cdd6939f19ea65536f7259609a3e700547906", "copies_here": 0, "devices": [], "receipts_consulted": false, "sha256": "5828ffd158cab1cf88939fa726fcc4cb9f83c4a0ecd758c47c55975e6ff532b8", "size": 582726}
+    the digest it gives is the SHA-256 of the bytes written: False; its size 582726, the bytes written 582693
+node a, GET /v1/communities: 200 {"communities": [{"call": null, "chat_with": null, "cohort_scope": "community", "community_id": "group-S4PEMmFJBc0427uNe5H22nbd1h5w1jz3RuSVfLwkueY", "consensus_protocol": "majority", "display_name": "self", "duty_holders": "{1 members}", "founded_at": "2026-12-23T22:53:27.881+00:00", "is_pair_room": false, "kind": "room", "label": null, "max_people": null, "member_count": 1, "members": ["{6 members}"], "my_key_id": "urn:ietf:params:oauth:ckt:sha-256:hnqyUVmtbEIPmqV79B8qC-6rd76QpR0SRnzfUy8hBFQ", "my_role": "founder", "name": "self", "private": true, "removal": "{3 members}", "roles": "{1 members}", "tier": "community", "unfinished_chat": false}], "resume": null, "total": 1}
+node a, the first file asked with no session: 401
+F1 node b's join ended 1.0 s after the owner's confirm: {"node_owner": "bound", "node_owner_reason_id": null, "seated_at_owner": true, "state": "seated"}
+node b is joined to node a's owner by pairing, and the owner is logged in at node b
+     0.1 s after the join: node b, GET /v1/files/ROW for no room named, words.blob.bin: 404, 0 bytes, the same bytes: False
+      it says: {"detail":"b67b125756e0196f8b4953afe1cc9c208410394197232e1eed346cf3e232acbc","error":"That file isn't in any of your rooms.","reason_id":"files.not_found"}
+     0.1 s after the join: node b, GET /v1/files/ROW for no room named, words.large.bin: 404, 0 bytes, the same bytes: False
+      it says: {"detail":"901bac4c2f4d467235904de320210148d7ce77fb17f9d0d6b43fef726b0006b0","error":"That file isn't in any of your rooms.","reason_id":"files.not_found"}
+     0.1 s after the join: node b, GET /v1/files/ROW for no room named, words.small.json: 404, 0 bytes, the same bytes: False
+      it says: {"detail":"6d6eed01f959a19ec98ef6f6c27216eb13d6dac07236a4ae6e288f1a130e551e","error":"That file isn't in any of your rooms.","reason_id":"files.not_found"}
+     0.1 s after the join: node b, GET /v1/files/ROW for the room that is not private, words.blob.bin: 404, 0 bytes, the same bytes: False
+      it says: {"detail":"d244ea1bb1eeba9da7594b5ad5a24d154d773ddaa7229b95b841da0ba0f0dc42","error":"That file isn't in any of your rooms.","reason_id":"files.not_found"}
+     0.1 s after the join: node b, GET /v1/files/ROW for the room that is not private, words.large.bin: 404, 0 bytes, the same bytes: False
+      it says: {"detail":"3b600700e4da8223902b0bbf0a9cdd6939f19ea65536f7259609a3e700547906","error":"That file isn't in any of your rooms.","reason_id":"files.not_found"}
+     0.1 s after the join: node b, GET /v1/files/ROW for the room that is not private, words.small.json: 404, 0 bytes, the same bytes: False
+      it says: {"detail":"e4d8c4483aae35b57dc2b8d9ad75ce8d5fe1a274ce1dc28bf5c60fa3826b1b1d","error":"That file isn't in any of your rooms.","reason_id":"files.not_found"}
+     1.2 s after the join: node b, GET /v1/files/ROW for no room named, words.blob.bin: 200, 20013 bytes, the same bytes: True
+     1.5 s after the join: node b, GET /v1/files/ROW for no room named, words.large.bin: 200, 582678 bytes, the same bytes: True
+     1.5 s after the join: node b, GET /v1/files/ROW for no room named, words.small.json: 200, 103 bytes, the same bytes: True
+     1.7 s after the join: node b, GET /v1/files/ROW for the room that is not private, words.blob.bin: 200, 20028 bytes, the same bytes: True
+     2.0 s after the join: node b, GET /v1/files/ROW for the room that is not private, words.large.bin: 200, 582693 bytes, the same bytes: True
+     2.0 s after the join: node b, GET /v1/files/ROW for the room that is not private, words.small.json: 200, 118 bytes, the same bytes: True
+node b gave back 6 of the 6 files, each with the bytes node a was given
+node b, GET /v1/communities: 200 {"communities": [{"call": null, "chat_with": null, "cohort_scope": "community", "community_id": "group-S4PEMmFJBc0427uNe5H22nbd1h5w1jz3RuSVfLwkueY", "consensus_protocol": "majority", "display_name": "self", "duty_holders": "{1 members}", "founded_at": "2026-12-23T22:53:27.881+00:00", "is_pair_room": false, "kind": "room", "label": null, "max_people": null, "member_count": 1, "members": ["{6 members}"], "my_key_id": "urn:ietf:params:oauth:ckt:sha-256:hnqyUVmtbEIPmqV79B8qC-6rd76QpR0SRnzfUy8hBFQ", "my_role": "founder", "name": "self", "private": true, "removal": "{3 members}", "roles": "{1 members}", "tier": "community", "unfinished_chat": false}], "resume": null, "total": 1}
+node a's store file, read once the node had stopped: file rows by placement [('community', 6)]; receipts by placement [('community', 8)]
+    no room named, words.small.json (103 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+    no room named, words.blob.bin (20013 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+    no room named, words.large.bin (582678 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+    the room that is not private, words.small.json (118 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+    the room that is not private, words.blob.bin (20028 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+    the room that is not private, words.large.bin (582693 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+node b's store file, read once the node had stopped: file rows by placement [('community', 6)]; receipts by placement [('community', 8)]
+    no room named, words.small.json (103 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+    no room named, words.blob.bin (20013 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+    no room named, words.large.bin (582678 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+    the room that is not private, words.small.json (118 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+    the room that is not private, words.blob.bin (20028 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+    the room that is not private, words.large.bin (582693 bytes): the SHA-256 of the bytes written is named in its table of blobs: no
+exit 0
