@@ -1,0 +1,20 @@
+# PERIODS-32 census run, 2026-12-08
+# instrument: engine/crates/holon-closure/examples/periods32_census.rs (branch lean/periods-32)
+# command, from engine/: cargo run --release -p holon-closure --example periods32_census
+# exit status 0
+
+PERIODS-32 census, the frame on the 32-lattice, exact in Z[z], z a primitive 32nd root of unity
+period  modes  (0 = never returns)
+     0  26560
+     1      4
+     2      4
+     3     48
+     4   5768
+     6     48
+     8     48
+    16     96
+    32    192
+modes: 32768
+G-EXACT: exact against floating point (every P up to 128), disagreements 0 of 32768: green
+G-COUNT: counts against paper 2, Corollary c:32: green
+plant (period-3 cosine with the wrong sign): G-EXACT disagreements 96: convicted

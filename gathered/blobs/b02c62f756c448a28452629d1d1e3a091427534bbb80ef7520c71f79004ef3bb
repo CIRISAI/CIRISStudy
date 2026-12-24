@@ -1,0 +1,118 @@
+# run 2 (this Mac, local route) at the PLUG commit 2f5910ec (amendment 4): G0, G1, G2, G4 (20 over three files), G5 with ConeQuant built
+# b14a local_route  date: 2026-12-19 02:44:12 -0600  commit: 2f5910ecb99c5cbf44e9eeb6b07d459b7254b540  dirty paths under lean/ and b14a_runs/: 1
+# lean: Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+# mathlib loaded: 4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84  (lake-manifest.json pins "rev":"4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84")
+== B14aCheck
+-- B14aCheck exit 0  (lake manifest lines not counted: 1)
+== Species
+CIRISHolon/Species.lean:31:10: warning: The namespace 'Species' is duplicated in the declaration 'CIRISHolon.Species.Species'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+CIRISHolon/Species.lean:33:4: warning: The namespace 'Species' is duplicated in the declaration 'CIRISHolon.Species.Species.charged'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+CIRISHolon/Species.lean:35:4: warning: The namespace 'Species' is duplicated in the declaration 'CIRISHolon.Species.Species.transverse'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+CIRISHolon/Species.lean:43:8: warning: The namespace 'Species' is duplicated in the declaration 'CIRISHolon.Species.Species.forall_iff'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+CIRISHolon/Species.lean:62:4: warning: The namespace 'Species' is duplicated in the declaration 'CIRISHolon.Species.Species.reader'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+-- Species exit 0  (lake manifest lines not counted: 1)
+== SpeciesCopies
+-- SpeciesCopies exit 0  (lake manifest lines not counted: 1)
+== SpeciesPlug
+-- SpeciesPlug exit 0  (lake manifest lines not counted: 1)
+== root
+-- root exit 0  (lake manifest lines not counted: 1)
+== SpeciesGen1
+../conformance/unify/b14a_runs/SpeciesGen1.lean:21:86: warning: Local variable 'p' resembles constructor 'Probe.p' - write '.p' (with a dot) or 'Probe.p' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+../conformance/unify/b14a_runs/SpeciesGen1.lean:38:29: warning: Local variable 'p' resembles constructor 'Probe.p' - write '.p' (with a dot) or 'Probe.p' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+../conformance/unify/b14a_runs/SpeciesGen1.lean:48:14: warning: Local variable 'p' resembles constructor 'Probe.p' - write '.p' (with a dot) or 'Probe.p' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+-- SpeciesGen1 exit 0  (lake manifest lines not counted: 1)
+== SpeciesPlug (compiled above, before the root; amendment 4 item 5)
+== SpeciesStatements
+G4 L1 SAME CIRISHolon.Species.species_card
+G4 L2 SAME CIRISHolon.Species.Species.forall_iff
+G4 L3 SAME CIRISHolon.Species.empty_cone_vacuous
+G4 L4 SAME CIRISHolon.Species.species_cone_can_fail
+G4 L5 SAME CIRISHolon.Species.charged_alone_not_cone
+G4 L6 SAME CIRISHolon.Species.species_cone_iff_cross
+G4 L7 SAME CIRISHolon.Species.cone_restrict
+G4 L8 SAME CIRISHolon.Species.cone_sum_iff
+G4 L9 SAME CIRISHolon.Species.cross_sum_iff
+G4 L10 SAME CIRISHolon.Species.finite_uniform
+G4 L11 SAME CIRISHolon.Species.Copies.within_restrict
+G4 L12 SAME CIRISHolon.Species.Copies.within_sum_iff
+G4 L13 SAME CIRISHolon.Species.Copies.slow_member_eps
+G4 COUNT 13 statement(s) elaborated as SAME in this file
+-- SpeciesStatements exit 0  (lake manifest lines not counted: 1)
+== SpeciesStatementsGen1
+G4 E1 SAME gen1_to_gen0
+G4 E2 SAME gen1_iff
+../conformance/unify/b14a_runs/SpeciesStatementsGen1.lean:25:86: warning: Local variable 'p' resembles constructor 'Probe.p' - write '.p' (with a dot) or 'Probe.p' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+G4 E3 SAME gen1_cone_iff_cross
+G4 E4 SAME gen1_card
+G4 E5 SAME gen1_reader
+G4 COUNT 5 statement(s) elaborated as SAME in this file
+-- SpeciesStatementsGen1 exit 0  (lake manifest lines not counted: 1)
+== SpeciesStatementsPlug
+G4 PLUG1 SAME CIRISHolon.Species.Plug.species_cone_within
+G4 PLUG2 SAME CIRISHolon.Species.Plug.species_cone_within_uniform
+G4 COUNT 2 statement(s) elaborated as SAME in this file
+-- SpeciesStatementsPlug exit 0  (lake manifest lines not counted: 1)
+== BinderCheck
+G5 CIRISHolon.Species.finite_uniform: instance binder [Fintype S], mentions S: true
+G5 CIRISHolon.Species.finite_uniform: 1 instance binder(s)
+G5 CIRISHolon.Species.cone_sum_iff: 0 instance binder(s)
+G5 CIRISHolon.ConeQuant.cone_within: 0 instance binder(s)
+G5 CIRISHolon.ConeQuant.cone_within_uniform: 0 instance binder(s)
+-- BinderCheck exit 0  (lake manifest lines not counted: 1)
+== AxiomAudit
+AUDIT: 6740 declarations under CIRISHolon are sorry-free and use only propext / Classical.choice / Quot.sound
+AUDIT: CIRISHolon.ConeQuant.cross_gives_cone_again does not reach CIRISHolon.ContactEndToEnd.cone_iff_cross (26 CIRISHolon declarations walked)
+AUDIT: CIRISHolon.ConeQuant.cross_gives_cone_again does not reach CIRISHolon.ContactEndToEnd.contact_end_to_end (26 CIRISHolon declarations walked)
+AUDIT: CIRISHolon.ConeQuant.cone_within does not reach CIRISHolon.ContactEndToEnd.cone_iff_cross (13 CIRISHolon declarations walked)
+AUDIT: CIRISHolon.ConeQuant.cone_within does not reach CIRISHolon.ContactEndToEnd.contact_end_to_end (13 CIRISHolon declarations walked)
+-- AxiomAudit exit 0  (lake manifest lines not counted: 1)
+== plant:SpeciesLoneCross
+../conformance/unify/b14a_runs/plants/SpeciesLoneCross.lean:23:2: error: type mismatch
+  Species.forall_iff fun s => x s * ZE = ZB * t s
+has type
+  (∀ (s : Species), x s * ZE = ZB * t s) ↔
+    x Species.charged * ZE = ZB * t Species.charged ∧ x Species.transverse * ZE = ZB * t Species.transverse : Prop
+but is expected to have type
+  (∀ (s : Species), x s * ZE = ZB * t s) ↔ x Species.charged * ZE = ZB * t Species.charged : Prop
+-- plant:SpeciesLoneCross exit 1  (lake manifest lines not counted: 1)
+== plant:EmptyCanFail
+../conformance/unify/b14a_runs/plants/EmptyCanFail.lean:15:19: error: application type mismatch
+  h.common Species.charged
+argument
+  Species.charged
+has type
+  Species : Type
+but is expected to have type
+  Empty : Type
+-- plant:EmptyCanFail exit 1  (lake manifest lines not counted: 1)
+== plant:StatementsNonempty
+../conformance/unify/b14a_runs/plants/StatementsNonempty.lean:23:0: error: type mismatch
+  @B14aPlant.G4.cone_sum_iff_planted
+has type
+  ∀ {S : Type ?u.207} {P : Type ?u.206} [inst : Nonempty P] (D : S ⊕ P → Fin 3 → Fin 3 → ℝ) (c : ℝ),
+    EffectiveCone D c ↔ EffectiveCone (fun s => D (Sum.inl s)) c ∧ EffectiveCone (fun p => D (Sum.inr p)) c : Prop
+but is expected to have type
+  ∀ {S : Type u_1} {P : Type u_2} (D : S ⊕ P → Fin 3 → Fin 3 → ℝ) (c : ℝ),
+    EffectiveCone D c ↔ EffectiveCone (fun s => D (Sum.inl s)) c ∧ EffectiveCone (fun p => D (Sum.inr p)) c : Prop
+G4 L8plant DIFFERENCE B14aPlant.G4.cone_sum_iff_planted
+G4 COUNT 0 statement(s) elaborated as SAME in this file
+-- plant:StatementsNonempty exit 1  (lake manifest lines not counted: 1)
+== plant:BinderNonempty
+../conformance/unify/b14a_runs/plants/BinderNonempty.lean:23:8: warning: declaration uses 'sorry'
+G5 B14aPlant.G5.cone_within_planted: instance binder [Nonempty S], mentions S: true
+G5 B14aPlant.G5.cone_within_planted: 1 instance binder(s)
+-- plant:BinderNonempty exit 0  (lake manifest lines not counted: 1)
+# done 2026-12-19 02:54:33 -0600
+real 620.74
+user 591.96
+sys 17.58

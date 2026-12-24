@@ -1,0 +1,105 @@
+file	ec6b89040be2ae44b97549c9c05927108bfe588db506504a0f33e61023e46849	conformance/unify/so10_forced_runs/logs/GATES.tsv
+file	1ff64735f107731d71b884618ba6d48392e76fc3efaccf6d998af3bcdbfbc683	conformance/unify/so10_forced_runs/logs/G1_run1.log
+file	a52b22c36464bf9f8aab2ea8dd0b887bc26ccf7d8466aa629b720067143e7f85	conformance/unify/so10_forced_runs/logs/G1_run2.log
+file	0a61fb45eb2f31acac033ee7e3a5867bc5ec34d3dde8d246be367dbf5fd2f4c4	conformance/unify/so10_forced_runs/logs/G2_gate.log
+file	ed02f8e896d5a5b1715907102800cabe9c0614cb8f41fe8f16f0a820927402da	conformance/unify/so10_forced_runs/logs/G4_gate.log
+file	c245865fa3fb889806f5022908cc8cead721f3ea5d5630da562353349d14b626	conformance/unify/so10_forced_runs/logs/G6_inputs.log
+file	81b4130ea0e5f98cf88fc210fd1d045ab3635e939206c1d314c71556a32909e1	conformance/unify/so10_forced_runs/logs/G5_run5_gate.log
+file	752eadd738b19199dd9462a8f771e852c56279b9d959aabf51ea001f0670d390	conformance/unify/so10_forced_runs/logs/G5_run5_compare.log
+file	79ccb3cf924bef77913f7f314927d3832572812a20d3f87a654ee62ce26a1ec1	conformance/unify/so10_forced_runs/logs/G3_plants_run2.log
+file	621cb8322386951c74f6334bae270aa7354cea801ce96c94778a45a8fdc984e3	lean/CIRISHolon/SO10Forced.lean
+check	holds	gate G1-local standing row GREEN: G1-local run 2
+check	holds	gate G1-local plant convicted: CONVICTED (draft-3 owed file: 10 sorry)
+check	holds	gate G2 AXIOM standing row GREEN: G2 AXIOM
+check	holds	gate G2 AXIOM plant convicted: CONVICTED (prefix_independent: sorryAx)
+check	holds	gate G3 PLANTS standing row GREEN: G3 PLANTS run 2
+check	holds	gate G3 PLANTS plant convicted: PD1 3/3 (a); PD2 3/3 (a); PD3 1/1 (b); PD4 1/2 (c, count_af_
+check	holds	gate G4 SIGNATURE AND BODY standing row GREEN: G4 SIGNATURE AND BODY
+check	holds	gate G4 SIGNATURE AND BODY plant convicted: CONVICTED (1 difference: parityBit body)
+check	holds	gate G5 SECOND INSTRUMENT standing row GREEN: G5 SECOND INSTRUMENT (run 5, amendment 3)
+check	holds	gate G5 SECOND INSTRUMENT plant convicted: CONVICTED (14 gating items differ: afc_count 2 -> 1602, chir
+check	holds	gate G6 NOT-THE-TARGET standing row GREEN: G6 NOT-THE-TARGET
+check	holds	gate G6 NOT-THE-TARGET plant convicted: P-G6 CONVICTED (1 refusal: smGen, qnList); P-G6b CONVICTED (
+gate	G1-CI	NOT RUN (CI not run: needs the session lead's push)	gates nothing (stake section 7)
+check	holds	G1 run 1 exit 0
+check	holds	G1 run 2 exit 0, errors 0, sorry 0
+check	holds	G2: 104 + 72 declarations sorry-free, standard axioms, 0 sorryAx
+check	holds	G4: 112 / 112 / 10 / 13 / 0 / 0 (drafts / compared / sorry replaced / added / differences / pin failures)
+gates	ALL GREEN, every plant convicted
+check	holds	INPUT PROVED row (corner parity = quasi-energy): input_parity_is_quasi_energy hypotheses 0, I: none
+report	INPUT	16-states row is a DEFINITION (neither PROVED nor in the MORE-eligible classes): input_states hypotheses 0, I: none
+report	INPUT	parityL_is_quasi_energy (named in the row's "where" column, not its deciding column): hypotheses 0, I: wordOf
+report	INPUT	non-PROVED rows: wordOf, readQ6, charge6/isospin4/hyper12/Allowed/stepCount are members of I; node handedness (RECORD) and chirality on the symmetric step (RUN) have no Lean statement; the multiplet predicates and code sums enter through members of I
+count	INPUT	FEWER 0	MORE 0
+check	holds	count_af_chiral proved as stated (statement holds "= 2")
+check	holds	af_chiral_iff proved as stated (statement holds "bs = fA ∨ bs = cA")
+check	holds	G5 afc_count = 2 (got 2)
+check	holds	G5 afc_readings = 0110100110010110,1001011001101001 (got 0110100110010110,1001011001101001)
+check	holds	prefix_independent proved as stated (statement holds "Function.Injective e") (owed; sorry replaced per G4)
+check	holds	prefix_generation_one proved as stated (statement holds ".length = 1") (owed; sorry replaced per G4)
+check	holds	G5 map96_total_afc_readings = 192 (got 192)
+check	holds	G5 map96_total_generation_readings = 96 (got 96)
+check	holds	G5 maprand_total_afc_readings = 2000 (got 2000)
+check	holds	G5 maprand_total_generation_readings = 1000 (got 1000)
+check	holds	G5 maprand_maps_all_or_none_property_true = 1000 (got 1000)
+check	holds	parity_class_count proved as stated (statement holds "= 2 * (Nat.factorial 8) ^ 2") (owed; sorry replaced per G4)
+check	holds	card_maps proved as stated (statement holds "= Nat.factorial 16")
+check	holds	ident_in_parity_class proved as stated
+check	holds	map96_per_state_axis_orders proved as stated (statement holds "(x.2.1 = fun _ => false) ∧ x.2.2 = false")
+check	holds	orbit_six_of_96 proved as stated (statement holds ".card = 6")
+check	holds	G5 charge96_match_every_state = 6 (got 6)
+check	holds	G5 charge96_match_class_sums = 6 (got 6)
+report	MAP	C96 orbit cell: the six per-state matches also match every orbit sum (an orbit sum is a sum of per-state values), and orbit_six_of_96 counts 6, so the orbit matches are the same six axis orders
+check	holds	G5 affine_maps = 322560 (got 322560)
+check	holds	G5 affine_match_every_state = 6 (got 6)
+check	holds	G5 affine_match_every_state_in_parity_class = 6 (got 6)
+check	holds	G5 affine_match_class_sums = 6 (got 6)
+check	holds	G5 affine_match_class_sums_in_parity_class = 6 (got 6)
+check	holds	G5 affine per-state matches are the six distinct axis orders
+report	MAP	CAFF orbit cell: the six per-state affine matches match every orbit sum, and G5 counts 6 orbit matches, so they are the same six axis orders
+check	holds	all_maps_per_state proved as stated (statement holds ".card = 2592") (owed; sorry replaced per G4)
+check	holds	parity_class_per_state proved as stated (statement holds ".card = 2592") (owed; sorry replaced per G4)
+check	holds	orbit_iff_per_state proved as stated (statement holds "matchesOrbits e ↔ matchesPerState e") (owed; sorry replaced per G4)
+check	holds	per_state_match_in_class proved as stated
+report	MAP	per_state_match_in_class proved: true (every per-state match is in the parity class with the forced orientation; reported with every CALL cell)
+check	holds	af_two_sums proved as stated (statement holds "= 2") (owed; sorry replaced per G4)
+check	holds	G5 chiral_zero_subset[y1+y3] = 2 (got 2)
+check	holds	compare_target proved as stated
+check	holds	plant2_no_afc proved as stated
+check	holds	G5 compare_generation_readings = 1001011001101001 (got 1001011001101001)
+check	holds	G5 reachable_F1_census_afc = 0 (got 0)
+check	holds	plant2_count proved as stated (statement holds "= 3") (owed; sorry replaced per G4)
+check	holds	code_plant_generic proved as stated (statement holds "= 12") (owed; sorry replaced per G4)
+check	holds	code_plant_weak proved as stated (statement holds "= 0") (owed; sorry replaced per G4)
+check	holds	G5 reachable_F1_census_readings = 3 (got 3)
+check	holds	G5 plant_afc[a=1,2,3,4,5] = 12 (got 12)
+check	holds	G5 plant_afc[a=0,0,0,3,3] = 0 (got 0)
+check	holds	be_counts proved as stated (statement holds ".length = 2")
+check	holds	bn_counts proved as stated (statement holds ".length = 2")
+check	holds	count_gen proved as stated (statement holds "= 1")
+check	holds	count_af_chiral proved as stated (statement holds "= 2")
+check	holds	G5 BE_generation_census_rules = 1 (got 1)
+check	holds	G5 BE_afc_rules = 2 (got 2)
+check	holds	G5 BN_generation_census_rules = 1 (got 1)
+check	holds	G5 BN_afc_rules = 2 (got 2)
+check	holds	G5 compare_generation_count = 1 (got 1)
+check	holds	walk_compatible_six proved as stated (statement holds ".card = 6")
+check	holds	ty_preserving_six proved as stated (statement holds ".card = 6")
+faults	0
+rule.INPUT	INPUT-AS-SORTED
+rule.AFC	AFC-PAIR
+rule.PREFIX	PREFIX-INDEPENDENT
+rule.PARCLASS	PARCLASS-AS-COUNTED
+rule.MAP.C96.per_state	MAP-FORCED-IN-CLASS (C96)
+rule.MAP.C96.orbit	MAP-FORCED-IN-CLASS (C96)
+rule.MAP.CAFF.per_state	MAP-FORCED-IN-CLASS (CAFF)
+rule.MAP.CAFF.orbit	MAP-FORCED-IN-CLASS (CAFF)
+rule.MAP.CPAR.per_state	MAP-UNDERDETERMINED (CPAR, N = 2592)
+rule.MAP.CPAR.orbit	MAP-UNDERDETERMINED (CPAR, N = 2592)
+rule.MAP.CALL.per_state	MAP-UNDERDETERMINED (CALL, N = 2592)
+rule.MAP.CALL.orbit	MAP-UNDERDETERMINED (CALL, N = 2592)
+rule.SUMS	SUMS-TWO
+rule.TARGET	TARGET-ORIENTED
+rule.PLANTS	PLANTS-AS-COMPUTED
+rule.CLASS	CLASS-NESTED-PAIR
+rule.GROUP	GROUP-SIX

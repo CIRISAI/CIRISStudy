@@ -1,0 +1,259 @@
+=== 9c3689e4e212fad82b981d5e803de9ce3d51a3c0
+committed 2026-12-18T18:47:05-06:00, authored 2026-12-18T18:47:05-06:00
+build_h9.sh builds HAND-9's light fork from src_fork499/, as build_h8.sh does
+
+On the landing, src/ is the joined 1786-page kernel, so build_h9.sh (from hand1/hand9-kernels, where src/ was main's)
+no longer gave kernel_h9.wasm. The path edit land/hand8 made to build_h8.sh, and nothing else: the loop reads
+src_fork499/, with build_h8.sh's comment line. It rebuilds kernel_h9.wasm caac018a byte for byte. kernel_h9e.wasm
+(e9f92e29) rebuilds with build_h5e.sh kernel_h9e.wasm h9e/f0_h9e.wat, as its commit f4c36070 says, unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== c37b3088eae8e340dd8941bfcca0f14b410c59d9
+committed 2026-12-18T18:45:15-06:00, authored 2026-12-18T18:45:15-06:00
+SPEC_S1X amendment 8: DL2-WASH-1's lane W2 amendment renumbered 4 to 6 (SPEC_S1X_AMEND8_A6.md)
+
+Two documents were both engine/kernel/SPEC_S1X_AMEND8_A4.md. FILL-WRITE-1's builder (on main) keeps the number.
+DL2-WASH-1's lane W2 amendment, 8ae4ec09^2:engine/kernel/SPEC_S1X_AMEND8_A4.md, lands as SPEC_S1X_AMEND8_A6.md,
+the next free number on every ref, unchanged but for one header line noting the renumbering.
+Citations fixed: holon-baryo examples/dl2_wash1.rs (the path, outside its bound spans); holon-kernel-ref
+src/walkw_dl2.rs, src/lib.rs, examples/dl2_ref.rs and wframes.rs's two DL2 lines; fork_dl2/build.sh, dl2_run.mjs and
+DIGESTS's header line; gate_w/dl2.mjs; amendment 5 (SPEC_S1X_AMEND8_A5.md), whose "amendments 1 to 4" now reads
+"1 to 3 and 6 (lane W2, amendment 4 on its branch)".
+Left citing amendment 4, as pinned or frozen: fork_dl2/g0_dl2walk.wat (byte for byte in fork_tf3/DIGESTS), frozen
+crate 4's x_dl2.rs, and the conformance records (DL2_WASH1_AMEND2.md, DL2_WASH1_RESULTS.md), never edited.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 6bfa32f074ae62f4dedc28372bd6df3e12efcea0
+committed 2026-12-18T18:44:44-06:00, authored 2026-12-18T18:44:44-06:00
+Archive the 135 paper drafts of 2026-12-07 under archive/2026-12-07-paper-drafts/
+
+Wave B's merge 8 (origin/papers/drafts-2026-12-07, 07c8ac19) put 135 drafts beside papers/I-VI: papers/1 to 7,
+drafts_open, tower and reviews_2026-12-07. Each moves whole, unchanged, to archive/2026-12-07-paper-drafts/<its
+path>; papers/ keeps the six-paper series, README.md and CLAIMS.tsv. The folder's SHA256SUMS fixes the 135 files
+(sha256sum -c passes) for ci-gates' archive gate, and archive/README.md gains its section.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 32a631be3c192488ce7c3c91afbb737b4bd02a68
+committed 2026-12-18T18:44:21-06:00, authored 2026-12-18T18:44:21-06:00
+docs/frame: the dial's box cites SIXTEEN-FORCED-1, the second beat bit forced by the walk
+
+The box called the second beat bit (w2) and the even parity "not yet derived from the walk" (wave B's merge of
+origin/docs/frame-fivebits-dial). The record has both forced: of 65,536 ways to set w2, exactly one gives a
+generation, the node's quasi-energy read against the beat (conformance/omega/SIXTEEN_FORCED1_RESULTS.md). The
+box's heading and last sentence now say so and link the record. Nothing else on the page changes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 53e4facad989892d6e49d772721882c22780d152
+committed 2026-12-18T18:44:09-06:00, authored 2026-12-18T18:44:09-06:00
+Join lane GW and tier B2X into the one kernel: kernel.wasm ce5ead1d, 279,697 bytes, 1786 pages
+
+LANDING_INVENTORY section 5, "Next" 1, the way the 2026-12-14 joins were done.
+- Lane GW (SPEC_GOLDWORM) at pages 1078 to 1205: g0_goldworm.wat and 00_memory_gw.wat byte-identical to
+  origin/kernel/goldworm ee8e3fba; $HEADGW = 0x4360000 in 00_memory.wat with goldworm's own comment lines.
+  build.sh already leaves 00_memory_gw.wat out of a directory that holds 00_memory.wat (merged from goldworm).
+- Tier X2 (SPEC_B2X) on page 1784: c0_x2.wat byte-identical to origin/kernel/b2x 487de2db (the lead's ruling of
+  2026-12-18: B2X's fragment is c0_x2.wat). Its base and regions stay in the fragment; 00_memory.wat gains a
+  comment naming page 1784.
+- The memory stays 1786 pages (HAND-1's page 1785 is the top). The page lines of GW's and B2X's joined-kernel
+  gates move from 1206 and 1785 to 1786: gategw.mjs, gate_gw/gw4.mjs, gate_gw/step3_join.sh (comment),
+  plantsgw.mjs, gatex2_xg0.sh, plantsx2.mjs. Nothing else in them changes.
+- kernel.wasm rebuilt from src/ (build.sh, wasm-tools 1.264.0): sha256
+  ce5ead1d0b121d3c5351a825c99e1a3970541ad2377969e153b81969bdf657d8, 279,697 bytes, 0 imports. The previous
+  9c0fd57e rebuilds byte for byte from 44ebb6c8's src/. gw.wasm (standalone) rebuilds to its 319939cf.
+The pins*.sha256 kernel.wasm lines are not re-pinned (stale before this landing; owed through Linux CI).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 080e668164406aedbb0119e539088eec7e53ca66
+committed 2026-12-18T18:43:12-06:00, authored 2026-12-18T18:43:12-06:00
+Lane D-W (SPEC_S1X amendment 9) as its own module: src_dw/ and kernel_dw.wasm, byte-identical to 4134a5bc
+
+On the lead's ruling of 2026-12-18. d9_doublex.wat's region starts at page 1785 (HEADDW = 0x6F90000, memory 5788),
+which in the joined kernel.wasm is HAND-1's page (SPEC_HAND1_AMEND1), so D-W cannot join byte-identically.
+src_dw/ is origin/omega/ripples-reads's src/ at 976ff8db, all 32 fragments byte for byte; build_dw.sh builds it with
+build.sh into kernel_dw.wasm, equal to D-W's certified kernel 4134a5bc in every byte (cmp). d9_doublex.wat leaves
+src/. Path edits only: gatedw.mjs defaults to kernel_dw.wasm, plantsdw.sh copies src_dw/, ripples3_run.mjs
+defaults to kernel_dw.wasm. On kernel_dw.wasm here: XW1 GREEN (gatedw.mjs, pinsdw.json); XW-P1, XW-P2, XW-P3a,
+XW-P3b each caught. Re-placing D-W into the joined kernel is owed, with its own re-certification.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 7d4ee04886d7f5195da0b2d88273dfc97d96a3f2
+committed 2026-12-18T18:42:07-06:00, authored 2026-12-18T18:42:07-06:00
+Kernel src/: kernel/d1's work in progress to wip/kernel-d1/, FIRST-HEAT-3's f0_tensorx.wat to src_first_heat3/
+
+build.sh compiles every file in src/, so no unjoined fragment may stay there.
+- b8_draw.wat, b9_acuity.wat, ba_table_acu.wat, c8_scene_d1.wat (origin/kernel/d1 b18d21ba, each byte for byte):
+  moved to engine/kernel/wip/kernel-d1/ with a README (work in progress, not built, where they came from).
+- f0_tensorx.wat (FIRST-HEAT-3 arm B3, a stopped tier): moved to engine/kernel/src_first_heat3/, unbuilt, with a README.
+Path edits only: pinsdraw.sha256's b8_draw line; holon-kernel-ref pinacu.rs and acuity.rs name the wip path of
+ba_table_acu.wat. Left unedited, as bound to their own branch's tree: gate_s1x/fh3t_gates.sh and fh3t_plants.sh
+(they build from FIRST-HEAT-3's src/ and compare with 95270a45), plantsdraw.mjs and plantsd1.edits.mjs (they
+copy src/ and need kernel/d1's 00_memory.wat); fork_dl2/DIGESTS and fork_tf3/DIGESTS list f0_tensorx.wat by
+digest at their base commits. c0_words.wat and c1_table_wc.wat already left src/ in the first merge (their
+byte-identical copies are in src_wc/).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 421e37c8fd822b514bebc269eb2a2a7454ca2e0e
+committed 2026-12-18T18:41:05-06:00, authored 2026-12-18T18:41:05-06:00
+Merge hand1/carrier1-run (0727a166): HAND-CARRIER-1 read 1 under amendment 1
+
+52 files against the first parent: HAND_CARRIER1_RESULTS.md and hand_carrier1_runs/read1 (gates, logs,
+run_read1.sh), and kr1ref's `fresh` plant.
+
+Conflicts and their resolutions:
+- engine/crates/holon-kernel-ref/examples/kr1ref.rs (add/add): the branch's, which is the first parent's
+  (4c08d0fe, brought byte for byte) plus the `fresh` schedule of read 1.
+- engine/crates/holon-kernel-ref/src/walkx/mod.rs (add/add): first parent's (it declares `tensor`, which
+  the branch's main-based copy lacks); land/carrier1-run:<path> listed.
+- engine/crates/holon-kernel-ref/src/lib.rs: first parent's mod lines (the branch's side was empty).
+- engine/crates/holon-closure/src/lib.rs merged with no conflict to a second `pub mod one_read;`; removed,
+  the first parent's declaration kept.
+cargo check -p holon-kernel-ref -p holon-closure --lib --examples --tests: clean.
+Root documents held back: none.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== c1d0ccf3840c36ab488c06e04f5c5d02ed17f4f5
+committed 2026-12-18T18:40:37-06:00, authored 2026-12-18T18:40:37-06:00
+Merge hand1/carrier1-stake (1fff8951): HAND-CARRIER-1's frozen stake and its ruled amendment 1
+
+2 files against the first parent: conformance/unify/HAND_CARRIER1_STAKE.md and HAND_CARRIER1_AMEND1.md.
+Conflicts: none. Root documents held back: none.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== fa190afcd895380722d236a65aca5f5501b5e9e4
+committed 2026-12-18T18:40:32-06:00, authored 2026-12-18T18:40:32-06:00
+Merge hand1/hand9-kernels at e51ae414: HAND-9 kernels, gates, amendment 1 and the G-K2 rerun
+
+17 files against the first parent. Merged at e51ae414 on the lead's ruling (the green G-K2 rerun under the
+ruled amendment 1); the branch's later commits (now 828f5808) are held back for a later landing.
+New: kernel_h9.wasm, kernel_h9e.wasm with h9/ and h9e/ fragments and build_h9.sh; gate_h9_same.mjs,
+gate_h9e.mjs, gate_h9e_same.mjs, gate_hand9_k0.sh, gate_hand9_mass.mjs; examples/hand9_pins.rs;
+records HAND9_AMEND1.md and hand9_runs/{gk0_wasm, gk2_amend1, gk2_amend1_plantpk2, replay_gk1_gk5}.txt.
+examples/hand9_gates.rs takes the branch's text (only the branch changed it since 753a9637).
+Conflicts: none. Root documents held back: none.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 6b808eccd7b29791db5690aaee94e0177757c90b
+committed 2026-12-18T18:29:29-06:00, authored 2026-12-18T18:29:29-06:00
+Merge docs/f10-audit (f64be9d5): END_TO_END_AUDIT_M4
+
+1 file against the first parent: conformance/unify/END_TO_END_AUDIT_M4.md (new record; F10a, F10b and B14a on
+the record at fd430a56). Conflicts: none. Root documents held back: none.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 73ec29d030d76e48fa4669fd097d9874bcf2ea7e
+committed 2026-12-18T18:29:29-06:00, authored 2026-12-18T18:29:29-06:00
+Merge tools/bank-macos (6253aacd): bank_worktrees.sh on macOS
+
+1 file against the first parent: tools/bank_worktrees.sh (a read loop in place of mapfile, BSD stat beside
+GNU stat, target*/ and build_*/ left out). Conflicts: none. Root documents held back: none.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== fbf764b1f1b77743eb4e941569f37dfff545f573
+committed 2026-12-18T18:29:21-06:00, authored 2026-12-18T18:29:21-06:00
+Merge land/record-merged (268f17ac): the record-only merge of 60 branches whose content is on main
+
+0 files against the first parent. The branch's tree is main's (fd430a56); the merge records its history
+and changes nothing. Conflicts: none. Root documents held back: none.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== ccdae4f004844fa130437553fc4cffbf9c0d97ab
+committed 2026-12-18T18:29:17-06:00, authored 2026-12-18T18:29:17-06:00
+HAND-8 replay on the Mac: conformance/unify/hand8_runs/REPLAY_MAC.md
+
+Added byte for byte from /Users/macmini/hand8-recert-runs/REPLAY_MAC.md (land/hand8 does not carry it):
+the light lines at F3 and F5 equal to the card's, the read 51 of 51 lines at both forms, the electron's
+four runs combined and audited, HAND-6's F0 line beside.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 4514928e46980e9517a66d5a5646521381b72116
+committed 2026-12-18T18:29:10-06:00, authored 2026-12-18T18:29:10-06:00
+Merge land/hand8 (a86ed51f): HAND-8's landing, B1
+
+25 files against the first parent.
+
+Conflicts and their resolutions:
+- conformance/unify/HAND8_RESULTS.md (record, add/add): the branch's whole. Its parent copy (f5e22fe0) is
+  the first parent's blob 4a4cb952; only the branch changed it since (b0527e09: the freeze commit in full,
+  the electron's raw runs cited as a release asset with its digest).
+- engine/kernel/build_h8.sh (add/add): the branch's, as briefed (builds from src_fork499/).
+- engine/crates/holon-kernel-ref/src/{hand5.rs, h5e.rs} and holon-unify/src/{hand6.rs, hand6_jet.rs}
+  (add/add): first parent's. Each is HAND-8's file extended by HAND-9 (forms 9, 10, 11, kept9); the branch's
+  text is HAND-8's earlier state and holds nothing the first parent's lacks. Branch versions land/hand8:<path>.
+- engine/crates/holon-kernel-ref/examples/hand6_checks.rs (add/add): combined. First parent's K9..K11 arm,
+  plus the branch's HAND8_AMEND1 section 4 check line (fn corners, the corners and cornerprobe commands).
+- holon-kernel-ref/src/lib.rs and holon-unify/src/lib.rs: mod lines, first parent's (it declares mass8,
+  h5e, kept9, hand5e, hand6, hand6_jet already). Git also brought a second `pub mod beat2;` in an
+  unconflicted hunk; removed, the first parent's declaration kept.
+src_fork499/ and build_h5e.sh equal origin/land/tiers-b6's and the first parent's. New:
+h5e/kernel_h8e/f0_h5e.wat and the hand8_runs f3/f5 records with the electron runs' manifest.
+REPLAY_MAC.md is not on the branch; it is added in the next commit.
+cargo check -p holon-kernel-ref -p holon-unify --lib --examples --tests: clean.
+Root documents held back: none.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== d0568cd56027548d5345797ae7be4ca0ebeeaad0
+committed 2026-12-18T18:27:56-06:00, authored 2026-12-18T18:27:56-06:00
+Merge land/all-b (6a6ff015): wave B's 30 merges
+
+1021 files against the first parent (land/all-a 44ebb6c8).
+
+Conflicts (36) and their resolutions:
+- 33 in engine/kernel, all first parent's (land/all-a's joined kernel, 1786 pages): kernel.wasm whole;
+  src/00_memory.wat (page count 500 against 1786, and the $HEADL2 block the branch lacks); the page counts of
+  gate.mjs, gate1r, gate2, gate3, gate3n, gate3p, gate4, gatec, gated, gatel1, gatel2, gatel2j, gater, gatets,
+  gatex, plants1r, plants4, plantsr, plantsts, plantsx, gate_s1x/{mr1_run.mjs, plantsk.mjs, xk0.sh, xr4.sh}
+  (every hunk a page count, 500 or 1785, or its comment); the kernel.wasm line of pins{1r,2,3,3p,4,l1}.sha256
+  (35fa0825 kept against main's fcb2b1be; both stale, a re-pin owed); gpu/build_hand1.sh (add/add, same bytes,
+  mode 100644 kept against 100755).
+- engine/crates/holon-closure/src/lib.rs: mod lines united (read, read_tests).
+- engine/crates/holon-kernel-ref/src/lib.rs: mod lines united, each module once; beat2, cell, cell_on and
+  words_pins_a2/a3 keep the first parent's cfg lines; acuity, d1, draw, x2 added.
+- engine/crates/holon-kernel-ref/examples/gater_ref.rs (add/add): first parent's, the five calls refused by
+  name (44ebb6c8); the branch's single arm (land/all-b:<path>) left out.
+
+Fixed after the automatic merge: the two lines have six merge bases, and git's virtual base let wave B's
+copy of engine/kernel/pins.sha256 (main's kernel line 6a7a9701) replace land/all-a's (6fe2bdea) with no
+conflict; restored to the first parent's. Every other auto-merged path was checked: 60 take the branch's
+text, and where land/all-a had changed the file too (held_charge.rs, holon-closure lib.rs, holon-kernel-ref
+Cargo.toml, lanew_ref.rs, wframes.rs, walkx/mod.rs, frozen/baryo_walk1 DIGESTS and src/lib.rs) the
+branch's text extends land/all-a's line; four are blends (Cargo.toml, Cargo.lock, two lib.rs mod lists).
+
+engine/Cargo.lock: first parent's, then cargo metadata (+8, vendor/trace_engine).
+src/c0_words.wat and src/c1_table_wc.wat: absent from src/ after the merge (land/all-a moved them to
+src_wc/); nine other wave B fragments are in src/ and are joined or moved in later commits.
+Records changed on both sides: three ONE_READ1_TS_RULING files, equal on both.
+Root documents held back: none. Crates left out: none.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+

@@ -1,0 +1,19 @@
+# B14a SPECIES, run 2 (this Mac, local route), second pass: the gates G0 to G7 with their plants, after ConeQuant arrived
+# written 2026-12-19 02:56 -0600 (shell clock); stake frozen at 19c80c22 (unchanged: sha256 ea578f6c...9e2c8be0, same blob as the freeze commit)
+# amendments 1 (06cc3421), 2 (34be13cb), 3 (6223c7fe, form f0f3f0a9: axioms read as none beyond the three standard ones),
+#   4 (088f0e38: the PLUG instruments); audit-form commits for 1 (0b2c4a77) and 2 (25f5f54f)
+# ConeQuant arrived between the two passes (merge of main 3904cb58); PLUG statement file 10293d60 (alone), PLUG commit 2f5910ec
+# generation-0 commit 825e74db, generation-1 commit ad140736; Lean 4.14.0; Mathlib loaded 4bbdccd9 (= lake-manifest pin)
+# gates only: no rule is scored here (outcomes are in the logs and are not read in this file)
+
+pre  merge check       GREEN  lake build CIRISHolon exit 0; Audit/AxiomAudit.lean exit 0, 0 errors, 0 conflict markers, sweep 6738   logs: after_merge_build.log, after_merge_audit.log
+G0 build instrument   GREEN  plant SpeciesLoneCross exit 1 (type mismatch); every file of the route yielded an exit code (Species, SpeciesCopies, SpeciesPlug with -o, root, SpeciesGen1, three statement files, BinderCheck, AxiomAudit, four plants); lake env lean -o accepted   log: local_route_plug.log (620.7 s wall)
+G1 axiom instrument   GREEN  AxiomAudit.lean exit 0 with its #guard_msgs refusing species_card_planted's 'planted' by name; sweep 6740 declarations (6738 + the 2 PLUG names)   log: local_route_plug.log
+G2 plant set          GREEN  plant EmptyCanFail exit 1   log: local_route_plug.log
+G3 blob instrument    GREEN  not rerun: instrument and commits unchanged since the first pass (plant commit 80c3a765: BLOBS DIFFER; c0 c0 REFUSED; not-an-ancestor REFUSED)   logs: G3_plant.log, blob_check_real.log
+G4 statement instr.   GREEN  plant (L8 with [Nonempty P]) DIFFERENCE, exit 1; count 13 + 5 + 2 = 20 at the PLUG commit (bar 20, section 7 with amendment 4)   log: local_route_plug.log
+G5 binder instrument  GREEN  plant lists [Nonempty S], mentions S; finite_uniform lists [Fintype S] (known positive); cone_sum_iff lists none (known negative); ConeQuant's cone_within and cone_within_uniform now found as built constants; Bare and its two fixed terms in BinderCheck.lean, file exit 0   log: local_route_plug.log
+G6 member_check       GREEN  10 of 10 plants convicted (amendment 2); real-store work count charged 18, transverse 9   logs: G6_plants_plug.log, G6_real_count_plug.log
+G7 second instrument  GREEN  SpeciesIndep.lean exit 0, no sorry, no axiom beyond the three standard ones (amendment 3; L2 and E5 use none); G0 plant refuted by B14aSecond.G0_plant_refuted; gate-level comparison agrees; its PLUG part NOT-DECIDED (briefed before ConeQuant), a blind second of the PLUG pair owed   logs: G7_second.log, G7_compare.txt
+
+owed, not gates: MEMBER's second reading by hand (section 9: a person or separate agent choosing its own records, every B5 or B8 tie in any spelling and role, read against GANTT.md:159-160 and the reader condition; reports its count, per-member and set answers) is not covered by G7 and has not been made; MEMBER's two-checkout byte comparison is made at the read; the planned removal of SpeciesCopies (section 3.1) is not made (amendment 4 item 6); runs 1 and 3 (CI) wait on the research lead's push.

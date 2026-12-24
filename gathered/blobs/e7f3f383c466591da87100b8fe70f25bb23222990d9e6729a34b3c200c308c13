@@ -1,0 +1,37 @@
+gates: G1-local green (run 1: errors 0, sorry 0, exit 0; P-G1 draft sorry 31); G2 green (declarations 736, non-standard 0; P-G2 sorryAx 34); G3 green; G4 green; G5 green (run 3, 3c4e4e93); G6 green (P-N refused: true); G1-CI not run (the push is the research lead's word; it confirms only)
+standing walker_kept_not_divisible: PROVED
+standing walker_kept_not_divisible_walk: PROVED
+standing walker_noread_divisible: PROVED
+standing walker_walk_is_lone: PROVED
+standing site_kept_not_divisible: PROVED
+standing site_kept_not_divisible_walk: PROVED
+standing site_walk_not_lone: PROVED
+standing site_noread_divisible: PROVED
+standing siteOnly_kept_fixes_R: PROVED
+standing walker_sector_record: PROVED
+standing site_sector_record: PROVED
+standing walker_joint_triple_sees: PROVED
+standing site_joint_triple_sees: PROVED
+standing joint_noread_blind: PROVED
+standing joint_siteOnly_blind: PROVED
+standing table_fine: PROVED
+standing table_walk: PROVED
+standing table_readingB: PROVED
+OCC3 (a) entries labelled/multiset/exclusion: {"fine":{"none":[8,4,0],"site":[16,8,0],"walker":[64,20,4]},"walk":{"none":[216,56,20],"site":[1728,448,160],"walker":[1728,364,220]}}; reader split true, cell split true
+OCC3 (b) entries labelled/multiset/exclusion: {"fine":{"none":[8,4,0],"site":[16,8,0],"walker":[64,20,0]},"walk":{"none":[216,56,20],"site":[1728,448,160],"walker":[1728,364,160]}}; reader split false, cell split true
+instances READER-W (each class): 12 PROVED, 0 REFUTED, 0 NOT DECIDED, of 12 (walker_kept_not_divisible 6, walker_kept_not_divisible_walk 6)
+instances READER-S (each class): 16 PROVED, 0 REFUTED, 0 NOT DECIDED, of 16 (site_kept_not_divisible 6, site_kept_not_divisible_walk 6, site_walk_not_lone 4)
+instances JOINT (each class): 4 PROVED, 0 REFUTED, 0 NOT DECIDED, of 4 (walker_joint_triple_sees 2, site_joint_triple_sees 2)
+instances CONTENT: 12 PROVED, 0 REFUTED, 0 NOT DECIDED, of 12 (walker_sector_record 6, site_sector_record 6)
+rule.READER-W.spin: KEPT-NEEDED-PER-WALKER (lone, repeated)
+rule.READER-S.spin: KEPT-NEEDED-SET
+rule.JOINT.spin: JOINT-TRIPLE-SEES-BOTH
+rule.READER-W.walkOn: KEPT-NEEDED-PER-WALKER (lone, repeated)
+rule.READER-S.walkOn: KEPT-NEEDED-SET
+rule.JOINT.walkOn: JOINT-TRIPLE-SEES-BOTH
+rule.READER-W.walkAll: KEPT-NEEDED-PER-WALKER (lone, repeated)
+rule.READER-S.walkAll: KEPT-NEEDED-SET
+rule.JOINT.walkAll: JOINT-TRIPLE-SEES-BOTH
+rule.CONTENT: CONTENT-DIFFERS
+rule.OCC3.a: OCC3-SPLIT-BOTH
+rule.OCC3.b: OCC3-SPLIT-BY-CELL-ONLY

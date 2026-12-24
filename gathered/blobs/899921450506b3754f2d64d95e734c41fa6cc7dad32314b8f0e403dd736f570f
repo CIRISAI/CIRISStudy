@@ -1,0 +1,227 @@
+HAND-9 G-K0 and P-K0 (HAND9_STAKE.md section 3; engine/kernel/SPEC_HAND9_MASS.md sections 1 to 4) on the WebAssembly forks, 2026-12-18, the CIRISHolon Mac (4 performance and 6 efficiency cores), every step under nice -n 19 with at most 2 threads, 3 min 49 s in all.
+The forks (committed at f4c36070): light engine/kernel/h9/e0_hand5k.wat (HAND-8's h8/e0_hand5f.wat, the source of kernel_h8.wasm 91e5f2a6, with the kept forms), built by engine/kernel/build_h9.sh into kernel_h9.wasm; electron engine/kernel/h9e/f0_h9e.wat (HAND-8's h5e/f0_h5e.wat at amendment 2, the source of kernel_h8e2.wasm 2e0149ed, with the kept forms), built by engine/kernel/build_h5e.sh kernel_h9e.wasm h9e/f0_h9e.wat. The build tools: wasm-tools 1.264.0 (parse, validate, print) and a stand-in for GNU realpath -m on PATH (macOS realpath has no -m); with them the build scripts rebuild kernel_h8.wasm 91e5f2a6, kernel_h8e2.wasm 2e0149ed and kernel_h8e.wasm 46db2f11 (h5e/f0_h5e.wat at 14f63d19) byte for byte.
+The referee: holon_kernel_ref::kept9 through hand5's Mass and h5e (64909753, in the branch base 753a9637), mass8 at F3 and F5; the pins by engine/crates/holon-kernel-ref/examples/hand9_pins.rs. The command: bash engine/kernel/gate_hand9_k0.sh <the built examples>, from engine/.
+Sets: light, HAND-6's 1,400 G-Z1 modes (seed 0x4836_2026, the near-closings of HAND-6's F0 at lam = 1) x the twelve combinations, q = h e_x by HAND-6's step rule; electron, HAND-5's 1,000 loop points (seed 0x4838_2030) through the mass functions and h5e_sigma, L2's 256 points inside F (seed 0x4838_2028) and its 7 special points through h5e_point. lam in {0, 0.25, 1}, as HAND-8's G-M0. G-Z1's 200 ball modes wait on the survey's amendment (g_n, v_max): owed.
+P-K0 is bit 0x100 of the form word, set in the kernel alone; at lam = 0 the read's turn is 0, so P-K0 moves no bit there and convicts at lam = 0.25 and 1.
+
+kernels: kernel_h9.wasm caac018ac3d4a489495f6b557089ca7952b6a04be47a782abe9cb354cfaca049, kernel_h9e.wasm e9f92e299b413170eeb82f7f517a42195bbe09d1faa1bc8ab0e55f2ab85990c6
+         kernel_h8.wasm 91e5f2a664849f599fed2a6ec768c81a0b3feb5293eb0345e138b555ce5d92db, kernel_h8e2.wasm 2e0149ed55aebd9e27bee23a45cbd64e4fe1c2dc5f53f428a46e55ef4819afd8, kernel_h8e.wasm 46db2f119530e60580322a82be783cde849dda490d463af5e5fb094fe46d4ce1
+pins light word 9 lam 0:    16800 lines, sha256 52b0a2ab032d9e873450b25988ceee320d2d1d95bba834b20b0d68d0d087e6df
+pins light word 9 lam 0.25:    16800 lines, sha256 085c7d5097def43e5bdb1e5deebbbe8435e64aca9031913ad4c54dd48f73edeb
+pins light word 9 lam 1:    16800 lines, sha256 68021d5d7e96bd06ed9089c8799b0db08cbee55ec5f0451678ece9fc8c7ba7a8
+pins light word 10 lam 0:    16800 lines, sha256 42f02e7c4ab96be1201571386ba7624d01971ba92835346eb9445bdf9d9ae36d
+pins light word 10 lam 0.25:    16800 lines, sha256 88633e5976d31b8874841048e580ccc6a444bcb7fc6ff05baec4e04d97c88851
+pins light word 10 lam 1:    16800 lines, sha256 936251e50724aada514b8f0f1c738dcedf529efd988b0374aec14d587a840702
+pins light word 11 lam 0:    16800 lines, sha256 8a6dc5b53214dce074033ae2ab000e2e67b3c9ef3d6f0d13c92a6b5051f03890
+pins light word 11 lam 0.25:    16800 lines, sha256 da7402ad87fef98f891dc9ed462c44fc469dc0d6a65a7085a895eb02302ebe40
+pins light word 11 lam 1:    16800 lines, sha256 af4e0a3ee913921e3b337e82af24701b4ff233421bc0848df7e7d5d5a27d4a17
+pins light word 3 lam 0:    16800 lines, sha256 7723ec333be4213729897f66b0413aa0f5e1e27a0ce4a11666c9ce940c77968b
+pins light word 3 lam 0.25:    16800 lines, sha256 9c4836c78351843acb91910433879ccf2fc185eea990d9456de47a174d13dc6e
+pins light word 3 lam 1:    16800 lines, sha256 c742d254a44de047ce0b431b2fb1eac541a0cdfd840ccd6a091a7d4e7e4e5867
+pins light word 5 lam 0:    16800 lines, sha256 89d37fc06ca56775db02c437b67444796dbd13ac3a7a6f900e917577aa12f9db
+pins light word 5 lam 0.25:    16800 lines, sha256 5141f665cdab753da73b3725a5f283b627310a3185fb8b885f2f1ce9cffb35e8
+pins light word 5 lam 1:    16800 lines, sha256 35ccdf3836981eeca8ffa05972188f4ed1533938397364b1bcd0e6eb2f25bfb0
+pins light word 9 lam 0.25 plants 1:    16800 lines, sha256 eb83d7c945276bc843e85572e691e8a29dd0756a5bf63e84ebb8e5e74d357d05
+mass and sigma 9000 rows each
+point 2367 rows
+wrote /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_h9e.json (13888034 bytes)
+pins electron pins_h9e.json: sha256 4e659422a99a9d1b311b69d59a8030ec5422af9695d256fc7ee943dcd548a533
+$ node gate_hand9_mass.mjs kernel_h9.wasm /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_9_0.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_9_0.25.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_9_1.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_10_0.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_10_0.25.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_10_1.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_11_0.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_11_0.25.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_11_1.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_9_0.25_pw2.txt
+G-K0 pins_9_0.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 0 of 16800 points differ (output at 0, masses at 0): equal, the turn is 0 at lam = 0
+G-K0 pins_9_0.25.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 16800 of 16800 points differ (output at 16800, masses at 16800): CONVICTED
+G-K0 pins_9_1.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 16800 of 16800 points differ (output at 16800, masses at 16800): CONVICTED
+G-K0 pins_10_0.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 0 of 16800 points differ (output at 0, masses at 0): equal, the turn is 0 at lam = 0
+G-K0 pins_10_0.25.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 16800 of 16800 points differ (output at 16800, masses at 16800): CONVICTED
+G-K0 pins_10_1.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 16800 of 16800 points differ (output at 16800, masses at 16800): CONVICTED
+G-K0 pins_11_0.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 0 of 16800 points differ (output at 0, masses at 0): equal, the turn is 0 at lam = 0
+G-K0 pins_11_0.25.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 16800 of 16800 points differ (output at 16799, masses at 16800): CONVICTED
+G-K0 pins_11_1.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 16800 of 16800 points differ (output at 16800, masses at 16800): CONVICTED
+G-K0 pins_9_0.25_pw2.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 16800 of 16800 points differ (output at 16789, masses at 16800): CONVICTED
+$ node gate_hand9_mass.mjs kernel_h9.wasm /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_3_0.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_3_0.25.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_3_1.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_5_0.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_5_0.25.txt /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_5_1.txt
+G-K0 pins_3_0.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 0 of 16800 points differ (output at 0, masses at 0): equal, the turn is 0 at lam = 0
+G-K0 pins_3_0.25.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 16800 of 16800 points differ (output at 16800, masses at 16800): CONVICTED
+G-K0 pins_3_1.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 16800 of 16800 points differ (output at 16800, masses at 16800): CONVICTED
+G-K0 pins_5_0.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 0 of 16800 points differ (output at 0, masses at 0): equal, the turn is 0 at lam = 0
+G-K0 pins_5_0.25.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 16800 of 16800 points differ (output at 16800, masses at 16800): CONVICTED
+G-K0 pins_5_1.txt: 16800 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 16800 of 16800 points differ (output at 16800, masses at 16800): CONVICTED
+$ node gate_h9_same.mjs kernel_h9.wasm kernel_h8.wasm /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_9_0.25.txt
+G-K0 f=0,3,5 word 0 lam 0 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 0 lam 0.25 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 0 lam 1 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 0 lam 0.25 plants 1: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 0 lam 0.25 plants 2: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 0 lam 0.25 plants 4: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 0 lam 0.25 plants 8: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 0 lam 0.25 plants 16: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 0 lam 0.25 plants 32: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 3 lam 0 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 3 lam 0.25 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 3 lam 1 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 3 lam 0.25 plants 1: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 3 lam 0.25 plants 2: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 3 lam 0.25 plants 4: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 3 lam 0.25 plants 8: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 3 lam 0.25 plants 16: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 3 lam 0.25 plants 32: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 5 lam 0 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 5 lam 0.25 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 5 lam 1 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 5 lam 0.25 plants 1: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 5 lam 0.25 plants 2: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 5 lam 0.25 plants 4: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 5 lam 0.25 plants 8: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 5 lam 0.25 plants 16: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 5 lam 0.25 plants 32: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 259 lam 0 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 259 lam 0.25 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 259 lam 1 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 259 lam 0.25 plants 1: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 259 lam 0.25 plants 2: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 259 lam 0.25 plants 4: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 259 lam 0.25 plants 8: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 259 lam 0.25 plants 16: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 259 lam 0.25 plants 32: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 261 lam 0 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 261 lam 0.25 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 261 lam 1 plants 0: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 261 lam 0.25 plants 1: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 261 lam 0.25 plants 2: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 261 lam 0.25 plants 4: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 261 lam 0.25 plants 8: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 261 lam 0.25 plants 16: 16800 points, 0 differ from HAND-8's fork, 0 refused
+G-K0 f=0,3,5 word 261 lam 0.25 plants 32: 16800 points, 0 differ from HAND-8's fork, 0 refused
+h5_form on the words -2 .. 0x210: 0 answer apart from HAND-8's beyond the new words; accepted by the HAND-9 fork alone: 0x9 0xa 0xb 0x109 0x10a 0x10b
+G-K0 f = 0, 3, 5 against HAND-8's fork: PASS (32.3 s)
+$ node gate_hand5.mjs kernel_h9.wasm
+HAND5 box64   PASS  64 calls, 0 differ
+HAND5 points  PASS  16384 calls, 0 differ
+HAND5 special PASS  72 calls, 0 differ
+HAND5 refuse  PASS  14 calls, 0 differ
+GATE HAND5 PASS
+HAND5 regime (kernel side): PASS imports 0, pages 501 before, 501 after
+$ node gate_hand5.mjs kernel_h9.wasm --plants
+PLANT P-W2 (mask=0x1) CAUGHT: total=72 diff_vs_planted_ref=0 diff_vs_unplanted_ref=54
+PLANT P-W3 (mask=0x2) CAUGHT: total=72 diff_vs_planted_ref=0 diff_vs_unplanted_ref=54
+PLANT P-W5 (mask=0x4) CAUGHT: total=72 diff_vs_planted_ref=0 diff_vs_unplanted_ref=72
+PLANT P-W8 (mask=0x8) CAUGHT: total=72 diff_vs_planted_ref=0 diff_vs_unplanted_ref=18
+CARRIER REV (mask=0x10, not a plant) EQUAL: total=72 diff_vs_ref_with_rev=0 diff_vs_forward_ref=72 (reported, decides nothing)
+PLANT P-W10 (mask=0x20) CAUGHT: total=72 diff_vs_planted_ref=0 diff_vs_rev_ref=72
+HAND5 PLANTS PASS (imports=0, pages=501->501)
+$ node gate_h9e.mjs kernel_h9e.wasm --pins /Users/macmini/CIRISHolon-wt/hand9k/engine/kernel/build/hand9_pins/pins_h9e.json
+G-K0 mass: 9000 calls, 0 differing: PASS (f=9 lam=0: 0 of 1000; f=9 lam=0.25: 0 of 1000; f=9 lam=1: 0 of 1000; f=10 lam=0: 0 of 1000; f=10 lam=0.25: 0 of 1000; f=10 lam=1: 0 of 1000; f=11 lam=0: 0 of 1000; f=11 lam=0.25: 0 of 1000; f=11 lam=1: 0 of 1000)
+P-K0 mass f=9 lam=0: 0 of 1000 rows differ under form word f | 0x100: equal, the turn is 0
+P-K0 mass f=9 lam=0.25: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+P-K0 mass f=9 lam=1: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+P-K0 mass f=10 lam=0: 0 of 1000 rows differ under form word f | 0x100: equal, the turn is 0
+P-K0 mass f=10 lam=0.25: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+P-K0 mass f=10 lam=1: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+P-K0 mass f=11 lam=0: 0 of 1000 rows differ under form word f | 0x100: equal, the turn is 0
+P-K0 mass f=11 lam=0.25: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+P-K0 mass f=11 lam=1: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+G-K0 sigma: 9000 calls, 0 differing: PASS (f=9 lam=0: 0 of 1000; f=9 lam=0.25: 0 of 1000; f=9 lam=1: 0 of 1000; f=10 lam=0: 0 of 1000; f=10 lam=0.25: 0 of 1000; f=10 lam=1: 0 of 1000; f=11 lam=0: 0 of 1000; f=11 lam=0.25: 0 of 1000; f=11 lam=1: 0 of 1000)
+P-K0 sigma f=9 lam=0: 0 of 1000 rows differ under form word f | 0x100: equal, the turn is 0
+P-K0 sigma f=9 lam=0.25: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+P-K0 sigma f=9 lam=1: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+P-K0 sigma f=10 lam=0: 0 of 1000 rows differ under form word f | 0x100: equal, the turn is 0
+P-K0 sigma f=10 lam=0.25: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+P-K0 sigma f=10 lam=1: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+P-K0 sigma f=11 lam=0: 0 of 1000 rows differ under form word f | 0x100: equal, the turn is 0
+P-K0 sigma f=11 lam=0.25: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+P-K0 sigma f=11 lam=1: 1000 of 1000 rows differ under form word f | 0x100: CONVICTED
+G-K0 point: 2367 calls, 0 differing: PASS (f=9 lam=0: 0 of 263; f=9 lam=0.25: 0 of 263; f=9 lam=1: 0 of 263; f=10 lam=0: 0 of 263; f=10 lam=0.25: 0 of 263; f=10 lam=1: 0 of 263; f=11 lam=0: 0 of 263; f=11 lam=0.25: 0 of 263; f=11 lam=1: 0 of 263)
+P-K0 point f=9 lam=0: 0 of 263 rows differ under form word f | 0x100: equal, the turn is 0
+P-K0 point f=9 lam=0.25: 261 of 263 rows differ under form word f | 0x100: CONVICTED
+P-K0 point f=9 lam=1: 262 of 263 rows differ under form word f | 0x100: CONVICTED
+P-K0 point f=10 lam=0: 0 of 263 rows differ under form word f | 0x100: equal, the turn is 0
+P-K0 point f=10 lam=0.25: 261 of 263 rows differ under form word f | 0x100: CONVICTED
+P-K0 point f=10 lam=1: 262 of 263 rows differ under form word f | 0x100: CONVICTED
+P-K0 point f=11 lam=0: 0 of 263 rows differ under form word f | 0x100: equal, the turn is 0
+P-K0 point f=11 lam=0.25: 261 of 263 rows differ under form word f | 0x100: CONVICTED
+P-K0 point f=11 lam=1: 262 of 263 rows differ under form word f | 0x100: CONVICTED
+G-K0 refuse: 18 calls, 0 differing: PASS
+G-K0 PASS (34.6 s, kernel_h9e.wasm)
+$ node gate_h9e_same.mjs kernel_h9e.wasm kernel_h8e2.wasm --words 0,3,5,0x103,0x105
+G-K0 f=0,3,5 word 0x0 lam 0 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 1 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x3 lam 0 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x3 lam 0.25 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x3 lam 1 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x5 lam 0 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x5 lam 0.25 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x5 lam 1 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x103 lam 0 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x103 lam 0.25 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x103 lam 1 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x105 lam 0 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x105 lam 0.25 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x105 lam 1 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 1: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 2: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 4: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 8: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 16: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 32: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 64: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 128: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+h5e_form on the words -2 .. 0x210: 0 answer apart from kernel_h8e2.wasm beyond the new words; accepted by the HAND-9 fork alone: 0x9 0xa 0xb 0x109 0x10a 0x10b
+G-K0 f = 0, 3, 5: kernel_h9e.wasm against kernel_h8e2.wasm, words 0x0 0x3 0x5 0x103 0x105: PASS (20.8 s)
+$ node gate_h9e_same.mjs kernel_h9e.wasm kernel_h8e.wasm --words 0,5,0x105
+G-K0 f=0,3,5 word 0x0 lam 0 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 1 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x5 lam 0 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x5 lam 0.25 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x5 lam 1 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x105 lam 0 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x105 lam 0.25 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x105 lam 1 plants 0: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 1: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 2: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 4: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 8: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 16: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 32: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 64: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+G-K0 f=0,3,5 word 0x0 lam 0.25 plants 128: mass 1000 calls 0 differ; sigma 1000 calls 0 differ; point 263 calls 0 differ
+h5e_form on the words -2 .. 0x210: 0 answer apart from kernel_h8e.wasm beyond the new words; accepted by the HAND-9 fork alone: 0x9 0xa 0xb 0x109 0x10a 0x10b
+G-K0 f = 0, 3, 5: kernel_h9e.wasm against kernel_h8e.wasm, words 0x0 0x5 0x105: PASS (10.9 s)
+$ node gate_h5e.mjs kernel_h9e.wasm
+H5E-G1(a) sigma: 5632 calls, 0 differing: PASS
+H5E-G1(a) point: 2630 calls, 0 differing: PASS
+H5E-G1(a) dir: 32 calls, 0 differing: PASS
+H5E-G1(a) refuse: 9 calls, 0 differing: PASS
+H5E-G1(b) regime: imports 0, pages 502 -> 502: PASS
+H5E-G1 PASS (4.3 s, kernel_h9e.wasm)
+$ node gate_h8e.mjs kernel_h9e.wasm
+G-M0(i) mass: 6000 calls, 0 differing: PASS
+P-M0 mass f=3: 1000 of 1000 lam = 1 rows differ under form word f | 0x100: CONVICTED
+P-M0 mass f=5: 1000 of 1000 lam = 1 rows differ under form word f | 0x100: CONVICTED
+G-M0(i) sigma: 6000 calls, 0 differing: PASS
+P-M0 sigma f=3: 1000 of 1000 lam = 1 rows differ under form word f | 0x100: CONVICTED
+P-M0 sigma f=5: 1000 of 1000 lam = 1 rows differ under form word f | 0x100: CONVICTED
+G-M0(i) point: 1578 calls, 0 differing: PASS
+P-M0 point f=3: 261 of 263 lam = 1 rows differ under form word f | 0x100: CONVICTED
+P-M0 point f=5: 261 of 263 lam = 1 rows differ under form word f | 0x100: CONVICTED
+G-M0 refuse: 7 calls, 0 differing: PASS
+G-M0(i) PASS (4.7 s, kernel_h9e.wasm)
+G-K0 on the WebAssembly forks: PASS
+nice -n 19 bash kernel/gate_hand9_k0.sh   172.87s user 1.25s system 76% cpu 3:49.09 total
+
+The electron fork through the device translator (engine/kernel/h5e/gpu/translate.mjs kernel_h9e.wasm <out> --inline-max 0, as h5e/gpu/build.sh): 163 functions translated (kernel_h8e2.wasm: 147; the 16 more are $e9_* and $e_word), no instruction refused. The device builds (nvcc) and G-K0's device clause run on a GPU host: owed. The light device layout (gpu/hand8_points.cu with gpu/hand8_reg2.cuh, written by hand) gains the kept forms by hand: owed.

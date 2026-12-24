@@ -1,0 +1,448 @@
+== conformance/m1/lean_check.sh, 2026-12-18, HEAD 876c1a09
+== build.log
+Fri Dec 18 23:52:35 CST 2026
+nice -n 19 lake build CIRISHolon.FinalThree CIRISHolon.Forced CIRISHolon.ForcedThree CIRISHolon.OffsetWalk CIRISHolon.Periods CIRISHolon.RelationalEndToEnd CIRISHolon.StraightLine CIRISHolon.WalkCPT 
+ℹ [5697/5787] Replayed CIRISHolon.FinalThree
+info: ././././CIRISHolon/FinalThree.lean:188:0: 'CIRISHolon.FinalThree.finite_density_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/FinalThree.lean:189:0: 'CIRISHolon.FinalThree.cp_witness_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/FinalThree.lean:190:0: 'CIRISHolon.FinalThree.isotropic_cone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/FinalThree.lean:191:0: 'CIRISHolon.FinalThree.wilson_trace_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5702/5787] Replayed CIRISHolon.Drive
+warning: ././././CIRISHolon/Drive.lean:538:71: unused variable `hab`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././CIRISHolon/Drive.lean:595:6: '(rw [Finset.card_filter]; push_cast; rfl)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:596:6: 'simp [Finset.card_filter]' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:595:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/Drive.lean:596:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/Drive.lean:763:122: '(trace_state; omega)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:778:122: '(trace_state; omega)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:763:122: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/Drive.lean:778:122: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/Drive.lean:763:109: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/Drive.lean:778:109: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/Drive.lean:801:151: '(trace_state; omega)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:815:151: '(trace_state; omega)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:801:151: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/Drive.lean:815:151: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/Drive.lean:801:138: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/Drive.lean:815:138: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/Drive.lean:845:151: '(trace_state; omega)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:858:151: '(trace_state; omega)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:845:151: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/Drive.lean:858:151: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/Drive.lean:845:138: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/Drive.lean:858:138: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/Drive.lean:970:6: 'exact (congrFun (Equiv.Perm.iterate_eq_pow e n) x).symm' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:970:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/Drive.lean:978:6: 'exact (congrFun (Equiv.Perm.iterate_eq_pow e⁻¹ n) x).symm' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:978:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/Drive.lean:1109:49: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1109:118: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1121:49: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1121:118: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1170:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1184:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1198:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1211:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1224:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1238:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1269:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1273:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1279:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1283:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1287:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/Drive.lean:1293:50: '(try dsimp only)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [5703/5787] Replayed CIRISHolon.StraightLine
+warning: ././././CIRISHolon/StraightLine.lean:278:0: automatically included section variable(s) unused in theorem 'CIRISHolon.StraightLine.Reach.comp':
+  [AddCommGroup V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././CIRISHolon/StraightLine.lean:294:0: automatically included section variable(s) unused in theorem 'CIRISHolon.StraightLine.reach_onsite':
+  [AddCommGroup V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././CIRISHolon/StraightLine.lean:690:0: automatically included section variable(s) unused in theorem 'CIRISHolon.StraightLine.mirror_mirror':
+  [AddCommGroup V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5704/5787] Replayed CIRISHolon.Forced
+warning: ././././CIRISHolon/Forced.lean:88:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [5709/5787] Replayed CIRISHolon.ReadEdges
+warning: ././././CIRISHolon/ReadEdges.lean:165:32: '(apply Complex.ext <;> simp [pauli, h])' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:165:32: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:185:64: 'linear_combination (-((1 - p) * (1 - v 2))) * hn' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:185:115: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:187:42: 'ring1' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:187:50: 'simp' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:190:61: 'linear_combination (-((1 - p) * (-v 0))) * hn' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:190:109: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:192:58: 'linear_combination (-((1 - p) * v 1)) * hn' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:192:103: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:195:61: 'linear_combination (-((1 - p) * (-v 0))) * hn' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:195:109: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:197:61: 'linear_combination (-((1 - p) * (-v 1))) * hn' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:197:109: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:200:64: 'linear_combination (-((1 - p) * (1 + v 2))) * hn' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:200:115: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:202:42: 'ring1' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:202:50: 'simp' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:185:64: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:185:115: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:187:42: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:187:50: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:190:61: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:190:109: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:192:58: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:192:103: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:195:61: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:195:109: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:197:61: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:197:109: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:200:64: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:200:115: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:202:42: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:202:50: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/ReadEdges.lean:184:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:186:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:189:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:191:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:194:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:196:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:199:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReadEdges.lean:201:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [5765/5787] Replayed CIRISHolon.PartnerTime
+info: ././././CIRISHolon/PartnerTime.lean:62:37: Try this: ring_nf
+info: ././././CIRISHolon/PartnerTime.lean:65:37: Try this: ring_nf
+⚠ [5776/5787] Replayed CIRISHolon.CubeWalk
+warning: ././././CIRISHolon/CubeWalk.lean:329:47: '(try norm_num)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/CubeWalk.lean:329:47: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/CubeWalk.lean:328:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/CubeWalk.lean:332:47: '(try norm_num)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/CubeWalk.lean:332:47: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/CubeWalk.lean:331:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/CubeWalk.lean:335:47: '(try norm_num)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/CubeWalk.lean:335:47: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/CubeWalk.lean:334:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/CubeWalk.lean:338:47: '(try norm_num)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/CubeWalk.lean:338:47: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././CIRISHolon/CubeWalk.lean:337:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/CubeWalk.lean:524:77: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/CubeWalk.lean:525:31: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././CIRISHolon/CubeWalk.lean:525:31: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [5784/5787] Replayed CIRISHolon.ReaderWalks
+info: ././././CIRISHolon/ReaderWalks.lean:45:14: Try this: ring_nf
+warning: ././././CIRISHolon/ReaderWalks.lean:45:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/ReaderWalks.lean:45:2: 'congr 1' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [5786/5787] Replayed CIRISHolon.RelationalEndToEnd
+warning: ././././CIRISHolon/RelationalEndToEnd.lean:459:0: automatically included section variable(s) unused in theorem 'CIRISHolon.RelationalEndToEnd.cayley_hermitian':
+  [Fintype k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype k] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././CIRISHolon/RelationalEndToEnd.lean:494:0: automatically included section variable(s) unused in theorem 'CIRISHolon.RelationalEndToEnd.cayley_resolvent_hermitian':
+  [DecidableEq k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq k] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: ././././CIRISHolon/RelationalEndToEnd.lean:646:0: 'CIRISHolon.RelationalEndToEnd.relational_closure_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/RelationalEndToEnd.lean:649:0: 'CIRISHolon.RelationalEndToEnd.cyclic_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/RelationalEndToEnd.lean:652:0: 'CIRISHolon.RelationalEndToEnd.cyclic_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/RelationalEndToEnd.lean:655:0: 'CIRISHolon.RelationalEndToEnd.cyclic_reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/RelationalEndToEnd.lean:658:0: 'CIRISHolon.RelationalEndToEnd.polar_link_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/RelationalEndToEnd.lean:661:0: 'CIRISHolon.RelationalEndToEnd.cayley_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/RelationalEndToEnd.lean:664:0: 'CIRISHolon.RelationalEndToEnd.rca_end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5787/5787] Built CIRISHolon.Periods
+Build completed successfully.
+exit 0
+Fri Dec 18 23:52:55 CST 2026
+== M1Check.lean
+import CIRISHolon.FinalThree
+import CIRISHolon.Forced
+import CIRISHolon.ForcedThree
+import CIRISHolon.OffsetWalk
+import CIRISHolon.Periods
+import CIRISHolon.RelationalEndToEnd
+import CIRISHolon.StraightLine
+import CIRISHolon.WalkCPT
+#check @CIRISHolon.FinalThree.plaquette_covariant
+#print axioms CIRISHolon.FinalThree.plaquette_covariant
+#check @CIRISHolon.FinalThree.wilson_trace_invariant
+#print axioms CIRISHolon.FinalThree.wilson_trace_invariant
+#check @CIRISHolon.Forced.colour_bits_six_of_96
+#print axioms CIRISHolon.Forced.colour_bits_six_of_96
+#check @CIRISHolon.Forced.forced_is_generation
+#print axioms CIRISHolon.Forced.forced_is_generation
+#check @CIRISHolon.Forced.reading_forced_sm
+#print axioms CIRISHolon.Forced.reading_forced_sm
+#check @CIRISHolon.Forced.squared_charge
+#print axioms CIRISHolon.Forced.squared_charge
+#check @CIRISHolon.ForcedThree.step_three_is_the_walk_on_a_class
+#print axioms CIRISHolon.ForcedThree.step_three_is_the_walk_on_a_class
+#check @CIRISHolon.ForcedThree.step_three_keeps_class
+#print axioms CIRISHolon.ForcedThree.step_three_keeps_class
+#check @CIRISHolon.ForcedThree.three_copies
+#print axioms CIRISHolon.ForcedThree.three_copies
+#check @CIRISHolon.OffsetWalk.speed_bound
+#print axioms CIRISHolon.OffsetWalk.speed_bound
+#check @CIRISHolon.OffsetWalk.speed_eq_one_iff
+#print axioms CIRISHolon.OffsetWalk.speed_eq_one_iff
+#check @CIRISHolon.Periods.periods_32
+#print axioms CIRISHolon.Periods.periods_32
+#check @CIRISHolon.RelationalEndToEnd.closure_iff
+#print axioms CIRISHolon.RelationalEndToEnd.closure_iff
+#check @CIRISHolon.RelationalEndToEnd.cyclic_minimal
+#print axioms CIRISHolon.RelationalEndToEnd.cyclic_minimal
+#check @CIRISHolon.RelationalEndToEnd.cyclic_reversible
+#print axioms CIRISHolon.RelationalEndToEnd.cyclic_reversible
+#check @CIRISHolon.RelationalEndToEnd.frame_boundary_schedule_one_class
+#print axioms CIRISHolon.RelationalEndToEnd.frame_boundary_schedule_one_class
+#check @CIRISHolon.RelationalEndToEnd.heavyDoublet_comm_det
+#print axioms CIRISHolon.RelationalEndToEnd.heavyDoublet_comm_det
+#check @CIRISHolon.RelationalEndToEnd.rank_one_no_CP
+#print axioms CIRISHolon.RelationalEndToEnd.rank_one_no_CP
+#check @CIRISHolon.RelationalEndToEnd.relational_closure_witness
+#print axioms CIRISHolon.RelationalEndToEnd.relational_closure_witness
+#check @CIRISHolon.RelationalEndToEnd.stationary_mixing_requires_distinct_reductions
+#print axioms CIRISHolon.RelationalEndToEnd.stationary_mixing_requires_distinct_reductions
+#check @CIRISHolon.StraightLine.step3_thirds
+#print axioms CIRISHolon.StraightLine.step3_thirds
+#check @CIRISHolon.StraightLine.walk_speed_le_one
+#print axioms CIRISHolon.StraightLine.walk_speed_le_one
+#check @CIRISHolon.WalkCPT.antiparticle_frame_walk
+#print axioms CIRISHolon.WalkCPT.antiparticle_frame_walk
+== axioms.log
+Fri Dec 18 23:52:55 CST 2026
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+@CIRISHolon.FinalThree.plaquette_covariant : ∀ {k : Type} [inst : Fintype k] [inst_1 : DecidableEq k]
+  (L12 L23 L34 L41 g1 g2 g3 g4 : Matrix k k ℂ),
+  g2 * g2.conjTranspose = 1 →
+    g3 * g3.conjTranspose = 1 →
+      g4 * g4.conjTranspose = 1 →
+        g1.conjTranspose * L12 * g2 * (g2.conjTranspose * L23 * g3) * (g3.conjTranspose * L34 * g4) *
+            (g4.conjTranspose * L41 * g1) =
+          g1.conjTranspose * (L12 * L23 * L34 * L41) * g1
+'CIRISHolon.FinalThree.plaquette_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CIRISHolon.FinalThree.wilson_trace_invariant : ∀ {k : Type} [inst : Fintype k] [inst_1 : DecidableEq k]
+  (L12 L23 L34 L41 g1 g2 g3 g4 : Matrix k k ℂ),
+  g1 * g1.conjTranspose = 1 →
+    g2 * g2.conjTranspose = 1 →
+      g3 * g3.conjTranspose = 1 →
+        g4 * g4.conjTranspose = 1 →
+          (g1.conjTranspose * L12 * g2 * (g2.conjTranspose * L23 * g3) * (g3.conjTranspose * L34 * g4) *
+                (g4.conjTranspose * L41 * g1)).trace =
+            (L12 * L23 * L34 * L41).trace
+'CIRISHolon.FinalThree.wilson_trace_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.Forced.colour_bits_six_of_96 : Fintype.card CIRISHolon.Forced.Ident = 96 ∧
+  (Finset.filter
+        (fun x =>
+          ∀ (s : CIRISHolon.Forced.State),
+            CIRISHolon.Forced.identCharge6 x s =
+              6 * ↑s.2.2.2.toNat + 2 * ↑(s.1.toNat + s.2.1.toNat + s.2.2.1.toNat) - 6)
+        Finset.univ).card =
+    6
+'CIRISHolon.Forced.colour_bits_six_of_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.Forced.forced_is_generation : ↑(CIRISHolon.Forced.qnList
+      (CIRISHolon.Forced.forcedL CIRISHolon.Forced.table)) =
+  CIRISHolon.Forced.smGen
+'CIRISHolon.Forced.forced_is_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.Forced.reading_forced_sm : ∀ (bs : List Bool),
+  bs.length = 16 →
+    ↑(CIRISHolon.Forced.qnList bs) = CIRISHolon.Forced.smGen → bs = CIRISHolon.Forced.forcedL CIRISHolon.Forced.table
+'CIRISHolon.Forced.reading_forced_sm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.Forced.squared_charge : ∑ w ∈ Finset.filter (fun w => CIRISHolon.StraightLine.Allowed w) Finset.univ,
+      CIRISHolon.StraightLine.charge6 w ^ 2 =
+    192 ∧
+  CIRISHolon.StraightLine.charge6 (CIRISHolon.Forced.up 0) ^ 2 +
+          CIRISHolon.StraightLine.charge6 (CIRISHolon.Forced.up 1) ^ 2 +
+        CIRISHolon.StraightLine.charge6 (CIRISHolon.Forced.down 2) ^ 2 =
+      36 ∧
+    CIRISHolon.StraightLine.charge6 (CIRISHolon.Forced.up 0) ^ 2 +
+          CIRISHolon.StraightLine.charge6 (CIRISHolon.Forced.down 1) ^ 2 +
+        CIRISHolon.StraightLine.charge6 (CIRISHolon.Forced.down 2) ^ 2 =
+      24
+'CIRISHolon.Forced.squared_charge' depends on axioms: [propext, Quot.sound]
+CIRISHolon.ForcedThree.step_three_is_the_walk_on_a_class : ∀ (z r : ℤ) (p : CIRISHolon.Drive.Site),
+  CIRISHolon.Drive.shiftFn (3 * z) (CIRISHolon.ForcedThree.classPlace r p) =
+    CIRISHolon.ForcedThree.classPlace r (CIRISHolon.Drive.shiftFn z p)
+'CIRISHolon.ForcedThree.step_three_is_the_walk_on_a_class' depends on axioms: [propext, Quot.sound]
+CIRISHolon.ForcedThree.step_three_keeps_class : ∀ (z : ℤ) (p : CIRISHolon.Drive.Site),
+  (CIRISHolon.Drive.shiftFn (3 * z) p).1 % 3 = p.1 % 3
+'CIRISHolon.ForcedThree.step_three_keeps_class' depends on axioms: [propext, Quot.sound]
+@CIRISHolon.ForcedThree.three_copies : ∀ {G : Type u_1} [inst : Group G] {turn : Fin 3 → ℤ → G},
+  CIRISHolon.Drive.AddsAngles turn →
+    ∀ {z : G},
+      CIRISHolon.Drive.Period32 turn z →
+        ∀ (q₁ q₂ q₃ : ℤ) (j : Fin 3),
+          CIRISHolon.Drive.frame turn (q₁ + ↑↑j * 32) (q₂ + ↑↑j * 32) (q₃ + ↑↑j * 32) =
+            CIRISHolon.Drive.frame turn q₁ q₂ q₃
+'CIRISHolon.ForcedThree.three_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.OffsetWalk.speed_bound : ∀ (k₁ k₂ k₃ : ℝ),
+  (Real.cos k₁ * Real.cos k₂ * Real.cos k₃) ^ 2 ≠ 1 →
+    ((Real.sin k₁ * Real.cos k₂ * Real.cos k₃) ^ 2 + (Real.cos k₁ * Real.sin k₂ * Real.cos k₃) ^ 2 +
+          (Real.cos k₁ * Real.cos k₂ * Real.sin k₃) ^ 2) /
+        (1 - (Real.cos k₁ * Real.cos k₂ * Real.cos k₃) ^ 2) ≤
+      1
+'CIRISHolon.OffsetWalk.speed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.OffsetWalk.speed_eq_one_iff : ∀ (k₁ k₂ k₃ : ℝ),
+  (Real.cos k₁ * Real.cos k₂ * Real.cos k₃) ^ 2 ≠ 1 →
+    (CIRISHolon.OffsetWalk.num (Real.cos k₁ ^ 2) (Real.cos k₂ ^ 2) (Real.cos k₃ ^ 2) /
+          (1 - Real.cos k₁ ^ 2 * Real.cos k₂ ^ 2 * Real.cos k₃ ^ 2) =
+        1 ↔
+      Real.cos k₁ ^ 2 = 1 ∧ Real.cos k₂ ^ 2 = 1 ∨
+        Real.cos k₁ ^ 2 = 1 ∧ Real.cos k₃ ^ 2 = 1 ∨ Real.cos k₂ ^ 2 = 1 ∧ Real.cos k₃ ^ 2 = 1)
+'CIRISHolon.OffsetWalk.speed_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.Periods.periods_32 : CIRISHolon.Periods.Census32
+'CIRISHolon.Periods.periods_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CIRISHolon.RelationalEndToEnd.closure_iff : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℂ E]
+  (P Q T : E →ₗ[ℂ] E),
+  P + Q = LinearMap.id → P ∘ₗ Q = 0 → (CIRISHolon.RelationalEndToEnd.PredictivelyClosed P T ↔ P ∘ₗ T ∘ₗ Q = 0)
+'CIRISHolon.RelationalEndToEnd.closure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CIRISHolon.RelationalEndToEnd.cyclic_minimal : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℂ E]
+  (T : E →ₗ[ℂ] E) (S : Set E) (M : Submodule ℂ E),
+  (∀ x ∈ S, x ∈ M) → (∀ x ∈ M, T x ∈ M) → CIRISHolon.RelationalEndToEnd.cyclic T S ≤ M
+'CIRISHolon.RelationalEndToEnd.cyclic_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CIRISHolon.RelationalEndToEnd.cyclic_reversible : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℂ E]
+  [inst_2 : FiniteDimensional ℂ E] (T : E →ₗ[ℂ] E) (S : Set E),
+  Function.Injective ⇑T →
+    ∀ y ∈ CIRISHolon.RelationalEndToEnd.cyclic T S, ∃ x ∈ CIRISHolon.RelationalEndToEnd.cyclic T S, T x = y
+'CIRISHolon.RelationalEndToEnd.cyclic_reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.RelationalEndToEnd.frame_boundary_schedule_one_class : ∀ (r : Fin 3) (t n : ℕ),
+  t ∈ CIRISHolon.OneClass.planeOffsets r → (t + 18 * n) % 3 = 0
+'CIRISHolon.RelationalEndToEnd.frame_boundary_schedule_one_class' depends on axioms: [propext, Quot.sound]
+CIRISHolon.RelationalEndToEnd.heavyDoublet_comm_det : ∀ (a b : ℂ) (X : CIRISHolon.RelationalEndToEnd.M3),
+  Matrix.det (CIRISHolon.RelationalEndToEnd.bracket (CIRISHolon.RelationalEndToEnd.heavyDoublet a b) X) = 0
+'CIRISHolon.RelationalEndToEnd.heavyDoublet_comm_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.RelationalEndToEnd.rank_one_no_CP : ∀ (u v : Fin 3 → ℂ) (X : CIRISHolon.RelationalEndToEnd.M3),
+  Matrix.det (CIRISHolon.RelationalEndToEnd.bracket (CIRISHolon.RelationalEndToEnd.outer u v) X) = 0
+'CIRISHolon.RelationalEndToEnd.rank_one_no_CP' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CIRISHolon.RelationalEndToEnd.relational_closure_witness : ∀ {E : Type u_1} [inst : AddCommGroup E]
+  [inst_1 : Module ℂ E] (P Q T : E →ₗ[ℂ] E), P ∘ₗ Q = 0 → P ∘ₗ T ∘ₗ Q ≠ 0 → ∃ x y, P x = P y ∧ P (T x) ≠ P (T y)
+'CIRISHolon.RelationalEndToEnd.relational_closure_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.RelationalEndToEnd.stationary_mixing_requires_distinct_reductions : ∀
+  (Hu Hd : CIRISHolon.RelationalEndToEnd.M3), CIRISHolon.RelationalEndToEnd.bracket Hu Hd ≠ 0 → Hu ≠ Hd
+'CIRISHolon.RelationalEndToEnd.stationary_mixing_requires_distinct_reductions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CIRISHolon.StraightLine.step3_thirds : CIRISHolon.StraightLine.Step3
+'CIRISHolon.StraightLine.step3_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.StraightLine.walk_speed_le_one : ∀ (k : CIRISHolon.StraightLine.Axis → ℝ),
+  (Real.cos (k 0) * Real.cos (k 1) * Real.cos (k 2)) ^ 2 ≠ 1 →
+    CIRISHolon.StraightLine.vel (k 0) (Real.cos (k 1) * Real.cos (k 2)) ^ 2 +
+          CIRISHolon.StraightLine.vel (k 1) (Real.cos (k 0) * Real.cos (k 2)) ^ 2 +
+        CIRISHolon.StraightLine.vel (k 2) (Real.cos (k 0) * Real.cos (k 1)) ^ 2 ≤
+      1
+'CIRISHolon.StraightLine.walk_speed_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CIRISHolon.WalkCPT.antiparticle_frame_walk : ∀ (θ : ℝ),
+  CIRISHolon.WalkCPT.cpt
+      (CIRISHolon.WalkCPT.readOp CIRISHolon.ClosedGroup.colour CIRISHolon.ClosedGroup.colour_unit θ *
+          CIRISHolon.WalkCPT.travelOp)⁻¹ =
+    CIRISHolon.WalkCPT.travelOp *
+      CIRISHolon.WalkCPT.readOp CIRISHolon.ClosedGroup.colour CIRISHolon.ClosedGroup.colour_unit θ
+'CIRISHolon.WalkCPT.antiparticle_frame_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+Fri Dec 18 23:53:01 CST 2026

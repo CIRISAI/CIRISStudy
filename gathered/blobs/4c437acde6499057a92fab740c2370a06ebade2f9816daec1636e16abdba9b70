@@ -1,0 +1,183 @@
+{
+ "gate": "G-W-DET",
+ "unit": "S1X step 1",
+ "date": "2026-12-19T01:17:23.037Z",
+ "node_adapter": {
+  "vendor": "apple",
+  "architecture": "metal-3",
+  "device": "apple-m4",
+  "description": "Metal driver on macOS Version 26.5.1 (Build 25F80)",
+  "dawn_npm": "0.6.2"
+ },
+ "shader_sha256": "71842685db2ca0a063b8a52baf53bc4def9f15c98182c1bacfbf85bcdee0fb7a",
+ "gate_build_sha256": "447642632eb3bf6d47653ccda942189236f4dc33177094a884949603d79862c1",
+ "a": {
+  "l1_sin": {
+   "digest": "b6a5db5795dc84a52eda8e4b7a717edc93db20927d579874c66e686fb0386f7a",
+   "all_equal": true,
+   "runs": 6
+  },
+  "l1_cos": {
+   "digest": "a00c0d77ff7606bf7cbf0beafe4f03c1cd91ab7281410f0a491f3bcaaee8544a",
+   "all_equal": true,
+   "runs": 6
+  },
+  "g_atan": {
+   "digest": "2b01e63a15e2c3911278eed4060f7ed2285f08bfdef6d8ac13096a5ed6a2d7e9",
+   "all_equal": true,
+   "runs": 6
+  },
+  "g_sqrt": {
+   "digest": "9b1c21aac039aeec06c0b424a1f99c14c1d36968d63798837ffeec9a39d92f75",
+   "all_equal": true,
+   "runs": 6
+  },
+  "g_div": {
+   "digest": "50f185b370cb8c1ca61c504e946bc6751a571a2eb62582c3712c3587765b7f38",
+   "all_equal": true,
+   "runs": 6
+  }
+ },
+ "b": {
+  "l1_sin": {
+   "digests_equal": true,
+   "splits": [
+    1,
+    2,
+    5
+   ]
+  },
+  "l1_cos": {
+   "digests_equal": true,
+   "splits": [
+    1,
+    2,
+    5
+   ]
+  },
+  "g_atan": {
+   "digests_equal": true,
+   "splits": [
+    1,
+    2,
+    5
+   ]
+  },
+  "g_sqrt": {
+   "digests_equal": true,
+   "splits": [
+    1,
+    2,
+    5
+   ]
+  },
+  "g_div": {
+   "digests_equal": true,
+   "splits": [
+    1,
+    2,
+    5
+   ]
+  }
+ },
+ "c": {
+  "chrome": "Google Chrome 159.0.8154.108",
+  "adapter": {
+   "vendor": "apple",
+   "architecture": "metal-3",
+   "device": "",
+   "description": ""
+  },
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "shader_sha256_in_page": "71842685db2ca0a063b8a52baf53bc4def9f15c98182c1bacfbf85bcdee0fb7a",
+  "fns": {
+   "l1_sin": {
+    "chrome": "b6a5db5795dc84a52eda8e4b7a717edc93db20927d579874c66e686fb0386f7a",
+    "node": "b6a5db5795dc84a52eda8e4b7a717edc93db20927d579874c66e686fb0386f7a",
+    "equal": true,
+    "chrome_ms": 74.19999998807907
+   },
+   "l1_cos": {
+    "chrome": "a00c0d77ff7606bf7cbf0beafe4f03c1cd91ab7281410f0a491f3bcaaee8544a",
+    "node": "a00c0d77ff7606bf7cbf0beafe4f03c1cd91ab7281410f0a491f3bcaaee8544a",
+    "equal": true,
+    "chrome_ms": 53.10000002384186
+   },
+   "g_atan": {
+    "chrome": "2b01e63a15e2c3911278eed4060f7ed2285f08bfdef6d8ac13096a5ed6a2d7e9",
+    "node": "2b01e63a15e2c3911278eed4060f7ed2285f08bfdef6d8ac13096a5ed6a2d7e9",
+    "equal": true,
+    "chrome_ms": 61.099999994039536
+   },
+   "g_sqrt": {
+    "chrome": "9b1c21aac039aeec06c0b424a1f99c14c1d36968d63798837ffeec9a39d92f75",
+    "node": "9b1c21aac039aeec06c0b424a1f99c14c1d36968d63798837ffeec9a39d92f75",
+    "equal": true,
+    "chrome_ms": 24.599999994039536
+   },
+   "g_div": {
+    "chrome": "50f185b370cb8c1ca61c504e946bc6751a571a2eb62582c3712c3587765b7f38",
+    "node": "50f185b370cb8c1ca61c504e946bc6751a571a2eb62582c3712c3587765b7f38",
+    "equal": true,
+    "chrome_ms": 26.80000001192093
+   }
+  }
+ },
+ "plants": {
+  "PD1": {
+   "shapes": {},
+   "splits": {},
+   "l1_sin": {
+    "distinct_across_shapes_and_splits": 3,
+    "repeat_equal": true
+   },
+   "l1_cos": {
+    "distinct_across_shapes_and_splits": 3,
+    "repeat_equal": true
+   },
+   "g_atan": {
+    "distinct_across_shapes_and_splits": 3,
+    "repeat_equal": true
+   },
+   "g_sqrt": {
+    "distinct_across_shapes_and_splits": 3,
+    "repeat_equal": true
+   },
+   "g_div": {
+    "distinct_across_shapes_and_splits": 3,
+    "repeat_equal": true
+   },
+   "convicted": true
+  },
+  "PD2": {
+   "repeat": 0,
+   "l1_sin": {
+    "repeat_differs": true
+   },
+   "l1_cos": {
+    "repeat_differs": true
+   },
+   "g_atan": {
+    "repeat_differs": true
+   },
+   "g_sqrt": {
+    "repeat_differs": true
+   },
+   "g_div": {
+    "repeat_differs": true
+   },
+   "convicted": true
+  },
+  "PD3": {
+   "differs_by_fn": {
+    "l1_sin": true,
+    "l1_cos": true,
+    "g_atan": false,
+    "g_sqrt": false,
+    "g_div": false
+   },
+   "convicted": true
+  }
+ },
+ "verdict": "GREEN"
+}

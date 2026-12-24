@@ -1,0 +1,57 @@
+G5 SECOND INSTRUMENT, run 3: A9a LOCAL-STATE-2 (stake frozen 2082dcf2; amendment 1 at 18811d81; amendment 2 at e2868459)
+Instrument: enumerate3.mjs (blind; corrected after a defect report with no outside value), copied unchanged (sha256 f6df75e1...cdeb).
+Comparator: g5_compare3.mjs (g5_compare2.mjs adapted where the layout changed; its header lists the changes; no comparison
+with Lean or the stake changed). Values are read as text from LocalState.lean, the stake and amendments 1 and 2; no Lean
+build was run. Full output: logs/g5_compare_run3.log. Run hashes and the compact extract: logs/g5_run3_sha256.log,
+logs/g5_run3_extract.json.gz. No rule is read here.
+Reading in force (ruled by the session lead after run 2): a box quantity that the instrument reports against its own exact
+outputs is not computed (amendment 2, section 5, item 1).
+
+VERDICT: GREEN, by the letter of amendment 2, section 5, items 1 to 6.
+  656 HOLD, 0 DIFF, 0 MISSING, 0 INCONSISTENT; 23 of 23 numeric plants convicted; P-M convicted.
+
+1. Presence: C1..C15 and D1..D12, every sub-item; D at T2 and TX under extras; families E, Z, N at every place the brief
+   names them: 0 missing.
+2. Exact values: the same comparisons as run 2, all holding: section 5 (every row, every column, both Q1 columns);
+   sector_rank_plus/minus, card_labelled, sectorProj_ne_one; C3 on 54 ranks; c1 to c7; the stake's expected nonzero;
+   walker_coherence_still, site_sector_record, site_fresh_record on every C8 matrix unit at T1, T2, T0; D1 to D3.
+   Run 2 counted 659 HOLD; run 3 counts 656. The 3 that left are the sigma_x per-walker N = 2 minus instances
+   (T1 and T2), now reported as observations outside the stake, and the summary line, which run 2's count included.
+3. Runs: the author's forward, reversed and repeat runs and this pass's forward and ORDER=reversed runs are byte-equal,
+   sha256 748fd64d...29dd. No second Node major is installed.
+4. Time: 148.4 s here under nice -n 19.
+5. Plants: P-HW, P-HSW and amendment 1's 21 are each CONVICTED at T1, at amendment 2's D-key and family. In each case the
+   other side equals its stated value. The JOINT witnesses (Z and N) are of trace 1, lie in their sector, and have equal
+   pairMargR. Values: g5_compare_run3.log, section 4.
+6. P-M: CONVICTED. The copy plants_g5/enumerate3_PM.mjs changes one line: permSign returns +1. It reports minus rank 3 at
+   the fine cell, N = 2, one word, reader none (Lean 1), and fails 12 section-5 cells. The honest program reports 1.
+
+Each printed verdict against the instrument's own printed entries (independent of its selfCheck):
+  - C8, all 60 sector verdicts with a nonzero projector (the other 12 are N = 3 minus, zero as C1 says): decided again from the printed matrix-unit outputs applied to P E_fg P. Verdict, first
+    input (f then g, lexicographic) and HS^2 agree everywhere. Run 2's 8 INCONSISTENT lines are gone.
+  - every "differs" in C8, C10 and C13 (i), 172 blocks. Each printed difference is nonzero, and the printed HS^2 equals
+    the sum over the printed entries: every entry at N <= 2; at N = 3 the rows at sorted tuples, weighted by orbit size.
+    At C8 the printed entries also equal the difference of the instrument's own matrix-unit outputs at the printed first
+    input. 172 of 172 agree.
+  - the instrument's own selfCheck (printed, not used): 400 per-case flags ok, 0 not ok; extras.selfCheck 574 of 574.
+  - the C12 and C13 (ii) records are compared entry by entry, as in run 2.
+
+Verdicts that cannot be checked from the output: "equal" verdicts that print no entries.
+  - 48 C10 "identical Kraus lists (full space)" and 32 C15 "identical Kraus lists (full space)". This is c6, per-walker
+    kept against the lone walker carried. It rests on the instrument's identity of the two Kraus lists on the full space.
+    The lists are not printed.
+  - 64 C10 "identical single Kraus matrices (full space)". These are every T0 verdict (c4, and c6/c7 at T0). They rest on
+    the instrument's identity of single Kraus matrices. At theta = 0 the read is the identity.
+  - 40 C10 and 20 C13 (i) "every input P|f><g|P checked on every entry". These include c7 (the site-degenerate read
+    leaves R = rho, N = 2, 3, both placements) and the per-site kept-against-lone "equal" cases that are not forecast.
+    They rest on the instrument's own comparison of every entry of every sector input and on its dense probe on one
+    random combination. Neither is printed.
+  At N = 1 the corresponding controls (c4 and c7 in C9) are checked here on all 36 printed matrix units. The C8 "equal"
+  verdicts are checked here from the printed maps.
+
+OBSERVATION outside the stake, gating nothing: sigma_z, per walker, still regime, fine cell, N = 2, minus sector. This is
+outside walker_kept_not_divisible's hypothesis hcard (the minus sector needs N + 1 <= card M = 2). The instrument reports
+kept DIFFERS from fresh at T1 and T2, first at P|0,1><0,1|P, HS^2 95241197979648/2384185791015625 at T1 and
+10355103902887583857920000/542800770374370512771595361 at T2. Its own matrix-unit outputs give the same. sigma_x per walker
+at N = 2 minus gives the same values. Per site at N = 2 minus, kept equals fresh for sigma_z and for sigma_x, and the
+instrument's own maps agree.

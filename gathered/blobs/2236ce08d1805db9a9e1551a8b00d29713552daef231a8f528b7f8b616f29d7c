@@ -1,0 +1,27 @@
+OFFSET-1  (stake conformance/omega/OFFSET1_STAKE.md)
+threads 4
+modes 32768
+G1 every exact matrix unitary: modes with a failure 0: HOLDS
+G2 offset zero is the frame: modes differing 0: HOLDS
+G3 the frame's return census (0 = none): {0: 26560, 1: 4, 2: 4, 3: 48, 4: 5768, 6: 48, 8: 48, 16: 96, 32: 192}: HOLDS
+P1 half trace = c1 c2 c3 - s1 s3 sin(2 d k2); modes differing at d = 1/8, 1/4, 3/8, 1/2, -1/4: [0, 0, 0, 0, 0]: HOLDS
+P2 U^e = V U V^-1; modes differing at e = 1/8, 1/4, 1/2: [0, 0, 0]: HOLDS
+P3 U_(1/2) = A^-1 W A; modes differing 0: HOLDS
+P4 tr U_(-d)(k) = tr U_d(mirror k); modes differing at d = 1/8, 1/4: [0, 0]: HOLDS
+plants at d = 1/4: modes where s1 s3 sin(k2/2) is not zero 27900; sign turned fails at 27900; B1 and B2 exchanged fails at 27900: both convicted
+P5 d = 0.05: reading 0.097055 against 2 d = 0.10, difference -0.002945 (bar 0.01): HOLDS
+P5 d = 0.2: reading 0.396919 against 2 d = 0.40, difference -0.003081 (bar 0.01): HOLDS
+P5 d = 0.5: reading 0.996149 against 2 d = 1.00, difference -0.003851 (bar 0.01): HOLDS
+P5 d = 0: reading -0.002937 (bar: size below 0.01): HOLDS
+P5: HOLDS
+reported: return census of U_(1/2) on the 32-grid (0 = none): {0: 28800, 1: 8, 2: 8, 3: 672, 4: 1328, 6: 672, 8: 704, 16: 192, 32: 384}
+reported: d = 0: largest speed along directions 1, 2, 3: 1.000000 1.000000 1.000000; largest |v| 1.000000
+reported: d = 0.05: largest speed along directions 1, 2, 3: 1.000000 1.000000 1.000000; largest |v| 1.203742
+reported: d = 0.2: largest speed along directions 1, 2, 3: 1.000000 1.000000 1.000000; largest |v| 1.396182
+reported: d = 0.5: largest speed along directions 1, 2, 3: 1.000000 1.000000 1.000000; largest |v| 1.224745
+reported: beat with offset frames, d = 0: reading -0.002937 (2 d = 0.00)
+reported: beat with offset frames, d = 0.05: reading +0.097037 (2 d = 0.10)
+reported: beat with offset frames, d = 0.2: reading +0.396611 (2 d = 0.40)
+reported: beat with offset frames, d = 0.5: reading +0.994195 (2 d = 1.00)
+no checked operation overflowed (the run reached this line)
+OUTCOME A

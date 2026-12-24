@@ -1,0 +1,13 @@
+start 2026-12-19T02:33:38-0600 run 1 at 09136d1d71eb5bb4955ac78036a123cb8d2e9abd: cd conformance/unify/f3a_runs && nice -n 19 node frame_exact.mjs --read --order natural
+order natural; frame key packed
+control norm 1 exactly: PASS
+control frame(0,0,8) = k: PASS
+control frame(0,1,0) = cos(pi/16) + sin(pi/16) j: PASS
+control identity fibre = idFibre: PASS
+FIBRES histogram: 7232 frames; 7200 x 4, 30 x 64, 2 x 1024
+AFFINE triples found: 131072; staked set: 131072; extra: 0; missing: 0
+AFFINE set sha256: ae980dd9ef687233bcde5715ece0da2b991eb82c2db6438cce36d5a0087894b5
+FIBRES sha256: 188dffb99b47f531beb78a697516cb22a8b775863891afe8cff22f42a8efee0e
+wall 6.6 s
+exit 0
+end 2026-12-19T02:33:45-0600

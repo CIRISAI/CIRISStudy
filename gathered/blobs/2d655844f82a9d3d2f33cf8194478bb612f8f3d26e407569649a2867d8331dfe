@@ -1,0 +1,67 @@
+=== G9: the walk's slowest |f|^2 rate (I + D through the shared read, eigenvalues in double-double) against NODES-READ-1's exact cubic
+  gamma() is NODES-READ-1's, text identical: true
+  36 nodes, largest |v| 1.33e-15; turning nodes 35; their G: ["3.500000000", "4.857979534", "7.500000000", "8.000000000", "16.000000000", "18.000000000", "23.725612601", "24.000000000"]
+  chi = 15.0 deg, h = 1/512: worst relative difference over 35 nodes 2.716e-14
+  chi = 15.0 deg, h = 2/512: worst relative difference over 35 nodes 6.634e-15
+  chi = 15.0 deg, h = 4/512: worst relative difference over 35 nodes 1.282e-15
+  chi = 30.0 deg, h = 1/512: worst relative difference over 35 nodes 2.678e-14
+  chi = 30.0 deg, h = 2/512: worst relative difference over 35 nodes 6.664e-15
+  chi = 30.0 deg, h = 4/512: worst relative difference over 35 nodes 5.610e-16
+  chi = 45.0 deg, h = 1/512: worst relative difference over 35 nodes 2.632e-14
+  chi = 45.0 deg, h = 2/512: worst relative difference over 35 nodes 6.218e-15
+  chi = 45.0 deg, h = 4/512: worst relative difference over 35 nodes 3.346e-16
+  chi = 60.0 deg, h = 1/512: worst relative difference over 35 nodes 2.699e-14
+  chi = 60.0 deg, h = 2/512: worst relative difference over 35 nodes 8.171e-15
+  chi = 60.0 deg, h = 4/512: worst relative difference over 35 nodes 1.954e-15
+  chi = 75.0 deg, h = 1/512: worst relative difference over 35 nodes 2.664e-14
+  chi = 75.0 deg, h = 2/512: worst relative difference over 35 nodes 8.740e-15
+  chi = 75.0 deg, h = 4/512: worst relative difference over 35 nodes 3.122e-15
+  chi = 90.0 deg, h = 1/512: worst relative difference over 35 nodes 2.687e-14
+  chi = 90.0 deg, h = 2/512: worst relative difference over 35 nodes 7.994e-15
+  chi = 90.0 deg, h = 4/512: worst relative difference over 35 nodes 4.219e-15
+=== G9, N4 (amendment 1): each walk rate within max(1e-12 Gamma, 16 u beta) of the exact cubic, u = 2^-53, beta = 1.0 - e;
+    the ratio Gamma(0.1 e)/Gamma(0.05 e) within the sum of the two relative bars
+  chi = 15.0 deg (n.n - 1 = 3.7e-17 in double-double), h = 1/512 (16 u beta = 3.466e-18): [rates/bar 7.07e-2 8.69e-2; ratio 4.86e-12 of bar 6.27e-11] [rates/bar 3.24e-2 5.69e-2; ratio 3.23e-12 of bar 6.26e-11] [rates/bar 9.56e-2 4.52e-2; ratio 2.31e-12 of bar 6.26e-11]
+  chi = 15.0 deg (n.n - 1 = 3.7e-17 in double-double), h = 2/512 (16 u beta = 6.925e-18): [rates/bar 5.99e-3 1.96e-2; ratio 1.13e-12 of bar 6.26e-11] [rates/bar 3.73e-3 2.38e-2; ratio 1.38e-12 of bar 6.26e-11] [rates/bar 4.49e-3 5.49e-2; ratio 3.25e-12 of bar 6.25e-11]
+  chi = 15.0 deg (n.n - 1 = 3.7e-17 in double-double), h = 4/512 (16 u beta = 1.382e-17): [rates/bar 9.01e-2 8.38e-2; ratio 4.59e-12 of bar 6.25e-11] [rates/bar 7.68e-2 4.79e-2; ratio 2.53e-12 of bar 6.24e-11] [rates/bar 5.46e-2 3.17e-2; ratio 1.66e-12 of bar 6.24e-11]
+  chi = 30.0 deg (n.n - 1 = 5.0e-17 in double-double), h = 1/512 (16 u beta = 3.466e-18): [rates/bar 4.58e-2 9.34e-2; ratio 1.43e-12 of bar 1.68e-11] [rates/bar 7.38e-2 8.95e-2; ratio 1.34e-12 of bar 1.68e-11] [rates/bar 1.08e-1 4.90e-2; ratio 8.81e-13 of bar 1.68e-11]
+  chi = 30.0 deg (n.n - 1 = 5.0e-17 in double-double), h = 2/512 (16 u beta = 6.925e-18): [rates/bar 5.99e-2 2.28e-2; ratio 4.19e-13 of bar 1.68e-11] [rates/bar 6.84e-2 1.40e-1; ratio 2.13e-12 of bar 1.68e-11] [rates/bar 4.07e-2 1.44e-1; ratio 2.23e-12 of bar 1.68e-11]
+  chi = 30.0 deg (n.n - 1 = 5.0e-17 in double-double), h = 4/512 (16 u beta = 1.382e-17): [rates/bar 4.81e-2 8.30e-2; ratio 1.26e-12 of bar 1.67e-11] [rates/bar 6.22e-2 4.29e-2; ratio 6.13e-13 of bar 1.67e-11] [rates/bar 1.46e-1 1.17e-1; ratio 1.98e-12 of bar 1.67e-11]
+  chi = 45.0 deg (n.n - 1 = -2.0e-17 in double-double), h = 1/512 (16 u beta = 3.466e-18): [rates/bar 2.64e-2 3.64e-2; ratio 3.14e-13 of bar 8.90e-12] [rates/bar 3.66e-2 8.43e-2; ratio 7.02e-13 of bar 8.89e-12] [rates/bar 3.62e-2 1.30e-1; ratio 1.06e-12 of bar 8.89e-12]
+  chi = 45.0 deg (n.n - 1 = -2.0e-17 in double-double), h = 2/512 (16 u beta = 6.925e-18): [rates/bar 7.11e-2 9.95e-2; ratio 7.14e-13 of bar 8.89e-12] [rates/bar 6.04e-2 2.23e-1; ratio 1.70e-12 of bar 8.88e-12] [rates/bar 4.92e-2 2.26e-1; ratio 1.73e-12 of bar 8.88e-12]
+  chi = 45.0 deg (n.n - 1 = -2.0e-17 in double-double), h = 4/512 (16 u beta = 1.382e-17): [rates/bar 5.35e-2 2.72e-2; ratio 1.61e-13 of bar 8.87e-12] [rates/bar 6.40e-3 3.86e-2; ratio 3.11e-13 of bar 8.87e-12] [rates/bar 4.49e-2 3.02e-2; ratio 1.92e-13 of bar 8.87e-12]
+  chi = 60.0 deg (n.n - 1 = 2.4e-17 in double-double), h = 1/512 (16 u beta = 3.466e-18): [rates/bar 3.22e-4 1.13e-1; ratio 5.95e-13 of bar 6.26e-12] [rates/bar 3.26e-2 1.42e-2; ratio 1.07e-13 of bar 6.26e-12] [rates/bar 3.21e-2 6.54e-3; ratio 6.66e-14 of bar 6.26e-12]
+  chi = 60.0 deg (n.n - 1 = 2.4e-17 in double-double), h = 2/512 (16 u beta = 6.925e-18): [rates/bar 1.72e-2 1.32e-2; ratio 5.23e-14 of bar 6.26e-12] [rates/bar 1.06e-2 1.35e-1; ratio 7.00e-13 of bar 6.26e-12] [rates/bar 1.14e-2 4.27e-2; ratio 2.13e-13 of bar 6.25e-12]
+  chi = 60.0 deg (n.n - 1 = 2.4e-17 in double-double), h = 4/512 (16 u beta = 1.382e-17): [rates/bar 1.63e-2 3.96e-2; ratio 1.91e-13 of bar 6.25e-12] [rates/bar 5.94e-3 1.82e-2; ratio 8.97e-14 of bar 6.24e-12] [rates/bar 2.23e-2 3.28e-2; ratio 1.94e-13 of bar 6.24e-12]
+  chi = 75.0 deg (n.n - 1 = 3.7e-17 in double-double), h = 1/512 (16 u beta = 3.466e-18): [rates/bar 9.18e-3 1.01e-1; ratio 4.36e-13 of bar 5.23e-12] [rates/bar 1.55e-2 1.30e-1; ratio 5.33e-13 of bar 5.23e-12] [rates/bar 1.03e-2 1.26e-1; ratio 5.23e-13 of bar 5.23e-12]
+  chi = 75.0 deg (n.n - 1 = 3.7e-17 in double-double), h = 2/512 (16 u beta = 6.925e-18): [rates/bar 6.07e-3 5.96e-3; ratio 1.92e-14 of bar 5.23e-12] [rates/bar 1.53e-2 4.37e-2; ratio 1.69e-13 of bar 5.22e-12] [rates/bar 3.20e-2 2.28e-2; ratio 1.28e-13 of bar 5.22e-12]
+  chi = 75.0 deg (n.n - 1 = 3.7e-17 in double-double), h = 4/512 (16 u beta = 1.382e-17): [rates/bar 1.86e-2 8.02e-2; ratio 3.20e-13 of bar 5.22e-12] [rates/bar 1.11e-2 7.96e-2; ratio 3.25e-13 of bar 5.22e-12] [rates/bar 2.46e-2 2.01e-2; ratio 5.97e-14 of bar 5.22e-12]
+  chi = 90.0 deg (n.n - 1 = 3.7e-33 in double-double), h = 1/512 (16 u beta = 3.466e-18): [rates/bar 1.17e-2 5.57e-2; ratio 2.32e-13 of bar 4.95e-12] [rates/bar 1.06e-2 5.60e-2; ratio 2.31e-13 of bar 4.94e-12] [rates/bar 1.23e-2 5.57e-2; ratio 2.32e-13 of bar 4.94e-12]
+  chi = 90.0 deg (n.n - 1 = 3.7e-33 in double-double), h = 2/512 (16 u beta = 6.925e-18): [rates/bar 2.17e-2 6.42e-2; ratio 2.31e-13 of bar 4.94e-12] [rates/bar 2.23e-2 6.43e-2; ratio 2.31e-13 of bar 4.94e-12] [rates/bar 2.15e-2 6.43e-2; ratio 2.32e-13 of bar 4.94e-12]
+  chi = 90.0 deg (n.n - 1 = 3.7e-33 in double-double), h = 4/512 (16 u beta = 1.382e-17): [rates/bar 4.82e-4 1.53e-4; ratio 2.22e-16 of bar 4.94e-12] [rates/bar 7.22e-4 9.19e-5; ratio 4.44e-16 of bar 4.93e-12] [rates/bar 8.41e-4 6.13e-5; ratio 1.11e-15 of bar 4.93e-12]
+  worst over the nodes 2.716e-14 relative (bar 1e-12); N4's largest read over its amended bar 2.260e-1 (bar 1)
+GATE G9: PASS
+REFEREE GATES (g9): PASS
+=== G9 diagnostic: N4's momenta; beta = 1.0 - e (e = exp(-h)), the walk with D_R = bloch_minus_identity(n, beta)
+  chi 15.0 h 1/512: n.n-1 3.7e-17; n.D_R.n 1.43e-19, floor 2|n.D_R.n| 2.87e-19; rate [value, |walk - exact|] per direction and q: [5.88e-8 abs 3.0e-19] [9.35e-7 abs 2.5e-19] [5.88e-8 abs 2.0e-19] [9.37e-7 abs 1.1e-19] [5.88e-8 abs 1.6e-19] [9.38e-7 abs 3.3e-19]
+  chi 15.0 h 2/512: n.n-1 3.7e-17; n.D_R.n 2.25e-20, floor 2|n.D_R.n| 4.50e-20; rate [value, |walk - exact|] per direction and q: [1.18e-7 abs 1.4e-19] [1.87e-6 abs 4.2e-20] [1.18e-7 abs 1.6e-19] [1.87e-6 abs 2.6e-20] [1.18e-7 abs 3.8e-19] [1.88e-6 abs 3.1e-20]
+  chi 15.0 h 4/512: n.n-1 3.7e-17; n.D_R.n 5.23e-19, floor 2|n.D_R.n| 1.05e-18; rate [value, |walk - exact|] per direction and q: [2.35e-7 abs 1.2e-18] [3.74e-6 abs 1.2e-18] [2.35e-7 abs 6.6e-19] [3.75e-6 abs 1.1e-18] [2.35e-7 abs 4.4e-19] [3.75e-6 abs 7.5e-19]
+  chi 30.0 h 1/512: n.n-1 5.0e-17; n.D_R.n 1.31e-19, floor 2|n.D_R.n| 2.61e-19; rate [value, |walk - exact|] per direction and q: [2.19e-7 abs 3.2e-19] [3.49e-6 abs 1.6e-19] [2.20e-7 abs 3.1e-19] [3.50e-6 abs 2.6e-19] [2.20e-7 abs 1.7e-19] [3.50e-6 abs 3.8e-19]
+  chi 30.0 h 2/512: n.n-1 5.0e-17; n.D_R.n 1.06e-19, floor 2|n.D_R.n| 2.12e-19; rate [value, |walk - exact|] per direction and q: [4.39e-7 abs 1.6e-19] [6.99e-6 abs 4.2e-19] [4.39e-7 abs 9.7e-19] [7.00e-6 abs 4.8e-19] [4.39e-7 abs 1.0e-18] [7.01e-6 abs 2.9e-19]
+  chi 30.0 h 4/512: n.n-1 5.0e-17; n.D_R.n 3.89e-19, floor 2|n.D_R.n| 7.79e-19; rate [value, |walk - exact|] per direction and q: [8.78e-7 abs 1.1e-18] [1.40e-5 abs 6.7e-19] [8.78e-7 abs 5.9e-19] [1.40e-5 abs 8.7e-19] [8.79e-7 abs 1.6e-18] [1.40e-5 abs 2.0e-18]
+  chi 45.0 h 1/512: n.n-1 -2.0e-17; n.D_R.n -1.50e-36, floor 2|n.D_R.n| 3.01e-36; rate [value, |walk - exact|] per direction and q: [4.39e-7 abs 1.3e-19] [7.00e-6 abs 1.8e-19] [4.39e-7 abs 2.9e-19] [7.02e-6 abs 2.6e-19] [4.39e-7 abs 4.5e-19] [7.02e-6 abs 2.5e-19]
+  chi 45.0 h 2/512: n.n-1 -2.0e-17; n.D_R.n -4.34e-19, floor 2|n.D_R.n| 8.67e-19; rate [value, |walk - exact|] per direction and q: [8.78e-7 abs 6.9e-19] [1.40e-5 abs 1.0e-18] [8.78e-7 abs 1.5e-18] [1.40e-5 abs 8.5e-19] [8.79e-7 abs 1.6e-18] [1.40e-5 abs 6.9e-19]
+  chi 45.0 h 4/512: n.n-1 -2.0e-17; n.D_R.n -4.34e-19, floor 2|n.D_R.n| 8.67e-19; rate [value, |walk - exact|] per direction and q: [1.76e-6 abs 3.8e-19] [2.80e-5 abs 1.5e-18] [1.76e-6 abs 5.3e-19] [2.81e-5 abs 1.8e-19] [1.76e-6 abs 4.2e-19] [2.81e-5 abs 1.3e-18]
+  chi 60.0 h 1/512: n.n-1 2.4e-17; n.D_R.n 1.29e-19, floor 2|n.D_R.n| 2.57e-19; rate [value, |walk - exact|] per direction and q: [6.59e-7 abs 3.9e-19] [1.05e-5 abs 3.4e-21] [6.59e-7 abs 4.9e-20] [1.05e-5 abs 3.4e-19] [6.59e-7 abs 2.3e-20] [1.06e-5 abs 3.4e-19]
+  chi 60.0 h 2/512: n.n-1 2.4e-17; n.D_R.n -5.88e-20, floor 2|n.D_R.n| 1.18e-19; rate [value, |walk - exact|] per direction and q: [1.32e-6 abs 9.1e-20] [2.10e-5 abs 3.6e-19] [1.32e-6 abs 9.4e-19] [2.11e-5 abs 2.2e-19] [1.32e-6 abs 3.0e-19] [2.11e-5 abs 2.4e-19]
+  chi 60.0 h 4/512: n.n-1 2.4e-17; n.D_R.n 1.69e-19, floor 2|n.D_R.n| 3.37e-19; rate [value, |walk - exact|] per direction and q: [2.63e-6 abs 5.5e-19] [4.21e-5 abs 6.8e-19] [2.64e-6 abs 2.5e-19] [4.22e-5 abs 2.5e-19] [2.64e-6 abs 4.5e-19] [4.22e-5 abs 9.4e-19]
+  chi 75.0 h 1/512: n.n-1 3.7e-17; n.D_R.n 1.43e-19, floor 2|n.D_R.n| 2.87e-19; rate [value, |walk - exact|] per direction and q: [8.19e-7 abs 3.5e-19] [1.31e-5 abs 1.2e-19] [8.20e-7 abs 4.5e-19] [1.31e-5 abs 2.0e-19] [8.20e-7 abs 4.4e-19] [1.31e-5 abs 1.4e-19]
+  chi 75.0 h 2/512: n.n-1 3.7e-17; n.D_R.n 2.25e-20, floor 2|n.D_R.n| 4.50e-20; rate [value, |walk - exact|] per direction and q: [1.64e-6 abs 4.1e-20] [2.62e-5 abs 1.6e-19] [1.64e-6 abs 3.0e-19] [2.63e-5 abs 4.0e-19] [1.64e-6 abs 1.6e-19] [2.63e-5 abs 8.4e-19]
+  chi 75.0 h 4/512: n.n-1 3.7e-17; n.D_R.n 5.23e-19, floor 2|n.D_R.n| 1.05e-18; rate [value, |walk - exact|] per direction and q: [3.28e-6 abs 1.1e-18] [5.24e-5 abs 9.8e-19] [3.28e-6 abs 1.1e-18] [5.25e-5 abs 5.8e-19] [3.28e-6 abs 2.8e-19] [5.26e-5 abs 1.3e-18]
+  chi 90.0 h 1/512: n.n-1 3.7e-33; n.D_R.n 1.08e-19, floor 2|n.D_R.n| 2.17e-19; rate [value, |walk - exact|] per direction and q: [8.78e-7 abs 1.9e-19] [1.41e-5 abs 1.6e-19] [8.79e-7 abs 1.9e-19] [1.41e-5 abs 1.5e-19] [8.79e-7 abs 1.9e-19] [1.41e-5 abs 1.7e-19]
+  chi 90.0 h 2/512: n.n-1 3.7e-33; n.D_R.n -2.17e-19, floor 2|n.D_R.n| 4.34e-19; rate [value, |walk - exact|] per direction and q: [1.76e-6 abs 4.4e-19] [2.81e-5 abs 6.1e-19] [1.76e-6 abs 4.5e-19] [2.82e-5 abs 6.3e-19] [1.76e-6 abs 4.5e-19] [2.82e-5 abs 6.1e-19]
+  chi 90.0 h 4/512: n.n-1 3.7e-33; n.D_R.n 2.92e-35, floor 2|n.D_R.n| 5.84e-35; rate [value, |walk - exact|] per direction and q: [3.51e-6 abs 2.1e-21] [5.62e-5 abs 2.7e-20] [3.51e-6 abs 1.3e-21] [5.63e-5 abs 4.1e-20] [3.52e-6 abs 8.5e-22] [5.64e-5 abs 4.7e-20]
+=== A1-P1 the axis mis-normalised by 1e-9 (N4's momenta, chi = 15 deg and 60 deg, h = 2/512)
+  chi 15 deg: largest |walk - exact| over the amended bar max(1e-12 Gamma, 16 eps beta): plant 2.252e6, clean 5.488e-2; kraus refuses the plant's axis: true
+  chi 60 deg: largest |walk - exact| over the amended bar max(1e-12 Gamma, 16 eps beta): plant 2.252e6, clean 1.352e-1; kraus refuses the plant's axis: true
+REFEREE GATES (g9diag): PASS

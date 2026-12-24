@@ -1,0 +1,364 @@
+{
+ "gate": "G-W-UNIT",
+ "unit": "S1X step 1",
+ "date": "2026-12-19T01:16:14.679Z",
+ "adapter": {
+  "vendor": "apple",
+  "architecture": "metal-3",
+  "device": "apple-m4",
+  "description": "Metal driver on macOS Version 26.5.1 (Build 25F80)",
+  "dawn_npm": "0.6.2"
+ },
+ "node": "v26.3.0",
+ "wasm_tools": "wasm-tools 1.263.0",
+ "kernel_wasm_sha256": "9c0fd57e2013ed04d888a8176df3db932f8b45ed351b329ef46dd649ebab4c05",
+ "gate_build_sha256": "447642632eb3bf6d47653ccda942189236f4dc33177094a884949603d79862c1",
+ "f64e_sha256": "d4e377e4fde5a7d7cc5dc9b458a257c665d6131878161cf4a9b2945e98c2323f",
+ "step1_main_sha256": "b4ca235b2841d886fc035ab93228bf6bb97c247864c1ba4b23c1872504f3f978",
+ "functions": {
+  "l1_sin": {
+   "classes": {
+    "pins": 4107,
+    "near-half": 10488,
+    "half": 90,
+    "edge": 10,
+    "trap": 5,
+    "drawn": 4179604
+   },
+   "input_sha256": "ca3d79aa43ddb5958d534fb8312a79d6327a5fdf04bb0aa1c50c760f3e15ca93",
+   "input_sha256_equals_cuda_run": true,
+   "kernel_traps": 5,
+   "green": true,
+   "runs": [
+    {
+     "shape": "wg64 x 1024 (grid-stride)",
+     "diffs": 0,
+     "first": null,
+     "digest": "b6a5db5795dc84a52eda8e4b7a717edc93db20927d579874c66e686fb0386f7a"
+    },
+    {
+     "shape": "wg256 x 127 (grid-stride)",
+     "diffs": 0,
+     "first": null,
+     "digest": "b6a5db5795dc84a52eda8e4b7a717edc93db20927d579874c66e686fb0386f7a"
+    },
+    {
+     "shape": "wg256, one invocation a record",
+     "diffs": 0,
+     "first": null,
+     "digest": "b6a5db5795dc84a52eda8e4b7a717edc93db20927d579874c66e686fb0386f7a"
+    },
+    {
+     "shape": "wg256, one invocation a record, again",
+     "diffs": 0,
+     "first": null,
+     "digest": "b6a5db5795dc84a52eda8e4b7a717edc93db20927d579874c66e686fb0386f7a"
+    }
+   ]
+  },
+  "l1_cos": {
+   "classes": {
+    "pins": 4107,
+    "near-half": 10488,
+    "half": 90,
+    "edge": 10,
+    "trap": 5,
+    "drawn": 4179604
+   },
+   "input_sha256": "ca3d79aa43ddb5958d534fb8312a79d6327a5fdf04bb0aa1c50c760f3e15ca93",
+   "input_sha256_equals_cuda_run": true,
+   "kernel_traps": 5,
+   "green": true,
+   "runs": [
+    {
+     "shape": "wg64 x 1024 (grid-stride)",
+     "diffs": 0,
+     "first": null,
+     "digest": "a00c0d77ff7606bf7cbf0beafe4f03c1cd91ab7281410f0a491f3bcaaee8544a"
+    },
+    {
+     "shape": "wg256 x 127 (grid-stride)",
+     "diffs": 0,
+     "first": null,
+     "digest": "a00c0d77ff7606bf7cbf0beafe4f03c1cd91ab7281410f0a491f3bcaaee8544a"
+    },
+    {
+     "shape": "wg256, one invocation a record",
+     "diffs": 0,
+     "first": null,
+     "digest": "a00c0d77ff7606bf7cbf0beafe4f03c1cd91ab7281410f0a491f3bcaaee8544a"
+    },
+    {
+     "shape": "wg256, one invocation a record, again",
+     "diffs": 0,
+     "first": null,
+     "digest": "a00c0d77ff7606bf7cbf0beafe4f03c1cd91ab7281410f0a491f3bcaaee8544a"
+    }
+   ]
+  },
+  "g_atan": {
+   "classes": {
+    "edge": 8,
+    "branch": 206,
+    "drawn": 4194090
+   },
+   "input_sha256": "fe81df6be5642553cfefeb2af42e51e94a035ca1b13a92838b8bfe86237e3a43",
+   "input_sha256_equals_cuda_run": true,
+   "kernel_traps": 0,
+   "green": true,
+   "runs": [
+    {
+     "shape": "wg64 x 1024 (grid-stride)",
+     "diffs": 0,
+     "first": null,
+     "digest": "2b01e63a15e2c3911278eed4060f7ed2285f08bfdef6d8ac13096a5ed6a2d7e9"
+    },
+    {
+     "shape": "wg256 x 127 (grid-stride)",
+     "diffs": 0,
+     "first": null,
+     "digest": "2b01e63a15e2c3911278eed4060f7ed2285f08bfdef6d8ac13096a5ed6a2d7e9"
+    },
+    {
+     "shape": "wg256, one invocation a record",
+     "diffs": 0,
+     "first": null,
+     "digest": "2b01e63a15e2c3911278eed4060f7ed2285f08bfdef6d8ac13096a5ed6a2d7e9"
+    },
+    {
+     "shape": "wg256, one invocation a record, again",
+     "diffs": 0,
+     "first": null,
+     "digest": "2b01e63a15e2c3911278eed4060f7ed2285f08bfdef6d8ac13096a5ed6a2d7e9"
+    }
+   ]
+  },
+  "g_sqrt": {
+   "classes": {
+    "edge": 9,
+    "subnormal": 65536,
+    "drawn": 4128759
+   },
+   "input_sha256": "1363179ecfda5137ea927bb64311c9b63a84cbd3c6ed70f1a7160e62baaaa937",
+   "input_sha256_equals_cuda_run": true,
+   "kernel_traps": 0,
+   "green": true,
+   "runs": [
+    {
+     "shape": "wg64 x 1024 (grid-stride)",
+     "diffs": 0,
+     "first": null,
+     "digest": "9b1c21aac039aeec06c0b424a1f99c14c1d36968d63798837ffeec9a39d92f75"
+    },
+    {
+     "shape": "wg256 x 127 (grid-stride)",
+     "diffs": 0,
+     "first": null,
+     "digest": "9b1c21aac039aeec06c0b424a1f99c14c1d36968d63798837ffeec9a39d92f75"
+    },
+    {
+     "shape": "wg256, one invocation a record",
+     "diffs": 0,
+     "first": null,
+     "digest": "9b1c21aac039aeec06c0b424a1f99c14c1d36968d63798837ffeec9a39d92f75"
+    },
+    {
+     "shape": "wg256, one invocation a record, again",
+     "diffs": 0,
+     "first": null,
+     "digest": "9b1c21aac039aeec06c0b424a1f99c14c1d36968d63798837ffeec9a39d92f75"
+    }
+   ]
+  },
+  "g_div": {
+   "classes": {
+    "edge": 248,
+    "subnormal-operand": 131072,
+    "subnormal-result": 131072,
+    "drawn": 3931912
+   },
+   "input_sha256": "72d63a53adaaf8cefbc4fdf02f27bdc53136908b273643e49f7df204b4e6500a",
+   "input_sha256_equals_cuda_run": true,
+   "kernel_traps": 0,
+   "green": true,
+   "runs": [
+    {
+     "shape": "wg64 x 1024 (grid-stride)",
+     "diffs": 0,
+     "first": null,
+     "digest": "50f185b370cb8c1ca61c504e946bc6751a571a2eb62582c3712c3587765b7f38"
+    },
+    {
+     "shape": "wg256 x 127 (grid-stride)",
+     "diffs": 0,
+     "first": null,
+     "digest": "50f185b370cb8c1ca61c504e946bc6751a571a2eb62582c3712c3587765b7f38"
+    },
+    {
+     "shape": "wg256, one invocation a record",
+     "diffs": 0,
+     "first": null,
+     "digest": "50f185b370cb8c1ca61c504e946bc6751a571a2eb62582c3712c3587765b7f38"
+    },
+    {
+     "shape": "wg256, one invocation a record, again",
+     "diffs": 0,
+     "first": null,
+     "digest": "50f185b370cb8c1ca61c504e946bc6751a571a2eb62582c3712c3587765b7f38"
+    }
+   ]
+  }
+ },
+ "plants": {
+  "XP22-W": {
+   "l1_sin": {
+    "diffs": 1814,
+    "first": {
+     "i": 701,
+     "x": "0x4030a294ca3c89a6",
+     "y": "0x0000000000000000",
+     "kernel": "0xbfe998bc944aa7f5",
+     "device": "0xbfe998bc944aa7f4"
+    }
+   },
+   "l1_cos": {
+    "diffs": 1923,
+    "first": {
+     "i": 2661,
+     "x": "0x4004263c1083032a",
+     "y": "0x0000000000000000",
+     "kernel": "0xbfe9fd5952d17697",
+     "device": "0xbfe9fd5952d17696"
+    }
+   },
+   "g_atan": {
+    "diffs": 48,
+    "first": {
+     "i": 23644,
+     "x": "0x400619c1901048d8",
+     "y": "0x0000000000000000",
+     "kernel": "0x3ff3936854b586ff",
+     "device": "0x3ff3936854b586fe"
+    }
+   },
+   "g_sqrt": {
+    "diffs": 0,
+    "first": null
+   },
+   "g_div": {
+    "diffs": 0,
+    "first": null
+   },
+   "bit_differences": 3785,
+   "source_gate": "RED",
+   "source_gate_fail": [
+    "f64e_fma calls outside the library: 19",
+    "f64.add: 26 instructions, 7 f64e_add calls"
+   ],
+   "caught": true
+  },
+  "XP26-W": {
+   "l1_sin": {
+    "diffs": 8,
+    "first": {
+     "i": 4097,
+     "x": "0x3fe921fb54442d18",
+     "y": "0x0000000000000000",
+     "kernel": "0x3fe6a09e667f3bcc",
+     "device": "0x3fe6a09e667f3bcd"
+    }
+   },
+   "l1_cos": {
+    "diffs": 2,
+    "first": {
+     "i": 5977,
+     "x": "0xc044d02421c87558",
+     "y": "0x0000000000000000",
+     "kernel": "0xbfe6a09e667f3bd2",
+     "device": "0xbfe6a09e667f3bd1"
+    }
+   },
+   "g_atan": {
+    "diffs": 0,
+    "first": null
+   },
+   "g_sqrt": {
+    "diffs": 0,
+    "first": null
+   },
+   "g_div": {
+    "diffs": 0,
+    "first": null
+   },
+   "bit_differences": 10,
+   "source_gate": "RED",
+   "source_gate_fail": [
+    "f64.nearest: 1 instructions, 0 f64e_nearest calls"
+   ],
+   "caught": true
+  }
+ },
+ "throughput": {
+  "l1_sin": {
+   "n": 4194304,
+   "gpu_dispatch_ms": 40.1,
+   "gpu_dispatch_plus_readback_ms": 53.1,
+   "gpu_points_per_s": 104467479,
+   "wasm_1thread_ms": 76.7,
+   "wasm_1thread_points_per_s": 54691281,
+   "wasm_8thread_ms": 30.3,
+   "wasm_8thread_points_per_s": 138327530
+  },
+  "l1_cos": {
+   "n": 4194304,
+   "gpu_dispatch_ms": 37.4,
+   "gpu_dispatch_plus_readback_ms": 52,
+   "gpu_points_per_s": 112115941,
+   "wasm_1thread_ms": 113.7,
+   "wasm_1thread_points_per_s": 36879365,
+   "wasm_8thread_ms": 41,
+   "wasm_8thread_points_per_s": 102186177
+  },
+  "g_atan": {
+   "n": 4194304,
+   "gpu_dispatch_ms": 40.2,
+   "gpu_dispatch_plus_readback_ms": 50.3,
+   "gpu_points_per_s": 104398032,
+   "wasm_1thread_ms": 159.4,
+   "wasm_1thread_points_per_s": 26311114,
+   "wasm_8thread_ms": 30.4,
+   "wasm_8thread_points_per_s": 138070637
+  },
+  "g_sqrt": {
+   "n": 4194304,
+   "gpu_dispatch_ms": 12.2,
+   "gpu_dispatch_plus_readback_ms": 23.3,
+   "gpu_points_per_s": 342971940,
+   "wasm_1thread_ms": 58.6,
+   "wasm_1thread_points_per_s": 71611305,
+   "wasm_8thread_ms": 16.2,
+   "wasm_8thread_points_per_s": 259436135
+  },
+  "g_div": {
+   "n": 4194304,
+   "gpu_dispatch_ms": 9.7,
+   "gpu_dispatch_plus_readback_ms": 26.1,
+   "gpu_points_per_s": 430761230,
+   "wasm_1thread_ms": 45.9,
+   "wasm_1thread_points_per_s": 91326611,
+   "wasm_8thread_ms": 33.9,
+   "wasm_8thread_points_per_s": 123579965
+  }
+ },
+ "build": {
+  "shader_sha256": "71842685db2ca0a063b8a52baf53bc4def9f15c98182c1bacfbf85bcdee0fb7a",
+  "leaves_sha256": "688897ea36ef631ccc8ef942fc1b236b906bb3c4b4fd1e397297d724f9f212c1",
+  "translate": "translated 6 functions (l1_sincos, f188, f189, atan, g_sqrt, g_div), 502 statements\nf64_counts={\"f64.abs\":2,\"f64.lt\":7,\"f64.mul\":41,\"f64.nearest\":1,\"f64.sub\":19,\"f64.add\":26,\"f64.neg\":6,\"f64.ge\":1,\"f64.reinterpret_i64\":21,\"f64.div\":5,\"f64.sqrt\":1}",
+  "source_gate": {
+   "gate": "GREEN",
+   "fail": [],
+   "counts": "f64.abs 2/2, f64.lt 7/7, f64.mul 41/41, f64.nearest 1/1, f64.sub 19/19, f64.add 26/26, f64.neg 6/6, f64.ge 1/1, f64.div 5/5, f64.sqrt 1/1"
+  }
+ },
+ "verdict": "GREEN"
+}

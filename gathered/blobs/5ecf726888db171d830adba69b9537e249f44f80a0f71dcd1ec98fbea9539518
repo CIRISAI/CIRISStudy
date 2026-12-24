@@ -1,0 +1,21 @@
+G-W-UNIT, S1X step 1 on apple-m4 (Metal driver on macOS Version 26.5.1 (Build 25F80)), Dawn npm 0.6.2, Node v26.3.0
+kernel.wasm 9c0fd57e2013ed04; gate build 447642632eb3bf6d; f64e.wgsl d4e377e4fde5a7d7
+build main: translated 6 functions (l1_sincos, f188, f189, atan, g_sqrt, g_div), 502 statements; shader 71842685db2ca0a0; source gate GREEN
+build XP22-W: translated 6 functions (l1_sincos, f188, f189, atan, g_sqrt, g_div), 502 statements; shader 623f3129e6cbafef; source gate RED (f64e_fma calls outside the library: 19; f64.add: 26 instructions, 7 f64e_add calls)
+build XP26-W: translated 6 functions (l1_sincos, f188, f189, atan, g_sqrt, g_div), 502 statements; shader 657e687b80c3a6b1; source gate RED (f64.nearest: 1 instructions, 0 f64e_nearest calls)
+source gate counts (instructions/calls): f64.abs 2/2, f64.lt 7/7, f64.mul 41/41, f64.nearest 1/1, f64.sub 19/19, f64.add 26/26, f64.neg 6/6, f64.ge 1/1, f64.div 5/5, f64.sqrt 1/1
+l1_sin: 4194304 arguments {"pins":4107,"near-half":10488,"half":90,"edge":10,"trap":5,"drawn":4179604}; input ca3d79aa = the CUDA run's; kernel traps 5; wg64 x 1024 (grid-stride): 0 differ; wg256 x 127 (grid-stride): 0 differ; wg256, one invocation a record: 0 differ; wg256, one invocation a record, again: 0 differ -> EXACT
+l1_cos: 4194304 arguments {"pins":4107,"near-half":10488,"half":90,"edge":10,"trap":5,"drawn":4179604}; input ca3d79aa = the CUDA run's; kernel traps 5; wg64 x 1024 (grid-stride): 0 differ; wg256 x 127 (grid-stride): 0 differ; wg256, one invocation a record: 0 differ; wg256, one invocation a record, again: 0 differ -> EXACT
+g_atan: 4194304 arguments {"edge":8,"branch":206,"drawn":4194090}; input fe81df6b = the CUDA run's; kernel traps 0; wg64 x 1024 (grid-stride): 0 differ; wg256 x 127 (grid-stride): 0 differ; wg256, one invocation a record: 0 differ; wg256, one invocation a record, again: 0 differ -> EXACT
+g_sqrt: 4194304 arguments {"edge":9,"subnormal":65536,"drawn":4128759}; input 1363179e = the CUDA run's; kernel traps 0; wg64 x 1024 (grid-stride): 0 differ; wg256 x 127 (grid-stride): 0 differ; wg256, one invocation a record: 0 differ; wg256, one invocation a record, again: 0 differ -> EXACT
+g_div: 4194304 arguments {"edge":248,"subnormal-operand":131072,"subnormal-result":131072,"drawn":3931912}; input 72d63a53 = the CUDA run's; kernel traps 0; wg64 x 1024 (grid-stride): 0 differ; wg256 x 127 (grid-stride): 0 differ; wg256, one invocation a record: 0 differ; wg256, one invocation a record, again: 0 differ -> EXACT
+plant XP22-W: source gate RED, 3785 arguments differ (l1_sin 1814, l1_cos 1923, g_atan 48) -> CAUGHT
+  XP22-W first in l1_sin: {"i":701,"x":"0x4030a294ca3c89a6","y":"0x0000000000000000","kernel":"0xbfe998bc944aa7f5","device":"0xbfe998bc944aa7f4"}
+plant XP26-W: source gate RED, 10 arguments differ (l1_sin 8, l1_cos 2) -> CAUGHT
+  XP26-W first in l1_sin: {"i":4097,"x":"0x3fe921fb54442d18","y":"0x0000000000000000","kernel":"0x3fe6a09e667f3bcc","device":"0x3fe6a09e667f3bcd"}
+throughput l1_sin: GPU 1.045e+8 points/s (dispatch 40.1 ms, +readback 53.1 ms); WASM 1 thread 5.469e+7, 8 threads 1.383e+8; GPU/1T 1.91, GPU/8T 0.76
+throughput l1_cos: GPU 1.121e+8 points/s (dispatch 37.4 ms, +readback 52 ms); WASM 1 thread 3.688e+7, 8 threads 1.022e+8; GPU/1T 3.04, GPU/8T 1.10
+throughput g_atan: GPU 1.044e+8 points/s (dispatch 40.2 ms, +readback 50.3 ms); WASM 1 thread 2.631e+7, 8 threads 1.381e+8; GPU/1T 3.97, GPU/8T 0.76
+throughput g_sqrt: GPU 3.430e+8 points/s (dispatch 12.2 ms, +readback 23.3 ms); WASM 1 thread 7.161e+7, 8 threads 2.594e+8; GPU/1T 4.79, GPU/8T 1.32
+throughput g_div: GPU 4.308e+8 points/s (dispatch 9.7 ms, +readback 26.1 ms); WASM 1 thread 9.133e+7, 8 threads 1.236e+8; GPU/1T 4.72, GPU/8T 3.49
+G-W-UNIT GREEN

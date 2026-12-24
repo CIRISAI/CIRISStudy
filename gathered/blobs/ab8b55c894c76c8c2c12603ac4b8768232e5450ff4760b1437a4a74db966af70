@@ -1,0 +1,18 @@
+A9b-1 ENCOUNTER-1 primary instrument encounter1.mjs sha256 c75740a6a093a3848d225c7e8fd89cfe3a0708b6d1b516365c2322a31391ecc5
+node v26.3.0 darwin arm64; order staked (run 1)
+prime 1: p = 33554641, least primitive root h = 11, g = h^((p-1)/120) = 23163130
+prime 2: p = 33554761, least primitive root h = 13, g = h^((p-1)/120) = 12221853
+ring checks (i^2=-1, sqrt3^2=3, sqrt2^2=2, zeta3^3=1, cos^2+sin^2=1 at j=1,5,15, zeta^60=-1): p33554641 e1: ok; p33554641 e-1: ok; p33554761 e1: ok; p33554761 e-1: ok
+Phi_120 degree 32; eps_L = 2.22045e-12, eps_P = 9.99201e-12, eps_G4 = 2.22045e-13
+G6 CONTROLS (stake section 7): counts, and the four plants; whether each control holds is read by the rules, not here.
+  C-FREE: 34 values evaluated (named 34)
+  C-PRODUCT-ENCOUNTER: 17 values evaluated (named 17)
+  C-COMMUTE: 17 values evaluated (named 17)
+  C-INERT: 108 values evaluated (named 108)
+  C-WHEN: 85 values evaluated (named 85)
+  total 261 (named 261): count right
+  P-SWAP (J1 path of C-FREE and C-PRODUCT-ENCOUNTER: SWAP in place of the meeting at kappa = 0): J1 nonzero at a prime on inputs [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]; CONVICTED (C-FREE fails on the plant)
+  P-RR (C-COMMUTE: BLIND with exp(-i (pi/4) sx (x) sx) on the readers before hop 1): input 0 J2 = 1.94444444444443559e-1 (paper bound >= 1/36 = 2.77778e-2), residues 4660367, 15845304; C-COMMUTE fails on the plant at inputs [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]; CONVICTED
+  P-DROP (C-INERT: the fresh path at theta = 0 with hop 8 left out): row lone,100,0,IKF = 1.50000000000000000e+0 (paper 3/2), residues 16777322, 16777382; CONVICTED
+  P-WHEN (C-WHEN: END at kappa = 0 as the literal exp(-i (pi/4) A (x) A)): D_END min over inputs 4.29043568530457914e-2 (paper bound > 0.04 on every input), C-WHEN fails on the plant at inputs [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]; CONVICTED
+G6 GREEN (count 261; plants convicted 4 of 4)

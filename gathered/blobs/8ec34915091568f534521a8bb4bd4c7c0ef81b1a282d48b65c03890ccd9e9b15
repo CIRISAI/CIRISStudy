@@ -1,0 +1,74 @@
+HAND-9's referee gates G-K1 to G-K5 with every plant (HAND9_STAKE.md section 3), replayed on the CIRISHolon Mac, 2026-12-18: hand9_gates and hand9_gk1 from the branch base 753a9637, built with the repo's cargo line (2 jobs), run from engine/ under nice -n 19 with at most 2 threads.
+
+## G-K2 to G-K5 and P-K2 to P-K5 (hand9_gates gk2|gk3|gk4|gk5 [--plant-pk2|pk3|pk4|pk5]), each under 1 s
+$ hand9_gates gk2
+G-K2: 36 nodes, start 0 against the 64-bit record: largest |diff| 4.441e-16; starts 1, 2 against the twelve-digit record: 3.705e-14 (node 4 (2pi/3) e_a start 1: referee 1.727457514062629e-1 record 1.727457514063e-1)
+  beside: the referee printed to the record's twelve decimals equals the record's text at 72 of 72 (starts 1, 2)
+  1000 LCG modes, three starts, against kept_nodes.mjs's leak: 2.109e-15; bar 1e-14: RED
+  beside (f = 10, by size): nodes 3.680e-14 (twelve digits), modes 2.331e-15
+GATE RED
+$ hand9_gates gk2 --plant-pk2
+G-K2 with P-K2 (the read's axis (1,1,0)/sqrt 2): 36 nodes, start 0 against the 64-bit record: largest |diff| 1.121e-1; starts 1, 2 against the twelve-digit record: 2.031e-1 (node 10 (2pi/3) e_a start 2: referee 1.893212114440989e-2 record 2.220695672397e-1)
+  beside: the referee printed to the record's twelve decimals equals the record's text at 2 of 72 (starts 1, 2)
+  1000 LCG modes, three starts, against kept_nodes.mjs's leak: 5.489e-1; bar 1e-14: RED
+  beside (f = 10, by size): nodes 2.091e-1 (twelve digits), modes 5.489e-1
+GATE RED
+$ hand9_gates gk3
+G-K3: 1,000 modes, m(T k) at start 0 against m(k) at start 1: 8.882e-16 (bar 1e-14); the light point at 100 modes x 3 axes x 4 fields: 1.804e-14 (bar 1e-13; largest |I| 1.302e1): green
+GATE GREEN
+$ hand9_gates gk3 --plant-pk3
+G-K3 with P-K3 (frames 1 and 2 swapped): 1,000 modes, m(T k) at start 0 against m(k) at start 1: 7.580e-1 (bar 1e-14); the light point at 100 modes x 3 axes x 4 fields: 8.197e0 (bar 1e-13; largest |I| 2.082e1): RED
+GATE RED
+$ hand9_gates gk4
+  corner [3.141592653589793, 0.0, 0.0]: 7.791446e-2
+  corner [0.0, 3.141592653589793, 0.0]: 8.488949e-2
+  corner [3.141592653589793, 3.141592653589793, 0.0]: 9.676573e-3
+  corner [0.0, 0.0, 3.141592653589793]: 8.488949e-2
+  corner [3.141592653589793, 0.0, 3.141592653589793]: 9.881309e-3
+  corner [0.0, 3.141592653589793, 3.141592653589793]: 9.590718e-3
+  corner [3.141592653589793, 3.141592653589793, 3.141592653589793]: 3.603585e-5
+G-K4: the seven corners' smallest mass 3.6036e-5 (bar above 1e-6): green
+GATE GREEN
+$ hand9_gates gk4 --plant-pk4
+  corner [3.141592653589793, 0.0, 0.0]: 7.601004e-32
+  corner [0.0, 3.141592653589793, 0.0]: 6.881990e-32
+  corner [3.141592653589793, 3.141592653589793, 0.0]: 3.492353e-32
+  corner [0.0, 0.0, 3.141592653589793]: 6.368408e-32
+  corner [3.141592653589793, 0.0, 3.141592653589793]: 3.286920e-32
+  corner [0.0, 3.141592653589793, 3.141592653589793]: 6.573841e-32
+  corner [3.141592653589793, 3.141592653589793, 3.141592653589793]: 1.643460e-32
+G-K4 with P-K4 (the read once a frame): the seven corners' smallest mass 1.6435e-32 (bar above 1e-6): RED
+GATE RED
+$ hand9_gates gk5
+G-K5: the six (pi/3) e_a points' largest mass 0.150508 (bar below 0.5): green
+GATE GREEN
+$ hand9_gates gk5 --plant-pk5
+G-K5 with P-K5 (F3, the fresh reader): the six (pi/3) e_a points' largest mass 0.758873 (bar below 0.5): RED
+GATE RED
+
+Against the committed records (705f9852, taken by grace-sched on another host), their grace-sched lines set aside: gk2, gk3, gk3_plantpk3, gk4, gk4_plantpk4, gk5 and gk5_plantpk5 equal this replay in every byte. gk2_plantpk2.txt equals it in every number and lacks the line "beside: the referee printed to the record's twelve decimals equals the record's text at 2 of 72 (starts 1, 2)": its job (104250) ran before that line entered hand9_gates, the unplanted gk2 (job 104315) after.
+
+G-K2 reads RED, as recorded, on its twelve-digit clause alone: start 0 against the 64-bit record 4.441e-16 and the 1,000 LCG modes against kept_nodes.mjs 2.109e-15, both within 1e-14; starts 1 and 2 against KEPT_NODES.txt's twelve-decimal text 3.705e-14 against 1e-14 (node 4, (2pi/3) e_a, start 1: referee 1.727457514062629e-1, record 1.727457514063e-1); the referee printed to the record's twelve decimals equals the record's text at 72 of 72. The record prints x.toExponential(12), whose half unit is 5e-14 for values in [0.1, 1). Beside, kept_nodes.mjs's own leak at its 36 nodes against the same text: 8 of the 72 values differ by more than 1e-14, none by more than its print's half unit (largest ratio 0.974), 72 of 72 equal when printed. The gate prints its verdict at the end of the modes line; the modes clause is 2.109e-15. Nothing amended.
+
+G-K3's stake clause "at 100 of HAND-5's loop points the electron's point turned the same way, within 1e-13" is not in hand9_gates gk3, which runs the mass clause (1,000 modes) and the light point (100 modes x 3 axes x 4 fields); the electron referee (h5e) takes beat_list() at start 0 only. Owed: the electron clause.
+
+## G-K1, the referee against the hops on the lattice (hand9_gk1)
+Timing here: 2 pairs with 2 threads in 19.4 s, one pair about 17 s on one thread; the staked 200 pairs take about 28 min with 2 threads, above this Mac's 10-minute bound, and so do P-K1a and P-K1b (each rebuilds the lattice). Owed: G-K1, P-K1a and P-K1b at 200 pairs. Run here, 2 pairs (pair 0 along, pair 1 across; --pairs 2 draws its own pairs, not the first two of the 200):
+$ hand9_gk1 --pairs 2 --threads 2
+pair 0 along axis 0: m1 lattice -1.284171903358e-1 referee -1.284171903358e-1; m2 lattice -1.255259579053e-1 referee -1.255259578708e-1
+pair 1 across axis 0: m1 lattice 2.413237791448e-2 referee 2.413237791450e-2; m2 lattice 8.768128042569e-2 referee 8.768128041889e-2
+G-K1: 2 pairs; m1_a largest |lattice - referee| / (1 + |m1|): along 1.451e-15, across 1.411e-14 (bar 1e-9); m2_a: along 3.064e-11, across 6.254e-12 (bar 3e-9)
+  beside: P-K1b's dropped term, largest |.| over the pairs 1.335e0
+GATE GREEN
+$ hand9_gk1 --plant-pk1a --pairs 2 --threads 2
+pair 0 along axis 0: m1 lattice -1.284171903358e-1 referee -8.945951977070e-2; m2 lattice -1.255259579053e-1 referee -1.255259578708e-1
+pair 1 across axis 0: m1 lattice 2.413237791448e-2 referee -1.348657250461e-1; m2 lattice 8.768128042569e-2 referee 8.768128041889e-2
+G-K1 with P-K1a (the one-sided routing): 2 pairs; m1_a largest |lattice - referee| / (1 + |m1|): along 3.576e-2, across 1.401e-1 (bar 1e-9); m2_a: along 3.064e-11, across 6.254e-12 (bar 3e-9)
+  beside: P-K1b's dropped term, largest |.| over the pairs 1.335e0
+GATE RED
+$ hand9_gk1 --plant-pk1b --pairs 2 --threads 2
+pair 0 along axis 0: m1 lattice -1.284171903358e-1 referee -1.284171903358e-1; m2 lattice -1.255259579053e-1 referee 5.409116118791e-1
+pair 1 across axis 0: m1 lattice 2.413237791448e-2 referee 2.413237791450e-2; m2 lattice 8.768128042569e-2 referee 1.422500157331e0
+G-K1 with P-K1b (the cross terms dropped): 2 pairs; m1_a largest |lattice - referee| / (1 + |m1|): along 1.451e-15, across 1.411e-14 (bar 1e-9); m2_a: along 4.325e-1, across 5.510e-1 (bar 3e-9)
+  beside: P-K1b's dropped term, largest |.| over the pairs 1.335e0
+GATE RED

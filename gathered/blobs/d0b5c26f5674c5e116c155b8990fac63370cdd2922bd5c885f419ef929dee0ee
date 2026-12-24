@@ -1,0 +1,31 @@
+Check made 2026-12-18 in worktree /Users/macmini/CIRISHolon-wt/study-fwd, branch study/forward-b4a, at commit c31d4eb3444a86db10d7e6a80ffaa52f8aea7600. Nothing downloaded.
+
+$ sed -n 4,7p lean/lakefile.toml
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84"
+
+$ cat lean/lean-toolchain
+leanprover/lean4:v4.14.0
+
+$ mathlib entry of lean/lake-manifest.json (name rev inputRev url)
+mathlib 4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84 v4.14.0 https://github.com/leanprover-community/mathlib4
+
+$ ls -a lean/
+.
+..
+Audit
+CIRISHolon
+CIRISHolon.lean
+CITATIONS_2026-12-09.md
+HARDEN_LOG_2026-12-09.md
+lake-manifest.json
+lakefile.toml
+lean-toolchain
+OWED_LOG.md
+
+$ find /Users/macmini/CIRISHolon* -maxdepth 4 -type d -name .lake
+(no output: no .lake directory, so no Mathlib checkout, under any CIRISHolon checkout or worktree on this Mac to depth 4)
+
+So no Mathlib file was searched for a trapezoidal rule: there is no checkout on disk to search.

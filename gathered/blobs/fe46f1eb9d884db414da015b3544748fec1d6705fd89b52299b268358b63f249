@@ -1,0 +1,326 @@
+=== a86ed51f4aea7d138a80a191e57c8a4bc0993a72
+committed 2026-12-18T16:41:28-06:00, authored 2026-12-18T16:35:31-06:00
+HAND-8's electron tier: kernel_h8e.wasm 46db2f11 (F5) and kernel_h8e2.wasm 2e0149ed (F3) with their fragments, G-M0's gate and pins, the referee h5e with L2, the device build's sources and the host scripts, from hand1/h5-electron ff9ade86
+
+Brought byte for byte with git checkout from origin/hand1/h5-electron at
+ff9ade860844935d053abf633e01b170213c8a94, except where noted. Each file and the commit that last
+wrote it there:
+
+The kernels (HAND-5's electron fork with HAND-8's form selector, SPEC_HAND8_MASS):
+  engine/kernel/kernel_h8e.wasm          14f63d19  sha256 46db2f11..., F5's run (amendment 1)
+  engine/kernel/kernel_h8e2.wasm         1b2a7f68  sha256 2e0149ed..., F3's run (amendment 2)
+  engine/kernel/h5e/f0_h5e.wat           1b2a7f68  the fragment of kernel_h8e2.wasm
+  engine/kernel/h5e/kernel_h8e/f0_h5e.wat  14f63d19  the fragment of kernel_h8e.wasm (git show, path changed)
+  engine/kernel/h5e/00_memory.wat        10bdcff7
+  engine/kernel/h5e/c0_beat2.wat         10bdcff7
+  engine/kernel/h5e/c1_table_l2.wat      10bdcff7
+  engine/kernel/build_h5e.sh             from origin/land/tiers-b6 9c31fd0b (27a0f71a: 10bdcff7's script
+                                         reading src_fork499/), the bytes land/all-a holds
+kernel_h8e.wasm's fragment is f0_h5e.wat as 14f63d19 wrote it; 1b2a7f68 changed it (18 lines in, 6 out:
+ph1 and ph2 on their series, amendment 2) to build kernel_h8e2.wasm. h5e/f0_h5e.wat holds the later,
+h5e/kernel_h8e/f0_h5e.wat the earlier.
+G-M0 on the electron's side (G_M0_ELECTRON.txt):
+  engine/kernel/gate_h8e.mjs             14f63d19  G-M0 (i) and P-M0
+  engine/kernel/pins_h8e.json            1b2a7f68
+  engine/kernel/pins_h8e.sha256          1b2a7f68
+  engine/crates/holon-kernel-ref/examples/pin_h8e.rs   14f63d19
+  engine/kernel/h5e/gpu/gate_h5egpu.mjs  54847ad8  G-M0 (ii) on the device
+The referee (lib.rs gains beat2 and h5e, each under cfg(not(target_arch = "wasm32")), the
+lines the source branches carry):
+  engine/crates/holon-kernel-ref/src/h5e.rs     14f63d19  (the same bytes on every source branch)
+  engine/crates/holon-kernel-ref/src/beat2.rs   10bdcff7
+The device builds build_h8e 0b0fa5ba and build_h8e2 6fc10d4f that the record names:
+  engine/kernel/h5e/gpu/build.sh         d38e6192
+  engine/kernel/h5e/gpu/h5egpu.cu        d38e6192
+  engine/kernel/h5e/gpu/h5ert.cuh        54847ad8
+  engine/kernel/h5e/gpu/translate.mjs    d38e6192
+The host scripts:
+  engine/kernel/h5e/gpu/h5egpu_run.mjs   3d6fcb38  (--wasm and --form)
+  engine/kernel/h5e/gpu/h5egpu_lib.mjs   d38e6192
+  engine/kernel/h5e/gpu/record_staked.mjs  1f120947
+  engine/kernel/h5e/gpu/campaign_hand8.sh  5d5fe6ba
+  engine/kernel/h5e/gpu/queue_h5e.sh     fdcb9cfc
+  engine/kernel/h5e/gpu/gpurun.sh        b644df34
+
+hand1/hand6-run, the bank, unify/hand8-referee and unify/hand8-electron-gates hold HAND-5's
+earlier f0_h5e.wat, h5ert.cuh, gate_h5egpu.mjs, h5egpu_run.mjs and queue_h5e.sh, without the
+HAND-8 commits above; every other file here is the same bytes on each source that holds it.
+build_h5e.sh reads the fork base src_fork499/ with the h5e fragments. HAND-8's three kernels,
+rebuilt from this commit with wasm-tools 1.264.0 (on macOS with a GNU realpath -m stand-in), each
+byte for byte:
+  bash build_h8.sh <out>                              kernel_h8.wasm    sha256
+      91e5f2a664849f599fed2a6ec768c81a0b3feb5293eb0345e138b555ce5d92db
+  bash build_h5e.sh <out>                             kernel_h8e2.wasm  sha256
+      2e0149ed55aebd9e27bee23a45cbd64e4fe1c2dc5f53f428a46e55ef4819afd8
+  bash build_h5e.sh <out> h5e/kernel_h8e/f0_h5e.wat   kernel_h8e.wasm   sha256 (14f63d19's fragment)
+      46db2f119530e60580322a82be783cde849dda490d463af5e5fb094fe46d4ce1
+The device translator h5e/gpu/translate.mjs reads the kernel, h5e/c1_table_l2.wat and
+src/98_table4.wat, which main has not changed since 7ebef86a.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== f56c9b60b9bef8c9ea1eb213e97ef642bb17f32d
+committed 2026-12-18T16:35:31-06:00, authored 2026-12-18T15:25:18-06:00
+HAND-8: the check line at the seven corners (HAND8_AMEND1 section 4) in hand6_checks, from bank/hand8-light-read fcd5d6b5
+
+engine/crates/holon-kernel-ref/examples/hand6_checks.rs brought byte for byte with git checkout
+from origin/bank/hand8-light-read at fcd5d6b542b2038efb8b9e54d900ab636e2819bd: unify/hand8-referee's
+file (the previous commit here) plus 57 lines and no line removed, the subcommands corners
+(RUNS and G-C0's clause) and cornerprobe. The bank holds it as the uncommitted change of
+hand1/hand6-run's worktree on the machine with the card; no source branch holds a record of its run.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== e5805a6f15210847098894fbdefc31a18ee15a03
+committed 2026-12-18T16:35:31-06:00, authored 2026-12-18T15:24:56-06:00
+HAND-8: HAND-5's matrix gates take the form word (m1_ward in mass8, FormMass in holon-unify's hand5, hand5_checks --form, hand5_checks_forms), from unify/hand8-electron-gates 3315c7ad
+
+The instrument of GATES_ELECTRON_FORMS.txt, brought byte for byte with git checkout from
+origin/unify/hand8-electron-gates at fcbb2098871bee142aac426af47d1f1066874048. All four files are
+as 3315c7ade685666512243b76addcf49b24ab920b wrote them:
+
+  engine/crates/holon-kernel-ref/src/mass8.rs                  +31 lines, m1_ward only; no
+                                                                existing function changes
+  engine/crates/holon-unify/src/hand5.rs                       the trait FormMass and
+                                                                Carrier::with_form; with no form
+                                                                it is HAND-5's carrier
+  engine/crates/holon-unify/examples/hand5_checks.rs           --form 0|3|5
+  engine/crates/holon-kernel-ref/examples/hand5_checks_forms.rs  forms 3 and 5, mass8 supplied
+
+holon-unify keeps zero dependencies; forms 3 and 5 run from holon-kernel-ref's example, which
+includes hand5_checks.rs whole. examples/hand5_checks.rs is new on main; hand1/hand6-run,
+the bank and unify/hand8-referee hold it without 3315c7ad (658adb2), hand1/h5-electron without
+HAND-6's 042eaae6 either (a14d8a6).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== cce32413b5bfb83b69fa1f0178c5f933b570925b
+committed 2026-12-18T16:35:31-06:00, authored 2026-12-18T16:19:40-06:00
+HAND-8's referee: mass8, HAND-5's bit referee with the form word, HAND-6's band structure with the form selector, the surveys, G-M1, G-M2, amendment 2's check and G-ZT's twin, from unify/hand8-referee 30a86ba0
+
+Brought byte for byte with git checkout from origin/unify/hand8-referee at
+30a86ba0e32ffa5640ea2cc0b1787b8538ad92fa. Each file and the commit that last wrote it there:
+
+holon-kernel-ref:
+  src/mass8.rs                 54fafa22  (SPEC_HAND8_MASS with amendments 1 and 2)
+  src/hand5.rs                 dc1599fc  (HAND-5's bit referee, the form word; HAND-5's 3646b649, 3b3077d9 under it)
+  src/hand1.rs                 main's file with three hunks: pub on walk_matrix, pol_v1 and pol_d2, which
+                               hand5 calls (3646b649 there; git diff origin/main shows these three lines alone)
+  examples/hand6_checks.rs     54fafa22  (G-Z1 and the pins of G-M0 (i) at a form)
+  examples/hand8_survey.rs     c22710fe  (the surveys)
+  examples/hand8_gm1.rs        ca3eb207  (G-M1)
+  examples/hand8_gm2.rs        30a86ba0  (G-M2 and G-M1's F3 clause)
+  examples/hand8_ph_check.rs   91f5c79f  (amendment 2's check)
+  examples/hand6_drive_ref.rs  9afa7964  (G-ZT's twin of the driver)
+holon-unify:
+  src/hand6.rs                 c22710fe  (HAND-6's band structure with the form selector F0, F3, F5)
+  src/hand6_jet.rs             54fafa22
+  src/hand5.rs                 3646b649  (HAND-5's referee, which hand6_jet uses)
+
+Main held none of HAND-5's or HAND-6's referee, so the files come whole. Each is the same bytes on
+hand1/hand6-run fd4c442e, bank/hand8-light-read fcd5d6b5 and unify/hand8-electron-gates fcbb2098,
+except: holon-unify src/hand5.rs, which electron-gates carries one commit further (3315c7ad, the
+next commit here); holon-kernel-ref src/mass8.rs, the same (m1_ward); examples/hand6_checks.rs,
+which the bank carries 57 lines further (a later commit here); and holon-kernel-ref src/hand5.rs,
+which hand1/h5-electron holds without dc1599fc (36aa28a).
+
+hand1.rs and the two lib.rs files are main's with hunks applied. The two lib.rs files gain the modules (the lines the source branches add, less
+holon-unify's hand5e, which nothing here uses). In holon-kernel-ref, hand5 sits under
+cfg(not(target_arch = "wasm32")) with hand1 and loop1, which it uses: declared bare, as on the
+source branches, holon-kernel-cmp's wasm32 build fails (unresolved crate::hand1 and crate::loop1).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 546bb73b987afb371f3d550e7176c0469b8e8f7d
+committed 2026-12-18T16:35:25-06:00, authored 2026-12-18T16:35:25-06:00
+HAND-8's light instrument: the driver at a form word, kernel_h8.wasm 91e5f2a6 with its fragments, the read script, the gates, the device server's sources and the reader, from hand1/hand6-run fd4c442e
+
+Brought with git checkout from origin/hand1/hand6-run at
+fd4c442ed8589cde4b20a8a7e8911e154fe2959a. Each file and the commit that last wrote it there:
+
+The kernel (SPEC_HAND8_MASS with amendments 1 and 2):
+  engine/kernel/kernel_h8.wasm            2ecae604  sha256 91e5f2a664849f59...
+  engine/kernel/h8/e0_hand5f.wat          2ecae604  the light fork's fragment
+  engine/kernel/h5/00_memory.wat          a1742f92  HAND-5's memory fragment, which build_h8.sh takes
+  engine/kernel/build_h8.sh               776773ff
+The driver (SPEC_HAND6_DRIVE with amendments 1 to 3; main held no copy, so the files come whole:
+HAND-6's 1787f1a9, f8d63579 and e8d9d2da, then HAND-8's 9afa7964 and 0b425897, the form word):
+  engine/kernel/hand6_drive.mjs           0b425897
+  engine/kernel/hand6_device.mjs          9afa7964
+  engine/kernel/hand6_num.mjs             1787f1a9
+The read and the gates:
+  engine/kernel/run_hand8_read.sh         a641321b
+  engine/kernel/gate_hand8_mass.mjs       0b425897  G-M0 (i)
+  engine/kernel/gate_hand8_dev.mjs        a641321b  G-M0 (ii)
+  engine/kernel/gate_hand8_zt.sh          a641321b  G-ZT
+The device server gpu/build_h8/hand8_points, as the record names it (gpu/build_hand8.sh builds it
+from kernel_h8.wasm with HAND-5's translator, runtime and register layout):
+  engine/kernel/gpu/build_hand8.sh        9afa7964
+  engine/kernel/gpu/hand8_points.cu       9afa7964
+  engine/kernel/gpu/hand8_reg2.cuh        2ecae604
+  engine/kernel/gpu/translate_h5.mjs      7b834c6f
+  engine/kernel/gpu/h5rt.cuh              b8b5b754
+  engine/kernel/gpu/hand5_reg.cuh         33a1b966
+The reader:
+  engine/crates/holon-unify/examples/hand6_read.rs   ef957de4  (std only)
+
+Every one of these files is the same bytes on each other source branch that holds it.
+build_h8.sh is the one file changed here, by the edit 27a0f71a (land/tiers-b6) made to
+build_h5e.sh: a first comment line naming the fork base, and the loop over src_fork499/*.wat (the
+previous commit) in place of src/*.wat, which the merges into land/all-a move on (35 files there).
+With wasm-tools 1.264.0 (on macOS with a GNU realpath -m stand-in), bash build_h8.sh <out> rebuilds
+kernel_h8.wasm from this commit byte for byte, sha256
+91e5f2a664849f599fed2a6ec768c81a0b3feb5293eb0345e138b555ce5d92db.
+hand6_drive.mjs without --form loads kernel_h5.wasm, HAND-6's
+kernel, which main does not hold; every HAND-8 line runs with --form.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== fa7c57f277054f9b1ba859dc04316a4dfd32e421
+committed 2026-12-18T16:35:25-06:00, authored 2026-12-18T16:35:25-06:00
+HAND-8's kernels' frozen base: engine/kernel/src_fork499/, from land/tiers-b6
+
+Brought byte for byte with git checkout from origin/land/tiers-b6 at
+9c31fd0bb11eb373a98f41205e8defe93b686fa0, where 27a0f71a wrote the 22 files ("The HAND-5 forks build
+from their own frozen base, src_fork499/ (src/ at 3d6f7991)"). They are main's src/*.wat at
+fd430a56, blob for blob, and land/all-a holds the same 22 blobs.
+
+HAND-8's three kernels are HAND-5 forks and build from this base (the next commit and the electron
+tier's). They were built from src/ as it stood at 7ebef86a, where hand1/hand6-run and hand1/h5-electron
+left main; main's one change to src/ since then is a381ec3e, comments only, and the kernels rebuild
+byte for byte from either. Main's engine/kernel/src/ is untouched.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== b0527e094dd54dcd11df1479db2b3c31851a68b6
+committed 2026-12-18T16:19:18-06:00, authored 2026-12-18T15:27:40-06:00
+HAND8_RESULTS.md: the freeze commit in full, and the electron's raw runs cited as the release asset with its digest
+
+Two changes to the record brought in 905fd317 from hand1/hand6-run (d5030852), nothing else:
+
+- the stake's freeze commit in full, 1f8173c6aa2b5dc3d86a72448ca8ebe1d0a73aff (on unify/lambda-star,
+  where HAND8_STAKE.md as frozen is c7936d70; main's copy is that text with 216cd88d's line
+  "FROZEN 2026-12-14 at 1f8173c6 on the lead's word");
+- where the record names its runs: the electron's raw runs are the asset hand8-electron-runs.tar
+  of the draft GitHub release oldbox-backup-2026-12-18, sha256
+  c7a53ad830adec237696129e5524ddc29fc22d1101de309f6aec756f0d8ea09d, with the manifest committed in
+  3dbcca57 beside the electron's records.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 61936b9bbd476b7c5335873973bdc0ab88fc16e3
+committed 2026-12-18T16:19:18-06:00, authored 2026-12-18T15:16:05-06:00
+HAND-8 records, the electron's matrix gates on F3 and F5, from unify/hand8-electron-gates fcbb2098
+
+Brought byte for byte with git checkout from origin/unify/hand8-electron-gates at
+fcbb2098871bee142aac426af47d1f1066874048, which wrote it:
+
+  conformance/unify/hand8_runs/GATES_ELECTRON_FORMS.txt   fcbb2098
+
+HAND-5's carrier gates G-W0, G-W3, G-W8 and G-W9 on F3 and F5 at lambda = 1, every gate green and
+every plant convicted; its instrument (hand5_checks --form, 3315c7ad) comes with the referee.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== b5d70b4845c6c8e8d9e41aadf006cbb72d9df353
+committed 2026-12-18T16:19:18-06:00, authored 2026-12-18T15:15:58-06:00
+HAND-8 records, the electron: its reads at F3 and F5, G-M0 on its side, and the manifest of its raw runs, from hand1/h5-electron ff9ade86 and release oldbox-backup-2026-12-18
+
+Brought byte for byte with git checkout from origin/hand1/h5-electron at
+ff9ade860844935d053abf633e01b170213c8a94. Each file and the commit that wrote it there:
+
+  conformance/unify/hand8_runs/ELECTRON_F5_lam1.txt     9fbc0115
+  conformance/unify/hand8_runs/G_M0_ELECTRON.txt        4ad67c42
+  conformance/unify/hand8_runs/ELECTRON_F3_lam1.txt     ff9ade86
+
+G_M0_ELECTRON.txt is the electron's G-M0 record that HAND8_RESULTS.md names beside the two reads.
+
+The raw runs (L3 and L4 at F3 and F5: slices, plans, progress, combine.out, record.json, and the
+campaign logs; 498 files) are not committed. They are the asset hand8-electron-runs.tar of the
+draft GitHub release tagged oldbox-backup-2026-12-18, sha256
+c7a53ad830adec237696129e5524ddc29fc22d1101de309f6aec756f0d8ea09d (152,755,200 bytes).
+Its manifest, the sha256 of every file in the tar, is committed here beside the records:
+
+  conformance/unify/hand8_runs/hand8-electron-runs.MANIFEST.sha256
+  sha256 e4f5148a06eac1ecefb348399ad986fa61c7f07cc554a137c3248dc5ed4d7a29, 498 lines
+
+the same bytes as the release's asset of that name. The tar was checked against it on this Mac:
+498 of 498 files OK, 498 files in the tar.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== 66ec59e031b4b8be550b42c222c3ea5893cfbf57
+committed 2026-12-18T16:19:18-06:00, authored 2026-12-18T15:15:39-06:00
+HAND-8 records, referee: the surveys at F0, F3 and F5, G-Z1 before and after amendment 2, amendment 2's check, G-M1, from unify/hand8-referee 30a86ba0
+
+Brought byte for byte with git checkout from origin/unify/hand8-referee at
+30a86ba0e32ffa5640ea2cc0b1787b8538ad92fa. Each file and the commit that wrote it there:
+
+  conformance/unify/hand8_runs/SURVEY_F0.txt            c22710fe
+  conformance/unify/hand8_runs/SURVEY_F3.txt            c22710fe
+  conformance/unify/hand8_runs/SURVEY_F5.txt            c22710fe
+  conformance/unify/hand8_runs/G_Z1_forms.txt           94be256b  (RED on F3 before SPEC_HAND8_MASS amendment 2, as it came)
+  conformance/unify/hand8_runs/AMEND2_CHECK.txt         91f5c79f
+  conformance/unify/hand8_runs/G_Z1_forms_amend2.txt    4cd82888
+  conformance/unify/hand8_runs/G_M1.txt                 ca3eb207
+
+The surveys and G_Z1_forms.txt are the same bytes on hand1/hand6-run fd4c442e. G-M2's lines
+(hand8_gm2, 30a86ba0) are in GATES_F3_LIGHT_HOST.txt and GATES_F5_LIGHT_HOST.txt.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== e486b2cb81fe69d0bef587806ecf459f9f576690
+committed 2026-12-18T16:19:18-06:00, authored 2026-12-18T15:15:12-06:00
+HAND-8 records, light: the card's ten lines at F3 and F5, from bank/hand8-light-read fcd5d6b5
+
+The files run_hand8_read.sh wrote for forms 3 and 5, both passes of main, np, npp, b34 and half,
+brought byte for byte from origin/bank/hand8-light-read at
+fcd5d6b542b2038efb8b9e54d900ab636e2819bd (git show, the path changed):
+
+  engine/kernel/build/read/f3/<line>_p<pass>.txt -> conformance/unify/hand8_runs/f3/
+  engine/kernel/build/read/f5/<line>_p<pass>.txt -> conformance/unify/hand8_runs/f5/
+
+the way conformance/unify/hand6_runs/read_l1/ holds HAND-6's lines. The checkpoints (.ck) and
+error lines (.err) are left out. Pass 2 equals pass 1 in every field but threads= and secs= on all
+ten lines, as REPLAY.txt records.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+
+=== f5e22fe0469ebd5c23724c0156521342fa7b15b3
+committed 2026-12-18T16:19:18-06:00, authored 2026-12-18T15:14:30-06:00
+HAND-8 records, light: HAND8_RESULTS.md and light's gates, reads and replay, from hand1/hand6-run fd4c442e
+
+Brought byte for byte with git checkout from origin/hand1/hand6-run at
+fd4c442ed8589cde4b20a8a7e8911e154fe2959a. Each file and the commit that wrote it there:
+
+  conformance/unify/HAND8_RESULTS.md                          d5030852
+  conformance/unify/hand8_runs/READ_F3_pass1.txt              d4f44677
+  conformance/unify/hand8_runs/GATES_F3_LIGHT_HOST.txt        d4f44677
+  conformance/unify/hand8_runs/READ_F5_pass1.txt              10f13e07
+  conformance/unify/hand8_runs/GATES_F3_LIGHT_DEV.txt         10f13e07
+  conformance/unify/hand8_runs/GATES_F5_LIGHT_GZ4.txt         10f13e07
+  conformance/unify/hand8_runs/GATES_F5_LIGHT_HOST.txt        10f13e07
+  conformance/unify/hand8_runs/GATES_F5_LIGHT.txt             298d59ba
+  conformance/unify/hand8_runs/G_M0_F3_AMEND2.txt             298d59ba
+  conformance/unify/hand8_runs/G_M0_LIGHT_WASM.txt            0b425897
+  conformance/unify/hand8_runs/G_Z0_F3.txt                    d5df7b99
+  conformance/unify/hand8_runs/G_Z0_F3_red_old_binary.txt     9f5c6b9b
+  conformance/unify/hand8_runs/REPLAY.txt                     fd4c442e
+
+The referee's records in the same directory there (SURVEY_F0/F3/F5.txt, G_Z1_forms.txt) come in
+the referee's commit, from unify/hand8-referee, where they are the same bytes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+

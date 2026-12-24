@@ -1,0 +1,110 @@
+G-W-ARITH on apple-m4 (Metal driver on macOS Version 26.5.1 (Build 25F80)), Dawn npm 0.6.2, f64e.wgsl d4e377e4fde5a7d7, scale 1
+f64.add             2885888 cases {"a":2304,"b":262144,"c":262144,"d":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+   plant PA-TIE on f64.add: 43436 differ
+   plant PA-FTZ on f64.add: 49271 differ
+   plant PA-STICKY on f64.add: 349 differ
+   plant PA-ZERO on f64.add: 8651 differ
+f64.sub             2885888 cases {"a":2304,"b":262144,"c":262144,"d":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+   plant PA-TIE on f64.sub: 43170 differ
+   plant PA-STICKY on f64.sub: 368 differ
+   plant PA-ZERO on f64.sub: 8719 differ
+f64.mul             2623744 cases {"a":2304,"b":262144,"d":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+   plant PA-TIE on f64.mul: 952 differ
+   plant PA-FTZ on f64.mul: 101086 differ
+   plant PA-STICKY on f64.mul: 846 differ
+f64.div             2623744 cases {"a":2304,"b":262144,"d":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+   plant PA-TIE on f64.div: 41 differ
+   plant PA-FTZ on f64.div: 101188 differ
+   plant PA-DIV on f64.div: 232486 differ
+f64.sqrt            2621488 cases {"a":48,"b":262144,"d":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+   plant PA-SQRT on f64.sqrt: 183280 differ
+fma                 2903267 cases {"a":19683,"b":262144,"c":262144,"d":262144,"e":1048576,"f":1048576} (BigInt = mul_add on all): 0 differ EXACT
+   plant PA-TIE on fma: 5206 differ
+   plant PA-FTZ on fma: 95195 differ
+   plant PA-STICKY on fma: 1011 differ
+   plant PA-FMA on fma: 347385 differ
+f64.nearest         2359404 cases {"a":108,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+   plant PA-NEAR on f64.nearest: 7912 differ
+f64.floor           2359404 cases {"a":108,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+f64.ceil            2359404 cases {"a":108,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+f64.trunc           2359404 cases {"a":108,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+f64.abs             2359344 cases {"a":48,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+f64.neg             2359344 cases {"a":48,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+f64.copysign        2361600 cases {"a":2304,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+f64.eq              2361600 cases {"a":2304,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+f64.ne              2361600 cases {"a":2304,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+f64.lt              2361600 cases {"a":2304,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+   plant PA-CMP on f64.lt: 1 differ
+f64.le              2361600 cases {"a":2304,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+f64.gt              2361600 cases {"a":2304,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+f64.ge              2361600 cases {"a":2304,"b":262144,"e":1048576,"f":1048576}: 0 differ EXACT
+f64.convert_i32_s   1310745 cases {"a'":25,"e":1048576,"b":262144}: 0 differ EXACT
+f64.convert_i32_u   1310745 cases {"a'":25,"e":1048576,"b":262144}: 0 differ EXACT
+f64.convert_i64_s   1310745 cases {"a'":25,"e":1048576,"b":262144}: 0 differ EXACT
+   plant PA-TIE on f64.convert_i64_s: 4767 differ
+f64.convert_i64_u   1310745 cases {"a'":25,"e":1048576,"b":262144}: 0 differ EXACT
+i32.trunc_f64_s     2359404 cases {"a":108,"b":262144,"e":1048576,"f":1048576} traps 1074011: 0 differ EXACT
+   plant PA-TRUNC on i32.trunc_f64_s: 2 differ
+i32.trunc_f64_u     2359404 cases {"a":108,"b":262144,"e":1048576,"f":1048576} traps 1312359: 0 differ EXACT
+i64.trunc_f64_s     2359404 cases {"a":108,"b":262144,"e":1048576,"f":1048576} traps 567152: 0 differ EXACT
+i64.trunc_f64_u     2359404 cases {"a":108,"b":262144,"e":1048576,"f":1048576} traps 1058626: 0 differ EXACT
+i64.add             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.sub             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.mul             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+   plant PA-I64 on i64.mul: 1238550 differ
+i64.and             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.or              1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.xor             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.shl             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+   plant PA-SHIFT on i64.shl: 21900 differ
+i64.shr_u           1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+   plant PA-SHIFT on i64.shr_u: 21841 differ
+i64.shr_s           1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+   plant PA-SHIFT on i64.shr_s: 21633 differ
+i64.eq              1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.ne              1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.lt_s            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.lt_u            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.le_s            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.le_u            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.gt_s            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.gt_u            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.ge_s            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.ge_u            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i64.eqz             1310745 cases {"a'":25,"e":1048576,"b":262144}: 0 differ EXACT
+i64.extend_i32_s    1310745 cases {"a'":25,"e":1048576,"b":262144}: 0 differ EXACT
+i64.extend_i32_u    1310745 cases {"a'":25,"e":1048576,"b":262144}: 0 differ EXACT
+i32.wrap_i64        1310745 cases {"a'":25,"e":1048576,"b":262144}: 0 differ EXACT
+i32.add             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.sub             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.mul             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.and             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.or              1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.xor             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.shl             1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.shr_u           1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.shr_s           1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.eq              1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.ne              1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.lt_s            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.lt_u            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.le_s            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.le_u            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.gt_s            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.gt_u            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.ge_s            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.ge_u            1311345 cases {"a'":625,"e":1048576,"b":262144}: 0 differ EXACT
+i32.eqz             1310745 cases {"a'":25,"e":1048576,"b":262144}: 0 differ EXACT
+plant PA-TIE: CONVICTED {"f64.add":43436,"f64.sub":43170,"f64.mul":952,"f64.div":41,"fma":5206,"f64.convert_i64_s":4767}
+plant PA-FTZ: CONVICTED {"f64.add":49271,"f64.mul":101086,"f64.div":101188,"fma":95195}
+plant PA-STICKY: CONVICTED {"f64.add":349,"f64.sub":368,"f64.mul":846,"fma":1011}
+plant PA-DIV: CONVICTED {"f64.div":232486}
+plant PA-SQRT: CONVICTED {"f64.sqrt":183280}
+plant PA-ZERO: CONVICTED {"f64.add":8651,"f64.sub":8719}
+plant PA-NEAR: CONVICTED {"f64.nearest":7912}
+plant PA-FMA: CONVICTED {"fma":347385}
+plant PA-TRUNC: CONVICTED {"i32.trunc_f64_s":2}
+plant PA-I64: CONVICTED {"i64.mul":1238550}
+plant PA-SHIFT: CONVICTED {"i64.shl":21900,"i64.shr_u":21841,"i64.shr_s":21633}
+plant PA-CMP: CONVICTED {"f64.lt":1}
+G-W-ARITH GREEN: 118296954 cases over 70 operations

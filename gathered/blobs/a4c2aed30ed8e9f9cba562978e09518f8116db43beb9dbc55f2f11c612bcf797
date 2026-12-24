@@ -1,0 +1,20 @@
+A9b-1 ENCOUNTER-1 exact_witness.mjs sha256 bba7b7fee9014dce79afcae124a60ecc8b6f3240630d87ff996de9273f6c7fbb
+encounter1.mjs sha256 c75740a6a093a3848d225c7e8fd89cfe3a0708b6d1b516365c2322a31391ecc5; 3 verbatim blocks (278 lines) equal to its named lines
+run1/cert.csv sha256 196c3c78b93d486cf8782b38faea6075e0df5b5fe010698f3ae4b20d7242bb06; node v26.3.0 darwin arm64
+prime 1: p = 33554641, g = 23163130; prime 2: p = 33554761, g = 12221853
+witnesses (run1/cert.csv, largest double under RULE): J1 at input 5 (1.52418135833545972e-2), J2 at input 10 (5.46785637931045761e-5)
+[0.0s] input 5 ([[0,0,0],"dnZ",[0,0,0],"dnZ"]): exact beat on the slice x2 = 0
+[0.5s]   75 operators applied; largest denominator of an amplitude 46 bits
+[0.5s]   exact state vs the instrument's whole-space residue passes (zeta -> g, both primes): 23328 of 23328 amplitudes agree
+[7.8s]   marginal rows at site 0 formed
+[10.0s]   circulant marginals: 4 rows formed directly (rho_1 rows at sites 1, 13; rho_2 rows at sites 5, 26), entries differing: 0
+[15.6s]   <Phi|Phi> = 1 exactly: yes
+[15.6s]   pair,5,RULE,J1 (WITNESS): exact 1.52418135833546504030e-2; instrument double 1.52418135833545972e-2; |exact - double| 5.378e-17 (eps_P 9.992e-12): within; residues at g 6723106, 12770823 vs cert 6723106, 12770823: equal; exact value real: yes; denominator 319 bits
+[15.6s]   pair,5,RULE,J2: exact 1.26308752796768107179e-6; instrument double 1.26308752796788104e-6; |exact - double| 1.999e-19 (eps_P 9.992e-12): within; residues at g 32855556, 15931645 vs cert 32855556, 15931645: equal; exact value real: yes; denominator 298 bits
+[15.6s] input 10 ([[1,0,0],"upZ",[1,0,0],"upZ"]): exact beat on the slice x2 = 0
+[16.6s]   75 operators applied; largest denominator of an amplitude 47 bits
+[16.6s]   exact state vs the instrument's whole-space residue passes (zeta -> g, both primes): 23328 of 23328 amplitudes agree
+[19.6s]   <Phi|Phi> = 1 exactly: yes
+[19.6s]   pair,10,RULE,J2 (WITNESS): exact 5.46785637931058549809e-5; instrument double 5.46785637931045761e-5; |exact - double| 1.281e-18 (eps_P 9.992e-12): within; residues at g 21291520, 6812022 vs cert 21291520, 6812022: equal; exact value real: yes; denominator 310 bits
+[19.6s] exact recomputation at the PAIR-JOINT witnesses: every check holds
+nice -n 19 node --max-old-space-size=6000 exact_witness.mjs  20.01s user 0.04s system 101% cpu 19.671 total

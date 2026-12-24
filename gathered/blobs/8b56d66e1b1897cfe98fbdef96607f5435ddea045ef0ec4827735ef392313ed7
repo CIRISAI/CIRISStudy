@@ -1,0 +1,30 @@
+# B14a G7, the two instruments compared at the gate level (stake section 8 G7, section 9; amendments 3 and 4)
+# written 2026-12-19 02:47 -0600 (shell clock); the second's log: G7_second.log; the first's: local_route_gen0.log, local_route_gen1.log
+# gate only: no rule is read here; the per-statement grade comparison with LEAN, EXTEND and PLUG is made at the read (section 9)
+
+G7 condition 1, the second's file builds with no axiom beyond the three standard ones (amendment 3):
+  SpeciesIndep.lean exit 0, 0 error lines, 0 'sorry' in the file or the output, 0 axiom declarations;
+  axiom lists: 17 of 19 printed constants list propext, Classical.choice, Quot.sound; L2 and E5 list none;
+  0 names outside the three.                                                              MET
+G7 condition 2, it refutes the G0 plant's statement with a checked counterexample:
+  B14aSecond.G0_plant_refuted, the negation of the plant's statement (L6 with the right side cut to the
+  charged member's equation) over the second's own Species: ZE = ZB = 1, t = 1, D charged the identity,
+  D transverse 0, x charged 1, x transverse 0; builds, standard axioms.                      MET
+G7: GREEN (it blocks no rule)
+
+The two instruments side by side, at the gate level (both must hold the same of the instrument):
+  G0 plant:            first: plants/SpeciesLoneCross.lean exit 1 at gen-0 and gen-1 (convicted)
+                       second: refuted by G0_plant_refuted (exit 0)                             AGREE
+  build of L1 to L13:  first: Species.lean exit 0, SpeciesCopies.lean exit 0 (gen-0 and gen-1)
+                       second: L1 to L13 built, no sorry                                         AGREE
+  build of E1 to E5:   first: SpeciesGen1.lean exit 0 (gen-1)
+                       second: E1 to E5 built, no sorry                                          AGREE
+  PLUG pair:           first: to be built at the PLUG commit (amendment 4)
+                       second: NOT-DECIDED (briefed with ConeQuant absent); a blind second of the PLUG
+                       pair is owed (amendment 4 item 7)                                         REPORTED, not resolved
+  axiom lists:         first: AxiomAudit.lean exit 0 with every L name pinned (none outside the three);
+                       its per-name lists are LEAN's outcome and are not printed here
+                       second: as above                                                          read at the read
+
+Taken as generated, not re-checked: that the second's statements are the staked types (its return says
+"proved as given"; no #stmt_check was run on the B14aSecond names).

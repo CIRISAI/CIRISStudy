@@ -1,0 +1,11 @@
+tier PSL gates, under SPEC_PARTNER_SPEED_L amendment 1 (cc69b485): kernel_psl.wasm 0732b654 (ca95cba0, unchanged since the first run), host psl_gates.mjs at 79c03f48, pins_psl.json at 37ba23f5; node v26.3.0, nice 19, one thread, 2026-12-18T21:38Z
+G-BIT: 24250 f64 words against the referee's pins (point 7680, variants 5120, mats 11200, pencil 250), 0 differ; 0 calls refused that the referee accepts; refusal rule 12 of 12 refused with zero output (count 12); GREEN
+  P-BIT (the referee's pins with one ulp in K_b): 299 of 1280 words differ; convicts true
+G-K0: K0 = kappa 1 at 500 points (field 1, q = (0.1, 0, 0)), worst residual 4.441e-16 (kappa = 2 c: 4.441e-16) against 1e-13: GREEN
+  P-K0 (the Hermitian part dropped): worst 1.671e+0; convicts true
+G-CHARGE: the pencil's zeros at +-omega + 3 phi at 500 points, worst 4.441e-16 against 1e-12: GREEN
+  P-CHARGE (the time link c = 1): worst 4.999e-1; convicts true
+  beside: W0^dagger OUT_0 = -i c_w 1 at 100 points (field 0, q = 0), worst 4.136e-15; c_w in [2.999999999999996, 3.000000000000004]
+G-WARD: K1 = -d kappa 1 and K2 = d^2 kappa 1 at q = 0, 200 points x 3 axes (1200 checks), worst 1.430e-7 against 1e-6: GREEN
+  P-WARD (the mass undressed, HAND-5's P-W2): worst 3.351e+0; convicts true
+refusals in all 12

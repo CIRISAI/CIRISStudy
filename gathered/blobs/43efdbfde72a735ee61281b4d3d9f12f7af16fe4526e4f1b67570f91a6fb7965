@@ -1,0 +1,36 @@
+floor phi = 3.543173e-15, zero bar = 3.543e-13
+== G1 (i): T1, covariance of channel (a) under all 27 translations, V-C box L = 6
+  max ||K_i T v - T K_i v|| / ||v|| over 27 T, 2 Kraus, 4 planes: 3.210e-17 (zero bar 3.543e-13) -> GREEN
+== G1 (ii): T3', first-order loss per application, V-beat L = 16, places 0 and 2, every returning plane wave
+  place 0: 768 modes, max relative |loss - f(1 - f cos^2)| / f(1 - f cos^2) = 8.973e-16 -> GREEN
+    plant (the read with no place diluted by f): max relative deviation 9.047e-1 -> CONVICTED
+  place 2: 768 modes, max relative |loss - f(1 - f cos^2)| / f(1 - f cos^2) = 1.228e-15 -> GREEN
+    plant (the read with no place diluted by f): max relative deviation 1.000e0 -> CONVICTED
+== G2: colour, and only along the diagonal (V-beat box L = 6, three starts)
+  colour on quaternions: rho = (k1,k2,k0), V = [0.5, -0.5, -0.5, -0.5], residual 1.110e-16
+  d = +3: best over shift in {-2, 0, +2} half-cells along (1,1,1): 2.565e-2 at shift 2
+  d = 0: best over shift in {-2, 0, +2} half-cells along (1,1,1): 3.247e-16 at shift 0
+  d = -3: best over shift in {-2, 0, +2} half-cells along (1,1,1): 2.574e-2 at shift 0
+  plant: plane along e_1: best over shift in {-2, 0, +2} half-cells along (1,1,1): 2.454e-2 at shift -2
+  plant: spin axis e_1: best over shift in {-2, 0, +2} half-cells along (1,1,1): 2.614e-2 at shift 0
+  G2 RED; plant along e_1 NOT CONVICTED; plant spin e_1 NOT CONVICTED
+== G3: the planted three-state register is seen (class finder over a declared candidate set)
+  on P (x) X: [("1 (x) X", [2, 2, 2]), ("1 (x) X^2", [2, 2, 2])]
+  on P (x) T2: [] (must hold no element of order three)
+  on V-C (no read), L = 6: 26 of the 26 nontrivial translations by (2 pi/3) n commute; F_d = (1,1,1) among them: true
+    (each translation has order three and permutes the momentum grid freely, so its classes are of equal dimension)
+  G3 GREEN
+== G4: T2 on V-C (every application in one class) and its plants
+  class of the plane at places 0..14 (constant over 9 beats each: true): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  plant (advance 1 per beat): classes over three beats [0, 2, 1] -> CONVICTED
+  plant (GC2: one sub-step at its original size): max ||U(k + delta) -+ U(k)|| = 1.000 -> CONVICTED
+  G4 GREEN
+== G5: the transverse-momentum blocks reproduce the full box (V-C, L = 6), Kraus branch by branch on the block's basis
+  d = +3, place 0: max ||block - box|| / ||block|| = 1.505e-14; tilted plant 1.354e0
+  d = +3, place 2: max ||block - box|| / ||block|| = 1.505e-14; tilted plant 1.354e0
+  d = +0, place 0: max ||block - box|| / ||block|| = 1.505e-14; tilted plant 1.354e0
+  d = +0, place 2: max ||block - box|| / ||block|| = 1.505e-14; tilted plant 1.354e0
+  d = -3, place 0: max ||block - box|| / ||block|| = 1.505e-14; tilted plant 1.354e0
+  d = -3, place 2: max ||block - box|| / ||block|| = 1.505e-14; tilted plant 1.354e0
+  G5 GREEN (worst 1.505e-14, zero bar 3.543e-13); plant CONVICTED (smallest 1.354e0)
+== GATES (with plants): G1 true G2 false G3 true G4 true G5 true

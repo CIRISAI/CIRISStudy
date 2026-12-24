@@ -1,0 +1,28 @@
+=== 4514928e46980e9517a66d5a5646521381b72116
+committed 2026-12-18T18:29:10-06:00, authored 2026-12-18T18:29:10-06:00
+Merge land/hand8 (a86ed51f): HAND-8's landing, B1
+
+25 files against the first parent.
+
+Conflicts and their resolutions:
+- conformance/unify/HAND8_RESULTS.md (record, add/add): the branch's whole. Its parent copy (f5e22fe0) is
+  the first parent's blob 4a4cb952; only the branch changed it since (b0527e09: the freeze commit in full,
+  the electron's raw runs cited as a release asset with its digest).
+- engine/kernel/build_h8.sh (add/add): the branch's, as briefed (builds from src_fork499/).
+- engine/crates/holon-kernel-ref/src/{hand5.rs, h5e.rs} and holon-unify/src/{hand6.rs, hand6_jet.rs}
+  (add/add): first parent's. Each is HAND-8's file extended by HAND-9 (forms 9, 10, 11, kept9); the branch's
+  text is HAND-8's earlier state and holds nothing the first parent's lacks. Branch versions land/hand8:<path>.
+- engine/crates/holon-kernel-ref/examples/hand6_checks.rs (add/add): combined. First parent's K9..K11 arm,
+  plus the branch's HAND8_AMEND1 section 4 check line (fn corners, the corners and cornerprobe commands).
+- holon-kernel-ref/src/lib.rs and holon-unify/src/lib.rs: mod lines, first parent's (it declares mass8,
+  h5e, kept9, hand5e, hand6, hand6_jet already). Git also brought a second `pub mod beat2;` in an
+  unconflicted hunk; removed, the first parent's declaration kept.
+src_fork499/ and build_h5e.sh equal origin/land/tiers-b6's and the first parent's. New:
+h5e/kernel_h8e/f0_h5e.wat and the hand8_runs f3/f5 records with the electron runs' manifest.
+REPLAY_MAC.md is not on the branch; it is added in the next commit.
+cargo check -p holon-kernel-ref -p holon-unify --lib --examples --tests: clean.
+Root documents held back: none.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01A6v8R763WyUhHoYvtPEZSQ
+

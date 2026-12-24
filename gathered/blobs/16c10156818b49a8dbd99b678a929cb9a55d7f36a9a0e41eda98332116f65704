@@ -1,0 +1,14 @@
+== G0: the read with no place reproduces the record (V-beat; HELD-READS-1 and D2)
+L = 16: 768 returning modes off the cone
+  free per place 0..14: [0, 12, 20, 20, 12, 0, 12, 20, 20, 12, 0, 12, 20, 20, 12]
+  distinct free: 108 (period 3: 54, period 6: 54); staked 108 = 54 + 54
+  counts match HELD-READS-1 at every place: true
+  plant (spin axis e_3): distinct free 248 (must not be 108; the record's axis count is 504) -> CONVICTED
+L = 32: 1536 returning modes off the cone
+  free per place 0..14: [0, 12, 20, 20, 12, 0, 12, 20, 20, 12, 0, 12, 20, 20, 12]
+  distinct free: 108 (period 3: 54, period 6: 54); staked 108 = 54 + 54
+  counts match HELD-READS-1 at every place: true
+  plant (spin axis e_3): distinct free 504 (must not be 108; the record's axis count is 504) -> CONVICTED
+  D2 residual (M n = n, trace, det) over every free (mode, place): 3.543e-15
+FLOOR phi = 3.543173e-15 (the largest residual of G0's reproductions; at least machine epsilon)
+zero bar 100 phi = 3.543e-13; distinct bar > 3.543e-13; G0 red if 100 phi > 1e-8: false

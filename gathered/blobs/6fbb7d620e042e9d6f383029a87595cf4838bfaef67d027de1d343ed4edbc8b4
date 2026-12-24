@@ -1,0 +1,25 @@
+F3a (G6) CONTACT-TURN, steps 5 and 6: gates with their planted faults. Stake frozen at 4036538e (unchanged since; checked
+2026-12-19T02:32:43-0600). Proofs at cebe8bf5 (lean/CIRISHolon/ContactTurn.lean), instruments at 22fdd9a4, amendment 1
+at bbfbf283, gates rerun at 9f317214. No read is taken here.
+
+G0  spine untouched          GREEN  6 blobs same as fd430a56; AxiomAudit.lean 234 added, 0 removed; plant (planted_gap
+                                    deleted) reports 2 removed: convicted                               logs/G0.log
+G1  checker rejects false    GREEN  true-proof plants (a)-(g) each exit 1, first error in the planted declaration or a
+                                    user of the planted definition; twin exit 0               logs/G1_true_proofs.log
+                                    refutations (a)-(d), (g) pre-freeze and (e) Tag, (f) Lone new: each exit 0, each
+                                    twin exit 1                                                 logs/G1_refutations.log
+G2  axiom audit (run 1)      GREEN  after amendment 1: ContactTurnAudit.lean exit 0, 53 pins assert_standard_axioms, no
+                                    sorry; plant (g5_member_hone := sorry) exit 1 naming it: convicted
+                                    red run before the amendment: logs/G2_G3_run1_red.log     logs/G2_G3.log, G2_plant.log
+G3  dependency walk          GREEN  7 declarations walked (43 to 68 each), none reaches FrameInjMod32 or
+                                    kick_turn_iff_of_inj; plant via kick_turn_iff_of_inj named both: convicted
+                                                                                         logs/G2_G3.log, G3_plant.log
+G4  statement comparator     GREEN  54 compared, 54 SAME, 0 forbidden binders, no item-8 word in code; 5 plants convicted
+                                    as named (1 forbidden binder, K-CARD, K-NONDEG, K-INNER, OTHER)      logs/G4_G5.log
+G5  not vacuous (presence)   GREEN  all 11 instances present and proved; plant without g5_member_turn reported missing
+                                                                                                         logs/G4_G5.log
+G6  exact enumerator         GREEN  controls pass (norm 1 at 32,768 of 32,768; frame(0,0,8) = k; frame(0,1,0); identity
+                                    fibre = idFibre); plant (first turn1 sine negated) gives frame(0,1,0) = 1 and a
+                                    changed histogram (6,754 frames, identity fibre 124): convicted         logs/G6.log
+Not run here: run 2 (CI's "Object contract (Lean)", needs a push on the research lead's word); the read (frame_exact.mjs
+--read, orders natural and reverse); affine_float.mjs (float twin, to be written by a separate agent; gates nothing).

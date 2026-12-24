@@ -1,0 +1,16 @@
+G-W-DET, S1X step 1; shader 71842685db2ca0a0; Node: apple-m4 (Metal driver on macOS Version 26.5.1 (Build 25F80)), Dawn npm 0.6.2
+l1_sin: (a) 6 runs over 3 shapes all equal b6a5db5795dc84a5; (b) splits 1,2,5 equal; PD1 3 distinct digests over shapes and splits (repeat equal); PD2 repeat differs
+l1_cos: (a) 6 runs over 3 shapes all equal a00c0d77ff7606bf; (b) splits 1,2,5 equal; PD1 3 distinct digests over shapes and splits (repeat equal); PD2 repeat differs
+g_atan: (a) 6 runs over 3 shapes all equal 2b01e63a15e2c391; (b) splits 1,2,5 equal; PD1 3 distinct digests over shapes and splits (repeat equal); PD2 repeat differs
+g_sqrt: (a) 6 runs over 3 shapes all equal 9b1c21aac039aeec; (b) splits 1,2,5 equal; PD1 3 distinct digests over shapes and splits (repeat equal); PD2 repeat differs
+g_div: (a) 6 runs over 3 shapes all equal 50f185b370cb8c1c; (b) splits 1,2,5 equal; PD1 3 distinct digests over shapes and splits (repeat equal); PD2 repeat differs
+Chrome: Google Chrome 159.0.8154.108; adapter {"vendor":"apple","architecture":"metal-3","device":"","description":""}; shader in page 71842685db2ca0a0 = Node's
+(c) l1_sin: Chrome b6a5db5795dc84a5 = Node b6a5db5795dc84a5
+(c) l1_cos: Chrome a00c0d77ff7606bf = Node a00c0d77ff7606bf
+(c) g_atan: Chrome 2b01e63a15e2c391 = Node 2b01e63a15e2c391
+(c) g_sqrt: Chrome 9b1c21aac039aeec = Node 9b1c21aac039aeec
+(c) g_div: Chrome 50f185b370cb8c1c = Node 50f185b370cb8c1c
+plant PD1: CONVICTED (across shapes and splits)
+plant PD2: CONVICTED (repeat) {"l1_sin":true,"l1_cos":true,"g_atan":true,"g_sqrt":true,"g_div":true}
+plant PD3: CONVICTED (Chrome against Node) {"l1_sin":true,"l1_cos":true,"g_atan":false,"g_sqrt":false,"g_div":false}
+G-W-DET GREEN

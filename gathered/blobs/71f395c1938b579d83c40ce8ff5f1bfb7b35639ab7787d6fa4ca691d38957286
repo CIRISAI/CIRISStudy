@@ -1,0 +1,37 @@
+T5 gauge summary (all run before the freeze). Instrument: lepto.py (Radau, rtol 1e-10).
+PASS  G1 unflav K=10.0 p=0.50 deps=0.0  value=6.661e-16 band <=1e-7
+PASS  G1 unflav K=10.0 p=0.50 deps=0.3  value=3.331e-15 band <=1e-7
+PASS  G1 unflav K=10.0 p=0.15 deps=0.0  value=3.997e-15 band <=1e-7
+PASS  G1 unflav K=10.0 p=0.15 deps=0.3  value=3.553e-15 band <=1e-7
+PASS  G1 unflav K=100.0 p=0.50 deps=0.0  value=5.096e-14 band <=1e-7
+PASS  G1 unflav K=100.0 p=0.50 deps=0.3  value=1.488e-14 band <=1e-7
+PASS  G1 unflav K=100.0 p=0.15 deps=0.0  value=2.742e-14 band <=1e-7
+PASS  G1 unflav K=100.0 p=0.15 deps=0.3  value=2.487e-14 band <=1e-7
+PASS  G2 flav K=10.0 p=0.50 deps=0.0  value=2.030e-07 band <=1e-3
+PASS  G2 flav K=10.0 p=0.50 deps=0.3  value=2.030e-07 band <=1e-3
+PASS  G2 flav K=10.0 p=0.15 deps=0.0  value=3.988e-08 band <=1e-3
+PASS  G2 flav K=10.0 p=0.15 deps=0.3  value=5.064e-07 band <=1e-3
+PASS  G2 flav K=100.0 p=0.50 deps=0.0  value=7.908e-08 band <=1e-3
+PASS  G2 flav K=100.0 p=0.50 deps=0.3  value=7.908e-08 band <=1e-3
+PASS  G2 flav K=100.0 p=0.15 deps=0.0  value=2.382e-07 band <=1e-3
+PASS  G2 flav K=100.0 p=0.15 deps=0.3  value=1.160e-07 band <=1e-3
+PASS  G3 no-washout kappa=0.1  value=1.110e-15 band <=1e-8
+PASS  G3 no-washout kappa=10.0  value=1.998e-15 band <=1e-8
+PASS  G3 no-washout kappa=1000.0  value=3.775e-15 band <=1e-8
+PASS  G4 kappa_f(K=10.0) num/BDR-approx  value=9.803e-01 band [0.6,1.6]
+PASS  G4 kappa_f(K=30.0) num/BDR-approx  value=9.528e-01 band [0.6,1.6]
+PASS  G4 kappa_f(K=100.0) num/BDR-approx  value=9.282e-01 band [0.6,1.6]
+PASS  G5 tolerance K=10.0  value=1.554e-15 band <=1e-6
+PASS  G5 tolerance K=300.0  value=1.881e-13 band <=1e-6
+PASS  G6 slope plant=None  value=1.000e+00 band ~1.0
+PASS  G6 slope plant=double  value=2.000e+00 band ~2.0
+PASS  G7 PNP plant shifts intermediate trace  value=1.306e+01 band >=1e-2
+PLANTED DEFECTS (each must FIRE the arm it guards):
+FIRED  A1 guard: planted 2x reader channel gives slope/S1 = 1.99999 (A1 band [0.995,1.005]) -> fires
+FIRED  A2 guard: planted W-scaled reader (kappa*W/K), p=0.5 K=10: kappa_half = 0.6463 vs pred 0.1462: ratio 4.42 outside [0.5,2] -> fires
+FIRED  A2s guard: planted K-scaled reader (kappa*10/K): slope dln kappa_half/dlnK = 0.492, outside the A2s band pred+-0.15 -> fires
+FIRED  A4 guard: monotone checker on a planted bump curve: monotone=False fmax=1.050 -> fires; on 1-exp curve monotone=True -> pass
+FIRED  G7: planted projective washout P N P shifts the intermediate trace by 13.06 (relative) -> instrument sees the washout operator
+DISCLOSURE: the K-scaled plant is an exact reparametrisation of the real model (kappa -> 10 kappa/K), so the real
+p=0.5 kappa_half at K=10 (0.1418) and K=100 (0.04406) were SEEN before freeze; those two rows are not staked.
+Also seen: A1 slope at (K=30, p=0.3, deps=0) via G6 (ratio 0.99999990); that configuration is not staked.

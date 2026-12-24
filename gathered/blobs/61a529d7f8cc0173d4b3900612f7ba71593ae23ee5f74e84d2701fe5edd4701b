@@ -1,0 +1,31 @@
+1. cargo test --release -p holon-kernel-ref: exit=0; 65 passed, 0 failed, 0 ignored, 10 suites; 112 s
+2. cargo build --release -p holon-kernel-cmp --target wasm32-unknown-unknown: exit=0
+3. ci-gates.sh kernel step as written:
+  FAIL  the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs; node gate2.mjs; node gate3n.mjs; node gate4.mjs; node gate1r.mjs; node gate3p.mjs; node gatel1.mjs --no-speed)
+3b. the step's commands one at a time:
+   cargo run --example pin: exit=0
+   cargo run --example pin3: exit=0
+   cargo run --example pin2: exit=0
+   cargo run --example pin3n: exit=0
+   cargo run --example pin4: exit=0
+   cargo run --example pin1r: exit=1
+   cargo run --example pin3p: exit=1
+   cargo run --example pinl1: exit=0
+   sha256sum -c pins3.sha256: exit=1; sha256sum: WARNING: 1 computed checksum did NOT match kernel.wasm: FAILED 
+   sha256sum -c pins2.sha256: exit=1; sha256sum: WARNING: 3 computed checksums did NOT match pins2.json: FAILED 
+   sha256sum -c pins3n.sha256: exit=0; 
+   sha256sum -c pins4.sha256: exit=1; sha256sum: WARNING: 3 computed checksums did NOT match pins4.json: FAILED 
+   sha256sum -c pins1r.sha256: exit=1; sha256sum: WARNING: 1 computed checksum did NOT match kernel.wasm: FAILED 
+   sha256sum -c pins3p.sha256: exit=1; sha256sum: WARNING: 1 computed checksum did NOT match kernel.wasm: FAILED 
+   sha256sum -c pinsl1.sha256: exit=1; sha256sum: WARNING: 1 computed checksum did NOT match kernel.wasm: FAILED 
+   node gatel1.mjs --no-speed: exit=0
+   node gate.mjs: exit=0
+   node gate3.mjs: exit=0
+   node gate2.mjs: exit=1
+   node gate3n.mjs: exit=0
+   node gate4.mjs: exit=1
+   node gate1r.mjs: exit=0
+   node gate3p.mjs --json: exit=1; Q1..Q7 as the step needs: yes
+tracked files the run rewrote (restored to HEAD): engine/kernel/pins2.json engine/kernel/pins4.json engine/kernel/src/91_table2.wat engine/kernel/src/98_table4.wat 
+untracked files left by the run: 
+ALL DONE

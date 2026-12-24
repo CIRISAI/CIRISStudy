@@ -154,5 +154,20 @@ if shutil.which("node"):
 else:
     print("not run: the evidence tools' own tests, because node is not on this machine")
 
+# what is kept of other repositories' files: gathered/files.tsv names each with a place that a store gives for it
+KEPT = Path(__file__).resolve().parent.parent / "gathered"
+kept = list(csv.DictReader((KEPT / "files.tsv").open(encoding="utf-8"), delimiter="\t"))
+say(sorted(p.name for p in (KEPT / "blobs").iterdir()) == sorted(x["sha256"] for x in kept) and len({x["sha256"] for x in kept}) == len(kept),
+    "every file under gathered/blobs is one its list names once, and every file the list names is there")
+say(all(hashlib.sha256((KEPT / "blobs" / x["sha256"]).read_bytes()).hexdigest() == x["sha256"] and str((KEPT / "blobs" / x["sha256"]).stat().st_size) == x["bytes"]
+        for x in kept), "and each is the bytes its name says: none was edited here")
+given = set()
+for listing in sorted(KEPT.parent.glob("fields/*/*/store/files.jsonl")):
+    for line in listing.read_text(encoding="utf-8").splitlines():
+        f = json.loads(line)
+        given |= {(f["digest"], f["repo"], at["commit"], at["at"]) for at in [f, *f.get("also", [])] if "repo" in f and "commit" in at}
+say(all(("sha-256:" + x["sha256"], x["repository"], x["commit"], x["path"]) in given for x in kept),
+    "and the place the list gives for each is one that a store's own line gives for that digest")
+
 print("\n%s" % ("everything passed" if not bad else "%d WRONG" % bad))
 sys.exit(1 if bad else 0)

@@ -1,0 +1,26 @@
+wall-time estimate: about 10 s on one core, under 100 MB (K = 400)
+note: the staked bands are for K = 261; this run is at K = 400 and the bands are read relative to the formula only
+=== E0 (K = 60, p = 0.5): c_max 0.35335 (banked 0.35335), kappa@max 0.0946 (banked 0.0946)  (holds)
+    Tr0 walk at n = 512: 4.331155e-4, relative difference 5.89e-3 (reported: frames against grid)
+=== E0 (K = 400): Tr0 walk 4.331153e-4, quadrature 4.305776e-4, relative difference 5.89e-3  (holds)
+=== formula: c_max(400, 0.5) = 0.38084, c_max(400, 0.3) = 0.38084 (same at this order), kappa@max(p = 0.5) = 0.0632; |F - 3/8| = 5.84e-3
+=== walk, 121-point grid, ladder 16..512, parabolic refinement
+    p  kappa@max      c_max    formula    F - c_max   interior     order    c_err/c
+  0.5     0.0643    0.38123    0.38084     -0.00039       true    1.0002    3.03e-4
+  0.3     0.0770    0.38140    0.38084     -0.00056       true    1.0001    3.03e-4
+H1: p = 0.5, c_max 0.38123 in [0.38034, 0.38134]  (holds)
+H2: p = 0.3, F - c_max = -0.00056 in [-0.0006, +0.0006]  (holds)
+H3: c_max(0.5) - c_max(0.3) = -0.00017 within 0.0002 of zero  (holds)
+H4: kappa@max walk 0.0643 against formula 0.0632, relative difference +0.018 (in [0, 0.035]), interior p = 0.5: true, p = 0.3: true  (holds)
+H5: order 1.0002 (p = 0.5), 1.0001 (p = 0.3), each within 0.002 of 1; c_err/c 3.03e-4, 3.03e-4 (<= 5e-4)  (holds)
+H6: c_max(K) - c_max(60) = 0.02788 within 0.0006 of F - 0.35335  (holds)
+sign: F - c_max = -0.00039 at p = 0.5 (negative: true)
+H7: power-in-K fit gives 0.3648; |c_max - fit| = 0.01647 (> 0.009)  (holds)
+=== plants
+P1 (delta = 0, same order in both sectors): worst |net|/|total| = 0e0  (pass)
+P2 (sign of delta reversed, kappa 0.0643, n = 256): D = +1.489722e-3, D' = -1.489722e-3, D + D' = 0e0, D > 0: true  (pass)
+P3 (plateau removed): formula 0.41462, walk 0.38123, miss 0.03340 (> 0.01)  (pass)
+P4 (weight 2 kappa): c_max 0.38083864 against 0.38083864, difference 1.1102230246251565e-16 (<= 1e-6)  (pass)
+=== branch
+B5: everything holds; c_max(400) = 0.38123 against 3/8 = 0.375, offset from the formula -0.00039
+H1: holds

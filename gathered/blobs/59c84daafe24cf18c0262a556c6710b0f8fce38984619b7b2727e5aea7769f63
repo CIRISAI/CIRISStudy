@@ -1,0 +1,44 @@
+start 2026-12-19T02:41:40-0600 Lean run 1 at f0f3f0a9414289af2dc1ff7ffdc1a89e3152d7dd: from lean/, nice -n 19 lake env lean CIRISHolon/ContactTurn.lean, then ../conformance/unify/f3a_runs/ContactTurnAudit.lean
+ContactTurn.lean sha256 24d0c4f2c1e237966477a881d3107208e28b8e71efbee79be6182f0cd1588d37
+ContactTurnAudit.lean sha256 880b1add58c466e65a088da8969e22c740d950d4138995d94abf155a537c94b4
+sorry/native_decide/axiom lines in ContactTurn.lean: 0
+CIRISHolon/ContactTurn.lean:1031:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.ContactTurn.meet_kernel_eq':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+CIRISHolon/ContactTurn.lean:1116:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.ContactTurn.meetGen_kernel_eq':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+CIRISHolon/ContactTurn.lean:1231:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.ContactTurn.lone_kernel_eq':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+CIRISHolon/ContactTurn.lean:1389:19: warning: unused variable `k`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+-- ContactTurn.lean exit 0; error lines 0; sorry warnings 0
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+../conformance/unify/f3a_runs/ContactTurnAudit.lean:1116:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.ContactTurn.meetGen_kernel_eq':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+../conformance/unify/f3a_runs/ContactTurnAudit.lean:1231:0: warning: automatically included section variable(s) unused in theorem 'CIRISHolon.ContactTurn.lone_kernel_eq':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+../conformance/unify/f3a_runs/ContactTurnAudit.lean:1389:19: warning: unused variable `k`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+DEPWALK: CIRISHolon.ContactTurn.constant_kick_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (45 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.affine_kick_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (43 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.local_contact_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (46 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.local_contact_frame_turn_spread_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (51 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.delocal_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (47 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.meet_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (68 declarations walked)
+DEPWALK: CIRISHolon.ContactTurn.lone_frame_turn_iff reaches neither FrameInjMod32 nor kick_turn_iff_of_inj (67 declarations walked)
+-- ContactTurnAudit.lean exit 0; error lines 0; AUDIT FAILURE lines 0
+end 2026-12-19T02:42:13-0600

@@ -1,0 +1,85 @@
+Fri Dec 18 23:29:54 CST 2026
+== lean/CIRISHolon/ConeQuant.lean
+statement_check: lean/CIRISHolon/ConeQuant.lean against conformance/unify/B16A_CONE_THEOREM_STAKE.md
+definition crossResidual: same
+definition quad: same
+definition coneBound: same
+definition EffectiveConeWithin: same
+signature cone_within: same
+item 1: EffectiveCone in a binder: 0
+item 1: EffectiveConeWithin in a binder: 0
+item 1: Real.sqrt in a binder: 0
+item 1: a binder (c : ...): 0
+item 3: structure on S (Nonempty, Fintype, Finite, DecidableEq, Inhabited): 0
+item 4: a second species variable in a binder (s', s₁, s₂): 0
+item 2: a binder on an entry of D outside axis, symm, cyc, refl: 0
+item 7: sorry, axiom or native_decide in the file (comments removed): 0
+G4b's grep: cone_iff_cross or contact_end_to_end named in the source (comments included): 0
+forbidden occurrences: 0
+definitions that differ: 0
+class: SAME
+exit 0
+== conformance/unify/b16a_runs/plants/G4_forbidden_binder.lean
+statement_check: conformance/unify/b16a_runs/plants/G4_forbidden_binder.lean against conformance/unify/B16A_CONE_THEOREM_STAKE.md
+definition crossResidual: same
+definition quad: same
+definition coneBound: same
+definition EffectiveConeWithin: same
+signature cone_within: DIFFERS
+item 1: EffectiveCone in a binder: 1
+item 1: EffectiveConeWithin in a binder: 0
+item 1: Real.sqrt in a binder: 0
+item 1: a binder (c : ...): 0
+item 3: structure on S (Nonempty, Fintype, Finite, DecidableEq, Inhabited): 0
+item 4: a second species variable in a binder (s', s₁, s₂): 0
+item 2: a binder on an entry of D outside axis, symm, cyc, refl: 0
+item 7: sorry, axiom or native_decide in the file (comments removed): 0
+G4b's grep: cone_iff_cross or contact_end_to_end named in the source (comments included): 0
+forbidden occurrences: 1
+definitions that differ: 0
+class: OTHER -- 1 forbidden occurrence(s)
+exit 0
+== conformance/unify/b16a_runs/plants/G4_k3_constant.lean
+statement_check: conformance/unify/b16a_runs/plants/G4_k3_constant.lean against conformance/unify/B16A_CONE_THEOREM_STAKE.md
+definition crossResidual: same
+definition quad: same
+definition coneBound: DIFFERS
+  staked: def coneBound (c2 eps da ds dc dr : ℝ) : ℝ := max (c2 * eps + da + dc) ((dr + ds) / 2 + dc)
+  file:   def coneBound (c2 eps da ds dc dr : ℝ) : ℝ := max (2 * c2 * eps + da + dc) ((dr + ds) / 2 + dc)
+definition EffectiveConeWithin: same
+signature cone_within: same
+item 1: EffectiveCone in a binder: 0
+item 1: EffectiveConeWithin in a binder: 0
+item 1: Real.sqrt in a binder: 0
+item 1: a binder (c : ...): 0
+item 3: structure on S (Nonempty, Fintype, Finite, DecidableEq, Inhabited): 0
+item 4: a second species variable in a binder (s', s₁, s₂): 0
+item 2: a binder on an entry of D outside axis, symm, cyc, refl: 0
+item 7: sorry, axiom or native_decide in the file (comments removed): 0
+G4b's grep: cone_iff_cross or contact_end_to_end named in the source (comments included): 0
+forbidden occurrences: 0
+definitions that differ: 1 (coneBound)
+class: ONE-K (K3) -- a constant in coneBound made larger; the same six arguments, the same two branches
+exit 0
+== conformance/unify/b16a_runs/plants/G4_other_common.lean
+statement_check: conformance/unify/b16a_runs/plants/G4_other_common.lean against conformance/unify/B16A_CONE_THEOREM_STAKE.md
+definition crossResidual: same
+definition quad: same
+definition coneBound: same
+definition EffectiveConeWithin: DIFFERS
+  staked: structure EffectiveConeWithin {S : Type*} (D : S → Fin 3 → Fin 3 → ℝ) (c : ℝ) (f : S → ℝ) : Prop where positive : 0 < c common : ∀ s i j, |D s i j - (if i = j then c^2 else 0)| ≤ f s
+  file:   structure EffectiveConeWithin {S : Type*} (D : S → Fin 3 → Fin 3 → ℝ) (c : ℝ) (f : S → ℝ) : Prop where positive : 0 < c common : ∀ s i j, |D s i j - c^2| < f s
+signature cone_within: same
+item 1: EffectiveCone in a binder: 0
+item 1: EffectiveConeWithin in a binder: 0
+item 1: Real.sqrt in a binder: 0
+item 1: a binder (c : ...): 0
+item 3: structure on S (Nonempty, Fintype, Finite, DecidableEq, Inhabited): 0
+item 4: a second species variable in a binder (s', s₁, s₂): 0
+item 2: a binder on an entry of D outside axis, symm, cyc, refl: 0
+item 7: sorry, axiom or native_decide in the file (comments removed): 0
+G4b's grep: cone_iff_cross or contact_end_to_end named in the source (comments included): 0
+forbidden occurrences: 0
+definitions that differ: 1 (EffectiveConeWithin)
+class: OTHER -- definition(s) differ outside K3: EffectiveConeWithin
+exit 0

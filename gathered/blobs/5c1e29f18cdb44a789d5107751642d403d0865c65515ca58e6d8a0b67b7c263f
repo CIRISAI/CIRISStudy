@@ -1,0 +1,39 @@
+grace-sched: 113555-545b80 queued: holon:one-read-1 tiers A7 plants TSGH TP29 A5-P1, peak 1 GB (declared), cap 2.5 GB, low, small (half the floor)
+grace-sched: 113555-545b80 running (cap 2.5 GB, KSM merge on): bash <scratch>/notd_plants.sh
+hosts HEAD 7b3a717d; check ed4f3ede3733caab; host d21352cb80799d13
+== the check on the bound commit
+TS_NOT_D PASS (commit 09a0f1d7): 32 bound lines present byte for byte; no TSG1 to TSG6 row red and none of the nineteen plants missed; kernel 06805289f41893112783271144a4a70871bec4987170d4c1d6a8219a36e95a24; referee 57521ac9512fcd208c0b8dc7653e80cdc9b88f3b11beff6a7f7f4711b5e07eb8
+exit=0 (want 0)
+== A7-P1a: the check at d21e1c04 (TP20 not recorded caught there)
+TS_NOT_D RED (commit d21e1c04): 8 failure(s)
+  TP20: its bound line is not present byte for byte
+exit=1 (want nonzero, TP20 named)
+== A7-P1b: a line after TSG3's bound line recording TSG3 RED
+TS_NOT_D RED (file <copy>/p1b.md): 1 failure(s)
+  TSG3: a row records it red: | TSG3 | RED: a planted line (A7-P1b) |
+exit=1 (want nonzero, TSG3 named)
+== A7-P1c: GREEN changed to RED on TSG5's bound line
+TS_NOT_D RED (file <copy>/p1c.md): 2 failure(s)
+  TSG5: its bound line is not present byte for byte
+  TSG5: a row records it red: | TSG5 | RED, every row holds: same order in both sectors gives `+-0`, 3,971/3,971; `net(ER, RE) + n
+exit=1 (want nonzero, TSG5 named)
+== A7-P1d: caught changed to missed on TP7's bound line
+TS_NOT_D RED (file <copy>/p1d.md): 2 failure(s)
+  TP7: its bound line is not present byte for byte
+  TP7: a row records it missed: | TP7 Sym's last width `H[m-1]` | missed, TSG1 red |
+exit=1 (want nonzero, TP7 named)
+== A7-P2: the check at dbb02888 (kernel 7a6214de)
+TS_NOT_D RED (commit dbb02888): 26 failure(s)
+  kernel: sha256 7a6214de8c4accbfddfb90930a930ce4e3977d5f864faac030c981bd49f1cf6c, bound 06805289f41893112783271144a4a70871bec4987170d4c1d6a8219a36e95a24
+exit=1 (want nonzero, the kernel's digest named)
+== TSGH on ONE-READ-1's TS host
+TSGH (ONE-READ-1's TS host) bound 1048561: m = 1048562 refused, m = 1048561 admitted (want refused, admitted): GREEN
+exit=0 (want 0)
+== TP29 on ONE-READ-1's TS host
+TSGH (ONE-READ-1's TS host) bound 1048576, plant TP29: m = 1048562 admitted, m = 1048561 admitted (want refused, admitted): RED
+exit=1 (want 1)
+== A5-P1 on the bound host (one byte of the kernel changed in a copy)
+oneread_ts: kernel <copy>/a5p1.wasm has sha256 4fbc50e05af8a05b57ff5e3922146ab5cd5a324a199af68ff16e5f3d012abf5a; TS's certified kernel is 06805289f41893112783271144a4a70871bec4987170d4c1d6a8219a36e95a24; refused (ONE-READ-1 amendment 5, item 3)
+exit=4 (want 4)
+grace-sched: 113555-545b80 done: rc 0, 1 s, need 0.01 GB (memory.peak 0.02, estimate 1)
+exit=0

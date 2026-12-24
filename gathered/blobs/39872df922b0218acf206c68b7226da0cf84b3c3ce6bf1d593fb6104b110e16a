@@ -1,0 +1,51 @@
+## the read (hand6_read read main np npp b34 half --delta-f 0.018721512169800753 --e-f 1.069e-14)
+HAND-6 read at lam = 1: N = 128 nr = 48 nc = 48 np = 96; points 2097152 + 442368, kernel calls 132055040
+G-Z2 (iii): |Z_long,a(0)| = 8.897e-10 8.888e-10 8.900e-10 against b / 10 = 2.0e-6: green
+G-Z3: max |D0(N) - D0(N')| 5.696e-8, |D0(N) - D0(N'')| 1.514e-6, |D0(ball) - D0(ball 3/4)| 1.207e-12, |D0(h) - D0(h/2)| 4.675e-11 (N' = 96, N'' = 64, ball 3/4 nr = 36, h/2 on N' = 96); N_gamma = 2.271e-6 against b / 3 = 6.667e-6: green
+G-Z5: |m0_a| = 2.986e-10 2.986e-10 2.986e-10 against b / 30 = 6.667e-7: green; the scalar's |q = 0 integral / 6| 1.043e-18 against 1e-12: green
+G-Z6 (reported, amendment 4): delta_plus,j = -4.179149741e-2 -3.892821874e-2 -4.229911724e-2, spread 3.371e-3; delta_minus,j = -3.922781498e-2 -4.333893635e-2 -4.045208202e-2, spread 4.111e-3; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test: max |mu_O| 1.427e-12, |mu_O| ln (0.9 / r_1) = 1.212e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+delta_plus = -4.100627780e-2, delta_minus = -4.100627778e-2, delta_gamma = -4.100627779e-2; N_gamma = 2.271e-6
+outcome: LIGHT-FASTER: d = delta_gamma - delta_f = -5.972778996e-2 (delta_f = 1.8721512169801e-2, e_f = 1.069e-14, N_gamma = 2.271e-6, b = 2e-5); the ladder's sign here -
+exit 0
+## the reader's plant --plant-zero-consts
+HAND-6 read at lam = 1: N = 128 nr = 48 nc = 48 np = 96; points 2097152 + 442368, kernel calls 132055040
+G-Z2 (iii) [P-Z2b: constants 0]: |Z_long,a(0)| = 3.377e-3 3.377e-3 3.377e-3 against b / 10 = 2.0e-6: RED
+G-Z3: max |D0(N) - D0(N')| 5.696e-8, |D0(N) - D0(N'')| 1.514e-6, |D0(ball) - D0(ball 3/4)| 1.207e-12, |D0(h) - D0(h/2)| 4.675e-11 (N' = 96, N'' = 64, ball 3/4 nr = 36, h/2 on N' = 96); N_gamma = 2.271e-6 against b / 3 = 6.667e-6: green
+G-Z5: |m0_a| = 2.986e-10 2.986e-10 2.986e-10 against b / 30 = 6.667e-7: green; the scalar's |q = 0 integral / 6| 1.043e-18 against 1e-12: green
+G-Z6 (reported, amendment 4): delta_plus,j = -4.052498262e-2 -3.766170395e-2 -4.103260244e-2, spread 3.371e-3; delta_minus,j = -3.796130018e-2 -4.207242156e-2 -3.918556723e-2, spread 4.111e-3; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test: max |mu_O| 1.427e-12, |mu_O| ln (0.9 / r_1) = 1.212e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+delta_plus = -3.973976300e-2, delta_minus = -3.973976299e-2, delta_gamma = -3.973976299e-2; N_gamma = 2.271e-6
+outcome: NOT READ
+exit 1
+## the reader's plant --plant-p6
+HAND-6 read at lam = 1: N = 128 nr = 48 nc = 48 np = 96; points 2097152 + 442368, kernel calls 132055040
+G-Z2 (iii): |Z_long,a(0)| = 8.897e-10 8.888e-10 8.900e-10 against b / 10 = 2.0e-6: green
+G-Z3: max |D0(N) - D0(N')| 5.696e-8, |D0(N) - D0(N'')| 1.514e-6, |D0(ball) - D0(ball 3/4)| 1.207e-12, |D0(h) - D0(h/2)| 4.675e-11 (N' = 96, N'' = 64, ball 3/4 nr = 36, h/2 on N' = 96); N_gamma = 2.271e-6 against b / 3 = 6.667e-6: green
+G-Z5: |m0_a| = 2.986e-10 2.986e-10 2.986e-10 against b / 30 = 6.667e-7: green; the scalar's |q = 0 integral / 6| 1.043e-18 against 1e-12: green
+G-Z6 (reported, amendment 4) [P-Z6: delta_plus,0 + 1e-4]: delta_plus,j = -4.169149741e-2 -3.892821874e-2 -4.229911724e-2, spread 3.371e-3; delta_minus,j = -3.922781498e-2 -4.333893635e-2 -4.045208202e-2, spread 4.111e-3; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test: max |mu_O| 1.427e-12, |mu_O| ln (0.9 / r_1) = 1.212e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+delta_plus = -4.097294446e-2, delta_minus = -4.100627778e-2, delta_gamma = -4.098961112e-2; N_gamma = 2.271e-6
+outcome: TWO
+exit 0
+## the reader's plant --plant-p9
+HAND-6 read at lam = 1: N = 128 nr = 48 nc = 48 np = 96; points 2097152 + 442368, kernel calls 132055040
+G-Z2 (iii): |Z_long,a(0)| = 8.897e-10 8.888e-10 8.900e-10 against b / 10 = 2.0e-6: green
+G-Z3: max |D0(N) - D0(N')| 5.696e-8, |D0(N) - D0(N'')| 1.514e-6, |D0(ball) - D0(ball 3/4)| 1.207e-12, |D0(h) - D0(h/2)| 4.675e-11 (N' = 96, N'' = 64, ball 3/4 nr = 36, h/2 on N' = 96); N_gamma = 2.271e-6 against b / 3 = 6.667e-6: green
+G-Z5: |m0_a| = 2.986e-10 2.986e-10 2.986e-10 against b / 30 = 6.667e-7: green; the scalar's |q = 0 integral / 6| 1.043e-18 against 1e-12: green
+G-Z6 (reported, amendment 4): delta_plus,j = -4.179149741e-2 -3.892821874e-2 -4.229911724e-2, spread 3.371e-3; delta_minus,j = -3.922781498e-2 -4.333893635e-2 -4.045208202e-2, spread 4.111e-3; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test [P-Z9]: max |mu_O| 8.443e-3, |mu_O| ln (0.9 / r_1) = 7.171e-2 (r_1 = 1.843e-4) against b / 3: FIRES
+delta_plus = -4.100627780e-2, delta_minus = -4.100627778e-2, delta_gamma = -4.100627779e-2; N_gamma = 2.271e-6
+outcome: RUNS
+exit 1
+## the reader's plant --plant-z5c
+P-Z5c: m0_a moved by -3.3084e-4 -3.3084e-4 -3.3084e-4 (0.1 x the ball's part / 6), against 10 b / 30 = 6.67e-6
+HAND-6 read at lam = 1: N = 128 nr = 48 nc = 48 np = 96; points 2097152 + 442368, kernel calls 132055040
+G-Z2 (iii): |Z_long,a(0)| = 8.897e-10 8.888e-10 8.900e-10 against b / 10 = 2.0e-6: green
+G-Z3: max |D0(N) - D0(N')| 5.696e-8, |D0(N) - D0(N'')| 1.514e-6, |D0(ball) - D0(ball 3/4)| 1.207e-12, |D0(h) - D0(h/2)| 4.675e-11 (N' = 96, N'' = 64, ball 3/4 nr = 36, h/2 on N' = 96); N_gamma = 2.271e-6 against b / 3 = 6.667e-6: green
+G-Z5: |m0_a| = 3.308e-4 3.308e-4 3.308e-4 against b / 30 = 6.667e-7: RED; the scalar's |q = 0 integral / 6| 1.043e-18 against 1e-12: green
+G-Z6 (reported, amendment 4): delta_plus,j = -4.179149741e-2 -3.892821874e-2 -4.229911724e-2, spread 3.371e-3; delta_minus,j = -3.922781498e-2 -4.333893635e-2 -4.045208202e-2, spread 4.111e-3; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test: max |mu_O| 1.427e-12, |mu_O| ln (0.9 / r_1) = 1.212e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+delta_plus = -4.100627780e-2, delta_minus = -4.100627778e-2, delta_gamma = -4.100627779e-2; N_gamma = 2.271e-6
+outcome: NOT READ
+exit 1

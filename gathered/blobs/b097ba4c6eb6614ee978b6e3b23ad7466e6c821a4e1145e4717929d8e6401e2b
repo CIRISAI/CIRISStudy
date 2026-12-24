@@ -1,0 +1,62 @@
+F3a (G6) reads, tabulated by conformance/unify/f3a_runs/read/reads.mjs
+Lean run 1: ContactTurn.lean exit 0; error lines 0; sorry warnings 0
+Lean run 1: ContactTurnAudit.lean exit 0; error lines 0; AUDIT FAILURE lines 0
+Lean run 1: sorry/native_decide/axiom lines in ContactTurn.lean: 0
+pins (assert_standard_axioms lines) in the generated audit: 53
+G4 summary: 54 compared (39 theorem signatures, 15 definitions); SAME 54, ONE-K 0, OTHER 0, ABSENT 0; forbidden binders 0; section 5 item 8 words in code: none
+G3 walk lines in Lean run 1: 7; reaching a forbidden name: 0
+
+rule CLOSED: 1 staked declarations
+  frame_walk_closed: in library yes; G4 SAME; pinned yes; counterexample in library no
+  CLOSED totals: in library 1 of 1; SAME 1 of 1; pinned 1 of 1; counterexamples 0
+rule CONST: 5 staked declarations
+  constant_kick_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  frame_eq_one_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  kick_c1: in library yes; G4 SAME; pinned yes; counterexample in library no
+  kick_c2: in library yes; G4 SAME; pinned yes; counterexample in library no
+  kick_c3: in library yes; G4 SAME; pinned yes; counterexample in library no
+  CONST totals: in library 5 of 5; SAME 5 of 5; pinned 5 of 5; counterexamples 0
+rule AFFL: 1 staked declarations
+  affine_kick_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  AFFL totals: in library 1 of 1; SAME 1 of 1; pinned 1 of 1; counterexamples 0
+rule MEMBER: 5 staked declarations
+  local_contact_frame_turn_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  local_contact_frame_turn_spread_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  pointKick_hone: in library yes; G4 SAME; pinned yes; counterexample in library no
+  pointKick_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  signKicks_kick_unique: in library yes; G4 SAME; pinned yes; counterexample in library no
+  MEMBER totals: in library 5 of 5; SAME 5 of 5; pinned 5 of 5; counterexamples 0
+rule DELOC: 4 staked declarations
+  delocal_frame_turn_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  frameZ_axis1_re: in library yes; G4 SAME; pinned yes; counterexample in library no
+  frameZ_three_distinct: in library yes; G4 SAME; pinned yes; counterexample in library no
+  frame_undriven_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  DELOC totals: in library 4 of 4; SAME 4 of 4; pinned 4 of 4; counterexamples 0
+rule LONE: 3 staked declarations
+  lone_kernel_eq: in library yes; G4 SAME; pinned yes; counterexample in library no
+  lone_reach_dichotomy: in library yes; G4 SAME; pinned yes; counterexample in library no
+  lone_frame_turn_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  LONE totals: in library 3 of 3; SAME 3 of 3; pinned 3 of 3; counterexamples 0
+rule TAG: 2 staked declarations
+  meet_reach_dichotomy: in library yes; G4 SAME; pinned yes; counterexample in library no
+  meet_frame_turn_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  TAG totals: in library 2 of 2; SAME 2 of 2; pinned 2 of 2; counterexamples 0
+rule MEET: 7 staked declarations
+  meetGen_kernel_eq: in library yes; G4 SAME; pinned yes; counterexample in library no
+  meetGen_one_to_one_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  meet_kernel_eq: in library yes; G4 SAME; pinned yes; counterexample in library no
+  meet_one_to_one_iff: in library yes; G4 SAME; pinned yes; counterexample in library no
+  meet_transfer_only_identity: in library yes; G4 SAME; pinned yes; counterexample in library no
+  pairing_zmod: in library yes; G4 SAME; pinned yes; counterexample in library no
+  pairing_exists: in library yes; G4 SAME; pinned yes; counterexample in library no
+  MEET totals: in library 7 of 7; SAME 7 of 7; pinned 7 of 7; counterexamples 0
+
+enumerator run 1 (natural, packed key): FIBRES histogram: 7232 frames; 7200 x 4, 30 x 64, 2 x 1024
+enumerator run 1 (natural, packed key): AFFINE triples found: 131072; staked set: 131072; extra: 0; missing: 0
+enumerator run 1 (natural, packed key): AFFINE set sha256: ae980dd9ef687233bcde5715ece0da2b991eb82c2db6438cce36d5a0087894b5; FIBRES sha256: 188dffb99b47f531beb78a697516cb22a8b775863891afe8cff22f42a8efee0e
+enumerator run 1 (natural, packed key): controls passing 4 of 4; wall 6.6 s
+enumerator run 3 (reverse, string key): FIBRES histogram: 7232 frames; 7200 x 4, 30 x 64, 2 x 1024
+enumerator run 3 (reverse, string key): AFFINE triples found: 131072; staked set: 131072; extra: 0; missing: 0
+enumerator run 3 (reverse, string key): AFFINE set sha256: ae980dd9ef687233bcde5715ece0da2b991eb82c2db6438cce36d5a0087894b5; FIBRES sha256: 188dffb99b47f531beb78a697516cb22a8b775863891afe8cff22f42a8efee0e
+enumerator run 3 (reverse, string key): controls passing 4 of 4; wall 6.1 s
+runs 1 and 3 print the same histogram, triple count, set digest and histogram digest: YES

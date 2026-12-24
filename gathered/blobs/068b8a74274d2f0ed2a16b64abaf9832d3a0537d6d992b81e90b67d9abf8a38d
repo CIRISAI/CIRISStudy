@@ -1,0 +1,33 @@
+generation (6 T3, 6 Y): [(-3, -3), (-3, 1), (-3, 1), (-3, 1), (0, -4), (0, -4), (0, -4), (0, 0), (0, 2), (0, 2), (0, 2), (0, 6), (3, -3), (3, 1), (3, 1), (3, 1)]; anomaly sums zero: true
+
+== split walk of the record, order (1,2,3): 8 nodes; quasi-energy pi exactly at odd corner parity: true
+  corner [0, 0, 0] eps_pi false chi 1
+  corner [1, 0, 0] eps_pi true chi 1
+  corner [0, 1, 0] eps_pi true chi -1
+  corner [1, 1, 0] eps_pi false chi -1
+  corner [0, 0, 1] eps_pi true chi 1
+  corner [1, 0, 1] eps_pi false chi 1
+  corner [0, 1, 1] eps_pi false chi -1
+  corner [1, 1, 1] eps_pi true chi -1
+  of all 2^16 = 65,536 functions w2 of the state, passing P2 (one generation's (T3, Y)): 1
+  passing w2: 0x9669; anomalies zero true; is NOT(b XOR quasi-energy): true
+  plant K1 w2 = b: passes P2 false
+  plant K2 w2 = b XOR quasi-energy (odd parity): passes P2 false
+  plant K3 w2 = NOT(b XOR chirality): passes P2 false
+
+== symmetric Cayley step: 8 nodes; quasi-energy pi exactly at odd corner parity: false
+  corner [0, 0, 0] eps_pi false chi 1
+  corner [1, 0, 0] eps_pi false chi -1
+  corner [0, 1, 0] eps_pi false chi -1
+  corner [1, 1, 0] eps_pi false chi 1
+  corner [0, 0, 1] eps_pi false chi -1
+  corner [1, 0, 1] eps_pi false chi 1
+  corner [0, 1, 1] eps_pi false chi 1
+  corner [1, 1, 1] eps_pi false chi -1
+  of all 2^16 = 65,536 functions w2 of the state, passing P2 (one generation's (T3, Y)): 1
+  passing w2: 0x9669; anomalies zero true; is NOT(b XOR quasi-energy): false
+  plant K1 w2 = b: passes P2 false
+  plant K2 w2 = b XOR quasi-energy (odd parity): passes P2 false
+  plant K3 w2 = NOT(b XOR chirality): passes P2 false
+
+== T-ID: 6 x 8 x 2 = 96 identifications; with some w2 passing P2: 96; of those also meeting the walk's charges (P4): 6

@@ -1,0 +1,29 @@
+THREE-FAMILIES-1 gates (conformance/unify/THREE_FAMILIES1_STAKE.md)
+source fnv64 7aecdb1dc092d2f0
+GATE G0    [I] GREEN  spin table 24 classes (24 wanted); V^3 = -1 and V unitary: true; closed-form frame = product of sub-steps exactly at 40 points, 3 orders: true; f64 against walk3::beat_p_s, walk3::frame_matrix, held_reads::beat: max dev 6.66e-16 (bar 1e-12); start offsets agree with held_reads::SUBS: true
+GATE GL1   [L] GREEN  at 40 points x 3 colour images x 3 starts: [K,D]=0 + [L,D]=0 + [T,D]=0 + [K,L]=0 + [K,T]=0 + [L,T]=0 + (each must be +); K^3 = -1 (must be -); L^3 = -D^-1; T^3 = +D^-1; K = +L T^-1
+GATE GL2   [L] GREEN  36 nodes, all exact: true (+1: 14, -1: 22); colour-closed: true; 6 fixed, 10 triples; equal multiplicity on 10 of 10 triple fibres
+GATE GA1   [A] GREEN  single frame: 64 elements (record finder 64; same set true); Cayley step: 384 (record finder 384; same set true)
+GATE GA2   [A] GREEN  record beat, three starts: exact group of order 12; K (P = rho, j = -1, W = V) found: true
+GATE GA3   [A] GREEN  P (x) X: 6 order-3 colour-commuting elements outside <K>, 1 (x) X among them: true; U(3k): group of order 324, 6 order-3 colour-commuting elements outside <K>, the diagonal translation among them (matched as the element with start shift j = 0): true
+GATE GA-L  [A] GREEN  36 exact elements of the class; L returned: true; T returned: true; L^3 = -D^-1; K = +L T^-1
+GATE GA4   [A] GREEN  48 reported elements (constant and local, record beat) re-verified at 40 points x 3 starts; 0 fail
+GATE GC1   [C] GREEN  |O_h| = 48 (8 of order 3); |D_6h| = 24 (2 of order 3)
+GATE GC2   [C] GREEN  designed frames = record frames at 3k on 40 points: true; exact translations by (2pi/3)n: 27 of 27
+GATE GB1   [B] GREEN  frame cut entropies 0.193870 0.388739 0.720300; relative deviations 2.4e-6 1.6e-6 4.3e-7 (bar 1e-4)
+GATE GB2   [B] GREEN  max |E(s,a) - E(s-1,a+1)| over 9 pairs x 3 grids = 2.254e-14 (bar 1e-10)
+PLANT gl1-l-noinv   gate GL1     CONVICTED (gate red)  (L built with V F_first in place of V F_first^-1 must fail [L, D] = 0): at 40 points x 3 colour images x 3 starts: [K,D]=0 + [L,D]=0 FAILS [T,D]=0 + [K,L]=0 + [K,T]=0 + [L,T]=0 FAILS (each must be +); K^3 = -1 (must be -); L^3 = FAILSD^-1; T^3 = +D^-1; K = FAILSL T^-1
+PLANT gl1-t-right   gate GL1     CONVICTED (gate red)  (T built with the rightmost frame in place of the leftmost must fail [T, D] = 0): at 40 points x 3 colour images x 3 starts: [K,D]=0 + [L,D]=0 + [T,D]=0 FAILS [K,L]=0 + [K,T]=0 + [L,T]=0 FAILS (each must be +); K^3 = -1 (must be -); L^3 = -D^-1; T^3 = FAILSD^-1; K = FAILSL T^-1
+PLANT gl2-pad       gate GL2     CONVICTED (gate red)  (a fixed node's fibre padded to dimension 6 with two copies of itself must fail the equal-multiplicity test): 36 nodes, all exact: true (+1: 14, -1: 22); colour-closed: true; 6 fixed, 10 triples; equal multiplicity on 9 of 10 triple fibres; PLANT fibre (origin padded to 6): eps -1 multiplicities 0.000,3.000,3.000
+PLANT ls3-flip-now  gate LS3     CONVICTED (gate red)  (the even sign flip with its spin rotation omitted (W = 1) must fail to be exact): z flip with W = 1 exact: false
+PLANT ga1-tau       gate GA1     CONVICTED (gate red)  (tau fixed at +1 must give 32 on the single frame): tau fixed at +1: 32 elements (clean 64, plant must give 32)
+PLANT ga2-vinv      gate GA2     CONVICTED (gate red)  (V^-1 in place of V must fail at every point): K with V^-1 fails at 40 of 40 points
+PLANT ga3-t2        gate GA3     CONVICTED (gate red)  (on P (x) T2 the finder must return 0 order-3 elements outside <K>): P (x) T2: group of order 24; 0 order-3 colour-commuting elements outside <K>
+PLANT gal-depth0    gate GA-L    CONVICTED (gate red)  (depth zero must return neither L nor T): depth zero: 12 elements; L returned: false; T returned: false
+PLANT ga4-eta       gate GA4     CONVICTED (gate red)  (one element with eta flipped must be rejected): j=0 P=perm[0, 1, 2]sign[-1, -1, 1] n=[0, 0, 0](pi/3) eta=+1 tau=+1 G=One reg=[0, 1, 2] W0=[+1.0000+0.0000i +0.0000+0.0000i; +0.0000+0.0000i -1.0000+0.0000i] with eta flipped exact: false
+PLANT gc1-rho2      gate GC1/CS1 CONVICTED (gate red)  (<rho> x <rho> on R^6 must be found to hold Z_3 x Z_3): <rho> x <rho> on R^6: order 9, 8 of order 3, holds Z_3 x Z_3: true
+PLANT gc2-substep   gate GC2     CONVICTED (gate red)  (one sub-step left at its original size must break the 27 translations): designed frames = record frames at 3k on 40 points: false; exact translations by (2pi/3)n: 9 of 27
+PLANT gb1-p4        gate GB1     CONVICTED (gate red)  (CELL1's P4 (one outer half-step's phase reversed) must give ln 2 to 1e-5): P4 gives 0.6931472 (ln 2 = 0.6931472, |diff| 2.6e-13, bar 1e-5); GB1 red under it: true
+PLANT gb2-swap      gate GB2     CONVICTED (gate red)  (a swap of two axes in place of the cycle must exceed the bar at least once): max |E(s,a) - E(s-1,swap(a))| = 3.572e-1 (bar 1e-10)
+SUMMARY gates I/L/A GREEN; C GREEN; B GREEN; red: []; plants all convicted
+MARKER written: GATES.marker

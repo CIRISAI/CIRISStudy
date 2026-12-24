@@ -2,8 +2,9 @@
 
 2026-12-24. The brief is [`WORDS.md`](WORDS.md). Run in build mode, as CIRISHolon's `BUILD_MODE.md` sets it out.
 
-Two things were written into this file after it was first committed, both on 2026-12-24 and both marked where they
-stand: that the build was pushed, and that G4's reading was posted on CIRISEdge #1224. No number was changed.
+Three things were written into this file after it was first committed, each on 2026-12-24 and each marked where it
+stands: that the build was pushed, that G4's reading was posted on CIRISEdge #1224, and that a copy of the 802 files
+is kept. No number was changed.
 
 It is built on what brief 2's module names since its mend: CIRISServer's tag `v0.7.7`, CIRISPersist `v63.4.2`,
 CIRISEdge `v47.7.0`, CIRISKernel `kernel-v0.9.0` and CIRISVerify `v26.1.0`. Every number below was read on
@@ -407,8 +408,12 @@ Nothing was posted during the build. One comment was posted after it.
   source is `commit`. A git that starts and does not answer `--version` well is `no_git`. `pack` counts the stores
   as they are given, so one given twice counts twice. An empty text for a store, or for the blob folder, is the
   folder the command is run in: no case holds either, and for the blob folder the referee makes no pin.
-- **The 802 files.** They are other repositories' own, and none is committed here. Whether a copy is kept, and
-  under what credit, is choice 2.
+- **The 802 files** no longer wait. They are other repositories' own, and none was committed in the build. Whether
+  a copy is kept, and under what credit, was choice 2. On 2026-12-24 the research lead decided that one is: it is in
+  [`gathered/`](../../gathered), with a list of where each file came from and a line in `CREDITS.md`. The `LICENSE`
+  file of each of the three repositories was read that day. Each is the GNU Affero General Public License,
+  version 3, as this repository's is. [`gathered/README.md`](../../gathered/README.md) says what was looked for in
+  the files and what is weak.
 - **A store at `federation`.** No store of this repository is placed there, and no node of this build could reach
   the mesh.
 - **The page and the root documents.** The four statements of the field Method are not in `studies.json`. No line

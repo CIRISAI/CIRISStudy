@@ -1,0 +1,16 @@
+HELD-CHARGE-1 gates lattice 32 threads 6
+GATE G-A held sets green: lattice 32: counts [0, 12, 20, 20, 12, 0, 12, 20, 20, 12, 0, 12, 20, 20, 12]; distinct 108; one-place per place [0, 0, 8, 2, 2, 0, 0, 8, 2, 2, 0, 0, 8, 2, 2]; by number of places {1: 36, 2: 60, 3: 12}; every held m32 a multiple of 4: true (0.1 s)
+GATE G-X lattice 16 green: lattice 32 (108 modes) against lattice 16 (108 modes): same m32 and place sets true; largest momentum difference 0.000e0 (bar 1e-12) (0.1 s)
+GATE G-ORB orbits green: sigma^3 = identity true; every orbit closed, size 3 or 1 true; sizes sum 108 of 108; size-3 orbits 36; size-1 (fixed) modes 0 []; set(sigma k) = set(k)+5 true; g_s(sigma k) = g_(s-5)(k) worst 0.0e0 (0.0 s)
+GATE G-W the words, banked green: (a) T=256,512: F(5)=0.333129 F(10)=0.666519 (banked 0.333129, 0.666519), T=256,512,1024: 0.333334, 0.666666 (0.333334, 0.666666), against shares() 4.7e-13; p_places vs p_modes 0.00e0 (bar 1e-12): green; (b) 1376 orbits, members exactly k, sigma k, sigma^2 k true, partition true, sum of orbit sums vs (a) 9.51e-16: green; (c) banked F(p), places 1..14, worst 4.79e-7 (bar 2e-6): green (3.2 s)
+GATE G-THM the theorem, numerically green: view C (chi axis): 175 modes, 0 not shareable, 2450 reads, worst |F_k - cum/Phi| 6.11e-6, worst error/bar 0.038; view D (diagonal): 175 modes, 0 not shareable, 2450 reads, worst |F_k - cum/Phi| 5.23e-6, worst error/bar 0.130; COR-3 (C, total weight one): 108 patterns (192 places), comb against sum of w_i F_k(p_i), worst error/bar 0.006; N1 measured by the unit-width comb against the plain sum (reported, not gated): largest gap 1.864e0 (0.6 s)
+GATE G-REF green: 172 modes x places 0..15 at T=256: p_modes against the step-by-step loop, worst 6.328e-15 (bar 1e-12) (0.0 s)
+GATE G-ID green: 108 shareable held modes: worst |F_k(0)| 0.00e0, worst |F_k(15) - 1| 0.00e0 (bar 1e-12) (0.0 s)
+GATE G-VIEW green: view C summed in p_places's order equals p_places bit for bit: true; origin (Phi = 0) P_k(p) = 1: diagonal worst 2.22e-16, chi axis worst 0.00e0 (bar 1e-15) (0.3 s)
+GATE G-COMB green: 32 modes, T=128: one read of factor 1 equals p_modes 0.00e0; two reads (a, b) at one place equal one read a+b 1.33e-15; factors summing to one at one place equal the single read 6.66e-16; a comb of places 1..15 equals a read after every sub-step 2.22e-16 (bars 1e-12) (0.0 s)
+GATE G-DEN green: 108 modes classified; not shareable 0 {}; shareable with |D_k(15)| < 1e-12: 0 (0.1 s)
+GATE G-WT green: 108 patterns: a_i in [1.000000000000, 1.000000000000] (bar [1-1e-9, 1]); smallest sum of a_j 1.000000 (0.0 s)
+GATE G-D the drive at the words green: largest |z - DIAL-2's z| 4.974e-7 (bar 2e-6; axis 1 z_1 = (+0.001764, -0.000511)); all three axes alike move F(5), F(10) by at most 0.000008 (bar 0.0007); |z|(0.05)/|z|(0.025) at the words: largest |ratio - 2| 4.54e-5 (bar 1e-3) (6.0 s)
+GATE G-N1 green: 72 multi-place patterns, 72 with place spread >= 3 bars; unit comb equal to the all-at-first-place comb within 3 bars: 0 (0.1 s)
+BRANCH gates: GREEN (all 13 gates; lattice 32)
+seconds 10.7

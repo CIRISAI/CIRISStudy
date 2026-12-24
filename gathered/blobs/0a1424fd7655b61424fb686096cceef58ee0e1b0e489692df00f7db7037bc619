@@ -1,0 +1,11 @@
+gate 0: fold radius over 4000 directions in [1.047220, 1.065569] (need >= R_IN = 1, <= 1.12), failures 0  PASS
+rule level 1: 1580544 points  volume 4.959672713  Int 1/(r^2+0.01) 11.438532298  Int 1/|l - (pi/3)e_0|^2 6.691250103
+rule level 2: 11400000 points  volume 4.959683182  Int 1/(r^2+0.01) 11.438532287  Int 1/|l - (pi/3)e_0|^2 6.718919958
+rule level 3: 60450624 points  volume 4.959683181  Int 1/(r^2+0.01) 11.438532285  Int 1/|l - (pi/3)e_0|^2 6.719985125
+rule level 4: 95551488 points  volume 4.959683181  Int 1/(r^2+0.01) 11.438532285  Int 1/|l - (pi/3)e_0|^2 6.720000248
+brute force (midpoint, n=200): volume 4.960110  Int 1/(r^2+0.01) 11.438913
+gate A (level 4 vs brute force, 3e-3): PASS   gate B (level 4 vs level 3: volume and f2 to 1e-6, f3 to 1e-4 relative): PASS
+
+real	0m8.829s
+user	0m55.046s
+sys	0m5.988s

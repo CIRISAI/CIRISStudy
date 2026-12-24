@@ -1,0 +1,26 @@
+K_join = 3.335502e65, N_meas = 1.026028e61, r0 = 1.92861
+U0 (instrument check): r0 = 1.92861 (staked 1.9286 +- 0.0001), N_meas = 1.026028e61 (staked 1.026028e61): holds
+numeric ln r at the centre = 0.656800 (ln r0 = 0.656800)
+  d ln r / d ln y  : numeric -2.956522, paper -2.956522: holds
+  d ln r / d ln d  : numeric -1.739130, paper -1.739130: holds
+  d ln r / d ln eta: numeric +1.739130, paper +1.739130: holds
+  d ln r / d ln c  : numeric -1.478261, paper -1.478261: holds
+U1 (instrument check): holds
+P1 (instrument check; y's power reversed in sign): U1 test on y FAILS (must FAIL, so the plant is caught)
+CONDITIONAL on placeholder sigma_y = sigma_d = 15 % (a bracket from FRAME_JOIN1_STAKE.md, not a measurement); c, the exponent, K, v held fixed, so the spread is a lower bound (with c at 15 % the linear width would be 0.56); v = 174 is rounded: 246.2197/sqrt 2 = 174.10 shifts r by -0.23 %
+sample: 100000 draws kept, 0 discarded
+r: p16 = 1.2076, median = 1.9748, p84 = 3.4095; mean ln r = +0.71011 (ln r0 = +0.65680)
+fraction in [1/2, 2] = 0.50848 +- 0.00158 (standard error); below 1/2 = 0.00113; above 2 = 0.49039
+reading: R-half: the band holds in about half of the draws (fraction 0.5085 +- 0.0016), conditional on the placeholder widths
+=== sweep of the placeholder width (not staked; same seed)
+  sigma_y = sigma_d = 0.10: half-width of ln r 0.3432, median 1.9493, fraction in band 0.5301
+  sigma_y = sigma_d = 0.15: half-width of ln r 0.5190, median 1.9748, fraction in band 0.5085
+  sigma_y = sigma_d = 0.20: half-width of ln r 0.7009, median 2.0107, fraction in band 0.4866
+U2: sampled half-width of ln r 0.5190, linear 0.5147, ratio 1.0082: holds
+linear normal fraction from the width (printed, not staked): 0.5238
+U3: sampled fraction 0.5085, nonlinear paper figure 0.505, difference 0.0035 (bar 0.02): holds
+U4: median / r0 = 1.0239: holds
+P2 (feedback sign wrong): exponents a = 0.596491, b = 0.701754; linear width 0.2079; fraction from it 0.5694
+   U2 against it FAILS (must FAIL), U3 against it FAILS (must FAIL): plant caught
+=== branches (the reading above, R-half: the band holds in about half of the draws at 0.5085 +- 0.0016, is printed in every branch)
+B4: all hold. R-half: the band holds in about half of the draws (fraction 0.5085)

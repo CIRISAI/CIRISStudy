@@ -7,9 +7,10 @@
 
 `gather` is G1, and it needs the network. It runs `study-words gather` over every store of this repository with the
 sources given, and then `study-words pack` into the same folder. WORDS is the program `study-words`. DIR is a folder
-outside this repository: the files it gets are other repositories' own, and none is committed here. What the stores
-want is counted here too, by the repository's own checker (`refs` in `format/study.py`), and every file of DIR is
-hashed here, so that neither count rests on the program alone.
+outside this repository: `pack` writes every record there too. The files `gather` fetches are other repositories'
+own. Since 2026-12-24 a copy of them is kept in `gathered/`, and `harness/gathered.py` says what it holds. What the
+stores want is counted here too, by the repository's own checker (`refs` in `format/study.py`), and every file of
+DIR is hashed here, so that neither count rests on the program alone.
 
 `nodes` is G2, G4 and G5. PROGRAM is `ciris-study-node` and OWNER is the program `owner` of `rust/node/links`. DIR is
 the folder `gather` filled. Before anything is started it moves itself into a network namespace that has the loopback

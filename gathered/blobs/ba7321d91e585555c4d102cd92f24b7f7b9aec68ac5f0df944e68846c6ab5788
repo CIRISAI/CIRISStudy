@@ -1,0 +1,939 @@
+grace-sched: 112422-7ee28b queued: holon:ARRAY-DRIVE-1 amend 7 step 3, peak 6 GB (declared), cap 7.5 GB, low
+grace-sched: 112422-7ee28b running (cap 7.5 GB, KSM merge on): flock -w 86400 /home/emoore/CIRISHolon/.claude/gpu.lock bash -c inner "$@" _ bash /home/emoore/.local/share/holon/array_drive1/dial/step3.sh
+### c0 z sync 45 0 sync_c0 (card 63 C before)
+arm c0 axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.007 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 59200 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.532e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+hard front: reaches the block at tick 191, its far side at 319, the last cell at 574
+READ f12_block: card 2.390000e2; S-i -; S-ii -
+READ f12_far: card 4.150000e2; S-i -; S-ii -
+READ f6_block: card 2.530000e2; S-i -; S-ii -
+READ f6_far: card 4.310000e2; S-i -; S-ii -
+READ left: card 4.241513e-1; S-i -; S-ii -
+READ inside: card 3.919761e-1; S-i -; S-ii -
+READ beyond: card 6.077028e-1; S-i -; S-ii -
+READ half: card 4.930000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 1029 1037 1033 982 991 993 339 984 954 1329 949 976 1002 933 340 331 983 1009 347 356 975 346 1011 1355 967 1008 344 1273 332 984 1319 1298 962 1113
+wait 90th   L pt 1: - 332 342 352 1032 1040 1036 1371 1735 1377 1022 1359 1318 1700 1319 1358 1007 1655 341 1017 986 1012 1045 358 1353 1044 1015 1359 1340 1011 1038 1632 1004 1366 1691 1663 1331 1502
+fired       L pt 1: - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+wait median R pt 1: 1114 1021 656 680 648 645 641 598 599 614 650 616 594 590 584 601 623 573 653 653 614 626 666 677 601 663 629 601 598 625 661 561 639 607 586 578 596 -
+wait 90th   R pt 1: 1497 1408 1052 682 665 662 644 601 602 617 653 618 597 593 971 994 1020 1317 655 656 630 644 670 679 603 666 646 604 601 643 664 563 642 610 588 581 610 -
+fired       R pt 1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+in-sector   : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles/tick : 11909 11870 11753 11874 12036 11987 11878 11732 11891 11761 11750 11779 11822 11803 12001 11767 11985 11915 11834 11774 11909 11933 11770 11829 11737 11734 12000 11966 11744 11885 11785 11705 11724 11709 11887 11889 11820 11832
+SUM arm=c0 axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.532e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=59200 hf_block=191 hf_far=319 hf_end=574 f12_block=239 f12_far=415 f6_block=253 f6_far=431 left=4.241513e-1 inside=3.919761e-1 beyond=6.077028e-1 half=493 secs=0.007
+rc=0 (card 63 C after)
+### s z sync 45 0 sync_s (card 63 C before)
+arm s axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 70400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.632e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+hard front: reaches the block at tick 191, its far side at 255, the last cell at 510
+READ f12_block: card 2.410000e2; S-i -; S-ii -
+READ f12_far: card 3.660000e2; S-i -; S-ii -
+READ f6_block: card 2.550000e2; S-i -; S-ii -
+READ f6_far: card 3.920000e2; S-i -; S-ii -
+READ left: card 8.133002e-1; S-i -; S-ii -
+READ inside: card 7.562017e-6; S-i -; S-ii -
+READ beyond: card 1.377845e-1; S-i -; S-ii -
+READ half: card 4.460000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 335 344 342 333 326 328 338 319 310 316 313 325 335 308 339 331 983 1011 9892 9721 10062 9867 10010 10112 10291 9976 9827 10578 9895 10135 10209 10380 9878 10077
+wait 90th   L pt 1: - 332 342 352 337 346 344 335 328 330 340 320 311 318 315 327 337 309 341 1017 985 1402 9903 10135 10445 10274 10406 10866 10676 10750 10243 10965 10298 10898 10953 11108 10641 10860
+fired       L pt 1: - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+wait median R pt 1: 9917 9912 9770 9731 9688 9861 10196 10094 10297 10235 9718 10138 10212 10294 1340 993 1020 1316 653 653 614 626 650 661 601 647 628 601 598 625 645 561 623 608 586 578 596 -
+wait 90th   R pt 1: 11058 11063 10566 10554 10506 10659 10623 10824 11033 10629 10500 10539 10600 10670 1710 1368 1024 1319 654 656 631 628 652 663 603 650 630 604 600 628 647 563 626 610 588 581 599 -
+fired       R pt 1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+wait median L pt 2: - - - - - - - - - - - - - - - 325 335 308 340 331 983 727 - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - 327 337 309 341 1017 985 1116 - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - 0 0 0 0 0 0 0 - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - 1076 994 1020 1317 653 654 615 - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - 1446 1368 1023 1320 655 656 631 - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - 0 0 0 0 0 0 0 - - - - - - - - - - - - - - - - -
+in-sector   : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles/tick : 20717 20762 20865 20927 20680 20790 21014 20817 20938 20978 20812 20907 21049 20751 20785 20744 20813 21037 20882 20767 21028 20976 21012 20892 20822 20953 21002 20740 21054 20855 20969 20998 20994 20859 20784 20970 20742 20800
+SUM arm=s axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.632e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=70400 hf_block=191 hf_far=255 hf_end=510 f12_block=241 f12_far=366 f6_block=255 f6_far=392 left=8.133002e-1 inside=7.562017e-6 beyond=1.377845e-1 half=446 secs=0.013
+rc=0 (card 63 C after)
+### n z sync 45 0 sync_n (card 63 C before)
+arm n axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 64000 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.665e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+hard front: reaches the block at tick 191, its far side at 287, the last cell at 542
+READ f12_block: card 2.390000e2; S-i -; S-ii -
+READ f12_far: card 3.950000e2; S-i -; S-ii -
+READ f6_block: card 2.530000e2; S-i -; S-ii -
+READ f6_far: card 4.200000e2; S-i -; S-ii -
+READ left: card 5.568046e-1; S-i -; S-ii -
+READ inside: card 2.596683e-1; S-i -; S-ii -
+READ beyond: card 1.359578e-1; S-i -; S-ii -
+READ half: card 4.760000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 331 341 352 336 345 343 334 327 329 340 319 310 317 315 326 337 309 341 1021 10022 10018 9923 9752 10090 9900 10042 10143 9974 10007 9859 10608 9926 10167 10241 10410 9907 10110
+wait 90th   L pt 1: - 333 343 353 338 347 345 336 329 331 341 321 312 319 316 328 338 310 342 1023 10392 10404 9933 10167 10476 10308 10441 10898 10708 10783 10276 10985 10330 10932 10986 11143 10658 10895
+fired       L pt 1: - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+wait median R pt 1: 9944 9942 9801 9763 9731 9893 10231 10123 10328 10269 9750 10174 10244 10325 10237 10014 1026 1320 655 639 616 628 652 663 603 650 630 603 600 627 647 563 625 610 588 580 598 -
+wait 90th   R pt 1: 11090 11100 10987 10597 10935 10700 11029 10855 11073 10662 10536 10577 10636 11062 10609 10387 1412 1323 657 641 618 630 654 665 605 652 632 606 602 629 650 565 628 612 590 583 601 -
+fired       R pt 1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - 309 341 719 - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - 310 342 721 - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - 0 0 0 - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - 740 1320 655 - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - 1124 1323 657 - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - 0 0 0 - - - - - - - - - - - - - - - - - - -
+in-sector   : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles/tick : 20760 20809 20915 20979 20762 20842 21066 20864 20987 21028 20861 20962 21097 20800 20927 20805 20782 21080 20922 21017 20965 20962 21062 20942 20866 21005 21051 20792 20791 20905 21022 21042 21048 20910 20832 21016 20792 20852
+SUM arm=n axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.665e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=64000 hf_block=191 hf_far=287 hf_end=542 f12_block=239 f12_far=395 f6_block=253 f6_far=420 left=5.568046e-1 inside=2.596683e-1 beyond=1.359578e-1 half=476 secs=0.013
+rc=0 (card 63 C after)
+### w z sync 45 0 sync_w (card 63 C before)
+arm w axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.012 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 62400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.588e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+hard front: reaches the block at tick 191, its far side at 287, the last cell at 542
+READ f12_block: card 2.410000e2; S-i -; S-ii -
+READ f12_far: card 3.950000e2; S-i -; S-ii -
+READ f6_block: card 2.550000e2; S-i -; S-ii -
+READ f6_far: card 4.210000e2; S-i -; S-ii -
+READ left: card 7.160188e-1; S-i -; S-ii -
+READ inside: card 1.004541e-1; S-i -; S-ii -
+READ beyond: card 8.754547e-2; S-i -; S-ii -
+READ half: card 5.240000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 1 1 1 1 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 331 341 352 337 345 343 334 327 329 340 320 310 317 314 326 337 309 340 332 320 335 8715 8517 8956 8696 8867 9367 9203 8840 8663 9533 8769 9023 9130 9318 9152 8945
+wait 90th   L pt 1: - 333 343 353 338 347 345 336 328 331 341 321 312 319 316 328 8344 311 342 333 322 337 8720 8930 9335 9099 9260 9750 9580 9606 9071 9906 9174 9786 9872 10048 9898 9726
+fired       L pt 1: - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+wait median R pt 1: 8794 8778 8608 8532 8883 8691 9041 9024 9205 9110 8565 8983 8721 9201 603 992 8738 9342 8588 8785 633 645 652 663 604 650 630 604 600 627 647 563 626 610 588 581 598 -
+wait 90th   R pt 1: 9938 9934 9409 9363 9708 9878 9840 9758 9952 9877 9355 9776 9483 9944 605 1371 9135 9710 8985 8794 634 647 654 665 606 653 632 606 603 630 650 565 628 612 590 583 601 -
+fired       R pt 1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+wait median L pt 2: - - - - - - - - - - - - - - - 326 - - - - - 335 - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - 328 - - - - - 337 - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - 0 - - - - - 0 - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - 709 - - - - - 361 - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - 1447 - - - - - 364 - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - 0 - - - - - 0 - - - - - - - - - - - - - - - - -
+in-sector   : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles/tick : 19613 19645 19719 19746 19889 19643 19879 19762 19863 19869 19676 19770 19601 19669 19716 19899 19730 19957 19785 19917 19825 19848 19855 19714 19730 19805 19879 19993 19984 19740 19827 19968 19891 19769 19726 19924 20026 19691
+SUM arm=w axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.588e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=62400 hf_block=191 hf_far=287 hf_end=542 f12_block=241 f12_far=395 f6_block=255 f6_far=421 left=7.160188e-1 inside=1.004541e-1 beyond=8.754547e-2 half=524 secs=0.012
+rc=0 (card 64 C after)
+### f z sync 45 0 sync_f (card 64 C before)
+arm f axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.012 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 70400 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.610e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+hard front: reaches the block at tick 191, its far side at 319, the last cell at 510
+READ f12_block: card 2.390000e2; S-i -; S-ii -
+READ f12_far: card 4.150000e2; S-i -; S-ii -
+READ f6_block: card 2.530000e2; S-i -; S-ii -
+READ f6_far: card 4.310000e2; S-i -; S-ii -
+READ left: card 4.241513e-1; S-i -; S-ii -
+READ inside: card 3.919761e-1; S-i -; S-ii -
+READ beyond: card 6.076524e-1; S-i -; S-ii -
+READ half: card 4.930000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2
+wait median L pt 1: - 331 341 351 337 345 343 334 327 329 339 319 310 318 314 326 336 309 341 331 321 336 347 358 324 346 336 325 318 335 345 303 332 987 1322 952 964 1116
+wait 90th   L pt 1: - 333 343 353 338 347 345 336 329 331 341 321 312 319 316 328 338 310 342 333 322 337 349 359 325 348 338 327 320 337 346 305 334 989 1327 1306 967 1119
+fired       L pt 1: - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+wait median R pt 1: 9934 9933 9407 9361 9706 9881 9841 9768 9957 9885 9741 9781 9865 10316 9868 10003 9513 10072 9380 9597 9707 9652 9546 9577 10083 9525 9676 10048 9772 10011 665 1298 642 610 588 581 599 -
+wait 90th   R pt 1: 11091 11099 10619 10599 10939 11079 11035 11210 11076 11041 10542 10969 10646 11070 10976 10760 10661 10806 10175 10411 10495 10435 10350 9990 10467 9931 10071 10429 10148 10039 1067 1302 645 612 590 583 616 -
+fired       R pt 1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 303 332 987 1322 1301 964 1115
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 305 334 991 1327 1305 967 1119
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 0 0 0 0 0 0 0
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 767 1297 643 610 588 580 600 -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 771 1311 645 612 590 582 617 -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 0 0 0 0 0 0 0 -
+in-sector   : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles/tick : 20747 20797 20524 20573 20713 20826 20680 20513 20618 20649 20845 20571 20725 20779 20568 20785 20511 20691 20583 20730 20629 20575 20665 20748 20832 20615 20670 20657 20562 20878 20705 20662 20706 20681 20673 20682 20558 20565
+SUM arm=f axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.610e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=70400 hf_block=191 hf_far=319 hf_end=510 f12_block=239 f12_far=415 f6_block=253 f6_far=431 left=4.241513e-1 inside=3.919761e-1 beyond=6.076524e-1 half=493 secs=0.012
+rc=0 (card 64 C after)
+### b z sync 45 0 sync_b (card 64 C before)
+arm b axis z SYNC theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 81600 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.665e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 447 ticks up to the arrival at the last cell (tick 446); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+hard front: reaches the block at tick 191, its far side at 255, the last cell at 446
+READ f12_block: card 2.410000e2; S-i -; S-ii -
+READ f12_far: card 3.660000e2; S-i -; S-ii -
+READ f6_block: card 2.550000e2; S-i -; S-ii -
+READ f6_far: card 3.920000e2; S-i -; S-ii -
+READ left: card 8.133002e-1; S-i -; S-ii -
+READ inside: card 7.562017e-6; S-i -; S-ii -
+READ beyond: card 1.368315e-1; S-i -; S-ii -
+READ half: card 4.460000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2
+wait median L pt 1: - 331 341 351 336 345 343 334 327 329 339 320 311 317 315 326 336 309 340 332 986 1015 9922 9751 10090 9900 10037 10135 9954 9611 348 914 332 987 1324 1300 965 1116
+wait 90th   L pt 1: - 333 343 353 338 347 345 336 329 331 341 321 312 319 316 328 338 310 342 1020 988 1406 9932 10165 10474 10307 10439 10895 10703 10401 1721 918 1008 990 1696 1305 1336 1119
+fired       L pt 1: - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+wait median R pt 1: 9941 9939 9798 9760 9721 9891 9855 10121 10325 10266 9748 10173 9880 10322 1345 996 1024 1320 654 656 616 628 652 663 603 650 630 604 601 629 660 566 642 610 588 580 599 -
+wait 90th   R pt 1: 11087 11095 10597 10594 10930 10697 10660 10851 11064 10660 10533 10575 10635 10707 1716 1372 1027 1323 657 658 633 630 654 665 605 652 1293 10042 10136 10028 1065 1299 644 612 590 582 615 -
+fired       R pt 1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+wait median L pt 2: - - - - - - - - - - - - - - - 326 336 309 341 332 986 729 - - - - - - - - - 1278 332 988 1322 1302 964 1117
+wait 90th   L pt 2: - - - - - - - - - - - - - - - 328 338 310 342 1020 989 1120 - - - - - - - - - 2351 334 1371 1327 1667 967 1505
+fired       L pt 2: - - - - - - - - - - - - - - - 0 0 0 0 0 0 0 - - - - - - - - - 0 0 0 0 0 0 0
+wait median R pt 2: - - - - - - - - - - - - - - 1079 997 1024 1320 655 656 617 - - - - - - - - - 368 566 643 610 588 580 599 -
+wait 90th   R pt 2: - - - - - - - - - - - - - - 1450 1372 1027 1323 657 658 633 - - - - - - - - - 769 1300 645 612 590 582 616 -
+fired       R pt 2: - - - - - - - - - - - - - - 0 0 0 0 0 0 0 - - - - - - - - - 0 0 0 0 0 0 0 -
+in-sector   : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles/tick : 20757 20805 20911 20975 20737 20838 20724 20859 20985 21028 20862 20961 20760 20797 20833 20792 20862 21083 20930 20812 21073 21020 21060 20945 20866 21008 21045 20776 20786 20895 20712 20667 20714 20689 20685 20692 20900 20925
+SUM arm=b axis=z label=SYNC plant=0 bits=0 amps=0 fired_bad=0 norm=1.665e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=81600 hf_block=191 hf_far=255 hf_end=446 f12_block=241 f12_far=366 f6_block=255 f6_far=392 left=8.133002e-1 inside=7.562017e-6 beyond=1.368315e-1 half=446 secs=0.013
+rc=0 (card 64 C after)
+### c0 z script 45 0 spec3_c0_z tenth 31 (card 64 C before)
+arm c0 axis z SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.008 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 5870 of 59200 exchanges fired (share 0.09916)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.055e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 319, the last cell at 574
+READ f12_block: card 2.410000e2; S-i 2.410000e2 to 2.410000e2; S-ii 2.410000e2 to 2.410000e2
+READ f12_far: card 4.170000e2; S-i 4.170000e2 to 4.190000e2; S-ii 4.170000e2 to 4.190000e2
+READ f6_block: card 2.570000e2; S-i 2.550000e2 to 2.570000e2; S-ii 2.550000e2 to 2.550000e2 OUTSIDE
+READ f6_far: card 4.390000e2; S-i 4.350000e2 to 4.410000e2; S-ii 4.350000e2 to 4.370000e2 OUTSIDE
+READ left: card 4.080827e-1; S-i 2.304585e-1 to 5.488842e-1; S-ii 3.427941e-1 to 5.236909e-1
+READ inside: card 1.738978e-2; S-i 2.742039e-2 to 1.079313e-1 OUTSIDE; S-ii 2.394525e-2 to 7.517597e-2 OUTSIDE
+READ beyond: card 2.785802e-2; S-i 2.489632e-2 to 7.679744e-2; S-ii 2.432970e-2 to 5.333502e-2
+READ half: card 6.510000e2; S-i 4.970000e2 to 6.150000e2 OUTSIDE; S-ii 5.550000e2 to 6.450000e2 OUTSIDE
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 331 341 351 1033 1041 1036 986 1000 996 340 988 958 1333 952 979 1006 1295 341 332 986 1012 348 357 978 347 1015 1359 970 1011 345 1277 333 988 1324 1302 965 1117
+wait 90th   L pt 1: - 333 343 353 1036 1044 1040 1376 1373 1382 1026 1364 1323 1706 1324 1362 1011 1658 343 1021 989 1015 1049 372 1357 1047 1018 1365 1344 1015 1042 1636 1008 1370 1696 1668 1337 1508
+fired       L pt 1: - 95 76 85 78 78 67 75 89 76 65 71 84 78 71 71 70 67 81 87 98 70 73 62 83 91 78 75 80 78 77 75 84 85 68 68 70 76
+wait median R pt 1: 1117 1024 658 682 650 648 643 600 601 616 652 618 597 592 586 603 627 575 655 655 616 629 668 680 603 666 632 603 600 627 663 563 641 610 588 580 599 -
+wait 90th   R pt 1: 1501 1412 1055 684 667 665 646 602 604 618 655 620 599 594 975 996 1024 1320 657 658 633 646 671 682 605 669 649 605 603 646 666 565 645 612 590 583 614 -
+fired       R pt 1: 75 67 89 79 77 88 85 80 68 84 84 91 89 72 86 93 101 89 77 94 92 72 75 87 90 91 77 72 81 74 76 66 74 84 89 82 65 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+in-sector   : 36 66 79 78 70 83 63 78 64 72 57 79 72 65 62 58 61 61 51 69 54 43 50 37 49 59 38 42 37 40 28 25 35 33 23 24 23 14
+cycles/tick : 11937 11912 11810 11920 12074 12023 11921 11849 12049 11811 11807 11826 11865 11847 12040 11819 12026 11958 11882 11827 11954 11974 11814 11868 11789 11790 12044 12007 11795 11927 11831 11767 11778 11769 11923 11929 11860 11866
+SUM arm=c0 axis=z label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=1.055e-14 cone=0 front=0 front_after=0 placed=38 nfire=5870 nex=59200 hf_block=191 hf_far=319 hf_end=574 f12_block=241 f12_far=417 f6_block=257 f6_far=439 left=4.080827e-1 inside=1.738978e-2 beyond=2.785802e-2 half=651 secs=0.008
+rc=0 (card 64 C after)
+### c0 x script 45 0 spec3_c0_x tenth 31 (card 64 C before)
+arm c0 axis x SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.008 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 5870 of 59200 exchanges fired (share 0.09916)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.121e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 319, the last cell at 574
+READ f12_block: card 2.610000e2; S-i 2.430000e2 to 2.630000e2; S-ii 2.450000e2 to 2.570000e2 OUTSIDE
+READ f12_far: card 4.590000e2; S-i 4.310000e2 to 4.570000e2 OUTSIDE; S-ii 4.330000e2 to 4.510000e2 OUTSIDE
+READ f6_block: card 2.870000e2; S-i 2.650000e2 to 2.910000e2; S-ii 2.650000e2 to 2.930000e2
+READ f6_far: card 4.960000e2; S-i 4.510000e2 to 5.090000e2; S-ii 4.510000e2 to 5.070000e2
+READ left: card 5.276390e-1; S-i 3.904589e-1 to 6.573671e-1; S-ii 4.626646e-1 to 6.990910e-1
+READ inside: card 2.616864e-3; S-i 5.754096e-4 to 5.748469e-2; S-ii 4.146326e-4 to 3.735488e-2
+READ beyond: card 2.397932e-2; S-i 1.137987e-2 to 6.351115e-2; S-ii 7.653594e-3 to 5.187616e-2
+READ half: card 6.910000e2; S-i 5.970000e2 to 7.250000e2; S-ii 6.170000e2 to 7.690000e2
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 1029 1037 1033 983 989 993 339 985 954 1329 949 976 1001 1290 339 331 983 1009 347 357 974 346 1011 1355 967 1008 344 1273 332 985 1320 1298 961 1113
+wait 90th   L pt 1: - 332 342 352 1033 1040 1036 1371 1368 1377 1022 1359 1319 1700 1320 1357 1007 1537 341 1017 986 1012 1045 358 1354 1043 1015 1359 1340 1011 1038 1631 1005 1366 1690 1662 1332 1502
+fired       L pt 1: - 95 76 85 78 78 67 75 89 76 65 71 84 78 71 71 70 67 81 87 98 70 73 62 83 91 78 75 80 78 77 75 84 85 68 68 70 76
+wait median R pt 1: 1114 1021 656 680 648 645 641 598 599 614 650 615 595 590 584 601 624 573 652 653 614 626 665 677 601 664 630 601 598 625 661 561 638 608 586 578 596 -
+wait 90th   R pt 1: 1497 1408 1051 682 665 662 644 601 602 617 652 618 597 593 973 993 1021 1317 655 656 631 644 669 679 603 666 646 604 602 644 664 563 641 610 588 581 611 -
+fired       R pt 1: 75 67 89 79 77 88 85 80 68 84 84 91 89 72 86 93 101 89 77 94 92 72 75 87 90 91 77 72 81 74 76 66 74 84 89 82 65 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+in-sector   : 36 66 79 78 70 83 63 78 64 72 57 79 72 65 62 58 61 61 51 69 54 43 50 37 49 59 38 42 37 40 28 25 35 33 23 24 23 14
+cycles/tick : 11903 11879 11777 11885 12037 11990 11889 11764 11955 11777 11768 11791 11830 11814 11963 11784 11989 11926 11848 11791 11921 11941 11779 11835 11754 11754 12007 11974 11761 11892 11794 11729 11758 11736 11889 11895 11826 11830
+SUM arm=c0 axis=x label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=1.121e-14 cone=0 front=0 front_after=0 placed=38 nfire=5870 nex=59200 hf_block=191 hf_far=319 hf_end=574 f12_block=261 f12_far=459 f6_block=287 f6_far=496 left=5.276390e-1 inside=2.616864e-3 beyond=2.397932e-2 half=691 secs=0.008
+rc=0 (card 64 C after)
+### s z script 45 0 spec3_s_z tenth 31 (card 64 C before)
+arm s axis z SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 6937 of 70400 exchanges fired (share 0.09854)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.144e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 255, the last cell at 510
+READ f12_block: card 2.410000e2; S-i 2.410000e2 to 2.430000e2; S-ii 2.410000e2 to 2.430000e2
+READ f12_far: card 3.360000e2; S-i 3.360000e2 to 3.440000e2; S-ii 3.360000e2 to 3.430000e2
+READ f6_block: card 2.570000e2; S-i 2.550000e2 to 2.570000e2; S-ii 2.550000e2 to 2.570000e2
+READ f6_far: card 3.680000e2; S-i 3.550000e2 to 3.690000e2; S-ii 3.530000e2 to 3.640000e2 OUTSIDE
+READ left: card 6.090978e-1; S-i 2.626226e-1 to 6.525585e-1; S-ii 2.817862e-1 to 6.561517e-1
+READ inside: card 1.782736e-6; S-i 3.859847e-7 to 3.365870e-6; S-ii 4.969170e-7 to 2.806936e-6
+READ beyond: card 2.023076e-2; S-i 8.661598e-3 to 3.648950e-2; S-ii 9.793346e-3 to 2.625368e-2
+READ half: card 5.990000e2; S-i 5.270000e2 to 6.330000e2; S-ii 5.460000e2 to 6.700000e2
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 335 344 342 333 326 328 338 318 310 317 314 325 335 308 339 331 983 1012 9893 9722 10063 9869 10012 10476 10296 9977 9829 10580 9897 10136 10216 10382 9880 10079
+wait 90th   L pt 1: - 332 342 352 337 346 344 335 328 330 340 320 311 318 315 327 337 309 341 1017 985 1401 10297 10137 10815 10277 10410 10868 10681 10754 10627 11297 10667 10901 11314 11115 10987 11242
+fired       L pt 1: - 58 80 70 70 69 91 63 70 81 90 71 74 77 57 71 73 91 79 78 85 74 77 94 85 67 67 91 79 77 91 70 76 72 86 75 67 71
+wait median R pt 1: 9926 9913 9771 9735 10074 9863 10206 10097 10297 10237 9719 10140 10213 10294 1340 993 1020 1316 653 653 614 626 650 660 601 648 628 601 598 625 645 561 623 607 586 578 596 -
+wait 90th   R pt 1: 11062 11069 10574 10565 10892 10664 11002 10826 11039 10635 10504 10542 10603 11031 1710 1368 1024 1319 655 656 631 628 652 663 603 650 630 604 601 628 647 563 625 610 588 581 599 -
+fired       R pt 1: 83 75 82 79 80 82 68 81 81 76 94 80 75 75 87 80 71 81 85 89 70 85 81 72 91 82 90 80 101 85 75 90 79 96 79 75 74 -
+wait median L pt 2: - - - - - - - - - - - - - - - 325 335 308 339 331 983 728 - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - 327 337 309 341 1017 985 1117 - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - 66 79 74 76 91 85 86 - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - 1076 993 1020 1317 653 653 614 - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - 1446 1368 1023 1320 655 656 631 - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - 76 84 86 74 75 83 76 - - - - - - - - - - - - - - - - -
+in-sector   : 65 95 125 118 119 119 118 114 118 120 133 119 108 120 164 222 223 226 237 254 220 171 106 118 104 99 86 106 96 82 93 77 69 82 75 52 54 32
+cycles/tick : 20824 20797 20896 20954 21075 20888 21045 20847 20969 21004 20861 20928 21066 20864 20897 20879 20920 21063 20940 20894 21068 21012 21031 20917 20854 20980 21025 21101 21076 20883 20992 21023 21010 20887 20893 20991 20860 20819
+SUM arm=s axis=z label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=1.144e-14 cone=0 front=0 front_after=0 placed=38 nfire=6937 nex=70400 hf_block=191 hf_far=255 hf_end=510 f12_block=241 f12_far=336 f6_block=257 f6_far=368 left=6.090978e-1 inside=1.782736e-6 beyond=2.023076e-2 half=599 secs=0.013
+rc=0 (card 64 C after)
+### s x script 45 0 spec3_s_x tenth 31 (card 64 C before)
+arm s axis x SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 6937 of 70400 exchanges fired (share 0.09854)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.232e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 255, the last cell at 510
+READ f12_block: card 2.530000e2; S-i 2.450000e2 to 2.630000e2; S-ii 2.490000e2 to 2.670000e2
+READ f12_far: card 3.560000e2; S-i 3.460000e2 to 3.670000e2; S-ii 3.410000e2 to 3.720000e2
+READ f6_block: card 2.810000e2; S-i 2.690000e2 to 2.910000e2; S-ii 2.630000e2 to 2.990000e2
+READ f6_far: card 3.850000e2; S-i 3.800000e2 to 4.110000e2; S-ii 3.820000e2 to 4.080000e2
+READ left: card 6.420114e-1; S-i 4.664996e-1 to 7.380959e-1; S-ii 5.986368e-1 to 7.152403e-1
+READ inside: card 8.635550e-11; S-i 2.286085e-13 to 3.953909e-9; S-ii 4.399515e-15 to 1.899713e-8
+READ beyond: card 1.150875e-2; S-i 1.131209e-2 to 3.412228e-2; S-ii 1.154441e-2 to 2.417737e-2 OUTSIDE
+READ half: card 6.940000e2; S-i 5.900000e2 to 6.690000e2 OUTSIDE; S-ii 5.650000e2 to 7.150000e2
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 331 340 350 335 344 342 333 326 328 338 319 310 317 314 325 335 308 339 331 983 1012 9893 9721 10062 9868 10010 10111 9936 9975 9827 10579 9895 10134 10210 10380 9877 10077
+wait 90th   L pt 1: - 332 342 352 337 346 344 335 328 330 340 320 311 318 315 327 337 309 341 1017 985 1401 10293 10136 10812 10274 10410 10867 10677 10754 10622 11295 10666 10899 10957 11113 10985 11240
+fired       L pt 1: - 58 80 70 70 69 91 63 70 81 90 71 74 77 57 71 73 91 79 78 85 74 77 94 85 67 67 91 79 77 91 70 76 72 86 75 67 71
+wait median R pt 1: 9920 9913 9770 9731 9691 9860 10204 10095 10296 10236 9719 10139 10211 10293 1341 993 1020 1316 653 654 614 625 650 661 601 647 628 601 598 625 645 561 623 608 586 578 596 -
+wait 90th   R pt 1: 11060 11066 10570 10560 10895 10659 10623 10824 11036 10628 10503 10540 10602 11026 1711 1368 1024 1319 655 656 631 628 652 663 603 650 630 604 601 628 647 563 625 610 588 581 599 -
+fired       R pt 1: 83 75 82 79 80 82 68 81 81 76 94 80 75 75 87 80 71 81 85 89 70 85 81 72 91 82 90 80 101 85 75 90 79 96 79 75 74 -
+wait median L pt 2: - - - - - - - - - - - - - - - 326 335 308 339 331 983 727 - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - 327 337 309 341 1017 985 1116 - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - 66 79 74 76 91 85 86 - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - 1075 994 1020 1317 653 653 615 - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - 1446 1368 1023 1320 655 656 631 - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - 76 84 86 74 75 83 76 - - - - - - - - - - - - - - - - -
+in-sector   : 65 95 125 118 119 119 118 114 118 120 133 119 108 120 164 222 223 226 237 254 220 171 106 118 104 99 86 106 96 82 93 77 69 82 75 52 54 32
+cycles/tick : 20759 20775 20879 20938 20777 20802 21031 20829 20954 20988 20831 20915 21041 20792 20823 20799 20849 21029 20904 20819 21030 20972 21015 20899 20837 20962 21003 20785 20773 20862 20973 21006 20996 20867 20805 20974 20787 20800
+SUM arm=s axis=x label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=1.232e-14 cone=0 front=0 front_after=0 placed=38 nfire=6937 nex=70400 hf_block=191 hf_far=255 hf_end=510 f12_block=253 f12_far=356 f6_block=281 f6_far=385 left=6.420114e-1 inside=8.635550e-11 beyond=1.150875e-2 half=694 secs=0.013
+rc=0 (card 64 C after)
+### n z script 45 0 spec3_n_z tenth 31 (card 64 C before)
+arm n axis z SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 6339 of 64000 exchanges fired (share 0.09905)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.277e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 287, the last cell at 542
+READ f12_block: card 2.410000e2; S-i 2.410000e2 to 2.410000e2; S-ii 2.410000e2 to 2.410000e2
+READ f12_far: card 3.920000e2; S-i 3.850000e2 to 3.910000e2 OUTSIDE; S-ii 3.860000e2 to 3.930000e2
+READ f6_block: card 2.550000e2; S-i 2.550000e2 to 2.570000e2; S-ii 2.550000e2 to 2.610000e2
+READ f6_far: card 4.080000e2; S-i 4.070000e2 to 4.270000e2; S-ii 4.100000e2 to 4.260000e2 OUTSIDE
+READ left: card 5.711247e-1; S-i 2.324896e-1 to 5.765078e-1; S-ii 3.668276e-1 to 5.651445e-1 OUTSIDE
+READ inside: card 2.823559e-2; S-i 9.954383e-3 to 1.143521e-1; S-ii 4.743595e-3 to 4.971712e-2
+READ beyond: card 1.375037e-2; S-i 1.041969e-2 to 3.821391e-2; S-ii 9.946030e-3 to 2.217105e-2
+READ half: card 6.070000e2; S-i 5.690000e2 to 7.140000e2; S-ii 5.910000e2 to 6.430000e2
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 331 340 350 335 344 342 333 326 328 338 318 310 317 314 325 336 308 339 1017 9998 9990 9894 9722 10063 9869 10012 10477 10295 9977 9828 10579 9895 10135 10213 10382 9879 10078
+wait 90th   L pt 1: - 332 342 352 337 346 344 335 328 330 340 320 311 318 315 327 337 309 341 1020 10372 10380 10297 10136 10814 10274 10409 10869 10683 10756 10625 11297 10669 10901 11314 11115 10986 11241
+fired       L pt 1: - 75 72 87 78 74 87 69 86 86 77 73 81 76 85 84 68 77 73 76 76 68 82 89 66 62 79 76 90 79 94 61 82 82 77 79 65 68
+wait median R pt 1: 10284 9916 9773 9734 10075 9863 10206 10098 10300 10238 9720 10140 10214 10653 10207 9987 1023 1316 653 637 614 626 650 660 601 647 628 601 598 625 645 561 623 607 586 578 596 -
+wait 90th   R pt 1: 11063 11068 10572 10563 10899 10665 11002 10830 11046 11004 10505 10925 10602 11033 10578 10357 1408 1319 655 639 616 628 652 663 603 650 630 604 601 628 647 563 625 610 588 581 599 -
+fired       R pt 1: 88 88 94 93 80 68 79 85 75 74 76 73 85 78 90 82 87 84 84 73 75 107 66 74 95 108 80 85 71 70 81 73 73 78 88 101 80 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - 308 340 716 - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - 309 341 719 - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - 82 70 74 - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - 737 1317 653 - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - 1121 1320 655 - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - 67 77 69 - - - - - - - - - - - - - - - - - - -
+in-sector   : 60 124 118 133 112 114 117 109 102 118 110 101 113 119 127 119 166 225 223 161 100 116 92 107 99 106 81 81 77 73 83 63 68 62 67 76 51 23
+cycles/tick : 21070 20875 20894 20954 21073 20820 21046 20851 20971 21005 20844 20929 21062 21111 20914 20879 21081 21047 20937 21010 20948 20940 21031 20914 20857 20978 21021 21104 21076 20879 20989 21020 21011 20880 20877 20989 20851 20815
+SUM arm=n axis=z label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=1.277e-14 cone=0 front=0 front_after=0 placed=38 nfire=6339 nex=64000 hf_block=191 hf_far=287 hf_end=542 f12_block=241 f12_far=392 f6_block=255 f6_far=408 left=5.711247e-1 inside=2.823559e-2 beyond=1.375037e-2 half=607 secs=0.013
+rc=0 (card 64 C after)
+### n x script 45 0 spec3_n_x tenth 31 (card 64 C before)
+arm n axis x SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 6339 of 64000 exchanges fired (share 0.09905)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.132e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 287, the last cell at 542
+READ f12_block: card 2.550000e2; S-i 2.430000e2 to 2.650000e2; S-ii 2.530000e2 to 2.630000e2
+READ f12_far: card 4.120000e2; S-i 3.870000e2 to 4.130000e2; S-ii 3.990000e2 to 4.120000e2
+READ f6_block: card 2.790000e2; S-i 2.590000e2 to 2.910000e2; S-ii 2.630000e2 to 2.890000e2
+READ f6_far: card 4.360000e2; S-i 4.260000e2 to 4.730000e2; S-ii 4.310000e2 to 4.630000e2
+READ left: card 6.031756e-1; S-i 4.931525e-1 to 6.864542e-1; S-ii 5.338798e-1 to 7.277742e-1
+READ inside: card 2.271567e-4; S-i 4.601391e-8 to 4.536902e-3; S-ii 1.581137e-6 to 3.747516e-3
+READ beyond: card 4.574885e-3; S-i 5.070899e-3 to 2.261859e-2 OUTSIDE; S-ii 5.147147e-3 to 2.096012e-2 OUTSIDE
+READ half: card 6.820000e2; S-i 6.320000e2 to 7.330000e2; S-ii 6.210000e2 to 7.170000e2
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 335 344 342 333 326 328 338 318 310 316 313 325 335 308 340 1017 9997 9989 9894 9721 10062 9868 10011 10135 10293 9977 9826 10579 9895 10135 10213 10381 9879 10077
+wait 90th   L pt 1: - 332 342 352 337 345 344 335 328 330 340 320 311 318 315 327 337 309 341 1019 10018 10377 9906 10135 10445 10274 10408 10867 10678 10753 10243 11290 10305 10897 10955 11113 10984 10862
+fired       L pt 1: - 75 72 87 78 74 87 69 86 86 77 73 81 76 85 84 68 77 73 76 76 68 82 89 66 62 79 76 90 79 94 61 82 82 77 79 65 68
+wait median R pt 1: 9919 9913 9772 9733 10074 9862 10202 10096 10300 10238 9719 10140 10210 10298 10206 9984 1023 1316 653 637 614 626 650 660 601 647 628 601 598 625 645 561 623 607 586 578 596 -
+wait 90th   R pt 1: 11060 11063 10567 10557 10894 10663 10622 10826 11040 10632 10503 10541 10603 11030 10577 10356 1407 1319 655 639 616 628 652 663 603 650 630 604 601 628 647 563 625 610 588 581 599 -
+fired       R pt 1: 88 88 94 93 80 68 79 85 75 74 76 73 85 78 90 82 87 84 84 73 75 107 66 74 95 108 80 85 71 70 81 73 73 78 88 101 80 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - 308 339 717 - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - 309 341 719 - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - 82 70 74 - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - 739 1317 653 - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - 1121 1319 655 - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - 67 77 69 - - - - - - - - - - - - - - - - - - -
+in-sector   : 60 124 118 133 112 114 117 109 102 118 110 101 113 119 127 119 166 225 223 161 100 116 92 107 99 106 81 81 77 73 83 63 68 62 67 76 51 23
+cycles/tick : 20724 20777 20884 20939 21055 20805 21029 20831 20956 20990 20830 20915 21045 20807 20896 20810 21041 21025 20895 20972 20933 20925 21017 20897 20838 20960 21010 20871 21060 20865 20975 21006 20994 20871 20827 20976 20792 20799
+SUM arm=n axis=x label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=1.132e-14 cone=0 front=0 front_after=0 placed=38 nfire=6339 nex=64000 hf_block=191 hf_far=287 hf_end=542 f12_block=255 f12_far=412 f6_block=279 f6_far=436 left=6.031756e-1 inside=2.271567e-4 beyond=4.574885e-3 half=682 secs=0.013
+rc=0 (card 64 C after)
+### w z script 45 0 spec3_w_z tenth 31 (card 64 C before)
+arm w axis z SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.012 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 6175 of 62400 exchanges fired (share 0.09896)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.033e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 287, the last cell at 542
+READ f12_block: card 2.410000e2; S-i 2.410000e2 to 2.430000e2; S-ii 2.410000e2 to 2.410000e2
+READ f12_far: card 4.010000e2; S-i 3.890000e2 to 4.000000e2 OUTSIDE; S-ii 3.880000e2 to 4.000000e2 OUTSIDE
+READ f6_block: card 2.570000e2; S-i 2.550000e2 to 2.570000e2; S-ii 2.550000e2 to 2.590000e2
+READ f6_far: card 4.180000e2; S-i 4.170000e2 to 4.330000e2; S-ii 4.150000e2 to 4.330000e2
+READ left: card 4.706150e-1; S-i 2.808769e-1 to 6.050038e-1; S-ii 3.528897e-1 to 5.165268e-1
+READ inside: card 1.899444e-2; S-i 5.057493e-3 to 4.757049e-2; S-ii 6.819591e-3 to 4.414205e-2
+READ beyond: card 1.053908e-2; S-i 4.214994e-3 to 2.021228e-2; S-ii 5.276611e-3 to 1.459191e-2
+READ half: card 6.730000e2; S-i 5.710000e2 to 6.790000e2; S-ii 5.780000e2 to 6.880000e2
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 1 1 1 1 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 335 344 342 333 326 328 338 318 309 316 313 325 336 308 339 331 319 334 8689 8491 8932 8668 8840 9340 9178 8814 8636 9506 8741 8995 9109 9293 9126 9291
+wait 90th   L pt 1: - 332 342 352 337 346 344 335 328 330 340 320 311 318 315 327 8311 309 341 332 321 336 8724 8902 9312 9071 9233 9724 9555 9582 9426 9884 9512 9758 9845 10019 9872 10070
+fired       L pt 1: - 65 58 79 82 90 87 74 86 78 69 82 78 61 77 76 76 74 83 71 66 68 74 78 83 70 78 76 74 101 61 77 85 82 98 82 81 72
+wait median R pt 1: 9139 8753 8583 8506 8852 8662 9016 9001 9180 9084 8539 8954 9061 9175 601 621 8710 9318 8564 8759 631 643 649 661 602 648 628 601 598 625 645 561 623 608 586 578 596 -
+wait 90th   R pt 1: 9913 9907 9766 9334 9675 9463 9814 9733 9926 9852 9325 9744 9453 9914 603 1367 9470 9685 8960 8768 633 645 652 663 604 650 630 604 601 627 647 563 626 611 588 581 599 -
+fired       R pt 1: 93 83 107 81 87 94 82 77 75 82 64 79 75 67 82 80 71 103 78 82 68 73 86 86 101 90 84 94 73 77 84 69 72 77 84 78 81 -
+wait median L pt 2: - - - - - - - - - - - - - - - 325 - - - - - 334 - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - 327 - - - - - 336 - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - 91 - - - - - 70 - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - 706 - - - - - 361 - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - 1442 - - - - - 363 - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - 74 - - - - - 69 - - - - - - - - - - - - - - - - -
+in-sector   : 70 107 124 119 136 137 137 115 122 129 104 126 131 96 179 197 105 128 103 110 127 134 98 99 110 86 86 93 76 97 62 68 67 54 76 57 52 24
+cycles/tick : 19928 19711 19704 19723 19857 19706 19861 19743 19848 19848 19688 19744 19908 19730 19730 19665 19721 19939 19772 19894 19831 19849 19830 19772 19802 19784 19855 19972 19960 19805 19800 19947 19858 19755 19796 19899 19992 20014
+SUM arm=w axis=z label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=1.033e-14 cone=0 front=0 front_after=0 placed=38 nfire=6175 nex=62400 hf_block=191 hf_far=287 hf_end=542 f12_block=241 f12_far=401 f6_block=257 f6_far=418 left=4.706150e-1 inside=1.899444e-2 beyond=1.053908e-2 half=673 secs=0.012
+rc=0 (card 64 C after)
+### w x script 45 0 spec3_w_x tenth 31 (card 64 C before)
+arm w axis x SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.012 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 6175 of 62400 exchanges fired (share 0.09896)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.021e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 543 ticks up to the arrival at the last cell (tick 542); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 287, the last cell at 542
+READ f12_block: card 2.490000e2; S-i 2.450000e2 to 2.670000e2; S-ii 2.470000e2 to 2.630000e2
+READ f12_far: card 4.080000e2; S-i 3.960000e2 to 4.170000e2; S-ii 3.910000e2 to 4.110000e2
+READ f6_block: card 2.690000e2; S-i 2.670000e2 to 2.890000e2; S-ii 2.710000e2 to 2.890000e2 OUTSIDE
+READ f6_far: card 4.520000e2; S-i 4.430000e2 to 4.820000e2; S-ii 4.300000e2 to 4.770000e2
+READ left: card 4.403315e-1; S-i 4.992809e-1 to 7.086725e-1 OUTSIDE; S-ii 4.949065e-1 to 6.592835e-1 OUTSIDE
+READ inside: card 2.920870e-4; S-i 6.346362e-7 to 4.021191e-4; S-ii 2.195464e-7 to 5.955736e-4
+READ beyond: card 1.933827e-3; S-i 1.104009e-3 to 7.071476e-3; S-ii 2.325323e-3 to 5.551149e-3 OUTSIDE
+READ half: card 6.650000e2; S-i 6.250000e2 to 7.280000e2; S-ii 6.350000e2 to 7.300000e2
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 1 1 1 1 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 335 344 342 333 326 328 338 319 309 316 313 325 336 308 339 331 319 334 8688 8490 8932 8667 8839 9338 9175 8811 8634 9506 8741 8993 9101 9291 8786 8915
+wait 90th   L pt 1: - 332 342 352 337 346 344 335 328 330 340 320 311 318 315 327 8319 309 341 332 321 336 8696 8901 9311 9069 9232 9723 9554 9577 9420 9878 9511 9759 9846 10021 9870 10068
+fired       L pt 1: - 65 58 79 82 90 87 74 86 78 69 82 78 61 77 76 76 74 83 71 66 68 74 78 83 70 78 76 74 101 61 77 85 82 98 82 81 72
+wait median R pt 1: 8768 8752 8582 8504 8850 8661 9015 8999 9179 9082 8538 8953 9059 9173 601 629 8709 9317 8563 8759 631 643 650 661 602 648 628 601 598 625 644 561 623 608 586 578 596 -
+wait 90th   R pt 1: 9910 9906 9383 9332 9673 9465 9814 9731 9925 9851 9325 9741 9452 9913 603 1366 9104 9684 8958 8766 633 645 652 663 604 650 630 604 601 627 647 563 626 610 588 581 599 -
+fired       R pt 1: 93 83 107 81 87 94 82 77 75 82 64 79 75 67 82 80 71 103 78 82 68 73 86 86 101 90 84 94 73 77 84 69 72 77 84 78 81 -
+wait median L pt 2: - - - - - - - - - - - - - - - 325 - - - - - 334 - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - 327 - - - - - 336 - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - 91 - - - - - 70 - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - 706 - - - - - 360 - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - 1442 - - - - - 364 - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - 74 - - - - - 69 - - - - - - - - - - - - - - - - -
+in-sector   : 70 107 124 119 136 137 137 115 122 129 104 126 131 96 179 197 105 128 103 110 127 134 98 99 110 86 86 93 76 97 62 68 67 54 76 57 52 24
+cycles/tick : 19576 19614 19690 19709 19840 19642 19842 19727 19835 19832 19646 19727 19886 19641 19694 19623 19696 19920 19755 19881 19792 19810 19816 19702 19711 19766 19839 19953 19944 19738 19783 19932 19845 19726 19701 19884 19747 19689
+SUM arm=w axis=x label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=1.021e-14 cone=0 front=0 front_after=0 placed=38 nfire=6175 nex=62400 hf_block=191 hf_far=287 hf_end=542 f12_block=249 f12_far=408 f6_block=269 f6_far=452 left=4.403315e-1 inside=2.920870e-4 beyond=1.933827e-3 half=665 secs=0.012
+rc=0 (card 64 C after)
+### f z script 45 0 spec3_f_z tenth 31 (card 64 C before)
+arm f axis z SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 6937 of 70400 exchanges fired (share 0.09854)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.044e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 319, the last cell at 510
+READ f12_block: card 2.410000e2; S-i 2.410000e2 to 2.410000e2; S-ii 2.410000e2 to 2.410000e2
+READ f12_far: card 4.170000e2; S-i 4.150000e2 to 4.190000e2; S-ii 4.150000e2 to 4.190000e2
+READ f6_block: card 2.550000e2; S-i 2.550000e2 to 2.570000e2; S-ii 2.550000e2 to 2.570000e2
+READ f6_far: card 4.350000e2; S-i 4.350000e2 to 4.410000e2; S-ii 4.330000e2 to 4.410000e2
+READ left: card 5.215139e-1; S-i 2.250194e-1 to 5.181533e-1 OUTSIDE; S-ii 2.373178e-1 to 5.724467e-1
+READ inside: card 5.395696e-2; S-i 2.992589e-2 to 1.534780e-1; S-ii 3.063066e-2 to 8.372283e-2
+READ beyond: card 5.340265e-2; S-i 2.312895e-2 to 9.313059e-2; S-ii 2.214713e-2 to 7.158241e-2
+READ half: card 6.290000e2; S-i 4.970000e2 to 6.010000e2 OUTSIDE; S-ii 5.090000e2 to 6.090000e2 OUTSIDE
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2
+wait median L pt 1: - 330 340 350 336 344 342 333 326 328 338 318 310 316 313 325 335 308 339 330 320 335 346 356 323 345 336 324 317 334 344 302 331 983 1317 939 960 1113
+wait 90th   L pt 1: - 332 342 352 337 346 344 335 328 330 340 320 311 318 315 327 337 309 341 332 322 336 348 358 324 347 337 326 319 336 346 304 333 986 1322 1302 963 1116
+fired       L pt 1: - 58 80 70 70 69 91 63 70 81 90 71 74 77 57 71 73 91 79 78 85 74 77 94 85 67 67 91 79 77 91 70 76 72 86 75 67 71
+wait median R pt 1: 9909 9905 9380 9330 9674 9848 9813 10087 9930 9857 9710 9747 9834 10286 9842 9974 9854 10047 9354 9569 9680 9626 9518 9548 10055 9494 9646 10019 10103 9985 672 1294 640 608 586 579 597 -
+wait 90th   R pt 1: 11063 11070 10953 10567 10902 11048 11011 11185 11048 11008 10510 10932 10981 11042 10945 10730 10629 10781 10151 10379 10466 10406 10320 10350 10440 10290 10043 10401 10123 10006 1063 1299 642 610 588 581 614 -
+fired       R pt 1: 83 75 82 79 80 82 68 81 81 76 94 80 75 75 87 80 71 81 85 89 70 85 81 72 91 82 90 80 101 85 75 90 79 96 79 75 74 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 302 331 983 962 1294 961 1112
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 304 333 986 1323 1302 964 1116
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 66 79 74 76 91 85 86
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 763 1293 640 608 586 578 598 -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 768 1308 643 610 588 581 615 -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 76 84 86 74 75 83 76 -
+in-sector   : 44 65 89 78 63 69 72 71 66 77 86 74 54 64 56 53 66 79 75 80 74 71 64 78 67 76 72 84 76 67 122 134 131 139 133 109 124 57
+cycles/tick : 20710 20771 20596 20622 20680 20791 20664 20817 20608 20628 20815 20614 20691 20752 20626 20759 20827 20673 20638 20706 20618 20632 20641 20717 20805 20594 20646 20645 20859 20854 20687 20678 20694 20680 20677 20684 20645 20632
+SUM arm=f axis=z label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=1.044e-14 cone=0 front=0 front_after=0 placed=38 nfire=6937 nex=70400 hf_block=191 hf_far=319 hf_end=510 f12_block=241 f12_far=417 f6_block=255 f6_far=435 left=5.215139e-1 inside=5.395696e-2 beyond=5.340265e-2 half=629 secs=0.013
+rc=0 (card 64 C after)
+### f x script 45 0 spec3_f_x tenth 31 (card 64 C before)
+arm f axis x SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 6937 of 70400 exchanges fired (share 0.09854)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.232e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 319, the last cell at 510
+READ f12_block: card 2.510000e2; S-i 2.430000e2 to 2.630000e2; S-ii 2.490000e2 to 2.610000e2
+READ f12_far: card 4.430000e2; S-i 4.330000e2 to 4.530000e2; S-ii 4.310000e2 to 4.650000e2
+READ f6_block: card 2.810000e2; S-i 2.670000e2 to 2.910000e2; S-ii 2.610000e2 to 2.910000e2
+READ f6_far: card 4.990000e2; S-i 4.630000e2 to 5.210000e2; S-ii 4.550000e2 to 5.030000e2
+READ left: card 6.251319e-1; S-i 4.430455e-1 to 7.266860e-1; S-ii 5.082689e-1 to 6.948321e-1
+READ inside: card 6.972676e-3; S-i 6.312438e-4 to 6.758580e-2; S-ii 7.642693e-4 to 1.709240e-2
+READ beyond: card 1.985403e-2; S-i 1.877359e-2 to 6.674471e-2; S-ii 1.800825e-2 to 3.735166e-2
+READ half: card 6.450000e2; S-i 6.230000e2 to 7.130000e2; S-ii 6.550000e2 to 7.210000e2 OUTSIDE
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2
+wait median L pt 1: - 330 340 350 336 344 342 333 326 329 338 318 310 316 313 325 335 308 340 331 319 335 346 356 323 345 335 324 318 334 344 302 331 983 965 1291 961 1112
+wait 90th   L pt 1: - 332 342 352 337 346 344 335 328 330 340 320 311 318 315 327 337 309 341 332 321 336 348 358 324 347 337 326 319 336 346 304 333 986 1322 1302 963 1116
+fired       L pt 1: - 58 80 70 70 69 91 63 70 81 90 71 74 77 57 71 73 91 79 78 85 74 77 94 85 67 67 91 79 77 91 70 76 72 86 75 67 71
+wait median R pt 1: 9908 9903 9376 9330 9673 9846 9813 10087 9930 9856 9713 9748 9833 10284 9841 9974 9849 10047 9353 9568 9679 9624 9516 9547 10054 9493 9645 10018 9739 9621 664 1294 640 608 585 579 597 -
+wait 90th   R pt 1: 11061 11069 10567 10562 10900 10664 11000 10827 11044 11004 10506 10930 10606 11035 10941 10725 10625 10776 10145 10379 10465 10405 10317 9958 10437 9898 10039 10397 10118 10004 1063 1297 642 610 588 581 614 -
+fired       R pt 1: 83 75 82 79 80 82 68 81 81 76 94 80 75 75 87 80 71 81 85 89 70 85 81 72 91 82 90 80 101 85 75 90 79 96 79 75 74 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 302 331 984 1318 939 961 1112
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 304 333 986 1323 1301 964 1116
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 66 79 74 76 91 85 86
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 764 1293 640 608 586 578 598 -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 768 1305 643 610 589 581 615 -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 76 84 86 74 75 83 76 -
+in-sector   : 44 65 89 78 63 69 72 71 66 77 86 74 54 64 56 53 66 79 75 80 74 71 64 78 67 76 72 84 76 67 122 134 131 139 133 109 124 57
+cycles/tick : 20691 20750 20498 20538 20667 20771 20650 20802 20598 20616 20809 20565 20676 20732 20548 20746 20810 20663 20561 20694 20601 20555 20625 20702 20791 20577 20630 20632 20550 20534 20649 20637 20656 20642 20638 20649 20563 20556
+SUM arm=f axis=x label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=1.232e-14 cone=0 front=0 front_after=0 placed=38 nfire=6937 nex=70400 hf_block=191 hf_far=319 hf_end=510 f12_block=251 f12_far=443 f6_block=281 f6_far=499 left=6.251319e-1 inside=6.972676e-3 beyond=1.985403e-2 half=645 secs=0.013
+rc=0 (card 64 C after)
+### b z script 45 0 spec3_b_z tenth 31 (card 64 C before)
+arm b axis z SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 8022 of 81600 exchanges fired (share 0.09831)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.132e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 447 ticks up to the arrival at the last cell (tick 446); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 255, the last cell at 446
+READ f12_block: card 2.430000e2; S-i 2.410000e2 to 2.430000e2; S-ii 2.410000e2 to 2.430000e2
+READ f12_far: card 3.370000e2; S-i 3.360000e2 to 3.440000e2; S-ii 3.360000e2 to 3.420000e2
+READ f6_block: card 2.570000e2; S-i 2.550000e2 to 2.570000e2; S-ii 2.550000e2 to 2.590000e2
+READ f6_far: card 3.560000e2; S-i 3.540000e2 to 3.650000e2; S-ii 3.540000e2 to 3.620000e2
+READ left: card 5.139830e-1; S-i 2.882864e-1 to 6.408771e-1; S-ii 2.492928e-1 to 6.212211e-1
+READ inside: card 1.365802e-6; S-i 3.526190e-7 to 3.418369e-6; S-ii 5.040186e-7 to 1.965598e-6
+READ beyond: card 1.361709e-2; S-i 1.310689e-2 to 3.234007e-2; S-ii 8.233408e-3 to 2.983155e-2
+READ half: card 6.050000e2; S-i 5.060000e2 to 6.780000e2; S-ii 5.630000e2 to 6.560000e2
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2
+wait median L pt 1: - 330 340 350 335 344 342 333 326 328 338 319 310 316 314 325 336 308 339 331 983 1012 9894 9722 10063 9868 10011 10107 9928 9588 1037 911 332 983 1319 939 962 1113
+wait 90th   L pt 1: - 332 342 352 337 346 344 335 328 330 340 320 311 318 315 327 337 309 341 1017 985 1402 10294 10135 10813 10275 10408 10866 10677 10746 1835 915 1005 986 1691 1301 1332 1116
+fired       L pt 1: - 78 80 69 73 71 67 82 78 78 85 86 94 75 98 71 73 80 74 73 89 73 57 83 92 67 73 81 71 58 76 74 78 82 87 87 76 71
+wait median R pt 1: 10290 9916 9771 9734 10072 9862 10203 10096 10297 10237 9719 10140 10214 10652 1341 993 1020 1316 652 653 614 626 650 661 601 647 628 602 599 627 647 563 639 608 586 578 597 -
+wait 90th   R pt 1: 11062 11069 10571 10563 10898 10664 10999 10825 11042 10999 10504 10543 10604 11029 1711 1368 1024 1319 654 656 631 628 652 663 604 650 632 9937 10107 9997 1061 1295 642 610 588 580 613 -
+fired       R pt 1: 75 71 90 73 81 75 87 83 82 82 85 72 70 94 83 77 71 76 99 77 90 70 73 90 72 79 76 89 75 78 76 71 73 79 89 86 86 -
+wait median L pt 2: - - - - - - - - - - - - - - - 325 335 308 340 331 983 727 - - - - - - - - - 1626 331 984 1317 1298 961 1113
+wait 90th   L pt 2: - - - - - - - - - - - - - - - 327 337 309 341 1017 986 1116 - - - - - - - - - 2345 333 1367 1323 1662 964 1503
+fired       L pt 2: - - - - - - - - - - - - - - - 76 70 68 66 73 73 78 - - - - - - - - - 68 76 77 74 81 90 84
+wait median R pt 2: - - - - - - - - - - - - - - 1076 993 1020 1317 653 653 614 - - - - - - - - - 367 562 640 608 586 578 597 -
+wait 90th   R pt 2: - - - - - - - - - - - - - - 1446 1368 1023 1320 655 656 631 - - - - - - - - - 767 1295 642 610 588 581 614 -
+fired       R pt 2: - - - - - - - - - - - - - - 89 94 73 70 70 86 87 - - - - - - - - - 86 96 60 79 94 90 79 -
+in-sector   : 60 118 128 108 115 114 121 127 120 119 128 116 128 134 197 242 211 215 215 224 247 152 86 117 100 85 93 100 82 66 121 152 143 153 154 156 157 77
+cycles/tick : 21085 20885 20899 20952 21074 20824 21047 20855 20966 21004 20859 20930 21069 21104 20916 20882 20924 21079 20947 20893 21072 21015 21031 20913 20857 20977 21023 20986 20876 20867 20715 20737 20766 20750 20752 20777 20887 20899
+SUM arm=b axis=z label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=1.132e-14 cone=0 front=0 front_after=0 placed=38 nfire=8022 nex=81600 hf_block=191 hf_far=255 hf_end=446 f12_block=243 f12_far=337 f6_block=257 f6_far=356 left=5.139830e-1 inside=1.365802e-6 beyond=1.361709e-2 half=605 secs=0.013
+rc=0 (card 64 C after)
+### b x script 45 0 spec3_b_x tenth 31 (card 64 C before)
+arm b axis x SCRIPT tenth theta 45 plant 0: placed 38 of 38; card 0.013 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 8022 of 81600 exchanges fired (share 0.09831)
+G-D-NORM: the replay's weight inside plus left through the ends is within 9.881e-15 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 447 ticks up to the arrival at the last cell (tick 446); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 255, the last cell at 446
+READ f12_block: card 2.510000e2; S-i 2.470000e2 to 2.630000e2; S-ii 2.470000e2 to 2.570000e2
+READ f12_far: card 3.530000e2; S-i 3.410000e2 to 3.690000e2; S-ii 3.460000e2 to 3.630000e2
+READ f6_block: card 2.750000e2; S-i 2.670000e2 to 2.910000e2; S-ii 2.670000e2 to 2.890000e2
+READ f6_far: card 3.900000e2; S-i 3.660000e2 to 4.060000e2; S-ii 3.790000e2 to 4.080000e2
+READ left: card 4.437934e-1; S-i 4.462040e-1 to 7.392580e-1 OUTSIDE; S-ii 3.183779e-1 to 7.004073e-1
+READ inside: card 2.119009e-9; S-i 8.066217e-14 to 3.854652e-9; S-ii 6.763730e-13 to 2.014453e-9 OUTSIDE
+READ beyond: card 6.182125e-3; S-i 8.656342e-3 to 3.503095e-2 OUTSIDE; S-ii 7.302267e-3 to 1.592260e-2 OUTSIDE
+READ half: card 7.140000e2; S-i 5.850000e2 to 6.860000e2 OUTSIDE; S-ii 6.570000e2 to 6.940000e2 OUTSIDE
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2
+wait median L pt 1: - 330 340 350 335 344 342 333 326 328 339 319 310 317 314 325 335 308 339 331 983 1012 9893 9721 10062 9867 10008 10106 9927 9584 1037 911 332 983 1320 939 961 1113
+wait 90th   L pt 1: - 332 343 352 337 346 344 335 328 330 340 320 311 318 315 327 337 309 341 1017 985 1402 10289 10134 10809 10273 10407 10863 10674 10370 1835 915 1005 986 1691 1301 1332 1116
+fired       L pt 1: - 78 80 69 73 71 67 82 78 78 85 86 94 75 98 71 73 80 74 73 89 73 57 83 92 67 73 81 71 58 76 74 78 82 87 87 76 71
+wait median R pt 1: 9922 9912 9771 9731 9685 9860 9836 10094 10295 10236 9718 10138 10211 10293 1341 993 1021 1316 652 653 614 626 650 661 601 647 628 602 599 627 647 563 639 608 586 578 597 -
+wait 90th   R pt 1: 11058 11065 10566 10561 10898 10662 10992 10825 11039 10629 10502 10541 10601 11025 1711 1368 1023 1319 654 656 631 628 652 663 603 650 633 9995 10101 9995 1061 1296 642 610 588 581 613 -
+fired       R pt 1: 75 71 90 73 81 75 87 83 82 82 85 72 70 94 83 77 71 76 99 77 90 70 73 90 72 79 76 89 75 78 76 71 73 79 89 86 86 -
+wait median L pt 2: - - - - - - - - - - - - - - - 326 335 308 340 331 983 727 - - - - - - - - - 1626 331 984 965 1298 961 1113
+wait 90th   L pt 2: - - - - - - - - - - - - - - - 327 337 309 341 1017 986 1116 - - - - - - - - - 2344 333 1367 1322 1664 964 1502
+fired       L pt 2: - - - - - - - - - - - - - - - 76 70 68 66 73 73 78 - - - - - - - - - 68 76 77 74 81 90 84
+wait median R pt 2: - - - - - - - - - - - - - - 1076 994 1020 1317 653 653 615 - - - - - - - - - 367 562 640 608 586 578 597 -
+wait 90th   R pt 2: - - - - - - - - - - - - - - 1446 1368 1023 1320 655 656 632 - - - - - - - - - 767 1295 643 610 588 581 614 -
+fired       R pt 2: - - - - - - - - - - - - - - 89 94 73 70 70 86 87 - - - - - - - - - 86 96 60 79 94 90 79 -
+in-sector   : 60 118 128 108 115 114 121 127 120 119 128 116 128 134 197 242 211 215 215 224 247 152 86 117 100 85 93 100 82 66 121 152 143 153 154 156 157 77
+cycles/tick : 20763 20780 20879 20933 20730 20799 20763 20826 20950 20988 20830 20913 21044 20802 20839 20807 20844 21039 20906 20818 21035 20974 21016 20898 20835 20959 21005 20775 20761 20852 20669 20668 20690 20669 20683 20692 20848 20861
+SUM arm=b axis=x label=SCRIPT_tenth plant=0 bits=0 amps=0 fired_bad=0 norm=9.881e-15 cone=0 front=0 front_after=0 placed=38 nfire=8022 nex=81600 hf_block=191 hf_far=255 hf_end=446 f12_block=251 f12_far=353 f6_block=275 f6_far=390 left=4.437934e-1 inside=2.119009e-9 beyond=6.182125e-3 half=714 secs=0.013
+rc=0 (card 64 C after)
+### c0 x script 0 0 hand hand 0 (card 64 C before)
+arm c0 axis x SCRIPT hand theta 0 plant 0: placed 38 of 38; card 0.008 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 1 of 59200 exchanges fired (share 0.00002)
+G-D-NORM: the replay's weight inside plus left through the ends is within 0.000e0 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 527 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ; the hand case on the card: 0 cells differ from the stated cells
+hard front: reaches the block at tick -1, its far side at -1, the last cell at -1
+READ f12_block: card -1.000000e0; S-i 1.910000e2 to 1.910000e2 OUTSIDE; S-ii 1.910000e2 to 1.910000e2 OUTSIDE
+READ f12_far: card -1.000000e0; S-i 3.190000e2 to 3.190000e2 OUTSIDE; S-ii 3.190000e2 to 3.190000e2 OUTSIDE
+READ f6_block: card -1.000000e0; S-i 1.910000e2 to 1.910000e2 OUTSIDE; S-ii 1.910000e2 to 1.910000e2 OUTSIDE
+READ f6_far: card -1.000000e0; S-i 3.190000e2 to 3.190000e2 OUTSIDE; S-ii 3.190000e2 to 3.190000e2 OUTSIDE
+READ left: card NaN; S-i 0.000000e0 to 0.000000e0; S-ii 0.000000e0 to 0.000000e0
+READ inside: card NaN; S-i 0.000000e0 to 0.000000e0; S-ii 0.000000e0 to 0.000000e0
+READ beyond: card 0.000000e0; S-i 1.000000e0 to 1.000000e0 OUTSIDE; S-ii 1.000000e0 to 1.000000e0 OUTSIDE
+READ half: card 0.000000e0; S-i 3.190000e2 to 3.190000e2 OUTSIDE; S-ii 3.190000e2 to 3.190000e2 OUTSIDE
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 351 1029 1037 1033 983 979 993 339 985 955 1329 949 976 1002 1288 340 331 983 1009 347 356 975 346 1012 1355 967 1008 344 1273 332 985 1320 1298 961 1113
+wait 90th   L pt 1: - 332 342 352 1033 1040 1036 1371 1736 1377 1022 1359 1319 1700 1320 1357 1007 1536 341 1017 985 1012 1045 358 1354 1044 1015 1359 1340 1011 1038 1631 1005 1366 1691 1663 1332 1502
+fired       L pt 1: - 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+wait median R pt 1: 1114 1021 656 680 648 645 641 598 599 614 650 616 595 590 584 601 623 573 653 653 614 626 666 677 601 663 629 601 598 625 661 561 638 608 586 578 596 -
+wait 90th   R pt 1: 1497 1408 1051 682 665 662 644 601 602 617 652 618 597 593 972 994 1020 1317 655 656 630 643 669 680 603 667 646 604 601 646 664 563 642 610 588 581 601 -
+fired       R pt 1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+in-sector   : 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles/tick : 11901 11876 11768 11884 12037 11989 11886 11739 11675 11772 11759 11785 11822 11809 12006 11776 11987 11924 11843 11782 11917 11940 11774 11830 11745 11742 12005 11971 11749 11889 11789 11713 11726 11717 11888 11892 11822 11828
+SUM arm=c0 axis=x label=SCRIPT_hand plant=0 bits=0 amps=0 fired_bad=0 norm=0.000e0 cone=0 front=527 front_after=0 placed=38 nfire=1 nex=59200 hf_block=-1 hf_far=-1 hf_end=-1 f12_block=-1 f12_far=-1 f6_block=-1 f6_far=-1 left=NaN inside=NaN beyond=0.000000e0 half=0 secs=0.008
+rc=0 (card 64 C after)
+### c0 z sync 45 1 p1 (card 64 C before)
+arm c0 axis z SYNC theta 45 plant 1: placed 38 of 38; card 0.008 s
+G-D-BITS: 157146 of 486400 recorded weights and 607 of 1216 final amplitudes differ from the twin's replay (first at tick 48, cell 81)
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 59200 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.532e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+hard front: reaches the block at tick 191, its far side at 319, the last cell at 574
+READ f12_block: card 2.390000e2; S-i -; S-ii -
+READ f12_far: card 4.150000e2; S-i -; S-ii -
+READ f6_block: card 2.530000e2; S-i -; S-ii -
+READ f6_far: card 4.310000e2; S-i -; S-ii -
+READ left: card 4.241513e-1; S-i -; S-ii -
+READ inside: card 3.919761e-1; S-i -; S-ii -
+READ beyond: card 6.077028e-1; S-i -; S-ii -
+READ half: card 4.930000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 1029 1037 1033 982 989 993 339 985 955 1329 950 976 1002 1291 340 331 983 1009 347 357 975 346 1011 1355 966 1008 344 1273 332 984 1319 1298 961 1113
+wait 90th   L pt 1: - 332 342 352 1033 1040 1036 1371 1734 1377 1022 1359 1318 1700 1319 1357 1007 1536 341 1018 985 1012 1045 358 1353 1043 1015 1360 1340 1011 1037 1632 1005 1366 1691 1662 1332 1502
+fired       L pt 1: - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+wait median R pt 1: 1114 1021 656 680 648 645 641 598 599 614 649 616 595 590 584 601 624 573 653 653 614 626 666 677 601 663 629 601 598 625 661 561 639 607 585 578 596 -
+wait 90th   R pt 1: 1497 1408 1052 682 664 662 644 601 602 616 652 618 597 593 971 993 1020 1316 655 656 630 644 671 679 603 667 646 604 601 644 664 563 642 610 588 581 611 -
+fired       R pt 1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+in-sector   : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles/tick : 11909 11870 11754 11873 12035 11986 11879 11731 11885 11762 11746 11779 11819 11804 11999 11767 11985 11915 11833 11773 11909 11933 11769 11829 11737 11735 11999 11966 11739 11886 11785 11704 11724 11713 11887 11889 11821 11832
+SUM arm=c0 axis=z label=SYNC plant=1 bits=157146 amps=607 fired_bad=0 norm=1.532e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=59200 hf_block=191 hf_far=319 hf_end=574 f12_block=239 f12_far=415 f6_block=253 f6_far=431 left=4.241513e-1 inside=3.919761e-1 beyond=6.077028e-1 half=493 secs=0.008
+rc=0 (card 64 C after)
+### c0 z sync 45 2 p2 (card 64 C before)
+arm c0 axis z SYNC theta 45 plant 2: placed 38 of 38; card 0.009 s
+G-D-BITS: 165243 of 486400 recorded weights and 615 of 1216 final amplitudes differ from the twin's replay (first at tick 15, cell 48)
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 59200 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.532e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 2200 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 558 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+hard front: reaches the block at tick 183, its far side at 311, the last cell at 566
+READ f12_block: card 2.290000e2; S-i -; S-ii -
+READ f12_far: card 4.030000e2; S-i -; S-ii -
+READ f6_block: card 2.430000e2; S-i -; S-ii -
+READ f6_far: card 4.210000e2; S-i -; S-ii -
+READ left: card 1.404426e-1; S-i -; S-ii -
+READ inside: card 1.764924e-1; S-i -; S-ii -
+READ beyond: card 2.422070e-1; S-i -; S-ii -
+READ half: card 4.710000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 2592 2634 2624 2538 2881 2530 2205 2483 2418 2819 2791 2502 2566 2749 2210 2177 2485 2569 2252 2301 2491 2246 2573 2874 2462 2565 2236 3057 2166 2510 2801 2753 2447 2669
+wait 90th   L pt 1: - 332 342 352 2599 2640 3023 2939 3267 3296 2991 3230 3147 3562 3527 3263 2964 3476 3000 2950 3237 3351 3058 3127 3623 3053 3360 3639 3580 3351 3043 3784 3326 3654 3913 3844 3562 3841
+fired       L pt 1: - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+wait median R pt 1: 2644 2567 2241 680 646 644 641 598 599 614 633 616 594 589 584 600 620 572 636 637 614 626 649 660 601 647 628 601 598 625 644 561 623 607 586 578 596 -
+wait 90th   R pt 1: 3025 2953 2636 682 648 647 643 601 602 616 636 618 597 592 586 603 623 575 638 639 616 628 652 663 604 650 630 603 601 627 647 563 626 610 588 581 599 -
+fired       R pt 1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+in-sector   : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles/tick : 13440 13415 13336 13418 13596 13578 13468 13285 13543 13300 13314 13276 13286 13297 13480 13289 13547 13373 13408 13312 13408 13490 13372 13469 13255 13334 13559 13483 13237 13439 13376 13474 13265 13232 13368 13343 13306 13387
+SUM arm=c0 axis=z label=SYNC plant=2 bits=165243 amps=615 fired_bad=0 norm=1.532e-14 cone=2200 front=558 front_after=0 placed=38 nfire=0 nex=59200 hf_block=183 hf_far=311 hf_end=566 f12_block=229 f12_far=403 f6_block=243 f6_far=421 left=1.404426e-1 inside=1.764924e-1 beyond=2.422070e-1 half=471 secs=0.009
+rc=0 (card 64 C after)
+### c0 z sync 45 3 p3 (card 64 C before)
+arm c0 axis z SYNC theta 45 plant 3: placed 38 of 38; card 0.008 s
+G-D-BITS: 154438 of 486400 recorded weights and 607 of 1216 final amplitudes differ from the twin's replay (first at tick 79, cell 112)
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 59200 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.532e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 496 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 225
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+hard front: reaches the block at tick -1, its far side at -1, the last cell at -1
+READ f12_block: card -1.000000e0; S-i -; S-ii -
+READ f12_far: card -1.000000e0; S-i -; S-ii -
+READ f6_block: card -1.000000e0; S-i -; S-ii -
+READ f6_far: card -1.000000e0; S-i -; S-ii -
+READ left: card NaN; S-i -; S-ii -
+READ inside: card NaN; S-i -; S-ii -
+READ beyond: card 1.708714e-4; S-i -; S-ii -
+READ half: card 7.990000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 1029 1037 1033 983 989 993 339 985 954 1329 950 976 1002 944 340 331 983 1009 347 356 975 346 1011 1354 967 1008 344 1273 332 984 1320 1298 961 1113
+wait 90th   L pt 1: - 332 342 352 1033 1040 1036 1371 1735 1377 1023 1359 1319 1700 1319 1357 1007 1655 341 1017 985 1012 1045 358 1354 1043 1015 1360 1340 1011 1037 1632 1005 1366 1691 1663 1332 1502
+fired       L pt 1: - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+wait median R pt 1: 1114 1021 656 680 648 646 641 598 599 614 650 616 595 590 584 601 624 574 653 653 614 626 666 677 601 663 629 601 598 625 661 561 639 607 586 578 596 -
+wait 90th   R pt 1: 1497 1407 1052 682 665 662 644 601 602 617 653 618 597 593 973 993 1020 1317 655 656 630 644 669 680 603 666 646 604 602 645 664 563 642 610 588 581 609 -
+fired       R pt 1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+in-sector   : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles/tick : 11910 11870 11754 11874 12036 11988 11879 11731 11884 11762 11749 11780 11819 11804 12001 11767 11986 11916 11835 11775 11908 11934 11769 11827 11737 11734 11999 11966 11742 11886 11786 11705 11725 11713 11887 11890 11820 11833
+SUM arm=c0 axis=z label=SYNC plant=3 bits=154438 amps=607 fired_bad=0 norm=1.532e-14 cone=0 front=496 front_after=225 placed=38 nfire=0 nex=59200 hf_block=-1 hf_far=-1 hf_end=-1 f12_block=-1 f12_far=-1 f6_block=-1 f6_far=-1 left=NaN inside=NaN beyond=1.708714e-4 half=799 secs=0.008
+rc=0 (card 64 C after)
+### c0 z sync 45 4 p4 (card 64 C before)
+arm c0 axis z SYNC theta 45 plant 4: placed 38 of 38; card 0.008 s
+G-D-BITS: 0 of 486400 recorded weights and 0 of 1216 final amplitudes differ from the twin's replay
+G-D-FIRED: 0 entries where the fired bit is not the decision; 0 of 59200 exchanges fired (share 0.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.532e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+hard front: reaches the block at tick 191, its far side at 319, the last cell at 574
+READ f12_block: card 2.390000e2; S-i -; S-ii -
+READ f12_far: card 4.150000e2; S-i -; S-ii -
+READ f6_block: card 2.530000e2; S-i -; S-ii -
+READ f6_far: card 4.310000e2; S-i -; S-ii -
+READ left: card 4.241513e-1; S-i -; S-ii -
+READ inside: card 3.919761e-1; S-i -; S-ii -
+READ beyond: card 6.077028e-1; S-i -; S-ii -
+READ half: card 4.930000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 1029 1037 1033 983 997 993 339 985 955 1329 950 976 1003 944 340 331 983 1009 347 356 975 346 1012 1354 967 1008 344 1273 332 985 1320 1298 961 1113
+wait 90th   L pt 1: - 332 342 352 1033 1040 1036 1371 1372 1378 1023 1359 1318 1700 1319 1357 1007 1655 341 1017 985 1012 1045 358 1353 1044 1015 1359 1340 1011 1037 1631 1004 1366 1691 1662 1332 1502
+fired       L pt 1: - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+wait median R pt 1: 1114 1021 656 680 648 645 641 598 599 614 650 616 595 590 584 601 624 573 653 653 614 626 666 677 601 663 629 601 598 625 661 561 638 607 586 578 596 -
+wait 90th   R pt 1: 1497 1408 1052 682 665 662 644 601 602 617 652 618 597 593 972 994 1020 1317 655 656 630 643 669 679 603 666 646 604 602 645 664 563 642 610 588 581 609 -
+fired       R pt 1: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+in-sector   : 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles/tick : 11909 11870 11754 11876 12035 11988 11879 11730 12007 11762 11746 11780 11818 11804 12001 11766 11986 11916 11835 11774 11907 11934 11769 11828 11738 11735 11999 11966 11742 11885 11785 11706 11724 11712 11887 11889 11820 11833
+SUM arm=c0 axis=z label=SYNC plant=4 bits=0 amps=0 fired_bad=0 norm=1.532e-14 cone=0 front=0 front_after=0 placed=38 nfire=0 nex=59200 hf_block=191 hf_far=319 hf_end=574 f12_block=239 f12_far=415 f6_block=253 f6_far=431 left=4.241513e-1 inside=3.919761e-1 beyond=6.077028e-1 half=493 secs=0.008
+rc=0 (card 65 C after)
+### c0 z script 45 5 p5 every 1 (card 65 C before)
+arm c0 axis z SCRIPT every theta 45 plant 5: placed 38 of 38; card 0.008 s
+G-D-BITS: 141938 of 486400 recorded weights and 608 of 1216 final amplitudes differ from the twin's replay (first at tick 146, cell 175)
+G-D-FIRED: 0 entries where the fired bit is not the decision; 59200 of 59200 exchanges fired (share 1.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.577e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 141938 weights and 608 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 319, the last cell at 574
+READ f12_block: card 2.630000e2; S-i -; S-ii -
+READ f12_far: card 6.470000e2; S-i -; S-ii -
+READ f6_block: card 4.770000e2; S-i -; S-ii -
+READ f6_far: card -1.000000e0; S-i -; S-ii -
+READ left: card 8.561319e-1; S-i -; S-ii -
+READ inside: card 1.719515e-10; S-i -; S-ii -
+READ beyond: card 1.190022e-8; S-i -; S-ii -
+READ half: card 7.830000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 1029 1037 1033 983 987 993 339 1357 955 1329 948 976 1002 1290 340 331 983 1009 347 356 975 347 1012 1355 967 1008 344 1273 332 985 1319 1298 962 1114
+wait 90th   L pt 1: - 332 342 352 1033 1040 1036 1371 1735 1378 1023 1732 1320 1701 1329 1357 1007 1535 341 1017 985 1012 1045 360 1353 1043 1015 1360 1340 1011 1038 1632 1005 1366 1691 1662 1332 1504
+fired       L pt 1: - 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800
+wait median R pt 1: 1115 1021 656 680 648 645 641 598 599 614 649 616 595 590 584 601 624 573 653 653 614 626 665 677 601 663 629 601 598 625 661 561 638 607 586 578 596 -
+wait 90th   R pt 1: 1499 1408 1051 682 665 662 644 601 602 617 653 618 598 594 972 993 1021 1317 655 656 631 643 669 679 603 667 646 604 601 644 664 563 642 610 588 581 610 -
+fired       R pt 1: 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+in-sector   : 392 793 793 778 762 746 730 714 698 682 666 650 634 618 602 586 570 554 538 522 506 490 474 458 442 426 410 394 378 362 346 330 314 298 282 266 250 121
+cycles/tick : 12021 12089 11981 12098 12250 12202 12100 11951 11891 11985 11977 12160 12037 12022 12109 11989 12200 12136 12055 11997 12130 12152 11987 12045 11959 11958 12219 12185 11964 12103 12002 11926 11939 11929 12100 12107 12034 11953
+SUM arm=c0 axis=z label=SCRIPT_every plant=5 bits=141938 amps=608 fired_bad=0 norm=1.577e-14 cone=0 front=0 front_after=0 placed=38 nfire=59200 nex=59200 hf_block=191 hf_far=319 hf_end=574 f12_block=263 f12_far=647 f6_block=477 f6_far=-1 left=8.561319e-1 inside=1.719515e-10 beyond=1.190022e-8 half=783 secs=0.008
+rc=0 (card 65 C after)
+### c0 z script 45 6 p6 every 1 (card 65 C before)
+arm c0 axis z SCRIPT every theta 45 plant 6: placed 38 of 38; card 0.008 s
+G-D-BITS: 133359 of 486400 recorded weights and 608 of 1216 final amplitudes differ from the twin's replay (first at tick 177, cell 208)
+G-D-FIRED: 0 entries where the fired bit is not the decision; 59200 of 59200 exchanges fired (share 1.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.577e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 133359 weights and 608 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 319, the last cell at 574
+READ f12_block: card 2.970000e2; S-i -; S-ii -
+READ f12_far: card 6.870000e2; S-i -; S-ii -
+READ f6_block: card 5.170000e2; S-i -; S-ii -
+READ f6_far: card -1.000000e0; S-i -; S-ii -
+READ left: card 8.561319e-1; S-i -; S-ii -
+READ inside: card 3.216672e-11; S-i -; S-ii -
+READ beyond: card 2.545202e-9; S-i -; S-ii -
+READ half: card 7.810000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 1029 1037 1033 983 979 992 339 985 954 1580 949 976 1001 933 340 331 983 1009 347 356 975 346 1011 1354 967 1008 344 1273 332 984 1319 1298 961 1114
+wait 90th   L pt 1: - 332 342 352 1033 1040 1036 1371 1372 1377 1022 1359 1319 1704 1319 1357 1007 1537 341 1017 985 1012 1045 358 1353 1043 1015 1360 1340 1011 1038 1632 1005 1366 1690 1663 1332 1504
+fired       L pt 1: - 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800
+wait median R pt 1: 1115 1021 656 680 648 645 641 598 599 614 650 616 595 590 584 601 624 574 653 653 614 626 666 677 601 663 629 601 598 625 661 561 639 607 585 578 596 -
+wait 90th   R pt 1: 1499 1408 1052 682 664 662 644 600 602 617 652 618 597 593 971 993 1021 1317 655 656 630 643 669 679 603 666 646 604 602 644 664 563 642 610 588 581 601 -
+fired       R pt 1: 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+in-sector   : 392 793 793 778 762 746 730 714 698 682 666 650 634 618 602 586 570 554 538 522 506 490 474 458 442 426 410 394 378 362 346 330 314 298 282 266 250 121
+cycles/tick : 12020 12088 11981 12095 12249 12200 12099 11952 11893 11985 11973 11997 12035 12212 12221 11989 12199 12137 12056 11995 12130 12152 11987 12046 11959 11957 12217 12185 11961 12102 12003 11925 11942 11927 12100 12105 12036 11953
+SUM arm=c0 axis=z label=SCRIPT_every plant=6 bits=133359 amps=608 fired_bad=0 norm=1.577e-14 cone=0 front=0 front_after=0 placed=38 nfire=59200 nex=59200 hf_block=191 hf_far=319 hf_end=574 f12_block=297 f12_far=687 f6_block=517 f6_far=-1 left=8.561319e-1 inside=3.216672e-11 beyond=2.545202e-9 half=781 secs=0.008
+rc=0 (card 64 C after)
+### c0 z script 45 8 p8 every 1 (card 64 C before)
+arm c0 axis z SCRIPT every theta 45 plant 8: placed 38 of 38; card 0.008 s
+G-D-BITS: 123468 of 486400 recorded weights and 608 of 1216 final amplitudes differ from the twin's replay (first at tick 210, cell 239)
+G-D-FIRED: 1600 entries where the fired bit is not the decision; 57600 of 59200 exchanges fired (share 0.97297)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.688e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 575 ticks up to the arrival at the last cell (tick 574); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 0 weights and 0 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 319, the last cell at 574
+READ f12_block: card 2.990000e2; S-i -; S-ii -
+READ f12_far: card 6.890000e2; S-i -; S-ii -
+READ f6_block: card 5.210000e2; S-i -; S-ii -
+READ f6_far: card -1.000000e0; S-i -; S-ii -
+READ left: card 8.561319e-1; S-i -; S-ii -
+READ inside: card 1.104932e-11; S-i -; S-ii -
+READ beyond: card 1.441673e-9; S-i -; S-ii -
+READ half: card 7.810000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 351 1029 1037 1033 983 989 992 339 985 955 1329 949 976 1003 1290 340 331 983 1009 347 357 974 346 1011 1354 967 1007 344 1273 332 985 1319 1298 961 1114
+wait 90th   L pt 1: - 332 342 352 1032 1040 1036 1371 1372 1377 1022 1359 1319 1700 1320 1358 1007 1537 341 1017 985 1012 1046 368 1354 1044 1015 1360 1340 1011 1038 1631 1005 1366 1691 1662 1332 1504
+fired       L pt 1: - 800 800 800 800 800 800 800 800 800 800 800 800 800 800 0 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800
+wait median R pt 1: 1115 1021 656 680 648 645 641 598 599 613 649 616 595 590 584 601 624 573 652 653 614 626 666 677 601 663 629 601 598 625 661 561 638 608 585 578 596 -
+wait 90th   R pt 1: 1498 1408 1051 682 664 662 644 601 602 617 652 618 597 593 971 993 1021 1317 655 656 630 643 669 679 603 666 646 604 601 645 664 563 642 610 588 580 601 -
+fired       R pt 1: 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 0 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 -
+wait median L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+in-sector   : 392 793 793 778 762 746 730 714 698 682 666 650 634 618 602 0 570 554 538 522 506 490 474 458 442 426 410 394 378 362 346 330 314 298 282 266 250 121
+cycles/tick : 12020 12089 11981 12096 12249 12203 12099 11951 11911 11985 11974 11997 12037 12022 12132 11989 12200 12136 12056 11996 12129 12152 11987 12042 11958 11955 12218 12185 11965 12102 12002 11927 11940 11930 12102 12106 12036 11954
+SUM arm=c0 axis=z label=SCRIPT_every plant=8 bits=123468 amps=608 fired_bad=1600 norm=1.688e-14 cone=0 front=0 front_after=0 placed=38 nfire=57600 nex=59200 hf_block=191 hf_far=319 hf_end=574 f12_block=299 f12_far=689 f6_block=521 f6_far=-1 left=8.561319e-1 inside=1.104932e-11 beyond=1.441673e-9 half=781 secs=0.008
+rc=0 (card 65 C after)
+### s x script 45 5 p5s every 1 (card 65 C before)
+arm s axis x SCRIPT every theta 45 plant 5: placed 38 of 38; card 0.013 s
+G-D-BITS: 297476 of 486400 recorded weights and 1214 of 1216 final amplitudes differ from the twin's replay (first at tick 144, cell 177)
+G-D-FIRED: 0 entries where the fired bit is not the decision; 70400 of 70400 exchanges fired (share 1.00000)
+G-D-NORM: the replay's weight inside plus left through the ends is within 1.865e-14 of 1 at every tick
+G-D-CONE: weight beyond the reachable cell on the card: 0 entries
+G-D-FRONT: the card's hard front differs from SYNC's twin at 0 of 511 ticks up to the arrival at the last cell (tick 510); after it, at 0
+G-D-PLACED: 38 of 38; plant P9 (one entry cleared) reads 37
+G-D-SPEC (iii): the card against the referee: 297476 weights and 1214 final amplitudes differ
+hard front: reaches the block at tick 191, its far side at 255, the last cell at 510
+READ f12_block: card 2.610000e2; S-i -; S-ii -
+READ f12_far: card 6.830000e2; S-i -; S-ii -
+READ f6_block: card 4.770000e2; S-i -; S-ii -
+READ f6_far: card -1.000000e0; S-i -; S-ii -
+READ left: card 7.545701e-1; S-i -; S-ii -
+READ inside: card 3.753283e-13; S-i -; S-ii -
+READ beyond: card 8.199595e-10; S-i -; S-ii -
+READ half: card 7.790000e2; S-i -; S-ii -
+ticks        : 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+wait median L pt 1: - 330 340 350 335 344 342 333 326 328 338 319 310 317 314 325 335 308 339 331 983 1397 9895 9724 10065 9870 10013 10481 10299 9980 9834 10582 9902 10141 10573 10384 10241 10459
+wait 90th   L pt 1: - 332 342 352 337 346 344 335 328 330 340 320 311 318 315 327 337 309 341 1017 985 1402 10298 10139 10817 10286 10413 10872 10688 10754 10629 11299 10673 10902 11314 11115 10987 11243
+fired       L pt 1: - 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800
+wait median R pt 1: 10293 10284 9774 9741 10080 9869 10211 10105 10299 10239 9725 10526 10216 10656 1342 993 1020 1316 652 653 614 626 649 661 601 647 628 601 598 625 645 561 623 608 586 578 596 -
+wait 90th   R pt 1: 11063 11067 10570 10563 10894 10664 10999 10826 11041 10997 10504 10931 10606 11032 1712 1368 1023 1319 654 656 631 628 652 663 603 650 630 604 601 628 647 563 626 610 588 581 599 -
+fired       R pt 1: 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 800 -
+wait median L pt 2: - - - - - - - - - - - - - - - 325 335 308 340 331 983 728 - - - - - - - - - - - - - - - -
+wait 90th   L pt 2: - - - - - - - - - - - - - - - 327 337 309 341 1017 985 1116 - - - - - - - - - - - - - - - -
+fired       L pt 2: - - - - - - - - - - - - - - - 800 800 800 800 800 800 800 - - - - - - - - - - - - - - - -
+wait median R pt 2: - - - - - - - - - - - - - - 1076 993 1020 1317 653 654 615 - - - - - - - - - - - - - - - - -
+wait 90th   R pt 2: - - - - - - - - - - - - - - 1446 1368 1023 1320 655 656 631 - - - - - - - - - - - - - - - - -
+fired       R pt 2: - - - - - - - - - - - - - - 800 800 800 800 800 800 800 - - - - - - - - - - - - - - - - -
+in-sector   : 592 1201 1217 1218 1218 1218 1218 1218 1218 1218 1218 1218 1218 1218 1813 2390 2358 2326 2294 2262 2230 1652 1075 1043 1011 979 947 915 883 851 819 787 755 723 691 659 627 305
+cycles/tick : 21135 21253 21007 21065 21192 20944 21162 20967 21078 21113 20961 21288 21175 21223 20978 20989 21048 21267 21125 21011 21260 21153 21139 21024 20962 21088 21130 21218 21190 20989 21099 21131 21120 20995 21255 21099 21215 21232
+SUM arm=s axis=x label=SCRIPT_every plant=5 bits=297476 amps=1214 fired_bad=0 norm=1.865e-14 cone=0 front=0 front_after=0 placed=38 nfire=70400 nex=70400 hf_block=191 hf_far=255 hf_end=510 f12_block=261 f12_far=683 f6_block=477 f6_far=-1 left=7.545701e-1 inside=3.753283e-13 beyond=8.199595e-10 half=779 secs=0.013
+rc=0 (card 65 C after)
+GPU_RUN mode bit attempt 1: rc 0, samples 46, max temperature 65 C, thermal/power throttle flags during the run 0x24
+grace-sched: 112422-7ee28b done: rc 0, 10 s, need 0.06 GB (memory.peak 0.11, estimate 6)

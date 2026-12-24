@@ -1,0 +1,40 @@
+phase gates; node v26.3.0; POOL 3
+3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd  /Users/macmini/CIRISHolon-wt/carrier1-run/conformance/unify/kept_read1/kernel/fork.wasm
+410c2a81832b49ef716c0fb58add215638844825944e27db0d30f40fac8b946e  /Users/macmini/CIRISHolon-wt/carrier1-run/conformance/unify/kept_read1/kernel/plant_read.wasm
+77130890a2b0939ade8e6cd510c29993e98860010adbe0fed526910fc4d99c66  /Users/macmini/CIRISHolon-wt/carrier1-run/conformance/unify/hand_carrier1_runs/read1/hc1.mjs
+5366db066bb9a693f9c518434819e5fac0e583043be276f9bb9d6327aa15a375  /Users/macmini/CIRISHolon-wt/carrier1-run-target/release/examples/kr1ref
+  L 12 k 5.759587 0.000000 5.235988: fork bit-equal; plant differs
+  L 12 k 1.570796 4.712389 2.617994: fork bit-equal; plant differs
+  L 12 k 2.094395 4.712389 0.523599: fork bit-equal; plant differs
+  L 16 k 0.000000 1.963495 2.748894: fork bit-equal; plant differs
+  L 16 k 5.890486 3.534292 2.748894: fork bit-equal; plant differs
+  L 16 k 2.356194 5.105088 0.392699: fork bit-equal; plant differs
+  function bodies: certified 363, fork 366; the first 363 byte-equal
+G-FORK GREEN; plant CONVICTED
+  block (0.0000, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (0.7854, 0.0000): 32 of 32 bit-equal; plant differs at 31
+  block (1.5708, 1.5708): 32 of 32 bit-equal; plant differs at 31
+G-REF GREEN; plant CONVICTED
+G-FORK: fork.wasm 3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd; KEPT-READ-1's 3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd; plant_read.wasm 410c2a81832b49ef716c0fb58add215638844825944e27db0d30f40fac8b946e
+G-FORK GREEN; plant CONVICTED
+G-TURN: 32 drawn densities, sxr_turn and sxr_mixb against kr1ref: bit-equal on every word
+G-TURN GREEN; plant CONVICTED
+G-HOP: largest word difference, five hops' product against the frame block (2 blocks x 3 frames x 32 modes) 0.000e+0 against 8.882e-15; plant (hops 0 and 1 swapped, third pair, m = 2) 2.500e-1
+G-HOP GREEN; plant CONVICTED
+G-SERIES-H, fresh schedule at lambda* 0.946455 (theta_h 0.758613, c [3fe739adf019c0f6], s [3fe60367021bc685]): 2 beats, F kernel 0.871367564336714 0.772522125699566; referee bit-equal; plant (each frame's five reads at its start) 0.886724171514674 0.794721518333642
+G-SERIES-H GREEN; plant CONVICTED
+G-PLACE-H: (F) 0 1 1 2 2 3 3 3 3 4 4 4 6 6 6 6 7 7 8 8 9 9 9 9 10 10 10 12 12 12; (H) 0 0 0 0 0 2 2 2 2 2 4 4 4 4 4 6 6 6 6 6 8 8 8 8 8 10 10 10 10 10
+G-PLACE-H GREEN; plant CONVICTED
+G-RESET-F at lambda* 0.946455, place 6: 30 fresh reads against the closed form (off-plane block kept, plane-off coherence times (1 - lambda/2)^15 = 6.673389e-5, the plane's s_n coherence times (1 - lambda)^30 = 7.270557e-39): max word difference 5.551e-16 against 4.330e-13; plant (the reader kept across the beat) 4.348e-3
+G-RESET-F GREEN; plant CONVICTED
+G-REPLAY-K1: Delta 1.594597168e-4 [3f24e6948982e840] against +1.594597168e-4 [3f24e6948982e840]; plant (theta = pi/6) -2.150872850e-3
+G-REPLAY-K1 GREEN; plant CONVICTED
+G-REPLAY-H1: M3H Delta 1.124973672e-3 [3f526e7b485532ea] against +1.124973672e-3 [3f526e7b485532ea]; plant (theta_h = pi/30) -8.700719424e-4 [bf4c82b144d717b0]
+G-REPLAY-H1 GREEN; plant CONVICTED
+G-MODE: largest eigen residual 1.388e-16 against 1.421e-14; plant 2.041e-1
+G-MODE GREEN; plant CONVICTED
+G-RANGE-F at lambda 0.946455 (theta_h 0.758613): T 171 (the last beat with F >= 0.25 on both C1 members: 171); C1's F at beats T and T + 1: k1 = +pi/8 0.938534 0.938534, k1 = -pi/8 0.264706 0.264706; window 22 to 171, c_T 1.930086
+  least F over beats 1..171: third_plus 0.249302, third_minus 0.257419, first_plus 0.938477, first_minus 0.264702
+  plant (T doubled, 342, pre-check): least F over beats 1..342: third_plus 0.249302, third_minus 0.257419, first_plus 0.938477, first_minus 0.264702; fires
+G-RANGE-F RED; plant CONVICTED
+BRANCH: NOT-READ (gate frange_0.946455, rc 1)

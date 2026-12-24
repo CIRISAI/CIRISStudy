@@ -1,0 +1,31 @@
+=== the frame (32 modes per axis), speeds in cells per frame, light = 1
+  period |  modes | on a cone | at rest | |v_1| min..max      | |v_2| min..max      | |v_3| min..max      | |v| min..max
+    none |  26560 |         0 |       0 | 0.000000..0.980048 | 0.000000..0.980048 | 0.000000..0.980048 | 0.064657..0.990253
+       1 |      4 |         4 |       0 |       (cone only)   |       (cone only)   |       (cone only)   |       (cone only)  
+       2 |      4 |         4 |       0 |       (cone only)   |       (cone only)   |       (cone only)   |       (cone only)  
+       3 |     48 |         0 |       0 | 0.000000..0.577350 | 0.000000..0.577350 | 0.000000..0.577350 | 0.816497..0.816497
+       4 |   5768 |         0 |     368 | 0.000000..1.000000 | 0.000000..1.000000 | 0.000000..1.000000 | 0.000000..1.000000
+       6 |     48 |         0 |       0 | 0.000000..0.577350 | 0.000000..0.577350 | 0.000000..0.577350 | 0.816497..0.816497
+       8 |     48 |         0 |       0 | 0.000000..1.000000 | 0.000000..1.000000 | 0.000000..1.000000 | 1.000000..1.000000
+      16 |     96 |         0 |       0 | 0.000000..1.000000 | 0.000000..1.000000 | 0.000000..1.000000 | 1.000000..1.000000
+      32 |    192 |         0 |       0 | 0.000000..1.000000 | 0.000000..1.000000 | 0.000000..1.000000 | 1.000000..1.000000
+  largest |v_a| over all modes: 1.000000000 at m = [0, 18, 0], axis 2 (v = -1.000000000)
+=== beat P (32 modes per axis), speeds in cells per frame, light = 1
+  period |  modes | on a cone | at rest | |v_1| min..max      | |v_2| min..max      | |v_3| min..max      | |v| min..max
+    none |  31216 |         0 |       0 | 0.000025..0.971465 | 0.000025..0.971465 | 0.000025..0.971465 | 0.027054..0.990027
+       1 |      8 |         8 |       0 |       (cone only)   |       (cone only)   |       (cone only)   |       (cone only)  
+       2 |      8 |         8 |       0 |       (cone only)   |       (cone only)   |       (cone only)   |       (cone only)  
+       3 |     72 |         0 |       0 | 0.175940..0.433013 | 0.175940..0.433013 | 0.175940..0.433013 | 0.324082..0.511443
+       4 |    720 |         0 |       0 | 0.000000..1.000000 | 0.000000..1.000000 | 0.000000..1.000000 | 0.255122..1.000000
+       6 |     72 |         0 |       0 | 0.016510..0.560841 | 0.016510..0.560841 | 0.016510..0.560841 | 0.272666..0.623391
+       8 |     96 |         0 |       0 | 0.000000..1.000000 | 0.000000..1.000000 | 0.000000..1.000000 | 0.333333..1.000000
+      16 |    192 |         0 |       0 | 0.000000..1.000000 | 0.000000..1.000000 | 0.000000..1.000000 | 0.333333..1.000000
+      32 |    384 |         0 |       0 | 0.000000..1.000000 | 0.000000..1.000000 | 0.000000..1.000000 | 0.333333..1.000000
+  largest |v_a| over all modes: 1.000000000 at m = [0, 0, 24], axis 3 (v = +1.000000000)
+=== G1 period counts equal MASS-PERIOD-1's: frame true, beat P true
+=== G2 central difference against the closed form, worst: 4.859e-10  (holds)
+=== P1 no |v_a| above 1 + 1e-6: frame 1.000000000 (holds), beat P 1.000000000 (holds)
+=== P2 the frame's modes at rest: 368, of which not period 4: 0  (holds)
+=== P3 the frame's (mode, axis) pairs at light's speed: 360, of which with another momentum off 0 and pi: 0  (holds)
+    beat P's modes at rest: 0, of which not period 4: 0
+=== plant: beat P's largest |v_a| undivided: 3.000000001  (P1 fails: caught)

@@ -1,0 +1,50 @@
+I1	lake env lean CIRISHolon/ConeQuant.lean exit	0
+I2	statement_check class	SAME
+I3	audit exit (35 assert_standard_axioms, assert_not_uses)	0
+audit sweep	5626
+walk	CIRISHolon.ConeQuant.cross_gives_cone_again does not reach CIRISHolon.ContactEndToEnd.cone_iff_cross (26 CIRISHolon declarations walked)
+walk	CIRISHolon.ConeQuant.cross_gives_cone_again does not reach CIRISHolon.ContactEndToEnd.contact_end_to_end (26 CIRISHolon declarations walked)
+walk	CIRISHolon.ConeQuant.cone_within does not reach CIRISHolon.ContactEndToEnd.cone_iff_cross (13 CIRISHolon declarations walked)
+walk	CIRISHolon.ConeQuant.cone_within does not reach CIRISHolon.ContactEndToEnd.contact_end_to_end (13 CIRISHolon declarations walked)
+source grep cone_iff_cross|contact_end_to_end	0
+I4 theorem cone_within_staked_false in file	no
+read S seed 1	0
+read S seed 2	0
+read S seed 3	0
+read S total	0
+MAIN	3.2	cone_within	in_file	pinned
+ZERO	3.3	within_zero_iff	in_file	pinned
+ZERO	3.3	quad_eq_cyclicQuad	in_file	pinned
+ZERO	3.3	cross_gives_cone_again	in_file	pinned
+JOINT	J1	lone_cross_free	in_file	pinned
+JOINT	J2	pair_common_iff	in_file	pinned
+JOINT	J3	own_pair_cross_zero	in_file	pinned
+JOINT	J4	fixed_pair_constrains	in_file	pinned
+JOINT	J5	pair_within	in_file	pinned
+JOINT	J6	pair_within_free	in_file	pinned
+JOINT	J7	pair_least_eps_lower	in_file	pinned
+JOINT	J8	pair_least_eps_attained	in_file	pinned
+JOINT	J9	cross_pair_shift	in_file	pinned
+JOINT	J10	slow_member	in_file	pinned
+JOINT	J11	lone_pass_joint_fail	in_file	pinned
+NEED	N1	need_cross	in_file	pinned
+NEED	N2	need_axis	in_file	pinned
+NEED	N3	need_symm	in_file	pinned
+NEED	N4	need_cyc	in_file	pinned
+NEED	N5	need_refl	in_file	pinned
+NEED	proof without cross	cone_without_cross	absent
+NEED	proof without axis	cone_without_axis	absent
+NEED	proof without symm	cone_without_symm	absent
+NEED	proof without cyc	cone_without_cyc	absent
+NEED	proof without refl	cone_without_refl	absent
+TIGHT	eps	tight_eps	in_file	pinned	ratio 1
+TIGHT	da	tight_da	in_file	pinned	ratio 1
+TIGHT	dc	tight_dc	in_file	pinned	ratio 1
+TIGHT	ds	tight_ds	in_file	pinned	ratio 1
+TIGHT	dr	tight_dr	in_file	pinned	ratio 7/10
+TIGHT	mix	tight_mix	in_file	pinned	ratio 1
+TIGHT	dr upper side	dr_term_sharp	in_file	pinned	8 b^2 <= dr^2
+gate	halved_bound_false	in_file	pinned
+gate	doubled_g_false	in_file	printed (G7, not in the 35)
+gate	work_all_positive	in_file	pinned
+gate	work_two_members	in_file	pinned

@@ -1,0 +1,15 @@
+grace-sched: 210343-53c1c1 queued: holon:ONE-READ g0, peak 2 GB (declared), cap 3.5 GB, low
+grace-sched: 210343-53c1c1 running (cap 3.5 GB, KSM merge on): /home/emoore/CIRISHolon/.claude/target-oneread/release/examples/one_read1 g0
+=== G0 (i): bloch(n, e) against read_matrix(n, e), 10^4 random (n, e), e in (0, 1)
+  worst |bloch - read_matrix| 5.690e-16 (bar 1e-15)
+=== G0 (ii): this crate's inline copies against the shared path, 10^3 random states each
+  read_vec: worst 4.441e-16 (bar 1e-15)
+  persists: worst 2.220e-16; predict_persists: worst 2.665e-15 (bar 1e-15)
+  held_charge's p_one_mode, p_seq_one, p_comb_one call read_vec (text): true
+=== G0 (iii): MOVING-READ-1's channel (a) on the plane against kraus(P_on s_n, 2 exp(-h) - 1); Channel::Global against kraus(I (x) s_n, exp(-h))
+  Channel::A against kraus(P_on s_n, 2 e^-h - 1): worst 8.327e-17 (bar 1e-15); Channel::Global against kraus(I (x) s_n, e^-h): worst 5.551e-17 (reported)
+GATE G0 (i): PASS
+GATE G0 (ii) [this crate's copies]: RED
+GATE G0 (iii): PASS
+REFEREE GATES (g0): RED
+grace-sched: 210343-53c1c1 done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 2)

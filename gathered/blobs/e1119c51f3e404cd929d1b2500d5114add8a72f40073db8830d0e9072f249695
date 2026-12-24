@@ -1,0 +1,42 @@
+--- n = 1 symmetric walk vs banked (Tr_peak/Tr0) ---
+K=    10 p=0.50 banked 2.7336 kp 1.407 | n=1 2.9300 kp 298.538 err +7.2% mono=True | defect peak kappa 0.318 (max 0.562) FAIL
+K=    30 p=0.50 banked 2.8142 kp 0.630 | n=1 3.9221 kp 473.151 err +39.4% mono=True | defect peak kappa 0.304 (max 0.692) FAIL
+K=   100 p=0.50 banked 2.9391 kp 0.415 | n=1 4.3297 kp 668.344 err +47.3% mono=True | defect peak kappa 0.157 (max 0.705) FAIL
+K=   300 p=0.50 banked 3.0731 kp 0.319 | n=1 5.6923 kp 841.395 err +85.2% mono=True | defect peak kappa 0.149 (max 0.881) FAIL
+K=  1000 p=0.50 banked 3.2298 kp 0.258 | n=1 7.4188 kp 944.061 err +129.7% mono=True | defect peak kappa 0.962 (max 1.118) FAIL
+K=    10 p=0.30 banked 2.7415 kp 2.344 | n=1 2.7240 kp 266.073 err -0.6% mono=True | defect peak kappa 0.335 (max 0.504) FAIL
+K=    30 p=0.30 banked 2.8477 kp 0.835 | n=1 3.8564 kp 668.344 err +35.4% mono=True | defect peak kappa 0.415 (max 0.704) FAIL
+K=   100 p=0.30 banked 2.9658 kp 0.521 | n=1 4.4580 kp 595.662 err +50.3% mono=True | defect peak kappa 0.487 (max 0.753) FAIL
+K=   300 p=0.30 banked 3.0955 kp 0.394 | n=1 6.1772 kp 944.061 err +99.6% mono=True | defect peak kappa 0.848 (max 1.043) FAIL
+K=  1000 p=0.30 banked 3.2482 kp 0.313 | n=1 8.3303 kp 1059.254 err +156.5% mono=True | defect peak kappa 1.298 (max 1.467) FAIL
+K=    10 p=0.15 banked 2.7195 kp 10000.000 | n=1 2.1819 kp 334.965 err -19.8% mono=True | defect peak kappa 0.366 (max 0.350) FAIL
+K=    30 p=0.15 banked 2.9644 kp 2.121 | n=1 3.3066 kp 421.697 err +11.5% mono=True | defect peak kappa 0.554 (max 0.623) FAIL
+K=   100 p=0.15 banked 3.0646 kp 1.030 | n=1 4.1224 kp 749.894 err +34.5% mono=True | defect peak kappa 0.674 (max 0.778) FAIL
+K=   300 p=0.15 banked 3.1767 kp 0.728 | n=1 6.2421 kp 841.395 err +96.5% mono=True | defect peak kappa 1.186 (max 1.248) FAIL
+K=  1000 p=0.15 banked 3.3160 kp 0.558 | n=1 8.8835 kp 944.061 err +167.9% mono=True | defect peak kappa 1.656 (max 1.911) FAIL
+rule 1 (peak/Tr0 within 5%): False | rule 2 (monotone): True | rule 3 (kappa within 1.5): False | PASS = False
+prediction (i): defect-peak kappa / banked kappa_peak in [0.14, 4.15]; within factor 2 on 3 of 14
+p-independence K=10: v2 [2.93  2.724 2.182] spread 28.6% | banked spread 0.8%
+p-independence K=30: v2 [3.922 3.856 3.307] spread 16.7% | banked spread 5.2%
+p-independence K=100: v2 [4.33  4.458 4.122] spread 7.8% | banked spread 4.2%
+p-independence K=300: v2 [5.692 6.177 6.242] spread 9.1% | banked spread 3.3%
+p-independence K=1000: v2 [7.419 8.33  8.883] spread 17.8% | banked spread 2.6%
+phase shift by half a tick: max |change| in Tr_peak/Tr0 = 26.3%
+ladder K=100 p=0.30 n=  1 ticks   10  peak/Tr0 4.4580 kp 595.662 | max err over banked grid /Tr0: sym 2.22e+00 RE 2.22e+00 ER 2.22e+00 | defect 7.56e-01
+ladder K=100 p=0.30 n=  2 ticks   19  peak/Tr0 4.0749 kp 1333.521 | max err over banked grid /Tr0: sym 1.83e+00 RE 1.83e+00 ER 1.83e+00 | defect 3.99e-01
+ladder K=100 p=0.30 n=  4 ticks   36  peak/Tr0 3.0884 kp 0.725 | max err over banked grid /Tr0: sym 6.71e-01 RE 6.71e-01 ER 6.71e-01 | defect 1.97e-01
+ladder K=100 p=0.30 n=  8 ticks   70  peak/Tr0 2.9930 kp 0.562 | max err over banked grid /Tr0: sym 2.09e-01 RE 2.09e-01 ER 2.09e-01 | defect 9.85e-02
+ladder K=100 p=0.30 n= 16 ticks  140  peak/Tr0 2.9692 kp 0.530 | max err over banked grid /Tr0: sym 8.16e-02 RE 8.16e-02 ER 8.16e-02 | defect 4.93e-02
+ladder K=100 p=0.30 n= 32 ticks  280  peak/Tr0 2.9628 kp 0.522 | max err over banked grid /Tr0: sym 3.96e-02 RE 3.96e-02 ER 3.96e-02 | defect 2.47e-02
+ladder K=100 p=0.30 n= 64 ticks  558  peak/Tr0 2.9611 kp 0.520 | max err over banked grid /Tr0: sym 2.25e-02 RE 2.25e-02 ER 2.25e-02 | defect 1.23e-02
+ladder K=100 p=0.30 n=128 ticks 1115  peak/Tr0 2.9607 kp 0.519 | max err over banked grid /Tr0: sym 1.47e-02 RE 1.47e-02 ER 1.47e-02 | defect 6.17e-03
+ladder K=1000 p=0.15 n=  1 ticks   10  peak/Tr0 8.8835 kp 944.061 | max err over banked grid /Tr0: sym 6.69e+00 RE 6.69e+00 ER 6.69e+00 | defect 1.92e+00
+ladder K=1000 p=0.15 n=  2 ticks   19  peak/Tr0 7.4441 kp 2113.489 | max err over banked grid /Tr0: sym 5.24e+00 RE 5.24e+00 ER 5.24e+00 | defect 6.09e-01
+ladder K=1000 p=0.15 n=  4 ticks   36  peak/Tr0 4.4773 kp 3349.654 | max err over banked grid /Tr0: sym 2.26e+00 RE 2.26e+00 ER 2.26e+00 | defect 2.47e-01
+ladder K=1000 p=0.15 n=  8 ticks   70  peak/Tr0 3.4739 kp 0.713 | max err over banked grid /Tr0: sym 6.24e-01 RE 6.24e-01 ER 6.26e-01 | defect 1.19e-01
+ladder K=1000 p=0.15 n= 16 ticks  140  peak/Tr0 3.3800 kp 0.604 | max err over banked grid /Tr0: sym 2.10e-01 RE 1.93e-01 ER 2.30e-01 | defect 5.96e-02
+ladder K=1000 p=0.15 n= 32 ticks  280  peak/Tr0 3.3506 kp 0.574 | max err over banked grid /Tr0: sym 8.89e-02 RE 7.78e-02 ER 1.01e-01 | defect 2.98e-02
+ladder K=1000 p=0.15 n= 64 ticks  558  peak/Tr0 3.3409 kp 0.564 | max err over banked grid /Tr0: sym 5.22e-02 RE 4.72e-02 ER 5.76e-02 | defect 1.49e-02
+ladder K=1000 p=0.15 n=128 ticks 1115  peak/Tr0 3.3378 kp 0.560 | max err over banked grid /Tr0: sym 4.43e-02 RE 4.40e-02 ER 4.58e-02 | defect 7.46e-03
+frame uniform_dz1: max |err| in Tr_peak/Tr0 = 11.7%, kappa ratio range 1.00-17.72
+frame one_per_washout_efold: max |err| in Tr_peak/Tr0 = 3.2%, kappa ratio range 0.99-1.47

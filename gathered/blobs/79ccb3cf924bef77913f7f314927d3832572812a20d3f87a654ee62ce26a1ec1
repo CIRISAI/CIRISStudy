@@ -1,0 +1,80 @@
+# 2026-12-19 04:55:04 -0600 plants.sh PD1 PD2 PD3 PD4 PD5 PD6; frozen file sha256 621cb8322386951c74f6334bae270aa7354cea801ce96c94778a45a8fdc984e3; Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+## PD1: defining line matched 1 time(s); lines changed 1
+##   105c105
+##   <   6 * (s.2.2.2.toNat : ℤ) + 2 * ((s.1.toNat + s.2.1.toNat + s.2.2.1.toNat : ℕ) : ℤ) - 6
+##   ---
+##   >   6 * (s.2.2.2.toNat : ℤ) + 2 * ((s.1.toNat + s.2.1.toNat + s.2.2.1.toNat : ℕ) : ℤ) - 4
+##   probe lines appended (amendment 1 (b)): 3
+## PD1: exit 1, wall 201 s, positioned errors 5, unpositioned message lines 0
+##   error at line 830 in readQ6_is_code_charge: tactic 'decide' proved that the proposition
+##   error at line 879 in map96_per_state_axis_orders: tactic 'decide' proved that the proposition
+##   error at line 889 in orbit_six_of_96: tactic 'decide' proved that the proposition
+##   error at line 898 in whole_sum_96: tactic 'decide' proved that the proposition
+##   error at line 933 in owed_orbit_weighted: unsolved goals
+##   must break SO10ForcedOwed.readQ6_is_code_charge: BROKE (a) error in it
+##   must break SO10ForcedOwed.map96_per_state_axis_orders: BROKE (a) error in it
+##   must break SO10ForcedOwed.orbit_six_of_96: BROKE (a) error in it
+PD1: CONVICTED (5 positioned errors; 3 of 3 must-break theorems broke)
+## PD2: defining line matched 1 time(s); lines changed 1
+##   554c554
+##   <   decide (Allowed (p.1, p.2.1, p.2.2.1, p.2.2.2, true))
+##   ---
+##   >   p.1
+##   probe lines appended (amendment 1 (b)): 3
+## PD2: exit 1, wall 205 s, positioned errors 3, unpositioned message lines 0
+##   error at line 561 in parityBit_eq_forcedBit: tactic 'decide' proved that the proposition
+##   error at line 816 in ident_in_parity_class: tactic 'decide' proved that the proposition
+##   error at line 860 in charge_level_parity: tactic 'decide' proved that the proposition
+##   must break SO10ForcedOwed.parityBit_eq_forcedBit: BROKE (a) error in it
+##   must break SO10ForcedOwed.ident_in_parity_class: BROKE (a) error in it
+##   must break SO10ForcedOwed.charge_level_parity: BROKE (a) error in it
+PD2: CONVICTED (3 positioned errors; 3 of 3 must-break theorems broke)
+## PD3: defining line matched 1 time(s); lines changed 1
+##   795c795
+##   <   (xor (n (x.1 0)) (x.2.1 0), xor (n (x.1 1)) (x.2.1 1), xor (n (x.1 2)) (x.2.1 2), xor s.2.2.2 x.2.2)
+##   ---
+##   >   (xor (n (x.1 0)) (x.2.1 0), xor (n (x.1 1)) (x.2.1 1), xor (n (x.1 2)) (x.2.1 2), xor s.1 x.2.2)
+##   probe lines appended (amendment 1 (b)): 1
+## PD3: exit 1, wall 207 s, positioned errors 3, unpositioned message lines 0
+##   error at line 805 in identUnprefix_left: tactic 'decide' proved that the proposition
+##   error at line 816 in ident_in_parity_class: tactic 'decide' proved that the proposition
+##   error at line 879 in map96_per_state_axis_orders: tactic 'decide' proved that the proposition
+##   must break SO10ForcedOwed.identPrefix_injective: BROKE (b) 'CIRISHolon.SO10ForcedOwed.identPrefix_injective' depends on axioms: [propext, sorryAx, Quot.sound]
+PD3: CONVICTED (3 positioned errors; 1 of 1 must-break theorems broke)
+## PD4: defining line matched 1 time(s); lines changed 1
+##   153c153
+##   < def isChiral (a : Acc) : Bool := a.cen != a.neg
+##   ---
+##   > def isChiral (a : Acc) : Bool := true
+##   probe lines appended (amendment 1 (b)): 2
+## PD4: exit 1, wall 189 s, positioned errors 0, unpositioned message lines 2
+##   unpositioned: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+##   unpositioned: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+##   truncation (c) for SO10ForcedDraft.count_af_chiral: block lines 218-220; c1 (lines 1-217) exit 0 errors 0; c2 (lines 1-220) exit 1 errors 0 unpositioned 2
+##   must break SO10ForcedDraft.count_af_chiral: BROKE (c) the stop is in it
+##   truncation (c) for SO10ForcedOwed.lone_word_not_afc: block lines 1037-1038; c1 (lines 1-1036) exit 1 errors 0; c2 (lines 1-1038) exit 1 errors 0 unpositioned 2
+##   must break SO10ForcedOwed.lone_word_not_afc: not reached (c1 unclean)
+PD4: CONVICTED (0 positioned errors; 1 of 2 must-break theorems broke)
+## PD5: defining line matched 1 time(s); lines changed 1
+##   1017c1017
+##   < def plant2 : Multiset (ℤ × ℤ) := qnList (fA.set 1 true)
+##   ---
+##   > def plant2 : Multiset (ℤ × ℤ) := qnList (fA.set 1 false)
+##   probe lines appended (amendment 1 (b)): 1
+## PD5: exit 1, wall 229 s, positioned errors 2, unpositioned message lines 0
+##   error at line 1033 in plant2_no_afc: tactic 'decide' proved that the proposition
+##   error at line 1032 in plant2_no_afc: unsolved goals
+##   must break SO10ForcedOwed.plant2_no_afc: BROKE (a) error in it
+PD5: CONVICTED (2 positioned errors; 1 of 1 must-break theorems broke)
+## PD6: defining line matched 1 time(s); lines changed 1
+##   998c998
+##   <   a 0 * sg w.1 + a 1 * sg w.2.1 + a 2 * sg w.2.2.1 + a 3 * sg w.2.2.2.1 + a 4 * sg w.2.2.2.2
+##   ---
+##   >   a 0 * sg w.1 + a 1 * sg w.2.1 + a 2 * sg w.2.2.1 + a 3 * sg w.2.2.2.1 + - a 4 * sg w.2.2.2.2
+##   probe lines appended (amendment 1 (b)): 1
+## PD6: exit 1, wall 219 s, positioned errors 1, unpositioned message lines 0
+##   error at line 1001 in hyper12_is_weight: tactic 'decide' proved that the proposition
+##   must break SO10ForcedOwed.hyper12_is_weight: BROKE (a) error in it
+PD6: CONVICTED (1 positioned errors; 1 of 1 must-break theorems broke)
+# convicted 6, not convicted or not run 0
+G3: GREEN (every plant convicted)

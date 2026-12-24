@@ -1,0 +1,146 @@
+=== the table (one common parameter set: H0 = 67.4, Omega_Lambda = 0.685, PDG 2024 inputs at M_Z, tan beta 50, DR-bar, two loops)
+--- row 1
+    check 1 3 / N^2, cell^-2                       2.84972253e-122 -> 2.84972300e-122 (published 2.84972300e-122, 7 digits): holds
+row  1: Dark energy never changes: w = -1, Lambda = 3 / N^2
+    value: w = -1 (by construction); Lambda = 2.849723e-122 per cell squared; N = 1.026028e61
+    inputs: H0 = 67.4, Omega_Lambda = 0.685 (conformance/omega/FRAME_SUMMARY.txt)
+    measurement uncertainty (propagated, linear): Planck 2018 (SOURCES1.md) H0 +-0.80 %, Omega_Lambda +-1.07 %, independent: Lambda goes as H0^2 Omega_Lambda, 1.93 %; Planck's two are positively correlated (about 0.9), not applied
+    model uncertainty: none: w = -1 is the frame's statement, not a fitted value
+    measured: DESI DR3 and Euclid w: to be opened
+--- row 2
+    check 2 final Hubble rate H0 sqrt(Omega_L)     5.57834259e1 -> 5.57800000e1 (published 5.57800000e1, 4 digits): holds
+    check 2 time to 0.81, Gyr                      3.40752374e0 -> 3.41000000e0 (published 3.41000000e0, 3 digits): holds
+    check 2 time to 0.98, Gyr                      1.71315506e1 -> 1.71300000e1 (published 1.71300000e1, 4 digits): holds
+    check 2 share today (instrument check, an identity) 6.85000000e-1 -> 6.85000000e-1 (published 6.85000000e-1, 3 digits): holds
+row  2: Dark energy's share follows one curve
+    value: share today 0.685; 0.81 in 3.408 Gyr; 0.98 in 17.132 Gyr; final H = 55.7834 km/s/Mpc
+    inputs: H0 = 67.4, Omega_Lambda = 0.685 (FRAME_SUMMARY.txt); n/N = tanh(3t/2N)
+    measurement uncertainty (propagated, linear): final H = H0 sqrt(Omega_Lambda): 0.96 % (Planck 2018, SOURCES1.md; H0 0.80 %, Omega_Lambda 1.07 % through the square root, independent; correlation not applied); the times to 0.81 and 0.98 follow N: to be opened
+    model uncertainty: none stated in a record (the curve is the flat matter-plus-constant expansion); to be opened
+    measured: supersample and galaxy-survey H0 and Omega_Lambda: to be opened
+--- row 3
+    check 3 lightest mass, meV                     2.24035693e0 -> 2.24000000e0 (published 2.24000000e0, 3 digits): holds
+    check 3 m2, meV                                8.93975387e0 -> 8.94000000e0 (published 8.94000000e0, 3 digits): holds
+    check 3 m3, meV                                5.01798685e1 -> 5.01800000e1 (published 5.01800000e1, 4 digits): holds
+    check 3 sum NO, meV                            6.13599793e1 -> 6.13600000e1 (published 6.13600000e1, 4 digits): holds
+    check 3 sum IO, meV                            1.01264115e2 -> 1.01260000e2 (published 1.01260000e2, 5 digits): holds
+    plant P-ml: lightest mass 20 meV gives a normal-ordering sum 95.764 meV against 61.36: caught
+row  3: Neutrinos in the normal order, and light
+    value: masses 2.24, 8.94, 50.18 meV; sum 61.36 meV; inverted-order sum 101.26 meV
+    inputs: N_meas (FRAME_SUMMARY.txt) through m = M_Pl (3/8pi)^(1/4)/sqrt(N); NuFIT 6.0 dm21 = 7.49e-5, dm31 = 2.513e-3, |dm32| = 2.484e-3 eV^2 (FRAME_JOIN1_STAKE.md R2)
+    measurement uncertainty (propagated, linear): N_meas through H0 and Omega_Lambda (Planck 2018, independent): m_light 0.48 %; NuFIT 6.0 (SOURCES1.md: dm21 +-0.19e-5, dm31 +0.021/-0.019e-3, inverted |dm32| +-0.020e-3): normal sum +-0.226 meV (N_meas 0.014, dm21 0.106, dm31 0.199), inverted sum +-0.404 meV; NuFIT 6.1 centres (7.537e-5, 2.511e-3, 2.483e-3) shift the sums to 61.37 and 101.24 meV
+    model uncertainty: the ordering: 61.36 meV (normal) against 101.26 meV (inverted)
+    measured: sum < 64.2 meV (95 %, LambdaCDM, DESI DR2 BAO + CMB, arXiv:2503.14738; FRAME_JOIN1_STAKE.md J2); 163 meV in w0waCDM
+--- rows 4, 5, 7 (RUNNING1: PDG24 inputs, +- the stated uncertainties)
+    check 4 partner scale at M_U = 1.85e16         5.22053415e2 -> 5.22000000e2 (published 5.22000000e2, 3 digits): holds
+    check 4 partner scale at M_U = 1.25e16         1.72388132e3 -> 1.72400000e3 (published 1.72400000e3, 4 digits): holds
+row  4: Partner particles between 0.5 and 1.7 TeV
+    value: 522.1 to 1723.9 GeV
+    inputs: alpha_em^-1 = 127.951, sin^2 theta_W = 0.23122, alpha_s = 0.1179 (units.rs, PDG 2024); tan beta 50; epoch 1.25e16 to 1.85e16 GeV (units.rs EPOCH_GEV)
+    measurement uncertainty (propagated, linear): lower edge a factor 1.02991 (ln-width parts alpha_em 7.06e-3, sin^2 2.83e-2, alpha_s 3.95e-3); upper edge a factor 1.03016 (alpha_em 7.14e-3, sin^2 2.86e-2, alpha_s 3.54e-3); inputs independent, PDG correlations to be opened; up/down symmetric in ln: holds holds
+    model uncertainty: tan beta 45 to 55 moves the lower edge 540.7 to 490.5 GeV and the upper edge 1795.5 to 1594.1 GeV; the epoch's own range is the row
+    measured: no measurement: the LHC searches this range
+    check 5 1/alpha_U at 3 TeV                     2.60254021e1 -> 2.60250000e1 (published 2.60250000e1, 5 digits): holds
+    check 5 1/alpha_U at 1 TeV                     2.51789185e1 -> 2.51800000e1 (published 2.51800000e1, 4 digits): holds
+    check 5 mismatch |D|/(1/alpha_U) at 3 TeV, percent 4.86854673e-1 -> 4.90000000e-1 (published 4.90000000e-1, 2 digits): holds
+row  5: One coupling for three forces: 1/26
+    value: 1/alpha_U = 26.025 at 3 TeV, 25.179 at 1 TeV; mismatch 0.49 % at 3 TeV
+    inputs: the three inputs of rows 4 (units.rs)
+    measurement uncertainty (propagated, linear): 1/alpha_U at 3 TeV +-0.0080 (alpha_em 0.0017, sin^2 0.0069, alpha_s 0.0038); M_U at 3 TeV +-1.011e14 GeV; up/down linear: holds holds
+    model uncertainty: tan beta 45 to 55 at 3 TeV: 1/alpha_U 25.984 to 26.105; partner scale 1 TeV to 3 TeV: 25.179 to 26.025; threshold, two-loop and high-scale threshold choices: to be opened
+    measured: alpha_s(M_Z) = 0.1179 +- 0.0009 (PDG 2024) is an input; the unified coupling has no direct measurement
+    PDG 2026 column (SOURCES1.md): sin^2 theta_W +-0.00006 (PDG 2024 +-0.00004), alpha_s 0.1180 +- 0.0009 (PDG 2024 0.1179 +- 0.0009); 1/alpha_U at 3 TeV: sin^2 part 1.0280e-2 (PDG 2024 6.8534e-3), alpha_s part 3.8056e-3 unchanged
+    check 7 proton lifetime at 3 TeV, yr           2.30519963e35 -> 2.31000000e35 (published 2.31000000e35, 3 digits): holds
+    check 7 proton lifetime at 1 TeV, yr           9.05414190e35 -> 9.05000000e35 (published 9.05000000e35, 3 digits): holds
+row  7: The proton decays
+    value: 2.305e35 yr at 3 TeV, 9.054e35 yr at 1 TeV (bare formula k = 1)
+    inputs: M_U and 1/alpha_U of rows 4 and 5; m_p = 0.93827 GeV (units.rs); hbar, year (units.rs)
+    measurement uncertainty (propagated, linear): at 3 TeV a factor 1.03898 (ln-width parts alpha_em 9.45e-3, sin^2 3.68e-2, alpha_s 4.09e-3); up/down symmetric in ln: holds
+    model uncertainty: tan beta 45 to 55 at 3 TeV: 2.429e35 to 2.074e35 yr; 1 TeV to 3 TeV: 9.054e35 to 2.305e35 yr; the prefactor k (order one) and the hadronic matrix element: to be opened
+    measured: Super-Kamiokande e+ pi0 limit 2.4e34 yr (proton.rs)
+--- row 6
+row  6: A large ratio of the two Higgs fields
+    value: tan beta 45 to 55 (y_tau 0.4 to 0.7 at 1e16 GeV)
+    inputs: y_tau at 1e16 GeV by one-loop running from M_Z (FRAME_JOIN1_STAKE.md R3)
+    measurement uncertainty (propagated, linear): y_tau running 10 to 20 % (FRAME_JOIN1_STAKE.md R3) is model uncertainty; the measured inputs are the tau mass 0.005 % (1776.93 +- 0.09 MeV), the top 0.16 % (172.60 +- 0.27 GeV) and m_b 0.14 % (4.186 +- 0.006 GeV) (SOURCES1.md), so the 15 % on y_tau is entirely model uncertainty; the map to tan beta is carried, not recomputed here
+    model uncertainty: to be opened (the read that makes the matter excess is the tau coupling; the range is the row)
+    measured: heavy Higgs to tau pairs, B_s to two muons: to be opened
+--- row 8
+    check 8 T at n = 5.56e4, g* = 106.75           1.25023924e16 -> 1.25000000e16 (published 1.25000000e16, 3 digits): holds
+    check 8 T at n = 2.55e4, g* = 106.75           1.84612214e16 -> 1.85000000e16 (published 1.85000000e16, 3 digits): holds
+    check 11 T* at n = 1.68561e4, g* = 228.75      1.87673808e16 -> 1.88000000e16 (published 1.88000000e16, 3 digits): holds
+row  8: A right-handed neutrino exists; mass at the epoch of matter
+    value: 1.250e16 to 1.846e16 GeV (first run); 1.877e16 GeV (staked run)
+    inputs: frames per Hubble time n at the observed excess (CONST_TAU_WALK.md; FRAME_JOIN1_RUN.txt); g* = 106.75 and 228.75; T = M_Pl / sqrt(1.66 sqrt(g*) n)
+    measurement uncertainty (propagated, linear): eta_B 6.12 +- 0.04 (t5/RESULTS.md) gives a relative 0.33 % on T at each end (n proportional to 1/eta); the walk's own numerical precision: to be opened
+    model uncertainty: between the first run (Standard Model g*, 1.25e16 to 1.85e16) and the staked run (supersymmetric g*, 1.88e16); the range is the row
+    measured: the matter excess itself, eta_B = 6.12 +- 0.04 e-10
+    T* in the staked run: n* goes as eta^(-1.739), so T* goes as eta^(0.870): 0.57 % from eta_B
+--- rows 9 and 10
+row  9: The law of step order
+    value: difference exactly 0 at constant read (an identity of the two-sector model)
+    inputs: none
+    measurement uncertainty (propagated, linear): none: an exact identity, not a fitted value
+    model uncertainty: scope: the model only (campaign 67)
+    measured: quantum processors: to be opened
+row 10: Matter and antimatter differ by step order, no new phase
+    value: mixing phase needed: none; both sectors read alike give exactly 0 (FRAME_CHECKS1_RESULTS.md)
+    inputs: none
+    measurement uncertainty (propagated, linear): none: exact
+    model uncertainty: none
+    measured: DUNE and Hyper-Kamiokande measure the phase: to be opened
+--- row 11
+    check 11 N_pred, cells                         1.97881007e61 -> 1.97900000e61 (published 1.97900000e61, 4 digits): holds
+    check 11 r = N_pred / N_meas                   1.92861159e0 -> 1.92900000e0 (published 1.92900000e0, 4 digits): holds
+    check 11 margin to the edge (2 - r)/2          3.56942049e-2 -> 3.60000000e-2 (published 3.60000000e-2, 2 digits): holds
+    check 11 model width of ln r                   5.14515207e-1 -> 5.14500000e-1 (published 5.14500000e-1, 4 digits): holds
+    check 11 measurement width of ln r             1.13668656e-2 -> 1.13700000e-2 (published 1.13700000e-2, 4 digits): holds
+    plant P-v: v = 246 GeV gives r = 0.4827: outside [1/2, 2]: caught
+row 11: The origin of matter at the unification scale; the final horizon from the left-over matter
+    value: N_pred = 1.979e61 cells, r = 1.9286 of N_meas = 1.026028e61; margin 3.6 % to the edge 2; T* = 1.877e16 GeV
+    inputs: n* = 1.68561e4 (FRAME_JOIN1_RUN.txt, carried: the walk is not rerun here); K_join = 3.336e65 (g* = 228.75, v = 174); N_meas (FRAME_SUMMARY.txt)
+    measurement uncertainty (propagated, linear): eta_B (0.65 %): width of ln r 0.0114, a factor 1.011; N_meas (Planck 2018, SOURCES1.md; r goes as H0 Omega_Lambda^(1/2)) 0.96 % independent, 1.30 % with Planck's correlation of about 0.9 (printed, not applied); c, the exponent, K: to be opened; v = 174 is rounded, 246.2197/sqrt 2 = 174.10 GeV shifts r by -0.24 %
+    model uncertainty: PLACEHOLDER (bracket, not a measurement) y_tau 15 % and d 15 %, through |A| ~ kappa^0.85: width of ln r 0.5145, a factor 1.673 at one sigma (total 0.5146); sampled in JOIN_UNCERT1
+    measured: N_meas = 1.026028e61 (cosmology, no walk input; Planck 2018 uncertainties above)
+--- row 12
+    check 12 c_max(50)                             3.50838373e-1 -> 3.50800000e-1 (published 3.50800000e-1, 4 digits): holds
+    check 12 c_max(55)                             3.52311296e-1 -> 3.52300000e-1 (published 3.52300000e-1, 4 digits): holds
+    check 12 c_max(60)                             3.53645591e-1 -> 3.53600000e-1 (published 3.53700000e-1, 4 digits): FAILS
+    check 12 formula within 0.0005 of the measured 0.35040, 0.35195, 0.35335: holds
+row 12: The order coefficient at stronger washout
+    value: 0.3508, 0.3523, 0.3536 at washout 50, 55, 60
+    inputs: closed form (order_limit.rs `c_max`), p = 0.5
+    measurement uncertainty (propagated, linear): none: no measured input enters the closed form
+    model uncertainty: formula error about 0.0005 at washout 46; p = 0.3 gives about 0.001 lower (ORDER_LIMIT1_RESULTS.md)
+    measured: engine measured 0.35040, 0.35195, 0.35335 (TWO_SECTOR_WALK.md)
+--- row 13
+    check 13 SU(3) meson centre                    3.72364226e0 against 3.72380000e0, relative 4.24e-5 (bar 5e-4): holds
+row 13: The strong force on the chain
+    value: 3.7236 in units of the coupling (the last digit is read in ARITH1)
+    inputs: m/g = 1.6, C_F = 4/3 and 3/4, 1.0188, the SU(2) paper value 3.5196 (LINKS1_STAKE.md S5)
+    measurement uncertainty (propagated, linear): none: no measured input with an uncertainty enters
+    model uncertainty: the stake's bar is 7 % about the centre, 3.462 to 3.982 (LINKS1_STAKE.md S5); the relativistic correction is the SU(2) ratio
+    measured: lattice SU(3) meson 3.782 on the coarsest lattice (LINKS1_RESULTS.md); string pulls 0.749997 (SU(2)), 1.333328 (SU(3))
+--- row 14
+    check 14 l low                                 3.24627423e0 -> 3.25000000e0 (published 3.25000000e0, 3 digits): holds
+    check 14 l central                             3.52783511e0 -> 3.53000000e0 (published 3.53000000e0, 3 digits): holds
+    check 14 l high                                3.71224148e0 -> 3.71000000e0 (published 3.71000000e0, 3 digits): holds
+    plant P-k: l = 2 k gives 5.269 against 3.25: caught
+row 14: The size of a cell
+    value: 3.25 to 3.71 Planck lengths, central 3.53
+    inputs: k1 = 0.434303 nat per boundary cell (CELL1_RESULTS.md convergence table, G = 256); the species rule (cell.rs)
+    measurement uncertainty (propagated, linear): k1 precision 4e-5 relative (CELL1_RESULTS.md): 2.0e-5 relative on l
+    model uncertainty: the species rule's low and high counts: half-range 0.233 Planck lengths
+    measured: no measurement
+--- row 15
+row 15: Four qubits
+    value: stabilizer fidelity at least 0.23636
+    inputs: conformance/rank/STABFID6B_PREREG.md (carried; not recomputed here)
+    measurement uncertainty (propagated, linear): none: a bound of the search, not a fitted value
+    model uncertainty: none
+    measured: the search for a state below 0.25 decides multiplicativity
+=== plants
+P-set: the 2018 inputs (units.rs ALPHA_EM_INV_MZ 127.930, ALPHA_S_MZ 0.1180) give 1/alpha_U = 26.0210 against 26.025: caught
+      (this alpha_s, 0.1180 +- 0.0009, is also the PDG 2026 value; the plant differs from the staked set only by its 1/alpha_em 127.930)
+=== branches
+B3: a recomputed figure does not reproduce its published digits, or a response is not linear; see the lines marked FAILS

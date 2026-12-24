@@ -1,0 +1,16 @@
+# B14a MEMBER read (stake section 4.4, amendment 2; block 'varied': read twice on two checkouts of the same commits, outputs compared byte for byte)
+# CIRISHolon commit 7205e1319bc41400e243658bef586f69b143eae8; CIRISStudy commit 77074cff6e7b70d83e9426db3d0bf89900e7acb6
+# checkout A: this worktree (study/forward, GANTT.md, b14a_runs equal to 7205e1319bc41400e243658bef586f69b143eae8: git diff --quiet before and after, both clean) and /Users/macmini/CIRISStudy (git status clean on fields/nature, format)
+# checkout B: git archive of 7205e1319bc41400e243658bef586f69b143eae8 (study/forward GANTT.md conformance/unify/b14a_runs) and of CIRISStudy 77074cff (fields/nature format), extracted to a fresh scratch folder
+# command A (repository root): node conformance/unify/b14a_runs/member_check.mjs
+# command B (checkout B's root): node conformance/unify/b14a_runs/member_check.mjs --fields <B>/study/fields/nature --study <B>/study/format/study.py
+A start 2026-12-19 02:56:59 -0600
+A end 2026-12-19 02:57:16 -0600
+B start 2026-12-19 02:57:16 -0600
+B end 2026-12-19 02:57:32 -0600
+# A: real 16.66 s, exit 0
+# B: real 16.37 s, exit 0
+# outputs: MEMBER_read_A.txt, MEMBER_read_B.txt (48 lines each)
+BYTES EQUAL (cmp exit 0)
+575b0727f7fbe8c3eb992b035c6ab334fbaa299e4f4afaa9fcf26c16d8300f39  MEMBER_read_A.txt
+575b0727f7fbe8c3eb992b035c6ab334fbaa299e4f4afaa9fcf26c16d8300f39  MEMBER_read_B.txt

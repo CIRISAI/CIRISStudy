@@ -1,0 +1,13 @@
+2026-12-19T02:27:00-0600 G6 at 22fdd9a4: nice -n 19 node frame_exact.mjs --gate
+instrument self-consistency (frame() against the table at 5 modes): PASS
+control norm 1 exactly: PASS (32768 of 32768)
+control frame(0,0,8) = k: PASS
+control frame(0,1,0) = cos(pi/16) + sin(pi/16) j: PASS
+control identity fibre = idFibre: PASS (0,0,0 0,16,16 16,0,16 16,16,0)
+plant: frame(0,1,0) becomes 1 exactly: YES
+plant: cells changed: 31744 of 32768
+plant: histogram changed: YES
+plant: planted histogram: 6754 frames; 6272 x 4, 448 x 8, 2 x 64, 32 x 124; planted identity fibre 124
+G6: GREEN (controls pass; plant convicted)
+wall 1.6 s
+exit 0

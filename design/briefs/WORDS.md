@@ -223,7 +223,8 @@ stores does.
   stake, which is a plan's rule written before its result, on a branch, and a host may drop a commit that no branch
   holds.
 - Nobody has read the licences of the three repositories for the 802 files. That is why choice 2 keeps them out of
-  this repository.
+  this repository. **Read on 2026-12-24, after the build:** the `LICENSE` file of each of the three is the GNU Affero
+  General Public License, version 3, as this repository's is.
 - The first runs of t2 and t3 have no kept line: their times are from the trial's notes.
 - t4 to t6 and s2 were each run once or twice, beside other work.
 - w3 asked the take of two nodes. w4 is one probe inside CIRISPersist's own test, and it served nothing to anyone. No
@@ -244,6 +245,8 @@ Each is for the research lead to overrule. The first four decide what the build 
 2. **Nothing gathered is committed.** The blob folder is outside this repository, and it is made again at need: 16 s by
    git in the trial's second run. The 802 files are other repositories' files, 13.9 MB, and their licences and the
    credit owed are the research lead's to weigh before a copy is kept here.
+   **Decided on 2026-12-24 by the research lead, after the build:** a copy of the 802 files is kept, in
+   [`gathered/`](../../gathered). The blob folder that a node reads stays outside this repository.
 3. **No tool for CIRISServer's file routes is built.** It would move the words to the owner's other node today, and
    to a room's members, kept under a room key. It is not built because it is a second copy of what the mesh is to do,
    it needs the owner's session and a list of its own, and it is to be put away once CIRISPersist serves a study row's

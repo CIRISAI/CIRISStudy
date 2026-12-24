@@ -1,0 +1,45 @@
+# B14a after the merge of main (3904cb58): lake build of the root library (one Lean job at a time, nice -n 19)
+# date 2026-12-19 02:27:33 -0600  HEAD 22fdd9a40a70d0f74a99b7ce4ebc89d90d03080a  mathlib loaded 4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84
+== nice -n 19 lake build CIRISHolon
+info: ././././CIRISHolon/A5OmittedBound.lean:136:0: 'CIRISHolon.A5OmittedBound.nine_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././CIRISHolon/A5OmittedBound.lean:137:0: 'CIRISHolon.A5OmittedBound.first_trial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5865/5870] Replayed CIRISHolon.Species
+warning: ././././CIRISHolon/Species.lean:31:10: The namespace 'Species' is duplicated in the declaration 'CIRISHolon.Species.Species'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+warning: ././././CIRISHolon/Species.lean:33:4: The namespace 'Species' is duplicated in the declaration 'CIRISHolon.Species.Species.charged'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+warning: ././././CIRISHolon/Species.lean:35:4: The namespace 'Species' is duplicated in the declaration 'CIRISHolon.Species.Species.transverse'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+warning: ././././CIRISHolon/Species.lean:43:8: The namespace 'Species' is duplicated in the declaration 'CIRISHolon.Species.Species.forall_iff'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+warning: ././././CIRISHolon/Species.lean:62:4: The namespace 'Species' is duplicated in the declaration 'CIRISHolon.Species.Species.reader'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [5867/5870] Replayed CIRISHolon.Paid4
+info: ././././CIRISHolon/Paid4.lean:75:13: Try this: ring_nf
+info: ././././CIRISHolon/Paid4.lean:81:13: Try this: ring_nf
+info: ././././CIRISHolon/Paid4.lean:87:13: Try this: ring_nf
+warning: ././././CIRISHolon/Paid4.lean:376:99: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././CIRISHolon/Paid4.lean:390:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [5868/5870] Built CIRISHolon.ContactTurn
+warning: ././././CIRISHolon/ContactTurn.lean:1031:0: automatically included section variable(s) unused in theorem 'CIRISHolon.ContactTurn.meet_kernel_eq':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././CIRISHolon/ContactTurn.lean:1116:0: automatically included section variable(s) unused in theorem 'CIRISHolon.ContactTurn.meetGen_kernel_eq':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././CIRISHolon/ContactTurn.lean:1231:0: automatically included section variable(s) unused in theorem 'CIRISHolon.ContactTurn.lone_kernel_eq':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././CIRISHolon/ContactTurn.lean:1389:19: unused variable `k`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully.
+-- lake build exit 0
+# done 2026-12-19 02:27:57 -0600

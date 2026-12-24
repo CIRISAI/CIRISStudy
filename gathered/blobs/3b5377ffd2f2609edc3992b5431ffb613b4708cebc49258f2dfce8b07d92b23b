@@ -1,0 +1,10 @@
+grace-sched: 211524-9e09de queued: holon:ONE-READ g0, peak 0.5 GB (learned (4 runs, below the declared 3)), cap 4.5 GB, low, small (half the floor)
+grace-sched: 211524-9e09de running (cap 4.5 GB, KSM merge on): nice -n 19 /home/emoore/CIRISHolon/.claude/target-oneread/release/examples/one_read1_baryo g0
+=== G0 (ii): the two-sector copies against the shared path
+  sector_walk readop (three frames, ER and RE) against apply_sector: worst 0.000e0, 0 of 6000 components differ in any bit; against the bloch round trip: worst 3.331e-16 (bar 1e-15)
+  text pins: frame_sixteen read closure true, frame_words read true, walk.rs rop true
+  frame_sixteen and frame_words read (P = 0.5, KAPPA = 0.0358): against apply_sector 0 of 3000 components differ in any bit; against the bloch round trip worst 2.220e-16
+  walk.rs rop (reported, not in the stake's list): against apply_sector 0 of 3000 differ in any bit; against the bloch round trip worst 2.220e-16 (bar 1e-15)
+GATE G0 (ii) [two-sector copies]: PASS
+REFEREE GATES (two-sector g0): PASS
+grace-sched: 211524-9e09de done: rc 0, 0 s, need 0 GB (memory.peak 0, estimate 0.5)

@@ -1,0 +1,18 @@
+2026-12-19T02:29:01-0600 G1 with the true proofs at 9f317214: node plants.mjs --run
+G1 twin (plants/G1Twin.lean, unplanted): exit 0; errors 0; OK
+G1(a) PlantIdFibre [CONST] (plants/G1PlantIdFibre.lean): exit 1 (want nonzero); errors 2; first error in frame_eq_one_iff (line 440); in a user of idFibre: yes: CONVICTED
+    first error: 440:101: error: unsolved goals
+G1(b) PlantConst [CONST] (plants/G1PlantConst.lean): exit 1 (want nonzero); errors 4; first error in idFibre_signKick (line 532); in a user of signKicks: yes: CONVICTED
+    first error: 532:26: error: tactic 'decide' proved that the proposition
+G1(c) PlantMeetTwo [MEET] (plants/G1PlantMeetTwo.lean): exit 1 (want nonzero); errors 1; first error in meetGen_one_to_one_iff (line 1162); in the planted declaration: yes: CONVICTED
+    first error: 1162:75: error: omega could not prove the goal:
+G1(d) PlantClosed [CLOSED] (plants/G1PlantClosed.lean): exit 1 (want nonzero); errors 11; first error in frame_walk_closed (line 308); in the planted declaration: yes: CONVICTED
+    first error: 308:101: error: unsolved goals
+G1(e) PlantTag [TAG] (plants/G1PlantTag.lean): exit 1 (want nonzero); errors 2; first error in meet_frame_turn_iff (line 1219); in the planted declaration: yes: CONVICTED
+    first error: 1219:2: error: type mismatch
+G1(f) PlantLone [LONE] (plants/G1PlantLone.lean): exit 1 (want nonzero); errors 2; first error in lone_frame_turn_iff (line 1262); in the planted declaration: yes: CONVICTED
+    first error: 1262:2: error: type mismatch
+G1(g) PlantDeloc [DELOC] (plants/G1PlantDeloc.lean): exit 1 (want nonzero); errors 4; first error in delocal_frame_turn_iff (line 835); in the planted declaration: yes: CONVICTED
+    first error: 835:12: error: invalid constructor ⟨...⟩, insufficient number of arguments, constructs 'Eq.refl' does not have explicit fields, but #2 provided
+G1 with the true proofs: every plant convicted, twin exit 0
+exit 0
