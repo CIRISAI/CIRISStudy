@@ -14,7 +14,12 @@
 //! - the bytes of `copied` taken from another store than the first that holds them: they are the same bytes;
 //! - git's own questions left on, or git given a standard input: no source of the gate's asks anything;
 //! - one of the two settings that keep git's own upkeep off taken away: either alone keeps it off in git 2.43.0.
-//!   The plant takes both.
+//!   The plant takes both;
+//! - the caller's `GIT_DIR` left in, alone: every call but `init` names its repository with `--git-dir`, and `init`
+//!   is given the folder, which stands over the variable in git 2.43.0. So nothing the program does changes. It was
+//!   in this list until the whole list was first run on a committed tree, on 2026-12-24, and nothing caught it. An
+//!   earlier pass had counted it caught, most likely by a race in git's own upkeep, which the program then still
+//!   started. The plant in its place leaves `GIT_WORK_TREE` in, and with that git makes no repository to fetch into.
 
 use crate::Plant;
 
@@ -259,9 +264,9 @@ pub const PLANTS: &[Plant] = &[
                 Ok(bytes.into_iter().filter(|b| *b != b'\r').collect())
             })
             .collect()"# },
-    Plant { name: "the_callers_git_dir_stays", covers: "words 4.4 the caller's GIT_DIR taken out", file: "words/src/git.rs",
+    Plant { name: "the_callers_work_tree_stays", covers: "words 4.4 the caller's GIT_DIR taken out", file: "words/src/git.rs",
         old: r#"listed.split_whitespace().filter(|name| !STAY.contains(name)).chain(MATCHING).map(OsString::from).collect();"#,
-        new: r#"listed.split_whitespace().filter(|name| !STAY.contains(name) && *name != "GIT_DIR").chain(MATCHING).map(OsString::from).collect();"# },
+        new: r#"listed.split_whitespace().filter(|name| !STAY.contains(name) && *name != "GIT_WORK_TREE").chain(MATCHING).map(OsString::from).collect();"# },
     Plant { name: "nothing_of_the_callers_is_taken_out", covers: "words 4.4 the caller's GIT_DIR taken out", file: "words/src/git.rs",
         old: r#"        for name in &self.taken_out {
             git.env_remove(name);

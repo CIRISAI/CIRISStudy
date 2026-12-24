@@ -684,6 +684,16 @@ The whole list is run on the tree as it is committed, and a plant that does not 
 `sub` fell short of this: one of its plants called a function it had removed, it was written again after the run and
 run alone, and [`NODE_RESULTS.md`](NODE_RESULTS.md) says so.
 
+That run was made on 2026-12-24, and it caught 372 of 373. The one it missed left the caller's `GIT_DIR` in, alone,
+and no case can show that: every call but `init` names its repository with `--git-dir`, and `init` is given the
+folder, which stands over the variable in git 2.43.0. So the part of 4.4 named "the caller's `GIT_DIR` taken out"
+is held for the variables beside it and not for `GIT_DIR` itself. The plant in its place leaves `GIT_WORK_TREE` in,
+with which git makes no repository to fetch into, and another leaves every variable in. An earlier pass, on a tree
+that was not committed, had counted the missed plant caught. Its line for that plant was not kept. Lines kept from
+the same pass show the race in git's own upkeep (4.4) turning a case red beside what a plant had done, and that is
+the likely cause. The list is committed again with that one plant changed, and the whole list is run again on that
+tree: the results say what it caught.
+
 ## 6. First measurements
 
 | | the number nobody has read | estimate | bar, written before the run | if it is missed |
