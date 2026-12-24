@@ -54,6 +54,49 @@ The whole thing is eleven steps, told with the beans, in [`PROCESS.md`](PROCESS.
 Work that was done before any of this existed gets its own route, the [harvest](HARVEST.md). It goes back to the original
 record, lists what was tried, and brings out the findings with their evidence attached.
 
+## Where it has been used
+
+Two pieces of work that people outside the project have been asked to check. Neither shows that the process works,
+and neither outside page names Study.
+
+**New work: a paper.** [One walk: the object, its constants, and what they are
+named](https://askully.org/posts/ASK-2612.00021/) was posted on Askully on 22 December 2026, where it is open for
+collaboration. Its code is CIRISHolon at the tag `one-walk`. There `PROCESS.md` calls itself "the copy of
+CIRISStudy's `PROCESS.md`", and the paper's results are kept as 322 Study records: 166 statements and 156 links.
+The store here holds all 322 with the same bytes, and the checker passes each.
+
+- The page says how the work was checked on the way: "a review of a computation's registered plan before it was
+  frozen, a second program written without sight of the first, and a separate read of the result".
+- Of the 38 registrations the paper lists, 6 were frozen on 2026-12-18 or 2026-12-19, the days that `PROCESS.md`
+  says the process was run. 31 were frozen before Study's first commit on 2026-12-16, in the project the steps grew
+  out of. One has no freeze on record.
+- The page says what is not established: "that these mathematical objects are the physical ones".
+- The page says: "The paper is not peer reviewed." On 2026-12-24 it had no part for reviews.
+- A record that passes the checker has its parts in order. That does not make the paper right.
+
+**Past work: a run.** RATCHET ran CIRISAgent against market 4 of the challenges at ai-safety-claims.com on
+2026-12-09, a week before Study's first commit. The [harvest](HARVEST.md) read the run afterwards. It wrote 12
+statements from the report and compared 7 rules with what was found. The rules were on record on 2026-12-05, four
+days before the result.
+
+- A [post on LessWrong](https://www.lesswrong.com/posts/Mur5whnHkhdhCYyNa/instead-of-p-doom-predict-ai-safety-subproblems)
+  by Gunnar_Zarncke, who wrote the challenges, says: "The most promising prior art seems to be Eric Moore's CIRIS."
+  It says its author found evidence that the implementation addresses "at least some aspects of the challenges
+  from markets 3, 4, 5, 6, 8, 11, 13, and 15".
+- The post says the sketch has runs that meet the bars "and all qualification criteria except adversarial selection
+  of the episodes on which CIRIS is tested". Study's record agrees: the cases are "author-written and not
+  adversarially selected".
+- Of the 7 rules, Study's record has 6 met and 1 missed. Under the scoring as frozen, authority-change uptake was
+  35/40, short of its 0.90 bar. The run's report says every bar is met under a scoring rule amended after the run
+  was read.
+- The run was not made by Study's steps. RATCHET took them up on 2026-12-22, for plans drafted from that day. A
+  branch there holds a draft milestone, which says it "stakes nothing". Neither that branch nor RATCHET's `master`
+  held a Study record of RATCHET's own on 2026-12-24.
+
+The two statements are `study.in_use.one_walk` and `study.in_use.market_4`, in
+[`fields/method/study/store`](fields/method/study/store). What each page said, and the count behind every number
+here, are kept beside them.
+
 ## Where the records live
 
 Today every record here is a file in this repository, and a repository has an owner. For one project that is right:
