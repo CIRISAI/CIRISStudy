@@ -1,10 +1,15 @@
-# Two follow-ups, written and not posted
+# Two follow-ups, posted on 2026-12-24
 
-2026-12-23. They follow the mend of a row's `sub` ([`NODE_RESULTS.md`](NODE_RESULTS.md), "The mend of a row's
-`sub`"). Each is a comment for a place where the build's findings were posted earlier the same day, by the research
-lead's word. Neither is posted. That waits for the lead's word, and the words below are the lead's to change.
+Written on 2026-12-23. They follow the mend of a row's `sub` ([`NODE_RESULTS.md`](NODE_RESULTS.md), "The mend of a
+row's `sub`"). Each is a comment for a place where the build's findings were posted that day. Both were posted on
+2026-12-24, by the research lead's word:
 
-Where a draft says "the commit that holds the mend", the post gives that commit's id.
+- CIRISPersist [#1365](https://github.com/CIRISAI/CIRISPersist/issues/1365#issuecomment-8015473668), first, because
+  the other names it;
+- CIRISConstitution [#296](https://github.com/CIRISAI/CIRISConstitution/issues/296#issuecomment-8015475434).
+
+Where a draft below says "the commit that holds the mend", the post says "commit `563b81bd`". No other word differs.
+Under each post the host shows one line more, which the tool that sent it adds and which names that tool.
 
 ## For CIRISConstitution #296
 

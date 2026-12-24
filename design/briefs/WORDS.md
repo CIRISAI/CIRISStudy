@@ -20,7 +20,7 @@ held, and the brief was written again for them. The four largest:
   own repository. 4.4 now takes out what names a repository, and t7 tried it.
 - The shapes the two builders share were left to a file nobody had written. 4.9 now has them.
 - What CIRISPersist lacks was named wrongly: the Kernel's rule is inside the two gates it already asks. Part 2 and the
-  draft for #1365 now say what is missing, and where.
+  comment for #1365 now say what is missing, and where.
 
 Four things were tried or counted for it, and are in the trial: t7, `sizes.py`, `arrivals.py` and `wanted.py`. The
 brief as mended has not been read a second time.
@@ -695,15 +695,17 @@ With no place in the order yet: the acts on a record, by the owner's word; and a
 
 ## Asked of other repositories
 
-Nothing is posted. Each is a draft for the research lead, in [`WORDS_FOLLOWUPS.md`](WORDS_FOLLOWUPS.md).
+Two were posted on 2026-12-24, by the research lead's word: a comment on CIRISPersist #1365 and a new issue,
+CIRISEdge #1224. [`WORDS_FOLLOWUPS.md`](WORDS_FOLLOWUPS.md) holds each as it was posted, and what changed between the
+drafts and the posts. The question for CIRISServer is not posted.
 
-- **CIRISPersist #1365, item 2, "The bytes".** The issue asks that the bytes a study row names be kept and served. A
-  comment would add what was found since. CIRISKernel has the rule for it since 0.9.0, inside the two gates
+- **CIRISPersist #1365, item 2, "The bytes".** The issue asks that the bytes a study row names be kept and served. The
+  comment adds what was found since. CIRISKernel has the rule for it since 0.9.0, inside the two gates
   CIRISPersist already asks. What is missing is on CIRISPersist's side, in three places: it presents those gates no
   study row, it keeps no bytes for one, and nothing calls the Kernel's check of such a blob when it comes. And the
   sizes, so that whoever builds it knows what a study store asks: the rows of the twelve stores name 17,031 blobs in
   44.4 MB, 316 of them over 16,384 bytes, the largest 582,665.
-- **CIRISEdge, a new issue.** What t6 read: two nodes of one owner on loopback, the second joined by pairing to a
+- **CIRISEdge #1224.** What t6 read: two nodes of one owner on loopback, the second joined by pairing to a
   first that held 15,650 rows at `self`, 62.4 MB, and 18 minutes until the second held them all, in three stretches.
   The question is whether a first catch-up is meant to wait for the sender's slices of 4,096 rows a pass, and whether
   a person's node may be given other limits: CIRISServer `v0.7.7` logs that "a person's node keeps edge's defaults".

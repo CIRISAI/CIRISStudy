@@ -661,7 +661,10 @@ What changed between the drafts and the posts:
 Each post says what is weak in it, and says that the rows this build signed have the wrong `sub`. None names a
 person.
 
-**After the mend, two follow-ups are written and not posted.** They wait for the research lead's word.
+**After the mend, two follow-ups were posted on 2026-12-24, by the research lead's word**: a comment on
+CIRISPersist [#1365](https://github.com/CIRISAI/CIRISPersist/issues/1365#issuecomment-8015473668) and one on
+CIRISConstitution [#296](https://github.com/CIRISAI/CIRISConstitution/issues/296#issuecomment-8015475434). Each names
+the mend's commit, `563b81bd`.
 
 - For CIRISConstitution #296: its second question was asked without CC 2.6.1.1, which gives an ending row its
   target's `sub`. With CC 2.6.1.4 that is the record's id, so the entry, the grammar, CIRISPersist's own `withdraws`
@@ -677,13 +680,14 @@ Their words are in [`NODE_FOLLOWUPS.md`](NODE_FOLLOWUPS.md).
 ## What waits for the research lead
 
 - Given on 2026-12-23: the lead's word to push this branch, to merge it into `main`, and to open the issues above.
-- The mend of a row's `sub`, set out above. It changes choice 1 of the brief. It is committed and not pushed: `main`
-  is at `6a705c29`, the commit before it.
+- The mend of a row's `sub`, set out above. It changes choice 1 of the brief. It was pushed on 2026-12-24, by the
+  lead's word, and `main` holds it.
 - What the mend chose, each for the lead to overrule (the brief's 4.14): a row under a `sub` that is not its record
   is held and left unread; such a row of the node's own key makes its line unsettled; and no row of the build before
   the mend is carried over.
 - Whether the link between the two statements is `qualifies`.
-- The two follow-ups, for CIRISConstitution #296 and CIRISPersist #1365.
+- Answers to the two follow-ups, on CIRISConstitution #296 and CIRISPersist #1365. None had come when they were
+  posted.
 - The brief's 19 choices, each for the lead to overrule. The first decides the most: the node's key signs a row, and
   not a person's.
 - Placing a store of this repository at `federation`. That publishes it, and none was placed there.
