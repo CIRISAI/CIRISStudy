@@ -506,7 +506,7 @@ pub fn round(node: &mut Node, t: u64, options: &Options, schema: &Schema) -> Res
             // 4.9: `gone` is null where the configuration was refused.
             let refused = Some(Refused::new("study_config", word));
             module.last = Some(Last { refused, stopped: false, stores: Vec::new(), gone: None, wanted: String::new() });
-            files::write(home, iss.as_deref(), module, true)?;
+            files::write(home, iss.as_deref(), module, true, schema)?;
             return Ok(Vec::new());
         }
         Read::Good(config) => config.clone(),
@@ -522,7 +522,7 @@ pub fn round(node: &mut Node, t: u64, options: &Options, schema: &Schema) -> Res
     let (Some(iss), None) = (iss.as_deref(), code) else {
         let refused = Some(Refused::new(code.unwrap_or_default(), ""));
         module.last = Some(Last { refused, stopped: false, stores: not_passed(), gone: None, wanted: String::new() });
-        files::write(home, iss.as_deref(), module, true)?;
+        files::write(home, iss.as_deref(), module, true, schema)?;
         return Ok(Vec::new());
     };
 
@@ -605,6 +605,6 @@ pub fn round(node: &mut Node, t: u64, options: &Options, schema: &Schema) -> Res
     module.last = Some(Last { refused: None, stopped, stores: reports, gone, wanted: wanted_text });
 
     // 7. The files are written.
-    files::write(home, Some(iss), module, true)?;
+    files::write(home, Some(iss), module, true, schema)?;
     Ok(signed)
 }

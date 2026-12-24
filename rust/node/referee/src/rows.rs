@@ -45,6 +45,10 @@ pub struct Members {
     pub cohort_scope: Option<String>,
     /// The digests, in order.
     pub evidence_refs: Option<Vec<Hash>>,
+    /// The entries of `evidence_refs` as items, for a row in which a script gives one in another form
+    /// (`rust/node/pins-words/PINS_SHAPE.md`). Where this is there, it is what is written, and `evidence_refs` is
+    /// not read.
+    pub evidence_items: Option<Vec<Value>>,
     /// The rows cited, in any order. They are written in the bytewise order of their references' encodings.
     pub cites: Option<Vec<Id>>,
     pub prev: Option<Id>,
@@ -54,6 +58,33 @@ pub struct Members {
 /// A digest as a payload writes it: `[-16, 32 bytes]`.
 pub fn digest_ref(digest: &Hash) -> Value {
     Value::Array(vec![Value::Nint(15), Value::Bytes(digest.to_vec())])
+}
+
+/// The digest of one entry of `evidence_refs`, where the entry is `[-16, 32 bytes]`. None for an entry of any other
+/// form (`design/briefs/WORDS.md`, 4.7).
+///
+/// CHOICE: an item a script gives as its bytes has that form where the bytes are the form's one deterministic
+/// encoding: 0x82, 0x2f, 0x58, 0x20 and the 32 bytes. The same array encoded another way, with a longer head, is read
+/// here as another form. Nothing decodes CBOR in this crate, so whether a node would read it so is not known here. No
+/// script of the pins gives an item as its bytes.
+pub fn digest_of(entry: &Value) -> Option<Hash> {
+    match entry {
+        Value::Array(items) => match items.as_slice() {
+            [Value::Nint(15), Value::Bytes(b)] => b.as_slice().try_into().ok(),
+            _ => None,
+        },
+        Value::Raw(bytes) => match bytes.as_slice() {
+            [0x82, 0x2f, 0x58, 0x20, digest @ ..] => digest.try_into().ok(),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// The entries of a payload's `evidence_refs`, one by one and in order: each entry's digest, or none where the entry
+/// has another form. A payload with no such member, or one that is no array, has no entry.
+pub fn entries_of(payload: &Value) -> Vec<Option<Hash>> {
+    payload.get("evidence_refs").and_then(Value::as_array).unwrap_or(&[]).iter().map(digest_of).collect()
 }
 
 /// A row reference: `[2, [-16, 32 bytes]]`, the bytes a row's id.
@@ -76,10 +107,12 @@ pub fn payload(author: &str, m: &Members) -> Value {
     add("dimension", m.dimension.as_deref().map(Value::text));
     add("asserted_at", m.asserted_at.map(Value::Uint));
     add("cohort_scope", m.cohort_scope.as_deref().map(Value::text));
-    add(
-        "evidence_refs",
-        m.evidence_refs.as_ref().map(|digests| Value::Array(digests.iter().map(digest_ref).collect())),
-    );
+    let evidence = match (&m.evidence_items, &m.evidence_refs) {
+        (Some(items), _) => Some(Value::Array(items.clone())),
+        (None, Some(digests)) => Some(Value::Array(digests.iter().map(digest_ref).collect())),
+        (None, None) => None,
+    };
+    add("evidence_refs", evidence);
     let mut refs: Vec<(Value, Value)> = Vec::new();
     if let Some(cites) = &m.cites {
         let mut set: Vec<Value> = cites.iter().map(row_ref).collect();
@@ -165,16 +198,16 @@ impl Row {
         self.payload.get(name).and_then(Value::as_text)
     }
 
-    /// The digests of the payload's `evidence_refs`, in order.
+    /// The digests of the payload's `evidence_refs`, in order: what the routes of brief 2 give.
+    ///
+    /// CHOICE: where one entry has another form than `[-16, 32 bytes]`, this gives no digest at all. Brief 2 says
+    /// "every digest in order" and no more. `design/briefs/WORDS.md`, 4.8, says of the module's function that it
+    /// "gives nothing for a payload in which one entry has another form", and that is followed here. The other
+    /// reading gives the entries that have the form and passes over the rest, as this function did before brief 3.
+    /// No script signs such a row: the node's door takes none (`rust/node/pins-words/PINS_SHAPE.md`), so no pin
+    /// shows either reading. `words.jsonl` reads the entries one by one ([`entries_of`]).
     pub fn digests(&self) -> Vec<Hash> {
-        let entries = self.payload.get("evidence_refs").and_then(Value::as_array).unwrap_or(&[]);
-        entries
-            .iter()
-            .filter_map(|entry| match entry.as_array() {
-                Some([Value::Nint(15), Value::Bytes(b)]) => b.as_slice().try_into().ok(),
-                _ => None,
-            })
-            .collect()
+        entries_of(&self.payload).into_iter().collect::<Option<Vec<Hash>>>().unwrap_or_default()
     }
 
     /// The rows it names under one role.
@@ -416,6 +449,39 @@ mod tests {
             // its family is still one of the four
             assert!(!facts(&sign(row_type, "study:other", "x", "a.b", &ends)).wire_ok);
         }
+    }
+
+    #[test]
+    fn the_entries_are_read_one_by_one() {
+        let digest = [7u8; 32];
+        let as_bytes = [vec![0x82, 0x2f, 0x58, 0x20], digest.to_vec()].concat();
+        // the form, the form given as its bytes, and then other forms: a text, a digest of 31 bytes, `[-17, 32
+        // bytes]`, and the form with a head that is not the shortest
+        let longer_head = [vec![0x82, 0x38, 0x0f, 0x58, 0x20], digest.to_vec()].concat();
+        let items = vec![
+            digest_ref(&digest),
+            Value::Raw(as_bytes.clone()),
+            Value::Raw(vec![0x61, b'a']),
+            Value::Array(vec![Value::Nint(15), Value::Bytes(vec![7; 31])]),
+            Value::Array(vec![Value::Nint(16), Value::Bytes(digest.to_vec())]),
+            Value::Raw(longer_head),
+        ];
+        let m = Members { evidence_items: Some(items), ..full() };
+        let row = sign("scores", "study:statement", "x", "a.b", &m);
+        assert_eq!(entries_of(&row.payload), [Some(digest), Some(digest), None, None, None, None]);
+        assert_eq!(facts(&row).evidence, 6, "each entry is counted, whatever its form");
+        assert!(row.digests().is_empty(), "one entry of another form, and brief 2's routes are given no digest");
+
+        // the form given as its bytes is the same payload, and so the same row
+        let given = Members { evidence_items: Some(vec![Value::Raw(as_bytes)]), ..full() };
+        let plain = Members { evidence_refs: Some(vec![digest]), ..full() };
+        let (given, plain) = (
+            sign("scores", "study:statement", "x", "a.b", &given),
+            sign("scores", "study:statement", "x", "a.b", &plain),
+        );
+        assert_eq!((given.id, &given.bytes), (plain.id, &plain.bytes));
+        assert_eq!(given.digests(), [digest]);
+        assert!(entries_of(&payload("x", &Members::default())).is_empty());
     }
 
     #[test]

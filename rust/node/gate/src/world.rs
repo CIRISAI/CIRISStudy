@@ -246,15 +246,35 @@ impl Node {
         Ok(answer)
     }
 
-    /// The three files of 4.9 as they are now, in the order `records.jsonl`, `report.json`, `wanted.jsonl`, with the
-    /// home's path written back as `{home}`. None where a file is not there.
-    pub fn files(&self) -> [Option<String>; 3] {
+    /// The files the module writes as they are now, in the order of `FILES`, with the home's path written back as
+    /// `{home}`. None where a file is not there. The first three are brief 2's (its 4.9). The fourth is brief 3's
+    /// (`design/briefs/WORDS.md`, 4.8), and only a script of its `spec` is held to it.
+    pub fn files(&self) -> [Option<String>; 4] {
         let home = self.home.to_string_lossy().into_owned();
-        ["records.jsonl", "report.json", "wanted.jsonl"].map(|name| {
+        FILES.map(|name| {
             std::fs::read(self.home.join("study").join(name))
                 .ok()
                 .map(|bytes| String::from_utf8_lossy(&bytes).replace(&home, "{home}"))
         })
+    }
+}
+
+/// Whether a row signed by hand has an entry of `evidence_refs` given as `{"cbor": HEX}`.
+fn has_cbor_entry(row: &Json) -> bool {
+    row["evidence_refs"].as_array().is_some_and(|entries| entries.iter().any(|entry| entry.get("cbor").is_some()))
+}
+
+/// The files of a node's `study` folder that a pin holds: three for a script of brief 2, four for one of brief 3.
+pub const FILES: [&str; 4] = ["records.jsonl", "report.json", "wanted.jsonl", "words.jsonl"];
+/// The `spec` of a `scripts.json` whose pins hold the fourth file.
+pub const WORDS_PINS: &str = "ciris/study-words-pins/0";
+
+/// How many of `FILES` the pins of a `scripts.json` hold, by its `spec`.
+pub fn files_held(spec: Option<&str>) -> usize {
+    if spec == Some(WORDS_PINS) {
+        4
+    } else {
+        3
     }
 }
 
@@ -312,6 +332,8 @@ pub struct Seen {
     /// For a request: the status, the content type and the body, and the node it was made to.
     pub got: Option<(u16, Option<String>, Vec<u8>)>,
     pub got_on: Option<usize>,
+    /// For a `sign` and a `put`: what each node's door answered, in the door's own words, for `--show`.
+    pub door: Vec<String>,
 }
 
 /// The nodes of one script, and what was signed in it.
@@ -322,6 +344,8 @@ pub struct World {
     loose: BTreeMap<u8, Vec<u8>>,
     /// The rows signed in each call, by the call's place in the script.
     pub rows: Vec<Vec<Row>>,
+    /// What each door answered in the call being made.
+    answered: Vec<String>,
     schema: Schema,
 }
 
@@ -347,7 +371,14 @@ impl World {
         setup: bool,
     ) -> Result<World, String> {
         let schema = Schema::format()?;
-        let mut world = World { nodes: vec![], keys: BTreeMap::new(), loose: BTreeMap::new(), rows: vec![], schema };
+        let mut world = World {
+            nodes: vec![],
+            keys: BTreeMap::new(),
+            loose: BTreeMap::new(),
+            rows: vec![],
+            answered: vec![],
+            schema,
+        };
         let seed_of = |v: &Json| v.as_u64().and_then(|n| u8::try_from(n).ok());
         for (n, node) in script["nodes"].as_array().ok_or("a script has no nodes")?.iter().enumerate() {
             let name = node["name"].as_str().ok_or("a node has no name")?.to_owned();
@@ -455,6 +486,7 @@ impl World {
     /// One call made, and what the gate saw of it.
     pub async fn call(&mut self, call: &Json) -> Result<Seen, String> {
         let mut seen = Seen::default();
+        self.answered.clear();
         if let Some(name) = call["start"].as_str() {
             self.start(name, call["config_text"].as_str())?;
         } else if let Some(name) = call["round"].as_str() {
@@ -467,7 +499,8 @@ impl World {
             seen.signed = vec![self.sign(u8::try_from(seed).map_err(words)?, call).await?];
         } else if let Some(name) = call["put"].as_str() {
             let (n, row) = (self.node(name)?, self.row(&call["row"])?.clone());
-            self.nodes[n].take(&row).await?;
+            let answer = self.nodes[n].take(&row).await?;
+            self.answered.push(format!("{name}: {answer:?}"));
         } else if let Some(name) = call["carry"].as_str() {
             let to = call["to"].as_str().ok_or("a carry names no second node")?;
             seen.carried = Some(self.carry(self.node(name)?, self.node(to)?).await?);
@@ -499,6 +532,7 @@ impl World {
             return Err(format!("no such call: {call}"));
         }
         self.rows.push(seen.signed.clone());
+        seen.door = std::mem::take(&mut self.answered);
         Ok(seen)
     }
 
@@ -567,10 +601,16 @@ impl World {
 
     /// Files of a folder changed, and a store's two row files made again where the call says so.
     fn edit(&mut self, name: &str, call: &Json) -> Result<(), String> {
-        let folder = self.nodes[self.node(name)?].home.join(call["in"].as_str().ok_or("an edit names no folder")?);
+        let home = self.nodes[self.node(name)?].home.clone();
+        let folder = home.join(call["in"].as_str().ok_or("an edit names no folder")?);
         for put in call.get("put").and_then(Json::as_array).map(Vec::as_slice).unwrap_or_default() {
             let file = folder.join(put["path"].as_str().ok_or("a put names no path")?);
             let bytes = match (put["text"].as_str(), put["hex"].as_str()) {
+                // `"home": true`: each `{home}` of the text is the node's home, as in a configuration
+                // (`rust/node/pins-words/PINS_SHAPE.md`). For a `files.jsonl` that names a path from `/`.
+                (Some(text), _) if put["home"].as_bool() == Some(true) => {
+                    text.replace("{home}", &home.to_string_lossy()).into_bytes()
+                }
                 (Some(text), _) => text.as_bytes().to_vec(),
                 (None, Some(text)) => unhex(text).ok_or("a put's hex is no hex")?,
                 (None, None) => return Err("a put has no bytes".into()),
@@ -607,6 +647,16 @@ impl World {
                 "evidence_refs" => {
                     let mut digests = vec![];
                     for digest in given.as_array().ok_or("evidence_refs is no list")? {
+                        // `{"cbor": HEX}`: one CBOR item put in as it is, for an entry of another form
+                        // (`rust/node/pins-words/PINS_SHAPE.md`).
+                        if let Some(item) = digest.get("cbor") {
+                            let bytes = item.as_str().and_then(unhex).ok_or("an entry's cbor is no hex")?;
+                            let item = ciris_verify_core::cde::decode(&bytes).map_err(|e| {
+                                format!("an entry's cbor is no item in the deterministic encoding: {e:?}")
+                            })?;
+                            digests.push(item);
+                            continue;
+                        }
                         let bytes = digest.as_str().and_then(unhex32).ok_or("a digest is not 64 hex digits")?;
                         digests.push(Value::Array(vec![Value::Nint(15), Value::Bytes(bytes.to_vec())]));
                     }
@@ -646,8 +696,25 @@ impl World {
             Some(given) => given.as_str().ok_or("sub is no text")?,
             None => call["row"]["record"].as_str().ok_or("a row signed by hand has neither a sub nor a record")?,
         };
-        let draft =
-            draft_row(&kid, &iss, sub, kind, family, &payload).map_err(|e| format!("the draft is refused: {e:?}"))?;
+        let draft = match draft_row(&kid, &iss, sub, kind, family, &payload) {
+            Ok(draft) => draft,
+            // The store's drafting asks the door's own check of a payload before it signs. A row with an entry
+            // given as CBOR is signed all the same, so that the door answers and not the drafting: its header is
+            // the one of the same row without those entries, which names nothing of the payload but its times.
+            Err(_) if has_cbor_entry(&call["row"]) => {
+                let mut plain = call["row"].clone();
+                if let Some(entries) = plain.get_mut("evidence_refs").and_then(Json::as_array_mut) {
+                    entries.retain(|entry| entry.get("cbor").is_none());
+                }
+                let header = draft_row(&kid, &iss, sub, kind, family, &self.payload(&iss, &plain)?)
+                    .map_err(|e| format!("the draft is refused: {e:?}"))?
+                    .protected;
+                let payload = ciris_verify_core::cde::encode(&payload);
+                let sig_structure = ciris_verify_core::edition2::sig_structure(&header, &payload);
+                Draft { protected: header, payload, sig_structure }
+            }
+            Err(e) => return Err(format!("the draft is refused: {e:?}")),
+        };
         let statement = key.engine.sign_draft(&draft).await.map_err(words)?;
         let id = RowId::of_statement(&statement).ok_or("a statement signed by hand is no row's")?;
         let payload = cbor::payload_of(&statement).ok_or("a statement signed by hand could not be read")?;
@@ -662,7 +729,9 @@ impl World {
                 let record = self.loose[&seed].clone();
                 self.nodes[n].learn(&record).await?;
             }
-            self.nodes[n].take(&row).await?;
+            let answer =
+                self.nodes[n].take(&row).await.map_err(|e| format!("the door of {name} refused the row: {e}"))?;
+            self.answered.push(format!("{}: {answer:?}", self.nodes[n].name));
         }
         Ok(row)
     }

@@ -4,8 +4,12 @@
 //! shortest, and a map's entries are in the bytewise order of their encoded names. Six forms are written and no other:
 //! an unsigned integer, a negative integer, a byte string, a text, an array and a map. The test file holds this to the
 //! examples of RFC 8949, appendix A.
+//!
+//! A seventh value is not a form: [`Value::Raw`] is one item a script gives already encoded, for an entry of
+//! `evidence_refs` of a form the six do not write (`rust/node/pins-words/PINS_SHAPE.md`). Its bytes are put where the
+//! item stands and are not read: nothing here decodes CBOR.
 
-/// One value of the six forms a payload uses.
+/// One value of the six forms a payload uses, or one item given as its bytes.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Value {
     /// An integer from 0 to 2^64 - 1.
@@ -17,6 +21,8 @@ pub enum Value {
     Array(Vec<Value>),
     /// The entries in any order: they are put in order when the map is written.
     Map(Vec<(Value, Value)>),
+    /// One item as its encoding, written as it is. Whether the bytes are one well-formed item is not asked.
+    Raw(Vec<u8>),
 }
 
 impl Value {
@@ -126,6 +132,7 @@ fn put(v: &Value, out: &mut Vec<u8>) {
                 out.extend_from_slice(&x);
             }
         }
+        Value::Raw(bytes) => out.extend_from_slice(bytes),
     }
 }
 
@@ -162,5 +169,18 @@ mod tests {
         );
         assert_eq!(v.get("refs"), Some(&Value::Uint(2)));
         assert_eq!(v.get("other"), None);
+    }
+
+    #[test]
+    fn an_item_given_as_bytes_is_written_as_it_is() {
+        // a text, the simple value null, and a head that is not the shortest: none is read or changed
+        for given in [vec![0x61, b'a'], vec![0xf6], vec![0x18, 0x01]] {
+            assert_eq!(encode(&Value::Raw(given.clone())), given);
+            let within = Value::Array(vec![Value::Uint(1), Value::Raw(given.clone())]);
+            assert_eq!(encode(&within), [vec![0x82, 0x01], given].concat());
+        }
+        let raw = Value::Raw(vec![0x61, b'a']);
+        assert!(raw.as_text().is_none() && raw.as_array().is_none() && raw.as_bytes().is_none());
+        assert!(raw.as_int().is_none() && raw.get("a").is_none());
     }
 }

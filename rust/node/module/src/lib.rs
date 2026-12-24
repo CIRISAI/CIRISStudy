@@ -20,6 +20,7 @@ pub mod json;
 pub mod pass;
 pub mod read;
 pub mod row;
+pub mod words;
 
 pub use ciris_server::ciris_persist as persist;
 

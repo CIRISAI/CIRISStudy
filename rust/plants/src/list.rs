@@ -611,15 +611,22 @@ pub const PLANTS: &[Plant] = &[
     Plant { name: "line_ends_at_a_line_feed_only", covers: "4.8", file: "store.rs",
         old: r#"matches!(c, '\n' | '\r' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}' | '\u{2029}')"#,
         new: r#"c == '\n'"# },
+    // Since `design/briefs/WORDS.md` the file has one reader, `listed`, and an entry keeps its line's whole value.
     Plant { name: "files_later_line_does_not_replace", covers: "4.8", file: "store.rs",
-        old: r#"Some(earlier) => s.files[earlier].path = path,"#,
-        new: r#"Some(_) => {}"# },
+        old: r#"            Some(earlier) => {
+                files[earlier].path = path;
+                files[earlier].value = v;
+            }"#,
+        new: r#"            Some(_) => {}"# },
     Plant { name: "files_later_line_takes_a_new_place", covers: "4.8", file: "store.rs",
-        old: r#"Some(earlier) => s.files[earlier].path = path,"#,
-        new: r#"Some(earlier) => {
-                    s.files.remove(earlier);
-                    s.files.push(Listed { digest, path });
-                }"# },
+        old: r#"            Some(earlier) => {
+                files[earlier].path = path;
+                files[earlier].value = v;
+            }"#,
+        new: r#"            Some(earlier) => {
+                files.remove(earlier);
+                files.push(Listed { digest, path, value: v });
+            }"# },
     Plant { name: "add_takes_an_entry_of_any_name", covers: "4.8", file: "store.rs",
         old: r#"if name.ends_with(".json") {
                         names.push(name);

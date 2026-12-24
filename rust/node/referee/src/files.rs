@@ -1,8 +1,12 @@
-//! The three files a module writes in the node's `study` folder.
+//! The files a module writes in the node's `study` folder.
 //!
 //! `design/briefs/NODE.md`, 4.9: `report.json`, `records.jsonl` and `wanted.jsonl`. They are written at the end of
 //! each round. Once the module has made a round, each is written again when what is held is brought up to date
 //! outside a round and its bytes would differ.
+//!
+//! `design/briefs/WORDS.md`, 4.8, adds a fourth, `words.jsonl`, written wherever `records.jsonl` is and in the same
+//! way. It is written for every script. A pin has it only where the scripts are brief 3's (`script::WORDS_PINS`), so
+//! the pins of brief 2 do not show it.
 
 use crate::bytes::{written, Listed};
 use crate::config::SPEC;
@@ -10,10 +14,12 @@ use crate::hash::Hash;
 use crate::held::{Looked, View};
 use crate::json::{line, Json};
 use crate::node::{Last, Module, Refused, StoreReport};
+use crate::words;
+use ciris_study::schema::Schema;
 use std::collections::BTreeMap;
 use std::path::Path;
 
-/// The names of the three files, in the order they are written.
+/// The names of the three files of brief 2, in the order they are written. `words::NAME` is written after them.
 pub const NAMES: [&str; 3] = ["report.json", "records.jsonl", "wanted.jsonl"];
 
 fn refused(refused: &Option<Refused>) -> Json {
@@ -88,22 +94,25 @@ pub fn wanted_line(digest: &Hash, store: &str, last: &Listed) -> String {
     ]))
 }
 
-/// The text of each of the three files, as the module would write them now. None where it has made no round that
-/// writes files: where there is no `stores.json`, none is written.
-pub fn texts(iss: Option<&str>, module: &Module) -> Option<[String; 3]> {
+/// The text of each of the four files, as the module would write them now: the three of brief 2 in the order of
+/// [`NAMES`], and then `words.jsonl`. None where it has made no round that writes files: where there is no
+/// `stores.json`, none is written.
+pub fn texts(iss: Option<&str>, module: &Module, schema: &Schema) -> Option<[String; 4]> {
     let last = module.last.as_ref()?;
     let node_view = module.held.look(View::Node);
-    Some([line(&report(iss, module, last, &node_view)), node_view.written(), last.wanted.clone()])
+    // `words.jsonl` is of the same read as `records.jsonl`, at the same writing (4.8)
+    let words = words::written(&module.config, &module.held, &node_view, schema);
+    Some([line(&report(iss, module, last, &node_view)), node_view.written(), last.wanted.clone(), words])
 }
 
 /// The files, written in the `study` folder of a node's home: each under another name there, and then moved into
-/// place. At the end of a round all three are written. Outside a round, each one whose bytes would differ.
-pub fn write(home: &Path, iss: Option<&str>, module: &Module, in_a_round: bool) -> Result<(), String> {
-    let Some(texts) = texts(iss, module) else {
+/// place. At the end of a round all four are written. Outside a round, each one whose bytes would differ.
+pub fn write(home: &Path, iss: Option<&str>, module: &Module, in_a_round: bool, schema: &Schema) -> Result<(), String> {
+    let Some(texts) = texts(iss, module, schema) else {
         return Ok(());
     };
     let folder = home.join("study");
-    for (name, text) in NAMES.iter().zip(texts) {
+    for (name, text) in NAMES.iter().chain(std::iter::once(&words::NAME)).zip(texts) {
         let at = folder.join(name);
         if !in_a_round && std::fs::read(&at).is_ok_and(|bytes| bytes == text.as_bytes()) {
             continue;

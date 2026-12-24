@@ -4,7 +4,6 @@
 //! then in the blob folders, and a file is read and hashed each time it is asked.
 
 use crate::row::{digest_of, Line};
-use ciris_study::json;
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -25,18 +24,17 @@ pub struct Listing {
 }
 
 impl Listing {
-    /// Read from the store's folder. A file that is not there lists nothing, and a line that is no object with a
-    /// digest is passed over: the crate of brief 1 has read the file before this does.
-    pub fn read(store: &Path) -> Listing {
+    /// From a store's `files.jsonl` as the crate of brief 1 read it, by its one reader (`design/briefs/WORDS.md`,
+    /// 4.3). An entry whose digest is not `sha-256:` and 64 hex digits names no digest a line can have, and is passed
+    /// over.
+    pub fn from_entries(files: &[ciris_study::store::Listed]) -> Listing {
         let mut last = HashMap::new();
-        let text = std::fs::read(store.join("files.jsonl")).unwrap_or_default();
-        for raw in text.split(|b| *b == b'\n').filter(|l| !l.is_empty()) {
-            let Some(v) = json::read(raw) else { continue };
-            let Some(digest) = v.str_of("digest").and_then(digest_of) else { continue };
-            let member = |name: &str| v.str_of(name).map(str::to_owned);
+        for entry in files {
+            let Some(digest) = digest_of(&entry.digest) else { continue };
+            let member = |name: &str| entry.value.str_of(name).map(str::to_owned);
             last.insert(
                 digest,
-                Listed { path: member("path"), repo: member("repo"), commit: member("commit"), at: member("at") },
+                Listed { path: entry.path.clone(), repo: member("repo"), commit: member("commit"), at: member("at") },
             );
         }
         Listing { last }

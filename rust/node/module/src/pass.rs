@@ -17,6 +17,7 @@ use crate::persist::present::k5::study::{Act, Answer};
 use crate::persist::Engine;
 use crate::read::{self, Seen, View};
 use crate::row::{self, Entry, Line};
+use crate::words;
 use crate::{Config, Configured, Module, Place, StoreConf, SPEC};
 use ciris_study::schema::Schema;
 use ciris_study::store::Store;
@@ -354,15 +355,21 @@ impl Module {
         ])
     }
 
-    /// The files of 4.9, written in the node's `study` folder. At the end of a round all three are written. Outside
-    /// a round the report and the read are written where their bytes differ, and `wanted.jsonl` stays.
+    /// The files of 4.9, and `words.jsonl` (`design/briefs/WORDS.md`, 4.8), written in the node's `study` folder. At
+    /// the end of a round all four are written. Outside a round the report, the read and the words are written
+    /// where their bytes differ, and `wanted.jsonl` stays.
     fn write_files(&self, outside_a_round: bool) {
-        if matches!(self.configured, Configured::NoFile) {
-            return;
-        }
+        let config = match &self.configured {
+            Configured::NoFile => return,
+            Configured::Refused(_) => None,
+            Configured::Is(config) => Some(config),
+        };
         let folder = self.home.join("study");
+        let seen = read::see(&self.held, View::Node);
+        let answers = read::read(&seen);
         write_file(&folder, "report.json", &json::line(&self.report()), outside_a_round);
-        write_file(&folder, "records.jsonl", &self.read_written(View::Node), outside_a_round);
+        write_file(&folder, "records.jsonl", &read::written(&answers), outside_a_round);
+        write_file(&folder, "words.jsonl", &words::written(config, &seen, &answers), outside_a_round);
         if !outside_a_round {
             write_file(&folder, "wanted.jsonl", &self.last.wanted, false);
         }
@@ -556,7 +563,7 @@ impl Module {
         // Step 4. The plan, made for every line before anything is signed.
         round.reached_4[i] = true;
         round.lines.extend(lines.iter().map(|line| (line.dimension.clone(), line.record.clone())));
-        let listing = Listing::read(&store.folder);
+        let listing = Listing::from_entries(&opened.files);
         let held_file = |line: &Line, d: &[u8; 32]| bytes::source(&store.folder, &listing, &config.blobs, line, d);
         let mut decided: Vec<Decided> = Vec::with_capacity(lines.len());
         let mut refusal: Option<Refused> = None;

@@ -403,17 +403,12 @@ pub const PLANTS: &[Plant] = &[
     Plant { name: "own_file_not_asked", covers: "4.5 the record's own file", file: "bytes.rs",
         old: r#"if line.evidence.first() == Some(d) {"#,
         new: r#"if line.evidence.first() == Some(d) && line.record.is_empty() {"# },
-    Plant { name: "listed_file_by_the_first_line_with_the_digest", covers: "4.5 the listed file", file: "bytes.rs",
-        old: r#"            last.insert(
-                digest,
-                Listed { path: member("path"), repo: member("repo"), commit: member("commit"), at: member("at") },
-            );"#,
-        new: r#"            last.entry(digest).or_insert(Listed {
-                path: member("path"),
-                repo: member("repo"),
-                commit: member("commit"),
-                at: member("at"),
-            });"# },
+    // Before `design/briefs/WORDS.md` the module read `files.jsonl` itself, and a plant here kept the first line
+    // with a digest. The crate of brief 1 reads the file now, and its own plants hold that rule
+    // (`rust/plants/src/list.rs`, `files_later_line_does_not_replace`). What is left here is which entries are taken.
+    Plant { name: "listed_file_of_the_first_entry_alone", covers: "4.5 the listed file", file: "bytes.rs",
+        old: r#"for entry in files {"#,
+        new: r#"for entry in files.iter().take(1) {"# },
     Plant { name: "listed_file_taken_from_the_records_folder", covers: "4.5 the listed file", file: "bytes.rs",
         old: r#"let file = store.join(path);"#,
         new: r#"let file = store.join("records").join(path);"# },
@@ -882,7 +877,7 @@ pub const PLANTS: &[Plant] = &[
         old: r#"Decided::CitesUnsigned => report.cites_unsigned.push(line.record.clone()),"#,
         new: r#"Decided::CitesUnsigned => report.not_held.push(line.record.clone()),"# },
     Plant { name: "read_file_is_of_the_commons", covers: "4.9 the read's file", file: "pass.rs",
-        old: r#"write_file(&folder, "records.jsonl", &self.read_written(View::Node), outside_a_round);"#,
+        old: r#"write_file(&folder, "records.jsonl", &read::written(&answers), outside_a_round);"#,
         new: r#"write_file(&folder, "records.jsonl", &self.read_written(View::Commons), outside_a_round);"# },
     Plant { name: "wanted_in_the_other_order", covers: "4.9 wanted: once and in order", file: "pass.rs",
         old: r#"for (digest, store) in &round.wanted {"#,

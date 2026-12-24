@@ -331,8 +331,11 @@ program and ends with 2, with nothing on standard output: no command or another 
 it, an option that is not taken, `--to` twice or never, no store, a `--source` for `pack`. Those words are the
 program's own.
 
-`NAME` is a store's `repo` text, exactly, and `WHERE` is whatever git takes as a repository. The text of a `--source`
-is cut at its first `=`.
+`NAME` is a store's `repo` text, exactly. `WHERE` is an address or a path, as git takes one for the `url` of a remote,
+and the caller's settings may rewrite it (`url.BASE.insteadOf`). It is never the name of a remote. The first draft
+said "whatever git takes as a repository", which a remote's name is too. The program's git works in a repository of
+its own (4.4), where a remote of the caller's repository could not be meant, so the build settled it on 2026-12-24,
+and a case holds it. The text of a `--source` is cut at its first `=`.
 
 `gather` opens each store as the crate of brief 1 opens one for `rows` (`Store::open`, its 4.8). Every part of the
 store is read, each record must fit the schema and give its name's id, and whatever makes `rows` refuse a store makes
@@ -392,18 +395,28 @@ it gives the bytes of a file or one word. The first of these that holds gives th
 The bytes of a file are what git gives for its blob with no change: no line ending is turned, and no filter is run.
 
 **The program's own way**, which the referee does not have to share. t7 tried it. Git is found on the caller's `PATH`
-and run with the caller's environment, but for three things. The variables that git itself lists as belonging to one
+and run with the caller's environment, but for five things. The variables that git itself lists as belonging to one
 repository are taken out: `git rev-parse --local-env-vars` gives the list, and git 2.43.0 lists 15, `GIT_DIR` and
 `GIT_WORK_TREE` among them. Two of the list stay, `GIT_CONFIG_PARAMETERS` and `GIT_CONFIG_COUNT`: they carry the
 settings a caller gives for one call, access to a source among them, and git itself hands them on when it goes into
-a submodule. `GIT_TERMINAL_PROMPT=0` and `GIT_LITERAL_PATHSPECS=1` are set. And git is given no standard input. Where
-git cannot be started at all, the command is refused (4.6).
+a submodule. `GIT_GLOB_PATHSPECS` and `GIT_ICASE_PATHSPECS` are taken out too. They are not in git's list, and with
+either set beside the next one git 2.43.0 stops at `ls-tree`, saying "global 'literal' pathspec setting is
+incompatible with all other global pathspec settings": every place would be `path`. The build found that on
+2026-12-24, and two cases hold it. `GIT_TERMINAL_PROMPT=0` and `GIT_LITERAL_PATHSPECS=1` are set. Every call is given
+`-c maintenance.auto=false -c gc.auto=0` before anything else, so that git starts no upkeep of the repository it
+works in. A setting given that way stands over one the caller's environment gives. After a fetch git starts
+`maintenance run --auto`, and once a repository has more than fifty packs that upkeep goes on in the background: it
+outlives the command, and writes into the folder the command removes. The gate found it on 2026-12-24, on a busy
+machine, where a case with sixty commits left that folder behind in 7 of 12 runs. And git is given no standard input.
+Where git cannot be started at all, the command is refused (4.6).
 
-A new folder is made under the system's temporary folder and removed at the end, whatever the end is. For each source
-it has one bare repository, named by the first 16 hex digits of the SHA-256 of the repository text and made with
-`git init --quiet --bare --object-format=sha1`. Every later call names it with `--git-dir`. It is given a remote
-`origin` at WHERE, with `remote.origin.promisor` true and `remote.origin.partialclonefilter` `blob:none`: git may then
-ask that remote later for a file it left out. Then, for the places to be asked of that source:
+A new folder is made under the system's temporary folder and removed at the end, whatever the end is. 4.6 says when
+it is made, and what follows where it cannot be. For each source it has one bare repository, named by the first 16
+hex digits of the SHA-256 of the repository text and made with `git init --quiet --bare --object-format=sha1`. Every
+later call names it with `--git-dir`. It is given a remote `origin` at WHERE by `config remote.origin.url WHERE`, so
+that a WHERE that begins with `-` is a value and no option, with `remote.origin.promisor` true and
+`remote.origin.partialclonefilter` `blob:none`: git may then ask that remote later for a file it left out. Then, for
+the places to be asked of that source:
 
 1. the commits, 50 to a call: `fetch --quiet --no-tags --depth 1 --filter=blob:none origin COMMIT...`. Where a call
    fails, each of its commits is fetched alone. A commit is `commit` where it fails alone, or where
@@ -436,7 +449,7 @@ brief 1's own, in its words (its 4.11).
 |---|---|
 | `unreadable: NAME`, `does_not_fit: NAME`, `not_a_record_file: NAME`, `not_a_store: PATH`, `name_not_utf8: PATH`, `cannot_read: PATH: WORDS` | as brief 1's 4.11 gives them for `rows`, and for `pack` as it gives them for `check`. A store whose path is no folder is `not_a_store` for both commands. WORDS are the system's own, so a pin holds only how the line begins |
 | `bad_source: TEXT` | a `--source` has no `=`, or nothing before it, or nothing after it, or its NAME was given before |
-| `not_a_folder: PATH` | something is at BLOBS and is no folder |
+| `not_a_folder: PATH` | something is at BLOBS, a link followed, and is no folder. A link that points at nothing has nothing there |
 | `no_git: WORDS` | git cannot be started. WORDS are the system's own, so a pin holds only how the line begins |
 
 A command does these in this order, and the first refusal met ends it:
@@ -446,13 +459,21 @@ A command does these in this order, and the first refusal met ends it:
 2. each `--source`, in the order given: `bad_source`;
 3. BLOBS: `not_a_folder`;
 4. each store, in the order given, is read whole: the crate's refusals;
-5. `gather` works out what is wanted and where each is named (4.3). Where a place is to be asked of a source, git is
-   started, first with `--version`: `no_git` where it cannot be. Where none is to be asked, git is not looked for;
-6. BLOBS is made where nothing is there, with the folders above it. Then the files are fetched and written, and the
-   lines are printed.
+5. `gather` works out what is wanted and where each is named (4.3). Where a wanted digest comes to step 5 of 4.3,
+   git is started, first with `--version`: `no_git` where it cannot be. That holds whatever the form of the digest's
+   places, one that git is then not asked about among them. Where no digest comes that far, git is not looked for;
+6. where git was started, the folder it works in (4.4) is made new under the system's temporary folder:
+   `cannot_read`, with the temporary folder's path, where it cannot be. Then BLOBS is made where nothing is there,
+   with the folders above it, by `pack` as by `gather` and where nothing is wanted too. Then the files are fetched.
+   Then they are written, in the order of 4.3, and for `pack` of 4.5. The lines are printed last.
 
 So nothing is fetched or written before step 6, and every refusal but `cannot_read` comes before it. A `cannot_read`
-can come at any step, and at step 6 it can leave files written.
+can come at any step, and at step 6 it can leave files written: where a file cannot be written, the files before it
+in that order stay written, no later one is written, nothing is left in the folder under another name, and nothing
+is printed to standard output. A folder that is there under a digest's name is such a case. Where the folder git
+works in cannot be made, BLOBS is not made either. The first build made that folder when the first place was asked,
+after BLOBS: a command could then be refused with an empty blob folder left behind, and the order was changed on
+2026-12-24.
 
 ### 4.7 The node's own check
 
@@ -516,7 +537,9 @@ written by the rule of brief 2's 4.1.
 
 Within one writing a file is read and hashed once, however many rows name it. Nothing found in one writing is kept
 for the next. Brief 2's `digests_of` gives nothing for a payload in which one entry has another form. This file
-reads the entries one by one.
+reads the entries one by one, by one function of the module's that is given a payload and nothing else. The door of
+CIRISPersist `v63.4.2` takes no row that has an entry of another form (4.9), so no head row has one today, and the
+gate hands that function payloads no door would take (W5).
 
 ### 4.9 The scripts, the cases, the sources and the pins
 
@@ -538,7 +561,9 @@ brief differ, the brief is mended first.
 referee and the gate hold four files after every call. Where it has brief 2's `spec` they hold three, as before. No
 new kind of call is needed. A blob folder is a folder in the node's home that the configuration names, and an `edit`
 call writes its files. A row of another signer is a `sign` call. In this folder's scripts an entry of a `sign` call's
-`evidence_refs` may also be `{"cbor": HEX}`: one CBOR item put in as it is, for an entry of another form.
+`evidence_refs` may also be `{"cbor": HEX}`: one CBOR item put in as it is, for an entry of another form. And a
+`put` of an `edit` may have `"home": true`: each `{home}` in its `text` is then written as the node's home, as in a
+`config_text`, so that a `files.jsonl` can name a path from `/`.
 
 **`sources.json`** is `{"sources", "spec"}`. A source is `{"commits", "name"}`. A commit is `{"date", "id", "message",
 "parent", "tree"}`: `date` in whole seconds; `id`, the commit's 40 hex digits; `parent`, the place in `commits` of its
@@ -561,13 +586,21 @@ that it comes near and does not give. Its steps are done in order in a new and e
 step, and the only one of its kind, is `{"run": ARGS}`, with nothing else in it: what the command does is the
 referee's to pin. In an argument, `{here}` is the full path of the case's folder and `{source:NAME}` that of the
 source's folder, which is made outside the case's folder. An argument written `{"hex": HEX}` is the bytes HEX gives.
-Every case gives `--to {here}/blobs`, and what the blob folder holds before is what its steps put there. `git` is
+Every case whose command comes to step 6 of 4.6 gives `--to {here}/blobs`, but for one whose blob folder is to be
+under a file, and what the blob folder holds before is what its steps put there. `git` is
 true, or false for a case that is run with no git on its `PATH`.
 
-The program is run in the case's folder with an environment the gate makes: a `PATH`; a home that is a new and empty
-folder; `GIT_CONFIG_NOSYSTEM=1`; and `GIT_CONFIG_GLOBAL` at an empty file. So no configuration of the machine reaches
-a case. `env`, where a case has it, is an object of variables added to those, with `{here}` and `{source:NAME}`
-written out as in an argument.
+The program is run in the case's folder, with no standard input, and with an environment the gate makes, which
+has these and nothing else: a `PATH`; a home that is a new and empty folder; `TMPDIR` at a new and empty folder;
+`GIT_CONFIG_NOSYSTEM=1`; and `GIT_CONFIG_GLOBAL` at a file of the gate's. The three are outside the case's folder. So
+no configuration of the machine reaches a case. `env`, where a case has it, is an object of variables added to
+those, with `{here}` and `{source:NAME}` written out as in an argument.
+
+That file of the gate's is a trap for git's own upkeep (4.4), and it gives git nothing else. It names a folder of
+hooks with the one hook git runs before that upkeep, `pre-auto-gc`, and it sets `gc.auto` and `gc.autoPackLimit` to
+1, so that the upkeep would start as soon as a repository has two packs. The hook leaves a mark outside the case's
+folder, and the gate holds that no command leaves it. The file was empty until 2026-12-24. With the trap, and before
+the mend of 4.4, 39 of the 157 cases started the upkeep.
 
 **A case's pin** is `{"blobs", "ends", "name", "out", "refusal", "refusal_begins", "usage"}`. `out` is what was
 printed to standard output, with the case's folder written back as `{here}`. `ends` is the number the command ended
@@ -575,7 +608,8 @@ with. `refusal` is the one line on standard error, or null; where the line ends 
 `refusal_begins` holds its beginning in its place: `cannot_read: PATH: ` with the path, or `no_git: `. `usage` is
 true where the command ended with 2. Nothing else is on standard error but where `usage` is true. `blobs` is each
 file directly in `{here}/blobs` after the command, `{"name", "sha256"}`, in the bytewise order of the names, or null
-where that is no folder. The command changes nothing else in the case's folder, and the gate holds it to that.
+where that is no folder. The command changes nothing else in the case's folder, and the gate holds it to that. It
+holds too that the folder `TMPDIR` names is empty again after the command.
 
 **What there must be.** At the least one case for each word of 4.3 and of 4.4, each of them given and withheld; each
 cause of `commit` and of `path` in 4.4's table that needs no broken source: a commit text of another form, an id the
@@ -592,7 +626,9 @@ record the node holds in a blob folder, in a store of its own, and nowhere; a he
 `no_answer` of two plain heads, and one where a head is a `withdraws`; an answer that is ended; a record whose row is
 −1 with no finding; a refused configuration, whose every line has `held` 0; a row that comes after the one round, and
 a blob folder filled after it, each shown by a `refresh`; and a row whose second entry has another form, where the
-node's door takes one. The pins' author tries that door first, and the results say what it answered.
+node's door takes one. The pins' author tries that door first, and the results say what it answered. It was tried on
+2026-12-24, and the door takes none: `PINS_SHAPE.md` has each form and what was answered. So no script has such a
+row, and W5 hands the module's reading of a payload's entries such a payload itself.
 
 ### 4.10 What the referee is
 
@@ -624,7 +660,7 @@ machine with no fault in the module.
 | W2 the sources | each source the gate makes from `sources.json` has the commit ids written there |
 | W3 the cases | for every case, `study-words` prints the pinned lines to each of the two outputs, ends with the pinned number, leaves in the blob folder the pinned names, each with the pinned SHA-256, and changes nothing else in the case's folder |
 | W4 the scripts | after every call, the four files of each node are the pinned bytes, and everything N3 holds of a script holds |
-| W5 the gate's own count | with the gate's own reading of each store and of each blob folder, and its own SHA-256: for every line of `words.jsonl`, `digests`, `held` and `words` are what the gate counts. And for every case, the four counts of `gather`'s last line, and each missing file's word and places, are what the gate takes from the stores and the sources' description, without asking git |
+| W5 the gate's own count | with the gate's own reading of each store and of each blob folder, and its own SHA-256: for every line of `words.jsonl`, `digests`, `held` and `words` are what the gate counts. For every case, the four counts of `gather`'s last line, and each missing file's word and places, are what the gate takes from the stores and the sources' description, without asking git. And the module's reading of a payload's entries, handed payloads in which an entry has each other form the door was tried with, counts every entry and gives a digest for none but those of the form `[-16, 32 bytes]` |
 | W6 gathered, then signed | a store made for the gate, with lines that lack a named file: a round reports them `not_held`; after `gather` from a source the gate made, the next round signs each of them, and `words.jsonl` has every digest held |
 | W7 the stores | all twelve at `self` on one node with no blob folder: `words.jsonl` has one line for each row signed, each with `words` true and `held` equal to `digests`. A second node of the same owner, with no store, is carried what the first holds and given a blob folder that `pack` filled from the twelve stores: it has the same lines for the first node's rows. A third, carried the rows and given no folder, has each line with `held` 0, `words` false and `findings` null. At the first two, each line's findings are those the gate takes itself by asking brief 1's crate about the record alone. On today's stores every such list is empty, so the four tokens are shown by the scripts alone |
 

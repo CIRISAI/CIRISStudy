@@ -1,28 +1,30 @@
-//! The planted faults of brief 2 (`design/briefs/NODE.md`, part 5).
+//! The planted faults of brief 2 (`design/briefs/NODE.md`, part 5) and of brief 3 (`design/briefs/WORDS.md`, part 5).
 //!
-//! Each fault is an edit of the module's text that matches exactly once. It is built into a copy of the workspace
-//! and read by the gate: first by the tests that read the scripts, and by N4, the twelve stores, where those are
-//! green. N1 and N2 do not read the module, and N11, the cost, is not asked. A plant is caught when a test is red. A
-//! plant that nothing catches is a missing script.
+//! Each fault is an edit of one file's text that matches exactly once: a file of the module, or of the program
+//! `study-words`. It is built into a copy of the workspace and read by the gate: first by the tests that read the
+//! scripts and the cases, and by the tests of the twelve stores, N4 and W7, where those are green. A fault in the
+//! program is read by the tests that run the program, W3, W5, W6 and then W7: no other test reads it. N1, N2 and W1
+//! read neither the module nor the program, and N11, the cost, is not asked. A plant is caught when a test is red. A
+//! plant that nothing catches is a missing script or a missing case.
 //!
-//!     plants [--root DIR] [--work DIR] [--target DIR] [--only NAME,NAME] [--scripts-only] [--list]
+//!     plants [--root DIR] [--work DIR] [--target DIR] [--only NAME,NAME] [--words] [--scripts-only] [--list]
 //!
-//! It prints a line a plant, in the order of the list, and a last line with the count. It ends with 1 where a plant
-//! is missed, does not build, or ends the gate some other way, and with 2 where its own list is at fault. `--list`
-//! checks the list and builds nothing. `--scripts-only` does not ask the twelve stores: a plant that the scripts'
-//! tests leave green is then counted as missed. It is for finding the scripts that are missing, and a run that is
-//! to count is made without it.
+//! It prints a line a plant, in the order of the two lists, and a last line with the count. It ends with 1 where a
+//! plant is missed, does not build, or ends the gate some other way, and with 2 where its own list is at fault.
+//! `--list` checks the lists and builds nothing. `--words` takes the plants of brief 3 alone. `--scripts-only` does
+//! not ask the twelve stores: a plant that the first tests leave green is then counted as missed. It is for finding
+//! the scripts and the cases that are missing, and a run that is to count is made without it.
 //!
 //! `--work` is where the copy is made and where the gate keeps its nodes' homes, and without it
 //! `rust/node/target/plants`. `--target` is the folder the copy is built in, and without it `target` in the work
-//! folder. The plants are built one at a time, in one copy with one target folder. The module and the gate are built
-//! without optimisation and with what the last build left, so that a plant costs seconds: the crates they stand on
-//! are built once, as the workspace's own build builds them. Before the first plant the copy is built as it is, and
-//! the same tests have to be green.
+//! folder. The plants are built one at a time, in one copy with one target folder. The module, the gate and the
+//! program are built without optimisation and with what the last build left, so that a plant costs seconds: the
+//! crates they stand on are built once, as the workspace's own build builds them. The referee is not built: no test
+//! that is asked runs it. Before the first plant the copy is built as it is, and the same tests have to be green.
 //!
 //! Nothing is written outside the work folder and the target folder, and no node is started: the gate's nodes are
-//! engines in memory. The repository is read. After every plant the program holds that no file of the pins or of a
-//! store of the repository has another length or another time than before, and stops if one has.
+//! engines in memory. The repository is read. After every plant the program holds that no file of either pins
+//! folder or of a store of the repository has another length or another time than before, and stops if one has.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -31,13 +33,15 @@ use std::process::{Command, Stdio};
 use std::time::{Duration, Instant, SystemTime};
 
 mod list;
+mod words;
 
 /// One planted fault.
 pub struct Plant {
     pub name: &'static str,
-    /// The part of the brief it is a fault in, as [`PARTS`] or [`OTHER_PARTS`] names it.
+    /// The part of its brief it is a fault in, as [`PARTS`], [`OTHER_PARTS`], [`WORDS_PARTS`] or
+    /// [`WORDS_OTHER_PARTS`] names it.
     pub covers: &'static str,
-    /// The file of `rust/node/module/src` that is edited.
+    /// The file that is edited: one of `rust/node/module/src`, or, where it has a `/`, one of `rust/node`.
     pub file: &'static str,
     pub old: &'static str,
     pub new: &'static str,
@@ -220,11 +224,156 @@ const OTHER_PARTS: [&str; 12] = [
     "4.9 the counts of a store",
     "4.9 report: at, where no round reached step 3",
 ];
-const SOURCES: [&str; 8] = ["lib.rs", "json.rs", "row.rs", "bytes.rs", "pass.rs", "read.rs", "http.rs", "main.rs"];
-const USAGE: &str = "plants [--root DIR] [--work DIR] [--target DIR] [--only NAME,NAME] [--scripts-only] [--list]";
-/// How long the gate may take: the tests that read the scripts, and N4.
+
+/// Every part that the table of brief 3's part 5 asks a plant for: 76.
+const WORDS_PARTS: [&str; 76] = [
+    // 4.2: the four counts and the last line of `gather`; the line of a missing file, with its places; the two
+    // endings; the line and the counts of `pack`; an option given twice
+    "words 4.2 gather: wanted",
+    "words 4.2 gather: already there",
+    "words 4.2 gather: copied",
+    "words 4.2 gather: fetched",
+    "words 4.2 gather: the last line",
+    "words 4.2 gather: the line of a missing file",
+    "words 4.2 gather: how it ends",
+    "words 4.2 pack: how it ends",
+    "words 4.2 pack: the line and the counts",
+    "words 4.2 an option given twice",
+    // 4.3: the order of stores, of records and of references; wanted once; held by its own store alone; the six
+    // words in their order; the places, `also` among them, and one listed once
+    "words 4.3 the order of stores",
+    "words 4.3 the order of records",
+    "words 4.3 the order of references",
+    "words 4.3 wanted once",
+    "words 4.3 held by its own store alone",
+    "words 4.3 already",
+    "words 4.3 copied",
+    "words 4.3 unnamed",
+    "words 4.3 no_source",
+    "words 4.3 fetched",
+    "words 4.3 not_found",
+    "words 4.3 the places, also among them",
+    "words 4.3 a place listed once",
+    // 4.4: the three words; the commit's form; an object that is no commit; a path that is not asked; a folder, a
+    // link and another repository's commit; the bytes unchanged; the caller's `GIT_DIR` taken out; the caller's
+    // setting kept
+    "words 4.4 the word commit",
+    "words 4.4 the word path",
+    "words 4.4 the word other",
+    "words 4.4 the commit's form",
+    "words 4.4 an object that is no commit",
+    "words 4.4 a path that is not asked",
+    "words 4.4 a folder",
+    "words 4.4 a link",
+    "words 4.4 another repository's commit",
+    "words 4.4 the bytes unchanged",
+    "words 4.4 the caller's GIT_DIR taken out",
+    "words 4.4 the caller's setting kept",
+    // 4.5: the hash when a file is asked; written over; the records and the entries `pack` takes
+    "words 4.5 the hash when a file is asked",
+    "words 4.5 written over",
+    "words 4.5 the records pack takes",
+    "words 4.5 the entries pack takes",
+    // 4.6: the three refusals of this brief; a bad source before a bad store; nothing written before a refusal
+    "words 4.6 bad_source",
+    "words 4.6 not_a_folder",
+    "words 4.6 no_git",
+    "words 4.6 a bad source before a bad store",
+    "words 4.6 nothing written before a refusal",
+    // 4.7: the three sources, each asked of every store; the first entry alone for a record's file; the name the id
+    // allows; a path from `/`; a `files.jsonl` that cannot be read; `spec`; the four tokens and the two stops;
+    // alone, with no other record
+    "words 4.7 the record's own file",
+    "words 4.7 the listed file",
+    "words 4.7 a blob folder",
+    "words 4.7 the first entry alone",
+    "words 4.7 the name the id allows",
+    "words 4.7 a path from /",
+    "words 4.7 a files.jsonl that cannot be read",
+    "words 4.7 spec",
+    "words 4.7 study_record_not_json",
+    "words 4.7 study_record_schema",
+    "words 4.7 study_record_fails",
+    "words 4.7 study_blob_not_the_rows",
+    "words 4.7 nothing more after not_json",
+    "words 4.7 nothing more after schema",
+    "words 4.7 alone, with no other record",
+    // 4.8: the ten members; the order; no line for an end, and none for a head that ends a record; null where not
+    // checked; written at a round's end, and outside a round with `records.jsonl`; an entry of another form
+    "words 4.8 signer",
+    "words 4.8 dimension",
+    "words 4.8 record",
+    "words 4.8 row",
+    "words 4.8 score",
+    "words 4.8 digests",
+    "words 4.8 held",
+    "words 4.8 words",
+    "words 4.8 findings",
+    "words 4.8 fails",
+    "words 4.8 the order",
+    "words 4.8 no line for an end",
+    "words 4.8 no line for a head that ends a record",
+    "words 4.8 null where not checked",
+    "words 4.8 written at a round's end",
+    "words 4.8 written outside a round",
+    "words 4.8 an entry of another form",
+];
+
+/// Parts of brief 3 that its table asks no plant for, and that have some here.
+const WORDS_OTHER_PARTS: [&str; 19] = [
+    "words 4.2 what is not taken",
+    "words 4.2 a source cut at its first =",
+    "words 4.2 a source is an address or a path",
+    "words 4.4 a repository git does not make",
+    "words 4.4 git's own upkeep is not started",
+    "words 4.2 pack reads names and bytes only",
+    "words 4.2 gather opens a store as rows does",
+    "words 4.3 what a store holds",
+    "words 4.4 a path as it is written",
+    "words 4.4 a plain file that runs",
+    "words 4.4 each commit alone where a call fails",
+    "words 4.4 the folder git works in",
+    "words 4.6 git is not looked for where nothing is asked",
+    "words 4.6 the order of the refusals",
+    "words 4.6 a file that cannot be written",
+    "words 4.7 every store and every folder",
+    "words 4.7 a file's bytes hash to the digest",
+    "words 4.8 a line for a supersedes",
+    "words 4.8 nothing kept for the next writing",
+];
+/// The files of the module, in `rust/node/module/src`, and of the program, in `rust/node`.
+const SOURCES: [&str; 9] =
+    ["lib.rs", "json.rs", "row.rs", "bytes.rs", "pass.rs", "read.rs", "http.rs", "main.rs", "words.rs"];
+const PROGRAM: [&str; 4] = ["words/src/main.rs", "words/src/want.rs", "words/src/git.rs", "words/src/blobs.rs"];
+const USAGE: &str =
+    "plants [--root DIR] [--work DIR] [--target DIR] [--only NAME,NAME] [--words] [--scripts-only] [--list]";
+/// How long the gate may take: the tests that read the scripts and the cases, and those of the twelve stores.
 const SCRIPTS_LIMIT: Duration = Duration::from_secs(600);
 const STORES_LIMIT: Duration = Duration::from_secs(3600);
+/// What the gate is not asked, for a fault in the module: first the scripts and the cases, then the twelve stores.
+const MODULE_FIRST: &str = "N1,N2,N4,N11,W1,W7";
+const MODULE_STORES: &str = "N1,N2,N3,N10,N11,W1,W2,W3,W4,W5,W6";
+/// And for a fault in the program, which only the tests that run it can show: W3, W5 and W6, then W7.
+const PROGRAM_FIRST: &str = "N1,N2,N3,N4,N5,N6,N7,N8,N9,N10,N11,W1,W4,W7";
+const PROGRAM_STORES: &str = "N1,N2,N3,N4,N5,N6,N7,N8,N9,N10,N11,W1,W2,W3,W4,W5,W6";
+
+/// Every plant, brief 2's first.
+fn plants() -> impl Iterator<Item = &'static Plant> {
+    list::PLANTS.iter().chain(words::PLANTS)
+}
+
+/// Whether a plant is a fault in the program.
+fn in_program(plant: &Plant) -> bool {
+    plant.file.contains('/')
+}
+
+/// Where a plant's file is, from `rust/node`.
+fn path_of(file: &str) -> PathBuf {
+    match file.contains('/') {
+        true => PathBuf::from(file),
+        false => Path::new("module/src").join(file),
+    }
+}
 
 /// What a run of the gate gave: its code, or none where it did not end in time, and the tests that were red, each
 /// with its words.
@@ -255,7 +404,7 @@ struct Bench {
     work: PathBuf,
     target: PathBuf,
     copy: PathBuf,
-    /// Whether N4 was green on the copy as it is, once it has been asked.
+    /// Whether N4 and W7 were green on the copy as it is, once they have been asked.
     stores_green: Option<bool>,
     /// Whether the twelve stores are left unasked.
     scripts_only: bool,
@@ -265,10 +414,15 @@ struct Bench {
 fn run() -> Result<i32, String> {
     let mut root = PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../.."));
     let (mut work, mut target, mut only, mut list_only, mut scripts_only) = (None, None, None, false, false);
+    let mut words_only = false;
     let mut args = std::env::args().skip(1);
     while let Some(flag) = args.next() {
         if flag == "--list" {
             list_only = true;
+            continue;
+        }
+        if flag == "--words" {
+            words_only = true;
             continue;
         }
         if flag == "--scripts-only" {
@@ -286,16 +440,16 @@ fn run() -> Result<i32, String> {
     }
     let root = fs::canonicalize(&root).map_err(|e| format!("{}: {e}", root.display()))?;
 
-    // The list itself: every edit matches exactly once, every name is its own, and every part has a plant.
-    let source = root.join("rust/node/module/src");
+    // The lists themselves: every edit matches exactly once, every name is its own, and every part has a plant.
+    let source = root.join("rust/node");
     let mut faults = Vec::new();
     let mut names = BTreeSet::new();
-    for plant in list::PLANTS {
-        if !SOURCES.contains(&plant.file) {
-            faults.push(format!("{}: {} is no file of the module", plant.name, plant.file));
+    for plant in plants() {
+        if !SOURCES.contains(&plant.file) && !PROGRAM.contains(&plant.file) {
+            faults.push(format!("{}: {} is no file of the module or of the program", plant.name, plant.file));
             continue;
         }
-        let text = fs::read_to_string(source.join(plant.file)).map_err(|e| format!("{}: {e}", plant.file))?;
+        let text = fs::read_to_string(source.join(path_of(plant.file))).map_err(|e| format!("{}: {e}", plant.file))?;
         let found = text.matches(plant.old).count();
         if found != 1 {
             faults.push(format!(
@@ -309,12 +463,24 @@ fn run() -> Result<i32, String> {
         if !names.insert(plant.name) {
             faults.push(format!("{}: two plants of one name", plant.name));
         }
-        if !PARTS.contains(&plant.covers) && !OTHER_PARTS.contains(&plant.covers) {
+        // A plant of brief 2 is in a part of brief 2, and one of brief 3 in a part of brief 3.
+        let of_brief_3 = plant.covers.starts_with("words ");
+        let known = match of_brief_3 {
+            false => PARTS.contains(&plant.covers) || OTHER_PARTS.contains(&plant.covers),
+            true => WORDS_PARTS.contains(&plant.covers) || WORDS_OTHER_PARTS.contains(&plant.covers),
+        };
+        if !known {
             faults.push(format!("{}: {} is no part of the brief", plant.name, plant.covers));
         }
     }
-    for part in PARTS {
-        if !list::PLANTS.iter().any(|plant| plant.covers == part) {
+    for plant in list::PLANTS.iter().filter(|plant| plant.covers.starts_with("words ")) {
+        faults.push(format!("{}: a plant of brief 3 in the list of brief 2", plant.name));
+    }
+    for plant in words::PLANTS.iter().filter(|plant| !plant.covers.starts_with("words ")) {
+        faults.push(format!("{}: a plant of brief 2 in the list of brief 3", plant.name));
+    }
+    for part in PARTS.iter().chain(&WORDS_PARTS) {
+        if !plants().any(|plant| plant.covers == *part) {
             faults.push(format!("no plant for {part}"));
         }
     }
@@ -322,19 +488,30 @@ fn run() -> Result<i32, String> {
         return Err(faults.join("\n"));
     }
     if let Some(names) = &only {
-        if let Some(name) = names.iter().find(|name| !list::PLANTS.iter().any(|plant| plant.name == *name)) {
+        if let Some(name) = names.iter().find(|name| !plants().any(|plant| plant.name == *name)) {
             return Err(format!("{name} is no plant"));
         }
     }
-    let chosen: Vec<&Plant> =
-        list::PLANTS.iter().filter(|plant| only.as_ref().is_none_or(|names| names.contains(plant.name))).collect();
+    let chosen: Vec<&Plant> = plants()
+        .filter(|plant| only.as_ref().is_none_or(|names| names.contains(plant.name)))
+        .filter(|plant| !words_only || plant.covers.starts_with("words "))
+        .collect();
     if list_only {
         let other = list::PLANTS.iter().filter(|plant| OTHER_PARTS.contains(&plant.covers)).count();
         println!(
-            "{} plants: {} for the {} parts of the table, and {other} for other parts",
+            "brief 2: {} plants: {} for the {} parts of the table, and {other} for other parts",
             list::PLANTS.len(),
             list::PLANTS.len() - other,
             PARTS.len()
+        );
+        let other = words::PLANTS.iter().filter(|plant| WORDS_OTHER_PARTS.contains(&plant.covers)).count();
+        let program = words::PLANTS.iter().filter(|plant| in_program(plant)).count();
+        println!(
+            "brief 3: {} plants: {} for the {} parts of the table, and {other} for other parts; {program} in the program and {} in the module",
+            words::PLANTS.len(),
+            words::PLANTS.len() - other,
+            WORDS_PARTS.len(),
+            words::PLANTS.len() - program
         );
         return Ok(0);
     }
@@ -356,7 +533,7 @@ fn run() -> Result<i32, String> {
     if let Some(why) = bench.build()? {
         return Err(format!("the copy does not build as it is: {why}"));
     }
-    match bench.gate(&["--skip", "N1,N2,N4,N11"], SCRIPTS_LIMIT)? {
+    match bench.gate(&["--skip", MODULE_FIRST], SCRIPTS_LIMIT)? {
         (Some(0), red) if red.is_empty() => {}
         (code, red) => return Err(format!("the copy as it is: the gate ended with {code:?}, and {} red", red.len())),
     }
@@ -366,7 +543,7 @@ fn run() -> Result<i32, String> {
         let outcome = bench.try_plant(plant)?;
         if bench.repository_files()? != before {
             return Err(format!(
-                "{}: a file of the pins or of a store of the repository was changed. Look at `git status`",
+                "{}: a file of a pins folder or of a store of the repository was changed. Look at `git status`",
                 plant.name
             ));
         }
@@ -412,8 +589,8 @@ fn run() -> Result<i32, String> {
 }
 
 impl Bench {
-    /// The copy: the workspace of brief 2 but what is built and the pins, the crate of brief 1 with the manifest of
-    /// its workspace, and the schema that crate reads when it is built.
+    /// The copy: the workspace of brief 2 but what is built and the two pins folders, the crate of brief 1 with the
+    /// manifest of its workspace, and the schema that crate reads when it is built.
     fn prepare(&self) -> Result<(), String> {
         let io = |e: std::io::Error| e.to_string();
         if self.copy.exists() {
@@ -424,34 +601,37 @@ impl Bench {
         fs::create_dir_all(self.copy.join("rust")).map_err(io)?;
         fs::copy(self.root.join("rust/Cargo.toml"), self.copy.join("rust/Cargo.toml")).map_err(io)?;
         copy_tree(&self.root.join("rust/study"), &self.copy.join("rust/study"), &[]).map_err(io)?;
-        copy_tree(&self.root.join("rust/node"), &self.copy.join("rust/node"), &["target", "pins"]).map_err(io)
+        copy_tree(&self.root.join("rust/node"), &self.copy.join("rust/node"), &["target", "pins", "pins-words"])
+            .map_err(io)
     }
 
-    /// The module's text in the copy: as it is, or with one fault. A file is written only where it differs, so that
-    /// what has not changed is not built again.
+    /// The text of the module and of the program in the copy: as it is, or with one fault. A file is written only
+    /// where it differs, so that what has not changed is not built again.
     fn plant(&self, plant: Option<&Plant>) -> Result<(), String> {
         let io = |e: std::io::Error| e.to_string();
-        let (source, planted) = (self.root.join("rust/node/module/src"), self.copy.join("rust/node/module/src"));
-        for file in SOURCES {
-            let text = fs::read_to_string(source.join(file)).map_err(io)?;
+        let (source, planted) = (self.root.join("rust/node"), self.copy.join("rust/node"));
+        for file in SOURCES.iter().chain(&PROGRAM) {
+            let at = path_of(file);
+            let text = fs::read_to_string(source.join(&at)).map_err(io)?;
             let text = match plant {
-                Some(plant) if plant.file == file => text.replacen(plant.old, plant.new, 1),
+                Some(plant) if plant.file == *file => text.replacen(plant.old, plant.new, 1),
                 _ => text,
             };
-            if fs::read_to_string(planted.join(file)).ok().as_deref() != Some(text.as_str()) {
-                fs::write(planted.join(file), text).map_err(io)?;
+            if fs::read_to_string(planted.join(&at)).ok().as_deref() != Some(text.as_str()) {
+                fs::write(planted.join(&at), text).map_err(io)?;
             }
         }
         Ok(())
     }
 
-    /// The gate and the referee built in the copy. The first line of an error where it does not build.
+    /// The gate and the program built in the copy. The first line of an error where it does not build.
     fn build(&self) -> Result<Option<String>, String> {
         let built = Command::new("cargo")
             .args(["build", "--release", "--locked", "--offline", "--quiet"])
-            .args(["-p", "study-node-gate", "-p", "study-node-referee"])
+            .args(["-p", "study-node-gate", "-p", "study-node-words"])
             .args(["--config", "profile.release.package.ciris-study-node.opt-level=0"])
             .args(["--config", "profile.release.package.study-node-gate.opt-level=0"])
+            .args(["--config", "profile.release.package.study-node-words.opt-level=0"])
             .env("CARGO_TARGET_DIR", &self.target)
             .env("CARGO_INCREMENTAL", "1")
             .current_dir(self.copy.join("rust/node"))
@@ -517,7 +697,11 @@ impl Bench {
         if let Some(why) = self.build()? {
             return Ok(Outcome::DoesNotBuild(why));
         }
-        match self.gate(&["--skip", "N1,N2,N4,N11"], SCRIPTS_LIMIT)? {
+        let (first, stores) = match in_program(plant) {
+            true => (PROGRAM_FIRST, PROGRAM_STORES),
+            false => (MODULE_FIRST, MODULE_STORES),
+        };
+        match self.gate(&["--skip", first], SCRIPTS_LIMIT)? {
             (Some(1), red) if !red.is_empty() => return Ok(Outcome::Caught(red)),
             (Some(0), red) if red.is_empty() => {}
             (None, _) => return Ok(Outcome::GateFailed("the gate did not end".to_owned())),
@@ -528,14 +712,15 @@ impl Bench {
         if self.scripts_only {
             return Ok(Outcome::Missed);
         }
-        // Green on the scripts: the twelve stores. N4 has to be green on the copy as it is, asked once.
+        // Green on the scripts and the cases: the twelve stores. N4 and W7 have to be green on the copy as it is,
+        // asked once.
         if self.stores_green.is_none() {
             eprintln!("the copy as it is, on the twelve stores");
             self.plant(None)?;
             if let Some(why) = self.build()? {
                 return Err(format!("the copy does not build as it is: {why}"));
             }
-            let (code, red) = self.gate(&["--skip", "N1,N2,N3,N10,N11"], STORES_LIMIT)?;
+            let (code, red) = self.gate(&["--skip", MODULE_STORES], STORES_LIMIT)?;
             self.stores_green = Some(code == Some(0) && red.is_empty());
             self.plant(Some(plant))?;
             if let Some(why) = self.build()? {
@@ -543,9 +728,9 @@ impl Bench {
             }
         }
         if self.stores_green != Some(true) {
-            return Err("N4 is not green on the copy as it is".to_owned());
+            return Err("N4 and W7 are not green on the copy as it is".to_owned());
         }
-        match self.gate(&["--skip", "N1,N2,N3,N10,N11"], STORES_LIMIT)? {
+        match self.gate(&["--skip", stores], STORES_LIMIT)? {
             (Some(1), red) if !red.is_empty() => Ok(Outcome::Caught(red)),
             (Some(0), red) if red.is_empty() => Ok(Outcome::Missed),
             (None, _) => Ok(Outcome::GateFailed("the gate did not end on the stores".to_owned())),
@@ -553,10 +738,11 @@ impl Bench {
         }
     }
 
-    /// Every file of the pins and of each store of the repository, with its length and its time.
+    /// Every file of the two pins folders and of each store of the repository, with its length and its time.
     fn repository_files(&self) -> Result<BTreeMap<PathBuf, (u64, Option<SystemTime>)>, String> {
         let mut found = BTreeMap::new();
         list_tree(&self.root.join("rust/node/pins"), &mut found).map_err(|e| e.to_string())?;
+        list_tree(&self.root.join("rust/node/pins-words"), &mut found).map_err(|e| e.to_string())?;
         let fields = self.root.join("fields");
         for field in fs::read_dir(&fields).map_err(|e| e.to_string())?.filter_map(Result::ok) {
             let Ok(sources) = fs::read_dir(field.path()) else {

@@ -1,0 +1,4645 @@
+{
+ "cases": [
+  {
+   "about": "No argument at all.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "no_command",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": []
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The command and nothing after it.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "a_command_alone",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A command the program does not have.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "another_command",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "fetch",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`--help` in place of a command.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "asked_for_help",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "--help"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`--to` is the last argument.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "to_with_nothing_after",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "s",
+      "--to"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`--source` is the last argument.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "source_with_nothing_after",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "s",
+      "--source"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "An argument that begins with `--` and is neither option.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "an_option_not_taken",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--from",
+      "x",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The same after a store, for `pack`.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "an_option_not_taken_after_a_store",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s",
+      "--also"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`--` alone begins with `--`, and is not taken.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "two_dashes_alone",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`--to` given twice, with the same folder.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "to_twice",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "No `--to`.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "to_never",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "No store, for `gather`.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "no_store",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "No store, for `pack`.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "no_store_for_pack",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`pack` takes no `--source`.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "source_for_pack",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A `--source` with no `=`, and an option that is not taken: the arguments are read first, so it ends with 2.",
+   "covers": [
+    "usage"
+   ],
+   "git": true,
+   "name": "used_wrongly_before_a_bad_source",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "nothing",
+      "--bad",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`--to` takes the argument after it, whatever it is: here `--source`. So `s` is a store, and nothing is there.",
+   "covers": [
+    "not_a_store",
+    "steps",
+    "usage"
+   ],
+   "git": true,
+   "name": "to_takes_what_follows",
+   "steps": [
+    {
+     "run": [
+      "gather",
+      "--to",
+      "--source",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "bad_source"
+   ]
+  },
+  {
+   "about": "`--source` takes the argument after it, whatever it is: here `--to`, which has no `=`.",
+   "covers": [
+    "bad_source",
+    "usage"
+   ],
+   "git": true,
+   "name": "source_takes_what_follows",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "--to",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "An argument that begins with one `-` is a store.",
+   "covers": [
+    "not_a_store",
+    "usage"
+   ],
+   "git": true,
+   "name": "one_dash_is_a_store",
+   "steps": [
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "-s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "An argument that is no UTF-8, in a command with no `--to`: refused, and not ended with 2.",
+   "covers": [
+    "name_not_utf8",
+    "steps"
+   ],
+   "git": true,
+   "name": "not_utf8_before_anything",
+   "steps": [
+    {
+     "run": [
+      "gather",
+      {
+       "hex": "636166e9"
+      }
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The folder given to `--to` is no UTF-8.",
+   "covers": [
+    "name_not_utf8"
+   ],
+   "git": true,
+   "name": "not_utf8_after_to",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      {
+       "hex": "ff"
+      },
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "Two arguments that are no UTF-8: the first is named.",
+   "covers": [
+    "name_not_utf8",
+    "steps"
+   ],
+   "git": true,
+   "name": "not_utf8_the_first_of_two",
+   "steps": [
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      {
+       "hex": "61ff"
+      },
+      {
+       "hex": "62fe"
+      }
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The command itself is no UTF-8.",
+   "covers": [
+    "name_not_utf8",
+    "steps"
+   ],
+   "git": true,
+   "name": "not_utf8_where_no_command_is",
+   "steps": [
+    {
+     "run": [
+      {
+       "hex": "fe"
+      },
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A `--source` with no `=`.",
+   "covers": [
+    "bad_source"
+   ],
+   "git": true,
+   "name": "bad_source_no_equals",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "no_source"
+   ]
+  },
+  {
+   "about": "A `--source` with nothing before its `=`.",
+   "covers": [
+    "bad_source"
+   ],
+   "git": true,
+   "name": "bad_source_nothing_before",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "=somewhere",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "no_source"
+   ]
+  },
+  {
+   "about": "A `--source` with nothing after its `=`.",
+   "covers": [
+    "bad_source"
+   ],
+   "git": true,
+   "name": "bad_source_nothing_after",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha=",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "no_source"
+   ]
+  },
+  {
+   "about": "Two `--source` with one NAME: the second is refused, as it was given.",
+   "covers": [
+    "bad_source"
+   ],
+   "git": true,
+   "name": "bad_source_named_twice",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha=first",
+      "--source",
+      "pins/alpha=second",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "Two bad `--source`: the first is named.",
+   "covers": [
+    "bad_source",
+    "steps"
+   ],
+   "git": true,
+   "name": "bad_source_the_first_of_two",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "=x",
+      "--source",
+      "y",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A bad `--source`, and a store whose `files.jsonl` cannot be read: `bad_source`.",
+   "covers": [
+    "bad_source",
+    "steps"
+   ],
+   "git": true,
+   "name": "bad_source_before_a_bad_store",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "nothing",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "unreadable"
+   ]
+  },
+  {
+   "about": "A bad `--source`, and a file where the blob folder is to be: `bad_source`.",
+   "covers": [
+    "bad_source",
+    "steps"
+   ],
+   "git": true,
+   "name": "bad_source_before_not_a_folder",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "blobs",
+     "text": "a file\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "nothing",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_a_folder"
+   ]
+  },
+  {
+   "about": "A file is where the blob folder is to be.",
+   "covers": [
+    "not_a_folder"
+   ],
+   "git": true,
+   "name": "not_a_folder",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "blobs",
+     "text": "a file\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "The same for `pack`.",
+   "covers": [
+    "not_a_folder"
+   ],
+   "git": true,
+   "name": "not_a_folder_for_pack",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "put": "blobs",
+     "text": "a file\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A file where the blob folder is to be, and a store that is not there: `not_a_folder`.",
+   "covers": [
+    "not_a_folder",
+    "steps"
+   ],
+   "git": true,
+   "name": "not_a_folder_before_a_bad_store",
+   "steps": [
+    {
+     "put": "blobs",
+     "text": "a file\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "nowhere"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_a_store"
+   ]
+  },
+  {
+   "about": "The blob folder is a link to a folder elsewhere in the case's folder: nothing is refused, and nothing is wanted.",
+   "covers": [
+    "blobs",
+    "not_a_folder"
+   ],
+   "git": false,
+   "name": "a_link_to_a_folder_is_a_folder",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/kept"
+    },
+    {
+     "mkdir": "real"
+    },
+    {
+     "link": "blobs",
+     "to": "real"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_a_folder"
+   ]
+  },
+  {
+   "about": "A store that is not there.",
+   "covers": [
+    "not_a_store"
+   ],
+   "git": true,
+   "name": "not_a_store_nothing_there",
+   "steps": [
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "nowhere"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A store that is a file.",
+   "covers": [
+    "not_a_store"
+   ],
+   "git": true,
+   "name": "not_a_store_a_file",
+   "steps": [
+    {
+     "put": "s",
+     "text": "not a store\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`pack` refuses a store that is not there, though the crate's `check` reads one as empty.",
+   "covers": [
+    "not_a_store"
+   ],
+   "git": true,
+   "name": "not_a_store_for_pack",
+   "steps": [
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "nowhere"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`pack` refuses a store that is a file.",
+   "covers": [
+    "not_a_store"
+   ],
+   "git": true,
+   "name": "not_a_store_a_file_for_pack",
+   "steps": [
+    {
+     "put": "s",
+     "text": "not a store\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A store given as `./nowhere/`, which is not there: the refusal names it as the crate writes a path, `nowhere`.",
+   "covers": [
+    "not_a_store"
+   ],
+   "git": true,
+   "name": "not_a_store_as_the_crate_writes_a_path",
+   "steps": [
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "./nowhere/"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The same for `pack`.",
+   "covers": [
+    "not_a_store"
+   ],
+   "git": true,
+   "name": "not_a_store_as_the_crate_writes_a_path_for_pack",
+   "steps": [
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "./nowhere/"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "Two stores, and the second is not there: refused, and nothing of the first is written.",
+   "covers": [
+    "not_a_store",
+    "steps"
+   ],
+   "git": false,
+   "name": "the_second_store_is_not_there",
+   "steps": [
+    {
+     "to": "k",
+     "tree": "cases/holds_one"
+    },
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "s",
+      "k",
+      "nowhere"
+     ]
+    }
+   ],
+   "withholds": [
+    "copied"
+   ]
+  },
+  {
+   "about": "`files.jsonl` with a line that is no value.",
+   "covers": [
+    "unreadable"
+   ],
+   "git": true,
+   "name": "unreadable_files",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The same for `pack`.",
+   "covers": [
+    "unreadable"
+   ],
+   "git": true,
+   "name": "unreadable_files_for_pack",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`files.jsonl` with a line that has no `digest`.",
+   "covers": [
+    "unreadable"
+   ],
+   "git": true,
+   "name": "unreadable_files_no_digest",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"path\": \"evidence/one.txt\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`files.jsonl` with a `path` that is no text.",
+   "covers": [
+    "unreadable"
+   ],
+   "git": true,
+   "name": "unreadable_files_path_no_text",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"path\":7}\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A record file that is no JSON: `gather` reads the records, and refuses.",
+   "covers": [
+    "unreadable"
+   ],
+   "git": true,
+   "name": "unreadable_record",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/records/w.one.json",
+     "text": "{"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The same store for `pack`, which reads names and bytes only: the file is taken.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_takes_a_record_it_cannot_read",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/records/w.one.json",
+     "text": "{"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "unreadable"
+   ]
+  },
+  {
+   "about": "A record that does not fit the schema: `gather` refuses.",
+   "covers": [
+    "does_not_fit"
+   ],
+   "git": true,
+   "name": "does_not_fit",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/records/w.one.json",
+     "text": "{\"spec\": \"ciris/study/0\", \"type\": \"statement\", \"id\": \"w.one\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The same store for `pack`: the file is taken.",
+   "covers": [
+    "pack"
+   ],
+   "git": true,
+   "name": "pack_takes_a_record_that_does_not_fit",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/records/w.one.json",
+     "text": "{\"spec\": \"ciris/study/0\", \"type\": \"statement\", \"id\": \"w.one\"}\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "does_not_fit"
+   ]
+  },
+  {
+   "about": "A file in `records` that is named for no id.",
+   "covers": [
+    "not_a_record_file"
+   ],
+   "git": true,
+   "name": "not_a_record_file",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/records/notes.txt",
+     "text": "notes\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The same for `pack`.",
+   "covers": [
+    "not_a_record_file"
+   ],
+   "git": true,
+   "name": "not_a_record_file_for_pack",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/records/notes.txt",
+     "text": "notes\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A record file whose `id` is not its name's: `gather` refuses.",
+   "covers": [
+    "not_a_record_file"
+   ],
+   "git": true,
+   "name": "a_record_under_another_name",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/records/w.other.json",
+     "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"w.one\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"file\": {\n     \"alg\": \"sha-256\",\n     \"value\": \"2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The same store for `pack`: both files are taken, and they are one digest.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_takes_a_record_under_another_name",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/records/w.other.json",
+     "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"w.one\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"file\": {\n     \"alg\": \"sha-256\",\n     \"value\": \"2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_a_record_file"
+   ]
+  },
+  {
+   "about": "A file in `records` whose name is no UTF-8.",
+   "covers": [
+    "name_not_utf8"
+   ],
+   "git": true,
+   "name": "a_name_that_is_not_utf8",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "hex": "7b0a202273706563223a202263697269732f73747564792f30222c0a202274797065223a202273746174656d656e74222c0a20226964223a2022772e6f6e65222c0a2022617574686f72223a202243495249535374756479206578616d706c6573222c0a202268656c64223a20227265706f72746564222c0a20226b696e64223a20226c6573736f6e222c0a202273617973223a20224120636865636b207061737365642077686174657665722068617070656e65642c20616e64206e6f626f64792068616420736169642077686174206661696c696e6720776f756c64206c6f6f6b206c696b652e222c0a202261626f7574223a207b0a20202277686174223a20226d6574686f64222c0a2020226e616d65223a2022636865636b732c20706c616e747320616e6420636f6e74726f6c73220a207d2c0a20227768656e223a2022616e792073747564792077697468206120636f6e74726f6c222c0a202267726f756e6473223a205b0a20207b0a20202022726f6c65223a2022736f75726365222c0a20202022726566223a207b0a202020202266696c65223a207b0a202020202022616c67223a20227368612d323536222c0a20202020202276616c7565223a202232633862303864613563653630333938653166313961663065356463636337343464663237346238323661626535383565616261363863353235343334383036220a202020207d0a2020207d2c0a20202022686f77223a202272656164696e672074686520736f75726365220a20207d0a205d2c0a20226c6573736f6e223a207b0a20202273706f74223a20224c6f6f6b20666f722061206c6f776573742076616c756520746861742063616e206e657665722062652062656174656e2c20616e6420666f7220696e7075747320746861742063616e6e6f7420766172792e222c0a202022666978223a2022426573696465206561636820636f6e74726f6c2c206e616d652074686520726573756c74207468617420776f756c6420636f756e74206173206661696c696e672c20616e642073686f772069742063616e2068617070656e2e222c0a20202272656675736573223a207b0a202020226d697373696e67223a202261207465787420636865636b207265667573657320736f6d6520706c616e733b206e6f2072756c652066696c652069732070696e6e6564220a20207d0a207d2c0a20226e6174697665223a207b0a2020226964223a20224d2d434f4e54524f4c2d43414e4e4f542d4641494c222c0a2020226c6162656c223a2022706172746c792061726d6564220a207d0a7d0a",
+     "put_named": "732f7265636f7264732f636166e92e6a736f6e"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`files.jsonl` is a folder.",
+   "covers": [
+    "cannot_read"
+   ],
+   "git": true,
+   "name": "cannot_read_files",
+   "steps": [
+    {
+     "mkdir": "s/files.jsonl"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The same for `pack`.",
+   "covers": [
+    "cannot_read"
+   ],
+   "git": true,
+   "name": "cannot_read_files_for_pack",
+   "steps": [
+    {
+     "mkdir": "s/files.jsonl"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A link that points at nothing is where the blob folder is to be: nothing is there, so no `not_a_folder`. The folder cannot be made, at step 6.",
+   "covers": [
+    "cannot_read",
+    "steps"
+   ],
+   "git": false,
+   "name": "the_blob_folder_is_a_link_to_nothing",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/kept"
+    },
+    {
+     "link": "blobs",
+     "to": "nowhere/else"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_a_folder"
+   ]
+  },
+  {
+   "about": "The blob folder is to be under a file: the system will not say what is there, so no `not_a_folder`. The folder cannot be made, at step 6.",
+   "covers": [
+    "cannot_read",
+    "steps"
+   ],
+   "git": false,
+   "name": "the_blob_folder_under_a_file",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/kept"
+    },
+    {
+     "put": "afile",
+     "text": "a file\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/afile/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_a_folder"
+   ]
+  },
+  {
+   "about": "The same with a store that is not there: the stores are read before the folder is made, so `not_a_store`.",
+   "covers": [
+    "not_a_store",
+    "steps"
+   ],
+   "git": false,
+   "name": "the_blob_folder_under_a_file_and_a_store_not_there",
+   "steps": [
+    {
+     "put": "afile",
+     "text": "a file\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/afile/blobs",
+      "nowhere"
+     ]
+    }
+   ],
+   "withholds": [
+    "cannot_read",
+    "not_a_folder"
+   ]
+  },
+  {
+   "about": "The blob folder has a folder under the name of the second file wanted. The first is written, the second cannot be, and the command is refused.",
+   "covers": [
+    "blobs",
+    "cannot_read",
+    "steps"
+   ],
+   "git": true,
+   "name": "a_folder_under_a_digests_name",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/two"
+    },
+    {
+     "mkdir": "blobs/2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "already",
+    "fetched"
+   ]
+  },
+  {
+   "about": "The same with the folder under the name of the first file wanted: the second is not written.",
+   "covers": [
+    "blobs",
+    "cannot_read",
+    "steps"
+   ],
+   "git": true,
+   "name": "a_folder_under_the_first_digests_name",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/two_reversed"
+    },
+    {
+     "mkdir": "blobs/2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "For `pack`: a folder under the name of the record's digest.",
+   "covers": [
+    "blobs",
+    "cannot_read"
+   ],
+   "git": true,
+   "name": "a_folder_under_a_records_name",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "mkdir": "blobs/f382c68be9f90ddbe479a785e59b3408e3168c6688067ec5e26c9711bb678f9d"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "For `pack`: three records, and a folder under the name of the digest of `w.c.json`. The record files are taken in the order of their names: `w.b.json` is written, `w.c.json` cannot be, and `w.json`, the first by its id, is not reached.",
+   "covers": [
+    "blobs",
+    "cannot_read",
+    "order",
+    "pack"
+   ],
+   "git": true,
+   "name": "pack_the_records_by_their_names",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/order1"
+    },
+    {
+     "mkdir": "blobs/605d47c02ce0599356c4b440e7e7d13dae004a1e7a463088815b2332e8fa5565"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A file to fetch, and no git.",
+   "covers": [
+    "no_git",
+    "steps"
+   ],
+   "git": false,
+   "name": "no_git",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "not_found"
+   ]
+  },
+  {
+   "about": "No git, and the one place has a commit git would not be asked about: a place asked of a source all the same, so `no_git`.",
+   "covers": [
+    "no_git",
+    "steps"
+   ],
+   "git": false,
+   "name": "no_git_and_a_place_of_another_form",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"docs/one.txt\",\"commit\":\"0D91F710AD251B7B635A8B4092C8FA66BE2B6C82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "commit",
+    "not_found"
+   ]
+  },
+  {
+   "about": "No git, and the one place has a commit of 39 digits and a path from `/`: neither is of a form git is asked about, and it is `no_git` all the same.",
+   "covers": [
+    "no_git",
+    "steps"
+   ],
+   "git": false,
+   "name": "no_git_and_a_place_git_is_asked_nothing_about",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"/docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c8\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "commit",
+    "not_found",
+    "path"
+   ]
+  },
+  {
+   "about": "No git, with a second store that has a file to copy: refused, and nothing is copied.",
+   "covers": [
+    "no_git",
+    "steps"
+   ],
+   "git": false,
+   "name": "no_git_after_a_good_store",
+   "steps": [
+    {
+     "to": "k",
+     "tree": "cases/holds_four"
+    },
+    {
+     "to": "s",
+     "tree": "cases/wants_four_and_one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s",
+      "k"
+     ]
+    }
+   ],
+   "withholds": [
+    "copied"
+   ]
+  },
+  {
+   "about": "One file, named at a commit of a source.",
+   "covers": [
+    "fetched",
+    "gather.lines"
+   ],
+   "git": true,
+   "name": "fetched",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_found"
+   ]
+  },
+  {
+   "about": "The store holds the one file its record references: nothing is wanted, and the folder is made.",
+   "covers": [
+    "gather.lines",
+    "holds",
+    "steps"
+   ],
+   "git": false,
+   "name": "nothing_wanted",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/kept"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "already",
+    "copied",
+    "fetched"
+   ]
+  },
+  {
+   "about": "The blob folder has the file: git is not looked for.",
+   "covers": [
+    "already",
+    "blobs"
+   ],
+   "git": false,
+   "name": "already",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "hex": "6f6e650a",
+     "put": "blobs/2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "no_git"
+   ]
+  },
+  {
+   "about": "The blob folder has a file under the right name with other bytes: it has not the digest, the file is fetched and written over it.",
+   "covers": [
+    "blobs",
+    "fetched"
+   ],
+   "git": true,
+   "name": "other_bytes_then_fetched",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "hex": "6f746865722062797465730a",
+     "put": "blobs/2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "already"
+   ]
+  },
+  {
+   "about": "The same with no source: the file stays as it was.",
+   "covers": [
+    "blobs",
+    "no_source"
+   ],
+   "git": false,
+   "name": "other_bytes_and_not_fetched",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "hex": "6f746865722062797465730a",
+     "put": "blobs/2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "already",
+    "fetched"
+   ]
+  },
+  {
+   "about": "A second store holds the file: it is copied, and git is not looked for.",
+   "covers": [
+    "copied",
+    "holds"
+   ],
+   "git": false,
+   "name": "copied",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "to": "k",
+     "tree": "cases/holds_one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "s",
+      "k"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "no_source"
+   ]
+  },
+  {
+   "about": "The same with a source for the place: copied comes first.",
+   "covers": [
+    "copied"
+   ],
+   "git": true,
+   "name": "copied_and_not_fetched",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "to": "k",
+     "tree": "cases/holds_one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s",
+      "k"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "The store that holds the file is given first: its own record wants nothing, the second store's record wants the file, and it is copied.",
+   "covers": [
+    "copied",
+    "holds",
+    "order"
+   ],
+   "git": false,
+   "name": "held_by_the_first_store_alone",
+   "steps": [
+    {
+     "to": "k",
+     "tree": "cases/holds_one"
+    },
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "k",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "unnamed"
+   ]
+  },
+  {
+   "about": "The blob folder has the file and a second store holds it: already there.",
+   "covers": [
+    "already"
+   ],
+   "git": false,
+   "name": "already_before_copied",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "to": "k",
+     "tree": "cases/holds_one"
+    },
+    {
+     "hex": "6f6e650a",
+     "put": "blobs/2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "s",
+      "k"
+     ]
+    }
+   ],
+   "withholds": [
+    "copied"
+   ]
+  },
+  {
+   "about": "The store lists the file with a path and the file is not there: it does not hold it, and an entry with a path gives no place.",
+   "covers": [
+    "holds",
+    "unnamed"
+   ],
+   "git": false,
+   "name": "the_listed_file_is_gone",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/holds_one"
+    },
+    {
+     "remove": "s/evidence/one.txt"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "no_source"
+   ]
+  },
+  {
+   "about": "The same where the line with the path has the three texts of a place too, one that would give the file, and its repository has a source: an entry with a path gives no place.",
+   "covers": [
+    "holds",
+    "places",
+    "unnamed"
+   ],
+   "git": true,
+   "name": "the_listed_file_is_gone_and_its_line_names_a_place",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/holds_one"
+    },
+    {
+     "remove": "s/evidence/one.txt"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"path\":\"evidence/one.txt\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "no_source"
+   ]
+  },
+  {
+   "about": "The file at the listed path has other bytes: not held.",
+   "covers": [
+    "holds",
+    "unnamed"
+   ],
+   "git": false,
+   "name": "the_listed_file_has_other_bytes",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/holds_one"
+    },
+    {
+     "put": "s/evidence/one.txt",
+     "text": "other bytes\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "A folder is at the listed path: it cannot be read as a file, so the store does not hold the digest, and the command is not refused.",
+   "covers": [
+    "holds",
+    "unnamed"
+   ],
+   "git": false,
+   "name": "the_listed_path_is_a_folder",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/holds_one"
+    },
+    {
+     "remove": "s/evidence/one.txt"
+    },
+    {
+     "mkdir": "s/evidence/one.txt"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "cannot_read"
+   ]
+  },
+  {
+   "about": "A `path` that starts with `/` is taken as it is.",
+   "covers": [
+    "holds"
+   ],
+   "git": false,
+   "name": "a_path_from_the_root",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/holds_one"
+    },
+    {
+     "remove": "s/evidence/one.txt"
+    },
+    {
+     "put": "outside/one.txt",
+     "text": "one\n"
+    },
+    {
+     "here": true,
+     "put": "s/files.jsonl",
+     "text": "{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"path\":\"{here}/outside/one.txt\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "unnamed"
+   ]
+  },
+  {
+   "about": "A file the store lists nowhere.",
+   "covers": [
+    "gather.lines",
+    "unnamed"
+   ],
+   "git": false,
+   "name": "unnamed",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/unlisted"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "no_source"
+   ]
+  },
+  {
+   "about": "Three entries with no path, each lacking one of the three texts of a place, or having it in another kind.",
+   "covers": [
+    "places",
+    "unnamed"
+   ],
+   "git": false,
+   "name": "unnamed_where_a_text_is_missing",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/placeless"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "no_source",
+    "not_found"
+   ]
+  },
+  {
+   "about": "A place, and no `--source` at all.",
+   "covers": [
+    "gather.lines",
+    "no_source"
+   ],
+   "git": false,
+   "name": "no_source",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "no_git",
+    "unnamed"
+   ]
+  },
+  {
+   "about": "A `--source` for another repository text.",
+   "covers": [
+    "no_source"
+   ],
+   "git": false,
+   "name": "no_source_for_this_repository",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/beta={source:beta}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "A `--source` no store names, beside the one that is named.",
+   "covers": [
+    "fetched"
+   ],
+   "git": true,
+   "name": "a_source_nobody_names",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/beta={source:beta}",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The one place has nothing at its path.",
+   "covers": [
+    "gather.lines",
+    "not_found",
+    "path"
+   ],
+   "git": true,
+   "name": "not_found",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "Two places, each with its own word: nothing at the first path, and other bytes at the second.",
+   "covers": [
+    "gather.lines",
+    "not_found",
+    "other",
+    "path",
+    "places"
+   ],
+   "git": true,
+   "name": "not_found_at_two_places",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/wants_two"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "The first place has nothing at its path, and the second, an item of `also`, gives the file.",
+   "covers": [
+    "fetched",
+    "places"
+   ],
+   "git": true,
+   "name": "the_second_place_gives",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"also\":[{\"at\":\"docs/two.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"kind\":\"data\"}],\"at\":\"docs/two.txt\",\"commit\":\"02fd33be9dd249e985785ce8fa68a9f582024fb2\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "put": "s/records/w.one.json",
+     "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"w.one\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"file\": {\n     \"alg\": \"sha-256\",\n     \"value\": \"27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_found",
+    "path"
+   ]
+  },
+  {
+   "about": "`also` with a number, an item with no `at`, an item whose `at` is a number, and then one that gives the file.",
+   "covers": [
+    "fetched",
+    "places"
+   ],
+   "git": true,
+   "name": "items_of_also_that_give_no_place",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"also\":[7,{\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\"},{\"at\":5,\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\"},{\"at\":\"docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"kind\":\"data\"}],\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_found"
+   ]
+  },
+  {
+   "about": "`also` is an object: it gives no place.",
+   "covers": [
+    "not_found",
+    "places"
+   ],
+   "git": true,
+   "name": "also_that_is_no_list",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"also\":{\"at\":\"docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"kind\":\"data\"},\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "The entry has a `repo` and no `commit` or `at` of its own: its `also` gives the place.",
+   "covers": [
+    "fetched",
+    "places"
+   ],
+   "git": true,
+   "name": "also_without_the_entrys_own_place",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"also\":[{\"at\":\"docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"kind\":\"data\"}],\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "unnamed"
+   ]
+  },
+  {
+   "about": "An item of `also` has a `repo` of its own, the second repository's, and both repositories have a source: the item's place is at the entry's repository all the same. The entry's own place has nothing at its path, and the item's gives the file.",
+   "covers": [
+    "fetched",
+    "places"
+   ],
+   "git": true,
+   "name": "an_item_of_also_with_a_repo_of_its_own",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"also\":[{\"at\":\"docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"kind\":\"data\",\"repo\":\"pins/beta\"}],\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "--source",
+      "pins/beta={source:beta}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "commit",
+    "not_found"
+   ]
+  },
+  {
+   "about": "The entry's own place comes again in `also`, with a third: two places are asked.",
+   "covers": [
+    "not_found",
+    "places"
+   ],
+   "git": true,
+   "name": "a_place_listed_once",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"also\":[{\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"kind\":\"data\"},{\"at\":\"docs/nope.txt\",\"commit\":\"02fd33be9dd249e985785ce8fa68a9f582024fb2\",\"date\":\"2026-12-24T00:00:00+00:00\",\"kind\":\"data\"}],\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "Two stores list the file, the second with a place the first has too and one more: the first store's places, then the second's new one.",
+   "covers": [
+    "not_found",
+    "order",
+    "places"
+   ],
+   "git": true,
+   "name": "places_of_every_store",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "to": "t",
+     "tree": "cases/one"
+    },
+    {
+     "put": "t/files.jsonl",
+     "text": "{\"also\":[{\"at\":\"docs/two.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"kind\":\"data\"}],\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s",
+      "t"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "The second store lists the file at a place that gives it, and no record of that store references it.",
+   "covers": [
+    "fetched",
+    "places"
+   ],
+   "git": true,
+   "name": "a_place_of_a_store_that_references_nothing",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "to": "t",
+     "tree": "cases/kept"
+    },
+    {
+     "put": "t/files.jsonl",
+     "text": "{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:bd263d827499a5472ed37176a4f5b701c4a8bc568ad8f6e7e558ae7b943dba79\",\"kind\":\"data\",\"path\":\"evidence/kept.txt\"}\n{\"at\":\"docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s",
+      "t"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_found"
+   ]
+  },
+  {
+   "about": "The second store lists the file with a path, and has no file there: it neither holds it nor gives a place.",
+   "covers": [
+    "holds",
+    "not_found",
+    "places"
+   ],
+   "git": true,
+   "name": "a_store_that_lists_it_with_a_path_gives_no_place",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "to": "k",
+     "tree": "cases/holds_one"
+    },
+    {
+     "remove": "k/evidence/one.txt"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s",
+      "k"
+     ]
+    }
+   ],
+   "withholds": [
+    "copied",
+    "unnamed"
+   ]
+  },
+  {
+   "about": "Two places, the first at a repository with no source: only the second is asked and named.",
+   "covers": [
+    "gather.lines",
+    "not_found",
+    "places"
+   ],
+   "git": true,
+   "name": "a_place_with_no_source_is_not_asked",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"repo\":\"pins/gamma\"}\n"
+    },
+    {
+     "to": "t",
+     "tree": "cases/one"
+    },
+    {
+     "put": "t/files.jsonl",
+     "text": "{\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s",
+      "t"
+     ]
+    }
+   ],
+   "withholds": [
+    "no_source"
+   ]
+  },
+  {
+   "about": "Two lines with one digest: the later one's value is the entry's. The first names a path with nothing there, the second the file.",
+   "covers": [
+    "fetched",
+    "places"
+   ],
+   "git": true,
+   "name": "a_later_line_gives_the_place",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"docs/nope.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n{\"at\":\"docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_found"
+   ]
+  },
+  {
+   "about": "Two lines with one digest: the first has a path, and the file is there. The later has none, so the store does not hold the file, and its place is asked.",
+   "covers": [
+    "fetched",
+    "holds",
+    "places"
+   ],
+   "git": true,
+   "name": "a_later_line_takes_the_path_away",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/holds_one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"path\":\"evidence/one.txt\"}\n{\"at\":\"docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "unnamed"
+   ]
+  },
+  {
+   "about": "Two stores want one file: wanted once.",
+   "covers": [
+    "fetched",
+    "gather.lines",
+    "order"
+   ],
+   "git": true,
+   "name": "wanted_by_two_stores",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "to": "t",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s",
+      "t"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The first store holds a file its own record references, so that record does not want it. The second store's first record wants another file and its second wants that one: the order is the second store's, and not that of the first reference of all. A folder is under the name of the first wanted, so nothing is written, though the other could be copied.",
+   "covers": [
+    "blobs",
+    "cannot_read",
+    "order"
+   ],
+   "git": true,
+   "name": "wanted_where_it_is_first_wanted",
+   "steps": [
+    {
+     "to": "k",
+     "tree": "cases/holds_one"
+    },
+    {
+     "to": "s",
+     "tree": "cases/two"
+    },
+    {
+     "mkdir": "blobs/27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "k",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "copied",
+    "fetched"
+   ]
+  },
+  {
+   "about": "One store, given twice.",
+   "covers": [
+    "fetched",
+    "order"
+   ],
+   "git": true,
+   "name": "a_store_given_twice",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "Two stores, and five files that are named nowhere: the stores as given, a store's records by their ids, a record's references as written, and each file once. `w` is before `w.b`, though `w.b.json` is before `w.json`.",
+   "covers": [
+    "gather.lines",
+    "order",
+    "unnamed"
+   ],
+   "git": false,
+   "name": "the_order_of_what_is_wanted",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/order1"
+    },
+    {
+     "to": "t",
+     "tree": "cases/order2"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "t",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "One record, and three files that are named nowhere: its references in the order they are written, which is neither the order of their digests nor that order turned round.",
+   "covers": [
+    "gather.lines",
+    "order",
+    "unnamed"
+   ],
+   "git": false,
+   "name": "a_records_references_as_written",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/order3"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "Seven files: one fetched and one more, one named nowhere, one with no source, one already there, one copied from the second store, one not found. And one the store holds, which is not wanted.",
+   "covers": [
+    "already",
+    "copied",
+    "fetched",
+    "gather.lines",
+    "no_source",
+    "not_found",
+    "order",
+    "unnamed"
+   ],
+   "git": true,
+   "name": "every_word_at_once",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/mixed"
+    },
+    {
+     "to": "k",
+     "tree": "cases/holds_four"
+    },
+    {
+     "hex": "74687265650a",
+     "put": "blobs/f6936912184481f5edd4c304ce27c5a1a827804fc7f329f43d273b8621870776"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s",
+      "k"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "One record references a file at each of two repositories.",
+   "covers": [
+    "fetched",
+    "places"
+   ],
+   "git": true,
+   "name": "two_repositories",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/both"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "--source",
+      "pins/beta={source:beta}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The same with a source for one: the other file has no source.",
+   "covers": [
+    "fetched",
+    "no_source"
+   ],
+   "git": true,
+   "name": "two_repositories_and_one_source",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/both"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/beta={source:beta}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The caller says the first repository is where the second is: the second has the same file at the same path and not the commit.",
+   "covers": [
+    "commit",
+    "not_found"
+   ],
+   "git": true,
+   "name": "a_repository_named_as_another",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:beta}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "Six places whose commit is not 40 hex digits in lower case: the commit in capitals, 39 digits, 41, a name, 64 digits, and the empty text. Git would take the first.",
+   "covers": [
+    "commit",
+    "not_found"
+   ],
+   "git": true,
+   "name": "commit_texts_of_another_form",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/commit_forms"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "Three places whose commit is an id the source lacks, the id of a tree and the id of a file, in one call with a fourth that is a commit: that one is fetched.",
+   "covers": [
+    "commit",
+    "fetched",
+    "not_found"
+   ],
+   "git": true,
+   "name": "ids_that_are_no_commit_of_the_source",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/no_commit"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The source is a folder that is not there.",
+   "covers": [
+    "commit",
+    "not_found"
+   ],
+   "git": true,
+   "name": "a_source_that_is_no_repository",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={here}/nothing",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "no_git"
+   ]
+  },
+  {
+   "about": "The source is a file.",
+   "covers": [
+    "commit",
+    "not_found"
+   ],
+   "git": true,
+   "name": "a_source_that_is_a_file",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "afile",
+     "text": "not a repository\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={here}/afile",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "Ten places whose path is empty, begins or ends with `/`, has a part that is empty, `.` or `..`, or holds a byte 0. Git would find a file at four of them.",
+   "covers": [
+    "not_found",
+    "path"
+   ],
+   "git": true,
+   "name": "paths_git_is_not_asked_about",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/paths_not_asked"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "commit",
+    "fetched"
+   ]
+  },
+  {
+   "about": "Six places with nothing at the path: one that git reads as another path unless it is told to take paths as written, one through a file, one in a folder that is not there, one with `*`, one in other letters, one that is the beginning of a name.",
+   "covers": [
+    "not_found",
+    "path"
+   ],
+   "git": true,
+   "name": "paths_with_nothing_there",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/nothing_there"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "other"
+   ]
+  },
+  {
+   "about": "Four places where the tree has no plain file: a link, whose own bytes are the digest's, two folders, and a commit of another repository.",
+   "covers": [
+    "not_found",
+    "path"
+   ],
+   "git": true,
+   "name": "a_folder_a_link_and_a_commit",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/no_plain_file"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "other"
+   ]
+  },
+  {
+   "about": "The place has a plain file with other bytes.",
+   "covers": [
+    "not_found",
+    "other"
+   ],
+   "git": true,
+   "name": "other_bytes_at_the_place",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"docs/two.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "path"
+   ]
+  },
+  {
+   "about": "The file is named at the commit after the one that has it.",
+   "covers": [
+    "not_found",
+    "other"
+   ],
+   "git": true,
+   "name": "the_file_changed_in_a_later_commit",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"docs/one.txt\",\"commit\":\"02fd33be9dd249e985785ce8fa68a9f582024fb2\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "A commit in capitals and a path from `/`: the first word that holds is `commit`.",
+   "covers": [
+    "commit",
+    "not_found"
+   ],
+   "git": true,
+   "name": "commit_before_path",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"/docs/one.txt\",\"commit\":\"0D91F710AD251B7B635A8B4092C8FA66BE2B6C82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "path"
+   ]
+  },
+  {
+   "about": "An id the source lacks and a path from `/`: the source is asked for the commit all the same, and the first word that holds is `commit`.",
+   "covers": [
+    "commit",
+    "not_found"
+   ],
+   "git": true,
+   "name": "a_commit_the_source_lacks_before_path",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"/docs/one.txt\",\"commit\":\"0123456789abcdef0123456789abcdef01234567\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "path"
+   ]
+  },
+  {
+   "about": "A file that may be run, and names with a space, with letters outside ASCII and with `[`, `]` and `*`.",
+   "covers": [
+    "fetched"
+   ],
+   "git": true,
+   "name": "names_as_they_are_written",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/as_written"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_found",
+    "path"
+   ]
+  },
+  {
+   "about": "A file with a byte 0 and carriage returns, a text with carriage returns under an attribute that would turn its line endings, and an empty file.",
+   "covers": [
+    "bytes",
+    "fetched"
+   ],
+   "git": true,
+   "name": "bytes_as_git_gives_them",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/bytes_unchanged"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "other"
+   ]
+  },
+  {
+   "about": "A commit with no parent, and a message of two paragraphs.",
+   "covers": [
+    "fetched"
+   ],
+   "git": true,
+   "name": "a_root_of_its_own",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"other/five.txt\",\"commit\":\"70ae7c03f97202be898d4ea23217deb0a6c461f4\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:ac169f9fb7cb48d431466d7b3bf2dc3e1d2e7ad6630f6b767a1ac1801c496b35\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "put": "s/records/w.one.json",
+     "text": "{\n \"spec\": \"ciris/study/0\",\n \"type\": \"statement\",\n \"id\": \"w.one\",\n \"author\": \"CIRISStudy examples\",\n \"held\": \"reported\",\n \"kind\": \"lesson\",\n \"says\": \"A check passed whatever happened, and nobody had said what failing would look like.\",\n \"about\": {\n  \"what\": \"method\",\n  \"name\": \"checks, plants and controls\"\n },\n \"when\": \"any study with a control\",\n \"grounds\": [\n  {\n   \"role\": \"source\",\n   \"ref\": {\n    \"file\": {\n     \"alg\": \"sha-256\",\n     \"value\": \"ac169f9fb7cb48d431466d7b3bf2dc3e1d2e7ad6630f6b767a1ac1801c496b35\"\n    }\n   },\n   \"how\": \"reading the source\"\n  }\n ],\n \"lesson\": {\n  \"spot\": \"Look for a lowest value that can never be beaten, and for inputs that cannot vary.\",\n  \"fix\": \"Beside each control, name the result that would count as failing, and show it can happen.\",\n  \"refuses\": {\n   \"missing\": \"a text check refuses some plans; no rule file is pinned\"\n  }\n },\n \"native\": {\n  \"id\": \"M-CONTROL-CANNOT-FAIL\",\n  \"label\": \"partly armed\"\n }\n}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "Sixty files, each at a commit of its own: more than one call for the commits.",
+   "covers": [
+    "fetched"
+   ],
+   "git": true,
+   "name": "sixty_commits",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/sixty"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/many={source:many}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "commit"
+   ]
+  },
+  {
+   "about": "The same with the eleventh place at an id the source lacks: the call it is in fails, and each commit of that call is asked alone.",
+   "covers": [
+    "commit",
+    "fetched",
+    "not_found"
+   ],
+   "git": true,
+   "name": "sixty_commits_and_one_the_source_lacks",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/sixty"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"n/00.txt\",\"commit\":\"5cd359dc300cc545d1c1cba8b95efeece66eb56f\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:78f658d94fafecead4663f65091c24e753790c92f6505379d1c95f58ecc30f9c\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/01.txt\",\"commit\":\"11d4fbb7a1d56eefc73c5ac0c30caf3f0d87fbf1\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:b5a513cdf571e6f82aabd3af7d1c9146b062d5cbc13c2d2c7538d98d17a1f162\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/02.txt\",\"commit\":\"838a019875b7130c201678a253ef53499c6a1d34\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:584399b40063725925aedb6863a9419ec426c0498110cddb8d29ea908d2c0a71\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/03.txt\",\"commit\":\"7587583242b6ab374869886d8112147af06e958b\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:c80f219ed85a26c8b0a7a89f1eda41c439caec9d47431f5932d568721c6856bb\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/04.txt\",\"commit\":\"c1aadada9beab789f3c08728cca11af7e34e6b57\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:b00b76aa2d2831173029337a04952fd911dce1d14956bedb7e0ef4f64df4e9fa\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/05.txt\",\"commit\":\"6c2ca0b573e4f7dc3569126a31ec71527079416f\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:9a73c6d77793ae3c457a0f4ce2082162cc417631bb943ffdd6a4e4985eafdd92\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/06.txt\",\"commit\":\"8e6132e4ff2fe5d4d48d1d0b7302526006e1c4d7\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:63a36835cc23836493a3fefc4963d49a8034982e08771caa904d7119ffdc6834\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/07.txt\",\"commit\":\"cf994ecce97e0861e37ed742f3d1ca17fee5d845\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:1aad38a1dfc2f646e5abe77ba4ddf8c42fc2c6a2e14aea6b8578cc99ada04361\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/08.txt\",\"commit\":\"837b90f62db1697f32be43fd93d3eb41cb7cc2d3\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:465a6478bcc279fa1f54ba4bf96216fcb1f434738292cc026afd6502215ba44f\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/09.txt\",\"commit\":\"54102ed82bd8aa19a64b805523caddebfbcd9709\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:1cc7b3834950295bacf912437912e1b773fe06e68c41abf4b82a84612a9eb235\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/10.txt\",\"commit\":\"0123456789abcdef0123456789abcdef01234567\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:b479ae1bf17ab6bb885485b9a6886a50fad8ac65ef4310354a164aa2a5fa4033\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/11.txt\",\"commit\":\"3109b2c3e6221d6e460688ad35fa73cdcff3e843\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:71080b9982133ed5a470ea96ea9231a49bc8077657c546cc0b34c03484c52eea\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/12.txt\",\"commit\":\"48d40e4fc6c19dd2c02778bb1c3fb0c1d673741b\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:4b9afcb22e518286e9090ff75daa7b314696b4263d9141f56036525dd0e36d9b\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/13.txt\",\"commit\":\"f2623d1339529f5b26dd786842a6336626dd5595\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:ced0142acbbbc521995782ec3b21cf88fbbbbe35932ba41f66f66348708682dc\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/14.txt\",\"commit\":\"b0c43971f3e4b965b9f5d629815f3557306faae6\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:b1e665e79bb8eadd423e2f805333a4d649bbfc07a7dda5debbcf522c7b7b2057\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/15.txt\",\"commit\":\"054a10131dfa5013bf34f2b35e726be9a0495875\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:8046a87b496fd34261a380c3ea5cd8874d2822c2ece88de2ecd32fb024b03e91\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/16.txt\",\"commit\":\"56c673748c784fc6016df45f258bcea5c942a861\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:08ea45afaabdb22a67b5df8980249d8a4a4d277a41fabee5707e08f6da5c2206\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/17.txt\",\"commit\":\"c6d33cb91729a7c9275a44f89f61a7f53d825761\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:824fc0e212ab98255a67a240a866f806001ef66d1acb102a8f9445d276750269\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/18.txt\",\"commit\":\"f64e10ebdb8056a609b77bc2ef325af9ed7db937\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:42a32341241a96d2c208c25659d9511819e9bcbdfd7c04e42dab06d443a8137e\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/19.txt\",\"commit\":\"c8d830c52e7bdb2da3be9d7e0c5e87f930654e30\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:57b0a24f4b5ba02a0399bb7276a2c1a5b4386e80ec176f653f8fc10ed8ac93a3\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/20.txt\",\"commit\":\"860106e87e218fa9d64e74e31cd47fe9d2f330a2\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:7bffaa4c50ec3a9a8d4c63ec72a225cf8ef79863b2b222f797ac0d42e0906c4a\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/21.txt\",\"commit\":\"2672dffde223c9ab9df11fa64d7b596ffd850f5f\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:13f79800d05387941f85d5a28b716388a087f98bcfc6577920eea967bd47f829\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/22.txt\",\"commit\":\"b6d5dab7ca53e4d0fc2b93a748ed74d1314c7dbe\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:44f37d61ed0da442bda08f9726dd9841de2ea0edbd30e5462eab1d92435e71fa\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/23.txt\",\"commit\":\"7292942d36e8c4acc89bd5f52ebf61f528dcaef6\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:cdf9cd7f0c7c267778b09dab6ab90932f8feb5e6ec38224d0c011df1a4c93003\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/24.txt\",\"commit\":\"d69c25d93d09c0e83c9dc5ababb0f8136ddc02ee\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:b6ff189fe36d6dae2e4cccd6aab3a7304954a25c490670f732f61a1bfa0b8bf6\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/25.txt\",\"commit\":\"a17d5af4dee2df4e62991ad01c6d4c70dddd1c38\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:3690f4f6a5e59c42d44ee22289ca0ded2b1f6ac1e0e58c8711ac6f3d3b95504d\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/26.txt\",\"commit\":\"a426b3609356dce4929505702eddd9e9a5fc23b1\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:9d502e90c4b1969f3db0a65b94dec082e6ad357b41d839d20eb0e20f2f1d4076\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/27.txt\",\"commit\":\"0c2d9acd977a7194bfde3196b6185b4054cc648b\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:0d64409bedae7f600af8b00f147d1959a9819d23dd0b3cd26d2d412b3091a984\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/28.txt\",\"commit\":\"a48a7c6fb774d1ca09b7209cc04bea22d7c2fc8f\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:6773d17545dc6854c37304e63daf5593086412f400301e6d35896c2851765c03\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/29.txt\",\"commit\":\"a0d73b8ea3e60fb07f29d58ef7607fc0e518edbd\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:6b4260cf8c20acf0beb6778203b5c2153a743d3c446fa5170266b964d077941b\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/30.txt\",\"commit\":\"a09015450147380d0f8b6c4c022e08fa98882f9d\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:c9fda0774896eb63a3141554d6c1c70e3c7f2500f59dc77d9c3ae51c18788bfe\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/31.txt\",\"commit\":\"fb4917d874e3a57cc6dabfe2a97e47fde1301528\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:9ad23e2342439ceb1ea099e7de67cec8b05d532313e31436187ba772bd323ca0\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/32.txt\",\"commit\":\"026bb599e20d11bb63ab8717fe7f6292f93ffe85\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:ffac8069100f792318168e2beadf20e2c7f9b7accb5078d86366961eccbd83fc\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/33.txt\",\"commit\":\"ade938ecef4fa4bcba5b44d8bb58e0e32939119b\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:55e34956e115e2bb3aa7920d6087ba0423ecd4371fdb86511c2c6c518365706c\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/34.txt\",\"commit\":\"4188c2dd2adf7e9c10dc8b69f7d6a118adbdc367\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:50f3498cd6455c521ce70a1b04b456a54bb245e7cd8f0bebe1fe41972f5fb359\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/35.txt\",\"commit\":\"1dd730abc75754283593b3702472bdb385574296\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:fe5b8838186b4e5d3ca7c83576f012616e3ff3e7ba832f83fb36558dff0d1959\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/36.txt\",\"commit\":\"5eb16568887ae1f09e873f37d2cb84ebc9e46b3d\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:50df6af38a5fa119c0a5463424881828bd1fb9ba5d7e98a9bf1480bdc0b30f00\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/37.txt\",\"commit\":\"1db4c147ac3d4b066553db14685533cc6cd39d9d\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:16f94a59bdbecd40c50082d9fbd93ee6db743c9ffd5ef4c8e173dda70c7cccc2\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/38.txt\",\"commit\":\"52a41e6a3d4b3f744fa455b3fe6b5c1f170c61d7\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:810e1919c457531afa38508ed6b6df1cb57be40e88f173dd398505fcfa686b57\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/39.txt\",\"commit\":\"62c93d887063c8bf31fb9c8abfc4eb0b67f64cfb\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:4300ea2aa128bed9b282702d41c8e23f780ccd878fc2ede810c2a12991fc6ede\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/40.txt\",\"commit\":\"8edca8bd89fe1290bc2620485742f31e488d98a9\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:c83c8b16fcdc61df08eecacafa63d866ffd36946c5018ab6212176ff8d55c469\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/41.txt\",\"commit\":\"660affff68a57c233b8df451290cac981456e924\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:f49d875c284e69e85a23abbc72c76be1e5ace9eb23106f875cd84e4bc23e7cba\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/42.txt\",\"commit\":\"7de75711ba30cc90707b550376373e6d9da08bb1\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:5c2143bdadf62a002736ddfd529e0f197a49a7074715bee865578d0288602096\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/43.txt\",\"commit\":\"287fe63514dfcb19d19a502ec31e382f467eb3c3\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:a604a49dc2db4d928bc806d7c53c3bfdfea9e98e353e09ad45931677fd1469d8\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/44.txt\",\"commit\":\"e01e1a21f560281191a68b819a8e89bc33e5b64f\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:d3d47c58db899edac27c4c0b498f30fd2f725e932353c10983c2e7a532dcb6a2\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/45.txt\",\"commit\":\"4b0eeb46ed2e617dbf19d0764b7a232cb307a229\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:382b8f322c9e4eb9aac9d19a0d75147f37a63524384235057ef2bf79955de7e5\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/46.txt\",\"commit\":\"31ab16550c397ff3a9a22ae1a722cf1fc81e5e97\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:55fbb0ab3599a1b2f6e13cdf9d6293ad98407414515bbfbed4d755e4793112f8\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/47.txt\",\"commit\":\"ecfeae1629735c1babc434d1a1a4fe5e19a59c6f\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:a5285653f9e349f2228b10d09a3a458bcc2ee506537d5de052d3173e0bf2d244\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/48.txt\",\"commit\":\"fefeb5b6ee83699a9b8e3870a7b5312c9f16fe10\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:33736dfaeb57167628f2b3417c46688a671a35a7a56eccfa894785c4322a93ce\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/49.txt\",\"commit\":\"5b9b115fcf6fdc64bc5b78b44ade1f3ad10ade1d\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:dacff129313b9edc1d114af92d15383a52aac50999e3aad2a306727f61bf2349\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/50.txt\",\"commit\":\"d8099fb57c26e413ed23ada8be773e1e56e23556\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:27f8a5e3f4eaf40a62aacba1318712bd8e8fc4236d394b883d757fedabe2f243\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/51.txt\",\"commit\":\"89772eb9ef641354132a4330df0291005e3b0949\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:5279791fb779244f8614e332792c9932215bc1705da70faa6f39e2083527b5f7\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/52.txt\",\"commit\":\"4ac037d9d4a6622d5af125dad13af67bdaec0b66\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:cc671d6980f610e742dca066fe8b7c8ec2559d9f256ac57f237be444bd8bf03a\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/53.txt\",\"commit\":\"67d122073a4ef0ec54f4ad2504874cdb41c0e784\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:7e7b353ac94668ef16b202d1003fb6d8c16522e70e6304e37750041bb7eda48b\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/54.txt\",\"commit\":\"72a35bc7d51be8a2085aa505760f716001ccc275\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:0749848ad7fe6d5ce24b5ca23a9f0e839f7bcc7597f4809960896ae03923495e\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/55.txt\",\"commit\":\"a4eae73d0e9d9050318b0ed84ca870b65783a698\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:890307e04eb15530f8895fcecfc57b0ff603fbb47dd032735622781fbd6367d3\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/56.txt\",\"commit\":\"26649e412d953a77a4011c5aa025fdf957a3498d\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:7210737dda5eaf040d784c5d6ec67150fcd59d6cc1ab8bc683d070b400d2cd32\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/57.txt\",\"commit\":\"0609879454b518596567f6997a83dfe18ea28bd7\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:858f777ff8129bf468d4e896b95465881ea5d1f24c0cd1c2d0b588f24e42570b\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/58.txt\",\"commit\":\"d48432b23444ada0634b4b7e26c2248359ccbd0f\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:977f5676ecf0904e49800cc204a28b2ce4fad172517ca12a19aea6cf070f0ce1\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n{\"at\":\"n/59.txt\",\"commit\":\"5a9b9188ff87e02cffb9ba361a8ea20baa09ee46\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:af51d57340fbc0a97f2539787fb52dc9e4d8f3c9200a429d5690c5a86fccad6e\",\"kind\":\"data\",\"repo\":\"pins/many\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/many={source:many}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "210 files at one commit: more than one call for the files.",
+   "covers": [
+    "bytes",
+    "fetched"
+   ],
+   "git": true,
+   "name": "two_hundred_and_ten_files",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/wide"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/many={source:many}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The caller's environment names a repository of its own, which is in the case's folder: `GIT_DIR` and `GIT_WORK_TREE`. It is not touched.",
+   "covers": [
+    "environment",
+    "fetched"
+   ],
+   "env": {
+    "GIT_DIR": "{here}/callers.git",
+    "GIT_WORK_TREE": "{here}/work"
+   },
+   "git": true,
+   "name": "the_callers_repository",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "callers.git/HEAD",
+     "text": "ref: refs/heads/main\n"
+    },
+    {
+     "put": "callers.git/config",
+     "text": "[core]\n\trepositoryformatversion = 0\n\tbare = true\n"
+    },
+    {
+     "mkdir": "callers.git/objects"
+    },
+    {
+     "mkdir": "callers.git/refs"
+    },
+    {
+     "mkdir": "work"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The caller's environment says where objects are kept, `GIT_OBJECT_DIRECTORY`, and which index is used: nothing is written there.",
+   "covers": [
+    "environment",
+    "fetched"
+   ],
+   "env": {
+    "GIT_COMMON_DIR": "{here}/callers.git",
+    "GIT_INDEX_FILE": "{here}/callers.git/index",
+    "GIT_OBJECT_DIRECTORY": "{here}/callers.git/objects"
+   },
+   "git": true,
+   "name": "the_callers_objects",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "callers.git/HEAD",
+     "text": "ref: refs/heads/main\n"
+    },
+    {
+     "put": "callers.git/config",
+     "text": "[core]\n\trepositoryformatversion = 0\n\tbare = true\n"
+    },
+    {
+     "mkdir": "callers.git/objects"
+    },
+    {
+     "mkdir": "callers.git/refs"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The caller's environment names the objects of the first source as a second place to look, `GIT_ALTERNATE_OBJECT_DIRECTORIES`, and the source given lacks the commit: the place gives `commit`, though the caller's own objects have it.",
+   "covers": [
+    "commit",
+    "environment",
+    "not_found"
+   ],
+   "env": {
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES": "{source:alpha}/objects"
+   },
+   "git": true,
+   "name": "the_callers_other_objects",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:beta}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "The caller's environment asks for SHA-256 repositories: the program's own is SHA-1 all the same.",
+   "covers": [
+    "environment",
+    "fetched"
+   ],
+   "env": {
+    "GIT_DEFAULT_HASH": "sha256"
+   },
+   "git": true,
+   "name": "the_callers_hash",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The caller's environment turns off paths as written: the program turns it on again, and a path that begins with `:/` has nothing there.",
+   "covers": [
+    "environment",
+    "not_found",
+    "path"
+   ],
+   "env": {
+    "GIT_LITERAL_PATHSPECS": "0"
+   },
+   "git": true,
+   "name": "the_callers_way_with_paths",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\":/docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "The caller's environment asks git to read every path as a pattern, `GIT_GLOB_PATHSPECS`: a path is taken as it is written all the same, one with `[`, `]` and `*` among them.",
+   "covers": [
+    "environment",
+    "fetched"
+   ],
+   "env": {
+    "GIT_GLOB_PATHSPECS": "1"
+   },
+   "git": true,
+   "name": "the_callers_patterns",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/as_written"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "not_found",
+    "path"
+   ]
+  },
+  {
+   "about": "The caller's environment asks git to match a path whatever the case of its letters, `GIT_ICASE_PATHSPECS`: a path as written is found, and one in other letters has nothing there.",
+   "covers": [
+    "environment",
+    "fetched",
+    "not_found",
+    "path"
+   ],
+   "env": {
+    "GIT_ICASE_PATHSPECS": "1"
+   },
+   "git": true,
+   "name": "the_callers_letters",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/cased"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The caller's environment names a temporary folder that is not there, `TMPDIR`, and a place is to be asked: refused before the blob folder is made.",
+   "covers": [
+    "cannot_read",
+    "environment",
+    "steps"
+   ],
+   "env": {
+    "TMPDIR": "{here}/nowhere"
+   },
+   "git": true,
+   "name": "no_folder_to_fetch_into",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "The same where no place is to be asked: no such folder is made, and the command is not refused.",
+   "covers": [
+    "environment",
+    "steps",
+    "unnamed"
+   ],
+   "env": {
+    "TMPDIR": "{here}/nowhere"
+   },
+   "git": true,
+   "name": "no_folder_to_fetch_into_and_nothing_to_ask",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/unlisted"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "cannot_read"
+   ]
+  },
+  {
+   "about": "The same where the one place has a commit in capitals, which git is not asked about: git was started, so the folder is made all the same, and it cannot be.",
+   "covers": [
+    "cannot_read",
+    "environment",
+    "steps"
+   ],
+   "env": {
+    "TMPDIR": "{here}/nowhere"
+   },
+   "git": true,
+   "name": "no_folder_to_fetch_into_and_a_place_of_another_form",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"at\":\"docs/one.txt\",\"commit\":\"0D91F710AD251B7B635A8B4092C8FA66BE2B6C82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "commit",
+    "not_found"
+   ]
+  },
+  {
+   "about": "The source is a name that only a setting in the caller's environment resolves: `GIT_CONFIG_COUNT` and the two it counts.",
+   "covers": [
+    "environment",
+    "fetched"
+   ],
+   "env": {
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "url.{source:alpha}.insteadOf",
+    "GIT_CONFIG_VALUE_0": "nick://alpha"
+   },
+   "git": true,
+   "name": "a_source_only_a_setting_resolves",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha=nick://alpha",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "commit"
+   ]
+  },
+  {
+   "about": "The same with the setting in `GIT_CONFIG_PARAMETERS`.",
+   "covers": [
+    "environment",
+    "fetched"
+   ],
+   "env": {
+    "GIT_CONFIG_PARAMETERS": "'url.{source:alpha}.insteadOf'='nick://alpha'"
+   },
+   "git": true,
+   "name": "a_source_only_git_config_parameters_resolves",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha=nick://alpha",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "commit"
+   ]
+  },
+  {
+   "about": "The same name with no setting: no repository is there.",
+   "covers": [
+    "commit",
+    "environment",
+    "not_found"
+   ],
+   "git": true,
+   "name": "a_name_no_setting_resolves",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha=nick://alpha",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "The source is the name of a remote that a setting in the caller's environment defines, `remote.nick.url`: the text of a `--source` is an address or a path and never a remote's name, so no repository is there.",
+   "covers": [
+    "commit",
+    "environment",
+    "not_found"
+   ],
+   "env": {
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "remote.nick.url",
+    "GIT_CONFIG_VALUE_0": "{source:alpha}"
+   },
+   "git": true,
+   "name": "a_source_that_is_the_name_of_a_remote",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha=nick",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched"
+   ]
+  },
+  {
+   "about": "The caller's environment gives a count of settings that is no number, `GIT_CONFIG_COUNT`: git starts, and then makes no repository to fetch into. The place is `commit`, and the command is not refused.",
+   "covers": [
+    "commit",
+    "environment",
+    "not_found"
+   ],
+   "env": {
+    "GIT_CONFIG_COUNT": "x"
+   },
+   "git": true,
+   "name": "a_setting_git_cannot_read",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "fetched",
+    "no_git"
+   ]
+  },
+  {
+   "about": "The text of a `--source` is cut at its first `=`: what is after it has one more, and a setting resolves it.",
+   "covers": [
+    "environment",
+    "fetched",
+    "usage"
+   ],
+   "env": {
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "url.{source:alpha}.insteadOf",
+    "GIT_CONFIG_VALUE_0": "nick://a=b"
+   },
+   "git": true,
+   "name": "a_source_cut_at_its_first_equals",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha=nick://a=b",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "bad_source",
+    "no_source"
+   ]
+  },
+  {
+   "about": "One record, one file the store holds and one it only names: the record and the held file are taken.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The blob folder has both already.",
+   "covers": [
+    "blobs",
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_again",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "hex": "7b0a202273706563223a202263697269732f73747564792f30222c0a202274797065223a202273746174656d656e74222c0a20226964223a2022772e61222c0a2022617574686f72223a202243495249535374756479206578616d706c6573222c0a202268656c64223a20227265706f72746564222c0a20226b696e64223a20226c6573736f6e222c0a202273617973223a20224120636865636b207061737365642077686174657665722068617070656e65642c20616e64206e6f626f64792068616420736169642077686174206661696c696e6720776f756c64206c6f6f6b206c696b652e222c0a202261626f7574223a207b0a20202277686174223a20226d6574686f64222c0a2020226e616d65223a2022636865636b732c20706c616e747320616e6420636f6e74726f6c73220a207d2c0a20227768656e223a2022616e792073747564792077697468206120636f6e74726f6c222c0a202267726f756e6473223a205b0a20207b0a20202022726f6c65223a2022736f75726365222c0a20202022726566223a207b0a202020202266696c65223a207b0a202020202022616c67223a20227368612d323536222c0a20202020202276616c7565223a202262643236336438323734393961353437326564333731373661346635623730316334613862633536386164386636653765353538616537623934336462613739220a202020207d0a2020207d2c0a20202022686f77223a202272656164696e672074686520736f75726365220a20207d2c0a20207b0a20202022726f6c65223a2022736f75726365222c0a20202022726566223a207b0a202020202266696c65223a207b0a202020202022616c67223a20227368612d323536222c0a20202020202276616c7565223a202232633862303864613563653630333938653166313961663065356463636337343464663237346238323661626535383565616261363863353235343334383036220a202020207d0a2020207d2c0a20202022686f77223a202272656164696e672074686520736f75726365220a20207d0a205d2c0a20226c6573736f6e223a207b0a20202273706f74223a20224c6f6f6b20666f722061206c6f776573742076616c756520746861742063616e206e657665722062652062656174656e2c20616e6420666f7220696e7075747320746861742063616e6e6f7420766172792e222c0a202022666978223a2022426573696465206561636820636f6e74726f6c2c206e616d652074686520726573756c74207468617420776f756c6420636f756e74206173206661696c696e672c20616e642073686f772069742063616e2068617070656e2e222c0a20202272656675736573223a207b0a202020226d697373696e67223a202261207465787420636865636b207265667573657320736f6d6520706c616e733b206e6f2072756c652066696c652069732070696e6e6564220a20207d0a207d2c0a20226e6174697665223a207b0a2020226964223a20224d2d434f4e54524f4c2d43414e4e4f542d4641494c222c0a2020226c6162656c223a2022706172746c792061726d6564220a207d0a7d0a",
+     "put": "blobs/f382c68be9f90ddbe479a785e59b3408e3168c6688067ec5e26c9711bb678f9d"
+    },
+    {
+     "hex": "6b65707420696e207468652073746f72650a",
+     "put": "blobs/bd263d827499a5472ed37176a4f5b701c4a8bc568ad8f6e7e558ae7b943dba79"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The blob folder has the record's name with other bytes: written over, and counted as written.",
+   "covers": [
+    "blobs",
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_writes_over",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "hex": "6f746865722062797465730a",
+     "put": "blobs/f382c68be9f90ddbe479a785e59b3408e3168c6688067ec5e26c9711bb678f9d"
+    },
+    {
+     "hex": "6b65707420696e207468652073746f72650a",
+     "put": "blobs/bd263d827499a5472ed37176a4f5b701c4a8bc568ad8f6e7e558ae7b943dba79"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The file at a listed path is not there: a line for it, the record is written all the same, and it ends with 1.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_an_entry_whose_file_is_gone",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "remove": "s/evidence/kept.txt"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A folder is at a listed path: a line for it, as for a file that is not there.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_an_entry_whose_path_is_a_folder",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "remove": "s/evidence/kept.txt"
+    },
+    {
+     "mkdir": "s/evidence/kept.txt"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "One store, given twice: its record and its file are each written once and are then already there, and the line counts two stores.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_a_store_given_twice",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The file at a listed path has other bytes.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_an_entry_with_other_bytes",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "put": "s/evidence/kept.txt",
+     "text": "other bytes\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "Two lines with one digest, the later with a path that has nothing there: the entry is the later one's.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_a_digest_two_lines_give",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:bd263d827499a5472ed37176a4f5b701c4a8bc568ad8f6e7e558ae7b943dba79\",\"kind\":\"data\",\"path\":\"evidence/kept.txt\"}\n{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:bd263d827499a5472ed37176a4f5b701c4a8bc568ad8f6e7e558ae7b943dba79\",\"kind\":\"data\",\"path\":\"evidence/gone.txt\"}\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The same two lines the other way round: the entry is taken.",
+   "covers": [
+    "pack"
+   ],
+   "git": true,
+   "name": "pack_a_digest_two_lines_give_the_other_way",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:bd263d827499a5472ed37176a4f5b701c4a8bc568ad8f6e7e558ae7b943dba79\",\"kind\":\"data\",\"path\":\"evidence/gone.txt\"}\n{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:bd263d827499a5472ed37176a4f5b701c4a8bc568ad8f6e7e558ae7b943dba79\",\"kind\":\"data\",\"path\":\"evidence/kept.txt\"}\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "Two stores with the same record and the same held file: each is counted once for every store, and written once.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_two_stores_with_one_record",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "to": "t",
+     "tree": "cases/packed"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s",
+      "t"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "Two stores, each with entries whose files are not there: the stores' order, then the entries' order.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_wrong_entries_in_order",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a\",\"kind\":\"data\",\"path\":\"evidence/b.txt\"}\n{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:bd263d827499a5472ed37176a4f5b701c4a8bc568ad8f6e7e558ae7b943dba79\",\"kind\":\"data\",\"path\":\"evidence/kept.txt\"}\n{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"path\":\"evidence/a.txt\"}\n"
+    },
+    {
+     "to": "t",
+     "tree": "cases/packed"
+    },
+    {
+     "put": "t/files.jsonl",
+     "text": "{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:f6936912184481f5edd4c304ce27c5a1a827804fc7f329f43d273b8621870776\",\"kind\":\"data\",\"path\":\"z.txt\"}\n{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:ab929fcd5594037960792ea0b98caf5fdaf6b60645e4ef248c28db74260f393e\",\"kind\":\"data\",\"path\":\"a.txt\"}\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "t",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A listed `path` that starts with `/`.",
+   "covers": [
+    "holds",
+    "pack"
+   ],
+   "git": true,
+   "name": "pack_a_path_from_the_root",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "put": "outside/kept.txt",
+     "text": "kept in the store\n"
+    },
+    {
+     "here": true,
+     "put": "s/files.jsonl",
+     "text": "{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:bd263d827499a5472ed37176a4f5b701c4a8bc568ad8f6e7e558ae7b943dba79\",\"kind\":\"data\",\"path\":\"{here}/outside/kept.txt\"}\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The store lists its own record file as a file: the record is written, and the entry is already there.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_a_record_file_listed_as_a_file",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/one"
+    },
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:894ddf4b2c011adfbabaf4c0dd8d895caf73559ed344a550074e80373de12662\",\"kind\":\"data\",\"path\":\"records/w.one.json\"}\n{\"at\":\"docs/one.txt\",\"commit\":\"0d91f710ad251b7b635a8b4092c8fa66be2b6c82\",\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806\",\"kind\":\"data\",\"repo\":\"pins/alpha\"}\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "A store that is a folder with a `files.jsonl` and no `records`.",
+   "covers": [
+    "pack",
+    "pack.lines"
+   ],
+   "git": true,
+   "name": "pack_a_store_with_no_records",
+   "steps": [
+    {
+     "put": "s/files.jsonl",
+     "text": "{\"date\":\"2026-12-24T00:00:00+00:00\",\"digest\":\"sha-256:bd263d827499a5472ed37176a4f5b701c4a8bc568ad8f6e7e558ae7b943dba79\",\"kind\":\"data\",\"path\":\"kept.txt\"}\n"
+    },
+    {
+     "put": "s/kept.txt",
+     "text": "kept in the store\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "`rows.jsonl` with a line that has no payload: `pack` reads a store as `check` does, and refuses.",
+   "covers": [
+    "pack",
+    "unreadable"
+   ],
+   "git": true,
+   "name": "pack_refuses_rows_it_cannot_use",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "put": "s/rows.jsonl",
+     "text": "{}\n"
+    },
+    {
+     "run": [
+      "pack",
+      "--to",
+      "{here}/blobs",
+      "s"
+     ]
+    }
+   ],
+   "withholds": []
+  },
+  {
+   "about": "The same store for `gather`, which makes the rows again and does not use the file's.",
+   "covers": [
+    "fetched"
+   ],
+   "git": true,
+   "name": "gather_reads_past_such_rows",
+   "steps": [
+    {
+     "to": "s",
+     "tree": "cases/packed"
+    },
+    {
+     "put": "s/rows.jsonl",
+     "text": "{}\n"
+    },
+    {
+     "run": [
+      "gather",
+      "--to",
+      "{here}/blobs",
+      "--source",
+      "pins/alpha={source:alpha}",
+      "s"
+     ]
+    }
+   ],
+   "withholds": [
+    "unreadable"
+   ]
+  }
+ ],
+ "spec": "ciris/study-words-pins/0"
+}

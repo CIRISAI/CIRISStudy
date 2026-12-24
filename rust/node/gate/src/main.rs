@@ -1,17 +1,28 @@
-//! The gate of brief 2 (`design/briefs/NODE.md`, part 5).
+//! The gate of brief 2 (`design/briefs/NODE.md`, part 5), and of brief 3 (`design/briefs/WORDS.md`, part 5).
 //!
 //! One program. It prints a line a test, and a last line with the count. It holds the module `ciris-study-node` to
 //! the pins the referee wrote, and to the node under it: every script is run on engines in memory, with keys made
 //! from fixed bytes, each node with an owner and an owner binding. Nothing it signs leaves the process.
 //!
-//!     gate [--root DIR] [--referee PROGRAM] [--skip N1,N11] [--cost-runs N]
-//!     gate [--root DIR] --show SCRIPT
+//! The tests of brief 2 are N1 to N11. Those of brief 3 are W1 to W7, in `words.rs`: they hold the program
+//! `study-words` to its cases and the module's fourth file to its scripts. They are run after N10 and before N11,
+//! the cost, which is the long one.
+//!
+//!     gate [--root DIR] [--referee PROGRAM] [--words PROGRAM] [--skip N1,N11] [--cost-runs N]
+//!     gate [--root DIR] [--pins DIR] --show SCRIPT
+//!     gate --measure BLOBS [--root DIR] [--cost-runs N]
+//!
+//! `--measure` is no test. It takes two of brief 3's first measurements, G3 and G6, by the protocol of N11, with a
+//! node that is given the blob folder BLOBS beside the twelve stores, and it reads G2 at that node: what the first
+//! round signs, and the next. It ends with 1 where a bar is missed.
 //!
 //! With `--show` it runs no test: it runs one script, by its name, and prints what each call gave, for a person who
-//! is looking for why a test is red.
+//! is looking for why a test is red. The script is looked for in the pins of brief 2 and then in those of brief 3,
+//! or in the folder `--pins` names, which needs only a `scripts.json` and its `stores`.
 //!
 //! `--root` is the repository, and without it the one this program was built in. `--referee` is the referee's
-//! program, and without it the one beside this program. A test named after `--skip` is not run and is counted as
+//! program and `--words` is `study-words`, and without them the ones beside this program. W2, W3 and W6 run `git`,
+//! which has to be on the path. A test named after `--skip` is not run and is counted as
 //! skipped: the planted faults are read without N1 and N2, which do not read the module, and without N11, the cost.
 //! N2 runs `cargo test` on the referee, so `cargo` has to be on the path.
 //!
@@ -19,6 +30,7 @@
 //! times. It reads JSON with `serde_json` and CBOR with a reader of its own, never with the module's.
 
 mod cbor;
+mod words;
 mod world;
 
 use cbor::Cbor;
@@ -39,9 +51,9 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
-use world::{hex, Key, Node, Seen, World, T0};
+use world::{files_held, hex, Key, Node, Seen, World, FILES, T0};
 
-const TESTS: [(&str, &str); 11] = [
+const TESTS: [(&str, &str); 18] = [
     ("N1", "the pins are the referee's"),
     ("N2", "the referee against what it does not compute"),
     ("N3", "the scripts"),
@@ -53,8 +65,15 @@ const TESTS: [(&str, &str); 11] = [
     ("N9", "refusals"),
     ("N10", "the adapter"),
     ("N11", "the cost"),
+    ("W1", "the pins of the words are the referee's"),
+    ("W2", "the sources"),
+    ("W3", "the cases"),
+    ("W4", "the scripts of the words"),
+    ("W5", "the gate's own count of the words"),
+    ("W6", "gathered, then signed"),
+    ("W7", "the stores' words"),
 ];
-const USAGE: &str = "gate [--root DIR] [--referee PROGRAM] [--skip N1,N11] [--cost-runs N] [--show SCRIPT]";
+const USAGE: &str = "gate [--root DIR] [--referee PROGRAM] [--words PROGRAM] [--skip N1,N11] [--cost-runs N] [--pins DIR] [--show SCRIPT]";
 /// The members a payload has (4.2), in the order of their encoded names. `refs` may be left out.
 const MEMBERS: [&str; 9] =
     ["refs", "spec", "score", "author", "record", "dimension", "asserted_at", "cohort_scope", "evidence_refs"];
@@ -88,8 +107,11 @@ const REFUSALS: [(&str, &str); 26] = [
     ("study_door", "pending"),
     ("study_door", "other"),
 ];
-/// The bars of part 6, in milliseconds: F3 and F4.
-const BARS: [u128; 2] = [110_000, 20_000];
+/// The bars of part 6, in milliseconds: F3 and F4. Each has gained the bar of the step brief 3 adds, 4 s (its G6).
+const BARS: [u128; 2] = [114_000, 24_000];
+/// The bars of brief 3's part 6, in milliseconds: G3 and G6.
+const WORDS_BARS: [u128; 2] = [145_000, 4_000];
+const MEASURE: &str = "gate --measure BLOBS [--root DIR] [--cost-runs N]";
 /// An id that no script signs, for N8.
 const NEVER_SIGNED: &str = "abababababababababababababababababababababababababababababababab";
 
@@ -131,6 +153,8 @@ struct Notes {
     second: Found,
     commons: Found,
     refusals: Found,
+    /// For a script of brief 3: each line of a `words.jsonl`, against the gate's own count (W5).
+    words: Found,
     /// Each code and kind of words a report gave.
     refused: BTreeSet<(String, String)>,
     calls: usize,
@@ -142,9 +166,13 @@ struct Notes {
 struct Gate {
     root: PathBuf,
     referee: PathBuf,
+    /// The program `study-words`.
+    words: PathBuf,
     skip: BTreeSet<String>,
     cost_runs: usize,
     show: Option<String>,
+    /// The folder `--show` reads its script from, where one is given.
+    shown_from: Option<PathBuf>,
     /// A new folder for this run's homes and files.
     tmp: PathBuf,
     lines: usize,
@@ -161,13 +189,25 @@ fn main() {
             std::process::exit(2);
         }
     };
-    // The cost is taken in a process of its own: `gate --cost first|again FILE HOME`.
+    // The cost is taken in a process of its own: `gate --cost first|again|words FILE HOME [BLOBS]`. It prints the
+    // milliseconds, and what it counted on the other stream.
     if args.first().map(String::as_str) == Some("--cost") {
         let code = match runtime.block_on(cost_run(&args[1..])) {
-            Ok(ms) => {
+            Ok((ms, counted)) => {
                 println!("{ms}");
+                eprintln!("{counted}");
                 0
             }
+            Err(why) => {
+                eprintln!("{why}");
+                2
+            }
+        };
+        std::process::exit(code);
+    }
+    if args.first().map(String::as_str) == Some("--measure") {
+        let code = match measure(&args[1..]) {
+            Ok(code) => code,
             Err(why) => {
                 eprintln!("{why}");
                 2
@@ -194,16 +234,19 @@ impl Gate {
     fn from_args(args: &[String]) -> Result<Gate, String> {
         let mut root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
         let mut referee = std::env::current_exe().map_err(|e| e.to_string())?.with_file_name("referee");
-        let (mut skip, mut cost_runs, mut show) = (BTreeSet::new(), 5, None);
+        let mut words = referee.with_file_name("study-words");
+        let (mut skip, mut cost_runs, mut show, mut shown_from) = (BTreeSet::new(), 5, None, None);
         let mut it = args.iter();
         while let Some(arg) = it.next() {
             let mut value = || it.next().ok_or(USAGE.to_owned());
             match arg.as_str() {
                 "--root" => root = PathBuf::from(value()?),
                 "--referee" => referee = PathBuf::from(value()?),
+                "--words" => words = PathBuf::from(value()?),
                 "--skip" => skip.extend(value()?.split(',').map(str::to_owned)),
                 "--cost-runs" => cost_runs = value()?.parse().map_err(|_| USAGE.to_owned())?,
                 "--show" => show = Some(value()?.clone()),
+                "--pins" => shown_from = Some(PathBuf::from(value()?)),
                 _ => return Err(USAGE.to_owned()),
             }
         }
@@ -218,11 +261,18 @@ impl Gate {
         let tmp = std::env::temp_dir().join(format!("study-node-gate-{}", std::process::id()));
         std::fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
         let tmp = std::fs::canonicalize(&tmp).map_err(|e| e.to_string())?;
-        Ok(Gate { root, referee, skip, cost_runs, show, tmp, lines: 0, red: 0, skipped: 0 })
+        // The program is run in other folders, so its path is made whole. One that is not there is left as given.
+        let words = std::fs::canonicalize(&words).unwrap_or(words);
+        Ok(Gate { root, referee, words, skip, cost_runs, show, shown_from, tmp, lines: 0, red: 0, skipped: 0 })
     }
 
     fn pins(&self) -> PathBuf {
         self.root.join("rust/node/pins")
+    }
+
+    /// The pins of brief 3 (`design/briefs/WORDS.md`, 4.9).
+    fn pins_words(&self) -> PathBuf {
+        self.root.join("rust/node/pins-words")
     }
 
     fn skips(&self, test: &str) -> bool {
@@ -258,10 +308,23 @@ impl Gate {
 
     /// One script run, and what each call gave printed. No test.
     async fn show(&self, name: &str) -> Result<(), String> {
-        let pins = self.pins();
-        let scripts = read_json(&pins.join("scripts.json"))?;
-        let scripts = scripts["scripts"].as_array().ok_or("scripts.json has no scripts")?;
-        let script = scripts.iter().find(|s| s["name"].as_str() == Some(name)).ok_or(format!("no script {name}"))?;
+        let folders = match &self.shown_from {
+            Some(folder) => vec![folder.clone()],
+            None => vec![self.pins(), self.pins_words()],
+        };
+        let mut found = None;
+        for pins in folders {
+            let Ok(scripts) = read_json(&pins.join("scripts.json")) else { continue };
+            let held = files_held(scripts["spec"].as_str());
+            let script =
+                scripts["scripts"].as_array().and_then(|l| l.iter().find(|s| s["name"].as_str() == Some(name)));
+            if let Some(script) = script {
+                found = Some((pins, script.clone(), held));
+                break;
+            }
+        }
+        let (pins, script, held) = found.ok_or(format!("no script {name}"))?;
+        let script = &script;
         let homes = self.tmp.join("show");
         let mut world = World::begin(script, &pins.join("stores"), &homes).await?;
         for (c, call) in script["calls"].as_array().ok_or("a script has no calls")?.iter().enumerate() {
@@ -275,9 +338,12 @@ impl Gate {
                 let record = read_payload(&row.payload).and_then(|read| read.record).unwrap_or_default();
                 println!("    signed {i}: {} {record} taken {} seated {}", hex(&row.id.0), row.taken, row.seated);
             }
+            for answer in &seen.door {
+                println!("    the door of {answer}");
+            }
             if seen.round_on.is_some() || call.get("start").is_some() || call.get("refresh").is_some() {
                 for node in &world.nodes {
-                    for (file, text) in ["records.jsonl", "report.json", "wanted.jsonl"].into_iter().zip(node.files()) {
+                    for (file, text) in FILES.into_iter().zip(node.files()).take(held) {
                         println!("    {} {file}: {}", node.name, text.as_deref().unwrap_or("not there").trim_end());
                     }
                 }
@@ -298,13 +364,14 @@ impl Gate {
         }
         // The tests that read no pin, on a second run of the script.
         let mut notes = Notes::default();
-        self.script(script, None, &pins.join("stores"), &self.tmp.join("show-again"), &mut notes).await?;
+        self.script(script, None, &pins.join("stores"), &self.tmp.join("show-again"), held, &mut notes).await?;
         for (test, found) in [
             ("N5", &notes.count),
             ("N6", &notes.concluded),
             ("N7", &notes.second),
             ("N8", &notes.commons),
             ("N9", &notes.refusals),
+            ("W5", &notes.words),
         ] {
             println!("=== {test}: {} wrong of {}: {}", found.wrong, found.looked, found.first.join(" | "));
         }
@@ -393,6 +460,8 @@ impl Gate {
         );
         let n10 = if self.skips("N10") { Ok(String::new()) } else { self.n10().await };
         self.line("N10", n10);
+        // The tests of brief 3, before the cost.
+        self.words_tests().await;
         let n11 = if self.skips("N11") { Ok(String::new()) } else { self.n11() };
         self.line("N11", n11);
 
@@ -490,20 +559,21 @@ impl Gate {
         notes.scripts.hold(scripts.len() == cases.len(), || "the pins are not of these scripts".to_owned());
         for (n, (script, pinned)) in scripts.iter().zip(cases).enumerate() {
             let homes = self.tmp.join(format!("script-{n}"));
-            self.script(script, Some(pinned), &pins.join("stores"), &homes, notes).await?;
+            self.script(script, Some(pinned), &pins.join("stores"), &homes, 3, notes).await?;
             let _ = std::fs::remove_dir_all(&homes);
         }
         Ok(scripts.len())
     }
 
     /// One script run, and every call held to its pin. With no pins, as `--show` runs it, only the tests that read
-    /// no pin are made.
+    /// no pin are made. `held` is how many of a node's files a pin holds: three, or four for a script of brief 3.
     async fn script(
         &self,
         script: &Json,
         pinned: Option<&Json>,
         stores: &Path,
         homes: &Path,
+        held: usize,
         notes: &mut Notes,
     ) -> Result<(), String> {
         let name = script["name"].as_str().ok_or("a script has no name")?;
@@ -521,6 +591,8 @@ impl Gate {
         };
         let mut world = World::begin(script, stores, homes).await.map_err(|e| format!("{name}: {e}"))?;
         let mut bodies: Vec<Vec<u8>> = vec![];
+        // For a script of brief 3: whether each node's module has made a round since it was started.
+        let mut made = vec![false; world.nodes.len()];
         let mut checked_second = false;
         let mut checked_commons = false;
         for (c, (call, pin)) in calls.iter().zip(pins).enumerate() {
@@ -529,7 +601,7 @@ impl Gate {
             let seen = world.call(call).await.map_err(|e| format!("{at}: {e}"))?;
             notes.calls += 1;
             if pinned.is_some() {
-                hold_to_pin(&world, &seen, pin, &at, &mut notes.scripts).await;
+                hold_to_pin(&world, &seen, pin, &at, held, &mut notes.scripts).await;
             }
             if let Some(n) = seen.round_on {
                 notes.rows += seen.signed.len();
@@ -542,6 +614,18 @@ impl Gate {
             // N5, where a module was just started: the interval it takes, by the gate's own reading.
             if let Some(n) = call["start"].as_str().and_then(|node| world.node(node).ok()) {
                 interval(&world.nodes[n], call["config_text"].as_str(), &at, &mut notes.count);
+                made[n] = false;
+            }
+            // W5, for a script of brief 3, where the call left a node's files written: a round, or what is held
+            // brought up to date once the module has made a round. Each line of its `words.jsonl`.
+            if held == FILES.len() {
+                let refreshed = call["refresh"].as_str().and_then(|node| world.node(node).ok()).filter(|n| made[*n]);
+                if let Some(n) = seen.round_on {
+                    made[n] = true;
+                }
+                if let Some(n) = seen.round_on.or(refreshed) {
+                    words::own_words(&world, n, &at, &mut notes.words);
+                }
             }
             // N6, wherever the script itself brings a node up to date, outside a round or in one: what its entries
             // say, and what its store says.
@@ -622,7 +706,7 @@ impl Gate {
         }
         let cases = read_json(&answered)?;
         let homes = self.tmp.join("stores-homes");
-        self.script(&scripts["scripts"][0], Some(&cases["scripts"][0]), &self.root, &homes, notes).await?;
+        self.script(&scripts["scripts"][0], Some(&cases["scripts"][0]), &self.root, &homes, 3, notes).await?;
 
         // The lists the gate takes itself, held to the two reports.
         let home = std::fs::canonicalize(homes.join("0-a")).map_err(|e| e.to_string())?;
@@ -840,12 +924,93 @@ impl Gate {
     }
 }
 
+/// G3 and G6 of `design/briefs/WORDS.md`, part 6, by the protocol of F3 and F4: each is the median of some
+/// processes, each alone. A process of G3 makes a new file and times the first round of a node that has the twelve
+/// stores at `self` and the blob folder. A process of G6 starts on the file that one left and times one writing of
+/// `words.jsonl`. A third process makes the next round on that file, which has no bar here: it is G2's second
+/// half, at a node made as the gate makes one. It prints three lines, each with every reading, and gives 1 where a
+/// bar is missed. A process ends with an error, and so does this, where its round did not sign what it should.
+fn measure(args: &[String]) -> Result<i32, String> {
+    let mut it = args.iter();
+    let blobs = it.next().ok_or(MEASURE)?;
+    let (mut root, mut runs) = (PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../.."), 5_usize);
+    while let Some(arg) = it.next() {
+        let value = it.next().ok_or(MEASURE)?;
+        match arg.as_str() {
+            "--root" => root = PathBuf::from(value),
+            "--cost-runs" => runs = value.parse().ok().filter(|runs| *runs > 0).ok_or(MEASURE)?,
+            _ => return Err(MEASURE.to_owned()),
+        }
+    }
+    let blobs = std::fs::canonicalize(blobs).map_err(|e| format!("{blobs}: {e}"))?;
+    let tmp = std::env::temp_dir().join(format!("study-node-gate-{}", std::process::id()));
+    std::fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
+    let home = tmp.join("cost-home");
+    world::copy_folder(&root.join("fields"), &home)?;
+    let me = std::env::current_exe().map_err(|e| e.to_string())?;
+    let mut times: [Vec<u128>; 3] = [vec![], vec![], vec![]];
+    let mut counted = [String::new(), String::new(), String::new()];
+    for run in 0..runs {
+        let file = tmp.join(format!("measure-{run}.db"));
+        for (which, word) in ["first", "words", "again"].into_iter().enumerate() {
+            let ran = Command::new(&me)
+                .args(["--cost", word])
+                .arg(&file)
+                .arg(&home)
+                .arg(&blobs)
+                .output()
+                .map_err(|e| e.to_string())?;
+            let words = String::from_utf8_lossy(&ran.stderr).trim().to_owned();
+            if !ran.status.success() {
+                return Err(format!("a {word} run ended with {}: {words}", ran.status));
+            }
+            let said = String::from_utf8_lossy(&ran.stdout);
+            times[which].push(said.trim().parse().map_err(|_| format!("a {word} run printed no time: {said}"))?);
+            if run > 0 && counted[which] != words {
+                return Err(format!("two {word} runs counted differently: {} and {words}", counted[which]));
+            }
+            counted[which] = words;
+        }
+        let _ = std::fs::remove_file(&file);
+    }
+    let _ = std::fs::remove_dir_all(&tmp);
+    let mut missed = false;
+    let names = ["G3 the first round, with every file held", "G6 one writing of words.jsonl", "the next round"];
+    for which in 0..3 {
+        let readings: Vec<String> = times[which].iter().map(|ms| format!("{:.1}", *ms as f64 / 1000.0)).collect();
+        times[which].sort_unstable();
+        let median = times[which][times[which].len() / 2];
+        let bar = match WORDS_BARS.get(which) {
+            Some(bar) => {
+                missed |= median > *bar;
+                format!("the bar is {} s", bar / 1000)
+            }
+            None => "it has no bar here".to_owned(),
+        };
+        println!(
+            "{}: {:.1} s ({bar}), the median of {runs} processes that read {} s; each counted {}",
+            names[which],
+            median as f64 / 1000.0,
+            readings.join(", "),
+            counted[which]
+        );
+    }
+    Ok(i32::from(missed))
+}
+
 /// One process of the cost: a node made as the gate makes its nodes, but with its store in one file, and one round
 /// over the twelve stores at `self`. `first` makes the file, and `again` starts on the file a `first` left. The
-/// milliseconds the round took, from its first read of what is held to the report.
-async fn cost_run(args: &[String]) -> Result<u128, String> {
-    let [which, file, home] = args else {
-        return Err("gate --cost first|again FILE HOME".to_owned());
+/// milliseconds the round took, from its first read of what is held to the report, and what it counted.
+///
+/// With a blob folder the node is given it, and no line of a round may lack a file. `words` starts on the file a
+/// `first` left, brings what is held up to date, and gives the milliseconds one writing of `words.jsonl` takes:
+/// the module's own function, handed the read that `records.jsonl` is written from, as a round hands it, and the
+/// file written as the module writes one, under another name and then moved into place.
+async fn cost_run(args: &[String]) -> Result<(u128, String), String> {
+    let (which, file, home, blobs) = match args {
+        [which, file, home] => (which, file, home, None),
+        [which, file, home, blobs] => (which, file, home, Some(blobs)),
+        _ => return Err("gate --cost first|again|words FILE HOME [BLOBS]".to_owned()),
     };
     let first = which == "first";
     let home = std::fs::canonicalize(home).map_err(|e| e.to_string())?;
@@ -858,12 +1023,44 @@ async fn cost_run(args: &[String]) -> Result<u128, String> {
         }
     }
     std::fs::create_dir_all(home.join("study")).map_err(|e| e.to_string())?;
-    let config = serde_json::json!({"spec": "ciris/study-node/0", "stores": stores});
+    let mut config = serde_json::json!({"spec": "ciris/study-node/0", "stores": stores});
+    if let Some(blobs) = blobs {
+        let blobs = std::fs::canonicalize(blobs).map_err(|e| format!("{blobs}: {e}"))?;
+        config["blobs"] = serde_json::json!([blobs]);
+    }
     std::fs::write(home.join("study/stores.json"), config.to_string()).map_err(|e| e.to_string())?;
     let script = serde_json::json!({"nodes": [{"name": "a", "key": 81, "owner": 86, "home": null}]});
     let mut world = World::in_file(&script, &home, &format!("sqlite:///{file}"), first).await?;
     let node = &mut world.nodes[0];
     let mut module = Module::start(&home, node.face.clone());
+    if which == "words" {
+        module.refresh(node.engine()).await?;
+        let Configured::Is(config) = &module.configured else {
+            return Err("the configuration was not taken".to_owned());
+        };
+        let seen = ciris_study_node::read::see(&module.held, View::Node);
+        let answers = ciris_study_node::read::read(&seen);
+        let folder = home.join("study");
+        let began = Instant::now();
+        let text = ciris_study_node::words::written(Some(config), &seen, &answers);
+        let other = folder.join("words.jsonl.new");
+        std::fs::write(&other, &text)
+            .and_then(|()| std::fs::rename(&other, folder.join("words.jsonl")))
+            .map_err(|e| format!("words.jsonl: {e}"))?;
+        let took = began.elapsed().as_millis();
+        let mut lines = 0_usize;
+        for line in text.lines() {
+            let line: Json = serde_json::from_str(line).map_err(|e| e.to_string())?;
+            if line["held"] != line["digests"] || line["words"] != true || !line["findings"].is_array() {
+                return Err(format!("a line has not every digest held, or is not checked: {line}"));
+            }
+            lines += 1;
+        }
+        if lines == 0 || lines != answers.len() {
+            return Err(format!("{lines} lines for {} answers", answers.len()));
+        }
+        return Ok((took, format!("{lines} lines, each with every digest held and its record checked")));
+    }
     let stop = std::sync::atomic::AtomicBool::new(false);
     let clock = move || if first { T0 } else { T0 + 1000 };
     let began = Instant::now();
@@ -881,14 +1078,24 @@ async fn cost_run(args: &[String]) -> Result<u128, String> {
         true => report["refused"].is_null() && count("signed") > 0 && unchanged == 0,
         false => report["refused"].is_null() && count("signed") == 0 && unchanged > 0,
     };
-    if !right {
+    // With the blob folder no line lacks a file, and none cites a line with no row.
+    let all = blobs.is_none() || count("not_held") + count("cites_unsigned") == 0;
+    if !right || !all {
         return Err(format!(
-            "the {which} round signed {} and left {unchanged} unchanged; refused: {}",
+            "the {which} round signed {} and left {unchanged} unchanged, with {} not held and {} that cite a line with no row; refused: {}",
             count("signed"),
+            count("not_held"),
+            count("cites_unsigned"),
             report["refused"]
         ));
     }
-    Ok(took)
+    let counted = format!(
+        "{} rows signed, {} of them after a row they cite, {unchanged} lines with a row already, and {} lines not held",
+        count("signed") + count("followed"),
+        count("followed"),
+        count("not_held")
+    );
+    Ok((took, counted))
 }
 
 fn sorted_dirs(folder: &Path) -> Result<Vec<String>, String> {
@@ -915,7 +1122,7 @@ fn list_files(top: &Path, folder: &Path, out: &mut Vec<String>) -> Result<(), St
 }
 
 /// N3: what a call did, held to its pin.
-async fn hold_to_pin(world: &World, seen: &Seen, pin: &Json, at: &str, found: &mut Found) {
+async fn hold_to_pin(world: &World, seen: &Seen, pin: &Json, at: &str, held: usize, found: &mut Found) {
     // The rows signed: their payload bytes and ids, in order, and whether the door took each.
     let pinned = pin["signed"].as_array().cloned().unwrap_or_default();
     found.hold(pinned.len() == seen.signed.len(), || {
@@ -933,10 +1140,17 @@ async fn hold_to_pin(world: &World, seen: &Seen, pin: &Json, at: &str, found: &m
             found.hold(row.seated, || format!("{at}: the node's door did not answer row {i} with a row"));
         }
     }
-    // The three files of each node.
+    // The files of each node: three, or four for a script of brief 3, whose pin has a member for each of the four.
+    // What is held of a script of brief 2 is what was held before brief 3, and is counted as it was.
     for node in &world.nodes {
         let files = node.files();
-        for (name, text) in ["records.jsonl", "report.json", "wanted.jsonl"].into_iter().zip(files) {
+        if held == FILES.len() {
+            let pinned_files = pin["files"][&node.name].as_object().map_or(0, serde_json::Map::len);
+            found.hold(pinned_files == held, || {
+                format!("{at}: the pin of node {} has {pinned_files} files where {held} are held", node.name)
+            });
+        }
+        for (name, text) in FILES.into_iter().zip(files).take(held) {
             let pinned = &pin["files"][&node.name][name];
             found.hold(pinned.as_str() == text.as_deref() && (pinned.is_string() || pinned.is_null()), || {
                 format!(

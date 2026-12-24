@@ -1,14 +1,17 @@
-//! The referee's two commands, as `rust/node/pins/PINS_SHAPE.md` gives them.
+//! The referee's two commands, as `rust/node/pins/PINS_SHAPE.md` and `rust/node/pins-words/PINS_SHAPE.md` give them.
 //!
 //! `referee pins [--pins DIR] [--to OUT]` runs the scripts of `DIR/scripts.json` with the homes of `DIR/stores`, and
-//! writes `cases.json` and `pins.sha256` in DIR, or in OUT where it is given. `referee run SCRIPTS --stores DIR --to
-//! FILE` runs the scripts of any such file and writes their pins to FILE. Neither changes a file under a `stores`
-//! folder: a node's home is a new folder elsewhere, removed when its script ends.
+//! writes `cases.json` and `pins.sha256` in DIR, or in OUT where it is given. Where DIR has a `program.json`, it
+//! works out the cases of that file too, with the sources of `DIR/sources.json`, and writes `program.pins.json`: it
+//! then needs `git` on its `PATH`, to make the sources. `referee run SCRIPTS --stores DIR --to FILE` runs the scripts
+//! of any such file and writes their pins to FILE. Neither changes a file under a `stores` folder: a node's home and
+//! a case's folder are new folders elsewhere, removed when the script or the case ends.
 
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use study_node_referee::hash::{hex, sha256};
+use study_node_referee::program;
 use study_node_referee::script::{run, Counted};
 
 const USAGE: &str = "usage: referee pins [--pins DIR] [--to OUT]\n       referee run SCRIPTS --stores DIR --to FILE";
@@ -19,6 +22,11 @@ const PINS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../pins");
 /// The two files `pins` writes.
 const CASES: &str = "cases.json";
 const SUMS: &str = "pins.sha256";
+
+/// The cases of the program, the sources they ask, and the file `pins` writes for them.
+const PROGRAM: &str = "program.json";
+const SOURCES: &str = "sources.json";
+const PROGRAM_PINS: &str = "program.pins.json";
 
 /// Why a command ended without its work done: it was not asked as the usage says, or it could not be done.
 enum Stop {
@@ -79,14 +87,15 @@ fn files_under(folder: &Path, from: &str, found: &mut Vec<String>) -> Result<(),
 }
 
 /// The text of `pins.sha256`: the SHA-256 of every other file in the pins folder, as `sha256sum` writes them, in the
-/// bytewise order of their paths. `cases.json` is the text just made, wherever it is written.
-fn sums(dir: &Path, cases: &str) -> Result<(String, usize), String> {
+/// bytewise order of their paths. A file this run makes is the text just made, wherever it is written.
+fn sums(dir: &Path, made: &[(&str, &str)]) -> Result<(String, usize), String> {
     // every other file under the folder, at any depth. A path is written from the folder, with no `./` before it, so
     // `sha256sum -c` reads the file from inside the folder
     let mut paths = Vec::new();
     files_under(dir, "", &mut paths)?;
-    paths.retain(|path| path != CASES && path != SUMS);
-    paths.push(CASES.to_string());
+    let just_made = |path: &str| made.iter().find(|(name, _)| *name == path).map(|(_, text)| *text);
+    paths.retain(|path| path != SUMS && just_made(path).is_none());
+    paths.extend(made.iter().map(|(name, _)| name.to_string()));
     paths.sort_unstable();
     let mut text = String::new();
     for path in &paths {
@@ -94,7 +103,10 @@ fn sums(dir: &Path, cases: &str) -> Result<(String, usize), String> {
         if path.contains(['\\', '\n', '\r']) {
             return Err(format!("the path {path:?} has a character sha256sum does not write as it is"));
         }
-        let digest = if path == CASES { sha256(cases.as_bytes()) } else { sha256(&read(&dir.join(path))?) };
+        let digest = match just_made(path) {
+            Some(text) => sha256(text.as_bytes()),
+            None => sha256(&read(&dir.join(path))?),
+        };
         text.push_str(&format!("{}  {path}\n", hex(&digest)));
     }
     Ok((text, paths.len()))
@@ -109,8 +121,24 @@ fn counted(c: Counted) -> String {
     format!("{} scripts, {} calls, {} rows signed", c.scripts, c.calls, c.rows)
 }
 
+fn counted_cases(c: program::Counted) -> String {
+    let [zero, one, two, three] = c.ends;
+    format!("{} cases: {zero} end with 0, {one} with 1, {two} with 2, {three} with 3", c.cases)
+}
+
 fn described(name: &str, text: &str) -> String {
     format!("{name}: {} bytes, sha-256 {}", text.len(), hex(&sha256(text.as_bytes())))
+}
+
+/// The cases of the program, where the pins folder has them: the text of their pins, and what was counted.
+fn program_pins(dir: &Path) -> Result<Option<(String, program::Counted)>, String> {
+    let at = dir.join(PROGRAM);
+    let cases = match std::fs::read(&at) {
+        Ok(cases) => cases,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => return Err(format!("{}: {e}", at.display())),
+    };
+    program::run(&cases, &read(&dir.join(SOURCES))?, &dir.join("stores")).map(Some)
 }
 
 fn pins(given: &[String]) -> Result<(), Stop> {
@@ -121,12 +149,22 @@ fn pins(given: &[String]) -> Result<(), Stop> {
     let dir = PathBuf::from(values[0].as_deref().unwrap_or(PINS));
     let out = values[1].as_deref().map_or(dir.clone(), PathBuf::from);
     let (cases, count) = run(&read(&dir.join("scripts.json"))?, &dir.join("stores"))?;
-    let (sums, listed) = sums(&dir, &cases)?;
+    let program = program_pins(&dir)?;
+    let mut made = vec![(CASES, cases.as_str())];
+    made.extend(program.iter().map(|(pins, _)| (PROGRAM_PINS, pins.as_str())));
+    let (sums, listed) = sums(&dir, &made)?;
     std::fs::create_dir_all(&out).map_err(|e| format!("{}: {e}", out.display()))?;
-    write(&out.join(CASES), &cases)?;
+    for (name, text) in &made {
+        write(&out.join(name), text)?;
+    }
     write(&out.join(SUMS), &sums)?;
     say(&counted(count));
-    say(&described(CASES, &cases));
+    if let Some((_, count)) = &program {
+        say(&counted_cases(*count));
+    }
+    for (name, text) in &made {
+        say(&described(name, text));
+    }
     say(&format!("{}, {listed} files listed", described(SUMS, &sums)));
     Ok(())
 }

@@ -36,6 +36,9 @@ pub fn digest(bytes: &[u8]) -> String {
 pub struct Listed {
     pub digest: String,
     pub path: Option<String>,
+    /// The whole value of the last line with this digest: where a file the store only names can be found is in it.
+    /// `design/briefs/WORDS.md`, 4.3.
+    pub value: Value,
 }
 
 /// One row, as far as checking it goes.
@@ -115,6 +118,28 @@ fn lines(at: &Path, name: &str) -> Result<Vec<Value>, Refusal> {
         .collect()
 }
 
+/// A store's `files.jsonl`: one entry a digest, in the order first seen. A later line with the same digest takes the
+/// place of the earlier one's value and keeps its place. A file that is not there lists nothing. This is the one
+/// reader of that file: `Store::open` uses it, and so do the program and the module of `design/briefs/WORDS.md`.
+pub fn listed(folder: &Path) -> Result<Vec<Listed>, Refusal> {
+    let mut files: Vec<Listed> = Vec::new();
+    for v in lines(&folder.join("files.jsonl"), "files.jsonl")? {
+        let digest = v.str_of("digest").ok_or_else(|| unreadable("files.jsonl"))?.to_string();
+        let path = match v.get("path") {
+            None => None,
+            Some(p) => Some(p.as_str().ok_or_else(|| unreadable("files.jsonl"))?.to_string()),
+        };
+        match files.iter().position(|f| f.digest == digest) {
+            Some(earlier) => {
+                files[earlier].path = path;
+                files[earlier].value = v;
+            }
+            None => files.push(Listed { digest, path, value: v }),
+        }
+    }
+    Ok(files)
+}
+
 /// A list of strings, where the value is one.
 fn strings(v: Option<&Value>) -> Option<Vec<String>> {
     v?.as_list()?.iter().map(|x| x.as_str().map(str::to_string)).collect()
@@ -140,17 +165,7 @@ impl Store {
             rows: Vec::new(),
             waiting: Vec::new(),
         };
-        for v in lines(&s.at(&["files.jsonl"]), "files.jsonl")? {
-            let digest = v.str_of("digest").ok_or_else(|| unreadable("files.jsonl"))?.to_string();
-            let path = match v.get("path") {
-                None => None,
-                Some(p) => Some(p.as_str().ok_or_else(|| unreadable("files.jsonl"))?.to_string()),
-            };
-            match s.files.iter().position(|f| f.digest == digest) {
-                Some(earlier) => s.files[earlier].path = path,
-                None => s.files.push(Listed { digest, path }),
-            }
-        }
+        s.files = listed(Path::new(&s.given))?;
         s.rows_found = lines(&s.at(&["rows.jsonl"]), "rows.jsonl")?;
         s.waiting_found = lines(&s.at(&["waiting.jsonl"]), "waiting.jsonl")?;
         let records = s.at(&["records"]);

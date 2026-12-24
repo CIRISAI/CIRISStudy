@@ -1,0 +1,17 @@
+# The program of design/briefs/WORDS.md: the files a record references, gathered into a blob folder from the places
+# a store names, and a store's own records and files packed into one. It needs no node and signs nothing.
+[package]
+name = "study-node-words"
+version = "0.1.0"
+description = "Gathers the files a store's records reference into a blob folder, by git, and keeps each only by its digest."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "study-words"
+path = "src/main.rs"
+
+[dependencies]
+ciris-study = { path = "../../study" }
+sha2 = "0.10"

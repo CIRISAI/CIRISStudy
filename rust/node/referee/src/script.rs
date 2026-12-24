@@ -3,6 +3,11 @@
 //! `design/briefs/NODE.md`, 4.11, and `rust/node/pins/PINS_SHAPE.md`, which says what a script, a call and a pin are.
 //! A node's home is a new folder under the system's temporary folder, into which the script's home is copied. Every
 //! edit is made there, and the folder is removed when the script ends.
+//!
+//! Scripts of brief 3 have another `spec` ([`WORDS_PINS`]), and `rust/node/pins-words/PINS_SHAPE.md` says what
+//! differs for them: a pin's `files` has a fourth member, `words.jsonl`; a `put` of an `edit` may have `"home": true`;
+//! and an entry of a `sign` call's `evidence_refs` may be `{"cbor": HEX}`. Under brief 2's `spec` nothing is read
+//! that was not read before, and the pins are what they were, byte for byte.
 
 use crate::config;
 use crate::files::{self, NAMES};
@@ -12,7 +17,8 @@ use crate::json::{line, Json};
 use crate::node::{Module, Node};
 use crate::round::{round, Instead, Options, Rule, Signed};
 use crate::routes::{self, Body};
-use crate::rows::{sign, Id, Members, Row};
+use crate::rows::{digest_ref, sign, Id, Members, Row};
+use crate::words;
 use ciris_study::json::{read, Value};
 use ciris_study::schema::Schema;
 use ciris_study::store::Store;
@@ -20,15 +26,18 @@ use std::collections::{HashMap, HashSet};
 use std::path::{Component, Path, PathBuf};
 use std::rc::Rc;
 
-/// What `scripts.json` and `cases.json` say they are.
+/// What `scripts.json` and `cases.json` of brief 2 say they are.
 pub const PINS: &str = "ciris/study-node-pins/0";
 
-/// A folder made for one script's homes, and removed when it is dropped.
-struct Temporary(PathBuf);
+/// What every file of brief 3's pins that holds JSON says it is.
+pub const WORDS_PINS: &str = "ciris/study-words-pins/0";
+
+/// A folder made for one script's homes, or for the cases of the program, and removed when it is dropped.
+pub(crate) struct Temporary(pub(crate) PathBuf);
 
 impl Temporary {
     /// A new and empty folder under the system's temporary folder, with every link resolved.
-    fn new() -> Result<Temporary, String> {
+    pub(crate) fn new() -> Result<Temporary, String> {
         static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
         let under = std::env::temp_dir();
         loop {
@@ -59,7 +68,7 @@ impl Drop for Temporary {
 }
 
 /// The files of a folder copied into another, a link followed and never copied as a link.
-fn copy_folder(from: &Path, to: &Path) -> Result<(), String> {
+pub(crate) fn copy_folder(from: &Path, to: &Path) -> Result<(), String> {
     let wrong = |at: &Path, e: std::io::Error| format!("{}: {e}", at.display());
     std::fs::create_dir_all(to).map_err(|e| wrong(to, e))?;
     for entry in std::fs::read_dir(from).map_err(|e| wrong(from, e))? {
@@ -76,12 +85,12 @@ fn copy_folder(from: &Path, to: &Path) -> Result<(), String> {
 
 /// A path of a script, taken from a folder of a node's home. It is written with `/`, and it stays under the folder:
 /// one that is absolute, or has a `..` in it, is an error of the script.
-fn under(folder: &Path, path: &str) -> Result<PathBuf, String> {
+pub(crate) fn under(folder: &Path, path: &str) -> Result<PathBuf, String> {
     let given = Path::new(path);
     if given.components().all(|c| matches!(c, Component::Normal(_) | Component::CurDir)) {
         Ok(folder.join(given))
     } else {
-        Err(format!("the path {path:?} leaves the node's home"))
+        Err(format!("the path {path:?} leaves the folder it is taken from"))
     }
 }
 
@@ -124,6 +133,8 @@ struct Running<'a> {
     bound: HashSet<String>,
     /// The rows signed in each call so far, in order.
     signed: Vec<Vec<Rc<Row>>>,
+    /// Whether the scripts are brief 3's: a pin then has four files, and the two forms brief 3 adds are read.
+    words: bool,
 }
 
 impl Running<'_> {
@@ -207,15 +218,24 @@ impl Running<'_> {
     /// `edit`: files of a folder are written and removed, and where the script says so the store's two row files
     /// are made again.
     fn edit(&mut self, call: &Value) -> Result<(), String> {
-        let schema = self.schema;
+        let (schema, words) = (self.schema, self.words);
         let node = self.node(member(call, "edit")?)?;
         let folder = under(&node.home, text(call, "in")?)?;
         let wrong = |at: &Path, e: std::io::Error| format!("{}: {e}", at.display());
         for put in call.get("put").map(|_| list(call, "put")).transpose()?.unwrap_or_default() {
             let at = under(&folder, text(put, "path")?)?;
-            let bytes = match (put.str_of("text"), put.str_of("hex")) {
-                (Some(text), None) => text.as_bytes().to_vec(),
-                (None, Some(hex)) => crate::hash::unhex(hex).ok_or("a file's hex is not hex")?,
+            // brief 3: with `"home": true`, each `{home}` in the text is the node's home, as in a `config_text`.
+            // CHOICE: the member is read under the `spec` of brief 3 alone, and so is `{"cbor": HEX}` in a `sign`.
+            // Under brief 2's a `put` is read as it was, and no script of brief 2 has either.
+            let home = match words && flag(put, "home", false)? {
+                true => Some(node.home.to_str().ok_or("a home's path is not UTF-8")?),
+                false => None,
+            };
+            let bytes = match (put.str_of("text"), put.str_of("hex"), home) {
+                (Some(text), None, Some(home)) => text.replace("{home}", home).into_bytes(),
+                (Some(text), None, None) => text.as_bytes().to_vec(),
+                (None, Some(_), Some(_)) => return Err("\"home\": true goes with a text, and not with hex".to_string()),
+                (None, Some(hex), None) => crate::hash::unhex(hex).ok_or("a file's hex is not hex")?,
                 _ => return Err("a file is put with a text or with hex".to_string()),
             };
             if let Some(above) = at.parent() {
@@ -265,10 +285,33 @@ impl Running<'_> {
         let evidence = |v: &Value| {
             v.as_str().and_then(hash_of).ok_or("a digest of evidence_refs is not 64 hex digits".to_string())
         };
-        let evidence_refs = match row.get("evidence_refs") {
-            Some(_) => Some(list(row, "evidence_refs")?.iter().map(evidence).collect::<Result<Vec<_>, String>>()?),
-            None => None,
-        };
+        // brief 3: an entry may be `{"cbor": HEX}`, one CBOR item put into the array as it is
+        fn as_bytes(entry: &Value, words: bool) -> Option<&str> {
+            match entry {
+                Value::Obj(members) if words && members.len() == 1 => entry.str_of("cbor"),
+                _ => None,
+            }
+        }
+        let words = self.words;
+        let given = row.get("evidence_refs").map(|_| list(row, "evidence_refs")).transpose()?;
+        let (mut evidence_refs, mut evidence_items) = (None, None);
+        match given {
+            Some(entries) if entries.iter().any(|entry| as_bytes(entry, words).is_some()) => {
+                let mut items = Vec::with_capacity(entries.len());
+                for entry in entries {
+                    items.push(match as_bytes(entry, words) {
+                        Some(hex) => {
+                            let bytes = crate::hash::unhex(hex).filter(|bytes| !bytes.is_empty());
+                            crate::cbor::Value::Raw(bytes.ok_or("the cbor of an entry of evidence_refs is not hex")?)
+                        }
+                        None => digest_ref(&evidence(entry)?),
+                    });
+                }
+                evidence_items = Some(items);
+            }
+            Some(entries) => evidence_refs = Some(entries.iter().map(evidence).collect::<Result<Vec<_>, String>>()?),
+            None => {}
+        }
         let cites = match row.get("cites") {
             Some(_) => {
                 Some(list(row, "cites")?.iter().map(|named| self.id(named)).collect::<Result<Vec<_>, String>>()?)
@@ -283,6 +326,7 @@ impl Running<'_> {
             asserted_at: row.get("asserted_at").map(|n| parsed(n, "asserted_at")).transpose()?,
             cohort_scope: text_of("cohort_scope")?,
             evidence_refs,
+            evidence_items,
             cites,
             prev: id_of("prev")?,
             target: id_of("target")?,
@@ -330,14 +374,15 @@ impl Running<'_> {
         Ok(carried.iter().map(|row| row.id).collect())
     }
 
-    /// The three files of each node, by the node's name: each file's text, the home's own path written back as
-    /// `{home}`, or null where the file is not there.
+    /// The files of each node, by the node's name: each file's text, the home's own path written back as `{home}`,
+    /// or null where the file is not there. Three files for a script of brief 2, and `words.jsonl` too for one of
+    /// brief 3.
     fn files(&self) -> Result<Json, String> {
         let mut by_node = Vec::with_capacity(self.nodes.len());
         for node in &self.nodes {
             let home = node.home.to_str().ok_or("a home's path is not UTF-8")?;
-            let mut members = Vec::with_capacity(NAMES.len());
-            for name in NAMES {
+            let mut members = Vec::with_capacity(NAMES.len() + 1);
+            for name in NAMES.into_iter().chain(self.words.then_some(words::NAME)) {
                 let at = node.home.join("study").join(name);
                 let found = match std::fs::read(&at) {
                     Ok(bytes) => {
@@ -378,11 +423,12 @@ impl Running<'_> {
                 pin.push(("carried".to_string(), Json::List(carried.iter().map(|id| Json::text(&hex(id))).collect())));
             }
             "refresh" => {
+                let schema = self.schema;
                 let node = self.node(member(call, "refresh")?)?;
                 let Node { iss, home, shelf, module, .. } = node;
                 let module = module.as_mut().ok_or("the module is not started on the node to refresh")?;
                 module.held.bring_up_to_date(shelf);
-                files::write(home, iss.as_deref(), module, false)?;
+                files::write(home, iss.as_deref(), module, false, schema)?;
             }
             "read" => {
                 let view = match text(call, "view")? {
@@ -444,6 +490,7 @@ fn run_one(
     keys: &HashMap<String, String>,
     stores: &Path,
     schema: &Schema,
+    words: bool,
 ) -> Result<(Json, Counted), String> {
     let homes = Temporary::new()?;
     let iss_of = |seed: &Value| -> Result<String, String> {
@@ -494,7 +541,7 @@ fn run_one(
         }
     }
 
-    let mut running = Running { keys, schema, nodes, bound, signed: Vec::new() };
+    let mut running = Running { keys, schema, nodes, bound, signed: Vec::new(), words };
     let name = text(script, "name")?;
     let mut pins = Vec::new();
     for (n, call) in list(script, "calls")?.iter().enumerate() {
@@ -505,15 +552,19 @@ fn run_one(
 }
 
 /// Every script of the text of a `scripts.json`, run with the homes of the folder `stores`: the text of the pins,
-/// one line, and what was counted.
+/// one line, and what was counted. The pins say they are what the scripts say they are: brief 2's, or brief 3's,
+/// whose pins hold a fourth file.
 pub fn run(scripts: &[u8], stores: &Path) -> Result<(String, Counted), String> {
     // 4.4: where the crate cannot make the format's own schema, the module refuses each store `study_store`. Here
     // the run ends instead: the schema is the crate's own, and an edit that makes a store's rows needs it too.
     let schema = Schema::format().map_err(|why| format!("the schema of ciris-study cannot be used: {why}"))?;
     let doc = read(scripts).ok_or("the scripts are not JSON")?;
-    if doc.str_of("spec") != Some(PINS) {
-        return Err(format!("the scripts are not {PINS}"));
-    }
+    let spec = match doc.str_of("spec") {
+        Some(PINS) => PINS,
+        Some(WORDS_PINS) => WORDS_PINS,
+        _ => return Err(format!("the scripts are neither {PINS} nor {WORDS_PINS}")),
+    };
+    let words = spec == WORDS_PINS;
     let mut keys: HashMap<String, String> = HashMap::new();
     if let Some(Value::Obj(members)) = doc.get("keys") {
         for (seed, iss) in members {
@@ -528,7 +579,7 @@ pub fn run(scripts: &[u8], stores: &Path) -> Result<(String, Counted), String> {
             return Err(format!("two scripts are named {name}"));
         }
         let (pin, one) =
-            run_one(script, &keys, stores, &schema).map_err(|why| format!("the script {name:?}: {why}"))?;
+            run_one(script, &keys, stores, &schema, words).map_err(|why| format!("the script {name:?}: {why}"))?;
         pins.push(pin);
         counted = Counted {
             scripts: counted.scripts + one.scripts,
@@ -536,7 +587,7 @@ pub fn run(scripts: &[u8], stores: &Path) -> Result<(String, Counted), String> {
             rows: counted.rows + one.rows,
         };
     }
-    Ok((line(&Json::obj([("scripts", Json::List(pins)), ("spec", Json::text(PINS))])), counted))
+    Ok((line(&Json::obj([("scripts", Json::List(pins)), ("spec", Json::text(spec))])), counted))
 }
 
 #[cfg(test)]
@@ -625,5 +676,139 @@ mod tests {
         assert!(why.contains("call 1") && why.contains("no sub"), "{why}");
         let no_text = signed(&sign_call("scores", ",\"sub\":5", STATED)).expect_err("a sub that is a number");
         assert!(no_text.contains("sub is no text"), "{no_text}");
+    }
+
+    /// One script of one node with an empty home and these calls, under a `spec`: the text of `words.jsonl` after the
+    /// last call, where the pins have that file at all.
+    fn words_after(spec: &str, calls: &[String]) -> Result<Option<String>, String> {
+        let scripts = format!(
+            "{{\"spec\":\"{spec}\",\"keys\":{{\"1\":\"{ISS}\",\"2\":\"another-key\"}},\"scripts\":[{{\"name\":\"s\",\
+             \"about\":\"\",\"nodes\":[{{\"name\":\"a\",\"key\":1,\"owner\":null,\"home\":null}}],\"calls\":[{}]}}]}}",
+            calls.join(",")
+        );
+        let (pins, _) = run(scripts.as_bytes(), Path::new("no-stores"))?;
+        let pins = read(pins.as_bytes()).ok_or("the pins are not JSON")?;
+        assert_eq!(pins.str_of("spec"), Some(spec), "the pins say they are what the scripts say they are");
+        let last = list(&list(&pins, "scripts")?[0], "calls")?.last().ok_or("no call")?;
+        let files = member(member(last, "files")?, "a")?;
+        let Value::Obj(members) = files else { return Err("files is no object".to_string()) };
+        let names: Vec<&str> = members.iter().map(|(name, _)| name.as_str()).collect();
+        match files.get(words::NAME) {
+            None => {
+                assert_eq!(names, ["records.jsonl", "report.json", "wanted.jsonl"], "three files under brief 2's spec");
+                Ok(None)
+            }
+            Some(text) => {
+                assert_eq!(names, ["records.jsonl", "report.json", "wanted.jsonl", "words.jsonl"]);
+                Ok(Some(text.as_str().ok_or("words.jsonl is not there")?.to_string()))
+            }
+        }
+    }
+
+    /// A row of a second key, signed after a round and shown by a refresh, with these entries of `evidence_refs`. The
+    /// node has one blob folder, `b`, with one file in it, under the name its bytes give.
+    fn calls_with(entries: &str, blob: &str) -> Vec<String> {
+        let name = hex(&crate::hash::sha256(blob.as_bytes()));
+        let config = "{\\\"spec\\\": \\\"ciris/study-node/0\\\", \\\"blobs\\\": [\\\"b\\\"], \\\"stores\\\": []}";
+        vec![
+            format!(
+                "{{\"edit\":\"a\",\"in\":\"b\",\"put\":[{{\"path\":\"{name}\",\"text\":\"{blob}\"}}],\"rows\":false}}"
+            ),
+            format!("{{\"start\":\"a\",\"config_text\":\"{config}\"}}"),
+            "{\"round\":\"a\",\"at\":1790000000000}".to_string(),
+            format!(
+                "{{\"sign\":2,\"to\":[\"a\"],\"type\":\"scores\",\"family\":\"study:statement\",\
+                 \"row\":{{{STATED},\"evidence_refs\":[{entries}]}}}}"
+            ),
+            "{\"refresh\":\"a\"}".to_string(),
+        ]
+    }
+
+    #[test]
+    fn an_entry_of_another_form_is_counted_and_is_held_by_nothing() {
+        let blob = "no record";
+        let name = hex(&crate::hash::sha256(blob.as_bytes()));
+        let line_with = |digests: usize, held: usize, words: bool, row: &str| {
+            let found = if words {
+                "\"fails\":[],\"findings\":[\"study_record_not_json\"]"
+            } else {
+                "\"fails\":null,\"findings\":null"
+            };
+            format!(
+                "{{\"digests\":{digests},\"dimension\":\"study:statement:v1\",{found},\"held\":{held},\"record\":\"a.b\",\
+                 \"row\":\"{row}\",\"score\":1,\"signer\":\"another-key\",\"words\":{words}}}\n"
+            )
+        };
+        let row_of =
+            |text: &str| text.split("\"row\":\"").nth(1).and_then(|rest| rest.get(..64)).expect("a row").to_string();
+        // the entry `[-16, 32 bytes]` given as CBOR in its shortest encoding is that entry: an array of two, -16, and
+        // a byte string of 32
+        let as_cbor = format!("{{\"cbor\":\"822f5820{name}\"}}");
+        let plain = words_after(WORDS_PINS, &calls_with(&format!("\"{name}\""), blob)).expect("run").expect("the file");
+        assert_eq!(plain, line_with(1, 1, true, &row_of(&plain)));
+        let given = words_after(WORDS_PINS, &calls_with(&as_cbor, blob)).expect("run").expect("the file");
+        assert_eq!(given, plain, "the same payload, so the same row");
+
+        // a text, an integer, a digest of 31 bytes and a list of three are each of another form: counted, and held
+        // by nothing. The entries beside them are read one by one.
+        let others = ["60", "00", &format!("822f581f{}", &name[2..]), &format!("832f5820{name}00")];
+        for other in others {
+            let other = format!("{{\"cbor\":\"{other}\"}}");
+            // after a first entry that is held: the record is checked all the same
+            let second = words_after(WORDS_PINS, &calls_with(&format!("\"{name}\",{other},{as_cbor}"), blob));
+            let second = second.expect("run").expect("the file");
+            assert_eq!(second, line_with(3, 2, true, &row_of(&second)), "{other}");
+            // as the first entry: the node does not hold the first, so nothing is checked
+            let first = words_after(WORDS_PINS, &calls_with(&format!("{other},\"{name}\""), blob));
+            let first = first.expect("run").expect("the file");
+            assert_eq!(first, line_with(2, 1, false, &row_of(&first)), "{other}");
+        }
+
+        // under the spec of brief 2 the form is not read, and a pin has three files
+        let why = words_after(PINS, &calls_with(&as_cbor, blob)).expect_err("not read");
+        assert!(why.contains("not 64 hex digits"), "{why}");
+        assert_eq!(words_after(PINS, &calls_with(&format!("\"{name}\""), blob)), Ok(None));
+        // what is no hex, or nothing, is an error of the script
+        for wrong in [
+            "{\"cbor\":\"8\"}",
+            "{\"cbor\":\"\"}",
+            "{\"cbor\":\"zz\"}",
+            "{\"cbor\":\"60\",\"more\":1}",
+            "{\"hex\":\"60\"}",
+        ] {
+            assert!(words_after(WORDS_PINS, &calls_with(wrong, blob)).is_err(), "{wrong}");
+        }
+    }
+
+    #[test]
+    fn a_put_with_home_true_has_the_homes_path_written_in() {
+        // a store `s` whose `files.jsonl` names a file by a path from the root, which only the home's path can give
+        let blob = "no record";
+        let name = hex(&crate::hash::sha256(blob.as_bytes()));
+        let listed =
+            format!("{{\\\"digest\\\":\\\"sha-256:{name}\\\",\\\"path\\\":\\\"{{home}}/elsewhere/file\\\"}}\\n");
+        let config = "{\\\"spec\\\": \\\"ciris/study-node/0\\\", \\\"stores\\\": [{\\\"path\\\": \\\"s\\\"}]}";
+        let calls = |home: &str| {
+            vec![
+                format!("{{\"edit\":\"a\",\"in\":\"elsewhere\",\"put\":[{{\"path\":\"file\",\"text\":\"{blob}\"}}],\"rows\":false}}"),
+                format!("{{\"edit\":\"a\",\"in\":\"s\",\"put\":[{{\"path\":\"files.jsonl\",\"text\":\"{listed}\"{home}}}],\"rows\":false}}"),
+                format!("{{\"start\":\"a\",\"config_text\":\"{config}\"}}"),
+                "{\"round\":\"a\",\"at\":1790000000000}".to_string(),
+                format!(
+                    "{{\"sign\":2,\"to\":[\"a\"],\"type\":\"scores\",\"family\":\"study:statement\",\
+                     \"row\":{{{STATED},\"evidence_refs\":[\"{name}\"]}}}}"
+                ),
+                "{\"refresh\":\"a\"}".to_string(),
+            ]
+        };
+        let held = |text: &str| text.contains("\"held\":1,") && text.contains("\"words\":true");
+        let with = words_after(WORDS_PINS, &calls(",\"home\":true")).expect("run").expect("the file");
+        assert!(held(&with) && with.lines().count() == 1, "{with}");
+        // without it the text is written as it is, and the path names nothing
+        for home in ["", ",\"home\":false"] {
+            let without = words_after(WORDS_PINS, &calls(home)).expect("run").expect("the file");
+            assert!(!held(&without) && without.contains("\"held\":0,") && without.lines().count() == 1, "{without}");
+        }
+        assert!(words_after(WORDS_PINS, &calls(",\"home\":1")).is_err());
     }
 }
