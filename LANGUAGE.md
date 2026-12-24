@@ -83,6 +83,10 @@ only cite their own kind, so the other records have names of their own: `study:s
 `5134916d` on 2026-12-20. The registration is provisional, because the format is not frozen.
 [`design/CC_ENTRY.md`](design/CC_ENTRY.md) keeps the draft that was sent, and says where the published entry differs.
 
+What happens to a row once it is signed is the mesh's, and not Study's. Its signer chooses who receives it. Each
+reader's trust set decides whose records count. A room's moderation reaches a row placed in it as it reaches any other
+row there (CC 3.1.12). Study adds no rule of its own to any of the three.
+
 ### When a record is taken back
 
 *Decided by the research lead on 2026-12-21: CEG settles this already, and Study inherits it.*

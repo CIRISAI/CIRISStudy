@@ -7,6 +7,9 @@ Working rules for AI sessions in this repository.
 A process for finding things out, the records it leaves, and the tools that check them. The first study is the theory in
 CIRISHolon. That repository's task graph (`GANTT.md`) stays the plan of work. Study is laid over it and never replaces it.
 
+Its records are made to live as signed CEG rows on the CIRIS mesh, CEWP. There, who receives a row, whom a reader
+believes and who moderates a room are the Constitution's rules, and none of Study's.
+
 ## Rules
 
 1. **The research lead decides** every word of a root document, what is published and what is pushed. Work is
@@ -201,6 +204,31 @@ Where it stands on 2026-12-22, at CIRISHolon `5c405b3f`:
 - `harness/gather.py` keeps the rows of the records written from a source when that source is listed again. Before, listing
   again could take them away.
 
+Where it stands on 2026-12-24:
+
+- Three builds were made in build mode, as CIRISHolon's `BUILD_MODE.md` sets it out. Each has a brief and a results
+  file in `design/briefs/`, a gate, pins and planted faults. The first is pinned to what the Python says. The other
+  two are pinned by a referee whose author wrote the pins without seeing the program.
+- `rust/study` is the crate `ciris-study`. Its program writes a store's unsigned rows byte for byte as
+  `harness/store.py` does, in 1.03 to 1.37 s where the Python took 23.0 to 28.1 s.
+- `rust/node/module` is the crate `ciris-study-node`, a module of CIRISServer, built on its tag `v0.7.7`. A node
+  started with it signs a store's rows as CEG statements with its own key, through its own door. On loopback a
+  second node of the same owner received them by the nodes' own replication, and a stranger's node received only
+  what was placed at `federation`.
+- `rust/node/words` is the program `study-words`. It gathers the files that records cite and no store holds, and
+  keeps a file only where its SHA-256 is the digest. With them a node signs all 15,652 rows of the twelve stores,
+  and without them 12,158. A copy of the 802 files is kept in `gathered/`.
+- A record's words do not move on the mesh: a second node gets the row, and not the record. CIRISPersist #1365 asks
+  for it.
+- Nothing has left one machine. No store is on the live mesh, no record is placed in a family or a room, and every
+  row of a real store was signed by a node's key, none by a person's.
+- Asked of other repositories: CIRISPersist #1364 and #1365, CIRISServer #678 and #1105, CIRISEdge #1224 and
+  CIRISConstitution #296. Three were answered on 2026-12-24. What #1105 asks is on CIRISServer's branch `next/0.7.9`,
+  not released. #678: `claim-remote` claims a node and carries no rows, pairing is the way to add a node, and the
+  mend is not in 0.7.9. #1224: the two waits are not meant, 47.8.0 does not change them, and a cure is to follow
+  it. The other three had no answer that day. `design/briefs/` says what was posted.
+- The harvest tools and the page are not ported. They are Python and JavaScript.
+
 Counted by code on 2026-12-17, at CIRISHolon `fd430a56` and CIRISOntology `16273e2`:
 
 - Holon has 1,672 documents, 26 MB. Ontology has 496, 6.7 MB. The kernel's 21 listed documents are 0.49 MB. `survey.py` makes
@@ -234,9 +262,11 @@ it to a document. Proposed for the second: no.
 | `harness/gather.py`, `harness/trace.py` | list the experiments of a repository that keeps a plan and a result for each (`source.json` says where to look), and look for a report's numbers in the files kept with it. Where a repository keeps whole runs apart from its reports, `kept` in `source.json` says where. Code only |
 | `harness/survey.py`, `harness/path.py` | the coarse pass and the path: a card for each document, and the documents that lead to each question of a repository's plan. Code only |
 | `harness/ledger.py` | for each question: the experiments on its path, the reports read, and the statements, ties and rules on record. Code only |
+| `harness/brief.py` | for each question of a repository's plan, everything on record for it, in one file. Code only |
 | `harness/bank.py` | says whether an experiment can be banked the day it ends: seven things, looked for by code, and which of them it lacks |
 | `harness/uses.py`, `harness/stakes.py`, `harness/links.py` | write `use`, `comparison` and `link` records from harvested statements. Three readers each, with planted mistakes. Direct calls, paid. `--no-other-maker` leaves the third out, a person's decision kept in the plan. `links.py --after RUN` shows a later run only the pairs no reader was shown |
 | `harness/again.py` | the second look at what a later reader of those three refused. A senior reader answers the objection from the report, the two later readers read again with the report, and what is refused twice waits for a person. Direct calls, paid |
+| `harness/settle.py` | reads again what a second look left refused twice, under rules written down first. Direct calls, paid |
 | `harness/retie.py` | what was decided about a run's links after it ended, and the links that count against a record. Code only |
 | `harness/compare.py` | gives another challenger the statements an earlier run's challenger judged |
 | `harness/wf.py`, `.claude/agents/study-reader.md`, `.claude/skills/harvest-workflow/` | Claude's calls answered by workflow agents in a Claude Code session: `next` for a harvest, `tie` for uses, comparisons and links, `conclude` for answers. Set aside, and used on 2026-12-21: see the decisions above |
@@ -249,6 +279,12 @@ it to a document. Proposed for the second: no.
 | `harness/store.py` | keeps records as files, with their unsigned rows. `also.json` names the stores a store's records stand on |
 | `fields/FIELD/SOURCE/` | what one harvest found: its collector, evidence, experiments and reruns |
 | `design/` | working papers, the draft Constitution entry, the outside review |
+| `design/briefs/` | the brief of each build, its results, and what was posted on other repositories, as posted |
+| `rust/study`, `rust/gate`, `rust/pins`, `rust/plants` | the crate `ciris-study`: a store's rows made in Rust, its gate, the pins it is held to, and the planted faults. `design/briefs/ROWS.md` |
+| `rust/node/` | the module `ciris-study-node` for CIRISServer and the program `study-words`, with their gate, referee, pins and planted faults. `design/briefs/NODE.md` and `WORDS.md` |
+| `harness/pin_rows.py`, `harness/pin_node.py`, `harness/pin_words.py` | write the cases and scripts that the Rust programs are held to. Code only |
+| `harness/sweep_rows.py`, `harness/links_node.py`, `harness/words_node.py` | the builds' first measurements: files made by rule, two nodes on loopback, and the gathering of the cited files. Code only |
+| `gathered/`, `harness/gathered.py` | a copy of the 802 files that records cite and no store holds, each under its SHA-256, and the check of it. Code only |
 
 `harness/flow.py` does harvest steps 4 and 7: it starts from a field's experiments, and writes what is kept to the
 store. Every statement quotes its report, and code checks the quote. Steps 5 and 6 aren't built: they need the harvested
