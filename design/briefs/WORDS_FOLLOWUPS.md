@@ -9,6 +9,9 @@ lead's word:
 
 Each is below as it was posted. The drafts are in this file at commit `f5253318`.
 
+A third post came after the build: a comment on CIRISEdge #1224 with a second reading, posted on 2026-12-24 by the
+research lead's word. It is at the end of this file, and it had no draft here.
+
 What changed between the drafts and the posts:
 
 - **The lines.** A draft's lines were cut at 120 characters. A post has one line a paragraph, because the host
@@ -105,5 +108,89 @@ The issue asks that the bytes a study row names be kept and served. The comment 
 >
 > - The Kernel's rule and the three places in CIRISPersist were read and not run.
 > - The sizes are of one repository's stores.
+>
+> _Written from a session working in CIRISStudy._
+
+## CIRISEdge #1224, a comment after the build: a second reading
+
+Posted on 2026-12-24 at 15:52 UTC, by the research lead's word:
+[the comment](https://github.com/CIRISAI/CIRISEdge/issues/1224#issuecomment-8038515102). The issue had no comment
+before it. The reading is G4 of [`WORDS_RESULTS.md`](WORDS_RESULTS.md), made at 05:00 UTC the same day.
+
+What was read before the post, between 15:30 and 15:50 UTC:
+
+- **The issue as it stood.** Its numbers are the trial's, and the comment sets G4 beside them.
+- **CIRISEdge's newest tags and its open release.** `v47.7.1` was the newest tag. A pull request for 47.8.0, #1234,
+  was open and not merged. Its description lists ten issues it closes, and does not name #1224. Three of those ten
+  were read: #1222, #1229 and #1231. #1229 is about the same doubling wait, where a session's list was lost with its
+  link, and the comment quotes its last sentence. Neither `v47.7.1` nor that branch was run.
+- **What else ran on the machine during G4**, from the session's own record of its commands between the start of
+  the two nodes and their end: files were read, and it waited. No build, no test and no gate.
+
+The comment's table is not the one in `WORDS_RESULTS.md`. That one has what the harness printed, which gives the end
+of a stretch to 15 s. This one is counted from a copy of the second node's store file by
+[`words_trial/arrivals.py`](words_trial/arrivals.py), as the trial's table was. What it printed:
+
+    15652 study rows, of 1 signer(s); by family: {'study:comparison': 2412, 'study:link': 2952, 'study:statement': 10288}; by placement: {'self': 15652}; bytes: 62366041, from 3881 to 5118 a row
+    other statements in the store: 32; by family: {'(no family)': 5, 'identity:occurrence': 11, 'key:record': 11, 'ownership:.relation:.target_kind:.version': 4, 'trust:.job:.version': 1}
+    the first row was first held at 2026-12-24 05:00:42 UTC
+    first held: stretches with no more than 20 s between two rows, counted from the first row
+           0.0 s to    167.5 s:  11381 rows,  11381 in all
+         187.9 s to    189.0 s:    131 rows,  11512 in all
+         209.2 s to    209.4 s:     15 rows,  11527 in all
+         531.2 s to    546.3 s:   1548 rows,  13075 in all
+         566.7 s to    567.5 s:    116 rows,  13191 in all
+        1010.1 s to   1030.5 s:   2308 rows,  15499 in all
+        1050.8 s to   1051.6 s:    132 rows,  15631 in all
+        1071.9 s to   1072.0 s:     21 rows,  15652 in all
+    admitted: stretches with no more than 20 s between two rows, counted from the first row
+           0.0 s to    167.5 s:  11381 rows,  11381 in all
+         187.9 s to    189.0 s:    131 rows,  11512 in all
+         209.2 s to    209.4 s:     15 rows,  11527 in all
+         531.2 s to    546.3 s:   1548 rows,  13075 in all
+         566.7 s to    567.5 s:    116 rows,  13191 in all
+        1010.1 s to   1030.5 s:   2308 rows,  15499 in all
+        1050.8 s to   1051.6 s:    132 rows,  15631 in all
+        1071.9 s to   1072.0 s:     21 rows,  15652 in all
+
+The comment gives the five lines of the second node's log by their times and counts. The times are counted from the
+first row's time in that store, 05:00:42.908 UTC, which the script prints to the second. The log is not kept here,
+and neither is the store file.
+
+The comment, as it was posted. Under it the host shows one line more, which the tool that sent it adds.
+
+> **A second reading, with nothing else run beside it.** The issue names as weak that it was one run, with a build and its tests on the machine. The same thing was read again on 2026-12-24: two nodes of one owner on one machine, in a network namespace with the loopback interface alone, on the same versions (CIRISServer `v0.7.7`, CIRISEdge `v47.7.0`, CIRISPersist `v63.4.2`), with software keys, the second node joined by pairing. The first node held 15,652 rows at `self` this time. The session that drove the run started no build and no test while it ran.
+>
+> **What was read.** The second node held and concluded all 15,652. Its first row came 3.5 s after the join and its last 1,072 s after the first, where the first run read 1,094 s. When each came is again from the second node's own store, counted from the first row:
+>
+> | seconds after the first row | rows first held | in all |
+> |---|---|---|
+> | 0 to 168 | 11,381 | 11,381 |
+> | 188 to 189 | 131 | 11,512 |
+> | 209 | 15 | 11,527 |
+> | 531 to 546 | 1,548 | 13,075 |
+> | 567 | 116 | 13,191 |
+> | 1,010 to 1,031 | 2,308 | 15,499 |
+> | 1,051 | 132 | 15,631 |
+> | 1,072 | 21 | 15,652 |
+>
+> No row was first held between 209 s and 531 s, or between 568 s and 1,010 s: 322 s and 443 s with nothing. The first run had 311 s and 451 s.
+>
+> In the first stretch the rows came at about 47 a second for 100 s, and at about 99 a second from then until 168 s.
+>
+> The second node's log has `ciris_field: refused token="mesh_have_dropped"` five times, 101 s to 126 s after the first row, with the counts 497, 2,899, 2,840, 907 and 3,218. No such line comes after that.
+>
+> **Set beside the first run.** The two late stretches began 479 s apart, and 478 s apart the first time. Counted back from the first of them by 240 s, 120 s and 60 s, the first pass would have begun 111 s after the first row, where the first run gives 127 s. Against the first run the drops began 16 s earlier, and the two late stretches 16 s and 15 s earlier: the same times, moved as one. So the two waits are there without the other work on the machine, and the reading in the issue fits a second time. It is still a reading: neither node's log says when a pass began.
+>
+> What moved is how much came before the first wait: 11,527 rows here and 12,320 the first time. So 4,125 rows waited for the late passes here, and 3,330 there.
+>
+> **What is weak**
+>
+> - Two runs now, both on one machine, on loopback, on the same versions.
+> - Not run on `v47.7.1`, nor on the branch of the pull request for 47.8.0 (#1234), which does not name this issue. #1229, which that pull request closes, is about the same doubling wait where a list was lost with its link, and says: "The doubling wait stays for a list that overflows."
+> - The machine is shared, and its load was not measured.
+> - Rows of one node's own key at `self` only. Which rows came late was not looked at.
+>
+> **Where it is kept.** CIRISAI/CIRISStudy at `e840ce8c`. The driver is `harness/words_node.py nodes`, and the lines it printed are those that begin `G4` in `fields/method/study/store/runs/words.measure.txt`. `design/briefs/WORDS_RESULTS.md` has the account, under "First measurements". The table here was counted from a copy of the second node's store file by `design/briefs/words_trial/arrivals.py`, as the first run's was.
 >
 > _Written from a session working in CIRISStudy._

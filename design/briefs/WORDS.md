@@ -724,7 +724,7 @@ is run apart, before anything is shut in.
 8. Ship in one batch: the results, with the finding first and what is not claimed last; the statement in the field
    Method. Then a push on the lead's word.
 
-Tasks 2 to 8 were done on 2026-12-24, but for the push.
+Tasks 2 to 8 were done on 2026-12-24. The push was made that day too, on the research lead's word.
 
 ## The queue
 

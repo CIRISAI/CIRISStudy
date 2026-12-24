@@ -2,6 +2,9 @@
 
 2026-12-24. The brief is [`WORDS.md`](WORDS.md). Run in build mode, as CIRISHolon's `BUILD_MODE.md` sets it out.
 
+Two things were written into this file after it was first committed, both on 2026-12-24 and both marked where they
+stand: that the build was pushed, and that G4's reading was posted on CIRISEdge #1224. No number was changed.
+
 It is built on what brief 2's module names since its mend: CIRISServer's tag `v0.7.7`, CIRISPersist `v63.4.2`,
 CIRISEdge `v47.7.0`, CIRISKernel `kernel-v0.9.0` and CIRISVerify `v26.1.0`. Every number below was read on
 2026-12-24, and on the tree of this repository's commit `61e240f3` but where another is named. The planted faults
@@ -377,13 +380,16 @@ research lead's.
 
 ## Asked of other repositories
 
-Nothing was posted in this build.
+Nothing was posted during the build. One comment was posted after it.
 
 - **CIRISEdge #1224** sets out the trial's eighteen minutes, and asks whether that is what is meant for a first
   catch-up between two nodes of one owner. G4 is a second reading of the same thing, with no build beside it: 15,652
   rows at `self`, 1,072 s from the first row to the last, in three stretches with waits of 309 s to 324 s and of
-  428 s to 443 s between them. The issue named as weak that it was one run, with other work on the machine. A
-  comment with G4's numbers would be the research lead's to post.
+  428 s to 443 s between them. The issue named as weak that it was one run, with other work on the machine.
+  **Posted after the build:** on 2026-12-24, by the research lead's word, G4's reading went there as a comment. For
+  it the times were counted again from the second node's own store file, as the trial's were: no row was first held
+  for 322 s, and then for 443 s. [`WORDS_FOLLOWUPS.md`](WORDS_FOLLOWUPS.md) has the comment as posted, and what was
+  read before it.
 - **CIRISPersist #1365**, "The bytes": this build is the way round that its comment of 2026-12-24 describes, and it
   ends when the store serves the bytes a study row names. A node now says which rows' bytes it lacks, in
   `words.jsonl`, and in `wanted.jsonl` since brief 2.
@@ -392,8 +398,9 @@ Nothing was posted in this build.
 
 ## What waits for the research lead
 
-- **The push.** The build is three commits on the branch, made locally: `61e240f3`, `a208e84a` and the one with
-  these results. Nothing is pushed.
+- **The push** no longer waits. The build is three commits: `61e240f3`, `a208e84a` and the one with these results,
+  `e840ce8c`. They were pushed to the branch on 2026-12-24, on the research lead's word, and `main` was moved to
+  the last of them.
 - **The brief's twenty choices**, taken for the build as they were written.
 - **What the build chose where the brief was silent.** A source is never a remote's name. Git's upkeep is turned
   off, over a setting of the caller's. A `GIT_CONFIG_COUNT` that git cannot read is no refusal: every place of that
