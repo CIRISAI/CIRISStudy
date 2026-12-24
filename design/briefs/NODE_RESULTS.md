@@ -677,6 +677,9 @@ the mend's commit, `563b81bd`.
 
 Their words are in [`NODE_FOLLOWUPS.md`](NODE_FOLLOWUPS.md).
 
+**Answered on 2026-12-24:** CIRISServer #678 and #1105. [`WORDS_FOLLOWUPS.md`](WORDS_FOLLOWUPS.md), "Answers, read
+on 2026-12-24", says what each answer holds.
+
 ## What waits for the research lead
 
 - Given on 2026-12-23: the lead's word to push this branch, to merge it into `main`, and to open the issues above.

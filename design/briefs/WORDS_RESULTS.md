@@ -2,9 +2,9 @@
 
 2026-12-24. The brief is [`WORDS.md`](WORDS.md). Run in build mode, as CIRISHolon's `BUILD_MODE.md` sets it out.
 
-Three things were written into this file after it was first committed, each on 2026-12-24 and each marked where it
-stands: that the build was pushed, that G4's reading was posted on CIRISEdge #1224, and that a copy of the 802 files
-is kept. No number was changed.
+Four things were written into this file after it was first committed, each on 2026-12-24 and each marked where it
+stands: that the build was pushed, that G4's reading was posted on CIRISEdge #1224, that a copy of the 802 files
+is kept, and that the question for CIRISServer was posted. No number was changed.
 
 It is built on what brief 2's module names since its mend: CIRISServer's tag `v0.7.7`, CIRISPersist `v63.4.2`,
 CIRISEdge `v47.7.0`, CIRISKernel `kernel-v0.9.0` and CIRISVerify `v26.1.0`. Every number below was read on
@@ -394,8 +394,10 @@ Nothing was posted during the build. One comment was posted after it.
 - **CIRISPersist #1365**, "The bytes": this build is the way round that its comment of 2026-12-24 describes, and it
   ends when the store serves the bytes a study row names. A node now says which rows' bytes it lacks, in
   `words.jsonl`, and in `wanted.jsonl` since brief 2.
-- **The question for CIRISServer**, whether a module's own key may place a row at a private room, is still drafted
-  in the brief and not posted. It belongs to the next brief.
+- **The question for CIRISServer**, whether a module's own key may place a row at a private room, belongs to the
+  next brief. **Posted after the build:** on 2026-12-24, by the research lead's word, as CIRISServer #1107.
+  [`WORDS_FOLLOWUPS.md`](WORDS_FOLLOWUPS.md) has it as posted, and the answers that CIRISEdge #1224 and CIRISServer
+  #678 and #1105 had that day.
 
 ## What waits for the research lead
 

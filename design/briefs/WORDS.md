@@ -750,7 +750,7 @@ With no place in the order yet: the acts on a record, by the owner's word; and a
 
 Two were posted on 2026-12-24, by the research lead's word: a comment on CIRISPersist #1365 and a new issue,
 CIRISEdge #1224. [`WORDS_FOLLOWUPS.md`](WORDS_FOLLOWUPS.md) holds each as it was posted, and what changed between the
-drafts and the posts. The question for CIRISServer is not posted.
+drafts and the posts. The question for CIRISServer was posted later that day, as CIRISServer #1107.
 
 - **CIRISPersist #1365, item 2, "The bytes".** The issue asks that the bytes a study row names be kept and served. The
   comment adds what was found since. CIRISKernel has the rule for it since 0.9.0, inside the two gates
@@ -766,3 +766,6 @@ drafts and the posts. The question for CIRISServer is not posted.
 - **CIRISServer.** One question, for the next brief and not for this one: whether a module's own key may place a
   `scores` row at a private room that its owner is in. The server's rule is that the node's key signs no room row, and
   a study row placed at a room is not a row of the room's own content. w4 shows the door takes it.
+  **Posted on 2026-12-24**, by the research lead's word, as
+  [#1107](https://github.com/CIRISAI/CIRISServer/issues/1107), with what the source says at `v0.7.8` and at
+  `next/0.7.9`. `WORDS_FOLLOWUPS.md` has it as posted.

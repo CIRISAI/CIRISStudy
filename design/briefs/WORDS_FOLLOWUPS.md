@@ -10,7 +10,11 @@ lead's word:
 Each is below as it was posted. The drafts are in this file at commit `f5253318`.
 
 A third post came after the build: a comment on CIRISEdge #1224 with a second reading, posted on 2026-12-24 by the
-research lead's word. It is at the end of this file, and it had no draft here.
+research lead's word. It is further down in this file, and it had no draft here.
+
+A fourth came the same day: the question for CIRISServer, which [`WORDS.md`](WORDS.md) had drafted in one paragraph.
+It was posted as a new issue, CIRISServer [#1107](https://github.com/CIRISAI/CIRISServer/issues/1107), by the
+research lead's word. It is at the end of this file, with the answers that three earlier posts had by then.
 
 What changed between the drafts and the posts:
 
@@ -194,3 +198,116 @@ The comment, as it was posted. Under it the host shows one line more, which the 
 > **Where it is kept.** CIRISAI/CIRISStudy at `e840ce8c`. The driver is `harness/words_node.py nodes`, and the lines it printed are those that begin `G4` in `fields/method/study/store/runs/words.measure.txt`. `design/briefs/WORDS_RESULTS.md` has the account, under "First measurements". The table here was counted from a copy of the second node's store file by `design/briefs/words_trial/arrivals.py`, as the first run's was.
 >
 > _Written from a session working in CIRISStudy._
+
+## CIRISServer #1107, the question about a private room
+
+Posted on 2026-12-24 at 17:21 UTC, by the research lead's word:
+[the issue](https://github.com/CIRISAI/CIRISServer/issues/1107). Its draft was one paragraph of
+[`WORDS.md`](WORDS.md), under "Asked of other repositories". The post is longer, because the source was read again
+first.
+
+What was read before the post, between 16:50 and 17:20 UTC:
+
+- **CIRISServer at the tag `v0.7.8`, `04c66e84`, and at its branch `next/0.7.9`, `5397d877`.** The head of
+  `src/rooms.rs`, `AdapterContext` in `src/adapter.rs`, `rows_of_room` in `src/rooms/opened.rs` and the head of
+  `src/room_moderation.rs`: the same at both. At the branch, every place under `src/` that asks for a room's rows by
+  family was looked for by `content_of` and `family_of_dimension`. Each asks for one named family. At the branch,
+  `src/owner_gate.rs` has `owner_caller`, `OwnerCaller` and `GateRefusal` public. Nothing was run.
+- **CIRISServer's issues**, searched for one that asks this, by the words `adapter room`, `module room key`,
+  `node key room row`, `scores room adapter`, `study` and `adapter key sign`. None does. #1035 tracks the moderation
+  that is being restored and #919 a room's governance, and neither is about a module.
+- **The answers given that day** on #1105 and #678, which are below. #1105's answer is why the post names the owner
+  gate.
+- **CC 3.1.12** on CIRISConstitution's `rc24`, at `12a643c8`, and the rows of the four families in
+  `signers_table.rs` and `audience_table.rs` of CIRISKernel `kernel-v0.9.0`.
+- **The trial's own lines for w4**, [`words_trial/words_private.txt`](words_trial/words_private.txt), and its probe.
+
+Under the post the host shows one line more, which the tool that sent it adds and which names that tool. It is not
+below.
+
+Its title: **For a module: may the node's key place a `scores` row at a private room its owner is in?**
+
+> CIRISStudy's module for CIRISServer, `ciris-study-node`, signs each record of a store as a `scores` row of one of four families: `study:statement`, `study:comparison`, `study:link` and `study:use` (CC 3.1.12, on the Constitution's branch `rc24`). Today it places a store with its owner alone or with everyone. Its next brief is a third placement, a private room, so that a store's rows reach the nodes of the people the owner chose and no other. One question comes before that brief is written. Nothing here blocks what is built.
+>
+> Read on 2026-12-24 at the tag `v0.7.8` (`04c66e84`) and at `next/0.7.9` (`5397d877`). The places quoted are the same in both.
+>
+> ## The question
+>
+> May a module sign such a row with the node's own key and place it at a private room that the node's owner is in?
+>
+> Or is every row placed at a private room to be signed by the owner's room key, as a message is?
+>
+> ## What the source says
+>
+> - `src/rooms.rs`, at its head: "Every private-room row is signed by that key and names its voice head (the key's own record, a voice of one key) under `refs.also.voice`. The node key never signs a room row and is never a leaf."
+> - `src/adapter.rs`: an adapter is given an `AdapterContext`, which has `engine`, `key_id` and `cfg`. The `key_id` is the node's. An adapter is given no room key, and no way to ask for a signature by one.
+> - `src/rooms/opened.rs`, `rows_of_room`: "Every message and file row held in `group`". Every read of a room that was found asks for one family by its dimension: a message, a file, a call, a key grant, a proposal, a removal. None asks for the rows of another family placed at the room.
+>
+> A study row placed at a room is not a row of the room's own content. It is no message, no file and no row of the roster. So the sentence at the head of `src/rooms.rs` may not be about it. That is the question.
+>
+> ## What the layers under the server say
+>
+> - **The Constitution**, CC 3.1.12 at `rc24` (`12a643c8`): "Any key MAY sign a row of the four families under its own name." And: "A node's key or an agent's key signs under its owner-binding". And: "A row of the four families MAY be placed at any `cohort_scope`".
+> - **CIRISKernel** `kernel-v0.9.0`: `signers_table.rs` gives each of the four families `Who::AnyRegistered` with `Via::None`, and `audience_table.rs` allows each `Placement::TargetedRoom`.
+> - **CIRISPersist** `v63.4.2`, run: one probe, put after the last line of a copy of its own `tests/blob_gate_private_room.rs`, in that test's own room of two. The row is a `study:statement:v1` with `cohort_scope` `community` and the room as its `community_id`, signed by the key of the founder's node. That node is bound to its person and, in the room, is owned by the founder's room key, as the test makes it.
+>   - The door took the row, and its state is `Seated`.
+>   - `may_receive`, asked at the founder's node, answers yes for that node, for the member's node and for both room keys. It answers no for a stranger's node, and no for the member's own key as a person.
+>
+> ## If the answer is yes
+>
+> Two things follow, and it would help to know whether both are meant.
+>
+> 1. Such a row is read by a module on each member's node, from the engine. Nothing of the server's reads it, and no route shows it.
+> 2. A moderator's hold does not reach it today, because `src/room_moderation.rs` asks the hold for a room's messages and files. CC 3.1.12 says: "A community's moderation reaches a row placed in it as it reaches any other row there." Is that the server's to do for every family placed at a room, or a module's to do for its own families?
+>
+> ## If the answer is no
+>
+> What should a module use in its place? It has no room key. On `next/0.7.9` the owner gate is public (#1105), so a module's route can know that the owner asks. A way to have the owner's room key sign a draft at a room, behind that gate, would be the seam.
+>
+> ## Where it is
+>
+> In CIRISStudy at commit `6107f667b25fe9a031a7426f9095b0367c0a3275`: `design/briefs/words_trial/words_private_append.rs` is the probe, and `words_private.txt` has the ten lines it printed. `design/briefs/WORDS.md`, "The queue", item 4, is the brief that waits for this.
+>
+> **What is weak in this issue**
+>
+> - The probe ran inside CIRISPersist, with stores in memory and keys made from fixed bytes. No real node was started, and no room was made through the server's routes.
+> - `may_receive` says who may be served. Nothing was served to anyone.
+> - The server was read and not run. Its reads of a room were looked for by `content_of` and `family_of_dimension` under `src/`. A search is not proof of absence.
+> - The row in the probe is not sealed. Whether a row placed at a private room should be was not looked into.
+>
+> _Written from a session working in CIRISStudy._
+
+## Answers, read on 2026-12-24
+
+Three posts had an answer by 17:10 UTC. Each answer is its repository's own. A few of its words are given here, and
+the link has the rest.
+
+- **CIRISEdge #1224**, [answered](https://github.com/CIRISAI/CIRISEdge/issues/1224#issuecomment-8040306846) at
+  16:59 UTC: "No, this is not what is meant." The slow repeats were made for a copy that a broken link lost, and not
+  for offers that a receiver drops for want of room. 47.8.0 does not change it, which its author read and did not
+  run. The answer says it meets every second device of a person whose store holds more than about four thousand
+  rows when it joins. The cure intended is neither of the two the issue suggested: the sender is not to walk more
+  than about two thousand offers past what the peer has asked for. It is to come right after 47.8.0, and the answer
+  asks that Study's driver be run once more on the result.
+- **CIRISServer #678**, [answered](https://github.com/CIRISAI/CIRISServer/issues/678#issuecomment-8040530593) at
+  17:07 UTC: the reading is right. `claim-remote` "claims a node for an owner and nothing more", and the step its
+  comment describes no longer exists. Pairing is the way to add a node that should hold the owner's rows. A
+  person's own server that the app claims through `claim-remote` holds none of its owner's rows today. The mend, to
+  let `claim-remote` finish as pairing does, is not in 0.7.9.
+- **CIRISServer #1105**, [answered](https://github.com/CIRISAI/CIRISServer/issues/1105#issuecomment-8040530044) at
+  17:07 UTC: both things asked are on the branch `next/0.7.9`, at `5397d877`, "compiled, not released yet". And: "An
+  adapter's routes are not meant to be public reads only." The branch was read here: `src/owner_gate.rs` has the
+  three public, and `src/lib.rs` has `pub use ciris_verify_core`.
+
+CIRISPersist #1364 and #1365 and CIRISConstitution #296 had no answer then.
+
+What follows for Study, none of it done:
+
+- When 0.7.9 is out, the module's own pin of `ciris-verify-core` can go, and a route for the owner can ask the
+  server's gate.
+- `harness/links_node.py --join claim-remote` reads a way that is now known to carry no rows.
+- A run of `harness/words_node.py nodes` is asked for once CIRISEdge's cure is out.
+
+The module was checked against CIRISServer `v0.7.8` that day, in a copy of this repository's tree with the three
+tags changed: `cargo check` of the workspace ended with 0 and no warning. Nothing was run, and the repository still
+names `v0.7.7`.

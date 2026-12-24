@@ -226,7 +226,8 @@ Where it stands on 2026-12-24:
   CIRISConstitution #296. Three were answered on 2026-12-24. What #1105 asks is on CIRISServer's branch `next/0.7.9`,
   not released. #678: `claim-remote` claims a node and carries no rows, pairing is the way to add a node, and the
   mend is not in 0.7.9. #1224: the two waits are not meant, 47.8.0 does not change them, and a cure is to follow
-  it. The other three had no answer that day. `design/briefs/` says what was posted.
+  it. The other three had no answer that day. A seventh was posted that day, CIRISServer #1107: whether a module's
+  own key may place a row at a private room. `design/briefs/` says what was posted.
 - The harvest tools and the page are not ported. They are Python and JavaScript.
 
 Counted by code on 2026-12-17, at CIRISHolon `fd430a56` and CIRISOntology `16273e2`:
