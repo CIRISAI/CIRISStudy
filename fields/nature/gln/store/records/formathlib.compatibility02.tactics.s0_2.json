@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.compatibility02.tactics.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The norm_num replacement runs simp with the default simprocs plus norm_num extensions as pre and post steps. With the 'only' form it uses only the simp builtins and no simprocs.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.NewerTactics.normNumWithSimprocs"
+  },
+  "when": "gln, formathlib.compatibility02.tactics, on record 2026-12-29. Read from source. It applies only under the onlyWhereNeeded gate.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fdfe4587d5e25e3f4f11d80478a1b14eaa08795525b6cb6ebde87894e890d8b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Compatibility02/Tactics.lean",
+          "at": "line 23"
+        }
+      },
+      "how": "the report says: pre := Simp.preDefault simprocs >> tryNormNum"
+    }
+  ],
+  "native": {
+    "id": "formathlib.compatibility02.tactics S0",
+    "label": "section"
+  }
+}

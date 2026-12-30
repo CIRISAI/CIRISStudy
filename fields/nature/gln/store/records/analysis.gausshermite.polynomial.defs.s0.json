@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "analysis.gausshermite.polynomial.defs.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines He n as a real polynomial. It is Mathlib's integer Hermite polynomial `hermite n`, mapped to ℝ through Int.castRingHom.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.GaussHermite.He"
+  },
+  "when": "gln, analysis.gausshermite.polynomial.defs, on record 2026-12-29. Lean source ForMathlib/Analysis/GaussHermite/Polynomial/Defs.lean. It imports Mathlib.RingTheory.Polynomial.Hermite.Basic. No plan was found for it.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3c79085fc16e7c9b3e68d5bbb567871cc6a42e3c4d3e85c0e636244c14b324d5"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/GaussHermite/Polynomial/Defs.lean",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: noncomputable def He (n : ℕ) : ℝ[X] := (hermite n).map (Int.castRingHom ℝ)"
+    }
+  ],
+  "native": {
+    "id": "analysis.gausshermite.polynomial.defs S0",
+    "label": "section"
+  }
+}

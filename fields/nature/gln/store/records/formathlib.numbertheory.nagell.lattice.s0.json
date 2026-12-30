@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numbertheory.nagell.lattice.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem lattice_sum. For a Lipschitz function φ that vanishes outside the ball of radius R, and a full-rank ℤ-lattice L in a finite-dimensional real normed space E, there are constants c and C such that for all t ≥ 1, |Σ_{v∈L} φ(v/t) − c·t^d| ≤ C·t^d/t, where d = finrank ℝ E.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.Nagell.lattice_sum"
+  },
+  "when": "gln, formathlib.numbertheory.nagell.lattice, on record 2026-12-29. Lean with Mathlib. φ is LipschitzWith A, and φ x = 0 whenever R < ‖x‖. L is discrete and IsZLattice ℝ L.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5ea814b1acef853fbbdebfb58ace68779a44b46640542af1ac0d512e8f5e96ea"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberTheory/Nagell/Lattice.lean",
+          "at": "line 105"
+        }
+      },
+      "how": "the report says: ∃ c C : ℝ, ∀ t : ℝ, 1 ≤ t →\n        |∑' v : L, φ (t⁻¹ • (v : E)) - c * t ^ finrank ℝ E| ≤ C * t ^ finrank ℝ E / t"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numbertheory.nagell.lattice S0",
+    "label": "section"
+  }
+}

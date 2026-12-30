@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.artin.chebotarev.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "Under the Riemann hypothesis for a number field F, the file bounds |smoothedCount (vonMangoldt F) k - 1| by (k+1)·16·log(10·|discr F|^2)/(5/4)^k.",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.RiemannHypothesis.abs_smoothedCount_sub_one_le"
+  },
+  "when": "gln, formathlib.lfunction.artin.chebotarev, on record 2026-12-29. Assumes RiemannHypothesis F for a number field F and any natural k. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7a1b87b46e5f88b5445bb9bbaf207d13850ec702a911f934955b1789ecbaba02"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Artin/Chebotarev.lean",
+          "at": "line 92"
+        }
+      },
+      "how": "the report says: (hF : RiemannHypothesis F) (k : ℕ) : |smoothedCount (vonMangoldt F) k - 1| ≤\n        (k + 1) * (16 * Real.log (10 * |(discr F : ℝ)| ^ 2)) / (5 / 4) ^ k"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.artin.chebotarev S0",
+    "label": "section"
+  }
+}

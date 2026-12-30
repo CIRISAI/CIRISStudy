@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.weylintegration.cayley.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that the Cayley map commutes with unitary conjugation. It also states that it sends a real diagonal matrix with entries x i to the diagonal unitary with entries exp(2 i arctan(x i)).",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Analysis/WeylIntegration/Cayley.lean"
+  },
+  "when": "gln, formathlib.analysis.weylintegration.cayley, on record 2026-12-29. For U unitary, H Hermitian and x : Fin n → ℝ. The report doesn't say whether the proofs were checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "07bfe292f56969b294b192088eb77c5359d2787f6387291648ac46daf1ae83e2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/WeylIntegration/Cayley.lean",
+          "at": "line 156"
+        }
+      },
+      "how": "the report says: cayley (hermDiag x) = diagU fun i => Circle.exp (2 * Real.arctan (x i))"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.weylintegration.cayley S0",
+    "label": "section"
+  }
+}

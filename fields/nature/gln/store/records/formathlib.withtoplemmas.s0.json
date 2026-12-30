@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.withtoplemmas.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file proves a private lemma le_coe_top_aux: for x in WithTop α, with α having LE and OrderTop, x ≤ ↑(⊤ : α) holds exactly when x ≠ ⊤. The proof is `cases x <;> simp`.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/WithTopLemmas.lean le_coe_top_aux"
+  },
+  "when": "gln, formathlib.withtoplemmas, on record 2026-12-29. α has [LE α] and [OrderTop α]; the file imports Mathlib.Order.WithBot. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "700ba02bc755140e3b7343e47c98ea360f2c22e5edb26ccfd3e3419eeb588988"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/WithTopLemmas.lean",
+          "at": "line 11"
+        }
+      },
+      "how": "the report says: private theorem le_coe_top_aux {α : Type*} [LE α] [OrderTop α] (x : WithTop α) :\n      x ≤ ((⊤ : α) : WithTop α) ↔ x ≠ ⊤ := by\n    cases x <;> simp"
+    }
+  ],
+  "native": {
+    "id": "formathlib.withtoplemmas S0",
+    "label": "section"
+  }
+}

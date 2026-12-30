@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.dexp.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file also states that exp(ad x) y = exp x * y * exp(-x), and that the operator norm of ad x is at most 2‖x‖. It gives chain-rule forms (hasDerivAt_exp_comp, hasDerivAt_exp_comp_right) for t ↦ exp(Z t).",
+  "about": {
+    "what": "instrument",
+    "name": "exp_adL_apply, norm_adL_le, hasDerivAt_exp_comp"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.dexp, on record 2026-12-29. norm_adL_le does not need completeness. The other results need a complete normed algebra over an RCLike field.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "611b472eab7f9748138a281024b18bf44c6becf3a3851ff965f5e9392ec4de5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/DExp.lean",
+          "at": "line 55"
+        }
+      },
+      "how": "the report says: theorem exp_adL_apply (x y : A) : exp (adL 𝕜 x) y = exp x * y * exp (-x) := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.dexp S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.growth.ackermann.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines tower by tower 0 x = x and tower (h+1) x = 2 ^ tower h x, and states that it equals k-fold iteration of 2^·.",
+  "about": {
+    "what": "instrument",
+    "name": "FastGrowingBounds.tower"
+  },
+  "when": "gln, formathlib.growth.ackermann, on record 2026-12-29. ForMathlib/Growth/Ackermann.lean as given; the report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e46b0f409066689057c3d94fe251ad22ff46fffc55dea43353dd41a6ef9c0274"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Growth/Ackermann.lean",
+          "at": "line 10"
+        }
+      },
+      "how": "the report says: theorem tower_eq_iterate (k x : ℕ) : tower k x = (2 ^ ·)^[k] x := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.growth.ackermann S0",
+    "label": "section"
+  }
+}

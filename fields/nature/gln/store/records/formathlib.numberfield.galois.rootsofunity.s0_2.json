@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numberfield.galois.rootsofunity.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem NumberField.irreducible_cyclotomic_of_not_dvd_discr. For a number field K and a prime l that does not divide the discriminant of K, it says cyclotomic l K is irreducible. The proof goes through linear disjointness of ℚ(ζ) and K, which follows from coprime discriminants.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/NumberField/Galois/RootsOfUnity.lean"
+  },
+  "when": "gln, formathlib.numberfield.galois.rootsofunity, on record 2026-12-29. l is prime (given as Fact l.Prime) and K is a number field. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "dda4a28138425953bdfd860a5f45f47119a679a036aff4ec8be31a96c48d5414"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberField/Galois/RootsOfUnity.lean",
+          "at": "line 25"
+        }
+      },
+      "how": "the report says: {l : ℕ} [Fact l.Prime] (not_dvd : ¬(l : ℤ) ∣ discr K) : Irreducible (cyclotomic l K) := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numberfield.galois.rootsofunity S0",
+    "label": "section"
+  }
+}

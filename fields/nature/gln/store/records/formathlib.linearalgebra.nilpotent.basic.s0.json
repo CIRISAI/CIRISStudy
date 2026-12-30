@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.nilpotent.basic.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states and proves that a square matrix over a field of characteristic zero is nilpotent if the trace of every positive power of it is zero.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.isNilpotent_of_trace_pow_eq_zero"
+  },
+  "when": "gln, formathlib.linearalgebra.nilpotent.basic, on record 2026-12-29. K is a field with CharZero, the index type is a Fintype with DecidableEq. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a4d4fc323c7d9719002cb8663775877526aa1bf537104dd592c7e1903711fa6b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/Nilpotent/Basic.lean",
+          "at": "line 10"
+        }
+      },
+      "how": "the report says: theorem isNilpotent_of_trace_pow_eq_zero (zero : ∀ n : ℕ, (f ^ (n + 1)).trace = 0) :\n      IsNilpotent f := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.nilpotent.basic S0",
+    "label": "section"
+  }
+}

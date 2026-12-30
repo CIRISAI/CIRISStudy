@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.preliminaries.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines a scoped command `newer_import`. It throws an error unless the file has declared no constants so far and the command is the last thing in the file.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.Backport newer_import"
+  },
+  "when": "gln, formathlib.preliminaries, on record 2026-12-29. Read from the code of ForMathlib/Preliminaries.lean. The report does not say it was run.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ca6d8ef60c02c399b08c5e3e6d11e0ae2254fda5bb7b6a86026026a566ae76f4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Preliminaries.lean",
+          "at": "line 13"
+        }
+      },
+      "how": "the report says: unless env.constants.map₂.isEmpty && rest == 0 do\n    throwError \"Put newer_import last, in a file that declares nothing.\""
+    }
+  ],
+  "native": {
+    "id": "formathlib.preliminaries S0",
+    "label": "section"
+  }
+}

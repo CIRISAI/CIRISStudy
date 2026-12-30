@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.artin.chebotarev.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem: for a cyclic Galois group G acting on a number field L, with degree at most y, log of the discriminant at most y, the Riemann hypothesis for every subfield, and y at least 100, some generator τ of G has more than y primes p up to y^100 (satisfying P) that have a prime Q above them on which τ acts as the p-th power.",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.exists_many_small_primes_actsAsPow"
+  },
+  "when": "gln, formathlib.lfunction.artin.chebotarev, on record 2026-12-29. Needs [Finite G] [IsCyclic G], finrank ℚ L ≤ y, Real.log |discr L| ≤ y, RiemannHypothesis for every Subfield L, 100 ≤ y, and OutsideFewPrimes y P. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7a1b87b46e5f88b5445bb9bbaf207d13850ec702a911f934955b1789ecbaba02"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Artin/Chebotarev.lean",
+          "at": "line 213"
+        }
+      },
+      "how": "the report says: theorem exists_many_small_primes_actsAsPow [Finite G] [IsCyclic G] : ∃ τ : G, zpowers τ = ⊤ ∧\n      y < #{p ∈ Iic (y ^ 100) |"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.artin.chebotarev S0",
+    "label": "section"
+  }
+}

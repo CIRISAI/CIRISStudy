@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.elimination.ball.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a cardinality bound: for a finite set S, smallPolyValues g S is finite and has at most 2^((g+2)*(g+1)^|S|) elements.",
+  "about": {
+    "what": "instrument",
+    "name": "Size.ncard_smallPolyValues_le"
+  },
+  "when": "gln, formathlib.elimination.ball, on record 2026-12-29. Needs S to be finite (hS : S.Finite). This is a theorem statement in the source. The report shows no build or check run.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4085bd070283dfe99c07fb8bd1a0543f1569aff53e82fa6ff618be4faf9bc8fc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Elimination/Ball.lean",
+          "at": "line 207"
+        }
+      },
+      "how": "the report says: (smallPolyValues g S).ncard ≤ 2 ^ ((g + 2) * (g + 1) ^ S.ncard)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.elimination.ball S0",
+    "label": "section"
+  }
+}

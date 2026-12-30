@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.basiclemmas.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file adds conditional aliases for seven Finset product lemmas with the ₀ suffix, such as Finset.one_le_prod₀ and Finset.prod_lt_prod₀. Each points to the name without the suffix.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/BasicLemmas.lean Finset aliases"
+  },
+  "when": "gln, formathlib.basiclemmas, on record 2026-12-29. Imports Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset; an alias is added only if the ₀ name is missing.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ff78fbf51c051c026e07578706de45e9d48fcea666a8d888cd443fc5ee1f2837"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/BasicLemmas.lean",
+          "at": "line 19"
+        }
+      },
+      "how": "the report says: if_missing Finset.one_le_prod₀ => alias Finset.one_le_prod₀ := Finset.one_le_prod"
+    }
+  ],
+  "native": {
+    "id": "formathlib.basiclemmas S0",
+    "label": "section"
+  }
+}

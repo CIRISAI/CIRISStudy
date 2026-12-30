@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.geometryofnumbers.minkowski.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states PosSemidef.exists_zsmul_mem_span: if A is positive semidefinite and n ≤ xᵀAx for all nonzero integer x, then a nonzero integer d exists such that d·z is in the ℤ-span of the integer vectors x with xᵀAx ≤ 2·det A·n, for every z.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.PosSemidef.exists_zsmul_mem_span"
+  },
+  "when": "gln, formathlib.geometryofnumbers.minkowski, on record 2026-12-29. A is a real n×n matrix. The report gives no compile result.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b67650557199398a2ebd72dcbb3e15cca36867da97152417c6685d606e11d2f2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/GeometryOfNumbers/Minkowski.lean",
+          "at": "line 93"
+        }
+      },
+      "how": "the report says: ∀ z, d • z ∈ span ℤ {x : ι → ℤ | (↑) ∘ x ⬝ᵥ A *ᵥ (↑) ∘ x ≤ 2 * A.det * Fintype.card ι}"
+    }
+  ],
+  "native": {
+    "id": "formathlib.geometryofnumbers.minkowski S0",
+    "label": "section"
+  }
+}

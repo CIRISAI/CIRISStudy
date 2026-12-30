@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.dexp.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states series formulas for the derivative of exp. exp(-x) * dexp_x(h) is the sum over k of (-1)^k/(k+1)! times the k-fold bracket [x,·] applied to h. dexp_x(h) * exp(-x) is the same sum with coefficients 1/(k+1)!.",
+  "about": {
+    "what": "instrument",
+    "name": "hasSum_exp_neg_mul_fderiv_exp and hasSum_fderiv_exp_mul_exp_neg"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.dexp, on record 2026-12-29. Holds for a complete normed algebra A over an RCLike field 𝕜.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "611b472eab7f9748138a281024b18bf44c6becf3a3851ff965f5e9392ec4de5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/DExp.lean",
+          "at": "line 194"
+        }
+      },
+      "how": "the report says: HasSum (fun k : ℕ => ((-1) ^ k / (k + 1)! : 𝕜) • (fun z => ⁅x, z⁆)^[k] h)\n        (exp (-x) * fderiv 𝕜 exp x h)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.dexp S0",
+    "label": "section"
+  }
+}

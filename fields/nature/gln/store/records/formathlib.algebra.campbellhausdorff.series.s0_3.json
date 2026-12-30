@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.series.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that the real majorant series with coefficients 1/n, composed with expProdSubOne at a and b, sums to -log(2 - exp(a + b)).",
+  "about": {
+    "what": "instrument",
+    "name": "hasSum_majorant"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.series, on record 2026-12-29. Requires 0 ≤ a, 0 ≤ b and a + b < log 2. No compile result is given.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c3de848cb3a13532505b43a505b10f1ef4d189b3a4ca16d1766badd314622d0a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/Series.lean",
+          "at": "line 249"
+        }
+      },
+      "how": "the report says: HasSum (compCoeff ℝ (fun n => 1 / n) (expProdSubOne ℝ a b))\n        (-Real.log (2 - Real.exp (a + b)))"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.series S0",
+    "label": "section"
+  }
+}

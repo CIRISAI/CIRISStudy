@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.latticepoissonsummation.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states theorem tsum_lattice_eq_tsum_fourier, a lattice Poisson summation formula. For a continuous f on a finite-dimensional real inner product space with decay ‖f x‖ ≤ C(1+‖x‖)^(-e), e greater than the dimension, a dual basis b', and summable Fourier values on the dual lattice, the sum of f over the shifted lattice x + Σ n_i b_i equals the inverse covolume times the sum of the Fourier transform at the dual points times expTwoPiI of the inner product of x with them.",
+  "about": {
+    "what": "instrument",
+    "name": "tsum_lattice_eq_tsum_fourier"
+  },
+  "when": "gln, formathlib.analysis.fourier.latticepoissonsummation, on record 2026-12-29. Requires Fintype ι, card ι < e, inner(b i, b' j) = 1 if i = j and 0 otherwise, continuity of f, the decay bound, and summability of the Fourier transform over the dual lattice.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "82c46ac2c69b159bdab3da050fa2f2c3290ddcf5a6cd13c95d7bc2dbea0de492"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/LatticePoissonSummation.lean",
+          "at": "line 208"
+        }
+      },
+      "how": "the report says: theorem tsum_lattice_eq_tsum_fourier {V ι : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.latticepoissonsummation S0",
+    "label": "section"
+  }
+}

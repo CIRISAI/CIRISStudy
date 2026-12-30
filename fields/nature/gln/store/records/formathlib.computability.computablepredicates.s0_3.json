@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.computability.computablepredicates.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file ends with an example in which fun_prop alone is claimed to prove computability of a compound function. That function uses a computable R, list map, getD, factorial and Fin 2 matrix entries.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Computability/ComputablePredicates.lean"
+  },
+  "when": "gln, formathlib.computability.computablepredicates, on record 2026-12-29. Needs R : ℕ → List β with hR : Computable R. The report doesn't say whether the example was elaborated.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "86676807b420e51fa18d53c130a8e898a7551f5c148e8f1db4b2b55601a29699"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Computability/ComputablePredicates.lean",
+          "at": "line 278"
+        }
+      },
+      "how": "the report says: fun i j : Fin 2 => x.2.2 j i, [x.1.1, x.1.2.factorial]) := by\n    fun_prop"
+    }
+  ],
+  "native": {
+    "id": "formathlib.computability.computablepredicates S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.elimination.size.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that over a field K of characteristic zero, if a is algebraic over the field obtained by adjoining S to ℚ, then a lies in smallRoots g S for every large enough g.",
+  "about": {
+    "what": "instrument",
+    "name": "Size.eventually_mem_smallRoots"
+  },
+  "when": "gln, formathlib.elimination.size, on record 2026-12-29. Requires K to be a field with CharZero. The report does not say whether the proof was checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "266b8befe9c680f4899005e8fadfa492b46f894880b9158d671d2af0fad8313e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Elimination/Size.lean",
+          "at": "line 295"
+        }
+      },
+      "how": "the report says: (ha : IsAlgebraic (IntermediateField.adjoin ℚ S) a) :\n    ∀ᶠ g in Filter.atTop, a ∈ smallRoots g S := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.elimination.size S0",
+    "label": "section"
+  }
+}

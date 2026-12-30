@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.padic.place.dense.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file ForMathlib/Padic/Place/Dense.lean states a theorem PadicComplex.denseRange_of_isAlgClosed: for a prime p, any ring homomorphism from an algebraically closed field K to ℂ_[p] has dense range. The file gives a full tactic proof. The proof shows the closure of the image contains ℚ_[p], is complete and algebraically closed, so it contains the algebraic closure of ℚ_[p], which is dense in ℂ_[p].",
+  "about": {
+    "what": "instrument",
+    "name": "PadicComplex.denseRange_of_isAlgClosed"
+  },
+  "when": "gln, formathlib.padic.place.dense, on record 2026-12-29. Needs Mathlib, p prime (Fact p.Prime), K a field with IsAlgClosed K. The report does not say whether the file was compiled or checked. No plan was found for it.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f0e4195761e78db114c50f0b24d81924c4b5b28f6e08ce75d0019712921e0043"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Padic/Place/Dense.lean",
+          "at": "line 7"
+        }
+      },
+      "how": "the report says: theorem denseRange_of_isAlgClosed {K : Type*} [Field K] [IsAlgClosed K]\n      (ι : K →+* ℂ_[p]) : DenseRange ι := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.padic.place.dense S0",
+    "label": "section"
+  }
+}

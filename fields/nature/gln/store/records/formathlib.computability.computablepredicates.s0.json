@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.computability.computablepredicates.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file tags Computable with fun_prop and states fun_prop closure lemmas for Computable. They cover natural-number and integer arithmetic, list operations (foldl, foldr, map, filter, flatMap, sublists, sums), iterate, and functions of type Fin n → σ (finApply, finPi). The report shows no Pi-type lemma for any other finite index type.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Computability/ComputablePredicates.lean"
+  },
+  "when": "gln, formathlib.computability.computablepredicates, on record 2026-12-29. Namespace ComputabilityAndHeights.ComputableClosure. The file imports ForMathlib.Computability.PrimitiveRecursiveCubes. The Pi case covers only Fin n → σ. The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "86676807b420e51fa18d53c130a8e898a7551f5c148e8f1db4b2b55601a29699"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Computability/ComputablePredicates.lean",
+          "at": "line 31"
+        }
+      },
+      "how": "the report says: @[fun_prop] theorem finPi {n : ℕ} {f : α → Fin n → σ} (hf : ∀ i, Computable fun a => f a i) :"
+    }
+  ],
+  "native": {
+    "id": "formathlib.computability.computablepredicates S0",
+    "label": "section"
+  }
+}

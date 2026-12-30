@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.complements.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines a local command `if_missing`. It elaborates a declaration only when the environment does not already contain the named constant. Many of these declarations are aliases that give new names to existing Mathlib lemmas.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Complements.lean"
+  },
+  "when": "gln, formathlib.complements, on record 2026-12-29. Read from the Lean source. The file imports Mathlib and four ForMathlib lemma files. The report does not say whether it compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2c0be586fc82e1792682c4ed60dbc91e1ea0b8e487b9a117b60d9ff87be2b087"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Complements.lean",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: local elab \"if_missing \" name:ident \" => \" command:command : command => do\n  unless (← getEnv).contains name.getId do elabCommand command"
+    }
+  ],
+  "native": {
+    "id": "formathlib.complements S0",
+    "label": "section"
+  }
+}

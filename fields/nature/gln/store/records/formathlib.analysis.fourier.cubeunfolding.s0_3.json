@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.cubeunfolding.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file also states that the integrals of an integrable g over the unit boxes of the integer lattice sum to the full integral, and that each box integral equals the integral over the box at 0 of g shifted by the integer point.",
+  "about": {
+    "what": "instrument",
+    "name": "hasSum_setIntegral_unitPartition_box_one"
+  },
+  "when": "gln, formathlib.analysis.fourier.cubeunfolding, on record 2026-12-29. Needs g : (ι → ℝ) → E to be integrable, with ι finite.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "54e7df7d60618449f2af4f3e4cdb2212f7082c9274d7ef97b129cf05b1c234a3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/CubeUnfolding.lean",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: (hg : Integrable g) : HasSum (fun n : ι → ℤ => ∫ t in unitPartition.box 1 n, g t) (∫ t, g t)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.cubeunfolding S0",
+    "label": "section"
+  }
+}

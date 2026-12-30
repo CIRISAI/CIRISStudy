@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.compatibility02.tactics.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file's replacement norm_num and convert tactics run only when the Lean minor version is below 34 and one of three things holds: the main module's root is one of Science, Tests, Cases, CollectedCases or Trunk, the Science namespace is current or open, or the option science.newerTactics is set. Otherwise they throw unsupported syntax.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.NewerTactics.onlyWhereNeeded"
+  },
+  "when": "gln, formathlib.compatibility02.tactics, on record 2026-12-29. Read from the source of ForMathlib/Compatibility02/Tactics.lean; science.newerTactics defaults to false.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5fdfe4587d5e25e3f4f11d80478a1b14eaa08795525b6cb6ebde87894e890d8b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Compatibility02/Tactics.lean",
+          "at": "line 20"
+        }
+      },
+      "how": "the report says: unless version.minor < 34 && (obj539 || isOpen || isAsked) do throwUnsupportedSyntax"
+    }
+  ],
+  "native": {
+    "id": "formathlib.compatibility02.tactics S0",
+    "label": "section"
+  }
+}

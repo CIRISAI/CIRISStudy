@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.operators.quantumcontrol.defs.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines oscillator as a partially defined linear map on L^2(ℝ, ℂ). Its domain is the range of the Schwartz-to-L^2 embedding. It works by pulling an element back to its Schwartz function, applying oscillatorSchwartz, and mapping the result back into L^2.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.QuantumControl.oscillator"
+  },
+  "when": "gln, formathlib.operators.quantumcontrol.defs, on record 2026-12-29. L^2 is taken with Lebesgue (volume) measure on ℝ. The pullback depends on SchwartzMap.injective_toLp.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3438930b50465e8734ce28524aad408141093fa7b73f64c1d2cf8178ad8d83ea"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Operators/QuantumControl/Defs.lean",
+          "at": "line 19"
+        }
+      },
+      "how": "the report says: domain := (SchwartzMap.toLpCLM ℂ ℂ 2 volume).range"
+    }
+  ],
+  "native": {
+    "id": "formathlib.operators.quantumcontrol.defs S0",
+    "label": "section"
+  }
+}

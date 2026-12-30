@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.preliminaries.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "`newer_import` checks placement first. Only after that, if the Lean minor version is below 34, does it return without changing the imports. Otherwise it adds the named module to the imports twice, once plainly and once with importAll on and isExported off. It then re-imports at the exported level and keeps the main module name.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.Backport newer_import"
+  },
+  "when": "gln, formathlib.preliminaries, on record 2026-12-29. Read from the code of ForMathlib/Preliminaries.lean. The version check is `version.minor < 34` and comes after the placement check. The report does not say it was run.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ca6d8ef60c02c399b08c5e3e6d11e0ae2254fda5bb7b6a86026026a566ae76f4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Preliminaries.lean",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: if version.minor < 34 then return\n    let newer : Import := { module := name.getId }"
+    }
+  ],
+  "native": {
+    "id": "formathlib.preliminaries S0",
+    "label": "section"
+  }
+}

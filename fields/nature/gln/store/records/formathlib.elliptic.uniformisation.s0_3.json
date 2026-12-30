@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.elliptic.uniformisation.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that, for τ in the upper half plane and d ≠ 0 with d^4 c₄ = E₄ τ and d^6 c₆ = E₆ τ, there is a period pair L matching W. For this L, 2πdz lies in L's lattice exactly when z lies in the lattice of periodPair τ, which is spanned by 1 and τ.",
+  "about": {
+    "what": "instrument",
+    "name": "WeierstrassCurve.exists_isPeriodPair"
+  },
+  "when": "gln, formathlib.elliptic.uniformisation, on record 2026-12-29. W is a complex Weierstrass curve. The file imports later_mathlib and its own compatibility lemmas. The report is the source file only and does not say whether it was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3215bd7f860e63cbd267ddac04678c9bc9f4322736481d7a0ae08b3c1f797944"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Elliptic/Uniformisation.lean",
+          "at": "line 234"
+        }
+      },
+      "how": "the report says: ∃ L, W.IsPeriodPair L ∧ ∀ z, 2 * π * d * z ∈ L.lattice ↔ z ∈ (periodPair τ).lattice"
+    }
+  ],
+  "native": {
+    "id": "formathlib.elliptic.uniformisation S0",
+    "label": "section"
+  }
+}

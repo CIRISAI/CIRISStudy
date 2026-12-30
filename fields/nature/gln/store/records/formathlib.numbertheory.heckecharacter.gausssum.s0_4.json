@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numbertheory.heckecharacter.gausssum.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that, for a primitive character (conductor m), multiplying y by b scales the Gauss sum by the conjugate of the finite part of psi at b. This also covers b that are not coprime to m.",
+  "about": {
+    "what": "instrument",
+    "name": "heckeGaussSum_mul_left"
+  },
+  "when": "gln, formathlib.numbertheory.heckecharacter.gausssum, on record 2026-12-29. Lean source as given. The conditions are hm, hψ, hp : IsConductor and MulMemInverseDifferent m y. The report does not say whether the file compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fd090087dfa31673e7140d3b00e0e1c57243c57f84d95a7fd8c7892797e4b4b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberTheory/HeckeCharacter/GaussSum.lean",
+          "at": "line 34"
+        }
+      },
+      "how": "the report says: heckeGaussSum m T ψ ((b : K) * y) = conj (finitePart m T.eval ψ b) * heckeGaussSum m T ψ y"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numbertheory.heckecharacter.gausssum S0",
+    "label": "section"
+  }
+}

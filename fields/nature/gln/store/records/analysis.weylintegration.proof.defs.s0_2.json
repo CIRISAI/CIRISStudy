@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "analysis.weylintegration.proof.defs.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that the Cayley transform of i times a Hermitian matrix H lies in the unitary group. The proof relies on det(1 ± iH) being nonzero, which comes from 1 + H*H being positive definite.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.WeylIntegration.cayley"
+  },
+  "when": "gln, analysis.weylintegration.proof.defs, on record 2026-12-29. H is Hermitian (Herm n); cayleyMat H := SymmetricSpaces.cayley (Complex.I • H).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "19e58d65ad4f5b6befffc983df83c7c10bcf0e3f6753150ff388432b138584f8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/WeylIntegration/Proof/Defs.lean",
+          "at": "line 140"
+        }
+      },
+      "how": "the report says: private theorem cayleyMat_mem (H : Herm n) : cayleyMat (H : Mat n) ∈ unitaryGroup (Fin n) ℂ := by"
+    }
+  ],
+  "native": {
+    "id": "analysis.weylintegration.proof.defs S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.blocks.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that dynkinTerm scales by t^m when x and y are scaled by t. It states the same scaling for compCoeff of expProdSubOne. The file has no scaling theorem for logTerm itself.",
+  "about": {
+    "what": "instrument",
+    "name": "dynkinTerm_smul and compCoeff_expProdSubOne_smul in Blocks.lean"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.blocks, on record 2026-12-29. B is a ring that is an algebra over a field 𝕜, and t is in 𝕜. The report is the Lean source. It does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6b67236246deb82df8062d219cff49178e15881a1466f9ccdae1ca36ba1cc0b8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/Blocks.lean",
+          "at": "line 199"
+        }
+      },
+      "how": "the report says: theorem dynkinTerm_smul (t : 𝕜) (x y : B) (m : ℕ) :\n      dynkinTerm 𝕜 (t • x) (t • y) m = t ^ m • dynkinTerm 𝕜 x y m"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.blocks S0",
+    "label": "section"
+  }
+}

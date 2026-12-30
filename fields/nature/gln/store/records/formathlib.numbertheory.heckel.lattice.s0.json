@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numbertheory.heckel.lattice.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a public theorem, exists_lattice_sum_le. For a C^(d+1) compactly supported f on a d-dimensional real space E with a Haar measure μ and a Z-lattice L, it says there is a constant C such that for all a and all t ≥ 1, the norm of the lattice sum of f(t⁻¹(a+v)) minus t^d·(∫f dμ)/covolume(L, μ) is at most C/t.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.HeckeL.exists_lattice_sum_le in ForMathlib/NumberTheory/HeckeL/Lattice.lean"
+  },
+  "when": "gln, formathlib.numbertheory.heckel.lattice, on record 2026-12-29. f needs ContDiff ℝ (finrank ℝ E + 1) and compact support. E must be finite-dimensional, μ an add-Haar measure, and L discrete with IsZLattice ℝ L. The bound needs t ≥ 1. The report does not say whether the file compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "46bfe061d0e7434af9e88467b14c29c73bcbf151803ccd51134167f862850faf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberTheory/HeckeL/Lattice.lean",
+          "at": "line 131"
+        }
+      },
+      "how": "the report says: ‖∑' v : L, f (t⁻¹ • (a + v)) - t ^ finrank ℝ E * (∫ x, f x ∂μ) / ZLattice.covolume L μ‖ ≤\n          C / t"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numbertheory.heckel.lattice S0",
+    "label": "section"
+  }
+}

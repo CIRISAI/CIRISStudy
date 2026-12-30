@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.gaussiansum.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states Matrix.PosDef.integral_gaussian. For a positive definite real matrix Q, the integral of exp(−π·u⬝Qu) equals (√det Q)⁻¹. The proof writes Q as Pᵀ·P and changes variables.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.PosDef.integral_gaussian"
+  },
+  "when": "gln, formathlib.analysis.fourier.gaussiansum, on record 2026-12-29. Q is positive definite. ι is a Fintype with DecidableEq. MatrixOrder is open in scope.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2b0fdc770ea370a2f81e7bc6928a40086ed5b55ba45201e491249ea0c21dd731"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/GaussianSum.lean",
+          "at": "line 45"
+        }
+      },
+      "how": "the report says: ∫ u : ι → ℝ, rexp (-π * (u ⬝ᵥ Q *ᵥ u)) = (√Q.det)⁻¹"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.gaussiansum S0",
+    "label": "section"
+  }
+}

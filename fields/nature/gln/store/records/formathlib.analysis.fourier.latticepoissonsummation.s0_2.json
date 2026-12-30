@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.latticepoissonsummation.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states tsum_intPoint_eq_tsum_piFourierInt, Poisson summation on the integer lattice in ι → ℝ. For continuous g with ‖g t‖ ≤ C(1+‖t‖)^(-e), card ι < e, and summable Fourier coefficients piFourierInt g, the sum of g over the integer points equals the sum of the coefficients. The proof goes through periodization and multivariable Fourier series on UnitAddTorus.",
+  "about": {
+    "what": "instrument",
+    "name": "tsum_intPoint_eq_tsum_piFourierInt"
+  },
+  "when": "gln, formathlib.analysis.fourier.latticepoissonsummation, on record 2026-12-29. Requires continuity of g, the decay bound with card ι < e, and Summable (piFourierInt g).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "82c46ac2c69b159bdab3da050fa2f2c3290ddcf5a6cd13c95d7bc2dbea0de492"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/LatticePoissonSummation.lean",
+          "at": "line 82"
+        }
+      },
+      "how": "the report says: ∑' n : ι → ℤ, g (intPoint n) = ∑' n, piFourierInt g n"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.latticepoissonsummation S0",
+    "label": "section"
+  }
+}

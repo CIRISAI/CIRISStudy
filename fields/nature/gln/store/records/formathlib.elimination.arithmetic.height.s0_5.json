@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.elimination.arithmetic.height.s0_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that for number fields with finrank K L ≤ σ s, every element a of L is a small root of the coefficients y of its minimal polynomial. Each coefficient has absolute log height at most σ s * (absLogHeight₁ a + 1).",
+  "about": {
+    "what": "instrument",
+    "name": "Size.exists_absLogHeight₁_le_and_mem_smallRoots"
+  },
+  "when": "gln, formathlib.elimination.arithmetic.height, on record 2026-12-29. K and L are number fields, Algebra K L, and Module.finrank K L ≤ σ s.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b0e3ea7cad085ff89092957bf75670e76d45c331ae512f5a1980139ed2c7cb7d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Elimination/Arithmetic/Height.lean",
+          "at": "line 126"
+        }
+      },
+      "how": "the report says: (∀ j, absLogHeight₁ (y j) ≤ σ s * (absLogHeight₁ a + 1)) ∧ a ∈ smallRoots (σ (s + 2))"
+    }
+  ],
+  "native": {
+    "id": "formathlib.elimination.arithmetic.height S0",
+    "label": "section"
+  }
+}

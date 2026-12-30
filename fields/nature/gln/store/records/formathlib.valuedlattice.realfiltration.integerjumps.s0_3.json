@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.valuedlattice.realfiltration.integerjumps.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that finite filtrations whose steps lie in a dense sublattice K containing top and bottom, and that are bounded, form a dense set. As a corollary, finite filtrations are dense.",
+  "about": {
+    "what": "instrument",
+    "name": "dense_isFinite_and_stepsIn"
+  },
+  "when": "gln, formathlib.valuedlattice.realfiltration.integerjumps, on record 2026-12-29. K is a Sublattice of L that is dense, with ⊤ ∈ K and ⊥ ∈ K. dense_isFinite takes K = ⊤. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a2177e545019a04f4891020e0c8eb50dd71cde5e8a7e9d38c4aab1735e00cad3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/ValuedLattice/RealFiltration/IntegerJumps.lean",
+          "at": "line 204"
+        }
+      },
+      "how": "the report says: Dense {y : RealFiltration L | y.IsFinite ∧ y.StepsIn K ∧ ∃ R, y.IsBounded R}"
+    }
+  ],
+  "native": {
+    "id": "formathlib.valuedlattice.realfiltration.integerjumps S0",
+    "label": "section"
+  }
+}

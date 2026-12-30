@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.basiclemmas.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines a local command `if_missing` that runs the given command only when the named declaration is not already in the environment.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/BasicLemmas.lean if_missing"
+  },
+  "when": "gln, formathlib.basiclemmas, on record 2026-12-29. Lean elaborator; the command is declared local to this file.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ff78fbf51c051c026e07578706de45e9d48fcea666a8d888cd443fc5ee1f2837"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/BasicLemmas.lean",
+          "at": "line 11"
+        }
+      },
+      "how": "the report says: unless (← getEnv).contains name.getId do elabCommand command"
+    }
+  ],
+  "native": {
+    "id": "formathlib.basiclemmas S0",
+    "label": "section"
+  }
+}

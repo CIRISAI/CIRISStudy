@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.valuedlattice.closure.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem: take a map g from L to L' that is monotone on all of L and preserves val on a dense sublattice S. If mass L' ≤ mass L, there is a MetricLatticeHom f from L to L' that agrees with g on S. The proof builds a 1-Lipschitz extension.",
+  "about": {
+    "what": "instrument",
+    "name": "MetricLatticeHom.exists_extension_of_dense"
+  },
+  "when": "gln, formathlib.valuedlattice.closure, on record 2026-12-29. S is dense in L. g : L → L' is defined and monotone on all of L. mass L' ≤ mass L. val (g a) = val a for every a in S. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ac5849001dc132da81696d333509b68a9de086ded179b7acc6e748aa2e278246"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/ValuedLattice/Closure.lean",
+          "at": "line 34"
+        }
+      },
+      "how": "the report says: (mono : Monotone g) (mass_le : mass L' ≤ mass L) (val_eq : ∀ a ∈ S, val (g a) = val a) :\n    ∃ f : MetricLatticeHom L L', ∀ a ∈ S, f a = g a := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.valuedlattice.closure S0",
+    "label": "section"
+  }
+}

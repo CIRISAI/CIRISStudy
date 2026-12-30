@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numbertheory.heckecharacter.gausssum.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that the squared norm of the Hecke Gauss sum equals the absolute norm of the modulus m. It requires m to be nonzero, psi to be a Hecke character with conductor m, and y to meet the inverse-different conditions.",
+  "about": {
+    "what": "instrument",
+    "name": "norm_heckeGaussSum_sq"
+  },
+  "when": "gln, formathlib.numbertheory.heckecharacter.gausssum, on record 2026-12-29. Lean source as given. The conditions are hm : m ≠ ⊥, IsHeckeCharacter, IsConductor, MulMemInverseDifferent m y, and hnd. The report does not say whether the file compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "fd090087dfa31673e7140d3b00e0e1c57243c57f84d95a7fd8c7892797e4b4b3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberTheory/HeckeCharacter/GaussSum.lean",
+          "at": "line 70"
+        }
+      },
+      "how": "the report says: ‖heckeGaussSum m T ψ y‖ ^ 2 = (Ideal.absNorm m : ℝ)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numbertheory.heckecharacter.gausssum S0",
+    "label": "section"
+  }
+}

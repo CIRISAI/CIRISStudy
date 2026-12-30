@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numbertheory.heckecharacter.rootnumber.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines heckeRootNumber as (-I)^(sum of the infinity-type degrees) times the Gauss sum times ψ c, divided by T.eval β times the square root of the norm of m.",
+  "about": {
+    "what": "instrument",
+    "name": "heckeRootNumber"
+  },
+  "when": "gln, formathlib.numbertheory.heckecharacter.rootnumber, on record 2026-12-29. Defined for a modulus m, infinity type T, map ψ, β in K and ideal c.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "68ac17ebf5669afee523463b4fb04fc007bff4f871c9e467892720b6b57b6ff7"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberTheory/HeckeCharacter/RootNumber.lean",
+          "at": "line 22"
+        }
+      },
+      "how": "the report says: (-I) ^ (∑ w : InfinitePlace K, T.degree w) * heckeGaussSum m T ψ β * ψ c / (T.eval β * (√(Ideal.absNorm m : ℝ) : ℝ))"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numbertheory.heckecharacter.rootnumber S0",
+    "label": "section"
+  }
+}

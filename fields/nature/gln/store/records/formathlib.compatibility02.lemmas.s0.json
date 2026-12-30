@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.compatibility02.lemmas.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The report is a Lean source file, not a written account of results. It states a list of lemmas, for example that the center of a free group on a nontrivial type is trivial. The report does not say whether the file was compiled or checked.",
+  "about": {
+    "what": "record",
+    "name": "ForMathlib/Compatibility02/Lemmas.lean"
+  },
+  "when": "gln, formathlib.compatibility02.lemmas, on record 2026-12-29. No plan was found for this experiment. The file imports ForMathlib.Compatibility02.ScopedAutomation, ForMathlib.Compatibility.ShortNames, ForMathlib.SumInjOnLemmas and ForMathlib.MatrixLemmas.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "defde20c520066b8d59331c23646922e08d4e18b316dfad0908760d83800f47e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Compatibility02/Lemmas.lean",
+          "at": "line 8"
+        }
+      },
+      "how": "the report says: theorem FreeGroup.center_eq_bot_of_nontrivial {α : Type*} [Nontrivial α] :\n    Subgroup.center (FreeGroup α) = ⊥ := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.compatibility02.lemmas S0",
+    "label": "section"
+  }
+}

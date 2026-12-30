@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.circlelemmas.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file ForMathlib/CircleLemmas.lean defines a MeasurableSpace instance and a BorelSpace instance on Circle. Each is added only if a declaration with that name is not already in the environment. Both are inherited from the subtype of the unit sphere in ℂ.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/CircleLemmas.lean"
+  },
+  "when": "gln, formathlib.circlelemmas, on record 2026-12-29. Lean module that imports Mathlib.Analysis.Complex.Circle, Mathlib's Borel space construction for ℂ, and ForMathlib.CircleGroupPreliminaries. Each instance is elaborated only when its name is missing from the environment.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c1cdfb3fcb8115f5a51a25a9e9b05a98af40af7bc32bb9fdbf485bbe6bd8d3fa"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/CircleLemmas.lean",
+          "at": "line 13"
+        }
+      },
+      "how": "the report says: if_missing Circle.instMeasurableSpace =>\n    instance Circle.instMeasurableSpace : MeasurableSpace Circle :="
+    }
+  ],
+  "native": {
+    "id": "formathlib.circlelemmas S0",
+    "label": "section"
+  }
+}

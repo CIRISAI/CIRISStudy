@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.primeerror.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that the series built from the rough part of a (terms on numbers that are not (Q+1)-smooth) has Laplace singular part autocorrelationTransform q times LSeries a.",
+  "about": {
+    "what": "instrument",
+    "name": "LSeries.hasLaplaceSingularPart_tsum_mul_autocorrelation"
+  },
+  "when": "gln, formathlib.lfunction.primeerror, on record 2026-12-29. Needs a = O(Λ), 1 < q and (2q)^2 ≤ Q. Whether it compiles is not reported.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "16f067e6f39e37fd31ed3d0738f3e8eb47e16a3bca047555a3e3e65a476d7144"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/PrimeError.lean",
+          "at": "line 78"
+        }
+      },
+      "how": "the report says: HasLaplaceSingularPart (fun u => ∑' m : ℕ, roughPart Q a m * autocorrelation q (m / u.exp))\n        (autocorrelationTransform q * LSeries a)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.primeerror S0",
+    "label": "section"
+  }
+}

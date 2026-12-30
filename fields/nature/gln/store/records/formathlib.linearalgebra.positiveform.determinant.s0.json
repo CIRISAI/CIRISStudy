@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.positiveform.determinant.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states and proves Hadamard's inequality for positive semidefinite matrices: the real part of the determinant is at most the product of the real parts of the diagonal entries.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.PosSemidef.re_det_le_prod_diag"
+  },
+  "when": "gln, formathlib.linearalgebra.positiveform.determinant, on record 2026-12-29. N is a positive semidefinite square matrix over an RCLike field with a finite index type.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5ecf02acdd844d9464ed59bff5cacaa46497c2481053f429a32de7a6609ec0dd"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/PositiveForm/Determinant.lean",
+          "at": "line 62"
+        }
+      },
+      "how": "the report says: theorem PosSemidef.re_det_le_prod_diag (hN : N.PosSemidef) : re N.det ≤ ∏ i, re (N i i) := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.positiveform.determinant S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.blocks.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem giving the coefficient of degree m in the n-th power of expProdSubOne as a sum over blocks n m, weighted by inverse factorials, of products of words in x and y.",
+  "about": {
+    "what": "instrument",
+    "name": "coeff_expProdSubOne_pow in Blocks.lean"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.blocks, on record 2026-12-29. B is a ring that is an algebra over a field 𝕜. The report is the Lean source. It does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "6b67236246deb82df8062d219cff49178e15881a1466f9ccdae1ca36ba1cc0b8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/Blocks.lean",
+          "at": "line 143"
+        }
+      },
+      "how": "the report says: PowerSeries.coeff m (expProdSubOne 𝕜 x y ^ n) =\n        ∑ p ∈ blocks n m, ((∏ i, (p i).1 ! * (p i).2 ! : ℕ) : 𝕜)⁻¹ • (word x y p).prod"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.blocks S0",
+    "label": "section"
+  }
+}

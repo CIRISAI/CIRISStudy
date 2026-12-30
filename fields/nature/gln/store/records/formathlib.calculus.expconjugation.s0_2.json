@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.calculus.expconjugation.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem exp_mul_exp_neg_eq_one, with a proof attached. It says that exp(a) * exp(-a) = 1. The proof uses exp_add_of_commute, because a commutes with -a.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Calculus/ExpConjugation.lean"
+  },
+  "when": "gln, formathlib.calculus.expconjugation, on record 2026-12-29. The setting is the same: A is a complete normed real algebra. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "26a9cc65b9a1bd92634b18ecb204a552efff3584a18293a0913925b3ee7bf141"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Calculus/ExpConjugation.lean",
+          "at": "line 49"
+        }
+      },
+      "how": "the report says: theorem exp_mul_exp_neg_eq_one (a : A) : NormedSpace.exp a * NormedSpace.exp (-a) = 1 := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.calculus.expconjugation S0",
+    "label": "section"
+  }
+}

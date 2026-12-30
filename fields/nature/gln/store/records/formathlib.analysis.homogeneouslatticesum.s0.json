@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.homogeneouslatticesum.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem: if F is a homogeneous family of degree -n*s on a real space V of dimension n > 0, then for every lattice Λ and shift x₀, the lattice sum of F s (x₀ + a) converges for s in (1,2). The sum minus I(s)/covolume also tends to a finite limit D as s tends to 1 from above. Here I(s) is the integral of F s outside the unit ball, and (s-1)*I(s) tends to a finite κ.",
+  "about": {
+    "what": "instrument",
+    "name": "exists_tendsto_tsum_sub_div_covolume"
+  },
+  "when": "gln, formathlib.analysis.homogeneouslatticesum, on record 2026-12-29. F is homogeneous, uniformly Lipschitz on the shell 1 ≤ ‖x‖ ≤ 4 for s in [1,2], and continuous in s. μ is an additive Haar measure. The report does not say whether the file was compiled or the proofs were checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "494ac7c822923958599ae7572dde124437ca3e100b8e37748a9d199f5cb92b7b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/HomogeneousLatticeSum.lean",
+          "at": "line 339"
+        }
+      },
+      "how": "the report says: ∃ D : ℝ, Tendsto (fun s => (∑' a : Λ, F s (x₀ + a)) - I s / ZLattice.covolume Λ μ) (𝓝[>] 1) (𝓝 D)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.homogeneouslatticesum S0",
+    "label": "section"
+  }
+}

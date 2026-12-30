@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.transfer.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that logTerm equals dynkinTerm for any x, y in a ring B that is an algebra over a field 𝕜 of characteristic zero, for every degree m.",
+  "about": {
+    "what": "instrument",
+    "name": "logTerm_eq_dynkinTerm"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.transfer, on record 2026-12-29. Field 𝕜 with CharZero, Ring B with Algebra 𝕜 B. The proof reduces to ℚ, then to the free algebra on two letters, then to real matrices, using logTerm_eq_dynkinTerm_banach from Core. The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2f53b7e0630b0670eb1476ce909fc9ab8c29a862a25d0539c12a84bd22ff5bf9"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/Transfer.lean",
+          "at": "line 101"
+        }
+      },
+      "how": "the report says: theorem logTerm_eq_dynkinTerm {𝕜 B : Type*} [Field 𝕜] [CharZero 𝕜] [Ring B] [Algebra 𝕜 B]\n      (x y : B) (m : ℕ) : logTerm 𝕜 x y m = dynkinTerm 𝕜 x y m := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.transfer S0",
+    "label": "section"
+  }
+}

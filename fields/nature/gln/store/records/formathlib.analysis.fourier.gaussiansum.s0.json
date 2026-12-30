@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.gaussiansum.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem Real.exists_summable_gaussian_translate_le. For s > 0, it gives a summable bound b on integer translates of exp(c·Σ|x i + n i| − π·s·Σ(x i + n i)^2) for all x with ‖x‖ ≤ R. The sum of b is at most (exp((c+s)^2/(4s) + sR)·(1 + 2/s))^card ι.",
+  "about": {
+    "what": "instrument",
+    "name": "Real.exists_summable_gaussian_translate_le"
+  },
+  "when": "gln, formathlib.analysis.fourier.gaussiansum, on record 2026-12-29. ι is a Fintype. The file imports ForMathlib.Analysis.SumBounds and two PositiveForm files and carries a later_mathlib marker.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2b0fdc770ea370a2f81e7bc6928a40086ed5b55ba45201e491249ea0c21dd731"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/GaussianSum.lean",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: ∑' n, b n ≤ (exp ((c + s) ^ 2 / (4 * s) + s * R) * (1 + 2 / s)) ^ Fintype.card ι"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.gaussiansum S0",
+    "label": "section"
+  }
+}

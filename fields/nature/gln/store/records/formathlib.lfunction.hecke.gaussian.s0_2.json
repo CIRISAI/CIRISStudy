@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.hecke.gaussian.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that the squared determinant of the coordinate matrix of a family b equals exp(logVolume u)^2 times the absolute value of the discriminant of b.",
+  "about": {
+    "what": "instrument",
+    "name": "det_coordMatrix_sq"
+  },
+  "when": "gln, formathlib.lfunction.hecke.gaussian, on record 2026-12-29. b : (K →+* ℂ) → K, with DecidableEq on embeddings. The report does not say whether the proof was checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab48fc96e4d0fff415923f37faea22c93685550685e587742128bdf98ae703da"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Hecke/Gaussian.lean",
+          "at": "line 74"
+        }
+      },
+      "how": "the report says: (coordMatrix 1 u b).det ^ 2 = Real.exp (logVolume u) ^ 2 * |(Algebra.discr ℚ b : ℝ)|"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.hecke.gaussian S0",
+    "label": "section"
+  }
+}

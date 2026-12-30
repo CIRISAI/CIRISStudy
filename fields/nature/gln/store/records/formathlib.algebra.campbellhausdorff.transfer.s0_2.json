@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.transfer.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states freeAlgebra_ext: two elements of the free ℚ-algebra on Bool are equal if every algebra map into n-by-n real matrices sends them to the same value. The proof uses letter matrices built from words.",
+  "about": {
+    "what": "instrument",
+    "name": "freeAlgebra_ext"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.transfer, on record 2026-12-29. Free algebra over ℚ on two generators (Bool). Maps into Matrix (Fin n) (Fin n) ℝ for all n. The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2f53b7e0630b0670eb1476ce909fc9ab8c29a862a25d0539c12a84bd22ff5bf9"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/Transfer.lean",
+          "at": "line 54"
+        }
+      },
+      "how": "the report says: theorem freeAlgebra_ext {P Q : FreeAlgebra ℚ Bool}\n      (h : ∀ (n : ℕ) (g : FreeAlgebra ℚ Bool →ₐ[ℚ] Matrix (Fin n) (Fin n) ℝ), g P = g Q) : P = Q := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.transfer S0",
+    "label": "section"
+  }
+}

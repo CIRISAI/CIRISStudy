@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.blockmatrix.tensorpower.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that g.tensorPower κ *ᵥ A.maximalMinor = (A * gᵀ).maximalMinor for g : Matrix b a R and A : Matrix κ a R. The proof is a single simp call.",
+  "about": {
+    "what": "instrument",
+    "name": "tensorPower_mulVec_maximalMinor"
+  },
+  "when": "gln, formathlib.linearalgebra.blockmatrix.tensorpower, on record 2026-12-29. κ and a are Fintypes and κ has DecidableEq. The file relies on maximalMinor from ForMathlib.LinearAlgebra.Determinant.MaximalMinors. The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cc1d756543affbffe2fad4577f51d8ff99aa426d0a04e1c755a886e2b3bb40b6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/BlockMatrix/TensorPower.lean",
+          "at": "line 45"
+        }
+      },
+      "how": "the report says: g.tensorPower κ *ᵥ A.maximalMinor = (A * gᵀ).maximalMinor"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.blockmatrix.tensorpower S0",
+    "label": "section"
+  }
+}

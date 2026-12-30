@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.modular.galois.kronecker.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file also states helper lemmas. valuation_coeff_pow_sub_frobenius_le bounds the valuation of the n-th coefficient of φ^l, minus σ of the (n/l)-th coefficient of φ when l divides n, by the valuation of l. valuation_sum_sub_sum_pow_le bounds the valuation of a sum minus the sum of the l-th powers by the valuation of l, when that sum equals a rational t. valuation_apply_le_of_coeff_le moves bounds on the q-series coefficients of a weight-zero form over to its values.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Modular/Galois/Kronecker.lean"
+  },
+  "when": "gln, formathlib.modular.galois.kronecker, on record 2026-12-29. The first two lemmas need l prime and O.valuation l < 1. The coefficient lemma also needs cyclotomicExponent N σ = l and φ ∈ coeffSubring (cyclotomicIntegers N). The sum lemma also needs a finite index type, every a i ∈ O, and t = ∑ i, a i for a rational t. The third lemma needs f ∈ weightZeroForms N (MatMod N), c ≠ 0, every coefficient's valuation at most O.valuation c, and jInvariant τ ∈ O.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "78a308d6184fdbedd545ba7369b63e998cb8e22cc391351ecf667bf7e46bce82"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Modular/Galois/Kronecker.lean",
+          "at": "line 50"
+        }
+      },
+      "how": "the report says: theorem valuation_sum_sub_sum_pow_le (hl : l.Prime) (hlO : O.valuation l < 1) {ι : Type*}"
+    }
+  ],
+  "native": {
+    "id": "formathlib.modular.galois.kronecker S0",
+    "label": "section"
+  }
+}

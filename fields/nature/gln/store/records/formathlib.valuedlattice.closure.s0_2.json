@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.valuedlattice.closure.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines the topological closure of a sublattice as a sublattice. If the sublattice contains bottom and top, it also gives the closure the structure of a complete metric lattice.",
+  "about": {
+    "what": "instrument",
+    "name": "Sublattice.closure / CompleteMetricLattice.ofClosure"
+  },
+  "when": "gln, formathlib.valuedlattice.closure, on record 2026-12-29. S is a Sublattice of a CompleteMetricLattice L. ofClosure needs ⊥ ∈ S and ⊤ ∈ S.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ac5849001dc132da81696d333509b68a9de086ded179b7acc6e748aa2e278246"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/ValuedLattice/Closure.lean",
+          "at": "line 22"
+        }
+      },
+      "how": "the report says: @[reducible] noncomputable def CompleteMetricLattice.ofClosure (bot : ⊥ ∈ S) (top : ⊤ ∈ S) :\n    CompleteMetricLattice S.closure :="
+    }
+  ],
+  "native": {
+    "id": "formathlib.valuedlattice.closure S0",
+    "label": "section"
+  }
+}

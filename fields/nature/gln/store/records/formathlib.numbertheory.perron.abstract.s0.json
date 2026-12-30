@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numbertheory.perron.abstract.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem: for an L-function with a zero-free region (IsLFunction, ZeroFree c₀ Q E), the norm of the sum of b n for n from 1 to ⌊y⌋ minus δ·y is at most C·x·exp(-c·√(log x)), with some c, C > 0.",
+  "about": {
+    "what": "instrument",
+    "name": "norm_sum_sub_le_of_zeroFree"
+  },
+  "when": "gln, formathlib.numbertheory.perron.abstract, on record 2026-12-29. θ < 1, c₀ > 0, 2 ≤ x, log Q ≤ K·√(log x), 1 ≤ y ≤ x; c and C depend only on θ, c₀, A, D, K.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "85302a72a73fbeb543abb2cdbfd45215abfc477ea1f4c219db626ca1c807febd"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberTheory/Perron/Abstract.lean",
+          "at": "line 18"
+        }
+      },
+      "how": "the report says: ‖∑ n ∈ Icc 1 ⌊y⌋₊, b n - δ * y‖ ≤ C * x * Real.exp (-c * √(Real.log x))"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numbertheory.perron.abstract S0",
+    "label": "section"
+  }
+}

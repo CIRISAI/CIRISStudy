@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.compatibility.declarations.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file restates many Mathlib theorems in the CompatibilityTheory namespace. Most are proved by applying the _root_ version, and a few by simp_all or rw. One such restatement, MvPowerSeries.coeff_mul_eq_coeff_trunc'_mul_trunc', is declared outside that namespace.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Compatibility/Declarations.lean"
+  },
+  "when": "gln, formathlib.compatibility.declarations, on record 2026-12-29. Read from the source text as given. The report does not say whether the file compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7f06ad705f3fe44beb7f5409131704b1c07d15ddd57581c9caa64d2e3dcff8f4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Compatibility/Declarations.lean",
+          "at": "line 657"
+        }
+      },
+      "how": "the report says: theorem CompatibilityTheory.mul_le_one'.{u_1} {α : Type u_1} [MulOneClass α] [Preorder α] [MulLeftMono α] {a b : α}"
+    }
+  ],
+  "native": {
+    "id": "formathlib.compatibility.declarations S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.cubeunfolding.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that, for a function F on ι → ℝ that is periodic with period 1 in every coordinate, the integral of F(v0 - v) over the unit cube Icc 0 1 equals the integral of F over the same cube.",
+  "about": {
+    "what": "instrument",
+    "name": "setIntegral_cube_comp_sub_left"
+  },
+  "when": "gln, formathlib.analysis.fourier.cubeunfolding, on record 2026-12-29. Needs F : (ι → ℝ) → ℂ with F (v + Pi.single i 1) = F v for all i and v, and ι a finite type with decidable equality. The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "54e7df7d60618449f2af4f3e4cdb2212f7082c9274d7ef97b129cf05b1c234a3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/CubeUnfolding.lean",
+          "at": "line 35"
+        }
+      },
+      "how": "the report says: (hF : ∀ i v, F (v + Pi.single i 1) = F v) (v0 : ι → ℝ) :\n      ∫ v in Set.Icc (0 : ι → ℝ) 1, F (v0 - v) = ∫ v in Set.Icc (0 : ι → ℝ) 1, F v"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.cubeunfolding S0",
+    "label": "section"
+  }
+}

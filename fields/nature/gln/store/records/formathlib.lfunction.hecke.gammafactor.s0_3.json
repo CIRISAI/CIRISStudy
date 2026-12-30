@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.hecke.gammafactor.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a bound: the norm of the Dedekind gamma factor at s+2 is at most |discr K|/6 times the norm of s times the factor at s.",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.norm_dedekindGammaFactor_add_two_le"
+  },
+  "when": "gln, formathlib.lfunction.hecke.gammafactor, on record 2026-12-29. Requires 0 < s.re and ‖s‖ ≤ 5; the proof uses a lower bound on π (Real.pi_gt_three).",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8f8d9977e61663f630cc337a0c03b21e2f2c533ed3948714a447d9db47608d91"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Hecke/GammaFactor.lean",
+          "at": "line 39"
+        }
+      },
+      "how": "the report says: |(discr K : ℝ)| / 6 * ‖s * dedekindGammaFactor K s‖"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.hecke.gammafactor S0",
+    "label": "section"
+  }
+}

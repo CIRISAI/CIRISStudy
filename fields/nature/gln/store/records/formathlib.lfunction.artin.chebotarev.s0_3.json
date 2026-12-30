@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.artin.chebotarev.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a group lemma: in a finite commutative group, if the sum of f over every subgroup has absolute value at most ε, then the sum of f over the elements of order n has absolute value at most n·ε.",
+  "about": {
+    "what": "instrument",
+    "name": "abs_sum_orderOf_eq_le"
+  },
+  "when": "gln, formathlib.lfunction.artin.chebotarev, on record 2026-12-29. Needs G to be a finite commutative group and 0 < n. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "7a1b87b46e5f88b5445bb9bbaf207d13850ec702a911f934955b1789ecbaba02"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Artin/Chebotarev.lean",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: (small : ∀ U : Subgroup G, |∑ τ : U, f τ| ≤ ε) {n : ℕ} (hn : 0 < n) :\n      |∑ τ with orderOf τ = n, f τ| ≤ n * ε"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.artin.chebotarev S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.positiveform.weaklyreduced.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The theorem 'eventually' states that near a positive definite matrix Q that is weakly reduced with constant C, every positive semidefinite Q' is weakly reduced with constant 4*C.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.IsWeaklyReduced.eventually"
+  },
+  "when": "gln, formathlib.linearalgebra.positiveform.weaklyreduced, on record 2026-12-29. Q positive definite, C nonnegative, Q' in a neighbourhood of Q.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "e342aa4fce1ef0f116cf63c9a188479a34d0b4c1980afd504e8e812eb7f5c059"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/PositiveForm/WeaklyReduced.lean",
+          "at": "line 182"
+        }
+      },
+      "how": "the report says: ∀ᶠ Q' in nhds Q, Q'.PosSemidef → Q'.IsWeaklyReduced (4 * C)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.positiveform.weaklyreduced S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.artin.basic.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that artinLSeries is 1 at χ = 0. It also states that artinLSeries is multiplicative in χ when Re s > 1, and that for the trivial character it equals the Dedekind zeta function of K when Re s > 1.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/LFunction/Artin/Basic.lean"
+  },
+  "when": "gln, formathlib.lfunction.artin.basic, on record 2026-12-29. The Re s > 1 condition applies to artinLSeries_add and artinLSeries_one. artinLSeries_one also needs [IsGaloisGroup G K L]. The report does not say whether the file compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1dbbf1bac5e03a7694b504e29a035ddc9b921a93a0c500b767c1d13b215cec1f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Artin/Basic.lean",
+          "at": "line 97"
+        }
+      },
+      "how": "the report says: theorem artinLSeries_one {s : ℂ} (hs : 1 < s.re) :\n      artinLSeries L (fun _ : G => 1) s = dedekindZeta K s := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.artin.basic S0",
+    "label": "section"
+  }
+}

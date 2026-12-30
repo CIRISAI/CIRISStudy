@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.hecke.gammafactor.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that for r ≤ a and any b there is an entire function γ with s^r * (Gammaℝ s^a * Gammaℝ (s+1)^b) * γ s = 1 for all s with positive real part.",
+  "about": {
+    "what": "instrument",
+    "name": "Complex.exists_differentiable_Gammaℝ_pow_mul_eq_one"
+  },
+  "when": "gln, formathlib.lfunction.hecke.gammafactor, on record 2026-12-29. Natural numbers r ≤ a and b; identity holds for 0 < s.re.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8f8d9977e61663f630cc337a0c03b21e2f2c533ed3948714a447d9db47608d91"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Hecke/GammaFactor.lean",
+          "at": "line 9"
+        }
+      },
+      "how": "the report says: ∀ s : ℂ, 0 < s.re → s ^ r * (Gammaℝ s ^ a * Gammaℝ (s + 1) ^ b) * γ s = 1"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.hecke.gammafactor S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.positiveform.determinant.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "For a real positive semidefinite Q with v·v ≤ c(v·Qv) for all v and 1 ≤ c, the file states that v·Qv ≤ c^card(n) · |det Q| · (v·v).",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.PosSemidef.dotProduct_mulVec_le_pow_mul_det"
+  },
+  "when": "gln, formathlib.linearalgebra.positiveform.determinant, on record 2026-12-29. Real matrices, 1 ≤ c, and the lower bound holds for every vector v.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5ecf02acdd844d9464ed59bff5cacaa46497c2481053f429a32de7a6609ec0dd"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/PositiveForm/Determinant.lean",
+          "at": "line 53"
+        }
+      },
+      "how": "the report says: v ⬝ᵥ Q *ᵥ v ≤ c ^ Fintype.card n * |Q.det| * (v ⬝ᵥ v) := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.positiveform.determinant S0",
+    "label": "section"
+  }
+}

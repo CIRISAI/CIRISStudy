@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.padic.place.basic.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem: take a field K and two maps ι, ι' : K →+* ℂ. Suppose that whenever v.abs (ι x) ≤ 1, we have v.abs (ι' x - ι x ^ p ^ f) < 1, so ι' x is congruent to (ι x)^(p^f) modulo the maximal ideal of v's valuation ring. Then some automorphism τ of ℂ is a Frobenius power (exponent f) for v and satisfies τ ∘ ι = ι'. A corollary in the file states that some Frobenius for v fixes the image of ℚ_[p].",
+  "about": {
+    "what": "instrument",
+    "name": "PadicPlace.exists_isFrobeniusPow_apply_eq"
+  },
+  "when": "gln, formathlib.padic.place.basic, on record 2026-12-29. v is a PadicPlace p, with p prime. The report is only the source code. It does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4a186e21d57cc0ea00f77b0d8586b6c068959ebcf2a3bbbc46b4c057295ab345"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Padic/Place/Basic.lean",
+          "at": "line 219"
+        }
+      },
+      "how": "the report says: (congruent : ∀ x, v.abs (ι x) ≤ 1 → v.abs (ι' x - ι x ^ p ^ f) < 1) :"
+    }
+  ],
+  "native": {
+    "id": "formathlib.padic.place.basic S0",
+    "label": "section"
+  }
+}

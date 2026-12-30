@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.bounds.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states the bound ‖bch x y‖ ≤ -log(2 - exp(‖x‖ + ‖y‖)) when ‖x‖ + ‖y‖ < log 2. It also states that the norms of the Dynkin terms are summable under the same condition.",
+  "about": {
+    "what": "instrument",
+    "name": "norm_bch_le"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.bounds, on record 2026-12-29. ‖x‖ + ‖y‖ < Real.log 2; this theorem does not need completeness of A.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "af9d8265f5d78c8faf2fb9220dfe09b3367074bd9fc87016cff84cbcada50b31"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/Bounds.lean",
+          "at": "line 121"
+        }
+      },
+      "how": "the report says: theorem norm_bch_le {x y : A} (h : ‖x‖ + ‖y‖ < Real.log 2) :\n      ‖bch 𝕜 x y‖ ≤ -Real.log (2 - Real.exp (‖x‖ + ‖y‖)) := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.bounds S0",
+    "label": "section"
+  }
+}

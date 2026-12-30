@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.elimination.arithmetic.height.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that a root of a small polynomial over the image of k is integral over k, and its minimal polynomial has degree at most g.",
+  "about": {
+    "what": "instrument",
+    "name": "Size.natDegree_minpoly_le_of_mem_smallRoots"
+  },
+  "when": "gln, formathlib.elimination.arithmetic.height, on record 2026-12-29. Fields k, K with Algebra k K; a in smallRoots g (range (algebraMap k K)). The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b0e3ea7cad085ff89092957bf75670e76d45c331ae512f5a1980139ed2c7cb7d"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Elimination/Arithmetic/Height.lean",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: (ha : a ∈ smallRoots g (range (algebraMap k K))) :\n      IsIntegral k a ∧ (minpoly k a).natDegree ≤ g"
+    }
+  ],
+  "native": {
+    "id": "formathlib.elimination.arithmetic.height S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.primeerror.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines primeError and states that primeError of the rough part of a is at most 0 whenever u ≤ log(2q). Here the series term vanishes and only the negative constant term 17/16 (q−1) log q (e^u + 1) is left.",
+  "about": {
+    "what": "instrument",
+    "name": "LSeries.primeError_nonpos"
+  },
+  "when": "gln, formathlib.lfunction.primeerror, on record 2026-12-29. Needs 1 < q, (2q)^2 ≤ Q and u ≤ log(2q), with a real-valued. Whether it compiles is not reported.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "16f067e6f39e37fd31ed3d0738f3e8eb47e16a3bca047555a3e3e65a476d7144"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/PrimeError.lean",
+          "at": "line 122"
+        }
+      },
+      "how": "the report says: (hu : u ≤ (2 * q).log) : primeError (roughPart Q a) q u ≤ 0"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.primeerror S0",
+    "label": "section"
+  }
+}

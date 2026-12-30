@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.poisson.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a multidimensional Poisson summation theorem, poisson_summation. For a continuous, integrable f on ι → ℝ with a summable majorant on translates over bounded sets, and Fourier coefficients g that are summable, the sum of g m · e(m·a) equals the sum of f(a + n) over integer vectors n.",
+  "about": {
+    "what": "instrument",
+    "name": "Real.poisson_summation in ForMathlib/Analysis/Fourier/Poisson.lean"
+  },
+  "when": "gln, formathlib.analysis.fourier.poisson, on record 2026-12-29. ι is a Fintype. The report is the Lean source only. It does not say whether the file compiles or was checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d03a57c684c1d7d5e6ccf0799bccc403cfe221a54b5fdb623827fdada29f4e9b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/Poisson.lean",
+          "at": "line 17"
+        }
+      },
+      "how": "the report says: HasSum (fun m ↦ g m * 𝐞 (∑ i, m i * a i)) (∑' n : ι → ℤ, f fun i ↦ a i + n i)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.poisson S0",
+    "label": "section"
+  }
+}

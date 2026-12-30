@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.hecke.series.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a general Euler-product lemma. If c is multiplicative on nonnegative finitely supported functions, c 0 = 1, and the sum of c over nonnegative elements is L, then the product of (1 - c(single w 1)) over w converges to L⁻¹.",
+  "about": {
+    "what": "instrument",
+    "name": "Finsupp.hasProd_one_sub_of_hasSum"
+  },
+  "when": "gln, formathlib.lfunction.hecke.series, on record 2026-12-29. c : (ι →₀ ℤ) → ℂ, with HasSum over the elements with 0 ≤ a, c 0 = 1, and c(a+b) = c a * c b for a, b ≥ 0. The report does not say whether the file compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "89130d6a8ff2a76f1f897fcc53fdec2e9fce1cc21abd72d781cd21495820fb1f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Hecke/Series.lean",
+          "at": "line 11"
+        }
+      },
+      "how": "the report says: HasProd (fun w => 1 - c (single w 1)) L⁻¹ := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.hecke.series S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.elliptic.uniformisation.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that two period pairs that both match the same curve W have the same lattice.",
+  "about": {
+    "what": "instrument",
+    "name": "WeierstrassCurve.IsPeriodPair.lattice_eq"
+  },
+  "when": "gln, formathlib.elliptic.uniformisation, on record 2026-12-29. Needs W.IsElliptic, W.IsPeriodPair L and W.IsPeriodPair L'. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3215bd7f860e63cbd267ddac04678c9bc9f4322736481d7a0ae08b3c1f797944"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Elliptic/Uniformisation.lean",
+          "at": "line 213"
+        }
+      },
+      "how": "the report says: theorem lattice_eq {L' : PeriodPair} (h' : W.IsPeriodPair L') : L.lattice = L'.lattice := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.elliptic.uniformisation S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.staralgebras.matrices.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that if A*Aᴴ = B*Bᴴ for A of size m×n and B of size m×k, and card n ≤ card k, then there is a coisometry W (W*Wᴴ = 1) with A*W = B. It also states that every positive semidefinite P factors as W*Wᴴ, where W has a left inverse L.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.StarAlgebras.exists_coisometry and exists_fullRank"
+  },
+  "when": "gln, formathlib.algebra.staralgebras.matrices, on record 2026-12-29. Complex matrices with finite index types. The coisometry result needs card n ≤ card k. The report does not say whether this compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f8e244306e284780c8d775ed1288b5ac5bec16674472583c09c24ac9e76b8304"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/StarAlgebras/Matrices.lean",
+          "at": "line 86"
+        }
+      },
+      "how": "the report says: ∃ (r : ℕ) (W : Matrix n (Fin r) ℂ) (L : Matrix (Fin r) n ℂ), P = W * Wᴴ ∧ L * W = 1"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.staralgebras.matrices S0",
+    "label": "section"
+  }
+}

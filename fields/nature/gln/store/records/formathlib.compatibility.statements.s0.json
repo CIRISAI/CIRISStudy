@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.compatibility.statements.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file declares wrapper theorems in the CompatibilityTheory namespace. Each one restates a Mathlib lemma and proves it by calling the root Mathlib lemma, or by rfl.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Compatibility/Statements.lean"
+  },
+  "when": "gln, formathlib.compatibility.statements, on record 2026-12-29. The file imports Mathlib and ForMathlib.Compatibility.Declarations and turns off several linters. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1ffb3a89a2fcdde66b3eca99bd689a4d99f22db3cb5be770bdeeb756aba6c4bb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Compatibility/Statements.lean",
+          "at": "line 42"
+        }
+      },
+      "how": "the report says: theorem CompatibilityTheory.CategoryTheory.Limits.zero_of_comp_mono.{v, u}"
+    }
+  ],
+  "native": {
+    "id": "formathlib.compatibility.statements S0",
+    "label": "section"
+  }
+}

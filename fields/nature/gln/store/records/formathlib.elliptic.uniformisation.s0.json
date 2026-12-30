@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.elliptic.uniformisation.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines a map from complex numbers to points of an elliptic curve W, sending lattice points to 0 and other z to the point with coordinates built from the Weierstrass function and its derivative. It states that this map is surjective and additive.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Elliptic/Uniformisation.lean"
+  },
+  "when": "gln, formathlib.elliptic.uniformisation, on record 2026-12-29. W is a complex Weierstrass curve with W.IsElliptic and W.IsPeriodPair L, meaning g₂ = c₄/12 and g₃ = c₆/216. The report is the source file only. It does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "3215bd7f860e63cbd267ddac04678c9bc9f4322736481d7a0ae08b3c1f797944"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Elliptic/Uniformisation.lean",
+          "at": "line 200"
+        }
+      },
+      "how": "the report says: theorem point_add (z w : ℂ) : h.point (z + w) = h.point z + h.point w := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.elliptic.uniformisation S0",
+    "label": "section"
+  }
+}

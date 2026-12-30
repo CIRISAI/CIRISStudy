@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.arithmetic.exceptionalprimes.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines OutsideFewPrimes B P. It holds when some positive natural N has log N ≤ B and P p holds for every prime p that does not divide N.",
+  "about": {
+    "what": "instrument",
+    "name": "OutsideFewPrimes"
+  },
+  "when": "gln, formathlib.arithmetic.exceptionalprimes, on record 2026-12-29. Lean source file ForMathlib/Arithmetic/ExceptionalPrimes.lean, which imports ForMathlib.Growth.Scale. The report doesn't say whether the file compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "521c0702c5dfeb0db97f74179a2d840b7d93538e64b91726c3b8f8b0b62cbfb4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Arithmetic/ExceptionalPrimes.lean",
+          "at": "line 5"
+        }
+      },
+      "how": "the report says: def OutsideFewPrimes (B : ℝ) (P : ℕ → Prop) : Prop :=\n  ∃ N : ℕ, 0 < N ∧ log N ≤ B ∧ ∀ p, p.Prime → ¬ p ∣ N → P p"
+    }
+  ],
+  "native": {
+    "id": "formathlib.arithmetic.exceptionalprimes S0",
+    "label": "section"
+  }
+}

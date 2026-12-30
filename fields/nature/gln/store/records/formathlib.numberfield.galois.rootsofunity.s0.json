@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numberfield.galois.rootsofunity.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem IsPrimitiveRoot.exists_algEquiv_apply_eq_pow. For a char-zero field K with an algebra to ℂ, it says: if ζ is a primitive n-th root of unity in ℂ, cyclotomic n K is irreducible, and y is coprime to n, then some σ in Gal(ℂ/K) has σ ζ = ζ ^ y. A proof is written out.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/NumberField/Galois/RootsOfUnity.lean"
+  },
+  "when": "gln, formathlib.numberfield.galois.rootsofunity, on record 2026-12-29. The file imports ForMathlib.Field.Automorphism.Complex and ForMathlib.Compatibility02.LemmasPart03. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "dda4a28138425953bdfd860a5f45f47119a679a036aff4ec8be31a96c48d5414"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberField/Galois/RootsOfUnity.lean",
+          "at": "line 10"
+        }
+      },
+      "how": "the report says: (irreducible : Irreducible (cyclotomic n K)) (coprime : y.Coprime n) :\n      ∃ σ : Gal(ℂ/K), σ ζ = ζ ^ y := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numberfield.galois.rootsofunity S0",
+    "label": "section"
+  }
+}

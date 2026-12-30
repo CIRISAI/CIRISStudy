@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.normpowmul.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem norm_pow_mul_le: in a normed ring E, if ‖y‖ ≤ η, then for every natural n and every a, ‖y ^ n * a‖ ≤ ‖a‖ * η ^ n. The file gives a proof by induction on n.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.RobbaRing.norm_pow_mul_le"
+  },
+  "when": "gln, formathlib.analysis.normpowmul, on record 2026-12-29. E is a NormedRing, η is real, and ‖y‖ ≤ η. The file imports Mathlib.Analysis.Normed.Ring.Basic and Mathlib.Tactic.Ring.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4c6d190d60e7c88523d56bef175e3f34f5254af12c58012078827a0b56227768"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/NormPowMul.lean",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: theorem norm_pow_mul_le {y : E} {η : ℝ} (hy : ‖y‖ ≤ η) (n : ℕ) (a : E) :\n      ‖y ^ n * a‖ ≤ ‖a‖ * η ^ n := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.normpowmul S0",
+    "label": "section"
+  }
+}

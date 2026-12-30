@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.hecke.gaussian.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that the integral over u in InfinitePlace K → ℝ of radialGaussian u times exp(s(logVolume u + log √|disc K|)) equals 2⁻¹^[K:ℚ] times dedekindGammaFactor K s, for 0 < Re s.",
+  "about": {
+    "what": "instrument",
+    "name": "integral_radialGaussian_mul_exp"
+  },
+  "when": "gln, formathlib.lfunction.hecke.gaussian, on record 2026-12-29. K a number field; hypothesis 0 < s.re. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ab48fc96e4d0fff415923f37faea22c93685550685e587742128bdf98ae703da"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Hecke/Gaussian.lean",
+          "at": "line 146"
+        }
+      },
+      "how": "the report says: radialGaussian u * exp (s * (logVolume u + Real.log √|(discr K : ℝ)|)) =\n        2⁻¹ ^ finrank ℚ K * dedekindGammaFactor K s"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.hecke.gaussian S0",
+    "label": "section"
+  }
+}

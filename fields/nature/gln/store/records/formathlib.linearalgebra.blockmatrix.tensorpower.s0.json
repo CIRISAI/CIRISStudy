@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.blockmatrix.tensorpower.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines Matrix.tensorPower: for V : Matrix a b R, it is the matrix indexed by κ → a and κ → b whose (I, J) entry is the product over k of V (I k) (J k).",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.tensorPower"
+  },
+  "when": "gln, formathlib.linearalgebra.blockmatrix.tensorpower, on record 2026-12-29. R is a commutative ring and κ is a Fintype.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cc1d756543affbffe2fad4577f51d8ff99aa426d0a04e1c755a886e2b3bb40b6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/BlockMatrix/TensorPower.lean",
+          "at": "line 12"
+        }
+      },
+      "how": "the report says: def tensorPower (V : Matrix a b R) : Matrix (κ → a) (κ → b) R :=\n  of fun I J ↦ ∏ k, V (I k) (J k)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.blockmatrix.tensorpower S0",
+    "label": "section"
+  }
+}

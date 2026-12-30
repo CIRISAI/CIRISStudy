@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.compatibility.statements.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "Many of the measure-theory wrappers add measurability hypotheses (hnew0, hnew1). These are auto-filled by 'first | assumption | fun_prop | measurability'.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Compatibility/Statements.lean"
+  },
+  "when": "gln, formathlib.compatibility.statements, on record 2026-12-29. This applies to the MeasureTheory wrappers, such as the eLpNorm and condDistrib lemmas.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1ffb3a89a2fcdde66b3eca99bd689a4d99f22db3cb5be770bdeeb756aba6c4bb"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Compatibility/Statements.lean",
+          "at": "line 134"
+        }
+      },
+      "how": "the report says: (hnew0 : MeasureTheory.AEStronglyMeasurable f μ := by first | assumption | fun_prop | measurability)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.compatibility.statements S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "lie.compactgroups.proof.basic.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that every element of the Lie algebra of the orthogonal group is skew-symmetric. It also proves basic facts about the trace inner product: it is symmetric, positive definite and invariant under orthogonal conjugation, and every submodule has an orthogonal projection.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Lie/CompactGroups/Proof/Basic.lean"
+  },
+  "when": "gln, lie.compactgroups.proof.basic, on record 2026-12-29. Real n×n matrices. The trace inner product is ⟪X, Y⟫ = trace(Xᵀ Y). The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d00e5fdd69a368087637fbcd879d9696f3ed367df43194fe8043fc903be15ff0"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Lie/CompactGroups/Proof/Basic.lean",
+          "at": "line 110"
+        }
+      },
+      "how": "the report says: theorem transpose_eq_neg {X : Matrix n n ℝ} (h : X ∈ lieAlgebraOf (Matrix.orthogonalGroup n ℝ)) : Xᵀ = -X := by"
+    }
+  ],
+  "native": {
+    "id": "lie.compactgroups.proof.basic S0",
+    "label": "section"
+  }
+}

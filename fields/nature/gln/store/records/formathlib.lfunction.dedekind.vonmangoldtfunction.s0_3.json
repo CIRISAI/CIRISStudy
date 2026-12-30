@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.dedekind.vonmangoldtfunction.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that a weighted version, with complex weights t v j bounded in norm by C, is big-O of Λ on the whole of ℕ, with constant |C| * finrank ℚ F. The unweighted vonMangoldt F is a corollary.",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.isBigO_weightedVonMangoldt"
+  },
+  "when": "gln, formathlib.lfunction.dedekind.vonmangoldtfunction, on record 2026-12-29. needs ‖t v j‖ ≤ C for all v and j; big-O is with respect to the top filter.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "99984a2923b528142a9f5c0eaae6b8659ba82959e3b9ff2cd7a491f661a2cc4b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Dedekind/VonMangoldtFunction.lean",
+          "at": "line 73"
+        }
+      },
+      "how": "the report says: theorem isBigO_weightedVonMangoldt {C : ℝ} (ht : ∀ v j, ‖t v j‖ ≤ C) :\n      weightedVonMangoldt t =O[⊤] ⇑Λ := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.dedekind.vonmangoldtfunction S0",
+    "label": "section"
+  }
+}

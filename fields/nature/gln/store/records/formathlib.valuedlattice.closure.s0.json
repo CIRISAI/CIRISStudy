@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.valuedlattice.closure.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that a nonempty closed set in a complete metric lattice has a minimal element. The proof uses Zorn's lemma and the infimum of chains.",
+  "about": {
+    "what": "instrument",
+    "name": "CompleteMetricLattice.exists_minimal_of_isClosed"
+  },
+  "when": "gln, formathlib.valuedlattice.closure, on record 2026-12-29. L is a CompleteMetricLattice; s is closed and nonempty. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ac5849001dc132da81696d333509b68a9de086ded179b7acc6e748aa2e278246"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/ValuedLattice/Closure.lean",
+          "at": "line 7"
+        }
+      },
+      "how": "the report says: theorem CompleteMetricLattice.exists_minimal_of_isClosed {s : Set L} (closed : IsClosed s)\n    (nonempty : s.Nonempty) : ∃ a, Minimal (· ∈ s) a := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.valuedlattice.closure S0",
+    "label": "section"
+  }
+}

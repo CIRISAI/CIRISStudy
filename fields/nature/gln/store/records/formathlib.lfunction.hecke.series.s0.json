@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.hecke.series.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that, for Re s > 1, the Dedekind zeta function of a number field K equals LSeries.ofLogDeriv of K's von Mangoldt function.",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.dedekindZeta_eq_ofLogDeriv_vonMangoldt"
+  },
+  "when": "gln, formathlib.lfunction.hecke.series, on record 2026-12-29. K is a number field and 1 < s.re. The report is the Lean source only. It does not say whether the file compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "89130d6a8ff2a76f1f897fcc53fdec2e9fce1cc21abd72d781cd21495820fb1f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Hecke/Series.lean",
+          "at": "line 154"
+        }
+      },
+      "how": "the report says: theorem dedekindZeta_eq_ofLogDeriv_vonMangoldt {s : ℂ} (hs : 1 < s.re) :\n      dedekindZeta K s = LSeries.ofLogDeriv (vonMangoldt K ·) s :="
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.hecke.series S0",
+    "label": "section"
+  }
+}

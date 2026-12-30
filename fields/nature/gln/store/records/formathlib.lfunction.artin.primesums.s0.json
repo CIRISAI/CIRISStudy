@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.artin.primesums.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem: for a prime p that does not divide the discriminant of a number field L, the sum of normalizedLogNorm over the primes above p equals log p.",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.sum_normalizedLogNorm_eq_log"
+  },
+  "when": "gln, formathlib.lfunction.artin.primesums, on record 2026-12-29. Lean file ForMathlib/LFunction/Artin/PrimeSums.lean; needs hp : p.Prime and ¬(p : ℤ) ∣ discr L. The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "10a301bf6d46f71a64d5359f4cd2461348c82c88f6a924243bb2adb920620af6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Artin/PrimeSums.lean",
+          "at": "line 16"
+        }
+      },
+      "how": "the report says: theorem sum_normalizedLogNorm_eq_log (hp : p.Prime) (not_dvd : ¬(p : ℤ) ∣ discr L) :\n      ∑ 𝔭 ∈ primesAbove L {p}, 𝔭.normalizedLogNorm = Real.log p"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.artin.primesums S0",
+    "label": "section"
+  }
+}

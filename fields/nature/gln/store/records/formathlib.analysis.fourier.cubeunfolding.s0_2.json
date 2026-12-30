@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.cubeunfolding.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that for an integrable f on (ι → ℝ) × ℝ, the integrals of f shifted by each integer point n, taken against the measure (cube restriction) × volume, sum to the full integral of f.",
+  "about": {
+    "what": "instrument",
+    "name": "hasSum_integral_comp_add_intShift"
+  },
+  "when": "gln, formathlib.analysis.fourier.cubeunfolding, on record 2026-12-29. Needs f : (ι → ℝ) × ℝ → E to be integrable, with E a normed real space. The measure is cubeProdMeasure ι, the volume restricted to Icc 0 1, times volume on ℝ.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "54e7df7d60618449f2af4f3e4cdb2212f7082c9274d7ef97b129cf05b1c234a3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/CubeUnfolding.lean",
+          "at": "line 116"
+        }
+      },
+      "how": "the report says: HasSum (fun n : ι → ℤ => ∫ p, f (p + intShift n) ∂(cubeProdMeasure ι)) (∫ p, f p)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.cubeunfolding S0",
+    "label": "section"
+  }
+}

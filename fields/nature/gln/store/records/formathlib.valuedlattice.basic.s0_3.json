@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.valuedlattice.basic.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that if L is a metric lattice and a complete metric space, then monotone or antitone nets with bounded val converge. From this it gives SupConvergenceClass and InfConvergenceClass instances, and states that every set has a least upper bound when L is a bounded order.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/ValuedLattice/Basic.lean"
+  },
+  "when": "gln, formathlib.valuedlattice.basic, on record 2026-12-29. This assumes MetricLattice L and CompleteSpace L, with a directed, nonempty index for the nets. The least-upper-bound result also needs BoundedOrder L.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8a85873fb36a470d3ee12c33edcf1e8d379cf6861277ede502be98c680e635b8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/ValuedLattice/Basic.lean",
+          "at": "line 278"
+        }
+      },
+      "how": "the report says: theorem exists_tendsto_of_monotone (mono : Monotone u) (le : ∀ i, val (u i) ≤ C) :"
+    }
+  ],
+  "native": {
+    "id": "formathlib.valuedlattice.basic S0",
+    "label": "section"
+  }
+}

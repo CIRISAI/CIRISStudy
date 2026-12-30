@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.geometryofnumbers.minkowski.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem Matrix.exists_ne_zero_norm_mulVec_lt: for a real square matrix A with nonzero determinant and R > 0 with |det A| < R^n, some nonzero integer vector x has ‖A x‖ < R. The proof uses Minkowski's lattice point theorem.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.exists_ne_zero_norm_mulVec_lt"
+  },
+  "when": "gln, formathlib.geometryofnumbers.minkowski, on record 2026-12-29. The file is ForMathlib/GeometryOfNumbers/Minkowski.lean. n is the card of the index type ι. The norm is the sup norm on ι → ℝ. The report gives no compile or check result.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b67650557199398a2ebd72dcbb3e15cca36867da97152417c6685d606e11d2f2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/GeometryOfNumbers/Minkowski.lean",
+          "at": "line 17"
+        }
+      },
+      "how": "the report says: (ne : A.det ≠ 0) {R : ℝ} (hR : 0 < R) (lt : |A.det| < R ^ Fintype.card ι) :\n      ∃ x : ι → ℤ, x ≠ 0 ∧ ‖A *ᵥ (↑) ∘ x‖ < R"
+    }
+  ],
+  "native": {
+    "id": "formathlib.geometryofnumbers.minkowski S0",
+    "label": "section"
+  }
+}

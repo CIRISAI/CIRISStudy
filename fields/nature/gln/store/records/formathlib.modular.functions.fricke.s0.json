@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.modular.functions.fricke.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines the Fricke function as E4 times E6 times torsionValue, divided by the discriminant. torsionValue is the Weierstrass P-function at the N-torsion lattice point, divided by (2π)^2.",
+  "about": {
+    "what": "instrument",
+    "name": "Modular.fricke"
+  },
+  "when": "gln, formathlib.modular.functions.fricke, on record 2026-12-29. Lean source ForMathlib/Modular/Functions/Fricke.lean. N is a natural number and a is in (ZMod N)^2.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4f5d6573f68aa20878d84ce8071a61d0460368caf29c9a771609f9dc7ce62b2c"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Modular/Functions/Fricke.lean",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: noncomputable def fricke (N : ℕ) (a : Fin 2 → ZMod N) (τ : ℍ) : ℂ :=\n    E₄ τ * E₆ τ * torsionValue N a τ / discriminant τ"
+    }
+  ],
+  "native": {
+    "id": "formathlib.modular.functions.fricke S0",
+    "label": "section"
+  }
+}

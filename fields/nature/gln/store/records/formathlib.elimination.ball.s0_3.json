@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.elimination.ball.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that the determinant of an n-by-n matrix whose entries lie in smallPolyValues g S lies in smallPolyValues (n*(g+n)) S. The resultant of p and q with degree parameters m and n lies in smallPolyValues ((m+n)*(g+(m+n))) S.",
+  "about": {
+    "what": "instrument",
+    "name": "Size.det_mem_smallPolyValues_mul"
+  },
+  "when": "gln, formathlib.elimination.ball, on record 2026-12-29. For the resultant, every coefficient of p and q must lie in smallPolyValues g S. These are statements in the source. The report shows no compile run.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4085bd070283dfe99c07fb8bd1a0543f1569aff53e82fa6ff618be4faf9bc8fc"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Elimination/Ball.lean",
+          "at": "line 270"
+        }
+      },
+      "how": "the report says: M.det ∈ smallPolyValues (n * (g + n)) S"
+    }
+  ],
+  "native": {
+    "id": "formathlib.elimination.ball S0",
+    "label": "section"
+  }
+}

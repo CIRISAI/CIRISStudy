@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numbertheory.classfieldtheory.statements.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "ChebotarevStatement says two things for every Galois extension L/K of number fields and every σ. First, the prime sum over unramified primes with Frobenius σ, minus (size of σ's conjugacy class / |Gal|) times logPole, stays bounded near s=1. Second, that set of primes has Dirichlet density equal to that ratio.",
+  "about": {
+    "what": "instrument",
+    "name": "ChebotarevStatement"
+  },
+  "when": "gln, formathlib.numbertheory.classfieldtheory.statements, on record 2026-12-29. Number fields K and L with [IsGalois K L].",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ec0b7abbe5ef505a70112df4cd3e00c83c37599be09deb8815c27e4e54662da6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberTheory/ClassFieldTheory/Statements.lean",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: NumberField.Set.HasDirichletDensity {v : NonzeroPrime K | Algebra.IsUnramifiedIn (𝓞 L) v.asIdeal ∧ IsFrobeniusAbove v σ}"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numbertheory.classfieldtheory.statements S0",
+    "label": "section"
+  }
+}

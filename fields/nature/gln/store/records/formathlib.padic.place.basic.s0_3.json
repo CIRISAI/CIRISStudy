@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.padic.place.basic.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that every p-adic absolute value on an algebraic extension K of ℚ, embedded in ℂ, comes from some PadicPlace p. It also states that every finite place of a number field lies below a PadicPlace for its residue characteristic.",
+  "about": {
+    "what": "instrument",
+    "name": "PadicPlace.exists_abs_eq"
+  },
+  "when": "gln, formathlib.padic.place.basic, on record 2026-12-29. K is a field of characteristic zero, algebraic over ℚ, and u.IsPadic p holds. Source only. The report does not say whether it was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "4a186e21d57cc0ea00f77b0d8586b6c068959ebcf2a3bbbc46b4c057295ab345"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Padic/Place/Basic.lean",
+          "at": "line 105"
+        }
+      },
+      "how": "the report says: theorem exists_abs_eq {K : Type*} [Field K] [CharZero K] [Algebra.IsAlgebraic ℚ K] (ι : K →+* ℂ)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.padic.place.basic S0",
+    "label": "section"
+  }
+}

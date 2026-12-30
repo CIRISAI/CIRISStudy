@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.hecke.series.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that, for Re s > 1, the sum over ideals of 𝓞 K of absNorm(I)^(-s) has the sum dedekindZeta K s. It also states a weighted version: for c bounded by 1 and multiplicative on effective divisors, the series over effective divisors of c a * exp(-s·degree a) sums to ofLogDeriv of the weighted von Mangoldt function.",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.hasSum_dedekindZeta / hasSum_ofLogDeriv_weightedVonMangoldt"
+  },
+  "when": "gln, formathlib.lfunction.hecke.series, on record 2026-12-29. 1 < s.re. ‖c a‖ ≤ 1, c 0 = 1, and c is multiplicative on nonnegative divisors. The report does not say whether the file compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "89130d6a8ff2a76f1f897fcc53fdec2e9fce1cc21abd72d781cd21495820fb1f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Hecke/Series.lean",
+          "at": "line 77"
+        }
+      },
+      "how": "the report says: HasSum (fun I : Ideal (𝓞 K) => (Ideal.absNorm I : ℂ) ^ (-s)) (dedekindZeta K s) := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.hecke.series S0",
+    "label": "section"
+  }
+}

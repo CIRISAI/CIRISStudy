@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.positiveform.basic.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that for a positive definite real matrix Q, the sublevel set {v | v ⬝ Q v ≤ b} is compact. It also states a bound: x ⬝ N x ≤ trace(Q⁻¹ N) · (x ⬝ Q x) for positive semidefinite N.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.PosDef.isCompact_setOf_dotProduct_le"
+  },
+  "when": "gln, formathlib.linearalgebra.positiveform.basic, on record 2026-12-29. Real matrices, Q positive definite, with DecidableEq on the index type. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "634099ea8cf73098c4d95404036088b7d32d195b0d023bde81e902731e925e2e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/PositiveForm/Basic.lean",
+          "at": "line 92"
+        }
+      },
+      "how": "the report says: theorem PosDef.isCompact_setOf_dotProduct_le (hQ : Q.PosDef) (b : ℝ) :\n    IsCompact {v | v ⬝ᵥ Q *ᵥ v ≤ b} := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.positiveform.basic S0",
+    "label": "section"
+  }
+}

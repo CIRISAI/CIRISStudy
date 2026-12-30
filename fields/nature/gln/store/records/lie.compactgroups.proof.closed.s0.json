@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "lie.compactgroups.proof.closed.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem isCompact_reachable: for a Lie subalgebra 𝔨 of real n×n matrices whose elements are all skew-symmetric and whose center is zero, the reachable set of 𝔨 is compact.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Lie/CompactGroups/Proof/Closed.lean"
+  },
+  "when": "gln, lie.compactgroups.proof.closed, on record 2026-12-29. Hypotheses are skew (∀ X ∈ 𝔨, Xᵀ = -X) and center (any Z in 𝔨 commuting with all of 𝔨 is 0). n is a finite type with decidable equality. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d3cee26297fa162701d8eca4ad8aaf6b6a953a7bd3a749d1d918ebdcebfadad1"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Lie/CompactGroups/Proof/Closed.lean",
+          "at": "line 109"
+        }
+      },
+      "how": "the report says: theorem isCompact_reachable : IsCompact (reachable (𝔨 : Set (Matrix n n ℝ)) : Set (Matrix n n ℝ)) := by"
+    }
+  ],
+  "native": {
+    "id": "lie.compactgroups.proof.closed S0",
+    "label": "section"
+  }
+}

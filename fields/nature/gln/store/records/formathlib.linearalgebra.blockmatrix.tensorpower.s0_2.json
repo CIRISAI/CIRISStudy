@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.blockmatrix.tensorpower.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that tensorPower is multiplicative, (V * W).tensorPower κ = V.tensorPower κ * W.tensorPower κ. It also states that it sends 1 to 1, and that the power over Fin 0 is 1. Each has a proof in the file.",
+  "about": {
+    "what": "instrument",
+    "name": "tensorPower_mul, tensorPower_one, tensorPower_zero"
+  },
+  "when": "gln, formathlib.linearalgebra.blockmatrix.tensorpower, on record 2026-12-29. tensorPower_mul needs DecidableEq κ and Fintype b. tensorPower_one and tensorPower_zero need DecidableEq a. The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cc1d756543affbffe2fad4577f51d8ff99aa426d0a04e1c755a886e2b3bb40b6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/BlockMatrix/TensorPower.lean",
+          "at": "line 19"
+        }
+      },
+      "how": "the report says: (V * W).tensorPower κ = V.tensorPower κ * W.tensorPower κ"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.blockmatrix.tensorpower S0",
+    "label": "section"
+  }
+}

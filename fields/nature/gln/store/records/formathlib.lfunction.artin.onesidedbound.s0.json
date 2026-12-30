@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.artin.onesidedbound.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that a one-sided prime bound for the Galois extension L over Q implies the Riemann Hypothesis for any number field K that embeds in L. It needs 1 < q and (2q)^2 ≤ Q. The report does not say whether the file compiles or was checked.",
+  "about": {
+    "what": "record",
+    "name": "RiemannHypothesis.of_hasOneSidedPrimeBound"
+  },
+  "when": "gln, formathlib.lfunction.artin.onesidedbound, on record 2026-12-29. L is a Galois number field over Q, i : K →+* L, 1 < q, (2 * q) ^ 2 ≤ Q, HasOneSidedPrimeBound L Q q; the file imports ForMathlib.LFunction.Artin.Holomorphy and Mellin.SmoothMean",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "faa1d2d0a92727e864f2a95313e3779e275938bb3fa0f9be54dab01f583b4b3a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Artin/OneSidedBound.lean",
+          "at": "line 104"
+        }
+      },
+      "how": "the report says: (i : K →+* L) {q : ℝ} {Q : ℕ} (hq : 1 < q) (hQ : (2 * q) ^ 2 ≤ Q)\n      (bound : HasOneSidedPrimeBound L Q q) : RiemannHypothesis K := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.artin.onesidedbound S0",
+    "label": "section"
+  }
+}

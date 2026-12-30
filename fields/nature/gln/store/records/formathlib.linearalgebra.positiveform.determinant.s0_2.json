@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.positiveform.determinant.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that if N is positive semidefinite and N ≤ E, then the norm of det N is at most the norm of det E. It also states that a positive definite N and a Hermitian E can be diagonalized at the same time.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.PosSemidef.norm_det_le"
+  },
+  "when": "gln, formathlib.linearalgebra.positiveform.determinant, on record 2026-12-29. Matrices over an RCLike field with a finite index type. The diagonalization lemma needs N positive definite and E Hermitian.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5ecf02acdd844d9464ed59bff5cacaa46497c2481053f429a32de7a6609ec0dd"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/PositiveForm/Determinant.lean",
+          "at": "line 83"
+        }
+      },
+      "how": "the report says: theorem PosSemidef.norm_det_le (hN : N.PosSemidef) (le : N ≤ E) : ‖N.det‖ ≤ ‖E.det‖ := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.positiveform.determinant S0",
+    "label": "section"
+  }
+}

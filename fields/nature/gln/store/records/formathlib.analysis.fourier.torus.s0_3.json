@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.torus.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that the integral of a periodic function over the unit cube does not change under the map t ↦ A t + v. Here A is an invertible integer matrix and v is any real vector.",
+  "about": {
+    "what": "instrument",
+    "name": "TorusFourier.IsPeriodic.integral_comp_mulVec_add"
+  },
+  "when": "gln, formathlib.analysis.fourier.torus, on record 2026-12-29. Needs IsPeriodic F, IsUnit A for an integer matrix A, and DecidableEq ι.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "92de2682fbfa03efb67037b04bb1cf0f0726b66d3452e615bfebb172fa0f7fb8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/Torus.lean",
+          "at": "line 78"
+        }
+      },
+      "how": "the report says: theorem IsPeriodic.integral_comp_mulVec_add [DecidableEq ι] {F : (ι → ℝ) → E}"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.torus S0",
+    "label": "section"
+  }
+}

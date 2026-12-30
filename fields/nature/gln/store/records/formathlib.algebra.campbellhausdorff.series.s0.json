@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.series.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a bound: for x, y in a complete normed algebra over an RCLike field, the norm of exp x * exp y - 1 is at most Real.exp(norm x + norm y) - 1.",
+  "about": {
+    "what": "instrument",
+    "name": "norm_exp_mul_exp_sub_one_le"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.series, on record 2026-12-29. A is a NormedRing with a NormedAlgebra over 𝕜 (RCLike) and is a CompleteSpace. The report gives no build or check output.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "c3de848cb3a13532505b43a505b10f1ef4d189b3a4ca16d1766badd314622d0a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/Series.lean",
+          "at": "line 224"
+        }
+      },
+      "how": "the report says: theorem norm_exp_mul_exp_sub_one_le (𝕜 : Type*) [RCLike 𝕜] [NormedAlgebra 𝕜 A] (x y : A) :\n      ‖exp x * exp y - 1‖ ≤ Real.exp (‖x‖ + ‖y‖) - 1 :="
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.series S0",
+    "label": "section"
+  }
+}

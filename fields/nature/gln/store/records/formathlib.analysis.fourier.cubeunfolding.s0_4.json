@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.cubeunfolding.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that a countable sum of complex functions is integrable when each term is integrable and the integrals of their norms are summable.",
+  "about": {
+    "what": "instrument",
+    "name": "integrable_tsum_of_summable_integral_norm"
+  },
+  "when": "gln, formathlib.analysis.fourier.cubeunfolding, on record 2026-12-29. Needs the index type to be countable, each F i integrable, and the integrals of ‖F i‖ summable.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "54e7df7d60618449f2af4f3e4cdb2212f7082c9274d7ef97b129cf05b1c234a3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/CubeUnfolding.lean",
+          "at": "line 137"
+        }
+      },
+      "how": "the report says: (hF : ∀ i, Integrable (F i) μ) (hs : Summable fun i => ∫ a, ‖F i a‖ ∂μ) :\n      Integrable (fun a => ∑' i, F i a) μ"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.cubeunfolding S0",
+    "label": "section"
+  }
+}

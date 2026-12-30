@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.dedekind.completed.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a bound: if ‖s-1‖ ≤ r and r ≤ 5, then ‖xi(s) - xi(1)‖ ≤ (r+1)r/30 · (‖xi(6)‖ - ‖xi(1)‖).",
+  "about": {
+    "what": "instrument",
+    "name": "norm_dedekindXi_sub_le"
+  },
+  "when": "gln, formathlib.lfunction.dedekind.completed, on record 2026-12-29. Needs ‖s-1‖ ≤ r and r ≤ 5. The proof uses the strip bound ‖E s‖ ≤ (E b).re for Re s in [1-b, b] and b > 1. The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "388305dfea5a57e99f6a5d9b510488817fac6e7e742639b7c1cf5aa656cb7e68"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Dedekind/Completed.lean",
+          "at": "line 105"
+        }
+      },
+      "how": "the report says: ‖dedekindXi F s - dedekindXi F 1‖ ≤\n        (r + 1) * r / 30 * (‖dedekindXi F 6‖ - ‖dedekindXi F 1‖)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.dedekind.completed S0",
+    "label": "section"
+  }
+}

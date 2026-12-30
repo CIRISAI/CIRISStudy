@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.weylintegration.coords.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that conjugation by a unitary matrix preserves the volume measure on Hermitian matrices (hermVolume n), and that hermVolume n is an additive Haar measure.",
+  "about": {
+    "what": "instrument",
+    "name": "measurePreserving_hermConj"
+  },
+  "when": "gln, formathlib.analysis.weylintegration.coords, on record 2026-12-29. U is in the unitary group of Fin n over ℂ. The proof uses det_adCoords_unitary = 1. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "1d480ffbc7c509a38d963c5f4f78d7873b6e2b302af3ab5b2fb92e346a04b4ca"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/WeylIntegration/Coords.lean",
+          "at": "line 183"
+        }
+      },
+      "how": "the report says: theorem measurePreserving_hermConj (U : unitaryGroup (Fin n) ℂ) :\n      MeasurePreserving (hermConj U) (hermVolume n) (hermVolume n) := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.weylintegration.coords S0",
+    "label": "section"
+  }
+}

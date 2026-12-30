@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.arithmetic.exceptionalprimes.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states outsideFewPrimes_lt: for every natural n, OutsideFewPrimes (n * n) holds for the property p > n. The witness is n factorial.",
+  "about": {
+    "what": "instrument",
+    "name": "outsideFewPrimes_lt"
+  },
+  "when": "gln, formathlib.arithmetic.exceptionalprimes, on record 2026-12-29. Lean source. The proof uses Nat.factorial_le_pow and log_le_self. The report doesn't say whether it compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "521c0702c5dfeb0db97f74179a2d840b7d93538e64b91726c3b8f8b0b62cbfb4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Arithmetic/ExceptionalPrimes.lean",
+          "at": "line 13"
+        }
+      },
+      "how": "the report says: theorem outsideFewPrimes_lt (n : ℕ) : OutsideFewPrimes (n * n) (n < ·) := by\n  refine ⟨n.factorial, n.factorial_pos, ?_, fun p prime => ?_⟩"
+    }
+  ],
+  "native": {
+    "id": "formathlib.arithmetic.exceptionalprimes S0",
+    "label": "section"
+  }
+}

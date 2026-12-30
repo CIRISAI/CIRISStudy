@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.positiveform.integralvectors.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that, for positive definite Y, only finitely many integer vectors r have r·Yr ≤ b for any real b. It also states that only finitely many integer matrices e satisfy (ev)·Y(ev) ≤ c(v·Yv) for all v.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.PosDef.finite_setOf_int_dotProduct_mulVec_le / finite_setOf_int_form_mulVec_le"
+  },
+  "when": "gln, formathlib.linearalgebra.positiveform.integralvectors, on record 2026-12-29. Y is a positive definite real matrix. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bb069d37335fa6cfb974fd40950851571de9d89a2c5ce2d90a3865a789c212d2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/PositiveForm/IntegralVectors.lean",
+          "at": "line 24"
+        }
+      },
+      "how": "the report says: theorem PosDef.finite_setOf_int_dotProduct_mulVec_le (hY : Y.PosDef) (b : ℝ) :\n    {r : ι → ℤ | (Int.cast ∘ r) ⬝ᵥ Y *ᵥ (Int.cast ∘ r) ≤ b}.Finite := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.positiveform.integralvectors S0",
+    "label": "section"
+  }
+}

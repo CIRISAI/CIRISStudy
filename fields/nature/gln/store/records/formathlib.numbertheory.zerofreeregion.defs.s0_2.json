@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numbertheory.zerofreeregion.defs.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "IsLFunction is a structure that needs all of these: 1 ≤ Q; δ ≤ 1; E analytic on Re s > θ; ‖E s‖ ≤ (Q(|Im s|+2))^A for θ < Re s ≤ 2; ‖b n‖ ≤ D·Λ(n); and, for Re s > 1, E s = (s-1)^δ · exp of the L-series of b n / log n.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.ZeroFreeRegion.IsLFunction"
+  },
+  "when": "gln, formathlib.numbertheory.zerofreeregion.defs, on record 2026-12-29. δ is a natural number. The growth bound only applies for θ < Re s ≤ 2. The Euler-product identity only applies for Re s > 1.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "b575084030eec447e0f96cd77c61cbac035e00a5b14541d07a077659ae67365f"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberTheory/ZeroFreeRegion/Defs.lean",
+          "at": "line 19"
+        }
+      },
+      "how": "the report says: E s = (s - 1) ^ δ * exp (LSeries (fun n => b n / (Real.log n : ℂ)) s)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numbertheory.zerofreeregion.defs S0",
+    "label": "section"
+  }
+}

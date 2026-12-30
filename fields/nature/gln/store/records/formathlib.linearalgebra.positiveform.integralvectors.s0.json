@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.positiveform.integralvectors.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that for a positive definite real matrix Y there is a constant c > 0 with c ≤ r·Yr for every nonzero integer vector r.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.PosDef.exists_pos_le_dotProduct_intCast"
+  },
+  "when": "gln, formathlib.linearalgebra.positiveform.integralvectors, on record 2026-12-29. Y is a positive definite real square matrix indexed by a finite type. The report is Lean source only. It does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bb069d37335fa6cfb974fd40950851571de9d89a2c5ce2d90a3865a789c212d2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/PositiveForm/IntegralVectors.lean",
+          "at": "line 15"
+        }
+      },
+      "how": "the report says: theorem PosDef.exists_pos_le_dotProduct_intCast (hY : Y.PosDef) :\n    ∃ c > (0 : ℝ), ∀ r : ι → ℤ, r ≠ 0 → c ≤ (Int.cast ∘ r) ⬝ᵥ Y *ᵥ (Int.cast ∘ r) := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.positiveform.integralvectors S0",
+    "label": "section"
+  }
+}

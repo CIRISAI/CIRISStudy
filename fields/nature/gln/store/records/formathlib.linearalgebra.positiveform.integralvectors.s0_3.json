@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.positiveform.integralvectors.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines gramCols Q P = Pᵀ Q P, with P an integer matrix cast to the reals. It states that gramCols Q 1 = Q and that gramCols is compatible with products. It also states that gramCols keeps Q positive definite and keeps det Y unchanged when P is in GL over ℤ.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.gramCols"
+  },
+  "when": "gln, formathlib.linearalgebra.positiveform.integralvectors, on record 2026-12-29. P is in GL ι ℤ for the positive-definite and determinant results, and ι needs DecidableEq. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "bb069d37335fa6cfb974fd40950851571de9d89a2c5ce2d90a3865a789c212d2"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/PositiveForm/IntegralVectors.lean",
+          "at": "line 61"
+        }
+      },
+      "how": "the report says: theorem det_gramCols [DecidableEq ι] (Y : Matrix ι ι ℝ) (U : GL ι ℤ) :\n    (Y.gramCols U.val).det = Y.det := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.positiveform.integralvectors S0",
+    "label": "section"
+  }
+}

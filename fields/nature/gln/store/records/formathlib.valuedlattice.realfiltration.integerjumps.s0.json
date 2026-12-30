@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.valuedlattice.realfiltration.integerjumps.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that every finite real filtration bounded by R can be replaced by one with integer jumps and the same bound R, with steps taken from the original, Lovasz value at least as large, and distance at most the square root of mass L.",
+  "about": {
+    "what": "instrument",
+    "name": "IsFinite.exists_hasIntegerJumps_lovasz_le"
+  },
+  "when": "gln, formathlib.valuedlattice.realfiltration.integerjumps, on record 2026-12-29. Requires x.IsFinite and x.IsBounded R, for any χ : L → ℝ, in a CompleteMetricLattice L. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a2177e545019a04f4891020e0c8eb50dd71cde5e8a7e9d38c4aab1735e00cad3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/ValuedLattice/RealFiltration/IntegerJumps.lean",
+          "at": "line 50"
+        }
+      },
+      "how": "the report says: ∃ z : RealFiltration L, z.HasIntegerJumps R ∧ z.StepsIn (range x.step) ∧\n        lovasz χ x ≤ lovasz χ z ∧ dist x z ≤ √(mass L)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.valuedlattice.realfiltration.integerjumps S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "numbertheory.classfieldtheory.reciprocity.cyclic.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states exists_prime_div_pow_mem_normGroup_pair. Take a generator σ of Gal(L/K) and two primes v₁, v₂ that do not divide m. Then there is a prime b, not dividing m, whose Artin symbol is σ. For v in {v₁, v₂} and any d with artinMap L (ofPrime v) = σ^d, ofPrime v / ofPrime b^d lies in normGroup L m. The prime b depends on the pair.",
+  "about": {
+    "what": "instrument",
+    "name": "ClassFieldTheory.exists_prime_div_pow_mem_normGroup_pair"
+  },
+  "when": "gln, numbertheory.classfieldtheory.reciprocity.cyclic, on record 2026-12-29. Needs IsAbelianGalois K L, a generator σ of Gal(L/K), m ≠ ⊥, UnramifiedOutside L m, and v₁, v₂ not dividing m. The proof uses artin_lemma and CyclotomicField k L. In ker_artinMap_inf_le_normGroup the lemma is called again for each v (with b₀ and v), so a new b is found each time.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "9e843accc7c56ed838840505e996db702c0ba8d0938f68d19521ba0e33188ff3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberTheory/ClassFieldTheory/Reciprocity/Cyclic.lean",
+          "at": "line 189"
+        }
+      },
+      "how": "the report says: ∃ b : NonzeroPrime K, ¬ b.asIdeal ∣ m ∧ artinMap L (ofPrime b) = σ ∧ ∀ v ∈ ({v₁, v₂} : Set (NonzeroPrime K)), ∀ d : ℕ,"
+    }
+  ],
+  "native": {
+    "id": "numbertheory.classfieldtheory.reciprocity.cyclic S0",
+    "label": "section"
+  }
+}

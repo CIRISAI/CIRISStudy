@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.rightbracket.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem rightBracket_cons: for a nonempty list l, rightBracket (c :: l) equals the bracket of c with rightBracket l. The proof splits on whether l is empty.",
+  "about": {
+    "what": "instrument",
+    "name": "rightBracket_cons"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.rightbracket, on record 2026-12-29. Any type L with Zero and Bracket L L. The list l must be nonempty. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cdae265d54b508feb99d45523cab5083f27df7538c0053961134cf1b641595a6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/RightBracket.lean",
+          "at": "line 9"
+        }
+      },
+      "how": "the report says: theorem rightBracket_cons {L : Type*} [Zero L] [Bracket L L] (c : L) {l : List L}\n    (hl : l ≠ []) : rightBracket (c :: l) = ⁅c, rightBracket l⁆ := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.rightbracket S0",
+    "label": "section"
+  }
+}

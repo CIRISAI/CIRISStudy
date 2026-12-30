@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.hecke.gammafactor.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file rewrites the Dedekind gamma factor as exp(s log √|discr K|) times Gammaℝ s to the number of infinite places times Gammaℝ (s+1) to the number of complex places. It also states that the inverse of the factor is entire and that the factor is 0 at s = 0.",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.dedekindGammaFactor_eq"
+  },
+  "when": "gln, formathlib.lfunction.hecke.gammafactor, on record 2026-12-29. K is a number field.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8f8d9977e61663f630cc337a0c03b21e2f2c533ed3948714a447d9db47608d91"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Hecke/GammaFactor.lean",
+          "at": "line 23"
+        }
+      },
+      "how": "the report says: dedekindGammaFactor K s = exp (s * Real.log √|(discr K : ℝ)|) *"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.hecke.gammafactor S0",
+    "label": "section"
+  }
+}

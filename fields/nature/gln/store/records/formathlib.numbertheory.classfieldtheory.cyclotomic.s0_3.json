@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numbertheory.classfieldtheory.cyclotomic.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that if k is coprime to the discriminant of K, then k.totient ≤ [L:K] for a primitive k-th root of unity in L. It also states that every power ζ^j with j coprime to k is the image of ζ under some Galois automorphism.",
+  "about": {
+    "what": "instrument",
+    "name": "totient_le_finrank and exists_gal_apply_eq_pow_of_coprime_discr"
+  },
+  "when": "gln, formathlib.numbertheory.classfieldtheory.cyclotomic, on record 2026-12-29. Assumes hk : IsCoprime (k : ℤ) (discr K) and hζ : IsPrimitiveRoot ζ k. The second theorem also assumes IsCyclotomicExtension {k} K L. The first theorem sets backward.isDefEq.respectTransparency to false.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "8271a82c7e7d7b45f8551992f7ee9cf0215dbee91193c8c33b933c4d0873ccea"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberTheory/ClassFieldTheory/Cyclotomic.lean",
+          "at": "line 56"
+        }
+      },
+      "how": "the report says: theorem totient_le_finrank (k : ℕ) [NeZero k] (hk : IsCoprime (k : ℤ) (discr K))"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numbertheory.classfieldtheory.cyclotomic S0",
+    "label": "section"
+  }
+}

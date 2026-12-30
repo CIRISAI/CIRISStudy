@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.gaussiansum.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states Matrix.integral_comp_mulVec. For a real matrix P with nonzero determinant and a continuous f, the integral of f(P *ᵥ u) equals |det P⁻¹| times the integral of f.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.integral_comp_mulVec"
+  },
+  "when": "gln, formathlib.analysis.fourier.gaussiansum, on record 2026-12-29. ι is a Fintype with DecidableEq. 𝕜 is RCLike. f is continuous.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "2b0fdc770ea370a2f81e7bc6928a40086ed5b55ba45201e491249ea0c21dd731"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/GaussianSum.lean",
+          "at": "line 37"
+        }
+      },
+      "how": "the report says: (det_ne : P.det ≠ 0)\n      {f : (ι → ℝ) → 𝕜} (hf : Continuous f) : ∫ u, f (P *ᵥ u) = |P.det⁻¹| • ∫ v, f v"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.gaussiansum S0",
+    "label": "section"
+  }
+}

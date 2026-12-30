@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.diraclemmas.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines MeasureTheory.Measure.dirac_real_apply, which says (dirac a).real s = s.indicator 1 a. It needs MeasurableSingletonClass α and is only defined if a lemma with that name is not already present.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/DiracLemmas.lean"
+  },
+  "when": "gln, formathlib.diraclemmas, on record 2026-12-29. Requires [MeasurableSingletonClass α]. Defined only when the name is missing from the environment.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "59a061f82482b32b7460998b59fb2494e27cbc17c2034e6ed4d00fb643280b20"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/DiracLemmas.lean",
+          "at": "line 28"
+        }
+      },
+      "how": "the report says: @[simp] theorem MeasureTheory.Measure.dirac_real_apply [MeasurableSingletonClass α] (a : α)\n        (s : Set α) : (dirac a).real s = s.indicator 1 a :="
+    }
+  ],
+  "native": {
+    "id": "formathlib.diraclemmas S0",
+    "label": "section"
+  }
+}

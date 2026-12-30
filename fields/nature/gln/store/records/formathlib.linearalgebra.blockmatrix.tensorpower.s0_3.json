@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.blockmatrix.tensorpower.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that some matrix A satisfies A * Aᵀ = 1, has an injective mulVec, and for every g has g.tensorPower (Fin (r+1)) = Aᵀ * (g ⊗ₖ g.tensorPower (Fin r)) * A. A is built from Fin.consEquiv.",
+  "about": {
+    "what": "instrument",
+    "name": "exists_tensorPower_succ_eq_conj_kronecker"
+  },
+  "when": "gln, formathlib.linearalgebra.blockmatrix.tensorpower, on record 2026-12-29. a is a Fintype with DecidableEq, and r is any natural number. The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "cc1d756543affbffe2fad4577f51d8ff99aa426d0a04e1c755a886e2b3bb40b6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/BlockMatrix/TensorPower.lean",
+          "at": "line 37"
+        }
+      },
+      "how": "the report says: ∀ g : Matrix a a R, g.tensorPower (Fin (r + 1)) = Aᵀ * (g ⊗ₖ g.tensorPower (Fin r)) * A"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.blockmatrix.tensorpower S0",
+    "label": "section"
+  }
+}

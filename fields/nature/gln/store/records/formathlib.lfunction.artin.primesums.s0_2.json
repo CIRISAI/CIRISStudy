@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.artin.primesums.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that the sum of normalizedLogNorm over primes above residue characteristics in [Q, B] is at most B^2. The proof bounds it by log(B!).",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.sum_weight_primesAbove_le_sq"
+  },
+  "when": "gln, formathlib.lfunction.artin.primesums, on record 2026-12-29. Any natural numbers Q and B, any number field L. The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "10a301bf6d46f71a64d5359f4cd2461348c82c88f6a924243bb2adb920620af6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Artin/PrimeSums.lean",
+          "at": "line 30"
+        }
+      },
+      "how": "the report says: ∑ 𝔭 ∈ primesAbove L (Finset.Icc Q B), 𝔭.normalizedLogNorm ≤ B ^ 2"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.artin.primesums S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.bounds.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a truncation bound. The error after N Dynkin terms is at most ((‖x‖+‖y‖)/ρ)^N * -log(2 - exp ρ). As a special case, bch minus the second-order part x + y + ½[x,y] is at most 9(‖x‖+‖y‖)^3.",
+  "about": {
+    "what": "instrument",
+    "name": "norm_bch_sub_sum_le / norm_bch_sub_second_order_le"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.bounds, on record 2026-12-29. 0 < ρ < log 2 and ‖x‖+‖y‖ ≤ ρ. The second-order bound needs ‖x‖+‖y‖ ≤ 1/2.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "af9d8265f5d78c8faf2fb9220dfe09b3367074bd9fc87016cff84cbcada50b31"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/Bounds.lean",
+          "at": "line 150"
+        }
+      },
+      "how": "the report says: theorem norm_bch_sub_second_order_le {x y : A} (h : ‖x‖ + ‖y‖ ≤ 1 / 2) :\n      ‖bch 𝕜 x y - (x + y + (1 / 2 : 𝕜) • ⁅x, y⁆)‖ ≤ 9 * (‖x‖ + ‖y‖) ^ 3 := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.bounds S0",
+    "label": "section"
+  }
+}

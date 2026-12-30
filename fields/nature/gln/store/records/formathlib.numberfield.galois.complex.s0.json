@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numberfield.galois.complex.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states and proves that for any ring automorphism g of ℂ and any number field k inside ℂ, some positive power of g fixes every element of k.",
+  "about": {
+    "what": "instrument",
+    "name": "RingEquiv.exists_pow_apply_eq in ForMathlib/NumberField/Galois/Complex.lean"
+  },
+  "when": "gln, formathlib.numberfield.galois.complex, on record 2026-12-29. k is an IntermediateField ℚ ℂ with a NumberField instance. The report is the Lean source, with no build or check output.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f20f6fffb81df1328774eb43fc8c697d1428729e3b8d79f161b2d03e8c44dd41"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberField/Galois/Complex.lean",
+          "at": "line 11"
+        }
+      },
+      "how": "the report says: theorem RingEquiv.exists_pow_apply_eq (g : ℂ ≃+* ℂ) (k : IntermediateField ℚ ℂ) [NumberField k] :\n      ∃ n : ℕ, 0 < n ∧ ∀ a ∈ k, (g ^ n) a = a := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numberfield.galois.complex S0",
+    "label": "section"
+  }
+}

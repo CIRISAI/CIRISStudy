@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.dexp.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that the derivative of exp at x, applied to h, equals the integral over s from 0 to 1 of exp(s•x) * h * exp((1-s)•x).",
+  "about": {
+    "what": "instrument",
+    "name": "fderiv_exp_eq_integral in DExp.lean"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.dexp, on record 2026-12-29. Holds for a complete normed algebra A over an RCLike field 𝕜, with a real normed space structure and IsScalarTower ℝ 𝕜 A.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "611b472eab7f9748138a281024b18bf44c6becf3a3851ff965f5e9392ec4de5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/DExp.lean",
+          "at": "line 185"
+        }
+      },
+      "how": "the report says: fderiv 𝕜 exp x h = ∫ s in (0 : ℝ)..1, exp (s • x) * h * exp ((1 - s) • x)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.dexp S0",
+    "label": "section"
+  }
+}

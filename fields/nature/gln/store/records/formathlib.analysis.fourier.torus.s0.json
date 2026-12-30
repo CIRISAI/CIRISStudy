@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.torus.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a Parseval-type theorem. For a summable coefficient family c on ι → ℤ, the integral over the unit cube [0,1]^ι of the squared norm of the series ∑' n, c n · 𝐞(∑ i, n i · t i) equals ∑' n, ‖c n‖^2.",
+  "about": {
+    "what": "instrument",
+    "name": "TorusFourier.integral_norm_tsum_sq"
+  },
+  "when": "gln, formathlib.analysis.fourier.torus, on record 2026-12-29. Needs Summable c and a finite index type ι. The report is the Lean source only. It does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "92de2682fbfa03efb67037b04bb1cf0f0726b66d3452e615bfebb172fa0f7fb8"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/Torus.lean",
+          "at": "line 161"
+        }
+      },
+      "how": "the report says: theorem integral_norm_tsum_sq {c : (ι → ℤ) → ℂ} (hc : Summable c) :"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.torus S0",
+    "label": "section"
+  }
+}

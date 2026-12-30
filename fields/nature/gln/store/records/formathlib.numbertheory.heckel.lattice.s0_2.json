@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.numbertheory.heckel.lattice.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The proof reduces to the case of the standard lattice Z^ι, which it handles with two private lemmas. The first bounds Fourier transforms: ‖ξ‖^N·|F̂(ξ)| ≤ C for F that are C^N with compact support. The second, exists_pi_sum_le, combines this with Poisson summation (tsum_eq_tsum_fourier_pi) to give an O(1/t) error.",
+  "about": {
+    "what": "instrument",
+    "name": "exists_fourier_decay and exists_pi_sum_le in Lattice.lean"
+  },
+  "when": "gln, formathlib.numbertheory.heckel.lattice, on record 2026-12-29. ι must be a Fintype and F must be ContDiff of order card ι + 1 with compact support. The proof uses ForMathlib.NumberTheory.HeckeCharacters.Poisson.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "46bfe061d0e7434af9e88467b14c29c73bcbf151803ccd51134167f862850faf"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/NumberTheory/HeckeL/Lattice.lean",
+          "at": "line 107"
+        }
+      },
+      "how": "the report says: have hP := tsum_eq_tsum_fourier_pi hG (b := (n + 1 : ℕ)) (by simp [n]) hC hcs a"
+    }
+  ],
+  "native": {
+    "id": "formathlib.numbertheory.heckel.lattice S0",
+    "label": "section"
+  }
+}

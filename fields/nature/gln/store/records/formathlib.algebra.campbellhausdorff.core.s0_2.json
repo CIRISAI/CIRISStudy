@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.campbellhausdorff.core.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The proof splits on m. The m = 0 case is closed by simp. The m+1 case cancels the nonzero factor (m+1) from the private lemma succ_smul_logTerm. That lemma compares derivatives of the log series near t = 0, using a radius r = log 2 / (2(‖x‖+‖y‖)+1).",
+  "about": {
+    "what": "instrument",
+    "name": "succ_smul_logTerm"
+  },
+  "when": "gln, formathlib.algebra.campbellhausdorff.core, on record 2026-12-29. The derivative identity is used where ‖t‖ < r and 2‖Z t‖ < log 2.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "81d5c423b162bcb691dc7613ec8989f1f6972721026aa34f45756c35eacf0058"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/CampbellHausdorff/Core.lean",
+          "at": "line 110"
+        }
+      },
+      "how": "the report says: set r := Real.log 2 / (2 * s + 1) with hr"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.campbellhausdorff.core S0",
+    "label": "section"
+  }
+}

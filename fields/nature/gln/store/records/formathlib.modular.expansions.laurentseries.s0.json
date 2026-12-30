@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.modular.expansions.laurentseries.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem that, in characteristic p with p prime, the n-th coefficient of a Laurent series raised to the p-th power is the (n/p)-th coefficient raised to the p-th power when p divides n, and 0 otherwise.",
+  "about": {
+    "what": "instrument",
+    "name": "LaurentSeries.coeff_pow_char"
+  },
+  "when": "gln, formathlib.modular.expansions.laurentseries, on record 2026-12-29. R is a commutative ring with CharP R p and p prime. The report holds only Lean source with proofs and does not say if it was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a86c665fcc91c31f885736e88ce101a012bbbce5aea1ed0eddc3e183ae0cddfd"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Modular/Expansions/LaurentSeries.lean",
+          "at": "line 74"
+        }
+      },
+      "how": "the report says: (φ ^ p).coeff n = if (p : ℤ) ∣ n then φ.coeff (n / p) ^ p else 0"
+    }
+  ],
+  "native": {
+    "id": "formathlib.modular.expansions.laurentseries S0",
+    "label": "section"
+  }
+}

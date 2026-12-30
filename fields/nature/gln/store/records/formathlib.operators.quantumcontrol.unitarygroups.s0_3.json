@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.operators.quantumcontrol.unitarygroups.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that every unitary matrix U equals exp(-I • K) for some Hermitian K, and that K has trace 0 when det U = 1.",
+  "about": {
+    "what": "instrument",
+    "name": "exists_exp_eq"
+  },
+  "when": "gln, formathlib.operators.quantumcontrol.unitarygroups, on record 2026-12-29. Complex matrices indexed by Fin n. The proof uses WeylIntegration.exists_conj_diagU. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "118f0c87f2c78be20e06f357912e555fc609f2fda194f308da92bbe07d413601"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Operators/QuantumControl/UnitaryGroups.lean",
+          "at": "line 82"
+        }
+      },
+      "how": "the report says: ∃ K : Matrix _ _ ℂ, K.IsHermitian ∧ (U.det = 1 → K.trace = 0) ∧ exp (-I • K) = U"
+    }
+  ],
+  "native": {
+    "id": "formathlib.operators.quantumcontrol.unitarygroups S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.primeerror.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that, if a = O(Λ), the L-series of a restricted to Q-smooth numbers is summable at every s with Re s > 0.",
+  "about": {
+    "what": "instrument",
+    "name": "LSeries.summable_indicator_smoothNumbers"
+  },
+  "when": "gln, formathlib.lfunction.primeerror, on record 2026-12-29. Needs ha : a =O[⊤] Λ and 0 < s.re. Whether it compiles is not reported.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "16f067e6f39e37fd31ed3d0738f3e8eb47e16a3bca047555a3e3e65a476d7144"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/PrimeError.lean",
+          "at": "line 42"
+        }
+      },
+      "how": "the report says: theorem summable_indicator_smoothNumbers {s : ℂ} (hs : 0 < s.re) :\n      LSeriesSummable (Q.smoothNumbers.indicator a) s"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.primeerror S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.algebra.staralgebras.matrices.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem: if X is a complex Hermitian matrix, Uᴴ * U = 1, and X = U * diagonal x * Uᴴ with x real, then for any f : ℝ → ℝ the sum of f over the eigenvalues of X equals the sum of f over the entries of x.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.StarAlgebras.sum_eigenvalues_eq"
+  },
+  "when": "gln, formathlib.algebra.staralgebras.matrices, on record 2026-12-29. Square complex matrices over a finite index type with decidable equality. X must be Hermitian, Uᴴ * U = 1, and X = U * diagonal x * Uᴴ. The report has no build or check output, so it does not say whether the proof compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "f8e244306e284780c8d775ed1288b5ac5bec16674472583c09c24ac9e76b8304"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Algebra/StarAlgebras/Matrices.lean",
+          "at": "line 26"
+        }
+      },
+      "how": "the report says: (hU : Uᴴ * U = 1) {x : n → ℝ} (h : X = U * diagonal (fun i => (x i : ℂ)) * Uᴴ) (f : ℝ → ℝ) :"
+    }
+  ],
+  "native": {
+    "id": "formathlib.algebra.staralgebras.matrices S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.mellinexp.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that for Re z > 0 and b > 0, the integral of cexp(z*u) * exp(-b*exp(2u)) over ℝ equals 1/2 * b^(-z/2) * Gamma(z/2). It also states that this integrand is integrable.",
+  "about": {
+    "what": "instrument",
+    "name": "integral_gammaIntegrand"
+  },
+  "when": "gln, formathlib.analysis.fourier.mellinexp, on record 2026-12-29. Requires 0 < z.re and 0 < b. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a22c043f585d2334370c9d4bf08367981804fd29f2f49a2f087f3f4775980b83"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/MellinExp.lean",
+          "at": "line 62"
+        }
+      },
+      "how": "the report says: ∫ u, gammaIntegrand z b u = 1 / 2 * ((b : ℂ) ^ (-(z / 2)) * Gamma (z / 2))"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.mellinexp S0",
+    "label": "section"
+  }
+}

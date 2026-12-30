@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.poisson.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that the Fourier transform of the Gaussian exp(-π|xM|²) at y equals |det M⁻¹| times exp(-π|yM'|²), where M * M'ᵀ = 1.",
+  "about": {
+    "what": "instrument",
+    "name": "Real.integral_fourierChar_mul_standardGaussian"
+  },
+  "when": "gln, formathlib.analysis.fourier.poisson, on record 2026-12-29. Needs DecidableEq ι and the hypothesis M * M'ᵀ = 1. The report does not say whether the proof was checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d03a57c684c1d7d5e6ccf0799bccc403cfe221a54b5fdb623827fdada29f4e9b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/Poisson.lean",
+          "at": "line 48"
+        }
+      },
+      "how": "the report says: ∫ x, 𝐞 (-∑ i, y i * x i) * (G (x ᵥ* M) : ℂ) = |M.det⁻¹| * G (y ᵥ* M')"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.poisson S0",
+    "label": "section"
+  }
+}

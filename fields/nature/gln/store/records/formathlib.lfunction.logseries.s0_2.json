@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.logseries.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem poleOrder_le_of_eq_at_primes. If a and b are O of Λ and agree at all large primes, f = (s-1)^k ofLogDeriv a and g = (s-1)^l ofLogDeriv b for Re s > 1, f and g are entire and f 1 ≠ 0, then k ≤ l.",
+  "about": {
+    "what": "instrument",
+    "name": "poleOrder_le_of_eq_at_primes"
+  },
+  "when": "gln, formathlib.lfunction.logseries, on record 2026-12-29. Differentiability of f and g over ℂ is required. The report does not say whether this was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "9c11818fd13490f9d76104dd3d4535ffc14def39ec22ed7e925badbf252eec5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/LogSeries.lean",
+          "at": "line 67"
+        }
+      },
+      "how": "the report says: (g_eq : ∀ s : ℂ, 1 < s.re → g s = (s - 1) ^ l * ofLogDeriv b s) (ne : f 1 ≠ 0)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.logseries S0",
+    "label": "section"
+  }
+}

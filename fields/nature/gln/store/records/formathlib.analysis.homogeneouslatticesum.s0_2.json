@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.homogeneouslatticesum.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file also states that the integral of F outside the unit ball, times (1 - 2^(n - n*s)), equals the integral of F over the dyadic shell 1 ≤ ‖x‖ < 2, for s in (1,2).",
+  "about": {
+    "what": "instrument",
+    "name": "IsHomogeneousFamily.mul_integral_eq_setIntegral"
+  },
+  "when": "gln, formathlib.analysis.homogeneouslatticesum, on record 2026-12-29. finrank V = n with n > 0, and F is a homogeneous family. The report does not say whether this was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "494ac7c822923958599ae7572dde124437ca3e100b8e37748a9d199f5cb92b7b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/HomogeneousLatticeSum.lean",
+          "at": "line 166"
+        }
+      },
+      "how": "the report says: (1 - (2 : ℝ) ^ ((n : ℝ) - n * s)) * ∫ x, outsideUnitBall F s x ∂μ = ∫ x in dyadicShell, F s x ∂μ"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.homogeneouslatticesum S0",
+    "label": "section"
+  }
+}

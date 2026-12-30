@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.calculus.expconjugation.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a theorem exp_mul_sub_flip, with a proof attached. It says that the exponential of the operator (left multiplication by a minus right multiplication by a), applied to x, equals exp(a) * x * exp(-a).",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Calculus/ExpConjugation.lean"
+  },
+  "when": "gln, formathlib.calculus.expconjugation, on record 2026-12-29. A is a complete normed ring that is a normed algebra over the reals. The report does not say whether the file was compiled or the proof checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "26a9cc65b9a1bd92634b18ecb204a552efff3584a18293a0913925b3ee7bf141"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Calculus/ExpConjugation.lean",
+          "at": "line 13"
+        }
+      },
+      "how": "the report says: NormedSpace.exp (ContinuousLinearMap.mul ℝ A a - (ContinuousLinearMap.mul ℝ A).flip a) x =\n        NormedSpace.exp a * x * NormedSpace.exp (-a)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.calculus.expconjugation S0",
+    "label": "section"
+  }
+}

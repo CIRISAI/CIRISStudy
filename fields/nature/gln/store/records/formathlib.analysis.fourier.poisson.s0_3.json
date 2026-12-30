@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.poisson.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that the shifted lattice Gaussian sum S over xM, and the dual sum R over nM', exist and satisfy |(|det M| · S − 1)| ≤ R − 1.",
+  "about": {
+    "what": "instrument",
+    "name": "Real.exists_hasSum_standardGaussian"
+  },
+  "when": "gln, formathlib.analysis.fourier.poisson, on record 2026-12-29. For any shift a, with M * M'ᵀ = 1. It is proved by applying poisson_summation. The report does not say whether the file compiles.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "d03a57c684c1d7d5e6ccf0799bccc403cfe221a54b5fdb623827fdada29f4e9b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/Poisson.lean",
+          "at": "line 87"
+        }
+      },
+      "how": "the report says: HasSum (fun n : ι → ℤ ↦ G ((fun i ↦ n i) ᵥ* M')) R ∧ |(|M.det| * S - 1)| ≤ R - 1"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.poisson S0",
+    "label": "section"
+  }
+}

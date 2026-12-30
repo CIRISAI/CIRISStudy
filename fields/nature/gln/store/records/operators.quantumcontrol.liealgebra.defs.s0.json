@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "operators.quantumcontrol.liealgebra.defs.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines lieAlgebraOf for a submonoid G of a topological real algebra A. It is the set of X such that exp(t • X) is in G for every real t.",
+  "about": {
+    "what": "instrument",
+    "name": "Science.QuantumControl.lieAlgebraOf"
+  },
+  "when": "gln, operators.quantumcontrol.liealgebra.defs, on record 2026-12-29. A is a Ring with Algebra ℝ A, TopologicalSpace A and IsTopologicalRing A. exp is NormedSpace.exp from Mathlib. The report gives no proofs or properties of the set.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "ce6d2ac79fbdd1062769073e826ff389a1d2b729caefe7253e8c10bca69e1fb4"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Operators/QuantumControl/LieAlgebra/Defs.lean",
+          "at": "line 9"
+        }
+      },
+      "how": "the report says: def lieAlgebraOf (G : Submonoid A) : Set A := {X | ∀ t : ℝ, exp (t • X) ∈ G}"
+    }
+  ],
+  "native": {
+    "id": "operators.quantumcontrol.liealgebra.defs S0",
+    "label": "section"
+  }
+}

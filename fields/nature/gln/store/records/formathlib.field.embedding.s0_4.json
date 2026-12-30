@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.field.embedding.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines UniversalDomain K as the algebraic closure of the fraction field of polynomials over K in countably many variables, indexed by ℕ.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/Field/Embedding.lean"
+  },
+  "when": "gln, formathlib.field.embedding, on record 2026-12-29. no other condition is given",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "28c8e24c4e440930e5ccb9cb8200251416894219722ac72a0521e28386f45b38"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Field/Embedding.lean",
+          "at": "line 71"
+        }
+      },
+      "how": "the report says: abbrev UniversalDomain (K : Type u) [Field K] : Type u :=\n  AlgebraicClosure (FractionRing (MvPolynomial ℕ K))"
+    }
+  ],
+  "native": {
+    "id": "formathlib.field.embedding S0",
+    "label": "section"
+  }
+}

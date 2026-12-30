@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.positiveform.determinant.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that for a positive semidefinite N, re det N ≤ exp(re trace N − card n). It also states that if 1 ≤ N, then N is at most the scalar matrix ‖det N‖.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.PosSemidef.re_det_le_exp_trace_sub_card"
+  },
+  "when": "gln, formathlib.linearalgebra.positiveform.determinant, on record 2026-12-29. Matrices over an RCLike field with a finite index type.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5ecf02acdd844d9464ed59bff5cacaa46497c2481053f429a32de7a6609ec0dd"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/PositiveForm/Determinant.lean",
+          "at": "line 30"
+        }
+      },
+      "how": "the report says: re N.det ≤ Real.exp (re N.trace - Fintype.card n) :="
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.positiveform.determinant S0",
+    "label": "section"
+  }
+}

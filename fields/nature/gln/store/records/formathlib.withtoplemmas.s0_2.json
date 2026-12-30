@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.withtoplemmas.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file declares a local command `if_missing`. It uses it to add the @[simp] theorem WithTop.le_coe_top only when the environment does not already contain that name.",
+  "about": {
+    "what": "instrument",
+    "name": "ForMathlib/WithTopLemmas.lean if_missing WithTop.le_coe_top"
+  },
+  "when": "gln, formathlib.withtoplemmas, on record 2026-12-29. The theorem is added only if WithTop.le_coe_top is absent from the environment. The report does not say whether Mathlib already has it.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "700ba02bc755140e3b7343e47c98ea360f2c22e5edb26ccfd3e3419eeb588988"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/WithTopLemmas.lean",
+          "at": "line 9"
+        }
+      },
+      "how": "the report says: unless (← getEnv).contains name.getId do elabCommand command"
+    }
+  ],
+  "native": {
+    "id": "formathlib.withtoplemmas S0",
+    "label": "section"
+  }
+}

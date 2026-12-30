@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.linearalgebra.positiveform.basic.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that a positive definite real matrix A stays positive definite on a neighbourhood of A, for every nearby matrix that is Hermitian. It also states that positive definiteness carries over along a preconnected set where A is continuous, Hermitian and invertible.",
+  "about": {
+    "what": "instrument",
+    "name": "Matrix.PosDef.eventually_posDef / PosDef.of_isPreconnected"
+  },
+  "when": "gln, formathlib.linearalgebra.positiveform.basic, on record 2026-12-29. Real matrices. Nearby matrices B must be Hermitian. For the connectedness theorem, A must be continuous, and A z must be Hermitian and a unit at every z in C. The report does not say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "634099ea8cf73098c4d95404036088b7d32d195b0d023bde81e902731e925e2e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LinearAlgebra/PositiveForm/Basic.lean",
+          "at": "line 150"
+        }
+      },
+      "how": "the report says: theorem PosDef.eventually_posDef {A : Matrix n n ℝ} (hA : A.PosDef) :\n    ∀ᶠ B in 𝓝 A, B.IsHermitian → B.PosDef := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.linearalgebra.positiveform.basic S0",
+    "label": "section"
+  }
+}

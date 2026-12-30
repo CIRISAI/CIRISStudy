@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.dedekind.vonmangoldtfunction.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file defines vonMangoldt F n for a number field F as the sum of logNorm v over pairs (v, j) of a height-one prime v of the ring of integers and a positive j with absNorm(v)^j = n.",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.vonMangoldt"
+  },
+  "when": "gln, formathlib.lfunction.dedekind.vonmangoldtfunction, on record 2026-12-29. F is a number field; the set of such pairs is shown finite by finite_setOf_absNorm_pow_eq.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "99984a2923b528142a9f5c0eaae6b8659ba82959e3b9ff2cd7a491f661a2cc4b"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Dedekind/VonMangoldtFunction.lean",
+          "at": "line 55"
+        }
+      },
+      "how": "the report says: noncomputable def vonMangoldt (n : ℕ) : ℝ := ∑ x ∈ primePowersOfNorm F n, x.1.logNorm"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.dedekind.vonmangoldtfunction S0",
+    "label": "section"
+  }
+}

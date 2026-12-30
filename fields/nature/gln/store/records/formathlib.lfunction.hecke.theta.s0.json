@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.hecke.theta.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a functional-equation-type identity for the theta function on the Arakelov class group: ‖theta 1 (canonical K - D)‖ + 1 = exp(logCovolume D) * (‖theta 1 D‖ + 1).",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.ArakelovClassGroup.norm_theta_canonical_sub"
+  },
+  "when": "gln, formathlib.lfunction.hecke.theta, on record 2026-12-29. K is a number field; theta is built with coefficient function 1. The proof uses Poisson summation via poisson_summation_gaussian_coset_le.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "5cbabab59b4710f1a672c17c1058e929c7e82259e62745081a5288ceb0df4c6e"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Hecke/Theta.lean",
+          "at": "line 94"
+        }
+      },
+      "how": "the report says: theorem norm_theta_canonical_sub :\n      ‖theta 1 (canonical K - D)‖ + 1 = Real.exp D.logCovolume * (‖theta 1 D‖ + 1) := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.hecke.theta S0",
+    "label": "section"
+  }
+}

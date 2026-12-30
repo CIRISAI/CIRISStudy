@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.dedekind.zeros.s0_4",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "Assuming RiemannHypothesis F, the file states a bound on the k-th derivative of logDeriv(entireZeta F) at 2: at most (k+1)! times 16 log(10|discr F|^2), divided by (5/4)^k.",
+  "about": {
+    "what": "instrument",
+    "name": "RiemannHypothesis.norm_iteratedDeriv_logDeriv_entireZeta_le"
+  },
+  "when": "gln, formathlib.lfunction.dedekind.zeros, on record 2026-12-29. This needs RiemannHypothesis F as a hypothesis. It holds for every natural number k, at the point 2.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "181d48a073e48ac235b7cb83b395b53fad053008e49c470f28034de3ffd53918"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Dedekind/Zeros.lean",
+          "at": "line 164"
+        }
+      },
+      "how": "the report says: ‖iteratedDeriv k (logDeriv (entireZeta F)) 2‖ ≤\n      (k + 1).factorial * (16 * Real.log (10 * |(discr F : ℝ)| ^ 2)) / (5 / 4) ^ k := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.dedekind.zeros S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.artin.primesums.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that in a Galois extension L of ℚ, every height-one prime has a Galois element acting as the power of its residue characteristic (a Frobenius).",
+  "about": {
+    "what": "instrument",
+    "name": "NumberField.exists_actsAsPow_residueChar"
+  },
+  "when": "gln, formathlib.lfunction.artin.primesums, on record 2026-12-29. Needs IsGalois ℚ L. The report doesn't say whether the file was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "10a301bf6d46f71a64d5359f4cd2461348c82c88f6a924243bb2adb920620af6"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/Artin/PrimeSums.lean",
+          "at": "line 39"
+        }
+      },
+      "how": "the report says: theorem exists_actsAsPow_residueChar [IsGalois ℚ L] (𝔭 : HeightOneSpectrum (𝓞 L)) :\n      ∃ c : Gal(L/ℚ), ActsAsPow c 𝔭.residueChar 𝔭"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.artin.primesums S0",
+    "label": "section"
+  }
+}

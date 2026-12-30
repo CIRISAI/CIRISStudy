@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.operators.quantumcontrol.unitarygroups.s0_5",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that for a Hermitian K and a complex number c, det(exp(c • K)) = exp(c * trace K).",
+  "about": {
+    "what": "instrument",
+    "name": "det_exp_smul"
+  },
+  "when": "gln, formathlib.operators.quantumcontrol.unitarygroups, on record 2026-12-29. K is a Hermitian complex matrix over a finite index type. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "118f0c87f2c78be20e06f357912e555fc609f2fda194f308da92bbe07d413601"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Operators/QuantumControl/UnitaryGroups.lean",
+          "at": "line 30"
+        }
+      },
+      "how": "the report says: (exp (c • K)).det = Complex.exp (c * K.trace)"
+    }
+  ],
+  "native": {
+    "id": "formathlib.operators.quantumcontrol.unitarygroups S0",
+    "label": "section"
+  }
+}

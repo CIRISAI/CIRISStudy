@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.valuedlattice.realfiltration.integerjumps.s0_2",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "For a filtration with integer jumps bounded by R, the file gives the squared norm as a finite sum over 2R levels: the sum of (2(R-j)-1) times val of the step at R-j, plus R^2 times mass L.",
+  "about": {
+    "what": "instrument",
+    "name": "HasIntegerJumps.norm_sq_eq_sum"
+  },
+  "when": "gln, formathlib.valuedlattice.realfiltration.integerjumps, on record 2026-12-29. Requires x.HasIntegerJumps R. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a2177e545019a04f4891020e0c8eb50dd71cde5e8a7e9d38c4aab1735e00cad3"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/ValuedLattice/RealFiltration/IntegerJumps.lean",
+          "at": "line 150"
+        }
+      },
+      "how": "the report says: ‖x‖ ^ 2 =\n      ∑ j ∈ Finset.range (2 * R), (2 * (R - j) - 1) * val (x.step (R - j)) + R ^ 2 * mass L"
+    }
+  ],
+  "native": {
+    "id": "formathlib.valuedlattice.realfiltration.integerjumps S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.analysis.fourier.mellinexp.s0",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states that the Mellin transform of f at s equals the integral over all real y of cexp(s*y) * f(exp y). It also states that Mellin convergence is equivalent to integrability of that integrand.",
+  "about": {
+    "what": "instrument",
+    "name": "mellin_eq_integral_exp / mellinConvergent_iff_integrable_exp"
+  },
+  "when": "gln, formathlib.analysis.fourier.mellinexp, on record 2026-12-29. Lean file importing Mathlib, for f : ℝ → ℂ and s : ℂ. The report does not say whether the file was compiled or checked.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "a22c043f585d2334370c9d4bf08367981804fd29f2f49a2f087f3f4775980b83"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/Analysis/Fourier/MellinExp.lean",
+          "at": "line 36"
+        }
+      },
+      "how": "the report says: theorem mellin_eq_integral_exp (f : ℝ → ℂ) (s : ℂ) :\n      mellin f s = ∫ y : ℝ, cexp (s * y) * f (Real.exp y) := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.analysis.fourier.mellinexp S0",
+    "label": "section"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "spec": "ciris/study/0",
+  "type": "statement",
+  "id": "formathlib.lfunction.logseries.s0_3",
+  "author": "CIRISStudy harness",
+  "held": "reported",
+  "kind": "fact",
+  "field": "nature",
+  "found": "2026-12-29T01:49:26-05:00",
+  "harvested": "2026-12-30",
+  "says": "The file states a 3-4-1 inequality: for real nonnegative a that is O of Λ, x > 1 and Re w = 0, the norm of L(x)^3 L(x+w)^4 L(x+2w) is at least 1, where L = ofLogDeriv. It also states that the log derivative of (s-1)^m ofLogDeriv a equals m/(s-1) minus the L-series of a, for Re s > 1.",
+  "about": {
+    "what": "instrument",
+    "name": "one_le_norm_ofLogDeriv_mul and logDeriv_eq_of_eq_zpow_mul_ofLogDeriv"
+  },
+  "when": "gln, formathlib.lfunction.logseries, on record 2026-12-29. Requires a nonnegative and real, O[⊤] of Λ, 1 < x and w.re = 0. The report does not say whether this was compiled.",
+  "strength": "measured",
+  "grounds": [
+    {
+      "role": "run",
+      "ref": {
+        "file": {
+          "alg": "sha-256",
+          "value": "9c11818fd13490f9d76104dd3d4535ffc14def39ec22ed7e925badbf252eec5a"
+        }
+      },
+      "how": "the experiment: its findings, its tests and what they gave when run again"
+    },
+    {
+      "role": "source",
+      "ref": {
+        "place": {
+          "repo": "constantterm/gln",
+          "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+          "path": "ForMathlib/LFunction/LogSeries.lean",
+          "at": "line 86"
+        }
+      },
+      "how": "the report says: 1 ≤ ‖L x ^ 3 * L (x + w) ^ 4 * L (x + 2 * w)‖ := by"
+    }
+  ],
+  "native": {
+    "id": "formathlib.lfunction.logseries S0",
+    "label": "section"
+  }
+}
